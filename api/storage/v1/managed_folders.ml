@@ -2,320 +2,6 @@
 
 [@@@warning "-30"]
 
-module Rapid_cache_policy_ingest_on_write = struct
-  type t = Enabled | Unspecified | Other of string
-
-  let of_string = function
-    | "enabled" -> Enabled
-    | "unspecified" -> Unspecified
-    | s -> Other s
-
-  let to_string = function
-    | Enabled -> "enabled"
-    | Unspecified -> "unspecified"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Rapid_cache_policy_ingest_on_write" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Rapid_cache_policy = struct
-  type t = {
-    ingest_on_write : Rapid_cache_policy_ingest_on_write.t option;
-    rapid_cache_id : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Rapid_cache_policy"
-      (fun ingest_on_write rapid_cache_id ->
-        { ingest_on_write; rapid_cache_id })
-    |> Jsont.Object.mem "ingestOnWrite"
-         (Jsont.option Rapid_cache_policy_ingest_on_write.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ingest_on_write)
-    |> Jsont.Object.mem "rapidCacheId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rapid_cache_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?ingest_on_write ?rapid_cache_id () =
-    { ingest_on_write; rapid_cache_id }
-end
-
-module Rapid_cache_config = struct
-  type t = {
-    policies : Rapid_cache_policy.t Gcloud_runtime.String_map.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Rapid_cache_config" (fun policies -> { policies })
-    |> Jsont.Object.mem "policies"
-         (Jsont.option (Jsont.Object.as_string_map Rapid_cache_policy.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policies)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?policies () = { policies }
-end
-
-module Managed_folder = struct
-  type t = {
-    bucket : string option;
-    create_time : string option;
-    id : string option;
-    kind : string option;
-    metageneration : string option;
-    name : string option;
-    rapid_cache_config : Rapid_cache_config.t option;
-    self_link : string option;
-    update_time : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Managed_folder"
-      (fun
-        bucket
-        create_time
-        id
-        kind
-        metageneration
-        name
-        rapid_cache_config
-        self_link
-        update_time
-      ->
-        {
-          bucket;
-          create_time;
-          id;
-          kind;
-          metageneration;
-          name;
-          rapid_cache_config;
-          self_link;
-          update_time;
-        })
-    |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "metageneration" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metageneration)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "rapidCacheConfig"
-         (Jsont.option Rapid_cache_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rapid_cache_config)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?bucket ?create_time ?id ?kind ?metageneration ?name
-      ?rapid_cache_config ?self_link ?update_time () =
-    {
-      bucket;
-      create_time;
-      id;
-      kind;
-      metageneration;
-      name;
-      rapid_cache_config;
-      self_link;
-      update_time;
-    }
-end
-
-module Expr = struct
-  type t = {
-    description : string option;
-    expression : string option;
-    location : string option;
-    title : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Expr" (fun description expression location title ->
-        { description; expression; location; title })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?description ?expression ?location ?title () =
-    { description; expression; location; title }
-end
-
-module Policy_bindings_item = struct
-  type t = {
-    condition : Expr.t option;
-    members : string list option;
-    role : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Policy_bindings_item" (fun condition members role ->
-        { condition; members; role })
-    |> Jsont.Object.mem "condition" (Jsont.option Expr.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "members"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.members)
-    |> Jsont.Object.mem "role" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?condition ?members ?role () = { condition; members; role }
-end
-
-module Policy = struct
-  type t = {
-    bindings : Policy_bindings_item.t list option;
-    etag : string option;
-    kind : string option;
-    resource_id : string option;
-    version : int option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Policy"
-      (fun bindings etag kind resource_id version ->
-        { bindings; etag; kind; resource_id; version })
-    |> Jsont.Object.mem "bindings"
-         (Jsont.option (Jsont.list Policy_bindings_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bindings)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "resourceId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_id)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?bindings ?etag ?kind ?resource_id ?version () =
-    { bindings; etag; kind; resource_id; version }
-end
-
-module Managed_folders = struct
-  type t = {
-    items : Managed_folder.t list option;
-    kind : string option;
-    next_page_token : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Managed_folders" (fun items kind next_page_token ->
-        { items; kind; next_page_token })
-    |> Jsont.Object.mem "items"
-         (Jsont.option (Jsont.list Managed_folder.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?items ?kind ?next_page_token () = { items; kind; next_page_token }
-end
-
-module Test_iam_permissions_response = struct
-  type t = { kind : string option; permissions : string list option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Test_iam_permissions_response"
-      (fun kind permissions -> { kind; permissions })
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?kind ?permissions () = { kind; permissions }
-end
-
-let get ~bucket ~managed_folder ?if_metageneration_match
-    ?if_metageneration_not_match () =
-  Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [
-           "/storage/v1/b/";
-           Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
-           "/managedFolders/";
-           Gcloud_runtime.path_segment (Stdlib.Fun.id managed_folder);
-         ])
-    ~query:
-      (Stdlib.List.concat
-         [
-           Gcloud_runtime.Query.opt "ifMetagenerationMatch" Stdlib.Fun.id
-             if_metageneration_match;
-           Gcloud_runtime.Query.opt "ifMetagenerationNotMatch" Stdlib.Fun.id
-             if_metageneration_not_match;
-         ])
-    ~response:(Gcloud_runtime.Json Managed_folder.jsont) ()
-
-let update ~bucket ~managed_folder ?if_metageneration_match
-    ?if_metageneration_not_match ~body () =
-  Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://storage.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [
-           "/storage/v1/b/";
-           Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
-           "/managedFolders/";
-           Gcloud_runtime.path_segment (Stdlib.Fun.id managed_folder);
-         ])
-    ~query:
-      (Stdlib.List.concat
-         [
-           Gcloud_runtime.Query.opt "ifMetagenerationMatch" Stdlib.Fun.id
-             if_metageneration_match;
-           Gcloud_runtime.Query.opt "ifMetagenerationNotMatch" Stdlib.Fun.id
-             if_metageneration_not_match;
-         ])
-    ~body:(Gcloud_runtime.Json_body (Managed_folder.jsont, body))
-    ~response:(Gcloud_runtime.Json Managed_folder.jsont) ()
-
 let delete ~bucket ~managed_folder ?allow_non_empty ?if_metageneration_match
     ?if_metageneration_not_match () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://storage.googleapis.com/"
@@ -332,12 +18,33 @@ let delete ~bucket ~managed_folder ?allow_non_empty ?if_metageneration_match
          [
            Gcloud_runtime.Query.opt "allowNonEmpty" Stdlib.string_of_bool
              allow_non_empty;
-           Gcloud_runtime.Query.opt "ifMetagenerationMatch" Stdlib.Fun.id
-             if_metageneration_match;
-           Gcloud_runtime.Query.opt "ifMetagenerationNotMatch" Stdlib.Fun.id
-             if_metageneration_not_match;
+           Gcloud_runtime.Query.opt "ifMetagenerationMatch"
+             Stdlib.Int64.to_string if_metageneration_match;
+           Gcloud_runtime.Query.opt "ifMetagenerationNotMatch"
+             Stdlib.Int64.to_string if_metageneration_not_match;
          ])
     ~response:Gcloud_runtime.Empty ()
+
+let get ~bucket ~managed_folder ?if_metageneration_match
+    ?if_metageneration_not_match () =
+  Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/storage/v1/b/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
+           "/managedFolders/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id managed_folder);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Gcloud_runtime.Query.opt "ifMetagenerationMatch"
+             Stdlib.Int64.to_string if_metageneration_match;
+           Gcloud_runtime.Query.opt "ifMetagenerationNotMatch"
+             Stdlib.Int64.to_string if_metageneration_not_match;
+         ])
+    ~response:(Gcloud_runtime.Json Schemas_13.Managed_folder.jsont) ()
 
 let get_iam_policy ~bucket ~managed_folder ?options_requested_policy_version
     ?user_project () =
@@ -358,24 +65,19 @@ let get_iam_policy ~bucket ~managed_folder ?options_requested_policy_version
              Stdlib.string_of_int options_requested_policy_version;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~response:(Gcloud_runtime.Json Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_10.Policy.jsont) ()
 
-let set_iam_policy ~bucket ~managed_folder ?user_project ~body () =
-  Gcloud_runtime.make ~meth:`PUT ~base_url:"https://storage.googleapis.com/"
+let insert ~bucket ~body () =
+  Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [
            "/storage/v1/b/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
-           "/managedFolders/";
-           Gcloud_runtime.path_segment (Stdlib.Fun.id managed_folder);
-           "/iam";
+           "/managedFolders";
          ])
-    ~query:
-      (Stdlib.List.concat
-         [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
-    ~body:(Gcloud_runtime.Json_body (Policy.jsont, body))
-    ~response:(Gcloud_runtime.Json Policy.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_13.Managed_folder.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_13.Managed_folder.jsont) ()
 
 let list ~bucket ?page_size ?page_token ?prefix () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
@@ -393,19 +95,24 @@ let list ~bucket ?page_size ?page_token ?prefix () =
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "prefix" Stdlib.Fun.id prefix;
          ])
-    ~response:(Gcloud_runtime.Json Managed_folders.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_13.Managed_folders_schema.jsont) ()
 
-let insert ~bucket ~body () =
-  Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
+let set_iam_policy ~bucket ~managed_folder ?user_project ~body () =
+  Gcloud_runtime.make ~meth:`PUT ~base_url:"https://storage.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [
            "/storage/v1/b/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
-           "/managedFolders";
+           "/managedFolders/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id managed_folder);
+           "/iam";
          ])
-    ~body:(Gcloud_runtime.Json_body (Managed_folder.jsont, body))
-    ~response:(Gcloud_runtime.Json Managed_folder.jsont) ()
+    ~query:
+      (Stdlib.List.concat
+         [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
+    ~body:(Gcloud_runtime.Json_body (Schemas_10.Policy.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_10.Policy.jsont) ()
 
 let test_iam_permissions ~bucket ~managed_folder ~permissions ?user_project () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
@@ -424,4 +131,27 @@ let test_iam_permissions ~bucket ~managed_folder ~permissions ?user_project () =
            Gcloud_runtime.Query.list "permissions" Stdlib.Fun.id permissions;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~response:(Gcloud_runtime.Json Test_iam_permissions_response.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_10.Test_iam_permissions_response.jsont) ()
+
+let update ~bucket ~managed_folder ?if_metageneration_match
+    ?if_metageneration_not_match ~body () =
+  Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://storage.googleapis.com/"
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/storage/v1/b/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
+           "/managedFolders/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id managed_folder);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Gcloud_runtime.Query.opt "ifMetagenerationMatch"
+             Stdlib.Int64.to_string if_metageneration_match;
+           Gcloud_runtime.Query.opt "ifMetagenerationNotMatch"
+             Stdlib.Int64.to_string if_metageneration_not_match;
+         ])
+    ~body:(Gcloud_runtime.Json_body (Schemas_13.Managed_folder.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_13.Managed_folder.jsont) ()

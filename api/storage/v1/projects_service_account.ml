@@ -2,23 +2,6 @@
 
 [@@@warning "-30"]
 
-module Service_account = struct
-  type t = { email_address : string option; kind : string option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Service_account" (fun email_address kind ->
-        { email_address; kind })
-    |> Jsont.Object.mem "email_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email_address)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?email_address ?kind () = { email_address; kind }
-end
-
 let get ~project_id ?user_project () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
     ~path:
@@ -31,4 +14,4 @@ let get ~project_id ?user_project () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
-    ~response:(Gcloud_runtime.Json Service_account.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_6.Service_account.jsont) ()

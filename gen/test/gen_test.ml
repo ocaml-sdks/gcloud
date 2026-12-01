@@ -1,9 +1,12 @@
-(* The library generated from discovery.json: the generator's report,
-   requests (reserved expansion, query parameters, base URLs, credentials),
-   and an item decoded and encoded back. *)
+(* The library generated from discovery.json: the generator's report, parts
+   of generated interfaces (docs of enums, deprecation, pages, parameters),
+   requests (reserved expansion, query parameters and their enums, int64 in
+   queries, base URLs, credentials, Empty responses), and values decoded
+   and encoded back (int64, uint64, bytes, enums, recursion). *)
 
 module Ex = Gcloud_example_v1
 module Items = Ex.Projects.Items
+module Locations = Ex.Projects.Locations
 
 let request ?base_url ?(auth = Gcloud_runtime.Anonymous) op =
   let r =
@@ -17,53 +20,119 @@ let request ?base_url ?(auth = Gcloud_runtime.Anonymous) op =
     r.headers;
   Option.iter (Printf.printf "  %s\n") r.body
 
+let file f = print_string (In_channel.with_open_bin f In_channel.input_all)
+
+(* The lines of a file from the one starting with [first] to the next one
+   starting with [last]. *)
+let section f first last =
+  let lines =
+    String.split_on_char '\n' (In_channel.with_open_bin f In_channel.input_all)
+  in
+  let rec drop = function
+    | [] -> []
+    | l :: r as all ->
+        if String.starts_with ~prefix:first l then all else drop r
+  in
+  let rec take = function
+    | [] -> []
+    | l :: r -> if String.starts_with ~prefix:last l then [ l ] else l :: take r
+  in
+  match drop lines with
+  | [] -> ()
+  | l :: r -> List.iter print_endline (l :: take r)
+
+let roundtrip name jsont s =
+  match Gcloud_runtime.decode_json jsont s with
+  | Error e -> Printf.printf "%s: decode error: %s\n" name e
+  | Ok v ->
+      Printf.printf "%s: %s\n" name
+        (Result.get_ok (Jsont_bytesrw.encode_string jsont v))
+
 let () =
   print_endline "== generator report";
-  print_string (In_channel.with_open_bin "gen.log" In_channel.input_all);
+  file "gen.log";
+  print_endline "== schemas_5.mli: Widget_kind";
+  section "schemas_5.mli" "module Widget_kind" "end";
+  print_endline "== schemas_6.mli: the beginning";
+  section "schemas_6.mli" "(** Schemas" "module Widget_spec";
+  print_endline "== files.mli: list (a list item quirk, the Files schema)";
+  section "files.mli" "(** Lists files." "  Schemas_8.Files_schema.t";
+  print_endline "== projects_locations.mli";
+  file "projects_locations.mli";
   print_endline "== requests";
-  request (Items.get ~name:"projects/p 1/items/a/b" ());
+  request
+    (Items.get ~name:"projects/p 1/items/a/b" ~view:Items.Get_view.RAW
+       ~projection:Items.Projection.ACL ());
   request ~base_url:"http://localhost:8085/"
     (Items.get ~name:"projects/p/items/i" ());
   request ~auth:(Gcloud_runtime.Api_key "k&y")
-    (Items.list ~parent:"projects/p" ~page_size:2 ~min_size:"9007199254740993"
-       ~tags:[ "a"; "b" ] ~view:FULL ());
+    (Items.list ~parent:"projects/p" ~page_size:2 ~min_size:9007199254740993L
+       ~tags:[ "a"; "b" ] ~view:Items.List_view.FULL ());
   request ~auth:(Gcloud_runtime.Bearer "tok")
     (Items.create ~parent:"projects/p" ~item_id:"i"
        ~body:
-         (Items.Item.make ~name:"n"
+         (Ex.Item.make ~name:"n"
             ~labels:(Gcloud_runtime.String_map.singleton "k" "v")
             ())
        ());
+  (* Empty: unit. *)
+  let (_ : unit Gcloud_runtime.op) =
+    Items.delete ~name:"projects/p/items/i" ()
+  in
   request (Items.delete ~name:"projects/p/items/i" ());
   request
     (Items.get_iam_policy ~resource:"projects/p/items/i"
-       ~body:(Items.Get_iam_policy_request.make ())
+       ~body:(Ex.Get_iam_policy_request.make ())
        ());
   request
     (Ex.Projects.Others.get_iam_policy ~resource:"projects/p/others/o"
-       ~body:(Ex.Projects.Others.Get_iam_policy_request.make ())
+       ~body:(Ex.Get_iam_policy_request.make ())
        ());
   request (Ex.Projects.Items.Notes.list ~parent:"projects/p/items/i" ());
+  (* The same request line, two methods. *)
+  request (Locations.get ~name:"projects/p/locations/l" ());
+  request (Locations.get_config ~name:"projects/p/locations/l/config" ());
+  request
+    (Locations.search_widgets ~parent:"projects/p/locations/l"
+       ~body:(Ex.Search_widgets_request.make ~page_token:"t" ())
+       ());
   request
     (Ex.Files.insert ~bucket:"b/c" ~name:"x"
-       ~body:(Ex.Files.File.make ~name:"x" ())
+       ~body:(Ex.File.make ~name:"x" ())
        ());
+  request (Ex.Files.copy ~bucket:"b" ());
   request (Ex.Files.get ~bucket:"b" ~file:"d/e" ());
   print_endline "== decode, encode";
   let s =
     {|{"name":"projects/p/items/i","size":"9007199254740993","count":3,"ratio":0.5,"createTime":"2026-12-01T00:00:00Z",
        "labels":{"env":"prod"},"payload":{"any":[1,"x",null]},"tags":["a"],"state":"ARCHIVED",
-       "parent":{"name":"projects/p/items/h","state":"ACTIVE"},"children":[{"name":"c"}],
-       "owner":{"email":"e@example.com"},"unknown":1}|}
+       "parent":{"name":"projects/p/items/h","state":"ACTIVE","size":42},"children":[{"name":"c"}],
+       "owner":{"email":"e@example.com"},"tree":{"branches":[{"size":"1","tree":{}}]},"unknown":1}|}
   in
-  match Gcloud_runtime.decode_json Items.Item.jsont s with
+  (match Gcloud_runtime.decode_json Ex.Item.jsont s with
   | Error e -> print_endline ("decode error: " ^ e)
-  | Ok (i : Items.Item.t) ->
-      Printf.printf "size: %s, state: %s, parent's state: %s\n"
+  | Ok (i : Ex.Item.t) ->
+      Printf.printf "size: %Ld, state: %s, parent's size (a number): %Ld\n"
         (Option.get i.size)
-        (Items.Item_state.to_string (Option.get i.state))
-        (match i.parent with
-        | Some { state = Some s; _ } -> Items.Item_state.to_string s
-        | _ -> "?");
+        (Ex.Item_state.to_string (Option.get i.state))
+        (match i.parent with Some { size = Some s; _ } -> s | _ -> -1L);
       print_endline
-        (Result.get_ok (Jsont_bytesrw.encode_string Items.Item.jsont i))
+        (Result.get_ok (Jsont_bytesrw.encode_string Ex.Item.jsont i)));
+  (* uint64 above Int64.max_int; bytes in base64url, written in base64. *)
+  roundtrip "widget" Ex.Widget.jsont
+    {|{"name":"w","serial":"18446744073709551615","blob":"-_8","kind":"SQUARE","spec":{"level":"HIGH"},"thing":{"other":{"name":"o"}}}|};
+  (match
+     Gcloud_runtime.decode_json Ex.Widget.jsont
+       {|{"serial":"18446744073709551615","blob":"+/8=","kind":"OVAL"}|}
+   with
+  | Ok w ->
+      Printf.printf "serial: %Ld (%s), blob: %S, kind: %s\n"
+        (Option.get w.serial)
+        (Gcloud_runtime.uint64_to_string (Option.get w.serial))
+        (Option.get w.blob)
+        (match w.kind with
+        | Some (Other s) -> "Other " ^ s
+        | Some k -> Ex.Widget_kind.to_string k
+        | None -> "-")
+  | Error e -> print_endline e);
+  roundtrip "bad uint64" Ex.Widget.jsont {|{"serial":"18446744073709551616"}|}

@@ -20,25 +20,25 @@ let expect_error what f =
           Lwt.return (Format.printf "%s: %a@." what Gcloud_runtime.pp_error e)
       | e -> Lwt.fail e)
 
-let names (l : S.Objects.Objects.t) =
+let names (l : S.Objects_schema.t) =
   List.iter
-    (fun (o : S.Objects.Object.t) ->
+    (fun (o : S.Object.t) ->
       Printf.printf "  %s (%s bytes)\n"
         (Option.value ~default:"?" o.name)
-        (Option.value ~default:"?" o.size))
+        (Option.fold ~none:"?" ~some:Int64.to_string o.size))
     (Option.value ~default:[] l.items)
 
 let () =
   let client = Gcloud_lwt.Client.make Gcloud_runtime.Anonymous in
   Lwt_main.run
-    (let* (l : D.Apis.Directory_list.t) =
+    (let* (l : D.Directory_list.t) =
        Gcloud_lwt.run client (D.Apis.list ~preferred:true ())
      in
      let items = Option.value ~default:[] l.items in
      Printf.printf "discovery.apis.list ~preferred:true: %d APIs\n"
        (List.length items);
      List.iter
-       (fun (a : D.Apis.Directory_list_items_item.t) ->
+       (fun (a : D.Directory_list_items_item.t) ->
          match a.id with
          | Some ("discovery:v1" | "storage:v1" | "pubsub:v1") ->
              Printf.printf "  %s: %s\n" (Option.get a.id)

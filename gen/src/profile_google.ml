@@ -17,11 +17,29 @@ let rt = "Gcloud_runtime"
 let formats ~typ ~format : Profile.scalar option =
   match (typ, format) with
   | "string", "int64" ->
-      Some { ocaml = "int64"; codec = rt ^ ".int64_string"; to_text = "Stdlib.Int64.to_string"; zero = Some "0L" }
+      Some
+        {
+          ocaml = "int64";
+          codec = rt ^ ".int64_string";
+          to_text = "Stdlib.Int64.to_string";
+          zero = Some "0L";
+        }
   | "string", "uint64" ->
-      Some { ocaml = "int64"; codec = rt ^ ".uint64_string"; to_text = rt ^ ".uint64_to_string"; zero = Some "0L" }
+      Some
+        {
+          ocaml = "int64";
+          codec = rt ^ ".uint64_string";
+          to_text = rt ^ ".uint64_to_string";
+          zero = Some "0L";
+        }
   | "string", "byte" ->
-      Some { ocaml = "string"; codec = rt ^ ".base64"; to_text = rt ^ ".base64_encode"; zero = Some "\"\"" }
+      Some
+        {
+          ocaml = "string";
+          codec = rt ^ ".base64";
+          to_text = rt ^ ".base64_encode";
+          zero = Some "\"\"";
+        }
   | _ -> None
 
 let google =
@@ -41,25 +59,37 @@ let google =
     link_pages = [];
     docs =
       (fun o ->
-        (match str "operationId" o with Some id -> [ "{b Method:} " ^ code id ^ "." ] | None -> [])
+        (match str "operationId" o with
+          | Some id -> [ "{b Method:} " ^ code id ^ "." ]
+          | None -> [])
         @ (match Profile.strings "x-google-scopes" o with
           | [] -> []
-          | l -> [ "{b OAuth scopes} (any of){b :} " ^ String.concat ", " (List.map code l) ^ "." ])
+          | l ->
+              [
+                "{b OAuth scopes} (any of){b :} "
+                ^ String.concat ", " (List.map code l)
+                ^ ".";
+              ])
         @
         match Profile.member "x-google-pages" o with
         | Some p -> (
             match (str "items" p, str "token" p) with
             | Some items, Some token ->
                 [
-                  Printf.sprintf "{b Pages:} the items are in %s; the next page is the [nextPageToken] as [pageToken] (%s)."
+                  Printf.sprintf
+                    "{b Pages:} the items are in %s; the next page is the \
+                     [nextPageToken] as [pageToken] (%s)."
                     (code items)
-                    (if token = "query" then "a query parameter" else "a member of the request body");
+                    (if token = "query" then "a query parameter"
+                     else "a member of the request body");
                 ]
             | _ -> [])
         | None -> []);
     base_url =
       (fun ~spec _ ->
-        match Profile.member "servers" spec with Some (`List (s :: _)) -> str "url" s | _ -> None);
+        match Profile.member "servers" spec with
+        | Some (`List (s :: _)) -> str "url" s
+        | _ -> None);
     reserved_paths = true;
     formats;
   }

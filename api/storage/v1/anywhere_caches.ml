@@ -2,210 +2,6 @@
 
 [@@@warning "-30"]
 
-module Anywhere_cache = struct
-  type t = {
-    admission_policy : string option;
-    anywhere_cache_id : string option;
-    bucket : string option;
-    create_time : string option;
-    id : string option;
-    ingest_on_write : bool option;
-    kind : string option;
-    pending_update : bool option;
-    self_link : string option;
-    state : string option;
-    ttl : string option;
-    update_time : string option;
-    zone : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Anywhere_cache"
-      (fun
-        admission_policy
-        anywhere_cache_id
-        bucket
-        create_time
-        id
-        ingest_on_write
-        kind
-        pending_update
-        self_link
-        state
-        ttl
-        update_time
-        zone
-      ->
-        {
-          admission_policy;
-          anywhere_cache_id;
-          bucket;
-          create_time;
-          id;
-          ingest_on_write;
-          kind;
-          pending_update;
-          self_link;
-          state;
-          ttl;
-          update_time;
-          zone;
-        })
-    |> Jsont.Object.mem "admissionPolicy" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.admission_policy)
-    |> Jsont.Object.mem "anywhereCacheId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.anywhere_cache_id)
-    |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ingestOnWrite" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ingest_on_write)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "pendingUpdate" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pending_update)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ttl)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.mem "zone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?admission_policy ?anywhere_cache_id ?bucket ?create_time ?id
-      ?ingest_on_write ?kind ?pending_update ?self_link ?state ?ttl ?update_time
-      ?zone () =
-    {
-      admission_policy;
-      anywhere_cache_id;
-      bucket;
-      create_time;
-      id;
-      ingest_on_write;
-      kind;
-      pending_update;
-      self_link;
-      state;
-      ttl;
-      update_time;
-      zone;
-    }
-end
-
-module Google_rpc_status = struct
-  type t = {
-    code : int option;
-    details : Jsont.json Gcloud_runtime.String_map.t list option;
-    message : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Google_rpc_status" (fun code details message ->
-        { code; details; message })
-    |> Jsont.Object.mem "code" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "details"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.details)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?code ?details ?message () = { code; details; message }
-end
-
-module Google_longrunning_operation = struct
-  type t = {
-    done_ : bool option;
-    error : Google_rpc_status.t option;
-    kind : string option;
-    metadata : Jsont.json Gcloud_runtime.String_map.t option;
-    name : string option;
-    response : Jsont.json Gcloud_runtime.String_map.t option;
-    self_link : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Google_longrunning_operation"
-      (fun done_ error kind metadata name response self_link ->
-        { done_; error; kind; metadata; name; response; self_link })
-    |> Jsont.Object.mem "done" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.done_)
-    |> Jsont.Object.mem "error" (Jsont.option Google_rpc_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "response"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?done_ ?error ?kind ?metadata ?name ?response ?self_link () =
-    { done_; error; kind; metadata; name; response; self_link }
-end
-
-module Anywhere_caches = struct
-  type t = {
-    items : Anywhere_cache.t list option;
-    kind : string option;
-    next_page_token : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Anywhere_caches" (fun items kind next_page_token ->
-        { items; kind; next_page_token })
-    |> Jsont.Object.mem "items"
-         (Jsont.option (Jsont.list Anywhere_cache.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?items ?kind ?next_page_token () = { items; kind; next_page_token }
-end
-
 let disable ~bucket ~anywhere_cache_id () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
     ~path:
@@ -217,7 +13,7 @@ let disable ~bucket ~anywhere_cache_id () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id anywhere_cache_id);
            "/disable";
          ])
-    ~response:(Gcloud_runtime.Json Anywhere_cache.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_1.Anywhere_cache.jsont) ()
 
 let get ~bucket ~anywhere_cache_id () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
@@ -229,20 +25,19 @@ let get ~bucket ~anywhere_cache_id () =
            "/anywhereCaches/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id anywhere_cache_id);
          ])
-    ~response:(Gcloud_runtime.Json Anywhere_cache.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_1.Anywhere_cache.jsont) ()
 
-let update ~bucket ~anywhere_cache_id ~body () =
-  Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://storage.googleapis.com/"
+let insert ~bucket ~body () =
+  Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [
            "/storage/v1/b/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
-           "/anywhereCaches/";
-           Gcloud_runtime.path_segment (Stdlib.Fun.id anywhere_cache_id);
+           "/anywhereCaches";
          ])
-    ~body:(Gcloud_runtime.Json_body (Anywhere_cache.jsont, body))
-    ~response:(Gcloud_runtime.Json Google_longrunning_operation.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_1.Anywhere_cache.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_2.Operation.jsont) ()
 
 let list ~bucket ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
@@ -259,19 +54,7 @@ let list ~bucket ?page_size ?page_token () =
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
-    ~response:(Gcloud_runtime.Json Anywhere_caches.jsont) ()
-
-let insert ~bucket ~body () =
-  Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [
-           "/storage/v1/b/";
-           Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
-           "/anywhereCaches";
-         ])
-    ~body:(Gcloud_runtime.Json_body (Anywhere_cache.jsont, body))
-    ~response:(Gcloud_runtime.Json Google_longrunning_operation.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_1.Anywhere_caches_schema.jsont) ()
 
 let resume ~bucket ~anywhere_cache_id () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
@@ -284,4 +67,17 @@ let resume ~bucket ~anywhere_cache_id () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id anywhere_cache_id);
            "/resume";
          ])
-    ~response:(Gcloud_runtime.Json Anywhere_cache.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_1.Anywhere_cache.jsont) ()
+
+let update ~bucket ~anywhere_cache_id ~body () =
+  Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://storage.googleapis.com/"
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/storage/v1/b/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
+           "/anywhereCaches/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id anywhere_cache_id);
+         ])
+    ~body:(Gcloud_runtime.Json_body (Schemas_1.Anywhere_cache.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_2.Operation.jsont) ()

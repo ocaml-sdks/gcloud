@@ -2,8 +2,10 @@
 
 Bindings to Google APIs generated from their Discovery documents, with the
 OpenAPI generator, runtime and runners of the Cloudflare bindings
-(`~/tmp/cloudflare`). Phase 0 of `PLAN.md`: one thin slice, end to end.
-Decisions and open problems: `dev/notes/phase0.md`.
+(`~/tmp/cloudflare`). Phases 0 and 1 of `PLAN.md`: one thin slice, end to
+end, then the generator on every Discovery document. Decisions and open
+problems: `dev/notes/phase0.md`, `dev/notes/phase1.md`; sizes:
+`dev/notes/size.md`.
 
 ## What exists
 
@@ -11,16 +13,19 @@ Decisions and open problems: `dev/notes/phase0.md`.
   - `src/discovery.ml`: Discovery documents rewritten into the OpenAPI form
     the generator reads, with `x-google-*` extensions.
   - `src/profile_google.ml`: the generator profile for Google APIs.
-  - `src/main.ml`: `gcloud-gen`, one library per API version, one module
-    per resource, nested as the resources are.
+  - `src/main.ml`: `gcloud-gen`, one library per API version: a module
+    per schema (`Gcloud_storage_v1.Bucket`) and per resource, nested as
+    the resources are (`Gcloud_pubsub_v1.Projects.Topics`).
   - `spec/`: the Discovery documents generated from, pinned to a commit of
     `googleapis/discovery-artifact-manager` (`spec/VERSION`). `apis` lists
-    the API versions generated.
+    the API versions generated; `pages.json` the items member of the
+    paginated methods the generator's rule does not resolve.
   - `test/`: the generator on a synthetic Discovery document.
 - `api/<api>/<version>/`: the generated libraries (committed), e.g.
-  `gcloud-api.storage.v1` (`Gcloud_storage_v1.Objects.list`). Generated:
-  `discovery:v1` (2 methods), `storage:v1` (86), `pubsub:v1` (46).
-  Operations perform no I/O: they return a `Gcloud_runtime.op`.
+  `gcloud-api.storage.v1` (`Gcloud_storage_v1.Objects.list`): 12 API
+  versions (`gen/apis`), Compute's included. Every Discovery document
+  generates (`dev/notes/phase1.md`). Operations perform no I/O: they
+  return a `Gcloud_runtime.op`.
 - `runtime/`: `Gcloud_runtime` (credentials, Google's errors), and the
   runners `Gcloud_lwt`, `Gcloud_eio` and `Gcloud_async` (compiled, not
   tested), thin layers over Cloudflare's.
@@ -84,3 +89,5 @@ gen/update-spec.sh [REV]  # gen/spec/ from discovery-artifact-manager at REV, th
 
 To add an API version, add a line to `gen/apis`, then run
 `gen/update-spec.sh` with the pinned commit (`gen/spec/VERSION`).
+`dev/doccheck/doccheck.sh DISCOVERY.json...` runs odoc on the descriptions
+of documents.

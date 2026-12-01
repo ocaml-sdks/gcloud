@@ -112,6 +112,8 @@ Discovery-to-OpenAPI mapping leaves for Phase 1. See `PLAN.md` §2 and §3.
 
 ## For Phase 1: the mapping, as found on these three APIs
 
+(Phase 1 addressed these: `phase1.md`.)
+
 - **64-bit integers** are strings in Discovery (`type: string, format:
   int64`), and stay OCaml `string`s: Storage has 17 such members
   (`Object.size : string option`) and 95 such query parameters.

@@ -2,150 +2,26 @@
 
 [@@@warning "-30"]
 
-module Object_access_control_project_team = struct
-  type t = { project_number : string option; team : string option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Object_access_control_project_team"
-      (fun project_number team -> { project_number; team })
-    |> Jsont.Object.mem "projectNumber" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.project_number)
-    |> Jsont.Object.mem "team" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.team)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?project_number ?team () = { project_number; team }
-end
-
-module Object_access_control = struct
-  type t = {
-    bucket : string option;
-    domain : string option;
-    email : string option;
-    entity : string option;
-    entity_id : string option;
-    etag : string option;
-    generation : string option;
-    id : string option;
-    kind : string option;
-    object_ : string option;
-    project_team : Object_access_control_project_team.t option;
-    role : string option;
-    self_link : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Object_access_control"
-      (fun
-        bucket
-        domain
-        email
-        entity
-        entity_id
-        etag
-        generation
-        id
-        kind
-        object_
-        project_team
-        role
-        self_link
-      ->
-        {
-          bucket;
-          domain;
-          email;
-          entity;
-          entity_id;
-          etag;
-          generation;
-          id;
-          kind;
-          object_;
-          project_team;
-          role;
-          self_link;
-        })
-    |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "entity" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entity)
-    |> Jsont.Object.mem "entityId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entity_id)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "generation" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.generation)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "object" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "projectTeam"
-         (Jsont.option Object_access_control_project_team.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.project_team)
-    |> Jsont.Object.mem "role" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?bucket ?domain ?email ?entity ?entity_id ?etag ?generation ?id ?kind
-      ?object_ ?project_team ?role ?self_link () =
-    {
-      bucket;
-      domain;
-      email;
-      entity;
-      entity_id;
-      etag;
-      generation;
-      id;
-      kind;
-      object_;
-      project_team;
-      role;
-      self_link;
-    }
-end
-
-module Object_access_controls = struct
-  type t = { items : Object_access_control.t list option; kind : string option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Object_access_controls" (fun items kind ->
-        { items; kind })
-    |> Jsont.Object.mem "items"
-         (Jsont.option (Jsont.list Object_access_control.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?items ?kind () = { items; kind }
-end
+let delete ~bucket ~object_ ~entity ?generation ?user_project () =
+  Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://storage.googleapis.com/"
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/storage/v1/b/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
+           "/o/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id object_);
+           "/acl/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id entity);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Gcloud_runtime.Query.opt "generation" Stdlib.Int64.to_string
+             generation;
+           Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
+         ])
+    ~response:Gcloud_runtime.Empty ()
 
 let get ~bucket ~object_ ~entity ?generation ?user_project () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
@@ -162,13 +38,14 @@ let get ~bucket ~object_ ~entity ?generation ?user_project () =
     ~query:
       (Stdlib.List.concat
          [
-           Gcloud_runtime.Query.opt "generation" Stdlib.Fun.id generation;
+           Gcloud_runtime.Query.opt "generation" Stdlib.Int64.to_string
+             generation;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~response:(Gcloud_runtime.Json Object_access_control.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_9.Object_access_control.jsont) ()
 
-let update ~bucket ~object_ ~entity ?generation ?user_project ~body () =
-  Gcloud_runtime.make ~meth:`PUT ~base_url:"https://storage.googleapis.com/"
+let insert ~bucket ~object_ ?generation ?user_project ~body () =
+  Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [
@@ -176,17 +53,39 @@ let update ~bucket ~object_ ~entity ?generation ?user_project ~body () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
            "/o/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id object_);
-           "/acl/";
-           Gcloud_runtime.path_segment (Stdlib.Fun.id entity);
+           "/acl";
          ])
     ~query:
       (Stdlib.List.concat
          [
-           Gcloud_runtime.Query.opt "generation" Stdlib.Fun.id generation;
+           Gcloud_runtime.Query.opt "generation" Stdlib.Int64.to_string
+             generation;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~body:(Gcloud_runtime.Json_body (Object_access_control.jsont, body))
-    ~response:(Gcloud_runtime.Json Object_access_control.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_9.Object_access_control.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_9.Object_access_control.jsont) ()
+
+let list ~bucket ~object_ ?generation ?user_project () =
+  Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/storage/v1/b/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
+           "/o/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id object_);
+           "/acl";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Gcloud_runtime.Query.opt "generation" Stdlib.Int64.to_string
+             generation;
+           Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
+         ])
+    ~response:
+      (Gcloud_runtime.Json Schemas_11.Object_access_controls_schema.jsont) ()
 
 let patch ~bucket ~object_ ~entity ?generation ?user_project ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://storage.googleapis.com/"
@@ -203,14 +102,16 @@ let patch ~bucket ~object_ ~entity ?generation ?user_project ~body () =
     ~query:
       (Stdlib.List.concat
          [
-           Gcloud_runtime.Query.opt "generation" Stdlib.Fun.id generation;
+           Gcloud_runtime.Query.opt "generation" Stdlib.Int64.to_string
+             generation;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~body:(Gcloud_runtime.Json_body (Object_access_control.jsont, body))
-    ~response:(Gcloud_runtime.Json Object_access_control.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_9.Object_access_control.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_9.Object_access_control.jsont) ()
 
-let delete ~bucket ~object_ ~entity ?generation ?user_project () =
-  Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://storage.googleapis.com/"
+let update ~bucket ~object_ ~entity ?generation ?user_project ~body () =
+  Gcloud_runtime.make ~meth:`PUT ~base_url:"https://storage.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [
@@ -224,46 +125,10 @@ let delete ~bucket ~object_ ~entity ?generation ?user_project () =
     ~query:
       (Stdlib.List.concat
          [
-           Gcloud_runtime.Query.opt "generation" Stdlib.Fun.id generation;
+           Gcloud_runtime.Query.opt "generation" Stdlib.Int64.to_string
+             generation;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~response:Gcloud_runtime.Empty ()
-
-let list ~bucket ~object_ ?generation ?user_project () =
-  Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [
-           "/storage/v1/b/";
-           Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
-           "/o/";
-           Gcloud_runtime.path_segment (Stdlib.Fun.id object_);
-           "/acl";
-         ])
-    ~query:
-      (Stdlib.List.concat
-         [
-           Gcloud_runtime.Query.opt "generation" Stdlib.Fun.id generation;
-           Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
-         ])
-    ~response:(Gcloud_runtime.Json Object_access_controls.jsont) ()
-
-let insert ~bucket ~object_ ?generation ?user_project ~body () =
-  Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [
-           "/storage/v1/b/";
-           Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
-           "/o/";
-           Gcloud_runtime.path_segment (Stdlib.Fun.id object_);
-           "/acl";
-         ])
-    ~query:
-      (Stdlib.List.concat
-         [
-           Gcloud_runtime.Query.opt "generation" Stdlib.Fun.id generation;
-           Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
-         ])
-    ~body:(Gcloud_runtime.Json_body (Object_access_control.jsont, body))
-    ~response:(Gcloud_runtime.Json Object_access_control.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_9.Object_access_control.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_9.Object_access_control.jsont) ()

@@ -1,0 +1,8 @@
+; gcloud-gen: bindings from Discovery documents, with the generator of the
+; Cloudflare bindings (vendor/cloudflare, cloudflare_gen).
+
+(executable
+ (name main)
+ (public_name gcloud-gen)
+ (package gcloud-gen)
+ (libraries cloudflare-gen.lib yojson str))

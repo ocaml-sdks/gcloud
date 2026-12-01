@@ -1,0 +1,64 @@
+; The front end and generator on a small synthetic Discovery document
+; (discovery.json): nested resources (one without methods), reserved
+; expansion, request lines shared by two resources and by two methods of one
+; resource, skipped methods and media variants, a recursive schema, maps,
+; any, int64, uint64 and bytes as strings, prefixed schema names (and their
+; collisions), inline enums and objects, parameter enums (shared and not),
+; enum and member docs, deprecation, Empty responses, pagination (rule and
+; pages.json). The generated library is compiled, and gen_test prints the
+; generator's report, requests, and values decoded and encoded back.
+
+(rule
+ (targets
+  gcloud_example_v1.ml
+  types.ml
+  types.mli
+  files.ml
+  files.mli
+  projects_items.ml
+  projects_items.mli
+  projects_items_notes.ml
+  projects_items_notes.mli
+  projects_locations.ml
+  projects_locations.mli
+  projects_others.ml
+  projects_others.mli)
+ (deps discovery.json pages.json)
+ (action
+  (with-stdout-to
+   gen.log
+   (run
+    %{exe:../src/main.exe}
+    --no-dune
+    --pages
+    pages.json
+    discovery.json
+    .
+    gcloud_example_v1
+    none))))
+
+(library
+ (name gcloud_example_v1)
+ (modules
+  gcloud_example_v1
+  types
+  files
+  projects_items
+  projects_items_notes
+  projects_locations
+  projects_others)
+ (flags
+  (:standard -w -a))
+ (libraries gcloud.runtime jsont))
+
+(test
+ (name gen_test)
+ (modules gen_test)
+ (package gcloud-gen)
+ (deps gen.log)
+ (libraries
+  gcloud_example_v1
+  gcloud.runtime
+  cloudflare-api.runtime
+  jsont
+  jsont.bytesrw))

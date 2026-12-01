@@ -1,0 +1,614 @@
+(* Google Discovery documents rewritten into the OpenAPI 3.0 form the
+   generator (cloudflare_gen's Normalise and Emit) reads, as Openapi31 does
+   for OpenAPI 3.1. What OpenAPI cannot say travels in x-google-*
+   extensions, read by Profile_google.
+
+   - Schemas are renamed without their package prefix
+     (GoogleCloudAiplatformV1Endpoint: Endpoint; see [names]), and the
+     enums and objects defined inline in them become schemas of their own
+     (Bucket.lifecycle: BucketLifecycle), so that every type's name is a
+     function of the document alone. They are generated once per API
+     (module Types), shared by the resources.
+   - Each resource (nested: projects.topics) is a group, generated from
+     path tables of its own: methods of different resources often share a
+     request line (GET v1/{+resource}:getIamPolicy), and so do some methods
+     of one resource (GET v1/{+name} for locations.get and
+     locations.getConfig), which one OpenAPI paths object cannot hold.
+     The enums of a resource's parameters are schemas local to it.
+   - Paths are absolute from the root URL (servicePath prepended), which
+     operations carry as their base URL ([servers]).
+   - [{+name}] (reserved expansion) becomes [{name}] with
+     [allowReserved: true].
+   - [$ref: "Name"] becomes [#/components/schemas/Name]; [type: any] an
+     untyped schema; [repeated] parameters arrays; [minimum]/[maximum]
+     (strings in Discovery) numbers; [enumDescriptions] and
+     [enumDeprecated] [x-enum-descriptions] and [x-enum-deprecated].
+   - [request]/[response] become JSON bodies; a method without response,
+     or answering the empty message (google.protobuf.Empty), answers 204.
+   - The global parameters (alt, fields, key, quotaUser...) are left out:
+     they are client settings.
+   - Media variants (uploads, [alt=media] downloads) are not generated:
+     they are reported as skipped. *)
+
+type json = Yojson.Safe.t
+
+let member k (j : json) =
+  match j with `Assoc l -> List.assoc_opt k l | _ -> None
+
+let str k j = match member k j with Some (`String s) -> Some s | _ -> None
+let assoc k j = match member k j with Some (`Assoc l) -> l | _ -> []
+
+type skipped = {
+  group : string;
+  name : string;
+  meth : string;
+  path : string;
+  reason : string;
+  variant : bool;  (** a media variant of a method that is generated *)
+}
+
+(* Where a paginated method's items and page token are. *)
+type pages =
+  | Pages of { items : string; token : [ `Query | `Body ] }
+  | Unresolved of string  (** why the rule does not apply *)
+
+type group = {
+  group : string;  (** projects.topics *)
+  methods : string list;  (** in order, as in the document *)
+  tables : (string * (string * json) list) list list;
+      (** OpenAPI paths objects, no request line twice in one *)
+  locals : (string * json) list;  (** the schemas of its parameters' enums *)
+}
+
+type t = {
+  name : string;  (** storage *)
+  version : string;  (** v1 *)
+  title : string;
+  description : string;
+  revision : string;
+  root_url : string;
+  schemas : (string * json) list;
+      (** OpenAPI schemas, shared by the groups, by their new names *)
+  renamed : (string * string) list;  (** Discovery name, new name *)
+  groups : group list;
+  skipped : skipped list;
+      (** methods, or media variants of methods, not generated *)
+  pages : (string * pages) list;  (** by method id, paginated methods only *)
+}
+
+let number s =
+  match int_of_string_opt s with
+  | Some i -> Some (`Int i)
+  | None -> Option.map (fun f -> `Float f) (float_of_string_opt s)
+
+let ref_prefix = "#/components/schemas/"
+
+(* ---------------------------------------------------------------------- *)
+(* Names *)
+
+(* Words of a name: GoogleCloudAiplatformV1beta1HTTPRule: Google, Cloud,
+   Aiplatform, V1beta1, HTTP, Rule. *)
+let words s =
+  let n = String.length s in
+  let is_up c = c >= 'A' && c <= 'Z' and is_low c = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') in
+  let acc = ref [] and start = ref 0 in
+  for i = 1 to n do
+    let cut =
+      i = n
+      || is_up s.[i] && (is_low s.[i - 1] || (i + 1 < n && is_up s.[i - 1] && is_low s.[i + 1]))
+      || (not (is_up s.[i] || is_low s.[i]))
+      || not (is_up s.[i - 1] || is_low s.[i - 1])
+    in
+    if cut then (
+      let w = String.sub s !start (i - !start) in
+      if String.exists (fun c -> is_up c || is_low c) w then acc := w :: !acc;
+      start := i)
+  done;
+  List.rev !acc
+
+(* V1, V1beta1, V1p2beta1, V23 *)
+let is_version w =
+  String.length w >= 2 && w.[0] = 'V'
+  && w.[1] >= '0' && w.[1] <= '9'
+  && String.for_all (fun c -> (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')) (String.sub w 1 (String.length w - 1))
+
+(* Proto packages without a version. *)
+let well_known =
+  [ "GoogleCloudLocation"; "GoogleLongrunning"; "GoogleProtobuf"; "GoogleGeoType"; "GoogleType"; "GoogleRpc"; "GoogleApi" ]
+
+let is_upper c = c >= 'A' && c <= 'Z'
+let drop_underscores = String.concat "" (* of a split *)
+
+(* A schema name split into its package prefix and its name proper:
+   GoogleCloudAiplatformV1Endpoint: GoogleCloudAiplatformV1, Endpoint;
+   GoogleCloudMlV1__Job, GoogleCloudMlV1_Measurement_Metric (a nested
+   message): GoogleCloudMlV1, MeasurementMetric; GoogleRpcStatus: GoogleRpc,
+   Status. A name without a package keeps its prefix empty. *)
+let split_name n =
+  let rest r =
+    let r = drop_underscores (String.split_on_char '_' r) in
+    if r <> "" && is_upper r.[0] then Some r else None
+  in
+  let at_version p =
+    match List.rev (words p) with
+    | w :: _ :: _ when is_version w -> true
+    | _ -> false
+  in
+  let by_underscore =
+    match String.index_opt n '_' with
+    | Some i when i > 0 ->
+        let p = String.sub n 0 i in
+        let r = String.sub n (i + 1) (String.length n - i - 1) in
+        let double = String.length r > 0 && r.[0] = '_' in
+        if double || at_version p then Option.map (fun r -> (p, r)) (rest r) else None
+    | _ -> None
+  in
+  match by_underscore with
+  | Some x -> x
+  | None -> (
+      let ws = words n in
+      let rec find i acc = function
+        | w :: (_ :: _ as more) when i >= 1 && is_version w ->
+            let p = String.concat "" (List.rev (w :: acc)) in
+            if String.length p < String.length n && String.sub n 0 (String.length p) = p then Some (p, more) else None
+        | w :: more when i < 8 -> find (i + 1) (w :: acc) more
+        | _ -> None
+      in
+      let versioned =
+        match ws with
+        | ("Google" | "Apps") :: _ -> (
+            match find 0 [] ws with
+            | Some (p, _) -> Option.map (fun r -> (p, r)) (rest (String.sub n (String.length p) (String.length n - String.length p)))
+            | None -> None)
+        | _ -> None
+      in
+      match versioned with
+      | Some x -> x
+      | None -> (
+          match
+            List.find_opt
+              (fun k ->
+                String.length n > String.length k
+                && String.sub n 0 (String.length k) = k
+                && is_upper n.[String.length k])
+              well_known
+          with
+          | Some k -> (k, String.sub n (String.length k) (String.length n - String.length k))
+          | None -> ("", drop_underscores (String.split_on_char '_' n))))
+
+let module_name = Cloudflare_gen.Normalise.module_name
+
+(* Modules the generated code refers to by name, which a schema's module
+   must not hide. *)
+let reserved = [ "Gcloud_runtime"; "Lazy" ]
+
+(* Camel case of a member or parameter name: max_results, maxResults:
+   MaxResults. *)
+let camel s =
+  String.concat ""
+    (List.map String.capitalize_ascii
+       (String.split_on_char '_'
+          (String.map (fun c -> if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') then c else '_') s)))
+
+(* New names for the schemas of a document, distinct as modules. A name
+   proper that several schemas share goes, in order, to the one without a
+   prefix, the one with the document's most common prefix, then the others
+   in alphabetical order; the others keep what their prefix does not share
+   with the first one's (PolicyIamV1), or get a number. *)
+let names (schemas : string list) =
+  let split = List.map (fun n -> (n, split_name n)) schemas in
+  let counts = Hashtbl.create 16 in
+  List.iter
+    (fun (_, (p, _)) -> if p <> "" then Hashtbl.replace counts p (1 + Option.value ~default:0 (Hashtbl.find_opt counts p)))
+    split;
+  let own = Hashtbl.fold (fun p c best -> match best with Some (_, c') when c' >= c -> best | _ -> Some (p, c)) counts None in
+  let own = Option.map fst own in
+  let rank (n, (p, _)) = ((if p = "" then 0 else if Some p = own then 1 else 2), n) in
+  let by_module = Hashtbl.create 64 in
+  List.iter
+    (fun ((_, (_, r)) as x) ->
+      let m = module_name r in
+      Hashtbl.replace by_module m (x :: Option.value ~default:[] (Hashtbl.find_opt by_module m)))
+    split;
+  let taken = Hashtbl.create 64 in
+  List.iter (fun m -> Hashtbl.replace taken m ()) reserved;
+  let result = Hashtbl.create 64 in
+  let rec fresh base i =
+    let n = if i = 1 then base else base ^ string_of_int i in
+    if Hashtbl.mem taken (module_name n) then fresh base (i + 1) else n
+  in
+  let assign n r =
+    let r = fresh r 1 in
+    Hashtbl.replace taken (module_name r) ();
+    Hashtbl.replace result n r
+  in
+  (* Winners first, so that a loser's new name never takes a winner's. *)
+  let groups =
+    List.map (fun (_, l) -> List.sort (fun a b -> compare (rank a) (rank b)) l)
+      (List.sort compare (Hashtbl.fold (fun m l acc -> (m, l) :: acc) by_module []))
+  in
+  List.iter (function (n, (_, r)) :: _ -> assign n r | [] -> ()) groups;
+  List.iter
+    (function
+      | [] -> ()
+      | (_, (wp, _)) :: losers ->
+          List.iter
+            (fun (n, (p, r)) ->
+              let rec drop a b = match (a, b) with x :: a', y :: b' when x = y -> drop a' b' | _, b -> b in
+              assign n (r ^ String.concat "" (drop (words wp) (words p))))
+            losers)
+    groups;
+  (List.map (fun n -> (n, Hashtbl.find result n)) schemas, (fun m -> Hashtbl.mem taken m), fun m -> Hashtbl.replace taken m ())
+
+(* ---------------------------------------------------------------------- *)
+(* Schemas *)
+
+let is_enum s =
+  match member "enum" s with Some (`List (_ :: _ :: _)) -> str "type" s = Some "string" | _ -> false
+
+let is_object s = member "properties" s <> None
+
+(* The schemas defined inline in a schema ([owner]), as schemas of their
+   own: enums and objects, named after where they are (BucketLifecycle,
+   BucketLifecycleRuleItem, BucketCorsItem, MapValue). [add base body] adds
+   one and returns its name. *)
+let rec lift ~add owner (s : json) : json =
+  match s with
+  | `Assoc kv ->
+      `Assoc
+        (List.map
+           (fun (k, v) ->
+             match (k, v) with
+             | "properties", `Assoc ps -> (k, `Assoc (List.map (fun (p, ps) -> (p, sub ~add (owner ^ camel p) ps)) ps))
+             | "items", (`Assoc _ as i) -> (k, sub ~add (owner ^ "Item") i)
+             | "additionalProperties", (`Assoc _ as a) -> (k, sub ~add (owner ^ "Value") a)
+             | _ -> (k, v))
+           kv)
+  | j -> j
+
+and sub ~add base (s : json) : json =
+  if is_enum s || is_object s then
+    let body = lift ~add base (match s with `Assoc kv -> `Assoc (List.remove_assoc "default" kv) | j -> j) in
+    let name = add base body in
+    (* The member keeps its description (and what else documents it). *)
+    `Assoc
+      (("$ref", `String name)
+      :: List.filter (fun (k, _) -> List.mem k [ "description"; "readOnly"; "deprecated"; "annotations"; "default" ]) (match s with `Assoc kv -> kv | _ -> []))
+  else lift ~add base s
+
+(* Markdown appended to a description: Default: [x]. Pattern: [^...$]. *)
+let with_notes ?(deprecated = false) (s : json) =
+  let code v = "`" ^ String.map (fun c -> if c = '`' then '\'' else c) v ^ "`" in
+  let notes =
+    (match member "default" s with Some (`String d) -> [ "Default: " ^ code d ^ "." ] | _ -> [])
+    @ (match str "pattern" s with Some p -> [ "Pattern: " ^ code p ^ "." ] | None -> [])
+    @ match member "deprecated" s with Some (`Bool true) when deprecated -> [ "Deprecated." ] | _ -> []
+  in
+  match (notes, str "description" s) with
+  | [], _ -> None
+  | _, Some d -> Some (`String (String.trim d ^ " " ^ String.concat " " notes))
+  | _, None -> Some (`String (String.concat " " notes))
+
+(* A Discovery schema (or the schema part of a parameter) as an OpenAPI
+   one. Keys OpenAPI has no use for keep their value as x-google-KEY. *)
+let rec schema ~rename (s : json) : json =
+  match s with
+  | `Assoc kv ->
+      let kv = match with_notes s with Some d -> List.remove_assoc "description" kv @ [ ("description", d) ] | None -> kv in
+      `Assoc
+        (List.concat_map
+           (fun (k, v) ->
+             match (k, v) with
+             | "$ref", `String r -> [ (k, `String (ref_prefix ^ rename r)) ]
+             | "type", `String "any" -> []
+             | "id", _ -> []
+             | "properties", `Assoc ps -> [ (k, `Assoc (List.map (fun (n, p) -> (n, schema ~rename p)) ps)) ]
+             | ("items" | "additionalProperties"), _ -> [ (k, schema ~rename v) ]
+             | ("minimum" | "maximum"), `String n -> (
+                 match number n with Some x -> [ (k, x) ] | None -> [ ("x-google-" ^ k, v) ])
+             | "annotations", _ -> (
+                 match member "required" v with Some r -> [ ("x-google-required-for", r) ] | None -> [])
+             | "enumDescriptions", _ -> [ ("x-enum-descriptions", v) ]
+             | "enumDeprecated", _ -> [ ("x-enum-deprecated", v) ]
+             | ("type" | "format" | "description" | "enum" | "default" | "readOnly" | "pattern" | "deprecated"), _ ->
+                 [ (k, v) ]
+             | k, v -> [ ("x-google-" ^ k, v) ])
+           kv)
+  | j -> j
+
+(* An empty message (google.protobuf.Empty), which methods answer as
+   [unit]. *)
+let is_empty (s : json) = assoc "properties" s = [] && member "additionalProperties" s = None
+
+(* ---------------------------------------------------------------------- *)
+(* Methods *)
+
+(* A path template relative to the service path, as an absolute OpenAPI
+   path, and the names of its reserved-expansion parameters. *)
+let path ~service_path p =
+  let p = if String.length p > 0 && p.[0] = '/' then p else "/" ^ service_path ^ p in
+  let reserved = ref [] in
+  let p =
+    Str.global_substitute (Str.regexp "{\\+\\([^}]*\\)}")
+      (fun s ->
+        let n = Str.matched_group 1 s in
+        reserved := n :: !reserved;
+        "{" ^ n ^ "}")
+      p
+  in
+  (p, !reserved)
+
+let parameter ~rename ~reserved ~local (name, p) =
+  let base = match p with `Assoc kv -> kv | _ -> [] in
+  let loc = Option.value ~default:"query" (str "location" p) in
+  let s =
+    match local with
+    | Some l -> `Assoc [ ("$ref", `String (ref_prefix ^ l)) ]
+    | None ->
+        schema ~rename
+          (`Assoc (List.filter (fun (k, _) -> not (List.mem k [ "location"; "required"; "repeated"; "description" ])) base))
+  in
+  let s = if member "repeated" p = Some (`Bool true) then `Assoc [ ("type", `String "array"); ("items", s) ] else s in
+  `Assoc
+    ([ ("name", `String name); ("in", `String loc) ]
+    @ (if loc = "path" || member "required" p = Some (`Bool true) then [ ("required", `Bool true) ] else [])
+    @ (match with_notes ~deprecated:true p with
+      | Some d -> [ ("description", d) ]
+      | None -> ( match member "description" p with Some d -> [ ("description", d) ] | None -> []))
+    @ [ ("schema", s) ]
+    @ if List.mem name reserved then [ ("allowReserved", `Bool true) ] else [])
+
+let methods = [ "GET"; "POST"; "PUT"; "PATCH"; "DELETE" ]
+
+(* The member of a list response holding its items: the only array, or of
+   two, the one that is not [unreachable] (the locations that could not be
+   reached); and where the page token goes. *)
+let pages ~schema_of (m : json) =
+  let params = assoc "parameters" m in
+  let body = Option.bind (Option.bind (member "request" m) (str "$ref")) schema_of in
+  let response = Option.bind (Option.bind (member "response" m) (str "$ref")) schema_of in
+  let in_query = List.mem_assoc "pageToken" params in
+  let in_body = match body with Some b -> List.mem_assoc "pageToken" (assoc "properties" b) | None -> false in
+  let next = match response with Some r -> List.mem_assoc "nextPageToken" (assoc "properties" r) | None -> false in
+  if not (in_query || in_body || next) then None
+  else
+    let arrays =
+      match response with
+      | Some r -> List.filter_map (fun (k, p) -> if str "type" p = Some "array" then Some k else None) (assoc "properties" r)
+      | None -> []
+    in
+    let token = if in_query then Some `Query else if in_body then Some `Body else None in
+    Some
+      (match (token, next, arrays) with
+      | None, _, _ -> Unresolved "no pageToken parameter or request member"
+      | _, false, _ -> Unresolved "no nextPageToken in the response"
+      | Some token, true, [ items ] -> Pages { items; token }
+      | Some token, true, [ a; b ] when a = "unreachable" || b = "unreachable" ->
+          Pages { items = (if a = "unreachable" then b else a); token }
+      | _, true, [] -> Unresolved "no array in the response"
+      | _, true, l -> Unresolved ("arrays: " ^ String.concat ", " l))
+
+let convert ?(pages_overrides = []) (doc : json) : t =
+  let get k = Option.value ~default:"" (str k doc) in
+  let name = get "name" and version = get "version" in
+  let service_path = get "servicePath" and root_url = get "rootUrl" in
+  let originals = assoc "schemas" doc in
+  let renamed, is_taken, take = names (List.map fst originals) in
+  let rename n = match List.assoc_opt n renamed with Some r -> r | None -> n in
+  (* Schemas, then the ones they define inline, in order. *)
+  let lifted = ref [] in
+  let add base body =
+    let rec fresh i =
+      let n = if i = 1 then base else base ^ string_of_int i in
+      if is_taken (module_name n) then fresh (i + 1) else n
+    in
+    let n = fresh 1 in
+    take (module_name n);
+    lifted := (n, body) :: !lifted;
+    n
+  in
+  let schemas =
+    List.map
+      (fun (n, s) ->
+        let r = rename n in
+        (r, lift ~add r s))
+      originals
+  in
+  let schemas = schemas @ List.rev !lifted in
+  let schema_of r = List.assoc_opt (rename r) schemas in
+  let empty r = match schema_of r with Some s -> module_name (rename r) = "Empty" && is_empty s | None -> false in
+  let skipped = ref [] and all_pages = ref [] in
+  let groups = ref [] in
+  let rec resource prefix r =
+    let ms = assoc "methods" r in
+    if ms <> [] then groups := group prefix ms :: !groups;
+    List.iter (fun (rname, r) -> resource (prefix @ [ rname ]) r) (assoc "resources" r)
+  and group prefix ms =
+    let group = match prefix with [] -> name | l -> String.concat "." l in
+    (* The enums of the parameters: Projection if all the methods having a
+       [projection] parameter agree on its values, else ListProjection. *)
+    let enums =
+      List.concat_map
+        (fun (mname, m) ->
+          List.filter_map
+            (fun (p, ps) -> if is_enum ps then Some (p, mname, ps) else None)
+            (assoc "parameters" m))
+        ms
+    in
+    let local_taken = ref ("Types" :: reserved) in
+    let locals = ref [] and memo = Hashtbl.create 8 in
+    let local_name p mname ps =
+      let values = member "enum" ps in
+      let shared = List.for_all (fun (p', _, ps') -> p' <> p || member "enum" ps' = values) enums in
+      let base = if shared then camel p else camel mname ^ camel p in
+      match Hashtbl.find_opt memo base with
+      | Some n -> n
+      | None ->
+          let rec fresh i =
+            let n = if i = 1 then base else base ^ string_of_int i in
+            if List.mem (module_name n) !local_taken then fresh (i + 1) else n
+          in
+          let n = fresh 1 in
+          local_taken := module_name n :: !local_taken;
+          let body =
+            `Assoc
+              (List.filter (fun (k, _) -> List.mem k [ "type"; "enum"; "enumDescriptions"; "enumDeprecated"; "description" ])
+                 (match ps with `Assoc kv -> kv | _ -> []))
+          in
+          locals := (n, schema ~rename body) :: !locals;
+          Hashtbl.add memo base n;
+          n
+    in
+    let tables = ref [] in
+    let add_op p meth op =
+      let rec go = function
+        | [] -> [ [ (p, [ (meth, op) ]) ] ]
+        | t :: rest -> (
+            match List.assoc_opt p t with
+            | Some ops when List.mem_assoc meth ops -> t :: go rest
+            | Some ops -> List.map (fun (p', o) -> if p' = p then (p', ops @ [ (meth, op) ]) else (p', o)) t :: rest
+            | None -> (t @ [ (p, [ (meth, op) ]) ]) :: rest)
+      in
+      tables := go !tables
+    in
+    let methods_here = ref [] in
+    List.iter
+      (fun (mname, m) ->
+        let http = Option.value ~default:"" (str "httpMethod" m) in
+        let raw_path = Option.value ~default:"" (str "path" m) in
+        let id = Option.value ~default:mname (str "id" m) in
+        let skip ?(name = mname) ?(path = fst (path ~service_path raw_path)) ?(variant = false) reason =
+          skipped := { group; name; meth = http; path; reason; variant } :: !skipped
+        in
+        if not (List.mem http methods) then skip ("HTTP method " ^ http)
+        else
+          let p, reserved = path ~service_path raw_path in
+          let params = assoc "parameters" m in
+          (* Positional order first (parameterOrder), then the others. *)
+          let order =
+            match member "parameterOrder" m with
+            | Some (`List l) -> List.filter_map (function `String s -> Some s | _ -> None) l
+            | _ -> []
+          in
+          let params =
+            List.filter_map (fun n -> Option.map (fun p -> (n, p)) (List.assoc_opt n params)) order
+            @ List.filter (fun (n, _) -> not (List.mem n order)) params
+          in
+          let ext k = match member k m with Some v -> [ ("x-google-" ^ k, v) ] | None -> [] in
+          let page =
+            match List.assoc_opt id pages_overrides with
+            | Some items -> (
+                match pages ~schema_of m with
+                | Some (Pages { token; _ }) -> Some (Pages { items; token })
+                | Some (Unresolved _) | None ->
+                    Some (Pages { items; token = (if List.mem_assoc "pageToken" params then `Query else `Body) }))
+            | None -> pages ~schema_of m
+          in
+          Option.iter (fun pg -> all_pages := (id, pg) :: !all_pages) page;
+          let response =
+            match Option.bind (member "response" m) (str "$ref") with
+            | Some r when empty r -> None
+            | _ -> member "response" m
+          in
+          let op =
+            `Assoc
+              ([
+                 ("operationId", `String id);
+                 ("x-google-resource", `String group);
+                 ("x-google-method", `String mname);
+               ]
+              @ (match member "description" m with Some d -> [ ("description", d) ] | None -> [])
+              @ (match member "deprecated" m with Some d -> [ ("deprecated", d) ] | None -> [])
+              @ [
+                  ( "parameters",
+                    `List
+                      (List.map
+                         (fun ((pn, ps) as x) ->
+                           let local = if is_enum ps then Some (local_name pn mname ps) else None in
+                           parameter ~rename ~reserved ~local x)
+                         params) );
+                ]
+              @ (match member "request" m with
+                | Some r ->
+                    [
+                      ( "requestBody",
+                        `Assoc
+                          [
+                            ("required", `Bool true);
+                            ("content", `Assoc [ ("application/json", `Assoc [ ("schema", schema ~rename r) ]) ]);
+                          ] );
+                    ]
+                | None -> [])
+              @ [
+                  ( "responses",
+                    match response with
+                    | Some r ->
+                        `Assoc
+                          [
+                            ( "200",
+                              `Assoc
+                                [
+                                  ("description", `String "OK");
+                                  ("content", `Assoc [ ("application/json", `Assoc [ ("schema", schema ~rename r) ]) ]);
+                                ] );
+                          ]
+                    | None -> `Assoc [ ("204", `Assoc [ ("description", `String "No content") ]) ] );
+                ]
+              @ ext "scopes" @ ext "flatPath" @ ext "mediaUpload" @ ext "supportsMediaDownload"
+              @
+              match page with
+              | Some (Pages { items; token }) ->
+                  [
+                    ( "x-google-pages",
+                      `Assoc
+                        [
+                          ("items", `String items);
+                          ("token", `String (match token with `Query -> "query" | `Body -> "body"));
+                        ] );
+                  ]
+              | _ -> [])
+          in
+          add_op p (String.lowercase_ascii http) op;
+          methods_here := mname :: !methods_here;
+          (match member "mediaUpload" m with
+          | Some u ->
+              let protocols = assoc "protocols" u in
+              let path = Option.bind (List.assoc_opt "simple" protocols) (str "path") in
+              let protocols = List.map fst protocols in
+              skip ~variant:true ~name:(mname ^ " (media upload)") ?path
+                (Printf.sprintf "media upload (%s) not generated; the metadata-only request is"
+                   (String.concat ", " protocols))
+          | None -> ());
+          if member "supportsMediaDownload" m = Some (`Bool true) then
+            skip ~variant:true ~name:(mname ^ " (media download)")
+              "media download (alt=media) not generated; the metadata request is")
+      ms;
+    { group; methods = List.rev !methods_here; tables = !tables; locals = List.rev !locals }
+  in
+  resource [] doc;
+  {
+    name;
+    version;
+    title = get "title";
+    description = get "description";
+    revision = get "revision";
+    root_url;
+    schemas = List.map (fun (n, s) -> (n, schema ~rename s)) schemas;
+    renamed = List.filter (fun (n, r) -> n <> r) renamed;
+    groups = List.rev !groups;
+    skipped = List.rev !skipped;
+    pages = List.rev !all_pages;
+  }
+
+(* The OpenAPI document of a path table of a group (or, without [group],
+   of the shared schemas only). *)
+let spec ?group ?(paths = []) (d : t) =
+  let locals = match group with Some g -> g.locals | None -> [] in
+  `Assoc
+    [
+      ("openapi", `String "3.0.3");
+      ("info", `Assoc [ ("title", `String d.title); ("version", `String d.version) ]);
+      ("servers", `List [ `Assoc [ ("url", `String d.root_url) ] ]);
+      ("paths", `Assoc (List.map (fun (p, ops) -> (p, `Assoc ops)) paths));
+      ("components", `Assoc [ ("schemas", `Assoc (d.schemas @ locals)) ]);
+    ]

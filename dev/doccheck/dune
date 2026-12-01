@@ -1,0 +1,7 @@
+; Throwaway check (as the Cloudflare project's dev/doccheck): every
+; description of Discovery documents, converted, must go through odoc
+; without warnings. See doccheck.sh.
+
+(executable
+ (name doccheck)
+ (libraries cloudflare-gen.lib yojson))

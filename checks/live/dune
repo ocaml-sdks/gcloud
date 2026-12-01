@@ -1,0 +1,26 @@
+; Live checks, anonymous (no credentials needed): the Discovery API and a
+; public bucket, with the Lwt runner (curl backend) and the Eio runner.
+
+(executable
+ (name live_lwt)
+ (modules live_lwt)
+ (libraries
+  gcloud.runtime
+  gcloud.lwt
+  gcloud-api.discovery.v1
+  gcloud-api.storage.v1
+  gcloud-api.pubsub.v1
+  cloudflare-api-lwt-curl
+  lwt
+  lwt.unix))
+
+(executable
+ (name live_eio)
+ (modules live_eio)
+ (libraries
+  gcloud.runtime
+  gcloud.eio
+  gcloud-api.discovery.v1
+  gcloud-api.storage.v1
+  eio
+  eio_main))

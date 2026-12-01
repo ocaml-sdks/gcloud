@@ -1,0 +1,12 @@
+; RS256 for service-account keys (gcloud_auth's Jwt.signer), apart so that
+; programs without keys do not link RSA, X.509 and an RNG.
+
+(library
+ (name gcloud_auth_service_account)
+ (public_name gcloud.auth-service-account)
+ (libraries
+  gcloud.auth
+  mirage-crypto-pk
+  mirage-crypto-rng
+  mirage-crypto-rng.unix
+  x509))

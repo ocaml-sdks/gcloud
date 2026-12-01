@@ -1,0 +1,14 @@
+; Which application default credentials this machine has: the source, and
+; with credentials, the token's expiry and the project (never the token).
+
+(executable
+ (name auth_check)
+ (libraries
+  gcloud.runtime
+  gcloud.auth
+  gcloud.auth-service-account
+  gcloud.lwt
+  cloudflare-api-lwt-curl
+  lwt
+  lwt.unix
+  unix))

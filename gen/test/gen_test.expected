@@ -1,0 +1,29 @@
+== generator report
+  not generated files.insert (media upload) (POST /upload/b/{bucket}/f): media upload (simple) not generated; the metadata-only request is
+  not generated files.copy (POST /b/{bucket}/f): same request line as another method of files
+  not generated files.get (media download) (GET /b/{bucket}/f/{file}): media download (alt=media) not generated; the metadata request is
+  not generated files.watch (HEAD /b/{bucket}/f): HTTP method HEAD
+example:v1: 4 resources, 9 methods generated, 2 skipped, 2 media variants not generated
+== requests
+GET https://example.googleapis.com/v1/projects/p%201/items/a/b
+GET http://localhost:8085/v1/projects/p/items/i
+GET https://example.googleapis.com/v1/projects/p/items?pageSize=2&minSize=9007199254740993&tags=a&tags=b&view=FULL&key=k%26y
+POST https://example.googleapis.com/v1/projects/p/items?itemId=i
+  Authorization: Bearer tok
+  Content-Type: application/json
+  {"name":"n","labels":{"k":"v"}}
+DELETE https://example.googleapis.com/v1/projects/p/items/i
+POST https://example.googleapis.com/v1/projects/p/items/i:getIamPolicy
+  Content-Type: application/json
+  {}
+POST https://example.googleapis.com/v1/projects/p/others/o:getIamPolicy
+  Content-Type: application/json
+  {}
+GET https://example.googleapis.com/v1/projects/p/items/i/notes
+POST https://example.googleapis.com/b/b%2Fc/f?name=x
+  Content-Type: application/json
+  {"name":"x"}
+GET https://example.googleapis.com/b/b/f/d%2Fe
+== decode, encode
+size: 9007199254740993, state: ARCHIVED, parent's state: ACTIVE
+{"name":"projects/p/items/i","size":"9007199254740993","count":3,"ratio":0.5,"createTime":"2026-12-01T00:00:00Z","labels":{"env":"prod"},"payload":{"any":[1,"x",null]},"tags":["a"],"parent":{"name":"projects/p/items/h","state":"ACTIVE"},"children":[{"name":"c"}],"state":"ARCHIVED","owner":{"email":"e@example.com"}}

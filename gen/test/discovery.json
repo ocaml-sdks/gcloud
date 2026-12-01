@@ -1,0 +1,865 @@
+{
+  "kind": "discovery#restDescription",
+  "discoveryVersion": "v1",
+  "id": "example:v1",
+  "name": "example",
+  "version": "v1",
+  "revision": "20261201",
+  "title": "Example API",
+  "description": "A synthetic API for the generator test.",
+  "rootUrl": "https://example.googleapis.com/",
+  "servicePath": "",
+  "batchPath": "batch",
+  "parameters": {
+    "key": {
+      "type": "string",
+      "location": "query",
+      "description": "API key."
+    },
+    "fields": {
+      "type": "string",
+      "location": "query",
+      "description": "Selector."
+    }
+  },
+  "schemas": {
+    "Item": {
+      "id": "Item",
+      "type": "object",
+      "description": "An item.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Resource name: `projects/{project}/items/{item}`."
+        },
+        "size": {
+          "type": "string",
+          "format": "int64",
+          "description": "Size in bytes."
+        },
+        "count": {
+          "type": "integer",
+          "format": "int32",
+          "minimum": "0",
+          "maximum": "100"
+        },
+        "ratio": {
+          "type": "number",
+          "format": "double"
+        },
+        "createTime": {
+          "type": "string",
+          "format": "google-datetime",
+          "readOnly": true
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "payload": {
+          "type": "any",
+          "description": "Anything."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "parent": {
+          "$ref": "Item",
+          "description": "The item it derives from."
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "Item"
+          }
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "STATE_UNSPECIFIED",
+            "ACTIVE",
+            "DELETED"
+          ],
+          "enumDescriptions": [
+            "Unspecified.",
+            "Active.",
+            "Deleted."
+          ]
+        },
+        "owner": {
+          "type": "object",
+          "description": "Who owns it.",
+          "properties": {
+            "email": {
+              "type": "string"
+            },
+            "entity": {
+              "type": "string",
+              "annotations": {
+                "required": [
+                  "example.projects.items.create"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "ListItemsResponse": {
+      "id": "ListItemsResponse",
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "Item"
+          }
+        },
+        "nextPageToken": {
+          "type": "string"
+        }
+      }
+    },
+    "Policy": {
+      "id": "Policy",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "etag": {
+          "type": "string",
+          "format": "byte"
+        }
+      }
+    },
+    "GetIamPolicyRequest": {
+      "id": "GetIamPolicyRequest",
+      "type": "object",
+      "properties": {
+        "requestedPolicyVersion": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "File": {
+      "id": "File",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "contentType": {
+          "type": "string"
+        }
+      }
+    },
+    "GoogleCloudExampleV1Widget": {
+      "id": "GoogleCloudExampleV1Widget",
+      "type": "object",
+      "description": "A widget, of the API's own package.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name.",
+          "pattern": "^[a-z]+$"
+        },
+        "serial": {
+          "type": "string",
+          "format": "uint64",
+          "description": "Above `Int64.max_int` for some."
+        },
+        "blob": {
+          "type": "string",
+          "format": "byte",
+          "description": "Some bytes."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "KIND_UNSPECIFIED",
+            "ROUND",
+            "SQUARE"
+          ],
+          "enumDescriptions": [
+            "Unspecified.",
+            "Round, see [shapes][1].",
+            "Square. Use `ROUND`."
+          ],
+          "enumDeprecated": [
+            false,
+            false,
+            true
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "default": "AUTO",
+          "description": "The mode."
+        },
+        "legacy": {
+          "type": "string",
+          "deprecated": true,
+          "description": "Not used."
+        },
+        "thing": {
+          "$ref": "GoogleCloudExampleV1_Nested_Thing"
+        },
+        "spec": {
+          "type": "object",
+          "description": "Nested inline object.",
+          "properties": {
+            "level": {
+              "type": "string",
+              "enum": [
+                "LOW",
+                "HIGH"
+              ],
+              "enumDescriptions": [
+                "Low.",
+                "High."
+              ]
+            }
+          }
+        }
+      }
+    },
+    "GoogleCloudExampleV1beta1Widget": {
+      "id": "GoogleCloudExampleV1beta1Widget",
+      "type": "object",
+      "description": "The same name, in another version's package.",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "GoogleCloudExampleV1_Nested_Thing": {
+      "id": "GoogleCloudExampleV1_Nested_Thing",
+      "type": "object",
+      "description": "A nested message (Nested.Thing).",
+      "properties": {
+        "other": {
+          "$ref": "GoogleCloudExampleV1beta1Widget"
+        }
+      }
+    },
+    "GoogleIamV1Policy": {
+      "id": "GoogleIamV1Policy",
+      "type": "object",
+      "description": "The IAM policy, named like Policy.",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "GoogleProtobufEmpty": {
+      "id": "GoogleProtobufEmpty",
+      "type": "object",
+      "description": "A generic empty message.",
+      "properties": {}
+    },
+    "ListWidgetsResponse": {
+      "id": "ListWidgetsResponse",
+      "type": "object",
+      "properties": {
+        "widgets": {
+          "type": "array",
+          "items": {
+            "$ref": "GoogleCloudExampleV1Widget"
+          }
+        },
+        "unreachable": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "nextPageToken": {
+          "type": "string"
+        }
+      }
+    },
+    "SearchWidgetsRequest": {
+      "id": "SearchWidgetsRequest",
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "pageToken": {
+          "type": "string"
+        }
+      }
+    },
+    "SearchWidgetsResponse": {
+      "id": "SearchWidgetsResponse",
+      "type": "object",
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "GoogleCloudExampleV1Widget"
+          }
+        },
+        "nextPageToken": {
+          "type": "string"
+        }
+      }
+    },
+    "ListPairsResponse": {
+      "id": "ListPairsResponse",
+      "type": "object",
+      "properties": {
+        "lefts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rights": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "nextPageToken": {
+          "type": "string"
+        }
+      }
+    },
+    "ListOddResponse": {
+      "id": "ListOddResponse",
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "b": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "nextPageToken": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "resources": {
+    "projects": {
+      "resources": {
+        "items": {
+          "methods": {
+            "get": {
+              "id": "example.projects.items.get",
+              "path": "v1/{+name}",
+              "flatPath": "v1/projects/{projectsId}/items/{itemsId}",
+              "httpMethod": "GET",
+              "description": "Gets an item.",
+              "parameters": {
+                "name": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true,
+                  "pattern": "^projects/[^/]+/items/[^/]+$",
+                  "description": "The item's name."
+                },
+                "view": {
+                  "type": "string",
+                  "location": "query",
+                  "enum": [
+                    "BASIC",
+                    "FULL",
+                    "RAW"
+                  ],
+                  "enumDescriptions": [
+                    "Basic.",
+                    "Full.",
+                    "Raw."
+                  ]
+                },
+                "projection": {
+                  "type": "string",
+                  "location": "query",
+                  "enum": [
+                    "NO_ACL",
+                    "ACL"
+                  ],
+                  "enumDescriptions": [
+                    "No ACL.",
+                    "ACL."
+                  ]
+                }
+              },
+              "parameterOrder": [
+                "name"
+              ],
+              "response": {
+                "$ref": "Item"
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            "list": {
+              "id": "example.projects.items.list",
+              "path": "v1/{+parent}/items",
+              "httpMethod": "GET",
+              "description": "Lists items.",
+              "parameters": {
+                "pageToken": {
+                  "type": "string",
+                  "location": "query"
+                },
+                "parent": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                },
+                "pageSize": {
+                  "type": "integer",
+                  "format": "int32",
+                  "location": "query"
+                },
+                "minSize": {
+                  "type": "string",
+                  "format": "int64",
+                  "location": "query"
+                },
+                "tags": {
+                  "type": "string",
+                  "location": "query",
+                  "repeated": true
+                },
+                "view": {
+                  "type": "string",
+                  "location": "query",
+                  "enum": [
+                    "BASIC",
+                    "FULL"
+                  ],
+                  "enumDescriptions": [
+                    "Basic.",
+                    "Full."
+                  ]
+                },
+                "projection": {
+                  "type": "string",
+                  "location": "query",
+                  "enum": [
+                    "NO_ACL",
+                    "ACL"
+                  ],
+                  "enumDescriptions": [
+                    "No ACL.",
+                    "ACL."
+                  ],
+                  "default": "NO_ACL"
+                }
+              },
+              "parameterOrder": [
+                "parent"
+              ],
+              "response": {
+                "$ref": "ListItemsResponse"
+              }
+            },
+            "create": {
+              "id": "example.projects.items.create",
+              "path": "v1/{+parent}/items",
+              "httpMethod": "POST",
+              "description": "Creates an item.",
+              "parameters": {
+                "parent": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                },
+                "itemId": {
+                  "type": "string",
+                  "location": "query",
+                  "required": true
+                }
+              },
+              "parameterOrder": [
+                "parent",
+                "itemId"
+              ],
+              "request": {
+                "$ref": "Item"
+              },
+              "response": {
+                "$ref": "Item"
+              }
+            },
+            "delete": {
+              "id": "example.projects.items.delete",
+              "path": "v1/{+name}",
+              "httpMethod": "DELETE",
+              "description": "Deletes an item.",
+              "parameters": {
+                "name": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                }
+              },
+              "parameterOrder": [
+                "name"
+              ],
+              "response": {
+                "$ref": "GoogleProtobufEmpty"
+              }
+            },
+            "getIamPolicy": {
+              "id": "example.projects.items.getIamPolicy",
+              "path": "v1/{+resource}:getIamPolicy",
+              "httpMethod": "POST",
+              "parameters": {
+                "resource": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                }
+              },
+              "parameterOrder": [
+                "resource"
+              ],
+              "request": {
+                "$ref": "GetIamPolicyRequest"
+              },
+              "response": {
+                "$ref": "Policy"
+              }
+            }
+          },
+          "resources": {
+            "notes": {
+              "methods": {
+                "list": {
+                  "id": "example.projects.items.notes.list",
+                  "path": "v1/{+parent}/notes",
+                  "httpMethod": "GET",
+                  "parameters": {
+                    "parent": {
+                      "type": "string",
+                      "location": "path",
+                      "required": true
+                    }
+                  },
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "response": {
+                    "$ref": "ListItemsResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "others": {
+          "methods": {
+            "getIamPolicy": {
+              "id": "example.projects.others.getIamPolicy",
+              "path": "v1/{+resource}:getIamPolicy",
+              "httpMethod": "POST",
+              "parameters": {
+                "resource": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                }
+              },
+              "parameterOrder": [
+                "resource"
+              ],
+              "request": {
+                "$ref": "GetIamPolicyRequest"
+              },
+              "response": {
+                "$ref": "Policy"
+              }
+            }
+          }
+        },
+        "locations": {
+          "methods": {
+            "get": {
+              "id": "example.projects.locations.get",
+              "path": "v1/{+name}",
+              "httpMethod": "GET",
+              "parameters": {
+                "name": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true,
+                  "pattern": "^projects/[^/]+/locations/[^/]+$"
+                }
+              },
+              "parameterOrder": [
+                "name"
+              ],
+              "response": {
+                "$ref": "GoogleCloudExampleV1Widget"
+              },
+              "description": "Gets a location."
+            },
+            "getConfig": {
+              "id": "example.projects.locations.getConfig",
+              "path": "v1/{+name}",
+              "httpMethod": "GET",
+              "parameters": {
+                "name": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true,
+                  "pattern": "^projects/[^/]+/locations/[^/]+/config$"
+                }
+              },
+              "parameterOrder": [
+                "name"
+              ],
+              "response": {
+                "$ref": "GoogleIamV1Policy"
+              },
+              "description": "Gets its configuration: the same request line as get."
+            },
+            "legacyGet": {
+              "id": "example.projects.locations.legacyGet",
+              "path": "v1/{+name}:legacy",
+              "httpMethod": "GET",
+              "parameters": {
+                "name": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true,
+                  "pattern": "^projects/[^/]+/locations/[^/]+$"
+                },
+                "old": {
+                  "type": "string",
+                  "location": "query",
+                  "deprecated": true,
+                  "description": "An old parameter."
+                }
+              },
+              "parameterOrder": [
+                "name"
+              ],
+              "response": {
+                "$ref": "GoogleCloudExampleV1Widget"
+              },
+              "deprecated": true,
+              "description": "Deprecated method."
+            },
+            "listWidgets": {
+              "id": "example.projects.locations.listWidgets",
+              "path": "v1/{+parent}/widgets",
+              "httpMethod": "GET",
+              "parameters": {
+                "parent": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                },
+                "pageToken": {
+                  "type": "string",
+                  "location": "query"
+                },
+                "pageSize": {
+                  "type": "integer",
+                  "format": "int32",
+                  "location": "query"
+                }
+              },
+              "parameterOrder": [
+                "parent"
+              ],
+              "response": {
+                "$ref": "ListWidgetsResponse"
+              }
+            },
+            "searchWidgets": {
+              "id": "example.projects.locations.searchWidgets",
+              "path": "v1/{+parent}/widgets:search",
+              "httpMethod": "POST",
+              "parameters": {
+                "parent": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                }
+              },
+              "parameterOrder": [
+                "parent"
+              ],
+              "request": {
+                "$ref": "SearchWidgetsRequest"
+              },
+              "response": {
+                "$ref": "SearchWidgetsResponse"
+              }
+            },
+            "listPairs": {
+              "id": "example.projects.locations.listPairs",
+              "path": "v1/{+parent}/pairs",
+              "httpMethod": "GET",
+              "parameters": {
+                "parent": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                },
+                "pageToken": {
+                  "type": "string",
+                  "location": "query"
+                }
+              },
+              "parameterOrder": [
+                "parent"
+              ],
+              "response": {
+                "$ref": "ListPairsResponse"
+              }
+            },
+            "listOdd": {
+              "id": "example.projects.locations.listOdd",
+              "path": "v1/{+parent}/odd",
+              "httpMethod": "GET",
+              "parameters": {
+                "parent": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                },
+                "pageToken": {
+                  "type": "string",
+                  "location": "query"
+                }
+              },
+              "parameterOrder": [
+                "parent"
+              ],
+              "response": {
+                "$ref": "ListOddResponse"
+              }
+            }
+          }
+        }
+      }
+    },
+    "files": {
+      "methods": {
+        "insert": {
+          "id": "example.files.insert",
+          "path": "b/{bucket}/f",
+          "httpMethod": "POST",
+          "parameters": {
+            "bucket": {
+              "type": "string",
+              "location": "path",
+              "required": true
+            },
+            "name": {
+              "type": "string",
+              "location": "query"
+            }
+          },
+          "parameterOrder": [
+            "bucket"
+          ],
+          "request": {
+            "$ref": "File"
+          },
+          "response": {
+            "$ref": "File"
+          },
+          "supportsMediaUpload": true,
+          "mediaUpload": {
+            "accept": [
+              "*/*"
+            ],
+            "protocols": {
+              "simple": {
+                "multipart": true,
+                "path": "/upload/b/{bucket}/f"
+              }
+            }
+          }
+        },
+        "copy": {
+          "id": "example.files.copy",
+          "path": "b/{bucket}/f",
+          "httpMethod": "POST",
+          "parameters": {
+            "bucket": {
+              "type": "string",
+              "location": "path",
+              "required": true
+            }
+          },
+          "parameterOrder": [
+            "bucket"
+          ],
+          "response": {
+            "$ref": "File"
+          }
+        },
+        "get": {
+          "id": "example.files.get",
+          "path": "b/{bucket}/f/{file}",
+          "httpMethod": "GET",
+          "parameters": {
+            "bucket": {
+              "type": "string",
+              "location": "path",
+              "required": true
+            },
+            "file": {
+              "type": "string",
+              "location": "path",
+              "required": true
+            }
+          },
+          "parameterOrder": [
+            "bucket",
+            "file"
+          ],
+          "response": {
+            "$ref": "File"
+          },
+          "supportsMediaDownload": true
+        },
+        "watch": {
+          "id": "example.files.watch",
+          "path": "b/{bucket}/f",
+          "httpMethod": "HEAD",
+          "parameters": {
+            "bucket": {
+              "type": "string",
+              "location": "path",
+              "required": true
+            }
+          },
+          "parameterOrder": [
+            "bucket"
+          ]
+        }
+      }
+    }
+  }
+}

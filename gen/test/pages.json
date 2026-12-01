@@ -1,0 +1,7 @@
+{
+  "example:v1": {
+    "example.projects.locations.listPairs": {
+      "items": "lefts"
+    }
+  }
+}

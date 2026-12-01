@@ -1,0 +1,5 @@
+# The API versions generated into api/<name>/<version>/ (gen/gen-api.sh),
+# from gen/spec/<name>.<version>.json (gen/update-spec.sh).
+discovery v1
+storage v1
+pubsub v1

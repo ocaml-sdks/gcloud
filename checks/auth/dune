@@ -1,10 +1,11 @@
 ; Which application default credentials this machine has: the source, and
 ; with credentials, the token's expiry and the project (never the token).
 
-(executable
- (name auth_check)
+(executables
+ (names auth_check live_auth)
  (libraries
   gcloud.runtime
+  jsont
   gcloud.auth
   gcloud.auth-service-account
   gcloud.lwt

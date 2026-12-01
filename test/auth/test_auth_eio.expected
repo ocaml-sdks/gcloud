@@ -1,0 +1,213 @@
+== user credentials
+first: user-1, expires at t0+3600
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    client_id = cid
+    client_secret = secret
+    refresh_token = 1//rt
+again: user-1, expires at t0+3600
+  requests: 0
+5 min before expiry: user-1, expires at t0+3600
+  requests: 0
+200 s before expiry: user-2, expires at t0+7000
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    client_id = cid
+    client_secret = secret
+    refresh_token = 1//rotated
+-- refresh failing while the token is valid
+within the margin: user-2, expires at t0+7000
+  requests: 1
+10 s later (cooldown): user-2, expires at t0+7000
+  requests: 0
+10 s later: user-2, expires at t0+7000
+  requests: 1
+expired: error: https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Bad Request
+  requests: 1
+-- errors
+revoked: error: https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Bad Request
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    client_id = cid
+    client_secret = secret
+    refresh_token = bad
+other universe: error: unsupported credentials: user credentials in universe example.com (only googleapis.com is supported)
+  requests: 0
+no access_token: error: https://oauth2.googleapis.com/token: no access_token in the response
+not JSON: error: https://oauth2.googleapis.com/token: not JSON: Expected JSON value but found <
+no expires_in: no-expiry, no expiry
+503: error: https://oauth2.googleapis.com/token: HTTP 503 temporarily_unavailable
+-- a token already within the margin
+first: short, expires at t0+10601
+again: short, expires at t0+10601
+  requests: 1
+after the cooldown: short, expires at t0+10617
+  requests: 1
+== 401
+call: hello Bearer user-2
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    client_id = cid
+    client_secret = secret
+    refresh_token = 1//rt
+  > GET /api
+    authorization: Bearer user-1
+    x-goog-user-project: quota-p
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    client_id = cid
+    client_secret = secret
+    refresh_token = 1//rt
+  > GET /api
+    authorization: Bearer user-2
+    x-goog-user-project: quota-p
+refused twice: error: HTTP 401 UNAUTHENTICATED: Request had invalid authentication credentials.
+  requests: 4
+static token: error: HTTP 401 UNAUTHENTICATED: Request had invalid authentication credentials.
+  requests: 1
+no token: error: https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Bad Request
+  requests: 1
+== concurrency
+no token yet:
+  20/20 ok; token requests: 1; API requests: 20
+expired token:
+  20/20 ok; token requests: 1; API requests: 20
+within the margin:
+  20/20 ok; token requests: 1; API requests: 20
+  token: user-3, expires at t0+11100
+all refused with 401 once:
+  20/20 ok; token requests: 1; API requests: 40
+== metadata server
+detected: true
+  > GET /
+    metadata-flavor: Google
+NO_GCE_CHECK=true: false (requests: 0)
+with a Google DMI product name: true
+token: gce-1, expires at t0+3599
+  > GET /computeMetadata/v1/instance/service-accounts/default/token
+    metadata-flavor: Google
+again: gce-1, expires at t0+3599
+  requests: 0
+with scopes: gce-2, expires at t0+3599
+  > GET /computeMetadata/v1/instance/service-accounts/default/token?scopes=s1,s2
+    metadata-flavor: Google
+project: my-project
+email: 123-compute@developer.gserviceaccount.com
+universe: googleapis.com
+  > GET /computeMetadata/v1/project/project-id
+    metadata-flavor: Google
+  > GET /computeMetadata/v1/instance/service-accounts/default/email
+    metadata-flavor: Google
+  > GET /computeMetadata/v1/universe/universe-domain
+    metadata-flavor: Google
+ID token: JWT, expires at t0+3600
+  > GET /computeMetadata/v1/instance/service-accounts/default/identity?audience=https://run.example&format=full
+    metadata-flavor: Google
+missing: error: http://FAKE/computeMetadata/v1/instance/zone: HTTP 404
+-- without Metadata-Flavor in answers
+detected: false (requests: 1)
+token: error: http://FAKE/computeMetadata/v1/instance/service-accounts/default/token: no Metadata-Flavor: Google in the answer
+== service account
+token: sa-1, expires at t0+3600
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = urn:ietf:params:oauth:grant-type:jwt-bearer
+    assertion = JWT {"alg":"RS256","typ":"JWT","kid":"kid-1"} {"iss":"sa@p.iam.gserviceaccount.com","scope":"https://www.googleapis.com/auth/cloud-platform","aud":"https://oauth2.googleapis.com/token","iat":1800000000,"exp":1800003600} (signature: 342 chars)
+self-signed: {"alg":"RS256","typ":"JWT","kid":"kid-1"} {"iss":"sa@p.iam.gserviceaccount.com","sub":"sa@p.iam.gserviceaccount.com","aud":"https://storage.googleapis.com/","iat":1800000000,"exp":1800003600} (signature: 342 chars), JWT, expires at t0+3600
+with scopes: {"iss":"sa@p.iam.gserviceaccount.com","sub":"sa@p.iam.gserviceaccount.com","scope":"a b","iat":1800000000,"exp":1800003600}
+  requests: 0
+== impersonation
+access token: impersonated-1, expires at t0+3600
+  > POST /iam/v1/projects/-/serviceAccounts/target@p.iam.gserviceaccount.com:generateAccessToken
+    authorization: Bearer source-token
+    content-type: application/json
+    {"delegates":["projects/-/serviceAccounts/d@p.iam.gserviceaccount.com"],"scope":["https://www.googleapis.com/auth/cloud-platform"],"lifetime":"1800s"}
+ID token: JWT, expires at t0+3600
+  > POST /iam/v1/projects/-/serviceAccounts/target@p.iam.gserviceaccount.com:generateIdToken
+    authorization: Bearer source-token
+    content-type: application/json
+    {"audience":"https://run.example","includeEmail":true}
+denied: error: https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/target@p.iam.gserviceaccount.com:generateAccessToken: HTTP 403 PERMISSION_DENIED: Permission 'iam.serviceAccounts.getAccessToken' denied
+source failing: error: no credentials: none
+  requests: 0
+== workload identity federation
+file source: sts-1, expires at t0+3600
+  > POST /sts/v1/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = urn:ietf:params:oauth:grant-type:token-exchange
+    audience = //iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/pool/providers/prov
+    scope = https://www.googleapis.com/auth/cloud-platform
+    requested_token_type = urn:ietf:params:oauth:token-type:access_token
+    subject_token = subject-from-file
+    subject_token_type = urn:ietf:params:oauth:token-type:jwt
+URL source, impersonation: impersonated-1, expires at t0+3600
+  > GET /subject
+  > POST /sts/v1/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = urn:ietf:params:oauth:grant-type:token-exchange
+    audience = //iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/pool/providers/prov
+    scope = https://www.googleapis.com/auth/iam
+    requested_token_type = urn:ietf:params:oauth:token-type:access_token
+    subject_token = subject-from-url
+    subject_token_type = urn:ietf:params:oauth:token-type:jwt
+  > POST /iam/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken
+    authorization: Bearer sts-1
+    content-type: application/json
+    {"scope":["https://www.googleapis.com/auth/cloud-platform"],"lifetime":"600s"}
+workforce pool: sts-1, expires at t0+3600
+  > POST /sts/v1/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = urn:ietf:params:oauth:grant-type:token-exchange
+    audience = //iam.googleapis.com/locations/global/workforcePools/wf/providers/p
+    scope = https://www.googleapis.com/auth/cloud-platform
+    requested_token_type = urn:ietf:params:oauth:token-type:access_token
+    subject_token = subject-from-file
+    subject_token_type = urn:ietf:params:oauth:token-type:id_token
+    options = %7B%22userProject%22%3A%22wf-project%22%7D
+no expires_in: error: https://sts.googleapis.com/v1/token: no expires_in in the response
+  > POST /sts/v1/token
+    authorization: Basic aWQ6cHc=
+    content-type: application/x-www-form-urlencoded
+    grant_type = urn:ietf:params:oauth:grant-type:token-exchange
+    audience = a
+    scope = https://www.googleapis.com/auth/cloud-platform
+    requested_token_type = urn:ietf:params:oauth:token-type:access_token
+    subject_token = no-expiry
+    subject_token_type = t
+missing subject file: error: invalid credentials: subject token: TMP/none: No such file or directory
+executable: error: unsupported credentials: external_account: executable credential sources
+AWS: error: unsupported credentials: external_account: AWS credential sources (SigV4)
+  requests: 0
+== default chain
+env file: authorized_user (TMP/user.json); quota project file-quota; project -; universe googleapis.com; token source-user, expires at t0+3600
+with GOOGLE_CLOUD_*: authorized_user (TMP/user.json); quota project env-quota; project env-project; universe googleapis.com; token source-user, expires at t0+3600
+with ~quota_project: authorized_user (TMP/user.json); quota project arg-quota; project -; universe googleapis.com; token source-user, expires at t0+3600
+well-known file: authorized_user (TMP/gcloud/application_default_credentials.json); quota project file-quota; project gcloud-project; universe googleapis.com; token source-user, expires at t0+3600
+service account, no signer: error: unsupported credentials: service_account keys need RS256 signing: link gcloud.auth-service-account and pass ~signer_of_pem:Gcloud_auth_service_account.signer
+service account: service_account (TMP/key.json); quota project -; project key-project; universe googleapis.com; token source-user, expires at t0+3600
+impersonated: impersonated_service_account (TMP/imp.json); quota project imp-quota; project -; universe googleapis.com; token impersonated-1, expires at t0+3600
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    client_id = cid
+    client_secret = s
+    refresh_token = 1//rt
+  > POST /iam/v1/projects/-/serviceAccounts/t@p.iam.gserviceaccount.com:generateAccessToken
+    authorization: Bearer source-user
+    content-type: application/json
+    {"scope":["https://www.googleapis.com/auth/cloud-platform"],"lifetime":"3600s"}
+missing file: error: invalid credentials: GOOGLE_APPLICATION_CREDENTIALS=TMP/missing.json: TMP/missing.json: No such file or directory
+malformed file: error: invalid credentials: TMP/bad.json: authorized_user: missing member "refresh_token"
+nothing: error: no credentials: GOOGLE_APPLICATION_CREDENTIALS is not set, gcloud's application_default_credentials.json does not exist, and no metadata server answers
+metadata server: metadata server (FAKE); quota project -; project my-project; universe googleapis.com; token gce-1, expires at t0+3599
+  > GET /
+    metadata-flavor: Google
+  > GET /computeMetadata/v1/project/project-id
+    metadata-flavor: Google
+  > GET /computeMetadata/v1/instance/service-accounts/default/token
+    metadata-flavor: Google

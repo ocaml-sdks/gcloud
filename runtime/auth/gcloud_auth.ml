@@ -1,0 +1,1602 @@
+(* Credentials: files, ADC lookup, JWTs (pure); providers and the cache,
+   over a runner's I/O (Make). Endpoints, field names and defaults follow
+   google-auth-library-python and the Go library (dev/notes/auth.md). *)
+
+type token = { token : string; expiry : float option }
+
+type error = Gcloud_runtime.auth_error =
+  | No_credentials of string
+  | Invalid_credentials of string
+  | Unsupported of string
+  | Refused of {
+      url : string;
+      status : int;
+      error : string option;
+      message : string;
+    }
+  | Unreachable of { url : string; message : string }
+
+let pp_error = Gcloud_runtime.pp_auth_error
+let cloud_platform_scope = "https://www.googleapis.com/auth/cloud-platform"
+let iam_scope = "https://www.googleapis.com/auth/iam"
+let default_universe_domain = "googleapis.com"
+let oauth_token_url = "https://oauth2.googleapis.com/token"
+let refresh_margin = 225.
+let jwt_bearer_grant = "urn:ietf:params:oauth:grant-type:jwt-bearer"
+let token_exchange_grant = "urn:ietf:params:oauth:grant-type:token-exchange"
+let access_token_type = "urn:ietf:params:oauth:token-type:access_token"
+let metadata_default_host = "metadata.google.internal"
+let metadata_default_ip = "169.254.169.254"
+
+let iam_credentials_url ~universe email meth =
+  Printf.sprintf "https://iamcredentials.%s/v1/projects/-/serviceAccounts/%s:%s"
+    universe
+    (* '@' is kept, as by the Python library. *)
+    (String.concat "@"
+       (List.map Openapi_runtime.path_segment (String.split_on_char '@' email)))
+    meth
+
+(* JSON, read leniently: credential files and token responses are decoded
+   as generic JSON and picked apart, so that errors name the member. *)
+
+let mem name = function
+  | Jsont.Object (m, _) ->
+      List.find_map (fun ((n, _), v) -> if n = name then Some v else None) m
+  | _ -> None
+
+let str j name =
+  match mem name j with Some (Jsont.String (s, _)) -> Some s | _ -> None
+
+let str_nonempty j name = match str j name with Some "" -> None | v -> v
+
+(* Numbers, or strings holding one ([expires_in] as a string is accepted by
+   the Python library). *)
+let num j name =
+  match mem name j with
+  | Some (Jsont.Number (f, _)) -> Some f
+  | Some (Jsont.String (s, _)) -> float_of_string_opt (String.trim s)
+  | _ -> None
+
+let strings j name =
+  match mem name j with
+  | Some (Jsont.Array (l, _)) ->
+      List.filter_map (function Jsont.String (s, _) -> Some s | _ -> None) l
+  | _ -> []
+
+let parse_json s =
+  match Jsont_bytesrw.decode_string Jsont.json s with
+  | Ok j -> Ok j
+  | Error e -> (
+      (* The first line: the next ones locate the error in "-". *)
+      match String.split_on_char '\n' (Openapi_runtime.plain e) with
+      | l :: _ -> Error l
+      | [] -> Error e)
+
+let json_to_string j =
+  match Jsont_bytesrw.encode_string Jsont.json j with
+  | Ok s -> s
+  | Error e -> invalid_arg ("Gcloud_auth: " ^ e)
+
+let jstr s = Jsont.Json.string s
+
+let jobj l =
+  Jsont.Json.object'
+    (List.map (fun (k, v) -> Jsont.Json.mem (Jsont.Json.name k) v) l)
+
+(* Files *)
+
+module File = struct
+  type format = Text | Json of string
+
+  type subject_source =
+    | File_source of { path : string; format : format }
+    | Url_source of {
+        url : string;
+        headers : (string * string) list;
+        format : format;
+      }
+    | Executable_source of {
+        command : string;
+        timeout_millis : int option;
+        output_file : string option;
+      }
+    | Aws_source of {
+        environment_id : string;
+        region_url : string option;
+        url : string option;
+        regional_cred_verification_url : string option;
+        imdsv2_session_token_url : string option;
+      }
+
+  type authorized_user = {
+    client_id : string;
+    client_secret : string;
+    refresh_token : string;
+    quota_project_id : string option;
+    universe_domain : string option;
+  }
+
+  type service_account = {
+    client_email : string;
+    private_key : string;
+    private_key_id : string option;
+    token_uri : string;
+    project_id : string option;
+    universe_domain : string option;
+  }
+
+  type external_account = {
+    audience : string;
+    subject_token_type : string;
+    token_url : string option;
+    service_account_impersonation_url : string option;
+    token_lifetime_seconds : int option;
+    credential_source : subject_source;
+    quota_project_id : string option;
+    workforce_pool_user_project : string option;
+    client_id : string option;
+    client_secret : string option;
+    universe_domain : string option;
+  }
+
+  type t =
+    | Authorized_user of authorized_user
+    | Service_account of service_account
+    | Impersonated of impersonated
+    | External_account of external_account
+
+  and impersonated = {
+    service_account_impersonation_url : string;
+    source_credentials : t;
+    delegates : string list;
+    scopes : string list option;
+    quota_project_id : string option;
+  }
+
+  let kind = function
+    | Authorized_user _ -> "authorized_user"
+    | Service_account _ -> "service_account"
+    | Impersonated _ -> "impersonated_service_account"
+    | External_account _ -> "external_account"
+
+  let impersonation_target url =
+    let suffix = ":generateAccessToken" in
+    match String.rindex_opt url '/' with
+    | Some i when String.ends_with ~suffix url ->
+        let s = String.sub url (i + 1) (String.length url - i - 1) in
+        let s = String.sub s 0 (String.length s - String.length suffix) in
+        if s = "" then None else Some s
+    | _ -> None
+
+  exception Bad of string
+
+  let required what j name =
+    match str_nonempty j name with
+    | Some v -> v
+    | None -> raise (Bad (Printf.sprintf "%s: missing member %S" what name))
+
+  let format_of j =
+    match mem "format" j with
+    | None -> Text
+    | Some f -> (
+        match str f "type" with
+        | None | Some "text" -> Text
+        | Some "json" ->
+            Json
+              (required "credential_source.format" f "subject_token_field_name")
+        | Some t -> raise (Bad ("credential_source.format: unknown type " ^ t)))
+
+  let subject_source j =
+    let what = "credential_source" in
+    match
+      ( str_nonempty j "file",
+        str_nonempty j "url",
+        mem "executable" j,
+        str_nonempty j "environment_id" )
+    with
+    | _, _, _, Some environment_id ->
+        Aws_source
+          {
+            environment_id;
+            region_url = str_nonempty j "region_url";
+            url = str_nonempty j "url";
+            regional_cred_verification_url =
+              str_nonempty j "regional_cred_verification_url";
+            imdsv2_session_token_url = str_nonempty j "imdsv2_session_token_url";
+          }
+    | Some path, None, None, None -> File_source { path; format = format_of j }
+    | None, Some url, None, None ->
+        let headers =
+          match mem "headers" j with
+          | Some (Jsont.Object (m, _)) ->
+              List.filter_map
+                (function
+                  | (k, _), Jsont.String (v, _) -> Some (k, v) | _ -> None)
+                m
+          | _ -> []
+        in
+        Url_source { url; headers; format = format_of j }
+    | None, None, Some e, None ->
+        Executable_source
+          {
+            command = required "credential_source.executable" e "command";
+            timeout_millis = Option.map int_of_float (num e "timeout_millis");
+            output_file = str_nonempty e "output_file";
+          }
+    | None, None, None, None ->
+        raise (Bad (what ^ ": none of file, url, executable, environment_id"))
+    | _ -> raise (Bad (what ^ ": more than one of file, url, executable"))
+
+  let rec of_json j =
+    match str j "type" with
+    | None -> raise (Bad "no \"type\" member")
+    | Some "authorized_user" ->
+        let w = "authorized_user" in
+        Authorized_user
+          {
+            client_id = required w j "client_id";
+            client_secret = required w j "client_secret";
+            refresh_token = required w j "refresh_token";
+            quota_project_id = str_nonempty j "quota_project_id";
+            universe_domain = str_nonempty j "universe_domain";
+          }
+    | Some "service_account" ->
+        let w = "service_account" in
+        Service_account
+          {
+            client_email = required w j "client_email";
+            private_key = required w j "private_key";
+            private_key_id = str_nonempty j "private_key_id";
+            token_uri = required w j "token_uri";
+            project_id = str_nonempty j "project_id";
+            universe_domain = str_nonempty j "universe_domain";
+          }
+    | Some "impersonated_service_account" ->
+        let w = "impersonated_service_account" in
+        let source =
+          match mem "source_credentials" j with
+          | Some s -> of_json s
+          | None -> raise (Bad (w ^ ": missing member \"source_credentials\""))
+        in
+        (match source with
+        | Authorized_user _ | Service_account _ -> ()
+        | s ->
+            raise
+              (Bad
+                 (Printf.sprintf "%s: source credentials of type %s" w (kind s))));
+        let url = required w j "service_account_impersonation_url" in
+        if impersonation_target url = None then
+          raise (Bad (w ^ ": no service account in " ^ url));
+        Impersonated
+          {
+            service_account_impersonation_url = url;
+            source_credentials = source;
+            delegates = strings j "delegates";
+            scopes =
+              (match mem "scopes" j with
+              | Some (Jsont.Array _) -> Some (strings j "scopes")
+              | _ -> None);
+            quota_project_id = str_nonempty j "quota_project_id";
+          }
+    | Some "external_account" ->
+        let w = "external_account" in
+        let source =
+          match mem "credential_source" j with
+          | Some s -> subject_source s
+          | None -> raise (Bad (w ^ ": missing member \"credential_source\""))
+        in
+        External_account
+          {
+            audience = required w j "audience";
+            subject_token_type = required w j "subject_token_type";
+            token_url = str_nonempty j "token_url";
+            service_account_impersonation_url =
+              str_nonempty j "service_account_impersonation_url";
+            token_lifetime_seconds =
+              Option.bind (mem "service_account_impersonation" j) (fun s ->
+                  Option.map int_of_float (num s "token_lifetime_seconds"));
+            credential_source = source;
+            quota_project_id = str_nonempty j "quota_project_id";
+            workforce_pool_user_project =
+              str_nonempty j "workforce_pool_user_project";
+            client_id = str_nonempty j "client_id";
+            client_secret = str_nonempty j "client_secret";
+            universe_domain = str_nonempty j "universe_domain";
+          }
+    | Some t -> raise (Bad ("unsupported credential type " ^ t))
+
+  let of_string s =
+    match parse_json s with
+    | Error e -> Error ("not JSON: " ^ e)
+    | Ok (Jsont.Object _ as j) -> ( try Ok (of_json j) with Bad m -> Error m)
+    | Ok _ -> Error "not a JSON object"
+end
+
+(* Where ADC looks *)
+
+type source = Env_file of string | Well_known_file of string | Metadata_server
+
+let nonempty getenv k =
+  match getenv k with Some v when String.trim v <> "" -> Some v | _ -> None
+
+let gcloud_dir ?(getenv = Sys.getenv_opt) ?(windows = Sys.win32) () =
+  match nonempty getenv "CLOUDSDK_CONFIG" with
+  | Some d -> Some d
+  | None when windows -> (
+      match nonempty getenv "APPDATA" with
+      | Some d -> Some (Filename.concat d "gcloud")
+      | None ->
+          Option.map
+            (fun d -> Filename.concat d "gcloud")
+            (nonempty getenv "SystemDrive"))
+  | None ->
+      Option.map
+        (fun h -> Filename.concat (Filename.concat h ".config") "gcloud")
+        (nonempty getenv "HOME")
+
+let well_known_file ?getenv ?windows () =
+  Option.map
+    (fun d -> Filename.concat d "application_default_credentials.json")
+    (gcloud_dir ?getenv ?windows ())
+
+let adc_source ?(getenv = Sys.getenv_opt) ?(file_exists = Sys.file_exists)
+    ?windows () =
+  match nonempty getenv "GOOGLE_APPLICATION_CREDENTIALS" with
+  | Some f -> Env_file f
+  | None -> (
+      match well_known_file ~getenv ?windows () with
+      | Some f when file_exists f -> Well_known_file f
+      | _ -> Metadata_server)
+
+let read_file_default path =
+  match In_channel.with_open_bin path In_channel.input_all with
+  | s -> Ok s
+  | exception Sys_error m -> Error m
+
+(* [project] in [core] of an INI file. *)
+let ini_core_project s =
+  let section = ref "" in
+  List.find_map
+    (fun line ->
+      let line = String.trim line in
+      if String.length line >= 2 && line.[0] = '[' then (
+        section := String.trim (String.sub line 1 (String.length line - 2));
+        None)
+      else
+        match String.index_opt line '=' with
+        | Some i when !section = "core" ->
+            let k = String.trim (String.sub line 0 i) in
+            let v =
+              String.trim (String.sub line (i + 1) (String.length line - i - 1))
+            in
+            if k = "project" && v <> "" then Some v else None
+        | _ -> None)
+    (String.split_on_char '\n' s)
+
+let gcloud_project ?(getenv = Sys.getenv_opt) ?(read_file = read_file_default)
+    ?windows () =
+  match nonempty getenv "CLOUDSDK_CORE_PROJECT" with
+  | Some p -> Some p
+  | None ->
+      Option.bind (gcloud_dir ~getenv ?windows ()) (fun dir ->
+          let active =
+            match nonempty getenv "CLOUDSDK_ACTIVE_CONFIG_NAME" with
+            | Some n -> n
+            | None -> (
+                match read_file (Filename.concat dir "active_config") with
+                | Ok s when String.trim s <> "" -> String.trim s
+                | _ -> "default")
+          in
+          match
+            read_file
+              (Filename.concat
+                 (Filename.concat dir "configurations")
+                 ("config_" ^ active))
+          with
+          | Ok s -> ini_core_project s
+          | Error _ -> None)
+
+(* JWTs *)
+
+module Jwt = struct
+  type signer = string -> (string, string) result
+
+  let base64_with alphabet ~pad s =
+    let n = String.length s in
+    let b = Buffer.create ((n + 2) / 3 * 4) in
+    let byte i = Char.code s.[i] in
+    let emit v = Buffer.add_char b alphabet.[v land 63] in
+    let i = ref 0 in
+    while !i + 2 < n do
+      let v = (byte !i lsl 16) lor (byte (!i + 1) lsl 8) lor byte (!i + 2) in
+      emit (v lsr 18);
+      emit (v lsr 12);
+      emit (v lsr 6);
+      emit v;
+      i := !i + 3
+    done;
+    (match n - !i with
+    | 1 ->
+        let v = byte !i lsl 16 in
+        emit (v lsr 18);
+        emit (v lsr 12);
+        if pad then Buffer.add_string b "=="
+    | 2 ->
+        let v = (byte !i lsl 16) lor (byte (!i + 1) lsl 8) in
+        emit (v lsr 18);
+        emit (v lsr 12);
+        emit (v lsr 6);
+        if pad then Buffer.add_char b '='
+    | _ -> ());
+    Buffer.contents b
+
+  let base64url =
+    base64_with
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+      ~pad:false
+
+  let base64 =
+    base64_with
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+      ~pad:true
+
+  let base64url_decode s =
+    let value = function
+      | 'A' .. 'Z' as c -> Some (Char.code c - 65)
+      | 'a' .. 'z' as c -> Some (Char.code c - 97 + 26)
+      | '0' .. '9' as c -> Some (Char.code c - 48 + 52)
+      | '-' | '+' -> Some 62
+      | '_' | '/' -> Some 63
+      | _ -> None
+    in
+    let s =
+      match String.index_opt s '=' with Some i -> String.sub s 0 i | None -> s
+    in
+    let b = Buffer.create (String.length s * 3 / 4) in
+    let acc = ref 0 and bits = ref 0 in
+    try
+      String.iter
+        (fun c ->
+          match value c with
+          | None -> raise Exit
+          | Some v ->
+              acc := (!acc lsl 6) lor v;
+              bits := !bits + 6;
+              if !bits >= 8 then (
+                bits := !bits - 8;
+                Buffer.add_char b (Char.chr ((!acc lsr !bits) land 255))))
+        s;
+      if String.length s mod 4 = 1 then None else Some (Buffer.contents b)
+    with Exit -> None
+
+  let signing_input ~header ~claims =
+    base64url (json_to_string header) ^ "." ^ base64url (json_to_string claims)
+
+  let encode signer ~header ~claims =
+    let input = signing_input ~header ~claims in
+    Result.map (fun s -> input ^ "." ^ base64url s) (signer input)
+
+  let header ?kid () =
+    jobj
+      ([ ("alg", jstr "RS256"); ("typ", jstr "JWT") ]
+      @ match kid with Some k -> [ ("kid", jstr k) ] | None -> [])
+
+  let claims jwt =
+    match String.split_on_char '.' jwt with
+    | [ _; c; _ ] ->
+        Option.bind (base64url_decode c) (fun s ->
+            Result.to_option (parse_json s))
+    | _ -> None
+
+  let expiry jwt = Option.bind (claims jwt) (fun c -> num c "exp")
+end
+
+(* Dates *)
+
+let days_from_civil y m d =
+  let y = if m <= 2 then y - 1 else y in
+  let era = (if y >= 0 then y else y - 399) / 400 in
+  let yoe = y - (era * 400) in
+  let doy = (((153 * ((m + 9) mod 12)) + 2) / 5) + d - 1 in
+  let doe = (yoe * 365) + (yoe / 4) - (yoe / 100) + doy in
+  (era * 146097) + doe - 719468
+
+let parse_rfc3339 s =
+  let s = String.trim s in
+  try
+    Scanf.sscanf s "%4d-%2d-%2d%c%2d:%2d:%2d%s%!" (fun y mo d t h mi sec rest ->
+        if not (t = 'T' || t = 't' || t = ' ') then raise Exit;
+        if mo < 1 || mo > 12 || d < 1 || d > 31 || h > 23 || mi > 59 || sec > 60
+        then raise Exit;
+        (* fraction *)
+        let frac, rest =
+          if rest <> "" && rest.[0] = '.' then (
+            let i = ref 1 in
+            while
+              !i < String.length rest && rest.[!i] >= '0' && rest.[!i] <= '9'
+            do
+              incr i
+            done;
+            if !i = 1 then raise Exit;
+            ( float_of_string ("0" ^ String.sub rest 0 !i),
+              String.sub rest !i (String.length rest - !i) ))
+          else (0., rest)
+        in
+        let offset =
+          match rest with
+          | "Z" | "z" -> 0
+          | _ ->
+              Scanf.sscanf rest "%c%2d:%2d%!" (fun sign oh om ->
+                  let o = (oh * 3600) + (om * 60) in
+                  match sign with '+' -> o | '-' -> -o | _ -> raise Exit)
+        in
+        Some
+          ((float (days_from_civil y mo d) *. 86400.)
+          +. float ((h * 3600) + (mi * 60) + sec - offset)
+          +. frac))
+  with _ -> None
+
+(* Providers *)
+
+module type IO = sig
+  include Cloudflare_runtime.IO
+
+  val protect : 'a t -> 'a t
+
+  type mutex
+
+  val mutex : unit -> mutex
+  val with_lock : mutex -> (unit -> 'a t) -> 'a t
+end
+
+module type S = sig
+  type 'a io
+
+  type http = {
+    send :
+      ?timeout:float ->
+      ?attempts:int ->
+      Cloudflare_runtime.http_request ->
+      (Gcloud_runtime.raw, string) result io;
+    now : unit -> float;
+  }
+
+  val make_http :
+    now:(unit -> float) ->
+    run:
+      (timeout:float option ->
+      retry:Cloudflare_runtime.Retry.t ->
+      Gcloud_runtime.raw Gcloud_runtime.op ->
+      (Gcloud_runtime.raw, Cloudflare_runtime.error) result io) ->
+    http
+
+  type provider = unit -> (token, error) result io
+  type credentials
+
+  val credentials :
+    ?margin:float ->
+    ?cooldown:float ->
+    ?quota_project:string ->
+    ?project_id:(unit -> string option io) ->
+    ?universe_domain:string ->
+    now:(unit -> float) ->
+    describe:string ->
+    provider ->
+    credentials
+
+  val static : ?quota_project:string -> string -> credentials
+  val token : credentials -> (token, error) result io
+  val invalidate : credentials -> token -> unit
+  val headers : credentials -> token -> (string * string) list
+  val with_quota_project : string option -> credentials -> credentials
+  val quota_project : credentials -> string option
+  val project_id : credentials -> string option io
+  val universe_domain : credentials -> string
+  val describe : credentials -> string
+
+  val authorize :
+    credentials ->
+    ((string * string) list -> ('a, Cloudflare_runtime.error) result io) ->
+    ('a, Gcloud_runtime.error) result io
+
+  val authorized_user :
+    http -> ?scopes:string list -> File.authorized_user -> provider
+
+  val service_account :
+    http ->
+    signer:Jwt.signer ->
+    ?scopes:string list ->
+    File.service_account ->
+    provider
+
+  val self_signed_jwt :
+    now:(unit -> float) ->
+    signer:Jwt.signer ->
+    ?lifetime:float ->
+    [ `Audience of string | `Scopes of string list ] ->
+    File.service_account ->
+    provider
+
+  module Metadata : sig
+    val host : ?getenv:(string -> string option) -> unit -> string
+
+    val detect :
+      http ->
+      ?getenv:(string -> string option) ->
+      ?read_file:(string -> (string, string) result) ->
+      unit ->
+      bool io
+
+    val get :
+      http ->
+      ?getenv:(string -> string option) ->
+      ?query:(string * string) list ->
+      string ->
+      (string, error) result io
+
+    val token :
+      http ->
+      ?getenv:(string -> string option) ->
+      ?scopes:string list ->
+      ?account:string ->
+      unit ->
+      provider
+
+    val id_token :
+      http ->
+      ?getenv:(string -> string option) ->
+      ?account:string ->
+      ?full:bool ->
+      ?licenses:bool ->
+      audience:string ->
+      unit ->
+      provider
+
+    val project_id :
+      http ->
+      ?getenv:(string -> string option) ->
+      unit ->
+      (string, error) result io
+
+    val email :
+      http ->
+      ?getenv:(string -> string option) ->
+      ?account:string ->
+      unit ->
+      (string, error) result io
+
+    val universe_domain :
+      http ->
+      ?getenv:(string -> string option) ->
+      unit ->
+      (string, error) result io
+  end
+
+  val impersonated :
+    http ->
+    source:credentials ->
+    ?delegates:string list ->
+    ?lifetime:int ->
+    ?scopes:string list ->
+    ?universe_domain:string ->
+    string ->
+    provider
+
+  val impersonated_id_token :
+    http ->
+    source:credentials ->
+    ?delegates:string list ->
+    ?include_email:bool ->
+    ?universe_domain:string ->
+    audience:string ->
+    string ->
+    provider
+
+  val sts_exchange :
+    http ->
+    ?url:string ->
+    ?client:string * string ->
+    ?options:string ->
+    audience:string ->
+    subject_token_type:string ->
+    scopes:string list ->
+    string ->
+    (token, error) result io
+
+  val external_account :
+    http ->
+    ?read_file:(string -> (string, string) result) ->
+    ?scopes:string list ->
+    File.external_account ->
+    provider
+
+  val of_file :
+    http ->
+    ?getenv:(string -> string option) ->
+    ?read_file:(string -> (string, string) result) ->
+    ?signer_of_pem:(string -> (Jwt.signer, string) result) ->
+    ?scopes:string list ->
+    ?quota_project:string ->
+    ?describe:string ->
+    File.t ->
+    (credentials, error) result
+
+  val default :
+    http ->
+    ?getenv:(string -> string option) ->
+    ?read_file:(string -> (string, string) result) ->
+    ?file_exists:(string -> bool) ->
+    ?windows:bool ->
+    ?signer_of_pem:(string -> (Jwt.signer, string) result) ->
+    ?scopes:string list ->
+    ?quota_project:string ->
+    unit ->
+    (credentials, error) result io
+end
+
+let url_encode s =
+  let b = Buffer.create (String.length s) in
+  String.iter
+    (function
+      | ('A' .. 'Z' | 'a' .. 'z' | '0' .. '9' | '-' | '_' | '.' | '~') as c ->
+          Buffer.add_char b c
+      | c -> Printf.bprintf b "%%%02X" (Char.code c))
+    s;
+  Buffer.contents b
+
+let form_encode fields =
+  String.concat "&"
+    (List.map (fun (k, v) -> url_encode k ^ "=" ^ url_encode v) fields)
+
+(* What a token endpoint's error body says: OAuth's {"error",
+   "error_description"}, or Google's {"error": {"status", "message"}}. *)
+let refused ~url (r : Gcloud_runtime.raw) =
+  let oauth =
+    match parse_json r.body with
+    | Ok j -> (
+        match (mem "error" j, str j "error_description") with
+        | Some (Jsont.String (e, _)), d ->
+            Some (Some e, Option.value ~default:"" d)
+        | Some (Jsont.Object _ as e), _ ->
+            Some
+              ( (match str e "status" with Some s -> Some s | None -> None),
+                Option.value ~default:"" (str e "message") )
+        | _ -> None)
+    | Error _ -> None
+  in
+  let error, message =
+    match oauth with
+    | Some (e, m) -> (e, m)
+    | None ->
+        let b = String.trim r.body in
+        (None, if String.length b > 200 then String.sub b 0 200 ^ "..." else b)
+  in
+  Refused { url; status = r.status; error; message }
+
+let status_of_error : Cloudflare_runtime.error -> int option = function
+  | Api { status; _ } | Status { status; _ } | Unexpected { status; _ } ->
+      Some status
+  | Transport _ | Runtime _ -> None
+
+module Make (Io : IO) = struct
+  type 'a io = 'a Io.t
+
+  let ( let* ) = Io.bind
+  let return = Io.return
+
+  type http = {
+    send :
+      ?timeout:float ->
+      ?attempts:int ->
+      Cloudflare_runtime.http_request ->
+      (Gcloud_runtime.raw, string) result Io.t;
+    now : unit -> float;
+  }
+
+  let make_http ~now ~run =
+    let send ?timeout ?(attempts = 3) (r : Cloudflare_runtime.http_request) =
+      let meth =
+        match r.meth with
+        | "POST" -> `POST
+        | "PUT" -> `PUT
+        | "PATCH" -> `PATCH
+        | "DELETE" -> `DELETE
+        | _ -> `GET
+      in
+      let is_ct (k, _) = String.lowercase_ascii k = "content-type" in
+      let body =
+        Option.map
+          (fun data ->
+            let content_type =
+              match List.find_opt is_ct r.headers with
+              | Some (_, v) -> v
+              | None -> "application/octet-stream"
+            in
+            Openapi_runtime.Raw_body { content_type; data })
+          r.body
+      in
+      let op =
+        Openapi_runtime.make ~meth ~base_url:r.url ~path:""
+          ~headers:(List.filter (fun h -> not (is_ct h)) r.headers)
+          ?body ~response:Openapi_runtime.Raw ()
+      in
+      let retry =
+        Cloudflare_runtime.Retry.make
+          ~max_retries:(max 0 (attempts - 1))
+          ~retryable:Gcloud_runtime.retry.retryable ()
+      in
+      let* r = run ~timeout ~retry op in
+      return
+        (match r with
+        | Ok raw -> Ok raw
+        | Error (Cloudflare_runtime.Status { status; body; _ })
+        | Error (Unexpected { status; body; _ }) ->
+            Ok { Gcloud_runtime.status; headers = []; body }
+        | Error (Api { status; _ }) ->
+            Ok { Gcloud_runtime.status; headers = []; body = "" }
+        | Error (Transport m | Runtime m) -> Error m)
+    in
+    { send; now }
+
+  type provider = unit -> (token, error) result Io.t
+
+  type credentials = {
+    describe : string;
+    get : unit -> (token, error) result Io.t;
+    drop : token -> unit;
+    refreshable : bool;
+    quota_project : string option;
+    project_id : unit -> string option Io.t;
+    universe_domain : string;
+  }
+
+  let credentials ?(margin = refresh_margin) ?(cooldown = 15.) ?quota_project
+      ?project_id ?(universe_domain = default_universe_domain) ~now ~describe
+      (provider : provider) =
+    let current = ref None and pending = ref None in
+    (* No refresh before this time, while the current token is valid. *)
+    let quiet_until = ref neg_infinity in
+    let lock = Io.mutex () in
+    let within m (t : token) =
+      match t.expiry with None -> false | Some e -> now () >= e -. m
+    in
+    let usable () =
+      match !current with
+      | Some t when not (within margin t) -> Some t
+      | Some t when (not (within 0. t)) && now () < !quiet_until -> Some t
+      | _ -> None
+    in
+    let refresh () =
+      let stale = !current in
+      let finished = ref false in
+      let p =
+        let* r =
+          Io.catch provider (fun e ->
+              return
+                (Error
+                   (Invalid_credentials (describe ^ ": " ^ Printexc.to_string e))))
+        in
+        finished := true;
+        pending := None;
+        match (r, stale) with
+        | Ok t, _ ->
+            current := Some t;
+            (* A token already within the margin (a metadata server may hand
+               back the one it has) would otherwise be refreshed on every
+               call. *)
+            quiet_until :=
+              if within margin t then now () +. cooldown else neg_infinity;
+            return (Ok t)
+        | Error _, Some s when not (within 0. s) ->
+            quiet_until := now () +. cooldown;
+            return (Ok s)
+        | (Error _ as e), _ -> return e
+      in
+      (* With promise-based I/O the refresh is still running: concurrent
+         callers share it. With direct-style I/O it is over. *)
+      if not !finished then pending := Some p;
+      Io.protect p
+    in
+    let get () =
+      match usable () with
+      | Some t -> return (Ok t)
+      | None -> (
+          match !pending with
+          | Some p -> Io.protect p
+          | None ->
+              Io.with_lock lock (fun () ->
+                  match (usable (), !pending) with
+                  | Some t, _ -> return (Ok t)
+                  | None, Some p -> Io.protect p
+                  | None, None -> refresh ()))
+    in
+    let drop (t : token) =
+      match !current with
+      | Some c when c.token = t.token ->
+          current := None;
+          quiet_until := neg_infinity
+      | _ -> ()
+    in
+    let project_id =
+      match project_id with
+      | None -> fun () -> return None
+      | Some f -> (
+          let cached = ref None in
+          fun () ->
+            match !cached with
+            | Some p -> return p
+            | None ->
+                let* p = f () in
+                cached := Some p;
+                return p)
+    in
+    {
+      describe;
+      get;
+      drop;
+      refreshable = true;
+      quota_project;
+      project_id;
+      universe_domain;
+    }
+
+  let static ?quota_project t =
+    {
+      describe = "access token";
+      get = (fun () -> return (Ok { token = t; expiry = None }));
+      drop = ignore;
+      refreshable = false;
+      quota_project;
+      project_id = (fun () -> return None);
+      universe_domain = default_universe_domain;
+    }
+
+  let token c = c.get ()
+  let invalidate c t = c.drop t
+
+  let headers c t =
+    ("Authorization", "Bearer " ^ t.token)
+    ::
+    (match c.quota_project with
+    | Some p -> [ ("x-goog-user-project", p) ]
+    | None -> [])
+
+  let with_quota_project q c = { c with quota_project = q }
+  let quota_project c = c.quota_project
+  let project_id c = c.project_id ()
+  let universe_domain c = c.universe_domain
+  let describe c = c.describe
+
+  let authorize c send =
+    let once () =
+      let* t = c.get () in
+      match t with
+      | Error e -> return (Error (Gcloud_runtime.Auth e))
+      | Ok t ->
+          let* r = send (headers c t) in
+          return (Ok (t, r))
+    in
+    let finish = function
+      | Error e -> Error e
+      | Ok (_, Ok v) -> Ok v
+      | Ok (_, Error e) -> Error (Gcloud_runtime.of_runner_error e)
+    in
+    let* r = once () in
+    match r with
+    | Ok (t, Error e) when c.refreshable && status_of_error e = Some 401 ->
+        c.drop t;
+        let* r = once () in
+        return (finish r)
+    | r -> return (finish r)
+
+  (* Token endpoints *)
+
+  let post_form http ?(headers = []) url fields =
+    http.send
+      {
+        meth = "POST";
+        url;
+        headers =
+          ("Content-Type", "application/x-www-form-urlencoded") :: headers;
+        body = Some (form_encode fields);
+      }
+
+  let post_json http ~headers url j =
+    http.send
+      {
+        meth = "POST";
+        url;
+        headers = ("Content-Type", "application/json") :: headers;
+        body = Some (json_to_string j);
+      }
+
+  (* A 2xx JSON body, decoded with [f]; errors otherwise. *)
+  let answer ~url f = function
+    | Error message -> Error (Unreachable { url; message })
+    | Ok (r : Gcloud_runtime.raw) when r.status < 200 || r.status >= 300 ->
+        Error (refused ~url r)
+    | Ok r -> (
+        match parse_json r.body with
+        | Error e -> Error (Unreachable { url; message = "not JSON: " ^ e })
+        | Ok j -> (
+            match f j with
+            | Ok v -> Ok v
+            | Error m -> Error (Unreachable { url; message = m })))
+
+  (* An OAuth token response. [expires_in] may be required (STS). *)
+  let oauth_token http ?(require_expiry = false) ?(field = "access_token") j =
+    match (str_nonempty j field, num j "expires_in") with
+    | None, _ -> Error ("no " ^ field ^ " in the response")
+    | Some _, None when require_expiry -> Error "no expires_in in the response"
+    | Some token, e ->
+        Ok { token; expiry = Option.map (fun s -> http.now () +. s) e }
+
+  let not_default_universe what = function
+    | Some u when u <> default_universe_domain ->
+        Some
+          (Unsupported
+             (Printf.sprintf "%s in universe %s (only %s is supported)" what u
+                default_universe_domain))
+    | _ -> None
+
+  let authorized_user http ?scopes (f : File.authorized_user) =
+    let refresh_token = ref f.refresh_token in
+    fun () ->
+      match not_default_universe "user credentials" f.universe_domain with
+      | Some e -> return (Error e)
+      | None ->
+          let url = oauth_token_url in
+          let* r =
+            post_form http url
+              ([
+                 ("grant_type", "refresh_token");
+                 ("client_id", f.client_id);
+                 ("client_secret", f.client_secret);
+                 ("refresh_token", !refresh_token);
+               ]
+              @
+              match scopes with
+              | Some s -> [ ("scope", String.concat " " s) ]
+              | None -> [])
+          in
+          return
+            (answer ~url
+               (fun j ->
+                 Option.iter
+                   (fun t -> refresh_token := t)
+                   (str_nonempty j "refresh_token");
+                 oauth_token http j)
+               r)
+
+  let service_account http ~signer ?(scopes = [ cloud_platform_scope ])
+      (f : File.service_account) () =
+    let iat = Float.round (http.now ()) in
+    let claims =
+      jobj
+        [
+          ("iss", jstr f.client_email);
+          ("scope", jstr (String.concat " " scopes));
+          (* Not [token_uri]: the Python library's constant. *)
+          ("aud", jstr oauth_token_url);
+          ("iat", Jsont.Json.number iat);
+          ("exp", Jsont.Json.number (iat +. 3600.));
+        ]
+    in
+    match
+      Jwt.encode signer ~header:(Jwt.header ?kid:f.private_key_id ()) ~claims
+    with
+    | Error m -> return (Error (Invalid_credentials ("signing: " ^ m)))
+    | Ok assertion ->
+        let url = f.token_uri in
+        let* r =
+          post_form http url
+            [ ("grant_type", jwt_bearer_grant); ("assertion", assertion) ]
+        in
+        return (answer ~url (oauth_token http) r)
+
+  let self_signed_jwt ~now ~signer ?(lifetime = 3600.) target
+      (f : File.service_account) () =
+    let iat = Float.round (now ()) in
+    let exp = iat +. lifetime in
+    let claims =
+      jobj
+        ([ ("iss", jstr f.client_email); ("sub", jstr f.client_email) ]
+        @ (match target with
+          | `Audience a -> [ ("aud", jstr a) ]
+          | `Scopes s -> [ ("scope", jstr (String.concat " " s)) ])
+        @ [ ("iat", Jsont.Json.number iat); ("exp", Jsont.Json.number exp) ])
+    in
+    return
+      (match
+         Jwt.encode signer ~header:(Jwt.header ?kid:f.private_key_id ()) ~claims
+       with
+      | Ok token -> Ok { token; expiry = Some exp }
+      | Error m -> Error (Invalid_credentials ("signing: " ^ m)))
+
+  module Metadata = struct
+    let host ?(getenv = Sys.getenv_opt) () =
+      match nonempty getenv "GCE_METADATA_HOST" with
+      | Some h -> h
+      | None -> (
+          match nonempty getenv "GCE_METADATA_ROOT" with
+          | Some h -> h
+          | None -> metadata_default_host)
+
+    let flavor = ("Metadata-Flavor", "Google")
+
+    let is_google (r : Gcloud_runtime.raw) =
+      List.exists
+        (fun (k, v) ->
+          String.lowercase_ascii k = "metadata-flavor"
+          && String.trim v = "Google")
+        r.headers
+
+    let url ?getenv ?(query = []) path =
+      let q = match query with [] -> "" | q -> "?" ^ form_encode q in
+      Printf.sprintf "http://%s/computeMetadata/v1/%s%s" (host ?getenv ()) path
+        q
+
+    (* The Python library makes 5 attempts. *)
+    let fetch http ?getenv ?query path =
+      let url = url ?getenv ?query path in
+      let* r =
+        http.send ~attempts:5
+          { meth = "GET"; url; headers = [ flavor ]; body = None }
+      in
+      return
+        (match r with
+        | Error message -> Error (Unreachable { url; message })
+        | Ok r when r.status >= 200 && r.status < 300 && not (is_google r) ->
+            Error
+              (Unreachable
+                 { url; message = "no Metadata-Flavor: Google in the answer" })
+        | Ok r -> Ok (url, r))
+
+    let get http ?getenv ?query path =
+      let* r = fetch http ?getenv ?query path in
+      return
+        (match r with
+        | Error e -> Error e
+        | Ok (_, r) when r.status >= 200 && r.status < 300 -> Ok r.body
+        | Ok (url, r) -> Error (refused ~url r))
+
+    let detect http ?(getenv = Sys.getenv_opt) ?(read_file = read_file_default)
+        () =
+      if getenv "NO_GCE_CHECK" = Some "true" then return false
+      else
+        let ip =
+          Option.value ~default:metadata_default_ip
+            (nonempty getenv "GCE_METADATA_IP")
+        in
+        let float k d =
+          Option.value ~default:d
+            (Option.bind (nonempty getenv k) float_of_string_opt)
+        in
+        let timeout = float "GCE_METADATA_TIMEOUT" 3. in
+        let attempts =
+          max 1 (int_of_float (float "GCE_METADATA_DETECT_RETRIES" 3.))
+        in
+        let* r =
+          http.send ~timeout ~attempts
+            {
+              meth = "GET";
+              url = "http://" ^ ip;
+              headers = [ flavor ];
+              body = None;
+            }
+        in
+        match r with
+        | Ok r when r.status = 200 && is_google r -> return true
+        | _ ->
+            return
+              ((not Sys.win32)
+              &&
+              match read_file "/sys/class/dmi/id/product_name" with
+              | Ok s -> String.starts_with ~prefix:"Google" (String.trim s)
+              | Error _ -> false)
+
+    let account_path account rest =
+      Printf.sprintf "instance/service-accounts/%s/%s"
+        (Option.value ~default:"default" account)
+        rest
+
+    let token http ?getenv ?scopes ?account () () =
+      let query =
+        match scopes with
+        | Some s -> [ ("scopes", String.concat "," s) ]
+        | None -> []
+      in
+      let* r = fetch http ?getenv ~query (account_path account "token") in
+      return
+        (match r with
+        | Error e -> Error e
+        | Ok (url, r) -> answer ~url (oauth_token http) (Ok r))
+
+    let id_token http ?getenv ?account ?(full = false) ?(licenses = false)
+        ~audience () () =
+      let query =
+        [ ("audience", audience) ]
+        @ (if full then [ ("format", "full") ] else [])
+        @ if full && licenses then [ ("licenses", "TRUE") ] else []
+      in
+      let* r = get http ?getenv ~query (account_path account "identity") in
+      return
+        (match r with
+        | Error e -> Error e
+        | Ok jwt -> (
+            let jwt = String.trim jwt in
+            match Jwt.expiry jwt with
+            | Some exp -> Ok { token = jwt; expiry = Some exp }
+            | None ->
+                Error
+                  (Unreachable
+                     {
+                       url = url ?getenv (account_path account "identity");
+                       message = "not a JWT with an exp claim";
+                     })))
+
+    let trimmed r = return (Result.map String.trim r)
+
+    let project_id http ?getenv () =
+      let* r = get http ?getenv "project/project-id" in
+      trimmed r
+
+    let email http ?getenv ?account () =
+      let* r = get http ?getenv (account_path account "email") in
+      trimmed r
+
+    let universe_domain http ?getenv () =
+      let* r = get http ?getenv "universe/universe-domain" in
+      return
+        (match r with
+        | Ok s when String.trim s <> "" -> Ok (String.trim s)
+        | Ok _ | Error (Refused { status = 404; _ }) ->
+            Ok default_universe_domain
+        | Error e -> Error e)
+  end
+
+  (* With [source]'s token, as the Authorization header. *)
+  let with_source source f =
+    let* t = token source in
+    match t with Error e -> return (Error e) | Ok t -> f (headers source t)
+
+  let iam_call http ~source url body decode =
+    with_source source (fun headers ->
+        let* r = post_json http ~headers url body in
+        return (answer ~url decode r))
+
+  let impersonated http ~source ?(delegates = []) ?(lifetime = 3600)
+      ?(scopes = [ cloud_platform_scope ])
+      ?(universe_domain = default_universe_domain) email () =
+    let url =
+      iam_credentials_url ~universe:universe_domain email "generateAccessToken"
+    in
+    let body =
+      jobj
+        ((if delegates = [] then []
+          else [ ("delegates", Jsont.Json.list (List.map jstr delegates)) ])
+        @ [
+            ("scope", Jsont.Json.list (List.map jstr scopes));
+            ("lifetime", jstr (Printf.sprintf "%ds" lifetime));
+          ])
+    in
+    iam_call http ~source url body (fun j ->
+        match (str_nonempty j "accessToken", str j "expireTime") with
+        | Some token, Some e -> (
+            match parse_rfc3339 e with
+            | Some expiry -> Ok { token; expiry = Some expiry }
+            | None -> Error ("bad expireTime " ^ e))
+        | _ -> Error "no accessToken and expireTime in the response")
+
+  let impersonated_id_token http ~source ?(delegates = [])
+      ?(include_email = false) ?(universe_domain = default_universe_domain)
+      ~audience email () =
+    let url =
+      iam_credentials_url ~universe:universe_domain email "generateIdToken"
+    in
+    let body =
+      jobj
+        ([ ("audience", jstr audience) ]
+        @ (if delegates = [] then []
+           else [ ("delegates", Jsont.Json.list (List.map jstr delegates)) ])
+        @ [ ("includeEmail", Jsont.Json.bool include_email) ])
+    in
+    iam_call http ~source url body (fun j ->
+        match str_nonempty j "token" with
+        | Some token -> Ok { token; expiry = Jwt.expiry token }
+        | None -> Error "no token in the response")
+
+  let basic (id, secret) =
+    ("Authorization", "Basic " ^ Jwt.base64 (id ^ ":" ^ secret))
+
+  let sts_exchange http ?url ?client ?options ~audience ~subject_token_type
+      ~scopes subject_token =
+    let url = Option.value url ~default:"https://sts.googleapis.com/v1/token" in
+    let fields =
+      [
+        ("grant_type", token_exchange_grant);
+        ("audience", audience);
+        ("scope", String.concat " " scopes);
+        ("requested_token_type", access_token_type);
+        ("subject_token", subject_token);
+        ("subject_token_type", subject_token_type);
+      ]
+      (* Percent-encoded before the form encoding, as by the Python and Go
+         libraries. *)
+      @
+      match options with
+      | Some o -> [ ("options", url_encode o) ]
+      | None -> []
+    in
+    let fields = List.filter (fun (_, v) -> v <> "") fields in
+    let headers = match client with Some c -> [ basic c ] | None -> [] in
+    let* r = post_form http ~headers url fields in
+    return (answer ~url (oauth_token http ~require_expiry:true) r)
+
+  let subject_token http ~read_file (f : File.external_account) =
+    let extract ~where format body =
+      match format with
+      | File.Text ->
+          if String.trim body = "" then
+            Error (Invalid_credentials (where ^ ": empty subject token"))
+          else Ok (String.trim body)
+      | Json field -> (
+          match parse_json body with
+          | Ok j -> (
+              match str_nonempty j field with
+              | Some t -> Ok t
+              | None ->
+                  Error
+                    (Invalid_credentials
+                       (Printf.sprintf "%s: no %S member" where field)))
+          | Error e -> Error (Invalid_credentials (where ^ ": not JSON: " ^ e)))
+    in
+    match f.credential_source with
+    | File_source { path; format } -> (
+        match read_file path with
+        | Ok s -> return (extract ~where:path format s)
+        | Error m ->
+            return (Error (Invalid_credentials ("subject token: " ^ m))))
+    | Url_source { url; headers; format } -> (
+        let* r = http.send { meth = "GET"; url; headers; body = None } in
+        match r with
+        | Error message -> return (Error (Unreachable { url; message }))
+        | Ok r when r.status < 200 || r.status >= 300 ->
+            return (Error (refused ~url r))
+        | Ok r -> return (extract ~where:url format r.body))
+    | Executable_source _ ->
+        return
+          (Error (Unsupported "external_account: executable credential sources"))
+    | Aws_source _ ->
+        return
+          (Error
+             (Unsupported "external_account: AWS credential sources (SigV4)"))
+
+  let is_workforce_pool audience =
+    let p = "//iam.googleapis.com/locations/" in
+    String.starts_with ~prefix:p audience
+    &&
+    match String.split_on_char '/' audience with
+    | _ :: _ :: _ :: _ :: _ :: "workforcePools" :: _ -> true
+    | _ -> false
+
+  let external_account http ?(read_file = read_file_default)
+      ?(scopes = [ cloud_platform_scope ]) (f : File.external_account) () =
+    let universe =
+      Option.value f.universe_domain ~default:default_universe_domain
+    in
+    let url =
+      Option.value f.token_url
+        ~default:(Printf.sprintf "https://sts.%s/v1/token" universe)
+    in
+    let client =
+      Option.map
+        (fun id -> (id, Option.value ~default:"" f.client_secret))
+        f.client_id
+    in
+    let options =
+      match (f.workforce_pool_user_project, client) with
+      | Some p, None when is_workforce_pool f.audience ->
+          Some (json_to_string (jobj [ ("userProject", jstr p) ]))
+      | _ -> None
+    in
+    let* subject = subject_token http ~read_file f in
+    match subject with
+    | Error e -> return (Error e)
+    | Ok subject -> (
+        let sts_scopes =
+          match f.service_account_impersonation_url with
+          | Some _ -> [ iam_scope ]
+          | None -> scopes
+        in
+        let* t =
+          sts_exchange http ~url ?client ?options ~audience:f.audience
+            ~subject_token_type:f.subject_token_type ~scopes:sts_scopes subject
+        in
+        match (t, f.service_account_impersonation_url) with
+        | Error e, _ -> return (Error e)
+        | Ok t, None -> return (Ok t)
+        | Ok t, Some iurl -> (
+            match File.impersonation_target iurl with
+            | None ->
+                return
+                  (Error (Invalid_credentials ("no service account in " ^ iurl)))
+            | Some _ ->
+                let source = static t.token in
+                let lifetime =
+                  Option.value f.token_lifetime_seconds ~default:3600
+                in
+                let body =
+                  jobj
+                    [
+                      ("scope", Jsont.Json.list (List.map jstr scopes));
+                      ("lifetime", jstr (Printf.sprintf "%ds" lifetime));
+                    ]
+                in
+                iam_call http ~source iurl body (fun j ->
+                    match
+                      (str_nonempty j "accessToken", str j "expireTime")
+                    with
+                    | Some token, Some e -> (
+                        match parse_rfc3339 e with
+                        | Some expiry -> Ok { token; expiry = Some expiry }
+                        | None -> Error ("bad expireTime " ^ e))
+                    | _ -> Error "no accessToken and expireTime in the response")
+            ))
+
+  (* The default chain *)
+
+  let env_project getenv =
+    match nonempty getenv "GOOGLE_CLOUD_PROJECT" with
+    | Some p -> Some p
+    | None -> nonempty getenv "GCLOUD_PROJECT"
+
+  let rec provider_of_file http ~getenv ~read_file ~signer_of_pem ~scopes
+      (file : File.t) =
+    match file with
+    | Authorized_user u -> Ok (authorized_user http u, u.universe_domain)
+    | Service_account k -> (
+        match signer_of_pem with
+        | None ->
+            Error
+              (Unsupported
+                 "service_account keys need RS256 signing: link \
+                  gcloud.auth-service-account and pass \
+                  ~signer_of_pem:Gcloud_auth_service_account.signer")
+        | Some of_pem -> (
+            match of_pem k.private_key with
+            | Error m ->
+                Error
+                  (Invalid_credentials ("service_account private_key: " ^ m))
+            | Ok signer ->
+                let universe =
+                  Option.value k.universe_domain
+                    ~default:default_universe_domain
+                in
+                if universe <> default_universe_domain then
+                  Ok
+                    ( self_signed_jwt ~now:http.now ~signer (`Scopes scopes) k,
+                      k.universe_domain )
+                else
+                  Ok (service_account http ~signer ~scopes k, k.universe_domain)
+            ))
+    | Impersonated i -> (
+        match
+          provider_of_file http ~getenv ~read_file ~signer_of_pem
+            ~scopes:[ iam_scope ] i.source_credentials
+        with
+        | Error e -> Error e
+        | Ok (p, u) -> (
+            match
+              File.impersonation_target i.service_account_impersonation_url
+            with
+            | None ->
+                Error
+                  (Invalid_credentials
+                     ("no service account in "
+                    ^ i.service_account_impersonation_url))
+            | Some email ->
+                let source =
+                  credentials ~now:http.now ~describe:"impersonation source" p
+                in
+                let scopes = Option.value i.scopes ~default:scopes in
+                Ok
+                  ( impersonated http ~source ~delegates:i.delegates ~scopes
+                      ?universe_domain:u email,
+                    u )))
+    | External_account e ->
+        Ok (external_account http ~read_file ~scopes e, e.universe_domain)
+
+  let file_quota_project : File.t -> string option = function
+    | Authorized_user u -> u.quota_project_id
+    | Service_account _ -> None
+    | Impersonated i -> i.quota_project_id
+    | External_account e -> e.quota_project_id
+
+  let of_file http ?(getenv = Sys.getenv_opt) ?(read_file = read_file_default)
+      ?signer_of_pem ?(scopes = [ cloud_platform_scope ]) ?quota_project
+      ?describe (file : File.t) =
+    match
+      provider_of_file http ~getenv ~read_file ~signer_of_pem ~scopes file
+    with
+    | Error e -> Error e
+    | Ok (provider, universe_domain) ->
+        let quota_project =
+          match quota_project with
+          | Some q -> Some q
+          | None -> (
+              match nonempty getenv "GOOGLE_CLOUD_QUOTA_PROJECT" with
+              | Some q -> Some q
+              | None -> file_quota_project file)
+        in
+        let project =
+          match env_project getenv with
+          | Some p -> Some p
+          | None -> (
+              match file with Service_account k -> k.project_id | _ -> None)
+        in
+        let describe = Option.value describe ~default:(File.kind file) in
+        Ok
+          (credentials ?quota_project ?universe_domain
+             ~project_id:(fun () -> return project)
+             ~now:http.now ~describe provider)
+
+  let default http ?(getenv = Sys.getenv_opt) ?(read_file = read_file_default)
+      ?(file_exists = Sys.file_exists) ?windows ?signer_of_pem ?scopes
+      ?quota_project () =
+    let from_file ~what path =
+      match read_file path with
+      | Error m -> return (Error (Invalid_credentials (what ^ ": " ^ m)))
+      | Ok s -> (
+          match File.of_string s with
+          | Error m -> return (Error (Invalid_credentials (path ^ ": " ^ m)))
+          | Ok file ->
+              let describe = Printf.sprintf "%s (%s)" (File.kind file) path in
+              return
+                (of_file http ~getenv ~read_file ?signer_of_pem ?scopes
+                   ?quota_project ~describe file))
+    in
+    match adc_source ~getenv ~file_exists ?windows () with
+    | Env_file path ->
+        from_file ~what:("GOOGLE_APPLICATION_CREDENTIALS=" ^ path) path
+    | Well_known_file path -> (
+        let* c = from_file ~what:path path in
+        match c with
+        | Error _ as e -> return e
+        | Ok c ->
+            let* p = project_id c in
+            if p <> None then return (Ok c)
+            else
+              let project = gcloud_project ~getenv ~read_file ?windows () in
+              return (Ok { c with project_id = (fun () -> return project) }))
+    | Metadata_server ->
+        let* on_gce = Metadata.detect http ~getenv ~read_file () in
+        if not on_gce then
+          return
+            (Error
+               (No_credentials
+                  "GOOGLE_APPLICATION_CREDENTIALS is not set, gcloud's \
+                   application_default_credentials.json does not exist, and no \
+                   metadata server answers"))
+        else
+          let quota_project =
+            match quota_project with
+            | Some q -> Some q
+            | None -> nonempty getenv "GOOGLE_CLOUD_QUOTA_PROJECT"
+          in
+          let project_id () =
+            match env_project getenv with
+            | Some p -> return (Some p)
+            | None ->
+                let* r = Metadata.project_id http ~getenv () in
+                return (Result.to_option r)
+          in
+          (* Scopes only if asked for: the instance's otherwise. *)
+          let scopes = scopes in
+          return
+            (Ok
+               (credentials ?quota_project ~project_id ~now:http.now
+                  ~describe:
+                    ("metadata server (" ^ Metadata.host ~getenv () ^ ")")
+                  (Metadata.token http ~getenv ?scopes ())))
+end

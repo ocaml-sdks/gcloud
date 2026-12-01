@@ -1,0 +1,53 @@
+; Credentials (gcloud.auth) offline. test_key.pem is a throwaway RSA key
+; made with openssl for these tests (2026-12-01): not a credential.
+
+(library
+ (name fake_server)
+ (modules fake_server)
+ (libraries unix))
+
+(test
+ (name test_auth)
+ (modules test_auth)
+ (package gcloud)
+ (deps test_key.pem)
+ (libraries gcloud.auth gcloud.auth-service-account jsont))
+
+(library
+ (name auth_scenarios)
+ (modules auth_scenarios)
+ (libraries
+  fake_server
+  gcloud.runtime
+  gcloud.auth
+  gcloud.auth-service-account
+  unix))
+
+(test
+ (name test_auth_lwt)
+ (modules test_auth_lwt)
+ (package gcloud)
+ (deps test_key.pem)
+ (libraries
+  auth_scenarios
+  fake_server
+  gcloud.runtime
+  gcloud.lwt
+  cloudflare-api.runtime
+  cloudflare-api-lwt-curl
+  lwt
+  lwt.unix))
+
+(test
+ (name test_auth_eio)
+ (modules test_auth_eio)
+ (package gcloud)
+ (deps test_key.pem)
+ (libraries
+  auth_scenarios
+  fake_server
+  gcloud.runtime
+  gcloud.eio
+  cloudflare-api.runtime
+  eio
+  eio_main))

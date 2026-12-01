@@ -1,0 +1,12 @@
+; Gcloud_runtime offline: error bodies (both forms, as seen live), the
+; runner's view of credentials, and base URLs of generated operations.
+
+(test
+ (name test_runtime)
+ (package gcloud)
+ (libraries
+  gcloud.runtime
+  cloudflare-api.runtime
+  gcloud-api.storage.v1
+  gcloud-api.pubsub.v1
+  jsont))

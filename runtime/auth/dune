@@ -1,0 +1,13 @@
+; Credentials (application default credentials), written once over the
+; runners' I/O. No cryptography: service-account keys are signed by
+; gcloud.auth-service-account.
+
+(library
+ (name gcloud_auth)
+ (public_name gcloud.auth)
+ (libraries
+  gcloud.runtime
+  cloudflare-api.openapi-runtime
+  cloudflare-api.runtime
+  jsont
+  jsont.bytesrw))

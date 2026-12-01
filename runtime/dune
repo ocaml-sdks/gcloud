@@ -1,0 +1,11 @@
+; What generated code calls (Openapi_runtime, included), with Google's
+; credentials and errors. The runners are Cloudflare's (vendor/cloudflare).
+
+(library
+ (name gcloud_runtime)
+ (public_name gcloud.runtime)
+ (libraries
+  cloudflare-api.openapi-runtime
+  cloudflare-api.runtime
+  jsont
+  jsont.bytesrw))

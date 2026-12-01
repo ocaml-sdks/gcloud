@@ -1,0 +1,18 @@
+== errors
+HTTP 404: The specified bucket does not exist. (notFound)
+  status -, 0 details, 1 errors
+HTTP 400 INVALID_ARGUMENT: API key not valid. Please pass a valid API key. (API_KEY_INVALID)
+  status INVALID_ARGUMENT, 2 details, 0 errors
+HTTP 503: Service unavailable
+  status -, 0 details, 0 errors
+HTTP 404, unexpected response: Expected JSON value but found <
+== requests
+GET https://storage.googleapis.com/storage/v1/b/gcp-public-data-landsat/o/LC08%2F01%2Findex.csv
+  User-Agent: GCLOUD
+GET http://localhost:4443/storage/v1/b?project=p&maxResults=2
+  User-Agent: GCLOUD
+GET https://pubsub.googleapis.com/v1/projects/p/topics/t
+  User-Agent: my-app/1.0 GCLOUD
+  Authorization: Bearer ya29.token
+GET https://pubsub.googleapis.com/v1/projects/p/topics?pageSize=10&key=AIza
+  User-Agent: GCLOUD

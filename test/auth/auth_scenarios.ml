@@ -1,0 +1,901 @@
+(* The credential providers against a local fake of Google's token
+   endpoints, metadata server, IAM Credentials and STS, written once for
+   every runner. Google's hosts are rewritten to the fake's; the clock is
+   injected. The output is the same for every runner. *)
+
+module type RUNNER = sig
+  module Io : Gcloud_auth.IO
+  module Auth : Gcloud_auth.S with type 'a io = 'a Io.t
+
+  val http : now:(unit -> float) -> Auth.http
+
+  val call :
+    Auth.credentials ->
+    base:string ->
+    (string, Gcloud_runtime.error) result Io.t
+  (** [GET base/api] through a client with these credentials. *)
+
+  val all : (unit -> 'a Io.t) list -> 'a list Io.t
+end
+
+module F = Fake_server
+
+let t0 = 1_800_000_000.
+
+(* Test helpers, independent of the runner. *)
+
+let replace_all ~sub ~by s =
+  if sub = "" then s
+  else
+    let b = Buffer.create (String.length s) in
+    let n = String.length sub in
+    let rec go i =
+      if i > String.length s - n then
+        Buffer.add_string b (String.sub s i (String.length s - i))
+      else if String.sub s i n = sub then (
+        Buffer.add_string b by;
+        go (i + n))
+      else (
+        Buffer.add_char b s.[i];
+        go (i + 1))
+    in
+    go 0;
+    Buffer.contents b
+
+let pct_decode s =
+  let b = Buffer.create (String.length s) in
+  let rec go i =
+    if i < String.length s then
+      match s.[i] with
+      | '%' when i + 2 < String.length s ->
+          Buffer.add_char b
+            (Char.chr (int_of_string ("0x" ^ String.sub s (i + 1) 2)));
+          go (i + 3)
+      | '+' ->
+          Buffer.add_char b ' ';
+          go (i + 1)
+      | c ->
+          Buffer.add_char b c;
+          go (i + 1)
+  in
+  go 0;
+  Buffer.contents b
+
+let form_fields body =
+  List.filter_map
+    (fun kv ->
+      match String.index_opt kv '=' with
+      | Some i ->
+          Some
+            ( pct_decode (String.sub kv 0 i),
+              String.sub kv (i + 1) (String.length kv - i - 1) )
+      | None -> None)
+    (String.split_on_char '&' body)
+
+let jwt_parts jwt =
+  match String.split_on_char '.' jwt with
+  | [ h; c; s ] ->
+      let d x =
+        Option.value ~default:"?" (Gcloud_auth.Jwt.base64url_decode x)
+      in
+      Some (d h, d c, String.length s)
+  | _ -> None
+
+let form_value v = List.assoc_opt v
+
+module Make (R : RUNNER) = struct
+  open R
+
+  let ( let* ) = Io.bind
+  let return = Io.return
+  let clock = ref t0
+  let now () = !clock
+  let server = ref None
+  let srv () = Option.get !server
+  let fake () = F.address (srv ())
+  let tmp = ref "/nonexistent"
+
+  let scrub s =
+    replace_all ~sub:(fake ()) ~by:"FAKE" s |> replace_all ~sub:!tmp ~by:"TMP"
+
+  let google_hosts =
+    [
+      ("https://oauth2.googleapis.com", "/oauth2");
+      ("https://iamcredentials.googleapis.com", "/iam");
+      ("https://sts.googleapis.com", "/sts");
+    ]
+
+  let rewrite url =
+    List.fold_left
+      (fun u (prefix, path) ->
+        if String.starts_with ~prefix u then
+          "http://" ^ fake () ^ path
+          ^ String.sub u (String.length prefix)
+              (String.length u - String.length prefix)
+        else u)
+      url google_hosts
+
+  let http () =
+    let h = R.http ~now in
+    {
+      h with
+      Auth.send =
+        (fun ?timeout ?attempts r ->
+          h.send ?timeout ?attempts { r with url = rewrite r.url });
+    }
+
+  let print_request (r : F.request) =
+    Printf.printf "  > %s %s\n" r.meth (scrub (pct_decode r.target));
+    List.iter
+      (fun k ->
+        match F.header r k with
+        | Some v -> Printf.printf "    %s: %s\n" k v
+        | None -> ())
+      [
+        "authorization";
+        "metadata-flavor";
+        "x-goog-user-project";
+        "content-type";
+      ];
+    if r.body <> "" then
+      match F.header r "content-type" with
+      | Some "application/x-www-form-urlencoded" ->
+          List.iter
+            (fun (k, v) ->
+              let v = pct_decode v in
+              match (k, jwt_parts v) with
+              | ("assertion" | "subject_token"), Some (h, c, n) ->
+                  Printf.printf "    %s = JWT %s %s (signature: %d chars)\n" k h
+                    c n
+              | _ -> Printf.printf "    %s = %s\n" k (scrub v))
+            (form_fields r.body)
+      | _ -> Printf.printf "    %s\n" (scrub r.body)
+
+  let requests () =
+    let l = F.requests (srv ()) in
+    F.clear (srv ());
+    List.iter print_request l
+
+  let count () =
+    let n = List.length (F.requests (srv ())) in
+    F.clear (srv ());
+    n
+
+  let show_token (t : Gcloud_auth.token) =
+    Printf.sprintf "%s, %s" (scrub t.token)
+      (match t.expiry with
+      | None -> "no expiry"
+      | Some e -> Printf.sprintf "expires at t0%+.0f" (e -. t0))
+
+  let pp_auth_error e = scrub (Format.asprintf "%a" Gcloud_auth.pp_error e)
+
+  let show what r =
+    Printf.printf "%s: %s\n" what
+      (match r with
+      | Ok t -> show_token t
+      | Error e -> "error: " ^ pp_auth_error e)
+
+  let get what c =
+    let* r = Auth.token c in
+    show what r;
+    return ()
+
+  let handle h = F.set_handler (srv ()) h
+
+  (* Tokens numbered from 1 per handler. *)
+  let counter () =
+    let n = Atomic.make 0 in
+    fun () -> Atomic.fetch_and_add n 1 + 1
+
+  let token_json ?(extra = "") ?(expires_in = 3600) t =
+    F.json
+      (Printf.sprintf
+         {|{"access_token":"%s","expires_in":%d,"token_type":"Bearer"%s}|} t
+         expires_in extra)
+
+  let oauth_error ?(status = 400) e d =
+    F.json ~status
+      (Printf.sprintf {|{"error":"%s","error_description":"%s"}|} e d)
+
+  let creds ?quota_project ?margin provider =
+    Auth.credentials ?quota_project ?margin ~now ~describe:"test" provider
+
+  let user : Gcloud_auth.File.authorized_user =
+    {
+      client_id = "cid";
+      client_secret = "secret";
+      refresh_token = "1//rt";
+      quota_project_id = None;
+      universe_domain = None;
+    }
+
+  (* User credentials: refresh grant, cache, renewal, failures. *)
+  let user_credentials () =
+    print_endline "== user credentials";
+    clock := t0;
+    let next = counter () in
+    handle (fun r ->
+        match form_value "refresh_token" (form_fields r.body) with
+        | Some "bad" ->
+            oauth_error "invalid_grant" "Token has been expired or revoked."
+        | _ ->
+            let n = next () in
+            token_json
+              ~extra:(if n = 1 then {|,"refresh_token":"1//rotated"|} else "")
+              (Printf.sprintf "user-%d" n));
+    let c = creds (Auth.authorized_user (http ()) user) in
+    let* () = get "first" c in
+    requests ();
+    let* () = get "again" c in
+    Printf.printf "  requests: %d\n" (count ());
+    clock := t0 +. 3600. -. 300.;
+    let* () = get "5 min before expiry" c in
+    Printf.printf "  requests: %d\n" (count ());
+    clock := t0 +. 3600. -. 200.;
+    let* () = get "200 s before expiry" c in
+    requests ();
+    print_endline "-- refresh failing while the token is valid";
+    handle (fun _ -> oauth_error "invalid_grant" "Bad Request");
+    clock := t0 +. 3400. +. 3600. -. 200.;
+    let* () = get "within the margin" c in
+    Printf.printf "  requests: %d\n" (count ());
+    clock := !clock +. 10.;
+    let* () = get "10 s later (cooldown)" c in
+    Printf.printf "  requests: %d\n" (count ());
+    clock := !clock +. 10.;
+    let* () = get "10 s later" c in
+    Printf.printf "  requests: %d\n" (count ());
+    clock := t0 +. 3400. +. 3600. +. 1.;
+    let* () = get "expired" c in
+    Printf.printf "  requests: %d\n" (count ());
+    print_endline "-- errors";
+    let* () =
+      get "revoked"
+        (creds
+           (Auth.authorized_user (http ()) { user with refresh_token = "bad" }))
+    in
+    requests ();
+    let* () =
+      get "other universe"
+        (creds
+           (Auth.authorized_user (http ())
+              { user with universe_domain = Some "example.com" }))
+    in
+    Printf.printf "  requests: %d\n" (count ());
+    handle (fun _ -> F.json "{\"token_type\":\"Bearer\"}");
+    let* () =
+      get "no access_token" (creds (Auth.authorized_user (http ()) user))
+    in
+    handle (fun _ -> { F.status = 200; headers = []; body = "<html>" });
+    let* () = get "not JSON" (creds (Auth.authorized_user (http ()) user)) in
+    handle (fun _ -> F.json {|{"access_token":"no-expiry"}|});
+    let* () =
+      get "no expires_in" (creds (Auth.authorized_user (http ()) user))
+    in
+    handle (fun _ -> F.json ~status:503 {|{"error":"temporarily_unavailable"}|});
+    let* () =
+      let h = http () in
+      let h =
+        {
+          h with
+          Auth.send =
+            (fun ?timeout ?attempts:_ r -> h.send ?timeout ~attempts:1 r);
+        }
+      in
+      get "503" (creds (Auth.authorized_user h user))
+    in
+    F.clear (srv ());
+    print_endline "-- a token already within the margin";
+    handle (fun _ -> token_json "short");
+    let c = creds ~margin:4000. (Auth.authorized_user (http ()) user) in
+    let* () = get "first" c in
+    let* () = get "again" c in
+    Printf.printf "  requests: %d\n" (count ());
+    clock := !clock +. 16.;
+    let* () = get "after the cooldown" c in
+    Printf.printf "  requests: %d\n" (count ());
+    return ()
+
+  (* A token refused with 401 is renewed, and the request sent again once. *)
+  let api_handler ~bad next (r : F.request) =
+    if String.starts_with ~prefix:"/api" r.target then
+      match F.header r "authorization" with
+      | Some a when List.mem a bad ->
+          F.json ~status:401
+            {|{"error":{"code":401,"message":"Request had invalid authentication credentials.","status":"UNAUTHENTICATED"}}|}
+      | Some a -> { F.status = 200; headers = []; body = "hello " ^ a }
+      | None -> { F.status = 403; headers = []; body = "" }
+    else token_json (Printf.sprintf "user-%d" (next ()))
+
+  let show_call what r =
+    Printf.printf "%s: %s\n" what
+      (match r with
+      | Ok s -> s
+      | Error e ->
+          "error: " ^ scrub (Format.asprintf "%a" Gcloud_runtime.pp_error e))
+
+  let retry_on_401 () =
+    print_endline "== 401";
+    clock := t0;
+    handle (api_handler ~bad:[ "Bearer user-1" ] (counter ()));
+    let c =
+      creds ~quota_project:"quota-p" (Auth.authorized_user (http ()) user)
+    in
+    let* r = call c ~base:("http://" ^ fake ()) in
+    show_call "call" r;
+    requests ();
+    handle (api_handler ~bad:[ "Bearer user-1"; "Bearer user-2" ] (counter ()));
+    let* r =
+      call
+        (creds (Auth.authorized_user (http ()) user))
+        ~base:("http://" ^ fake ())
+    in
+    show_call "refused twice" r;
+    Printf.printf "  requests: %d\n" (count ());
+    handle (api_handler ~bad:[ "Bearer fixed" ] (counter ()));
+    let* r = call (Auth.static "fixed") ~base:("http://" ^ fake ()) in
+    show_call "static token" r;
+    Printf.printf "  requests: %d\n" (count ());
+    handle (fun _ -> oauth_error "invalid_grant" "Bad Request");
+    let* r =
+      call
+        (creds (Auth.authorized_user (http ()) user))
+        ~base:("http://" ^ fake ())
+    in
+    show_call "no token" r;
+    Printf.printf "  requests: %d\n" (count ());
+    return ()
+
+  (* N concurrent requests, one refresh. *)
+  let concurrency () =
+    print_endline "== concurrency";
+    clock := t0;
+    let next = counter () in
+    handle (fun r ->
+        if String.starts_with ~prefix:"/api" r.target then
+          { F.status = 200; headers = []; body = "ok" }
+        else (
+          Unix.sleepf 0.2;
+          token_json (Printf.sprintf "user-%d" (next ()))));
+    let c = creds (Auth.authorized_user (http ()) user) in
+    let n = 20 in
+    let calls () =
+      all (List.init n (fun _ () -> call c ~base:("http://" ^ fake ())))
+    in
+    let summary rs =
+      let ok = List.length (List.filter Result.is_ok rs) in
+      let l = F.requests (srv ()) in
+      F.clear (srv ());
+      let tokens =
+        List.length
+          (List.filter (fun (r : F.request) -> r.target = "/oauth2/token") l)
+      in
+      Printf.printf "  %d/%d ok; token requests: %d; API requests: %d\n" ok n
+        tokens
+        (List.length l - tokens)
+    in
+    print_endline "no token yet:";
+    let* rs = calls () in
+    summary rs;
+    print_endline "expired token:";
+    clock := t0 +. 4000.;
+    let* rs = calls () in
+    summary rs;
+    print_endline "within the margin:";
+    clock := t0 +. 4000. +. 3500.;
+    let* rs = calls () in
+    summary rs;
+    let* r = Auth.token c in
+    show "  token" r;
+    print_endline "all refused with 401 once:";
+    handle (fun r ->
+        if String.starts_with ~prefix:"/api" r.target then
+          if F.header r "authorization" = Some "Bearer user-3" then
+            F.json ~status:401 {|{"error":{"code":401,"message":"no"}}|}
+          else { F.status = 200; headers = []; body = "ok" }
+        else (
+          Unix.sleepf 0.2;
+          token_json "user-new"));
+    let* rs = calls () in
+    summary rs;
+    return ()
+
+  let metadata_env ?(extra = []) () =
+    let l =
+      [ ("GCE_METADATA_HOST", fake ()); ("GCE_METADATA_IP", fake ()) ] @ extra
+    in
+    fun k -> List.assoc_opt k l
+
+  let id_token exp =
+    Gcloud_auth.Jwt.base64url {|{"alg":"RS256","typ":"JWT"}|}
+    ^ "."
+    ^ Gcloud_auth.Jwt.base64url
+        (Printf.sprintf {|{"aud":"https://run.example","exp":%.0f}|} exp)
+    ^ ".c2ln"
+
+  let metadata_handler ?(flavor = true) next (r : F.request) =
+    let ok body =
+      {
+        F.status = 200;
+        headers = (if flavor then [ ("Metadata-Flavor", "Google") ] else []);
+        body;
+      }
+    in
+    if F.header r "metadata-flavor" <> Some "Google" then
+      { F.status = 403; headers = []; body = "Missing Metadata-Flavor" }
+    else
+      let path, query =
+        match String.index_opt r.target '?' with
+        | Some i ->
+            ( String.sub r.target 0 i,
+              String.sub r.target (i + 1) (String.length r.target - i - 1) )
+        | None -> (r.target, "")
+      in
+      let p = "/computeMetadata/v1/" in
+      match
+        if String.starts_with ~prefix:p path then
+          Some
+            (String.sub path (String.length p)
+               (String.length path - String.length p))
+        else None
+      with
+      | None -> ok ""
+      | Some "instance/service-accounts/default/token" ->
+          let t =
+            token_json ~expires_in:3599 (Printf.sprintf "gce-%d" (next ()))
+          in
+          {
+            t with
+            headers =
+              (if flavor then [ ("Metadata-Flavor", "Google") ] else [])
+              @ t.headers;
+          }
+      | Some "project/project-id" -> ok "my-project"
+      | Some "instance/service-accounts/default/email" ->
+          ok "123-compute@developer.gserviceaccount.com"
+      | Some "instance/service-accounts/default/identity" ->
+          ignore query;
+          ok (id_token (t0 +. 3600.))
+      | Some _ ->
+          {
+            F.status = 404;
+            headers = [ ("Metadata-Flavor", "Google") ];
+            body = "";
+          }
+
+  let no_dmi _ = Error "no DMI"
+
+  let show_result what pp r =
+    Printf.printf "%s: %s\n" what
+      (match r with Ok v -> pp v | Error e -> "error: " ^ pp_auth_error e)
+
+  let metadata () =
+    print_endline "== metadata server";
+    clock := t0;
+    handle (metadata_handler (counter ()));
+    let h = http () and getenv = metadata_env () in
+    let* d = Auth.Metadata.detect h ~getenv ~read_file:no_dmi () in
+    Printf.printf "detected: %b\n" d;
+    requests ();
+    let* d =
+      Auth.Metadata.detect h
+        ~getenv:(metadata_env ~extra:[ ("NO_GCE_CHECK", "true") ] ())
+        ~read_file:no_dmi ()
+    in
+    Printf.printf "NO_GCE_CHECK=true: %b (requests: %d)\n" d (count ());
+    let* d =
+      Auth.Metadata.detect h ~getenv
+        ~read_file:(fun f ->
+          if f = "/sys/class/dmi/id/product_name" then
+            Ok "Google Compute Engine\n"
+          else Error f)
+        ()
+    in
+    Printf.printf "with a Google DMI product name: %b\n" d;
+    F.clear (srv ());
+    let c = creds (Auth.Metadata.token h ~getenv ()) in
+    let* () = get "token" c in
+    requests ();
+    let* () = get "again" c in
+    Printf.printf "  requests: %d\n" (count ());
+    let* () =
+      get "with scopes"
+        (creds (Auth.Metadata.token h ~getenv ~scopes:[ "s1"; "s2" ] ()))
+    in
+    requests ();
+    let* r = Auth.Metadata.project_id h ~getenv () in
+    show_result "project" Fun.id r;
+    let* r = Auth.Metadata.email h ~getenv () in
+    show_result "email" Fun.id r;
+    let* r = Auth.Metadata.universe_domain h ~getenv () in
+    show_result "universe" Fun.id r;
+    requests ();
+    let* r =
+      Auth.Metadata.id_token h ~getenv ~full:true
+        ~audience:"https://run.example" () ()
+    in
+    show_result "ID token"
+      (fun (t : Gcloud_auth.token) -> show_token { t with token = "JWT" })
+      r;
+    requests ();
+    let* r = Auth.Metadata.get h ~getenv "instance/zone" in
+    show_result "missing" Fun.id r;
+    F.clear (srv ());
+    print_endline "-- without Metadata-Flavor in answers";
+    handle (metadata_handler ~flavor:false (counter ()));
+    let* d = Auth.Metadata.detect h ~getenv ~read_file:no_dmi () in
+    Printf.printf "detected: %b (requests: %d)\n" d (count ());
+    let* () = get "token" (creds (Auth.Metadata.token h ~getenv ())) in
+    F.clear (srv ());
+    return ()
+
+  let read_key () = In_channel.with_open_bin "test_key.pem" In_channel.input_all
+
+  let key : Gcloud_auth.File.service_account =
+    {
+      client_email = "sa@p.iam.gserviceaccount.com";
+      private_key = "";
+      private_key_id = Some "kid-1";
+      token_uri = "https://oauth2.googleapis.com/token";
+      project_id = Some "key-project";
+      universe_domain = None;
+    }
+
+  let signer () =
+    match Gcloud_auth_service_account.signer (read_key ()) with
+    | Ok s -> s
+    | Error m -> failwith m
+
+  let service_account () =
+    print_endline "== service account";
+    clock := t0;
+    let next = counter () in
+    handle (fun r ->
+        match form_value "grant_type" (form_fields r.body) with
+        | Some g
+          when pct_decode g = "urn:ietf:params:oauth:grant-type:jwt-bearer" ->
+            token_json (Printf.sprintf "sa-%d" (next ()))
+        | _ -> oauth_error "unsupported_grant_type" "?");
+    let c = creds (Auth.service_account (http ()) ~signer:(signer ()) key) in
+    let* () = get "token" c in
+    requests ();
+    let* r =
+      Auth.self_signed_jwt ~now ~signer:(signer ())
+        (`Audience "https://storage.googleapis.com/") key ()
+    in
+    (match r with
+    | Ok t -> (
+        match jwt_parts t.token with
+        | Some (h, c, n) ->
+            Printf.printf "self-signed: %s %s (signature: %d chars), %s\n" h c n
+              (show_token { t with token = "JWT" })
+        | None -> print_endline "self-signed: not a JWT")
+    | Error e -> print_endline (pp_auth_error e));
+    let* r =
+      Auth.self_signed_jwt ~now ~signer:(signer ())
+        (`Scopes [ "a"; "b" ])
+        key ()
+    in
+    (match r with
+    | Ok t -> (
+        match jwt_parts t.token with
+        | Some (_, c, _) -> Printf.printf "with scopes: %s\n" c
+        | None -> ())
+    | Error _ -> ());
+    Printf.printf "  requests: %d\n" (count ());
+    return ()
+
+  let iam_handler (r : F.request) =
+    if String.ends_with ~suffix:":generateAccessToken" r.target then
+      if F.header r "authorization" = Some "Bearer denied" then
+        F.json ~status:403
+          {|{"error":{"code":403,"message":"Permission 'iam.serviceAccounts.getAccessToken' denied","status":"PERMISSION_DENIED"}}|}
+      else
+        F.json
+          {|{"accessToken":"impersonated-1","expireTime":"2027-01-15T09:00:00Z"}|}
+    else if String.ends_with ~suffix:":generateIdToken" r.target then
+      F.json (Printf.sprintf {|{"token":"%s"}|} (id_token (t0 +. 3600.)))
+    else if r.target = "/sts/v1/token" then
+      let f = form_fields r.body in
+      if form_value "subject_token" f = Some "no-expiry" then
+        F.json {|{"access_token":"sts-x","token_type":"Bearer"}|}
+      else
+        F.json
+          {|{"access_token":"sts-1","issued_token_type":"urn:ietf:params:oauth:token-type:access_token","token_type":"Bearer","expires_in":3600}|}
+    else if r.target = "/subject" then
+      F.json {|{"id_token":"subject-from-url"}|}
+    else token_json "source-user"
+
+  let impersonation () =
+    print_endline "== impersonation";
+    clock := t0;
+    handle iam_handler;
+    let h = http () in
+    let target = "target@p.iam.gserviceaccount.com" in
+    let* () =
+      get "access token"
+        (creds
+           (Auth.impersonated h
+              ~source:(Auth.static "source-token")
+              ~delegates:
+                [ "projects/-/serviceAccounts/d@p.iam.gserviceaccount.com" ]
+              ~lifetime:1800 target))
+    in
+    requests ();
+    let* r =
+      Auth.impersonated_id_token h
+        ~source:(Auth.static "source-token")
+        ~include_email:true ~audience:"https://run.example" target ()
+    in
+    show_result "ID token"
+      (fun (t : Gcloud_auth.token) -> show_token { t with token = "JWT" })
+      r;
+    requests ();
+    let* () =
+      get "denied"
+        (creds (Auth.impersonated h ~source:(Auth.static "denied") target))
+    in
+    F.clear (srv ());
+    let* () =
+      get "source failing"
+        (creds
+           (Auth.impersonated h
+              ~source:
+                (creds (fun () ->
+                     return (Error (Gcloud_auth.No_credentials "none"))))
+              target))
+    in
+    Printf.printf "  requests: %d\n" (count ());
+    return ()
+
+  let write_file name contents =
+    let path = Filename.concat !tmp name in
+    Out_channel.with_open_bin path (fun oc -> output_string oc contents);
+    path
+
+  let external_file ?(extra = "") source =
+    Printf.sprintf
+      {|{"type":"external_account","audience":"//iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/pool/providers/prov","subject_token_type":"urn:ietf:params:oauth:token-type:jwt","token_url":"https://sts.googleapis.com/v1/token","credential_source":%s%s}|}
+      source extra
+
+  let external_ s =
+    match Gcloud_auth.File.of_string s with
+    | Ok (External_account e) -> e
+    | Ok _ -> failwith "not external"
+    | Error m -> failwith m
+
+  let federation () =
+    print_endline "== workload identity federation";
+    clock := t0;
+    handle iam_handler;
+    let h = http () in
+    let subject =
+      write_file "subject.json" {|{"id_token":"subject-from-file"}|}
+    in
+    let file_source =
+      Printf.sprintf
+        {|{"file":"%s","format":{"type":"json","subject_token_field_name":"id_token"}}|}
+        subject
+    in
+    let* () =
+      get "file source"
+        (creds
+           (Auth.external_account h (external_ (external_file file_source))))
+    in
+    requests ();
+    let url_source =
+      Printf.sprintf
+        {|{"url":"http://%s/subject","headers":{"Metadata":"True"},"format":{"type":"json","subject_token_field_name":"id_token"}}|}
+        (fake ())
+    in
+    let* () =
+      get "URL source, impersonation"
+        (creds
+           (Auth.external_account h
+              (external_
+                 (external_file url_source
+                    ~extra:
+                      {|,"service_account_impersonation_url":"https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken","service_account_impersonation":{"token_lifetime_seconds":600}|}))))
+    in
+    requests ();
+    let workforce =
+      Printf.sprintf
+        {|{"type":"external_account","audience":"//iam.googleapis.com/locations/global/workforcePools/wf/providers/p","subject_token_type":"urn:ietf:params:oauth:token-type:id_token","workforce_pool_user_project":"wf-project","credential_source":%s}|}
+        file_source
+    in
+    let* () =
+      get "workforce pool"
+        (creds (Auth.external_account h (external_ workforce)))
+    in
+    requests ();
+    let with_client =
+      Printf.sprintf
+        {|{"type":"external_account","audience":"a","subject_token_type":"t","token_url":"https://sts.googleapis.com/v1/token","client_id":"id","client_secret":"pw","credential_source":{"file":"%s"}}|}
+        (write_file "subject.txt" "no-expiry\n")
+    in
+    let* () =
+      get "no expires_in"
+        (creds (Auth.external_account h (external_ with_client)))
+    in
+    requests ();
+    let* () =
+      get "missing subject file"
+        (creds
+           (Auth.external_account h
+              (external_
+                 (external_file (Printf.sprintf {|{"file":"%s/none"}|} !tmp)))))
+    in
+    let* () =
+      get "executable"
+        (creds
+           (Auth.external_account h
+              (external_
+                 (external_file {|{"executable":{"command":"/bin/true"}}|}))))
+    in
+    let* () =
+      get "AWS"
+        (creds
+           (Auth.external_account h
+              (external_ (external_file {|{"environment_id":"aws1"}|}))))
+    in
+    Printf.printf "  requests: %d\n" (count ());
+    return ()
+
+  let show_creds what = function
+    | Error e ->
+        Printf.printf "%s: error: %s\n" what (pp_auth_error e);
+        return ()
+    | Ok c ->
+        let* p = Auth.project_id c in
+        let* t = Auth.token c in
+        Printf.printf "%s: %s; quota project %s; project %s; universe %s; %s\n"
+          what
+          (scrub (Auth.describe c))
+          (Option.value ~default:"-" (Auth.quota_project c))
+          (Option.value ~default:"-" p)
+          (Auth.universe_domain c)
+          (match t with
+          | Ok t -> "token " ^ show_token t
+          | Error e -> "error: " ^ pp_auth_error e);
+        return ()
+
+  let user_file =
+    {|{"type":"authorized_user","client_id":"cid","client_secret":"s","refresh_token":"1//rt","quota_project_id":"file-quota"}|}
+
+  let adc () =
+    print_endline "== default chain";
+    clock := t0;
+    let next = counter () in
+    handle (fun r ->
+        if
+          String.starts_with ~prefix:"/computeMetadata" r.target
+          || r.target = "/"
+        then metadata_handler next r
+        else iam_handler r);
+    let h = http () in
+    let env l k = List.assoc_opt k l in
+    let user = write_file "user.json" user_file in
+    let base = [ ("HOME", !tmp ^ "/home"); ("NO_GCE_CHECK", "true") ] in
+    let* r =
+      Auth.default h
+        ~getenv:(env (("GOOGLE_APPLICATION_CREDENTIALS", user) :: base))
+        ()
+    in
+    let* () = show_creds "env file" r in
+    let* r =
+      Auth.default h
+        ~getenv:
+          (env
+             ([
+                ("GOOGLE_APPLICATION_CREDENTIALS", user);
+                ("GOOGLE_CLOUD_QUOTA_PROJECT", "env-quota");
+                ("GOOGLE_CLOUD_PROJECT", "env-project");
+              ]
+             @ base))
+        ()
+    in
+    let* () = show_creds "with GOOGLE_CLOUD_*" r in
+    let* r =
+      Auth.default h ~quota_project:"arg-quota"
+        ~getenv:
+          (env
+             ([
+                ("GOOGLE_APPLICATION_CREDENTIALS", user);
+                ("GOOGLE_CLOUD_QUOTA_PROJECT", "env-quota");
+              ]
+             @ base))
+        ()
+    in
+    let* () = show_creds "with ~quota_project" r in
+    let config = Filename.concat !tmp "gcloud" in
+    Sys.mkdir config 0o700;
+    Sys.mkdir (Filename.concat config "configurations") 0o700;
+    ignore (write_file "gcloud/application_default_credentials.json" user_file);
+    ignore
+      (write_file "gcloud/configurations/config_default"
+         "[core]\nproject = gcloud-project\n");
+    let* r =
+      Auth.default h ~getenv:(env (("CLOUDSDK_CONFIG", config) :: base)) ()
+    in
+    let* () = show_creds "well-known file" r in
+    let key_file =
+      write_file "key.json"
+        (Printf.sprintf
+           {|{"type":"service_account","project_id":"key-project","private_key_id":"kid","private_key":%S,"client_email":"sa@key-project.iam.gserviceaccount.com","client_id":"1","token_uri":"https://oauth2.googleapis.com/token"}|}
+           (read_key ()))
+    in
+    let key_env = env (("GOOGLE_APPLICATION_CREDENTIALS", key_file) :: base) in
+    let* r = Auth.default h ~getenv:key_env () in
+    let* () = show_creds "service account, no signer" r in
+    let* r =
+      Auth.default h ~getenv:key_env
+        ~signer_of_pem:Gcloud_auth_service_account.signer ()
+    in
+    let* () = show_creds "service account" r in
+    F.clear (srv ());
+    let imp =
+      write_file "imp.json"
+        ({|{"type":"impersonated_service_account","service_account_impersonation_url":"https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/t@p.iam.gserviceaccount.com:generateAccessToken","delegates":[],"quota_project_id":"imp-quota","source_credentials":|}
+       ^ user_file ^ "}")
+    in
+    let* r =
+      Auth.default h
+        ~getenv:(env (("GOOGLE_APPLICATION_CREDENTIALS", imp) :: base))
+        ()
+    in
+    let* () = show_creds "impersonated" r in
+    requests ();
+    let* r =
+      Auth.default h
+        ~getenv:
+          (env
+             (("GOOGLE_APPLICATION_CREDENTIALS", !tmp ^ "/missing.json") :: base))
+        ()
+    in
+    let* () = show_creds "missing file" r in
+    let bad =
+      write_file "bad.json" {|{"type":"authorized_user","client_id":"c"}|}
+    in
+    let* r =
+      Auth.default h
+        ~getenv:(env (("GOOGLE_APPLICATION_CREDENTIALS", bad) :: base))
+        ()
+    in
+    let* () = show_creds "malformed file" r in
+    let* r = Auth.default h ~getenv:(env base) ~read_file:no_dmi () in
+    let* () = show_creds "nothing" r in
+    let* r =
+      Auth.default h
+        ~getenv:
+          (env
+             [
+               ("HOME", !tmp ^ "/home");
+               ("GCE_METADATA_HOST", fake ());
+               ("GCE_METADATA_IP", fake ());
+             ])
+        ~read_file:no_dmi ()
+    in
+    let* () = show_creds "metadata server" r in
+    requests ();
+    return ()
+
+  let main s =
+    server := Some s;
+    tmp := Filename.temp_dir "gcloud-auth-test" "";
+    List.fold_left
+      (fun acc scenario ->
+        let* () = acc in
+        F.clear s;
+        scenario ())
+      (return ())
+      [
+        user_credentials;
+        retry_on_401;
+        concurrency;
+        metadata;
+        service_account;
+        impersonation;
+        federation;
+        adc;
+      ]
+end

@@ -107,6 +107,9 @@
               }
             }
           }
+        },
+        "tree": {
+          "$ref": "Tree"
         }
       }
     },
@@ -351,6 +354,48 @@
           "type": "array",
           "items": {
             "type": "string"
+          }
+        },
+        "nextPageToken": {
+          "type": "string"
+        }
+      }
+    },
+    "Tree": {
+      "id": "Tree",
+      "type": "object",
+      "description": "Mutually recursive with Branch.",
+      "properties": {
+        "branches": {
+          "type": "array",
+          "items": {
+            "$ref": "Branch"
+          }
+        }
+      }
+    },
+    "Branch": {
+      "id": "Branch",
+      "type": "object",
+      "properties": {
+        "tree": {
+          "$ref": "Tree"
+        },
+        "size": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
+    "Files": {
+      "id": "Files",
+      "type": "object",
+      "description": "A list of files: named like the resource files.",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "File"
           }
         },
         "nextPageToken": {
@@ -858,6 +903,29 @@
           "parameterOrder": [
             "bucket"
           ]
+        },
+        "list": {
+          "id": "example.files.list",
+          "path": "b/{bucket}/f",
+          "httpMethod": "GET",
+          "description": "Lists files.\n\nNote: two views:\n   \n   - \n   The short one.\n   - \n   The long one.",
+          "parameters": {
+            "bucket": {
+              "type": "string",
+              "location": "path",
+              "required": true
+            },
+            "pageToken": {
+              "type": "string",
+              "location": "query"
+            }
+          },
+          "parameterOrder": [
+            "bucket"
+          ],
+          "response": {
+            "$ref": "Files"
+          }
         }
       }
     }

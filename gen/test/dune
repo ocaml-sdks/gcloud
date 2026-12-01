@@ -5,14 +5,30 @@
 ; any, int64, uint64 and bytes as strings, prefixed schema names (and their
 ; collisions), inline enums and objects, parameter enums (shared and not),
 ; enum and member docs, deprecation, Empty responses, pagination (rule and
-; pages.json). The generated library is compiled, and gen_test prints the
+; pages.json), a schema named like a resource, a list item quirk of
+; descriptions, schemas in units by the resources using them, at most 4
+; schemas each (--chunk). The generated library is compiled, and gen_test prints the
 ; generator's report, requests, and values decoded and encoded back.
 
 (rule
  (targets
   gcloud_example_v1.ml
-  types.ml
-  types.mli
+  schemas_1.ml
+  schemas_1.mli
+  schemas_2.ml
+  schemas_2.mli
+  schemas_3.ml
+  schemas_3.mli
+  schemas_4.ml
+  schemas_4.mli
+  schemas_5.ml
+  schemas_5.mli
+  schemas_6.ml
+  schemas_6.mli
+  schemas_7.ml
+  schemas_7.mli
+  schemas_8.ml
+  schemas_8.mli
   files.ml
   files.mli
   projects_items.ml
@@ -30,6 +46,8 @@
    (run
     %{exe:../src/main.exe}
     --no-dune
+    --chunk
+    4
     --pages
     pages.json
     discovery.json
@@ -39,14 +57,7 @@
 
 (library
  (name gcloud_example_v1)
- (modules
-  gcloud_example_v1
-  types
-  files
-  projects_items
-  projects_items_notes
-  projects_locations
-  projects_others)
+ (modules :standard \ gen_test)
  (flags
   (:standard -w -a))
  (libraries gcloud.runtime jsont))
@@ -55,7 +66,7 @@
  (name gen_test)
  (modules gen_test)
  (package gcloud-gen)
- (deps gen.log)
+ (deps gen.log schemas_5.mli schemas_6.mli files.mli projects_locations.mli)
  (libraries
   gcloud_example_v1
   gcloud.runtime

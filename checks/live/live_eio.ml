@@ -14,7 +14,7 @@ let () =
   let l = Gcloud_eio.run client (D.Apis.list ~name:"storage" ()) in
   Printf.printf "discovery.apis.list ~name:storage:";
   List.iter
-    (fun (a : D.Apis.Directory_list_items_item.t) ->
+    (fun (a : D.Directory_list_items_item.t) ->
       Printf.printf " %s" (Option.value ~default:"?" a.id))
     (Option.value ~default:[] l.items);
   print_newline ();

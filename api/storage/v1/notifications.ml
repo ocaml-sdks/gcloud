@@ -2,121 +2,6 @@
 
 [@@@warning "-30"]
 
-module Notification = struct
-  type t = {
-    custom_attributes : string Gcloud_runtime.String_map.t option;
-    etag : string option;
-    event_types : string list option;
-    id : string option;
-    kind : string option;
-    object_name_prefix : string option;
-    payload_format : string option;
-    self_link : string option;
-    topic : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Notification"
-      (fun
-        custom_attributes
-        etag
-        event_types
-        id
-        kind
-        object_name_prefix
-        payload_format
-        self_link
-        topic
-      ->
-        {
-          custom_attributes;
-          etag;
-          event_types;
-          id;
-          kind;
-          object_name_prefix;
-          payload_format;
-          self_link;
-          topic;
-        })
-    |> Jsont.Object.mem "custom_attributes"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_attributes)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "event_types"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.event_types)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "object_name_prefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.object_name_prefix)
-    |> Jsont.Object.mem "payload_format" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payload_format)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "topic" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.topic)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?custom_attributes ?etag ?event_types ?id ?kind ?object_name_prefix
-      ?payload_format ?self_link ?topic () =
-    {
-      custom_attributes;
-      etag;
-      event_types;
-      id;
-      kind;
-      object_name_prefix;
-      payload_format;
-      self_link;
-      topic;
-    }
-end
-
-module Notifications = struct
-  type t = { items : Notification.t list option; kind : string option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Notifications" (fun items kind -> { items; kind })
-    |> Jsont.Object.mem "items"
-         (Jsont.option (Jsont.list Notification.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?items ?kind () = { items; kind }
-end
-
-let get ~bucket ~notification ?user_project () =
-  Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [
-           "/storage/v1/b/";
-           Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
-           "/notificationConfigs/";
-           Gcloud_runtime.path_segment (Stdlib.Fun.id notification);
-         ])
-    ~query:
-      (Stdlib.List.concat
-         [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
-    ~response:(Gcloud_runtime.Json Notification.jsont) ()
-
 let delete ~bucket ~notification ?user_project () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://storage.googleapis.com/"
     ~path:
@@ -132,19 +17,20 @@ let delete ~bucket ~notification ?user_project () =
          [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
     ~response:Gcloud_runtime.Empty ()
 
-let list ~bucket ?user_project () =
+let get ~bucket ~notification ?user_project () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [
            "/storage/v1/b/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
-           "/notificationConfigs";
+           "/notificationConfigs/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id notification);
          ])
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
-    ~response:(Gcloud_runtime.Json Notifications.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_14.Notification.jsont) ()
 
 let insert ~bucket ?user_project ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
@@ -158,5 +44,19 @@ let insert ~bucket ?user_project ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
-    ~body:(Gcloud_runtime.Json_body (Notification.jsont, body))
-    ~response:(Gcloud_runtime.Json Notification.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_14.Notification.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_14.Notification.jsont) ()
+
+let list ~bucket ?user_project () =
+  Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/storage/v1/b/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
+           "/notificationConfigs";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
+    ~response:(Gcloud_runtime.Json Schemas_14.Notifications_schema.jsont) ()

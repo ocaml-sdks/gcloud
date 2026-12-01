@@ -2,134 +2,6 @@
 
 [@@@warning "-30"]
 
-module Compiled_proto_schema = struct
-  type t = { compiled_bytes : string option; root_message : string option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Compiled_proto_schema"
-      (fun compiled_bytes root_message -> { compiled_bytes; root_message })
-    |> Jsont.Object.mem "compiledBytes" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.compiled_bytes)
-    |> Jsont.Object.mem "rootMessage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.root_message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?compiled_bytes ?root_message () = { compiled_bytes; root_message }
-end
-
-module Schema_type = struct
-  type t = TYPE_UNSPECIFIED | PROTOCOL_BUFFER | AVRO | Other of string
-
-  let of_string = function
-    | "TYPE_UNSPECIFIED" -> TYPE_UNSPECIFIED
-    | "PROTOCOL_BUFFER" -> PROTOCOL_BUFFER
-    | "AVRO" -> AVRO
-    | s -> Other s
-
-  let to_string = function
-    | TYPE_UNSPECIFIED -> "TYPE_UNSPECIFIED"
-    | PROTOCOL_BUFFER -> "PROTOCOL_BUFFER"
-    | AVRO -> "AVRO"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Schema_type" ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Schema = struct
-  type t = {
-    compiled_proto_schema : Compiled_proto_schema.t option;
-    definition : string option;
-    name : string option;
-    revision_create_time : string option;
-    revision_id : string option;
-    type_ : Schema_type.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Schema"
-      (fun
-        compiled_proto_schema
-        definition
-        name
-        revision_create_time
-        revision_id
-        type_
-      ->
-        {
-          compiled_proto_schema;
-          definition;
-          name;
-          revision_create_time;
-          revision_id;
-          type_;
-        })
-    |> Jsont.Object.mem "compiledProtoSchema"
-         (Jsont.option Compiled_proto_schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.compiled_proto_schema)
-    |> Jsont.Object.mem "definition" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.definition)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "revisionCreateTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.revision_create_time)
-    |> Jsont.Object.mem "revisionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.revision_id)
-    |> Jsont.Object.mem "type" (Jsont.option Schema_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?compiled_proto_schema ?definition ?name ?revision_create_time
-      ?revision_id ?type_ () =
-    {
-      compiled_proto_schema;
-      definition;
-      name;
-      revision_create_time;
-      revision_id;
-      type_;
-    }
-end
-
-module Commit_schema_request = struct
-  type t = { schema : Schema.t option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Commit_schema_request" (fun schema -> { schema })
-    |> Jsont.Object.mem "schema" (Jsont.option Schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?schema () = { schema }
-end
-
-module List_schemas_response = struct
-  type t = { next_page_token : string option; schemas : Schema.t list option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"List_schemas_response"
-      (fun next_page_token schemas -> { next_page_token; schemas })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "schemas"
-         (Jsont.option (Jsont.list Schema.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?next_page_token ?schemas () = { next_page_token; schemas }
-end
-
 module List_view = struct
   type t = SCHEMA_VIEW_UNSPECIFIED | BASIC | FULL | Other of string
 
@@ -149,239 +21,42 @@ module List_view = struct
     Jsont.map ~kind:"List_view" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Empty = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module Expr = struct
-  type t = {
-    description : string option;
-    expression : string option;
-    location : string option;
-    title : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Expr" (fun description expression location title ->
-        { description; expression; location; title })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?description ?expression ?location ?title () =
-    { description; expression; location; title }
-end
-
-module Binding = struct
-  type t = {
-    condition : Expr.t option;
-    members : string list option;
-    role : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Binding" (fun condition members role ->
-        { condition; members; role })
-    |> Jsont.Object.mem "condition" (Jsont.option Expr.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "members"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.members)
-    |> Jsont.Object.mem "role" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?condition ?members ?role () = { condition; members; role }
-end
-
-module Policy = struct
-  type t = {
-    bindings : Binding.t list option;
-    etag : string option;
-    version : int option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Policy" (fun bindings etag version ->
-        { bindings; etag; version })
-    |> Jsont.Object.mem "bindings"
-         (Jsont.option (Jsont.list Binding.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bindings)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?bindings ?etag ?version () = { bindings; etag; version }
-end
-
-module List_schema_revisions_response = struct
-  type t = { next_page_token : string option; schemas : Schema.t list option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"List_schema_revisions_response"
-      (fun next_page_token schemas -> { next_page_token; schemas })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "schemas"
-         (Jsont.option (Jsont.list Schema.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?next_page_token ?schemas () = { next_page_token; schemas }
-end
-
-module Rollback_schema_request = struct
-  type t = { revision_id : string option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Rollback_schema_request" (fun revision_id ->
-        { revision_id })
-    |> Jsont.Object.mem "revisionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.revision_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?revision_id () = { revision_id }
-end
-
-module Set_iam_policy_request = struct
-  type t = { policy : Policy.t option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Set_iam_policy_request" (fun policy -> { policy })
-    |> Jsont.Object.mem "policy" (Jsont.option Policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?policy () = { policy }
-end
-
-module Test_iam_permissions_request = struct
-  type t = { permissions : string list option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Test_iam_permissions_request" (fun permissions ->
-        { permissions })
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?permissions () = { permissions }
-end
-
-module Test_iam_permissions_response = struct
-  type t = { permissions : string list option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Test_iam_permissions_response" (fun permissions ->
-        { permissions })
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?permissions () = { permissions }
-end
-
-module Validate_schema_request = struct
-  type t = { schema : Schema.t option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Validate_schema_request" (fun schema -> { schema })
-    |> Jsont.Object.mem "schema" (Jsont.option Schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?schema () = { schema }
-end
-
-module Validate_schema_response = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module Validate_message_request_encoding = struct
-  type t = ENCODING_UNSPECIFIED | JSON | BINARY | Other of string
+module View = struct
+  type t = SCHEMA_VIEW_UNSPECIFIED | BASIC | FULL | Other of string
 
   let of_string = function
-    | "ENCODING_UNSPECIFIED" -> ENCODING_UNSPECIFIED
-    | "JSON" -> JSON
-    | "BINARY" -> BINARY
+    | "SCHEMA_VIEW_UNSPECIFIED" -> SCHEMA_VIEW_UNSPECIFIED
+    | "BASIC" -> BASIC
+    | "FULL" -> FULL
     | s -> Other s
 
   let to_string = function
-    | ENCODING_UNSPECIFIED -> "ENCODING_UNSPECIFIED"
-    | JSON -> "JSON"
-    | BINARY -> "BINARY"
+    | SCHEMA_VIEW_UNSPECIFIED -> "SCHEMA_VIEW_UNSPECIFIED"
+    | BASIC -> "BASIC"
+    | FULL -> "FULL"
+    | Other s -> s
+
+  let jsont = Jsont.map ~kind:"View" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module List_revisions_view = struct
+  type t = SCHEMA_VIEW_UNSPECIFIED | BASIC | FULL | Other of string
+
+  let of_string = function
+    | "SCHEMA_VIEW_UNSPECIFIED" -> SCHEMA_VIEW_UNSPECIFIED
+    | "BASIC" -> BASIC
+    | "FULL" -> FULL
+    | s -> Other s
+
+  let to_string = function
+    | SCHEMA_VIEW_UNSPECIFIED -> "SCHEMA_VIEW_UNSPECIFIED"
+    | BASIC -> "BASIC"
+    | FULL -> "FULL"
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Validate_message_request_encoding" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Validate_message_request = struct
-  type t = {
-    encoding : Validate_message_request_encoding.t option;
-    message : string option;
-    name : string option;
-    schema : Schema.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Validate_message_request"
-      (fun encoding message name schema -> { encoding; message; name; schema })
-    |> Jsont.Object.mem "encoding"
-         (Jsont.option Validate_message_request_encoding.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encoding)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "schema" (Jsont.option Schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?encoding ?message ?name ?schema () =
-    { encoding; message; name; schema }
-end
-
-module Validate_message_response = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
+    Jsont.map ~kind:"List_revisions_view" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 let commit ~name ~body () =
@@ -391,8 +66,72 @@ let commit ~name ~body () =
          [
            "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":commit";
          ])
-    ~body:(Gcloud_runtime.Json_body (Commit_schema_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schema.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_1.Commit_schema_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_1.Schema.jsont) ()
+
+let create ~parent ?schema_id ~body () =
+  Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/";
+           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+           "/schemas";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [ Gcloud_runtime.Query.opt "schemaId" Stdlib.Fun.id schema_id ])
+    ~body:(Gcloud_runtime.Json_body (Schemas_1.Schema.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_1.Schema.jsont) ()
+
+let delete ~name () =
+  Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://pubsub.googleapis.com/"
+    ~path:
+      (Stdlib.String.concat ""
+         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+    ~response:Gcloud_runtime.Empty ()
+
+let delete_revision ~name ?revision_id () =
+  Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://pubsub.googleapis.com/"
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/";
+           Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
+           ":deleteRevision";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [ Gcloud_runtime.Query.opt "revisionId" Stdlib.Fun.id revision_id ])
+    ~response:(Gcloud_runtime.Json Schemas_1.Schema.jsont) ()
+
+let get ~name ?view () =
+  Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
+    ~path:
+      (Stdlib.String.concat ""
+         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+    ~query:
+      (Stdlib.List.concat
+         [ Gcloud_runtime.Query.opt "view" View.to_string view ])
+    ~response:(Gcloud_runtime.Json Schemas_1.Schema.jsont) ()
+
+let get_iam_policy ~resource ?options_requested_policy_version () =
+  Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/";
+           Gcloud_runtime.path_reserved (Stdlib.Fun.id resource);
+           ":getIamPolicy";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Gcloud_runtime.Query.opt "options.requestedPolicyVersion"
+             Stdlib.string_of_int options_requested_policy_version;
+         ])
+    ~response:(Gcloud_runtime.Json Schemas_2.Policy.jsont) ()
 
 let list ~parent ?page_size ?page_token ?view () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
@@ -410,70 +149,7 @@ let list ~parent ?page_size ?page_token ?view () =
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "view" List_view.to_string view;
          ])
-    ~response:(Gcloud_runtime.Json List_schemas_response.jsont) ()
-
-let create ~parent ?schema_id ~body () =
-  Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [
-           "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
-           "/schemas";
-         ])
-    ~query:
-      (Stdlib.List.concat
-         [ Gcloud_runtime.Query.opt "schemaId" Stdlib.Fun.id schema_id ])
-    ~body:(Gcloud_runtime.Json_body (Schema.jsont, body))
-    ~response:(Gcloud_runtime.Json Schema.jsont) ()
-
-let get ~name ?view () =
-  Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~query:
-      (Stdlib.List.concat
-         [ Gcloud_runtime.Query.opt "view" List_view.to_string view ])
-    ~response:(Gcloud_runtime.Json Schema.jsont) ()
-
-let delete ~name () =
-  Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://pubsub.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Empty.jsont) ()
-
-let delete_revision ~name ?revision_id () =
-  Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://pubsub.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [
-           "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
-           ":deleteRevision";
-         ])
-    ~query:
-      (Stdlib.List.concat
-         [ Gcloud_runtime.Query.opt "revisionId" Stdlib.Fun.id revision_id ])
-    ~response:(Gcloud_runtime.Json Schema.jsont) ()
-
-let get_iam_policy ~resource ?options_requested_policy_version () =
-  Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [
-           "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id resource);
-           ":getIamPolicy";
-         ])
-    ~query:
-      (Stdlib.List.concat
-         [
-           Gcloud_runtime.Query.opt "options.requestedPolicyVersion"
-             Stdlib.string_of_int options_requested_policy_version;
-         ])
-    ~response:(Gcloud_runtime.Json Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_1.List_schemas_response.jsont) ()
 
 let list_revisions ~name ?page_size ?page_token ?view () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
@@ -489,9 +165,10 @@ let list_revisions ~name ?page_size ?page_token ?view () =
          [
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
-           Gcloud_runtime.Query.opt "view" List_view.to_string view;
+           Gcloud_runtime.Query.opt "view" List_revisions_view.to_string view;
          ])
-    ~response:(Gcloud_runtime.Json List_schema_revisions_response.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_1.List_schema_revisions_response.jsont) ()
 
 let rollback ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -502,8 +179,9 @@ let rollback ~name ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
            ":rollback";
          ])
-    ~body:(Gcloud_runtime.Json_body (Rollback_schema_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schema.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_1.Rollback_schema_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_1.Schema.jsont) ()
 
 let set_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -514,8 +192,9 @@ let set_iam_policy ~resource ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id resource);
            ":setIamPolicy";
          ])
-    ~body:(Gcloud_runtime.Json_body (Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Policy.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_2.Set_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_2.Policy.jsont) ()
 
 let test_iam_permissions ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -526,8 +205,11 @@ let test_iam_permissions ~resource ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id resource);
            ":testIamPermissions";
          ])
-    ~body:(Gcloud_runtime.Json_body (Test_iam_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Test_iam_permissions_response.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_2.Test_iam_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_2.Test_iam_permissions_response.jsont) ()
 
 let validate ~parent ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -538,8 +220,9 @@ let validate ~parent ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
            "/schemas:validate";
          ])
-    ~body:(Gcloud_runtime.Json_body (Validate_schema_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Validate_schema_response.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_1.Validate_schema_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_1.Validate_schema_response.jsont) ()
 
 let validate_message ~parent ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -550,5 +233,6 @@ let validate_message ~parent ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
            "/schemas:validateMessage";
          ])
-    ~body:(Gcloud_runtime.Json_body (Validate_message_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Validate_message_response.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_1.Validate_message_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_1.Validate_message_response.jsont) ()

@@ -2,28 +2,6 @@
 
 [@@@warning "-30"]
 
-module List_topic_subscriptions_response = struct
-  type t = {
-    next_page_token : string option;
-    subscriptions : string list option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"List_topic_subscriptions_response"
-      (fun next_page_token subscriptions -> { next_page_token; subscriptions })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "subscriptions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subscriptions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?next_page_token ?subscriptions () =
-    { next_page_token; subscriptions }
-end
-
 let list ~topic ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
     ~path:
@@ -39,4 +17,5 @@ let list ~topic ?page_size ?page_token () =
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
-    ~response:(Gcloud_runtime.Json List_topic_subscriptions_response.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_8.List_topic_subscriptions_response.jsont) ()

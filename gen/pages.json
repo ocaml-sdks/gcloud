@@ -1,0 +1,383 @@
+{
+  "_comment": "gen/pages.json: the member holding the items of the paginated methods the rule of gen/src/discovery.ml (pages) does not resolve, by API and method id. Skeleton (2026-12-01): the methods of the 311 preferred versions left unresolved, with why, from the documents of the Discovery directory fetched that day (not the pinned gen/spec, which has only the generated APIs). Fill items (a member name) to resolve one.",
+  "admin:reports_v1": {
+    "reports.customerUsageReports.get": {
+      "items": null,
+      "why": "arrays: usageReports, warnings"
+    },
+    "reports.activities.watch": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    },
+    "reports.entityUsageReports.get": {
+      "items": null,
+      "why": "arrays: usageReports, warnings"
+    },
+    "reports.userUsageReport.get": {
+      "items": null,
+      "why": "arrays: usageReports, warnings"
+    }
+  },
+  "agenciesandbrands:v1": {
+    "agenciesandbrands.agencies.reports.results.fetchRows": {
+      "items": null,
+      "why": "arrays: rows, dateRanges"
+    }
+  },
+  "aiplatform:v1": {
+    "aiplatform.projects.locations.deploymentResourcePools.queryDeployedModels": {
+      "items": null,
+      "why": "arrays: deployedModelRefs, deployedModels"
+    },
+    "aiplatform.projects.locations.memoryBanks.memories.retrieve": {
+      "items": null,
+      "why": "no pageToken parameter or request member"
+    },
+    "aiplatform.projects.locations.reasoningEngines.memories.retrieve": {
+      "items": null,
+      "why": "no pageToken parameter or request member"
+    }
+  },
+  "apigee:v1": {
+    "apigee.organizations.environments.securityStats.queryTabularStats": {
+      "items": null,
+      "why": "arrays: values, columns"
+    },
+    "apigee.organizations.environments.securityStats.queryTimeSeriesStats": {
+      "items": null,
+      "why": "arrays: columns, values"
+    }
+  },
+  "appengine:v1": {
+    "appengine.apps.listRuntimes": {
+      "items": null,
+      "why": "no pageToken parameter or request member"
+    }
+  },
+  "bigquery:v2": {
+    "bigquery.tabledata.list": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    },
+    "bigquery.jobs.getQueryResults": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    }
+  },
+  "blogger:v3": {
+    "blogger.posts.search": {
+      "items": null,
+      "why": "no pageToken parameter or request member"
+    }
+  },
+  "books:v1": {
+    "books.series.membership.get": {
+      "items": null,
+      "why": "no pageToken parameter or request member"
+    },
+    "books.layers.list": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    }
+  },
+  "calendar:v3": {
+    "calendar.events.list": {
+      "items": null,
+      "why": "arrays: items, defaultReminders"
+    },
+    "calendar.events.watch": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    },
+    "calendar.events.instances": {
+      "items": null,
+      "why": "arrays: items, defaultReminders"
+    },
+    "calendar.settings.watch": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    },
+    "calendar.acl.watch": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    },
+    "calendar.calendarList.watch": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    }
+  },
+  "chat:v1": {
+    "chat.spaces.search": {
+      "items": null,
+      "why": "arrays: spaces, results"
+    }
+  },
+  "cloudasset:v1": {
+    "cloudasset.queryAssets": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    }
+  },
+  "cloudnumberregistry:v1alpha": {
+    "cloudnumberregistry.projects.locations.registryBooks.searchIpResources": {
+      "items": null,
+      "why": "arrays: ranges, unreachable, results"
+    }
+  },
+  "compute:v1": {
+    "compute.networkAttachments.aggregatedList": {
+      "items": null,
+      "why": "no array in the response"
+    },
+    "compute.regionSslPolicies.listAvailableFeatures": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    },
+    "compute.instanceTemplates.aggregatedList": {
+      "items": null,
+      "why": "no array in the response"
+    },
+    "compute.storagePoolTypes.aggregatedList": {
+      "items": null,
+      "why": "no array in the response"
+    },
+    "compute.backendBuckets.aggregatedList": {
+      "items": null,
+      "why": "no array in the response"
+    },
+    "compute.organizationSecurityPolicies.listPreconfiguredExpressionSets": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    },
+    "compute.sslPolicies.listAvailableFeatures": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    },
+    "compute.subnetworks.listUsable": {
+      "items": null,
+      "why": "arrays: unreachables, scopedWarnings, items"
+    },
+    "compute.securityPolicies.listPreconfiguredExpressionSets": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    }
+  },
+  "connectors:v2": {
+    "connectors.projects.locations.connections.entityTypes.list": {
+      "items": null,
+      "why": "arrays: unsupportedTypeNames, types"
+    },
+    "connectors.projects.locations.connections.actions.list": {
+      "items": null,
+      "why": "arrays: unsupportedActionNames, actions"
+    }
+  },
+  "contactcenterinsights:v1": {
+    "contactcenterinsights.projects.locations.qaQuestionTags.list": {
+      "items": null,
+      "why": "no pageToken parameter or request member"
+    }
+  },
+  "curationpartners:v1": {
+    "curationpartners.curators.reports.results.fetchRows": {
+      "items": null,
+      "why": "arrays: dateRanges, rows"
+    }
+  },
+  "dataflow:v1b3": {
+    "dataflow.projects.jobs.messages.list": {
+      "items": null,
+      "why": "arrays: autoscalingEvents, jobMessages"
+    },
+    "dataflow.projects.locations.jobs.messages.list": {
+      "items": null,
+      "why": "arrays: autoscalingEvents, jobMessages"
+    }
+  },
+  "datafusion:v1": {
+    "datafusion.projects.locations.versions.list": {
+      "items": null,
+      "why": "arrays: versions, availableVersions"
+    }
+  },
+  "dfareporting:v5": {
+    "dfareporting.billingRates.list": {
+      "items": null,
+      "why": "no pageToken parameter or request member"
+    },
+    "dfareporting.reportData.query": {
+      "items": null,
+      "why": "arrays: rows, columnHeaders"
+    }
+  },
+  "discoveryengine:v1": {
+    "discoveryengine.projects.locations.dataStores.servingConfigs.searchLite": {
+      "items": null,
+      "why": "arrays: appliedControls, results, facets, searchLinkPromotions"
+    },
+    "discoveryengine.projects.locations.dataStores.servingConfigs.search": {
+      "items": null,
+      "why": "arrays: appliedControls, results, facets, searchLinkPromotions"
+    },
+    "discoveryengine.projects.locations.collections.engines.servingConfigs.search": {
+      "items": null,
+      "why": "arrays: appliedControls, results, facets, searchLinkPromotions"
+    },
+    "discoveryengine.projects.locations.collections.engines.servingConfigs.searchLite": {
+      "items": null,
+      "why": "arrays: appliedControls, results, facets, searchLinkPromotions"
+    },
+    "discoveryengine.projects.locations.collections.dataStores.servingConfigs.searchLite": {
+      "items": null,
+      "why": "arrays: appliedControls, results, facets, searchLinkPromotions"
+    },
+    "discoveryengine.projects.locations.collections.dataStores.servingConfigs.search": {
+      "items": null,
+      "why": "arrays: appliedControls, results, facets, searchLinkPromotions"
+    }
+  },
+  "drive:v3": {
+    "drive.changes.watch": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    }
+  },
+  "fitness:v1": {
+    "fitness.users.sessions.list": {
+      "items": null,
+      "why": "arrays: session, deletedSession"
+    },
+    "fitness.users.dataSources.dataPointChanges.list": {
+      "items": null,
+      "why": "arrays: insertedDataPoint, deletedDataPoint"
+    },
+    "fitness.users.dataSources.datasets.patch": {
+      "items": null,
+      "why": "no pageToken parameter or request member"
+    }
+  },
+  "identitytoolkit:v3": {
+    "identitytoolkit.relyingparty.downloadAccount": {
+      "items": null,
+      "why": "no pageToken parameter or request member"
+    }
+  },
+  "jobs:v4": {
+    "jobs.projects.tenants.jobs.search": {
+      "items": null,
+      "why": "arrays: histogramQueryResults, matchingJobs, locationFilters"
+    },
+    "jobs.projects.tenants.jobs.searchForAlert": {
+      "items": null,
+      "why": "arrays: histogramQueryResults, matchingJobs, locationFilters"
+    }
+  },
+  "monitoring:v3": {
+    "monitoring.projects.timeSeries.query": {
+      "items": null,
+      "why": "arrays: timeSeriesData, partialErrors"
+    },
+    "monitoring.projects.timeSeries.list": {
+      "items": null,
+      "why": "arrays: timeSeries, executionErrors, unreachable"
+    },
+    "monitoring.folders.timeSeries.list": {
+      "items": null,
+      "why": "arrays: timeSeries, executionErrors, unreachable"
+    },
+    "monitoring.organizations.timeSeries.list": {
+      "items": null,
+      "why": "arrays: timeSeries, executionErrors, unreachable"
+    }
+  },
+  "places:v1": {
+    "places.places.searchText": {
+      "items": null,
+      "why": "arrays: routingSummaries, places, contextualContents"
+    }
+  },
+  "recommendationengine:v1beta1": {
+    "recommendationengine.projects.locations.catalogs.eventStores.placements.predict": {
+      "items": null,
+      "why": "arrays: itemsMissingInCatalog, results"
+    }
+  },
+  "retail:v2": {
+    "retail.projects.locations.catalogs.servingConfigs.predict": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    },
+    "retail.projects.locations.catalogs.servingConfigs.search": {
+      "items": null,
+      "why": "arrays: facets, appliedControls, experimentInfo, results, invalidConditionBoostSpecs"
+    },
+    "retail.projects.locations.catalogs.placements.predict": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    },
+    "retail.projects.locations.catalogs.placements.search": {
+      "items": null,
+      "why": "arrays: facets, appliedControls, experimentInfo, results, invalidConditionBoostSpecs"
+    }
+  },
+  "searchads360:v23": {
+    "searchads360.customers.searchAds360.search": {
+      "items": null,
+      "why": "arrays: conversionCustomMetricHeaders, results, customColumnHeaders, metricAttributes, rawEventConversionMetricHeaders, rawEventConversionDimensionHeaders, conversionCustomDimensionHeaders"
+    }
+  },
+  "spanner:v1": {
+    "spanner.projects.instances.instancePartitionOperations.list": {
+      "items": null,
+      "why": "arrays: operations, unreachableInstancePartitions"
+    }
+  },
+  "sqladmin:v1": {
+    "sql.instances.list": {
+      "items": null,
+      "why": "arrays: warnings, items"
+    },
+    "sql.Backups.ListBackups": {
+      "items": null,
+      "why": "arrays: backups, warnings"
+    },
+    "sql.users.list": {
+      "items": null,
+      "why": "no pageToken parameter or request member"
+    }
+  },
+  "storage:v1": {
+    "storage.objects.list": {
+      "items": null,
+      "why": "arrays: items, prefixes"
+    }
+  },
+  "tagmanager:v2": {
+    "tagmanager.accounts.containers.workspaces.folders.entities": {
+      "items": null,
+      "why": "arrays: trigger, tag, variable"
+    },
+    "tagmanager.accounts.containers.destinations.list": {
+      "items": null,
+      "why": "no pageToken parameter or request member"
+    }
+  },
+  "vmmigration:v1": {
+    "vmmigration.projects.locations.sources.fetchInventory": {
+      "items": null,
+      "why": "no array in the response"
+    }
+  },
+  "workloadmanager:v1": {
+    "workloadmanager.projects.locations.rules.list": {
+      "items": null,
+      "why": "no nextPageToken in the response"
+    }
+  },
+  "youtube:v3": {
+    "youtube.videoCategories.list": {
+      "items": null,
+      "why": "no pageToken parameter or request member"
+    }
+  }
+}

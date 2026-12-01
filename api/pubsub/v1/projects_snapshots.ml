@@ -2,257 +2,28 @@
 
 [@@@warning "-30"]
 
-module Create_snapshot_request = struct
-  type t = {
-    labels : string Gcloud_runtime.String_map.t option;
-    subscription : string option;
-    tags : string Gcloud_runtime.String_map.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Create_snapshot_request"
-      (fun labels subscription tags -> { labels; subscription; tags })
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "subscription" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subscription)
-    |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?labels ?subscription ?tags () = { labels; subscription; tags }
-end
-
-module Snapshot = struct
-  type t = {
-    expire_time : string option;
-    labels : string Gcloud_runtime.String_map.t option;
-    name : string option;
-    topic : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Snapshot" (fun expire_time labels name topic ->
-        { expire_time; labels; name; topic })
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expire_time)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "topic" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.topic)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?expire_time ?labels ?name ?topic () =
-    { expire_time; labels; name; topic }
-end
-
-module Update_snapshot_request = struct
-  type t = { snapshot : Snapshot.t option; update_mask : string option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Update_snapshot_request"
-      (fun snapshot update_mask -> { snapshot; update_mask })
-    |> Jsont.Object.mem "snapshot" (Jsont.option Snapshot.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot)
-    |> Jsont.Object.mem "updateMask" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_mask)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?snapshot ?update_mask () = { snapshot; update_mask }
-end
-
-module Empty = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module Expr = struct
-  type t = {
-    description : string option;
-    expression : string option;
-    location : string option;
-    title : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Expr" (fun description expression location title ->
-        { description; expression; location; title })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?description ?expression ?location ?title () =
-    { description; expression; location; title }
-end
-
-module Binding = struct
-  type t = {
-    condition : Expr.t option;
-    members : string list option;
-    role : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Binding" (fun condition members role ->
-        { condition; members; role })
-    |> Jsont.Object.mem "condition" (Jsont.option Expr.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "members"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.members)
-    |> Jsont.Object.mem "role" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?condition ?members ?role () = { condition; members; role }
-end
-
-module Policy = struct
-  type t = {
-    bindings : Binding.t list option;
-    etag : string option;
-    version : int option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Policy" (fun bindings etag version ->
-        { bindings; etag; version })
-    |> Jsont.Object.mem "bindings"
-         (Jsont.option (Jsont.list Binding.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bindings)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?bindings ?etag ?version () = { bindings; etag; version }
-end
-
-module List_snapshots_response = struct
-  type t = {
-    next_page_token : string option;
-    snapshots : Snapshot.t list option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"List_snapshots_response"
-      (fun next_page_token snapshots -> { next_page_token; snapshots })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "snapshots"
-         (Jsont.option (Jsont.list Snapshot.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshots)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?next_page_token ?snapshots () = { next_page_token; snapshots }
-end
-
-module Set_iam_policy_request = struct
-  type t = { policy : Policy.t option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Set_iam_policy_request" (fun policy -> { policy })
-    |> Jsont.Object.mem "policy" (Jsont.option Policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?policy () = { policy }
-end
-
-module Test_iam_permissions_request = struct
-  type t = { permissions : string list option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Test_iam_permissions_request" (fun permissions ->
-        { permissions })
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?permissions () = { permissions }
-end
-
-module Test_iam_permissions_response = struct
-  type t = { permissions : string list option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Test_iam_permissions_response" (fun permissions ->
-        { permissions })
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?permissions () = { permissions }
-end
-
 let create ~name ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://pubsub.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~body:(Gcloud_runtime.Json_body (Create_snapshot_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Snapshot.jsont) ()
-
-let patch ~name ~body () =
-  Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://pubsub.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~body:(Gcloud_runtime.Json_body (Update_snapshot_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Snapshot.jsont) ()
-
-let get ~snapshot () =
-  Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id snapshot) ])
-    ~response:(Gcloud_runtime.Json Snapshot.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_3.Create_snapshot_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_3.Snapshot.jsont) ()
 
 let delete ~snapshot () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://pubsub.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id snapshot) ])
-    ~response:(Gcloud_runtime.Json Empty.jsont) ()
+    ~response:Gcloud_runtime.Empty ()
+
+let get ~snapshot () =
+  Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
+    ~path:
+      (Stdlib.String.concat ""
+         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id snapshot) ])
+    ~response:(Gcloud_runtime.Json Schemas_3.Snapshot.jsont) ()
 
 let get_iam_policy ~resource ?options_requested_policy_version () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
@@ -269,7 +40,7 @@ let get_iam_policy ~resource ?options_requested_policy_version () =
            Gcloud_runtime.Query.opt "options.requestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_2.Policy.jsont) ()
 
 let list ~project ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
@@ -286,7 +57,16 @@ let list ~project ?page_size ?page_token () =
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
-    ~response:(Gcloud_runtime.Json List_snapshots_response.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_3.List_snapshots_response.jsont) ()
+
+let patch ~name ~body () =
+  Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://pubsub.googleapis.com/"
+    ~path:
+      (Stdlib.String.concat ""
+         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_3.Update_snapshot_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_3.Snapshot.jsont) ()
 
 let set_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -297,8 +77,9 @@ let set_iam_policy ~resource ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id resource);
            ":setIamPolicy";
          ])
-    ~body:(Gcloud_runtime.Json_body (Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Policy.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_2.Set_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_2.Policy.jsont) ()
 
 let test_iam_permissions ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -309,5 +90,8 @@ let test_iam_permissions ~resource ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id resource);
            ":testIamPermissions";
          ])
-    ~body:(Gcloud_runtime.Json_body (Test_iam_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Test_iam_permissions_response.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_2.Test_iam_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_2.Test_iam_permissions_response.jsont) ()

@@ -87,7 +87,11 @@ detected: true
   > GET /
     metadata-flavor: Google
 NO_GCE_CHECK=true: false (requests: 0)
-with a Google DMI product name: true
+with a Google DMI product name: true (requests: 0)
+-- detection, answered with 503
+  no hint: false (requests: 1)
+  K_SERVICE=svc: false (requests: 3)
+  GCE_METADATA_DETECT_RETRIES=2: false (requests: 2)
 token: gce-1, expires at t0+3599
   > GET /computeMetadata/v1/instance/service-accounts/default/token
     metadata-flavor: Google
@@ -112,6 +116,29 @@ missing: error: http://FAKE/computeMetadata/v1/instance/zone: HTTP 404
 -- without Metadata-Flavor in answers
 detected: false (requests: 1)
 token: error: http://FAKE/computeMetadata/v1/instance/service-accounts/default/token: no Metadata-Flavor: Google in the answer
+== user credentials: ID token
+ID token: the id_token, expires at t0+3000
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    client_id = cid
+    client_secret = secret
+    refresh_token = 1//rt
+no openid scope: error: https://oauth2.googleapis.com/token: no id_token in the response (no openid scope)
+== external_account_authorized_user
+first: wf-1, expires at t0+3600
+second (rotated refresh token): wf-2, expires at t0+3600
+  > POST /sts/v1/oauth/token
+    authorization: Basic Y2lkOnNlYw==
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    refresh_token = rt
+  > POST /sts/v1/oauth/token
+    authorization: Basic Y2lkOnNlYw==
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    refresh_token = rotated
+no expires_in: error: https://sts.googleapis.com/v1/oauth/token: no expires_in in the response
 == service account
 token: sa-1, expires at t0+3600
   > POST /oauth2/token
@@ -188,6 +215,7 @@ env file: authorized_user (TMP/user.json); quota project file-quota; project -; 
 with GOOGLE_CLOUD_*: authorized_user (TMP/user.json); quota project env-quota; project env-project; universe googleapis.com; token source-user, expires at t0+3600
 with ~quota_project: authorized_user (TMP/user.json); quota project arg-quota; project -; universe googleapis.com; token source-user, expires at t0+3600
 well-known file: authorized_user (TMP/gcloud/application_default_credentials.json); quota project file-quota; project gcloud-project; universe googleapis.com; token source-user, expires at t0+3600
+well-known file, named by the variable: authorized_user (TMP/gcloud/application_default_credentials.json); quota project file-quota; project gcloud-project; universe googleapis.com; token source-user, expires at t0+3600
 service account, no signer: error: unsupported credentials: service_account keys need RS256 signing: link gcloud.auth-service-account and pass ~signer_of_pem:Gcloud_auth_service_account.signer
 service account: service_account (TMP/key.json); quota project -; project key-project; universe googleapis.com; token source-user, expires at t0+3600
 impersonated: impersonated_service_account (TMP/imp.json); quota project imp-quota; project -; universe googleapis.com; token impersonated-1, expires at t0+3600
@@ -201,6 +229,12 @@ impersonated: impersonated_service_account (TMP/imp.json); quota project imp-quo
     authorization: Bearer source-user
     content-type: application/json
     {"scope":["https://www.googleapis.com/auth/cloud-platform"],"lifetime":"3600s"}
+workforce user: external_account_authorized_user (TMP/wf.json); quota project wf-quota; project -; universe googleapis.com; token source-user, expires at t0+3600
+  > POST /sts/v1/oauth/token
+    authorization: Basic Y2lkOnNlYw==
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    refresh_token = rt
 missing file: error: invalid credentials: GOOGLE_APPLICATION_CREDENTIALS=TMP/missing.json: TMP/missing.json: No such file or directory
 malformed file: error: invalid credentials: TMP/bad.json: authorized_user: missing member "refresh_token"
 nothing: error: no credentials: GOOGLE_APPLICATION_CREDENTIALS is not set, gcloud's application_default_credentials.json does not exist, and no metadata server answers

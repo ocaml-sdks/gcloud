@@ -7,6 +7,7 @@ external_account audience=//iam.googleapis.com/projects/1/locations/global/workl
 external_account audience=a source=url http://169.254.169.254/token (1 headers) impersonation=- lifetime=-
 external_account audience=a source=executable /bin/tok impersonation=- lifetime=-
 external_account audience=a source=aws aws1 impersonation=- lifetime=-
+external_account_authorized_user audience=//iam.googleapis.com/locations/global/workforcePools/pool/providers/prov token_url=https://sts.googleapis.com/v1/oauth/token client_id=cid quota=q
 -- malformed
 error: not JSON: Expected JSON value but found end of text
 error: not a JSON object
@@ -15,6 +16,7 @@ error: no "type" member
 error: authorized_user: missing member "refresh_token"
 error: authorized_user: missing member "refresh_token"
 error: unsupported credential type gdch_service_account
+error: external_account_authorized_user: missing member "token_url"
 error: impersonated_service_account: no service account in https://x/y
 error: credential_source: more than one of file, url, executable
 error: credential_source.format: missing member "subject_token_field_name"

@@ -4,7 +4,7 @@
     Providers are written once, over a runner's I/O ({!Make}), and an HTTP
     [send] the runner supplies: [Gcloud_lwt.Auth], [Gcloud_eio.Auth] and
     [Gcloud_async.Auth] are this functor applied. A provider fetches a
-    token; {!S.credentials} caches it, renews it {!refresh_margin} seconds
+    token; {!S.val-credentials} caches it, renews it {!refresh_margin} seconds
     before it expires with one refresh in flight, and keeps serving the
     current token while a refresh fails and the token is still valid.
 
@@ -124,11 +124,26 @@ module File : sig
   }
   (** Workload or workforce identity federation. *)
 
+  type external_authorized_user = {
+    audience : string option;  (** The workforce pool provider; not used. *)
+    refresh_token : string;
+    token_url : string;  (** [https://sts.googleapis.com/v1/oauth/token]. *)
+    client_id : string;
+    client_secret : string;
+    quota_project_id : string option;
+    universe_domain : string option;
+  }
+  (** [external_account_authorized_user]: what
+      [gcloud auth application-default login] writes for a workforce
+      identity federation user. [token_info_url], [revoke_url], and a
+      [token] with its [expiry] are ignored. *)
+
   type t =
     | Authorized_user of authorized_user
     | Service_account of service_account
     | Impersonated of impersonated
     | External_account of external_account
+    | External_authorized_user of external_authorized_user
 
   and impersonated = {
     service_account_impersonation_url : string;
@@ -142,8 +157,8 @@ module File : sig
       writes. *)
 
   val of_string : string -> (t, string) result
-  (** A credential file's contents. Other types ([gdch_service_account],
-      [external_account_authorized_user]) are errors. *)
+  (** A credential file's contents. Other types ([gdch_service_account])
+      are errors. *)
 
   val kind : t -> string
   (** Its [type]. *)
@@ -272,7 +287,7 @@ module type S = sig
       Gcloud_runtime.raw Gcloud_runtime.op ->
       (Gcloud_runtime.raw, Cloudflare_runtime.error) result io) ->
     http
-  (** An {!http} from a runner's [run] of a raw operation. *)
+  (** An {!type-http} from a runner's [run] of a raw operation. *)
 
   (** {2 Credentials} *)
 
@@ -293,7 +308,7 @@ module type S = sig
     describe:string ->
     provider ->
     credentials
-  (** Cache [provider]'s token: renewed [margin] (default {!refresh_margin})
+  (** Cache [provider]'s token: renewed [margin] (default {!Gcloud_auth.refresh_margin})
       seconds before its expiry, with a single refresh in flight. If a
       refresh fails while the token has not expired, the token is kept, and
       no refresh is tried for [cooldown] (default 15) seconds; likewise when
@@ -310,7 +325,7 @@ module type S = sig
 
   val invalidate : credentials -> token -> unit
   (** This token was refused (HTTP 401): if it is still the current one, the
-      next {!token} fetches a new one. *)
+      next {!val-token} fetches a new one. *)
 
   val headers : credentials -> token -> (string * string) list
   (** [Authorization: Bearer], and [x-goog-user-project] if a quota project
@@ -334,10 +349,24 @@ module type S = sig
 
   val authorized_user :
     http -> ?scopes:string list -> File.authorized_user -> provider
-  (** User credentials: a refresh-token grant at {!oauth_token_url}. No
+  (** User credentials: a refresh-token grant at {!Gcloud_auth.oauth_token_url}. No
       [scope] is sent unless [scopes] is given (the grant keeps the scopes
       of the login). A rotated refresh token is used from then on. Fails
       outside the default universe, as the Python library does. *)
+
+  val authorized_user_id_token : http -> File.authorized_user -> provider
+  (** The ID token of user credentials: the [id_token] of the refresh-token
+      grant's answer, present when the login included the [openid] scope
+      (gcloud's does). Its audience is the OAuth client id; its expiry, its
+      [exp] claim. (The Python library's [Credentials.id_token].) *)
+
+  val external_authorized_user :
+    http -> File.external_authorized_user -> provider
+  (** Workforce identity federation users
+      ([gcloud auth application-default login] with a login configuration):
+      a refresh-token grant at the file's [token_url] (STS), with the client
+      id and secret by HTTP basic authentication. [expires_in] is required
+      in the answer. A rotated refresh token is used from then on. *)
 
   val service_account :
     http ->
@@ -346,9 +375,9 @@ module type S = sig
     File.service_account ->
     provider
   (** A JWT signed with the key (claims [iss], [scope], [aud] =
-      {!oauth_token_url}, [iat], [exp] one hour later), exchanged at the
+      {!Gcloud_auth.oauth_token_url}, [iat], [exp] one hour later), exchanged at the
       file's [token_uri] ([urn:ietf:params:oauth:grant-type:jwt-bearer]).
-      [scopes] defaults to {!cloud_platform_scope}. *)
+      [scopes] defaults to {!Gcloud_auth.cloud_platform_scope}. *)
 
   val self_signed_jwt :
     now:(unit -> float) ->
@@ -375,12 +404,16 @@ module type S = sig
       ?read_file:(string -> (string, string) result) ->
       unit ->
       bool io
-    (** Whether a metadata server answers, as the Python library checks:
-        [false] if [NO_GCE_CHECK=true]; else [GET http://GCE_METADATA_IP]
-        (default [169.254.169.254]) answered with 200 and
-        [Metadata-Flavor: Google], within [GCE_METADATA_TIMEOUT] (3 s), in
-        [GCE_METADATA_DETECT_RETRIES] (3) attempts; else, on Linux, a DMI
-        product name starting with [Google]. *)
+    (** Whether we run on Google Cloud, with the Python library's answer
+        but faster off Google Cloud: [false] if [NO_GCE_CHECK=true]; [true]
+        if, on Linux, the DMI product name starts with [Google] (no
+        request); else whether [GET http://GCE_METADATA_IP] (default
+        [169.254.169.254]) is answered with 200 and
+        [Metadata-Flavor: Google], within [GCE_METADATA_TIMEOUT] seconds, in
+        [GCE_METADATA_DETECT_RETRIES] attempts. These default to 3 and 3
+        (the Python library's) where Cloud Run, Cloud Functions or App
+        Engine variables are set ([K_SERVICE], [CLOUD_RUN_JOB],
+        [FUNCTION_TARGET], [GAE_SERVICE]), else to 1 s and 1 attempt. *)
 
     val get :
       http ->
@@ -435,7 +468,7 @@ module type S = sig
       ?getenv:(string -> string option) ->
       unit ->
       (string, error) result io
-    (** [universe/universe-domain]; {!default_universe_domain} if absent
+    (** [universe/universe-domain]; {!Gcloud_auth.default_universe_domain} if absent
         (404) or empty. *)
   end
 
@@ -453,7 +486,7 @@ module type S = sig
       [source]'s token. [delegates]: the chain of service accounts
       ([projects/-/serviceAccounts/EMAIL]); [lifetime] in seconds (default
       3600; at most 3600 unless an organisation policy allows 12 h);
-      [scopes] defaults to {!cloud_platform_scope}. *)
+      [scopes] defaults to {!Gcloud_auth.cloud_platform_scope}. *)
 
   val impersonated_id_token :
     http ->
@@ -493,7 +526,7 @@ module type S = sig
   (** Workload identity federation: the subject token (file or URL source),
       exchanged at STS, then, with [service_account_impersonation_url],
       exchanged for the service account's token. Executable and AWS sources
-      fail with {!Unsupported}. *)
+      fail with {!Gcloud_auth.Unsupported}. *)
 
   (** {2 The default chain} *)
 
@@ -509,7 +542,7 @@ module type S = sig
     (credentials, error) result
   (** Credentials from a credential file's contents. Service-account keys
       need [signer_of_pem] ([Gcloud_auth_service_account.signer]); in
-      another universe than {!default_universe_domain}, they use a
+      another universe than {!Gcloud_auth.default_universe_domain}, they use a
       self-signed JWT with scopes. The quota project is [quota_project],
       else [GOOGLE_CLOUD_QUOTA_PROJECT], else the file's. The project id is
       [GOOGLE_CLOUD_PROJECT] (or [GCLOUD_PROJECT]), else the key's
@@ -528,12 +561,14 @@ module type S = sig
     (credentials, error) result io
   (** Application default credentials: the file of
       [GOOGLE_APPLICATION_CREDENTIALS], else gcloud's well-known file, else
-      the metadata server if {!Metadata.detect}ed; {!No_credentials}
-      otherwise. [scopes] (default {!cloud_platform_scope}) apply to
+      the metadata server if {!Metadata.detect}ed; {!Gcloud_auth.No_credentials}
+      otherwise. [scopes] (default {!Gcloud_auth.cloud_platform_scope}) apply to
       service accounts, impersonation and federation; user credentials keep
       their login's, the metadata server its instance's. For the well-known
-      file, the project id falls back to gcloud's configuration
-      ({!gcloud_project}); for the metadata server, to [project/project-id].
+      file (also when [GOOGLE_APPLICATION_CREDENTIALS] names it), the
+      project id falls back to gcloud's configuration
+      ({!Gcloud_auth.gcloud_project}); for the metadata server, to
+      [project/project-id].
       [read_file] defaults to reading with the standard library,
       [file_exists] to [Sys.file_exists]. *)
 end

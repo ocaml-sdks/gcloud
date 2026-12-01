@@ -139,11 +139,22 @@ module File = struct
     universe_domain : string option;
   }
 
+  type external_authorized_user = {
+    audience : string option;
+    refresh_token : string;
+    token_url : string;
+    client_id : string;
+    client_secret : string;
+    quota_project_id : string option;
+    universe_domain : string option;
+  }
+
   type t =
     | Authorized_user of authorized_user
     | Service_account of service_account
     | Impersonated of impersonated
     | External_account of external_account
+    | External_authorized_user of external_authorized_user
 
   and impersonated = {
     service_account_impersonation_url : string;
@@ -158,6 +169,7 @@ module File = struct
     | Service_account _ -> "service_account"
     | Impersonated _ -> "impersonated_service_account"
     | External_account _ -> "external_account"
+    | External_authorized_user _ -> "external_account_authorized_user"
 
   let impersonation_target url =
     let suffix = ":generateAccessToken" in
@@ -259,7 +271,8 @@ module File = struct
           | None -> raise (Bad (w ^ ": missing member \"source_credentials\""))
         in
         (match source with
-        | Authorized_user _ | Service_account _ -> ()
+        | Authorized_user _ | Service_account _ | External_authorized_user _ ->
+            ()
         | s ->
             raise
               (Bad
@@ -301,6 +314,18 @@ module File = struct
               str_nonempty j "workforce_pool_user_project";
             client_id = str_nonempty j "client_id";
             client_secret = str_nonempty j "client_secret";
+            universe_domain = str_nonempty j "universe_domain";
+          }
+    | Some "external_account_authorized_user" ->
+        let w = "external_account_authorized_user" in
+        External_authorized_user
+          {
+            audience = str_nonempty j "audience";
+            refresh_token = required w j "refresh_token";
+            token_url = required w j "token_url";
+            client_id = required w j "client_id";
+            client_secret = required w j "client_secret";
+            quota_project_id = str_nonempty j "quota_project_id";
             universe_domain = str_nonempty j "universe_domain";
           }
     | Some t -> raise (Bad ("unsupported credential type " ^ t))
@@ -601,6 +626,11 @@ module type S = sig
 
   val authorized_user :
     http -> ?scopes:string list -> File.authorized_user -> provider
+
+  val authorized_user_id_token : http -> File.authorized_user -> provider
+
+  val external_authorized_user :
+    http -> File.external_authorized_user -> provider
 
   val service_account :
     http ->
@@ -1039,7 +1069,7 @@ module Make (Io : IO) = struct
                 default_universe_domain))
     | _ -> None
 
-  let authorized_user http ?scopes (f : File.authorized_user) =
+  let refresh_grant http ?scopes ~decode (f : File.authorized_user) =
     let refresh_token = ref f.refresh_token in
     fun () ->
       match not_default_universe "user credentials" f.universe_domain with
@@ -1065,8 +1095,17 @@ module Make (Io : IO) = struct
                  Option.iter
                    (fun t -> refresh_token := t)
                    (str_nonempty j "refresh_token");
-                 oauth_token http j)
+                 decode j)
                r)
+
+  let authorized_user http ?scopes f =
+    refresh_grant http ?scopes ~decode:(oauth_token http) f
+
+  let authorized_user_id_token http f =
+    refresh_grant http f ~decode:(fun j ->
+        match str_nonempty j "id_token" with
+        | Some token -> Ok { token; expiry = Jwt.expiry token }
+        | None -> Error "no id_token in the response (no openid scope)")
 
   let service_account http ~signer ?(scopes = [ cloud_platform_scope ])
       (f : File.service_account) () =
@@ -1160,21 +1199,46 @@ module Make (Io : IO) = struct
         | Ok (_, r) when r.status >= 200 && r.status < 300 -> Ok r.body
         | Ok (url, r) -> Error (refused ~url r))
 
+    (* Set by Cloud Run (services, jobs), Cloud Functions and App Engine,
+       where the DMI product name may not be readable. *)
+    let serverless_vars =
+      [ "K_SERVICE"; "CLOUD_RUN_JOB"; "FUNCTION_TARGET"; "GAE_SERVICE" ]
+
     let detect http ?(getenv = Sys.getenv_opt) ?(read_file = read_file_default)
         () =
+      let google_dmi () =
+        (not Sys.win32)
+        &&
+        match read_file "/sys/class/dmi/id/product_name" with
+        | Ok s -> String.starts_with ~prefix:"Google" (String.trim s)
+        | Error _ -> false
+      in
       if getenv "NO_GCE_CHECK" = Some "true" then return false
+        (* The Python library answers [ping || google_dmi]: with this DMI
+           product name, true whatever the ping says. *)
+      else if google_dmi () then return true
       else
         let ip =
           Option.value ~default:metadata_default_ip
             (nonempty getenv "GCE_METADATA_IP")
         in
-        let float k d =
-          Option.value ~default:d
-            (Option.bind (nonempty getenv k) float_of_string_opt)
+        let float k = Option.bind (nonempty getenv k) float_of_string_opt in
+        (* The Python library's 3 attempts of 3 s each take about 10 s off
+           Google Cloud, where 169.254.169.254 is often dropped silently.
+           They are kept where the environment says Google Cloud; elsewhere
+           one attempt of 1 s (a metadata server answers in milliseconds). *)
+        let hint =
+          List.exists (fun v -> nonempty getenv v <> None) serverless_vars
         in
-        let timeout = float "GCE_METADATA_TIMEOUT" 3. in
+        let timeout =
+          Option.value
+            (float "GCE_METADATA_TIMEOUT")
+            ~default:(if hint then 3. else 1.)
+        in
         let attempts =
-          max 1 (int_of_float (float "GCE_METADATA_DETECT_RETRIES" 3.))
+          match float "GCE_METADATA_DETECT_RETRIES" with
+          | Some n -> max 1 (int_of_float n)
+          | None -> if hint then 3 else 1
         in
         let* r =
           http.send ~timeout ~attempts
@@ -1185,15 +1249,10 @@ module Make (Io : IO) = struct
               body = None;
             }
         in
-        match r with
-        | Ok r when r.status = 200 && is_google r -> return true
-        | _ ->
-            return
-              ((not Sys.win32)
-              &&
-              match read_file "/sys/class/dmi/id/product_name" with
-              | Ok s -> String.starts_with ~prefix:"Google" (String.trim s)
-              | Error _ -> false)
+        return
+          (match r with
+          | Ok r -> r.status = 200 && is_google r
+          | Error _ -> false)
 
     let account_path account rest =
       Printf.sprintf "instance/service-accounts/%s/%s"
@@ -1308,6 +1367,25 @@ module Make (Io : IO) = struct
 
   let basic (id, secret) =
     ("Authorization", "Basic " ^ Jwt.base64 (id ^ ":" ^ secret))
+
+  let external_authorized_user http (f : File.external_authorized_user) =
+    let refresh_token = ref f.refresh_token in
+    fun () ->
+      let url = f.token_url in
+      let* r =
+        post_form http
+          ~headers:[ basic (f.client_id, f.client_secret) ]
+          url
+          [ ("grant_type", "refresh_token"); ("refresh_token", !refresh_token) ]
+      in
+      return
+        (answer ~url
+           (fun j ->
+             Option.iter
+               (fun t -> refresh_token := t)
+               (str_nonempty j "refresh_token");
+             oauth_token http ~require_expiry:true j)
+           r)
 
   let sts_exchange http ?url ?client ?options ~audience ~subject_token_type
       ~scopes subject_token =
@@ -1506,12 +1584,15 @@ module Make (Io : IO) = struct
                     u )))
     | External_account e ->
         Ok (external_account http ~read_file ~scopes e, e.universe_domain)
+    | External_authorized_user e ->
+        Ok (external_authorized_user http e, e.universe_domain)
 
   let file_quota_project : File.t -> string option = function
     | Authorized_user u -> u.quota_project_id
     | Service_account _ -> None
     | Impersonated i -> i.quota_project_id
     | External_account e -> e.quota_project_id
+    | External_authorized_user e -> e.quota_project_id
 
   let of_file http ?(getenv = Sys.getenv_opt) ?(read_file = read_file_default)
       ?signer_of_pem ?(scopes = [ cloud_platform_scope ]) ?quota_project
@@ -1556,7 +1637,15 @@ module Make (Io : IO) = struct
                 (of_file http ~getenv ~read_file ?signer_of_pem ?scopes
                    ?quota_project ~describe file))
     in
-    match adc_source ~getenv ~file_exists ?windows () with
+    let source =
+      match adc_source ~getenv ~file_exists ?windows () with
+      (* gcloud's file named explicitly: still gcloud's project, as in the
+         Python library. *)
+      | Env_file path when Some path = well_known_file ~getenv ?windows () ->
+          Well_known_file path
+      | s -> s
+    in
+    match source with
     | Env_file path ->
         from_file ~what:("GOOGLE_APPLICATION_CREDENTIALS=" ^ path) path
     | Well_known_file path -> (

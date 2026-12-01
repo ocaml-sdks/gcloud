@@ -1,19 +1,21 @@
 # Phase 2: authentication (2026-12-01)
 
 Application default credentials (ADC), written once over the runners' I/O
-(PLAN §2, Phase 2). Nothing was checked with real credentials: there are
-none on this machine. What was checked live is listed under "Live".
+(PLAN §2, Phase 2). First written against local fakes only; then checked
+live with user credentials (`gcloud auth application-default login`, quota
+project set): see "Live", which says what was verified live and what was
+not.
 
 ## Result
 
 | Step | State |
 |---|---|
-| 1. User credentials (`authorized_user`) | done |
+| 1. User credentials (`authorized_user`), their ID token | done, verified live |
 | 2. Metadata server (token, project id, email, ID token, universe, detection) | done |
 | 3. Service-account keys (JWT grant, self-signed JWT) | done, in `gcloud.auth-service-account` |
-| 4. Default chain, project id, quota project | done |
+| 4. Default chain, project id, quota project | done, verified live (well-known file) |
 | 5. Impersonation (`generateAccessToken`, `generateIdToken`, the file type) | done |
-| 6. Workload identity federation | file and URL sources, STS, impersonation; executable and AWS sources parsed, fail with `Unsupported` |
+| 6. Workload identity federation | file and URL sources, STS, impersonation, `external_account_authorized_user`; executable and AWS sources parsed, fail with `Unsupported` |
 | 7. Verification against sources | done (below) |
 
 ## Layout
@@ -73,7 +75,10 @@ none on this machine. What was checked live is listed under "Live".
   keeps the login's scopes; Python's `default()` loads them without
   scopes on purpose) nor to the metadata server (the instance's are used)
   unless given. Python's ADC applies no default scope at all; client
-  libraries pass `cloud-platform`.
+  libraries pass `cloud-platform`. Live: a `scope` in the refresh-token
+  grant must be among the scopes granted at login, literally (a narrower
+  scope that `cloud-platform` implies is refused with `invalid_scope`),
+  so `default` rightly sends none.
 - **Service-account keys.** Token grant with `aud` =
   `https://oauth2.googleapis.com/token` (Python's constant, even when
   `token_uri` differs; the request goes to `token_uri`). In another
@@ -93,11 +98,14 @@ none on this machine. What was checked live is listed under "Live".
   scope (Python; Go asks for `cloud-platform`). `expires_in` is required
   in STS answers (Python fails without it).
 - **Project id**: `GOOGLE_CLOUD_PROJECT`, `GCLOUD_PROJECT`, then the key's
-  `project_id`; for gcloud's file, the active gcloud configuration's
-  `[core] project` (read from `$CLOUDSDK_CONFIG/configurations/`, where
-  Python runs `gcloud config get project`); for the metadata server,
-  `project/project-id`. Not for `external_account` (Python asks Cloud
-  Resource Manager): none.
+  `project_id`; for gcloud's file (also when
+  `GOOGLE_APPLICATION_CREDENTIALS` names it, as in Python), the active
+  gcloud configuration's `[core] project` (`CLOUDSDK_CORE_PROJECT`, else
+  read from `$CLOUDSDK_CONFIG/configurations/`, where Python runs `gcloud
+  config get project`); for the metadata server, `project/project-id`. Not
+  for `external_account` (Python asks Cloud Resource Manager) nor
+  `external_account_authorized_user`: none. The file's `quota_project_id`
+  is never the project id.
 - **Quota project**: the `~quota_project` argument, then
   `GOOGLE_CLOUD_QUOTA_PROJECT`, then the file's `quota_project_id` (not
   read from service-account keys, as in Python).
@@ -105,20 +113,54 @@ none on this machine. What was checked live is listed under "Live".
   host names; user credentials outside `googleapis.com` fail
   (`Unsupported`), as in Python. The metadata server's universe is
   readable (`Metadata.universe_domain`) but not fetched by `default`.
-- **Metadata detection** (Python's `is_on_gce`): `NO_GCE_CHECK=true`
-  disables it; `GET http://GCE_METADATA_IP` (default `169.254.169.254`)
-  must answer 200 with `Metadata-Flavor: Google`, within
+- **Metadata detection.** Python's `is_on_gce` is `ping() or
+  google_dmi()`: `GET http://GCE_METADATA_IP` (default `169.254.169.254`)
+  answered with 200 and `Metadata-Flavor: Google`, within
   `GCE_METADATA_TIMEOUT` (3 s), in `GCE_METADATA_DETECT_RETRIES` (3)
-  attempts; else, on Linux, a DMI product name starting with `Google`.
-  Off Google Cloud, where the address does not answer, this takes about
-  10 s (measured with `checks/auth`); Go races a DNS lookup of
-  `metadata.google.internal` instead. Metadata reads go to
-  `GCE_METADATA_HOST`, `GCE_METADATA_ROOT`, else
+  attempts with backoff (1 s, 2 s); else, on Linux, a DMI product name
+  starting with `Google`. Off Google Cloud, where the address is dropped
+  silently (as on this machine's network: `curl` waits for its timeout),
+  `is_on_gce` took 12.0 s (measured: google-auth 2.62.0, bundled with
+  Cloud SDK 594.0.1), ours 10.4 s before the change. Go
+  (`compute/metadata`, `OnGCEWithContext`; read, not run) trusts
+  `GCE_METADATA_HOST`, and otherwise races the HTTP probe (2 s dial
+  timeout) with a DNS lookup of `metadata.google.internal.` and, without a
+  DMI hint, takes the first answer; the lookup fails here in about 50 ms
+  (`getent hosts`). Ours
+  (2026-12-01), with the I/O signature having no race: `NO_GCE_CHECK=true`
+  → false; a Google DMI product name → true without a request (Python's
+  answer whatever its ping says); else the probe of `GCE_METADATA_IP`,
+  with Python's 3 s × 3 where `K_SERVICE`, `CLOUD_RUN_JOB`,
+  `FUNCTION_TARGET` or `GAE_SERVICE` is set (Cloud Run, Functions, App
+  Engine, where the DMI may not be readable; names and that assumption
+  from memory of their runtime contracts, not fetched), else 1 s × 1; explicit
+  `GCE_METADATA_TIMEOUT` / `GCE_METADATA_DETECT_RETRIES` win. Measured off
+  Google Cloud: 10.4 s → 1.08 s (`auth_check`, no credentials). The
+  trade-off: where there is no DMI hint and none of those variables
+  (Windows VMs on Compute Engine, where the DMI is not read; any other
+  such environment), a metadata server slower than 1 s on the first try
+  is not detected (set `GCE_METADATA_DETECT_RETRIES` or
+  `GCE_METADATA_TIMEOUT`), where Python would retry twice. Not run on
+  Google Cloud.
+  Metadata reads go to `GCE_METADATA_HOST`, `GCE_METADATA_ROOT`, else
   `metadata.google.internal`, and their answers must carry
   `Metadata-Flavor: Google` too.
-- **Clock**: `Unix.gettimeofday` by default (the runners now link `unix`;
-  for `Gcloud_lwt` under js_of_ocaml this relies on its `unix` stubs, not
-  tried); tests inject one.
+- **Clock**: `Unix.gettimeofday` by default (the runners link `unix`);
+  tests and `checks/auth` inject one.
+- **`external_account_authorized_user`** (workforce identity federation
+  users), from Python's `external_account_authorized_user.py` and
+  `oauth2/sts.py` and Go's `externalaccountuser`: `refresh_token`,
+  `token_url`, `client_id`, `client_secret` required (Python's
+  `can_refresh`, Go's `validate`); `POST token_url` with
+  `grant_type=refresh_token&refresh_token=...` and HTTP basic client
+  authentication; `expires_in` required (Python fails without it); a
+  rotated refresh token is kept. `token`/`expiry`, `token_info_url`,
+  `revoke_url` ignored; project id none (Python's `get_project_id`
+  returns `None`). Fakes only: no workforce pool here.
+- **ID token of user credentials**: the `id_token` of the refresh-token
+  grant's answer (Python's `Credentials.id_token`); present because
+  gcloud's login asks for `openid`. Audience: the OAuth client id (gcloud's),
+  so it suits only services that accept that audience.
 
 ## Tests (`test/auth`, `dune test ./test`)
 
@@ -137,25 +179,110 @@ none on this machine. What was checked live is listed under "Live".
   expired); `invalid_grant`, 503, missing `access_token`, non-JSON,
   missing `expires_in`; 401 → refresh → retry, twice refused, static
   token not retried; 20 concurrent calls cause one refresh (no token,
-  expired token, within the margin, all refused once with 401); metadata detection
-  (`NO_GCE_CHECK`, DMI, missing `Metadata-Flavor`), token with and
+  expired token, within the margin, all refused once with 401); metadata
+  detection (`NO_GCE_CHECK`, DMI without a request, missing
+  `Metadata-Flavor`, attempts without hint, with `K_SERVICE`, with
+  `GCE_METADATA_DETECT_RETRIES`), token with and
   without scopes, project, email, universe (404), ID token; service
   account grant and self-signed JWTs; impersonation (delegates, lifetime,
   ID token, 403); federation (file and URL sources, JSON format, workforce
   `options`, basic authentication, impersonation, unsupported sources);
-  the default chain (each file type, environment overrides, gcloud
-  configuration, missing and malformed files, nothing, metadata server).
+  user ID token (present, absent); `external_account_authorized_user`
+  (basic authentication, rotation, missing `expires_in`); the default
+  chain (each file type, environment overrides, gcloud configuration, the
+  well-known file named by `GOOGLE_APPLICATION_CREDENTIALS`, missing and
+  malformed files, nothing, metadata server).
   `test_auth_lwt` also checks that cancelling one waiter does not cancel
   the shared refresh.
 - Checked by hand: the single-refresh test fails (20 refreshes) with the
   promise sharing removed (Lwt) or the mutex removed (Eio); the
   cancellation test fails without `Lwt.protected`.
 
-## Live (2026-12-01, no credentials)
+## Live (2026-12-01, user credentials)
+
+`checks/auth/live_lwt.exe` and `live_eio.exe` (`Live_scenarios`, one
+functor for both runners; identical outputs). User credentials from
+`gcloud auth application-default login` (well-known file, quota project
+set), project `project-b50a3004-66ba-4b4d-83b` (Storage, Pub/Sub, Secret
+Manager, Service Usage enabled). Requests are written by hand with
+`Gcloud_runtime.make`, not the generated bindings. They print statuses,
+counts, expiries and project ids, never a token. Read-only.
+
+| Verified live | Result |
+|---|---|
+| Default chain | well-known file, `authorized_user`, quota project and project id = the project; token in 1 request (expires in 3599 s), cached for the second call |
+| Authenticated calls | Pub/Sub `GET v1/projects/P/topics` 200 (0 topics), Storage `GET storage/v1/b?project=P` 200 (0 buckets) |
+| `x-goog-user-project` | with it, Cloud Resource Manager (disabled in P) answers `403 PERMISSION_DENIED`, `SERVICE_DISABLED`, `consumer projects/P`; without it, 200 (3 projects visible to the user, count only; presumably charged to gcloud's OAuth client project, which has the API enabled: inferred, not shown). Pub/Sub and Storage answer 200 either way |
+| Renewal | clock moved to 100 s before expiry (within the margin): 1 token request, a new token, expiry 3499 s later, accepted by Pub/Sub; then cached again |
+| Single refresh | 10 concurrent Pub/Sub calls on a cold cache: 10/10 succeed, 1 token request, 10 API requests |
+| 401 for real | first cached token bogus (`ya29.not-a-token`, never sent to the token endpoint): Pub/Sub `401 UNAUTHENTICATED`, `ACCESS_TOKEN_TYPE_UNSUPPORTED`; invalidated, refreshed (provider called twice), retried: 200 |
+| Scopes | the login's: `openid email userinfo.email cloud-platform sqlservice.login` (tokeninfo). Refresh grant with `scope=userinfo.email`: accepted; Pub/Sub then `403 PERMISSION_DENIED`, `ACCESS_TOKEN_SCOPE_INSUFFICIENT`, Storage `403 insufficientPermissions`. With `scope=cloud-platform`: accepted, both 200. With `devstorage.read_only` (implied by `cloud-platform`, not granted literally) or `drive.readonly`: `400 invalid_scope` |
+| User ID token | `id_token` in the grant's answer (921 bytes, `iss` `https://accounts.google.com`, `aud` = the client id, `email` claim, 1 h) |
+| Project id order | as implemented: `GOOGLE_CLOUD_PROJECT` > `GCLOUD_PROJECT` > `CLOUDSDK_CORE_PROJECT` > the active configuration; `CLOUDSDK_ACTIVE_CONFIG_NAME=missing` gives none. `gcloud config get-value project` agrees where it applies (P; `core-x` with `CLOUDSDK_CORE_PROJECT=core-x`; `(unset)` for the missing configuration; it ignores `GOOGLE_CLOUD_PROJECT`, which only ADC reads). `GOOGLE_CLOUD_QUOTA_PROJECT` overrides the file's quota project |
+| Under js_of_ocaml and wasm_of_ocaml (node 26, `cloudflare-api-lwt-js`) | `Gcloud_lwt.Auth.default` read the well-known file, got a token through `fetch`, and a Pub/Sub call returned 200 (throwaway program, removed) |
+
+Ready, not run (they need IAM changes and a key, the user's call; each
+section prints "skipped" without its variable; the commands below were
+not run either):
+
+- Impersonation, `GCLOUD_CHECK_IMPERSONATE=EMAIL`: `generateAccessToken`
+  (lifetime 600 s) then Pub/Sub, without `x-goog-user-project` (the
+  account would need `serviceusage.services.use` on the project named); `generateIdToken` (claims checked); an
+  `impersonated_service_account` file built in memory from the user
+  credentials.
+- Service-account key, `GCLOUD_CHECK_SA_KEY=FILE`: the JWT grant through
+  the default chain, Pub/Sub; self-signed JWTs (audience, scope).
+
+Setup (as the user, project owner):
+
+```sh
+P=project-b50a3004-66ba-4b4d-83b
+SA=gcloud-ocaml-check@$P.iam.gserviceaccount.com
+KEY=/home/jerome/tmp/gcloud-scratch/sa-key.json
+gcloud services enable iamcredentials.googleapis.com --project=$P
+gcloud iam service-accounts create gcloud-ocaml-check --project=$P
+gcloud projects add-iam-policy-binding $P \
+  --member=serviceAccount:$SA --role=roles/pubsub.viewer --condition=None
+gcloud iam service-accounts add-iam-policy-binding $SA --project=$P \
+  --member=user:$(gcloud config get-value account) \
+  --role=roles/iam.serviceAccountTokenCreator
+gcloud iam service-accounts keys create $KEY --iam-account=$SA  # key check only
+```
+
+Run (role bindings can take a few minutes to apply):
+
+```sh
+GCLOUD_CHECK_IMPERSONATE=$SA GCLOUD_CHECK_SA_KEY=$KEY \
+  ./_build_auth/default/checks/auth/live_lwt.exe
+```
+
+Teardown:
+
+```sh
+gcloud iam service-accounts keys delete \
+  $(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['private_key_id'])" $KEY) \
+  --iam-account=$SA --quiet
+rm -f $KEY
+gcloud projects remove-iam-policy-binding $P \
+  --member=serviceAccount:$SA --role=roles/pubsub.viewer --condition=None
+gcloud iam service-accounts delete $SA --project=$P --quiet
+gcloud services disable iamcredentials.googleapis.com --project=$P
+```
+
+(Key creation fails if the organisation policy
+`iam.disableServiceAccountKeyCreation` applies.)
+
+Fakes only: the metadata server (detection, tokens, ID tokens); IAM
+Credentials; STS and `external_account` (no pool);
+`external_account_authorized_user` (no workforce pool); service-account
+keys; other universes.
+
+## Live, before credentials (2026-12-01)
 
 - `checks/auth`: "no credentials" (no file, no metadata server), after
-  about 10 s of detection.
-- Deliberately invalid inputs, to see Google parse our requests:
+  about 10 s of detection (1 s since the change above).
+- Deliberately invalid inputs, to see Google parse our requests (not to
+  be repeated: no made-up credentials to Google's endpoints):
   - an `authorized_user` file with a made-up client id:
     `oauth2.googleapis.com/token` answers `401 invalid_client: The OAuth
     client was not found.`;
@@ -164,9 +291,37 @@ none on this machine. What was checked live is listed under "Live".
     JWT was parsed);
   - an `external_account` file with a non-existent pool:
     `sts.googleapis.com/v1/token` answers `400 invalid_target`.
-- Not checked live: a token obtained from any source; the metadata
-  server; IAM Credentials; a 401 on an API call; quota project headers
-  accepted.
+
+## js_of_ocaml (2026-12-01)
+
+js_of_ocaml 6.5.0+41 and wasm_of_ocaml are in the switch. A program
+linking `gcloud.runtime`, `gcloud.auth`, `gcloud.lwt` and
+`cloudflare-api-lwt-js` builds in `js` and `wasm` modes, and runs under
+node (above; with the runners as at commit 7d1e01d): `unix` is only used for `Unix.gettimeofday`, which both
+runtimes provide; files and the environment go through their node
+support. In a browser or a Worker, `Sys.getenv` and files are absent, so
+`default` should end at the metadata probe (a failing `fetch`) and answer
+`No_credentials` (not tried): pass credentials explicitly (`static`,
+`credentials`).
+Nothing blocks; a clock injected by the runner would only drop the
+`unix` dependency. `gcloud.auth-service-account` builds but fails at run
+time: zarith (`ml_z_*`), mirage-crypto (`mc_*`), digestif and
+`mirage-crypto-rng.unix` have no JavaScript primitives here. Keys there
+need Web Crypto (PLAN 6.8).
+
+## Packaging (proposal, 2026-12-01)
+
+The `gcloud` package depends on `mirage-crypto-pk`, `mirage-crypto-rng`,
+`x509`, `lwt` and `eio` because every library is in it. Proposed, as
+Cloudflare's `cloudflare-api-{lwt,eio,async}`: `gcloud` (runtime, auth:
+`jsont`, `cloudflare-api`), `gcloud-lwt`, `gcloud-eio`, `gcloud-async`,
+and `gcloud-auth-service-account` (the three crypto packages). Each needs
+its `public_name` renamed with it (e.g. `gcloud.auth-service-account` →
+`gcloud-auth-service-account`), and the tests that link the signer
+(`test/auth`, `(package gcloud)`) move to that package. `x509` stays a
+dependency of `gcloud-eio` (`Gcloud_eio.conn` takes an
+`X509.Authenticator.t`; TLS through `cloudflare-api-eio`). `dune-project`
+is shared: not changed.
 
 ## Sources (fetched 2026-12-01)
 
@@ -183,6 +338,11 @@ none on this machine. What was checked live is listed under "Live".
   `auth/credentials/filetypes.go`, `auth/internal/credsfile/filetype.go`,
   `auth/credentials/internal/externalaccount/externalaccount.go`,
   `compute/metadata/metadata.go`; golang.org/x/oauth2 `token.go`.
+- Fetched later the same day: google-auth-library-python
+  `external_account_authorized_user.py`, `_exponential_backoff.py`,
+  `impersonated_credentials.py`; google-cloud-go
+  `auth/credentials/internal/externalaccountuser/externalaccountuser.go`,
+  `compute/metadata/syscheck_linux.go`.
 - AIP-4110 to 4118 (`aip-dev/google.aip.dev`, `aip/auth/41xx.md`).
 - Docs: IAM Credentials `generateAccessToken` and `generateIdToken`, STS
   `v1/token`, Compute "verifying instance identity" and "authenticate
@@ -205,9 +365,11 @@ source).
   has it; not a dependency). Executables need
   `GOOGLE_EXTERNAL_ACCOUNT_ALLOW_EXECUTABLES=1` and a process API per
   runner.
-- `external_account_authorized_user`, `gdch_service_account`: refused as
-  unsupported types. ID tokens from service-account keys (the
-  `target_audience` grant) and from user credentials: not done.
+- `gdch_service_account`: refused as an unsupported type. ID tokens
+  from service-account keys (the `target_audience` grant): not done.
+- Impersonation files with `external_account` source credentials:
+  refused, as by Python (which accepts `authorized_user`,
+  `service_account` and `external_account_authorized_user`, as we do).
 - Python also retries on OAuth error codes (`internal_failure`,
   `server_error`, `temporarily_unavailable`) whatever the status: not
   done (the status decides).

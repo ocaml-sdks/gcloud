@@ -491,7 +491,28 @@ module Make (R : RUNNER) = struct
           else Error f)
         ()
     in
-    Printf.printf "with a Google DMI product name: %b\n" d;
+    Printf.printf "with a Google DMI product name: %b (requests: %d)\n" d
+      (count ());
+    (* Attempts are counted with a retryable status. *)
+    handle (fun _ -> { F.status = 503; headers = []; body = "" });
+    let attempts extra =
+      F.clear (srv ());
+      let* d =
+        Auth.Metadata.detect h ~getenv:(metadata_env ~extra ())
+          ~read_file:no_dmi ()
+      in
+      Printf.printf "  %s: %b (requests: %d)\n"
+        (match extra with
+        | [] -> "no hint"
+        | l -> String.concat " " (List.map (fun (k, v) -> k ^ "=" ^ v) l))
+        d (count ());
+      return ()
+    in
+    print_endline "-- detection, answered with 503";
+    let* () = attempts [] in
+    let* () = attempts [ ("K_SERVICE", "svc") ] in
+    let* () = attempts [ ("GCE_METADATA_DETECT_RETRIES", "2") ] in
+    handle (metadata_handler (counter ()));
     F.clear (srv ());
     let c = creds (Auth.Metadata.token h ~getenv ()) in
     let* () = get "token" c in
@@ -526,6 +547,65 @@ module Make (R : RUNNER) = struct
     let* d = Auth.Metadata.detect h ~getenv ~read_file:no_dmi () in
     Printf.printf "detected: %b (requests: %d)\n" d (count ());
     let* () = get "token" (creds (Auth.Metadata.token h ~getenv ())) in
+    F.clear (srv ());
+    return ()
+
+  let user_id_token_and_workforce () =
+    print_endline "== user credentials: ID token";
+    clock := t0;
+    handle (fun _ ->
+        token_json
+          ~extra:(Printf.sprintf {|,"id_token":"%s"|} (id_token (t0 +. 3000.)))
+          "user-1");
+    let* r =
+      Auth.token (creds (Auth.authorized_user_id_token (http ()) user))
+    in
+    show "ID token"
+      (Result.map
+         (fun (t : Gcloud_auth.token) ->
+           {
+             t with
+             token =
+               (if t.token = id_token (t0 +. 3000.) then "the id_token" else "?");
+           })
+         r);
+    requests ();
+    handle (fun _ -> token_json "user-2");
+    let* () =
+      get "no openid scope"
+        (creds (Auth.authorized_user_id_token (http ()) user))
+    in
+    F.clear (srv ());
+    print_endline "== external_account_authorized_user";
+    let next = counter () in
+    handle (fun r ->
+        if r.target <> "/sts/v1/oauth/token" then
+          { F.status = 404; headers = []; body = "" }
+        else
+          let n = next () in
+          if n = 3 then F.json {|{"access_token":"no-expiry"}|}
+          else
+            token_json
+              ~extra:(if n = 1 then {|,"refresh_token":"rotated"|} else "")
+              (Printf.sprintf "wf-%d" n));
+    let f : Gcloud_auth.File.external_authorized_user =
+      {
+        audience =
+          Some
+            "//iam.googleapis.com/locations/global/workforcePools/p/providers/q";
+        refresh_token = "rt";
+        token_url = "https://sts.googleapis.com/v1/oauth/token";
+        client_id = "cid";
+        client_secret = "sec";
+        quota_project_id = Some "q";
+        universe_domain = None;
+      }
+    in
+    let p = Auth.external_authorized_user (http ()) f in
+    let* () = get "first" (creds p) in
+    let* () = get "second (rotated refresh token)" (creds p) in
+    requests ();
+    let* () = get "no expires_in" (creds p) in
     F.clear (srv ());
     return ()
 
@@ -818,6 +898,20 @@ module Make (R : RUNNER) = struct
       Auth.default h ~getenv:(env (("CLOUDSDK_CONFIG", config) :: base)) ()
     in
     let* () = show_creds "well-known file" r in
+    let* r =
+      Auth.default h
+        ~getenv:
+          (env
+             ([
+                ("CLOUDSDK_CONFIG", config);
+                ( "GOOGLE_APPLICATION_CREDENTIALS",
+                  Filename.concat config "application_default_credentials.json"
+                );
+              ]
+             @ base))
+        ()
+    in
+    let* () = show_creds "well-known file, named by the variable" r in
     let key_file =
       write_file "key.json"
         (Printf.sprintf
@@ -844,6 +938,17 @@ module Make (R : RUNNER) = struct
         ()
     in
     let* () = show_creds "impersonated" r in
+    requests ();
+    let wf =
+      write_file "wf.json"
+        {|{"type":"external_account_authorized_user","audience":"//iam.googleapis.com/locations/global/workforcePools/p/providers/q","refresh_token":"rt","token_url":"https://sts.googleapis.com/v1/oauth/token","client_id":"cid","client_secret":"sec","quota_project_id":"wf-quota"}|}
+    in
+    let* r =
+      Auth.default h
+        ~getenv:(env (("GOOGLE_APPLICATION_CREDENTIALS", wf) :: base))
+        ()
+    in
+    let* () = show_creds "workforce user" r in
     requests ();
     let* r =
       Auth.default h
@@ -893,6 +998,7 @@ module Make (R : RUNNER) = struct
         retry_on_401;
         concurrency;
         metadata;
+        user_id_token_and_workforce;
         service_account;
         impersonation;
         federation;

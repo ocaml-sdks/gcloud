@@ -41,7 +41,11 @@ let show_file s =
             | Aws_source { environment_id; _ } -> "aws " ^ environment_id)
             (Option.value ~default:"-" e.service_account_impersonation_url)
             (Option.fold ~none:"-" ~some:string_of_int e.token_lifetime_seconds)
-      )
+      | External_authorized_user e ->
+          Printf.printf " audience=%s token_url=%s client_id=%s quota=%s\n"
+            (Option.value ~default:"-" e.audience)
+            e.token_url e.client_id
+            (Option.value ~default:"-" e.quota_project_id))
 
 let user =
   {|{"type":"authorized_user","client_id":"cid.apps.googleusercontent.com","client_secret":"sec","refresh_token":"1//rt","quota_project_id":"quota-p"}|}
@@ -64,6 +68,8 @@ let () =
     {|{"type":"external_account","audience":"a","subject_token_type":"t","credential_source":{"executable":{"command":"/bin/tok","timeout_millis":5000}}}|};
   show_file
     {|{"type":"external_account","audience":"a","subject_token_type":"urn:ietf:params:aws:token-type:aws4_request","credential_source":{"environment_id":"aws1","region_url":"http://169.254.169.254/latest/meta-data/placement/availability-zone"}}|};
+  show_file
+    {|{"type":"external_account_authorized_user","audience":"//iam.googleapis.com/locations/global/workforcePools/pool/providers/prov","refresh_token":"rt","token_url":"https://sts.googleapis.com/v1/oauth/token","token_info_url":"https://sts.googleapis.com/v1/introspect","client_id":"cid","client_secret":"sec","quota_project_id":"q"}|};
   print_endline "-- malformed";
   show_file "";
   show_file "[1]";
@@ -73,6 +79,8 @@ let () =
   show_file
     {|{"type":"authorized_user","client_id":"c","client_secret":"s","refresh_token":""}|};
   show_file {|{"type":"gdch_service_account"}|};
+  show_file
+    {|{"type":"external_account_authorized_user","refresh_token":"rt","client_id":"c","client_secret":"s"}|};
   show_file
     {|{"type":"impersonated_service_account","service_account_impersonation_url":"https://x/y","source_credentials":{"type":"authorized_user","client_id":"c","client_secret":"s","refresh_token":"r"}}|};
   show_file

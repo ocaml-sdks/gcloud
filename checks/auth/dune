@@ -1,11 +1,12 @@
-; Which application default credentials this machine has: the source, and
-; with credentials, the token's expiry and the project (never the token).
+; Application default credentials on this machine, against Google.
+; auth_check: the source, and with credentials, the token's expiry and the
+; project (never the token). live_lwt, live_eio: Live_scenarios, per
+; runner (dev/notes/auth.md).
 
-(executables
- (names auth_check live_auth)
+(executable
+ (name auth_check)
+ (modules auth_check)
  (libraries
-  gcloud.runtime
-  jsont
   gcloud.auth
   gcloud.auth-service-account
   gcloud.lwt
@@ -13,3 +14,24 @@
   lwt
   lwt.unix
   unix))
+
+(library
+ (name live_scenarios)
+ (modules live_scenarios)
+ (libraries gcloud.runtime gcloud.auth cloudflare-api.runtime jsont unix))
+
+(executables
+ (names live_lwt live_eio)
+ (modules live_lwt live_eio)
+ (libraries
+  live_scenarios
+  gcloud.runtime
+  gcloud.auth
+  gcloud.auth-service-account
+  gcloud.lwt
+  gcloud.eio
+  cloudflare-api-lwt-curl
+  lwt
+  lwt.unix
+  eio
+  eio_main))

@@ -134,23 +134,33 @@ end)
 let fold_pages = H.fold_pages
 let all = H.all
 
-exception Closed
-
-(* Results, so that the reader sees a failure; no more pages once the
-   reader is closed. *)
+(* Results, so that the reader sees a failure; the next page is fetched
+   once the reader has taken this one's items, and not once it closes the
+   pipe. *)
 let items client op =
   Pipe.create_reader ~close_on_exception:false (fun w ->
-      Deferred.bind
-        (Monitor.try_with ~extract_exn:true (fun () ->
-             H.fold_pages client
-               (fun () (p : _ Gcloud_runtime.Page.t) ->
-                 if Pipe.is_closed w then raise Closed;
-                 Pipe.transfer_in w
-                   ~from:(Core.Queue.of_list (List.map Result.ok p.items)))
-               () op))
-        ~f:(function
-          | Ok () | Error Closed -> return ()
-          | Error e -> Pipe.write_if_open w (Error e)))
+      let fail e = Pipe.write_if_open w (Error e) in
+      let rec loop sent op =
+        if Pipe.is_closed w then return ()
+        else
+          Deferred.bind
+            (Monitor.try_with ~extract_exn:true (fun () ->
+                 run ~idempotent:true client op))
+            ~f:(function
+              | Error e -> fail e
+              | Ok (p : _ Gcloud_runtime.Page.t) ->
+                  Deferred.bind
+                    (if Pipe.is_closed w then return ()
+                     else
+                       Pipe.transfer_in w
+                         ~from:(Core.Queue.of_list (List.map Result.ok p.items)))
+                    ~f:(fun () ->
+                      match Gcloud_runtime.Page.follow sent op p with
+                      | Some (op, sent) -> loop sent op
+                      | None -> return ()
+                      | exception e -> fail e))
+      in
+      loop Gcloud_runtime.Page.none_sent op)
 
 module Operation = struct
   let poll = H.poll

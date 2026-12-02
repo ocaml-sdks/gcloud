@@ -26,7 +26,6 @@ one page (run): t1 t2, next A
 == pages, token in the body (logging entries.list)
 all: e1 e2 e3
   > POST /v2/entries:list {"pageSize":2,"resourceNames":["projects/p"]}
-  > GET /v1/projects/p/topics?pageSize=2&pageToken=B
   > POST /v2/entries:list {"pageSize":2,"resourceNames":["projects/p"],"pageToken":"X"}
 == pages, a token repeated
 all: error: pages: the next page token "same" was already sent

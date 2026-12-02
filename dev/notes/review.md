@@ -22,7 +22,7 @@ vendored branch is not touched.
 | 7 | Expired-on-arrival tokens refreshed on every call; `nan`, `inf`, `1e400`, `0x10`, `-5` taken as `expires_in` | fixed, `5f8e506` (both errors) | `test/auth` "odd expires_in", "expired on arrival" |
 | 8 | Blocking polls ignore the wait's deadline | fixed, `f254695` (a last poll cut at the deadline, one attempt; the cancel one attempt of 10 s; the runners' `run ?retry`) | `test/io` "operations, deadlines" (and `waited`) |
 | 9 | Page cycles A, B, A loop | fixed, `0cf6b6c` (`Page.follow`, the tokens sent) | `test/io` "a cycle of tokens" (query, body, iterators) |
-| 10 | A real token sent to an emulator's `http://` base URL | fixed, `99ca058` (refused to a non-loopback host unless `~allow_http:true`) | `test/io` "credentials over plain http" |
+| 10 | A real token sent to an emulator's `http://` base URL | fixed, `99ca058` (refused to a non-loopback host unless `~allow_http:true`; API keys too) | `test/io` "credentials over plain http" (written with the fix: the runners had no check to fail) |
 | 11 | API design | Cloudflare types: fixed by the port (`Openapi_runtime`'s, `GCLOUD_LOG`); Async client aligned, `382063e`; `Page_cycle` error, `0cf6b6c` | `test/io`, `test/auth` with Async |
 | 12 | Nits | fixed, `c30138e` (project id asked again while not found; the IAM source token renewed after a 401; `[x]` headers only; no-op let, redundant match) | `test/auth` (project id after a 404, source token refused), `test_auth` (a line that is not a header) |
 
@@ -47,7 +47,13 @@ lines 439-445 `_TOKEN_URL_PATTERNS`, also for `token_info_url`, and
 keeps an https check) and Go `c82d0e1`), with the file's universe domain
 for `googleapis.com`: `sts.U`, `L.sts.U`, `sts.L.U`, `L-sts.U`,
 `sts-L.p.U` (`.mtls` allowed before `.U` for STS), the same with
-`iamcredentials`. `credential_source.url` must be https; AWS sources (not
+`iamcredentials`. The universe domain is the file's own: a file naming
+`"universe_domain":"evil.example"` and `https://sts.evil.example/...`
+passes (tested): the check stops a file pointing a Google universe's
+credentials elsewhere, not a hostile file. The alternative: accept by
+default only the universe the caller expects (`googleapis.com` unless
+given), which is what the decision did not say. `credential_source.url`
+must be https; AWS sources (not
 implemented) are not checked. Sources and verbatim patterns:
 `gcloud-scratch/fix/research/sts-iam-url-allowlists.md`. Consequences to
 know: Azure's subject token URL (`http://169.254.169.254/...`, what
@@ -131,9 +137,25 @@ googleapis at `fc38bc19`: checked by a grep of a clone); proto3 unchanged
 guard keeps a method's old result type unless `--accept` (exit 3); every
 document is checked before any file is written (exit 4). Both write
 atomically (`annotations_file.save`). Tested in
-`gcloud-scratch/fix/tooltest` (a broken proto, a proto2 file, a missing
-document) and on the committed annotations; not in `dune test` (the tools
-need googleapis and grpcio-tools).
+fixtures (a broken proto, a proto2 file, a missing document; deleted
+since, with grpcio-tools and the googleapis clone) and on the committed
+annotations; not in `dune test` (the tools need googleapis and
+grpcio-tools).
+
+Found while checking the fixes, fixed: a range ending past the data's
+end failed with a 416 after `03c9cac` (it gave the bytes there were);
+a gzip object served as stored and cut short was taken for complete with
+cohttp and Eio once `Content-Length` no longer bounded encoded bodies
+(it does again on native backends, which do not decode: `dc20695`);
+Async `items` fetched a page after the reader closed the pipe (`cdeefc9`).
+Item 11's map rule picks, over the 523 documents, only `items` of
+`aggregatedList` (493 methods, all Compute versions).
+
+Generated API changes (12 committed versions): the 26 enum modules above;
+Compute's 53 `aggregated_list` return `(R.t, string * Scoped.t) Page.t`
+(were `R.t`); Storage `anywhere_caches.insert`, `update`,
+`rapid_caches.insert`, `update`, `disable`, `folders.rename` and IAM's
+4 above return `Jsont.json Operation.t`; docs.
 
 ## Changes needed upstream (openapi-gen), for the rebase
 

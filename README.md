@@ -133,7 +133,7 @@ a value read back is the same instant, not the same text
 
 ```ocaml
 let* topics = Gcloud_lwt.all client (Topics.list ~project:"projects/p" ()) in
-let* folder =
+let* folder (* JSON: an RPC of storage.control.v2 *) =
   Gcloud_lwt.Operation.run_and_wait client
     (Gcloud_storage_v1.Folders.rename ~bucket ~source_folder:"a/"
        ~destination_folder:"b/" ())

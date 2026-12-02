@@ -50,7 +50,8 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [locations]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
+   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param name The resource that owns the locations collection, if applicable. \
    Pattern: [^[^/]+/[^/]+$].\n\n\
    @param extra_location_types Optional. Do not use this field unless \

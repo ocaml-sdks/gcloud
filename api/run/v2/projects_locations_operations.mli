@@ -29,7 +29,7 @@ val get :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run], [https://www.googleapis.com/auth/run.readonly].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name The name of the operation resource. Pattern: [^projects/[^/]+/locations/[^/]+/operations/[^/]+$]. *)
 
@@ -54,7 +54,8 @@ val list :
    [https://www.googleapis.com/auth/run], \
    [https://www.googleapis.com/auth/run.readonly].\n\n\
    {b Pages:} the items are in [operations]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
+   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param name Required. To query for all of the operations for a project. \
    Pattern: [^projects/[^/]+/locations/[^/]+$].\n\n\
    @param filter Optional. A filter for matching the completed or in-progress \
@@ -89,6 +90,6 @@ val wait :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run], [https://www.googleapis.com/auth/run.readonly].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name The name of the operation resource to wait on. Pattern: [^projects/[^/]+/locations/[^/]+/operations/[^/]+$]. *)

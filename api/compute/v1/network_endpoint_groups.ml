@@ -25,10 +25,27 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
            Gcloud_runtime.Query.opt "serviceProjectNumber"
              Stdlib.Int64.to_string service_project_number;
          ])
+    ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
-         Schemas_network_endpoint_groups.Network_endpoint_group_aggregated_list
-         .jsont)
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match
+                r
+                  .Schemas_network_endpoint_groups
+                   .Network_endpoint_group_aggregated_list
+                   .items
+              with
+              | Stdlib.Option.Some l -> Gcloud_runtime.String_map.bindings l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r
+                .Schemas_network_endpoint_groups
+                 .Network_endpoint_group_aggregated_list
+                 .next_page_token)
+            Schemas_network_endpoint_groups
+            .Network_endpoint_group_aggregated_list
+            .jsont))
     ()
 
 let attach_network_endpoints ~project ~zone ~network_endpoint_group ?request_id

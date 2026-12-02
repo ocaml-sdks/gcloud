@@ -33,7 +33,7 @@ val get :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name The name of the operation resource. Pattern: [^billingAccounts/[^/]+/locations/[^/]+/operations/[^/]+$]. *)
 
@@ -59,7 +59,8 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [operations]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
+   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param name The name of the operation's parent resource. Pattern: \
    [^billingAccounts/[^/]+/locations/[^/]+$].\n\n\
    @param filter The standard list filter.\n\n\

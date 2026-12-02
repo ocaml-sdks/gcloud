@@ -21,7 +21,7 @@ val copy :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
 
-{b Long-running operation:} its result is a {!Gcloud_logging_v2.Copy_log_entries_response.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait]. *)
+{b Long-running operation:} its result is a {!Gcloud_logging_v2.Copy_log_entries_response.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)
 
 val list :
   body:Schemas_entries.List_log_entries_request.t ->
@@ -38,7 +38,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
 
-{b Pages:} the items are in [entries]; the next page is the [nextPageToken] as [pageToken] (a member of the request body): see [Gcloud_lwt.all]. *)
+{b Pages:} the items are in [entries]; the next page is the [nextPageToken] as [pageToken] (a member of the request body): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)
 
 val tail :
   body:Schemas_entries.Tail_log_entries_request.t ->

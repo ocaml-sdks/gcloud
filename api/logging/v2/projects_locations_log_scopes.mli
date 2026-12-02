@@ -83,7 +83,8 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [logScopes]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
+   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param parent Required. The parent resource whose log scopes are to be \
    listed: \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" Pattern: \
    [^projects/[^/]+/locations/[^/]+$].\n\n\

@@ -36,7 +36,7 @@ val upload_media :
   unit ->
   Schemas_projects_locations_source_uploads.Upload_source_response.t
   Gcloud_media.upload
-(** Upload variant of {!val-upload}: the data, and the metadata if [body] is given. Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+(** Upload variant of {!val-upload}: the data, and the metadata if [body] is given. Run it with a runner's [Media.upload] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 {b Media upload:} simple and multipart ([POST /upload/v2/{parent}:uploadSource]), not resumable: the data is held in memory.
 

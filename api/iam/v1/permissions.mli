@@ -23,4 +23,4 @@ val query_testable_permissions :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [permissions]; the next page is the [nextPageToken] as [pageToken] (a member of the request body): see [Gcloud_lwt.all]. *)
+{b Pages:} the items are in [permissions]; the next page is the [nextPageToken] as [pageToken] (a member of the request body): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)

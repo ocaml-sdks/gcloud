@@ -36,7 +36,7 @@ val patch :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name Immutable. Identifier. The resource name of the capability. Must be in the following form: * [folders/{folder_id}/capabilities/{capability_name}] For example, [folders/123/capabilities/app-management] Following are the allowed \{capability_name\} values: * [app-management] Pattern: [^folders/[^/]+/capabilities/[^/]+$].
 

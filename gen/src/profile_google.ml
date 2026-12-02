@@ -113,7 +113,8 @@ let docs ?lib o =
             [
               Printf.sprintf
                 "{b Pages:} the items are in %s; the next page is the %s as \
-                 [pageToken] (%s): see [Gcloud_lwt.all]."
+                 [pageToken] (%s): see the runners' [all] and [items] \
+                 ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async])."
                 (code items) (code next)
                 (if token = "query" then "a query parameter"
                  else "a member of the request body");
@@ -121,7 +122,10 @@ let docs ?lib o =
         | _ -> [])
     | None -> [])
   @
-  let wait = "wait for it with [Gcloud_lwt.Operation.wait]" in
+  let wait =
+    "wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], \
+     [Gcloud_async])"
+  in
   match Profile.member "x-google-operation" o with
   | Some op -> (
       match (Profile.member "result" op, str "status" op) with

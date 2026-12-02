@@ -1,6 +1,5 @@
 == generator report
   not generated files.watch (HEAD /b/{bucket}/f): HTTP method HEAD
-  pages unresolved example.projects.items.aggregatedList: arrays: unreachables
   pages unresolved example.projects.items.keywords: nextPageToken in bytes
   pages unresolved example.projects.items.notes.list: no pageToken parameter or request member
   pages unresolved example.projects.locations.listOdd: arrays: a, b
@@ -9,7 +8,7 @@
   media variant not generated files.watch (media download): the method is not generated
   presence not applied Presence.mode: enum: value 0 is MODE_UNSPECIFIED, Discovery's first MODE_A
   presence not applied Presence.wrong: repeated, but not of that shape in Discovery
-example:v1: 35 schemas (8 renamed), 35 types, 6 resources, 33 methods generated, 1 skipped, media variants: 4 uploads, 2 downloads, 2 not generated, 11 paginated (7 resolved), 12 of 87 members plain
+example:v1: 35 schemas (8 renamed), 35 types, 6 resources, 33 methods generated, 1 skipped, media variants: 4 uploads, 2 downloads, 2 not generated, 11 paginated (8 resolved), 12 of 87 members plain
 == schemas_projects_locations.mli: Widget_kind
 module Widget_kind : sig
   type t =
@@ -51,7 +50,7 @@ Note: two views:
 
 {b Method:} [example.files.list].
 
-{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all]. *)
+{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)
 val list :
   bucket:string ->
   ?page_token:string ->
@@ -62,7 +61,7 @@ val list :
 
 {b Method:} [example.projects.items.archive].
 
-{b Long-running operation:} its result is a {!Gcloud_example_v1.Item.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait]. *)
+{b Long-running operation:} its result is a {!Gcloud_example_v1.Item.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)
 val archive :
   name:string ->
   unit ->
@@ -72,7 +71,7 @@ val archive :
 
 {b Method:} [example.projects.items.purge].
 
-{b Long-running operation} without result ([google.protobuf.Empty]): wait for it with [Gcloud_lwt.Operation.wait]. *)
+{b Long-running operation} without result ([google.protobuf.Empty]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)
 val purge :
   name:string ->
   unit ->
@@ -82,7 +81,7 @@ val purge :
 
 {b Method:} [example.projects.items.export].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait]. *)
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)
 val export :
   name:string ->
   unit ->
@@ -92,7 +91,7 @@ val export :
 
 {b Method:} [example.projects.items.restore].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait]. *)
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)
 val restore :
   name:string ->
   unit ->
@@ -100,18 +99,20 @@ val restore :
 
 (** {b Request:} [GET /v1/{parent}/items:aggregated]
 
-{b Method:} [example.projects.items.aggregatedList]. *)
+{b Method:} [example.projects.items.aggregatedList].
+
+{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)
 val aggregated_list :
   parent:string ->
   ?page_token:string ->
   unit ->
-  Schemas_projects_items.Aggregated_items.t Gcloud_runtime.op
+  ((Schemas_projects_items.Aggregated_items.t, (string * Schemas_88e97f02_2.List_items_response.t)) Gcloud_runtime.Page.t) Gcloud_runtime.op
 
 (** {b Request:} [GET /v1/{name}/rows]
 
 {b Method:} [example.projects.items.rows].
 
-{b Pages:} the items are in [rows]; the next page is the [pageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all]. *)
+{b Pages:} the items are in [rows]; the next page is the [pageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)
 val rows :
   name:string ->
   ?page_token:string ->
@@ -123,7 +124,7 @@ val rows :
 
 {b Method:} [example.projects.items.table].
 
-{b Pages:} the items are in [values]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all]. *)
+{b Pages:} the items are in [values]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)
 val table :
   name:string ->
   ?page_token:string ->
@@ -201,7 +202,7 @@ val legacy_get :
 
 {b Method:} [example.projects.locations.listWidgets].
 
-{b Pages:} the items are in [widgets]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all]. *)
+{b Pages:} the items are in [widgets]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)
 val list_widgets :
   parent:string ->
   ?page_token:string ->
@@ -213,7 +214,7 @@ val list_widgets :
 
 {b Method:} [example.projects.locations.searchWidgets].
 
-{b Pages:} the items are in [results]; the next page is the [nextPageToken] as [pageToken] (a member of the request body): see [Gcloud_lwt.all]. *)
+{b Pages:} the items are in [results]; the next page is the [nextPageToken] as [pageToken] (a member of the request body): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)
 val search_widgets :
   parent:string ->
   body:Schemas_projects_locations_3.Search_widgets_request.t ->
@@ -224,7 +225,7 @@ val search_widgets :
 
 {b Method:} [example.projects.locations.listPairs].
 
-{b Pages:} the items are in [lefts]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all]. *)
+{b Pages:} the items are in [lefts]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)
 val list_pairs :
   parent:string ->
   ?page_token:string ->
@@ -289,6 +290,8 @@ GET https://example.googleapis.com/v1/projects/p/items/i/table?pageToken=T
 POST https://example.googleapis.com/v1/projects/p/locations/l/widgets:search
   Content-Type: application/json
   {"pageToken":"t2"}
+aggregated: items zones/a zones/b, unreachables zones/c
+GET https://example.googleapis.com/v1/projects/p/items:aggregated?pageToken=A2
 == presence: schemas_unused_2.mli
 module Presence : sig
   type t = {
@@ -356,7 +359,7 @@ make, zero values given or not:
 
     Variants of the methods above sending or receiving data (media) rather than metadata. *)
 
-(** Upload variant of {!val-insert}: the data, and the metadata if [body] is given. Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+(** Upload variant of {!val-insert}: the data, and the metadata if [body] is given. Run it with a runner's [Media.upload] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 {b Media upload:} simple and multipart ([POST /upload/b/{bucket}/f]), not resumable: the data is held in memory.
 
@@ -372,7 +375,7 @@ val insert_media :
   unit ->
   Schemas_files.File.t Gcloud_media.upload
 
-(** Upload variant of {!val-update}: the data, and the metadata if [body] is given. Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+(** Upload variant of {!val-update}: the data, and the metadata if [body] is given. Run it with a runner's [Media.upload] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 {b Media upload:} simple and multipart ([PUT /upload/b/{bucket}/f/{file}]); resumable ([PUT /resumable/upload/b/{bucket}/f/{file}]).
 
@@ -390,7 +393,7 @@ val update_media :
   unit ->
   Schemas_files.File.t Gcloud_media.upload
 
-(** Upload variant of {!val-attach}: the data (the method takes no metadata). Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+(** Upload variant of {!val-attach}: the data (the method takes no metadata). Run it with a runner's [Media.upload] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 {b Media upload:} simple ([POST /upload/b/{bucket}/f/{file}:attach]); resumable ([POST /resumable/upload/b/{bucket}/f/{file}:attach]).
 
@@ -406,7 +409,7 @@ val attach_media :
   unit ->
   Schemas_files.File.t Gcloud_media.upload
 
-(** Upload variant of {!val-stamp}: the data, and the metadata if [body] is given. Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+(** Upload variant of {!val-stamp}: the data, and the metadata if [body] is given. Run it with a runner's [Media.upload] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 {b Media upload:} simple and multipart ([POST /upload/b/{bucket}/f/{file}:stamp]), not resumable: the data is held in memory.
 
@@ -422,7 +425,7 @@ val stamp_media :
   unit ->
   unit Gcloud_media.upload
 
-(** Download variant of {!val-get}: the data instead of the metadata. Run it with [Gcloud_lwt.Media.download] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+(** Download variant of {!val-get}: the data instead of the metadata. Run it with a runner's [Media.download] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 {b Media download:} [GET /b/{bucket}/f/{file}?alt=media]. A transfer broken off is resumed from the next byte, without a pin to a version of the data: if it changes meanwhile, the bytes may mix two versions.
 
@@ -433,7 +436,7 @@ val get_media :
   unit ->
   Gcloud_media.download
 
-(** Download variant of {!val-export}: the data instead of the metadata. Run it with [Gcloud_lwt.Media.download] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+(** Download variant of {!val-export}: the data instead of the metadata. Run it with a runner's [Media.download] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 {b Media download:} [GET /b/{bucket}/f/{file}:export?alt=media]. A transfer broken off is resumed from the next byte, without a pin to a version of the data: if it changes meanwhile, the bytes may mix two versions.
 

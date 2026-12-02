@@ -21,7 +21,7 @@ val add_attestation_rule :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param resource Required. The resource name of the managed identity or namespace resource to add an attestation rule to. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$]. *)
 
@@ -40,7 +40,7 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param parent Required. The parent resource to create the pool in. The only supported location is [global]. Pattern: [^projects/[^/]+/locations/[^/]+$].
 
@@ -56,7 +56,7 @@ val delete :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name Required. The name of the pool to delete. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$]. *)
 
@@ -111,7 +111,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [workloadIdentityPools]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
+{b Pages:} the items are in [workloadIdentityPools]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param parent Required. The parent resource to list pools for. Pattern: [^projects/[^/]+/locations/[^/]+$].
 
@@ -139,7 +139,7 @@ val list_attestation_rules :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [attestationRules]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
+{b Pages:} the items are in [attestationRules]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param resource Required. The resource name of the managed identity or namespace resource to list attestation rules of. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$].
 
@@ -164,7 +164,7 @@ val patch :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name Identifier. The resource name of the pool. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$].
 
@@ -183,7 +183,7 @@ val remove_attestation_rule :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param resource Required. The resource name of the managed identity or namespace resource to remove an attestation rule from. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$]. *)
 
@@ -200,7 +200,7 @@ val set_attestation_rules :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param resource Required. The resource name of the managed identity or namespace resource to add an attestation rule to. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$]. *)
 
@@ -250,7 +250,7 @@ val undelete :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name Required. The name of the pool to undelete. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$]. *)
 

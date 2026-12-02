@@ -24,7 +24,7 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
 
-{b Long-running operation:} its result is a {!Gcloud_run_v2.Instance.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Instance.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param parent Required. The location and project in which this Instance should be created. Pattern: [^projects/[^/]+/locations/[^/]+$].
 
@@ -47,7 +47,7 @@ val delete :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
 
-{b Long-running operation:} its result is a {!Gcloud_run_v2.Instance.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Instance.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name Required. The name of the Instance to delete. Pattern: [^projects/[^/]+/locations/[^/]+/instances/[^/]+$].
 
@@ -104,7 +104,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run], [https://www.googleapis.com/auth/run.readonly].
 
-{b Pages:} the items are in [instances]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
+{b Pages:} the items are in [instances]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param parent Required. The location and project to list resources on. Pattern: [^projects/[^/]+/locations/[^/]+$].
 
@@ -131,7 +131,7 @@ val patch :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
 
-{b Long-running operation:} its result is a {!Gcloud_run_v2.Instance.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Instance.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name The fully qualified name of this Instance. In [CreateInstanceRequest], this field is ignored, and instead composed from [CreateInstanceRequest.parent] and [CreateInstanceRequest.instance_id]. Pattern: [^projects/[^/]+/locations/[^/]+/instances/[^/]+$].
 
@@ -170,7 +170,7 @@ val start :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
 
-{b Long-running operation:} its result is a {!Gcloud_run_v2.Instance.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Instance.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name Required. The name of the Instance to start. Pattern: [^projects/[^/]+/locations/[^/]+/instances/[^/]+$]. *)
 
@@ -188,7 +188,7 @@ val stop :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
 
-{b Long-running operation:} its result is a {!Gcloud_run_v2.Instance.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Instance.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name Required. The name of the Instance to stop. Pattern: [^projects/[^/]+/locations/[^/]+/instances/[^/]+$]. *)
 

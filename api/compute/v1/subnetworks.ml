@@ -42,8 +42,17 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
              Stdlib.Int64.to_string service_project_number;
            Gcloud_runtime.Query.opt_list "views" Views.to_string views;
          ])
+    ~paging:Gcloud_runtime.Page.query
     ~response:
-      (Gcloud_runtime.Json Schemas_subnetworks.Subnetwork_aggregated_list.jsont)
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_subnetworks.Subnetwork_aggregated_list.items with
+              | Stdlib.Option.Some l -> Gcloud_runtime.String_map.bindings l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_subnetworks.Subnetwork_aggregated_list.next_page_token)
+            Schemas_subnetworks.Subnetwork_aggregated_list.jsont))
     ()
 
 let delete ~project ~region ~subnetwork ?request_id () =

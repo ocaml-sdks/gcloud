@@ -74,7 +74,8 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [metrics]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   as [pageToken] (a query parameter): see the runners' [all] and [items] \
+   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param parent Required. The name of the project containing the metrics: \
    \"projects/\\[PROJECT_ID\\]\" Pattern: [^projects/[^/]+$].\n\n\
    @param page_size Optional. The maximum number of results to return from \

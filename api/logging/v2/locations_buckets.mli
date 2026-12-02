@@ -48,7 +48,8 @@ val create_async :
    [https://www.googleapis.com/auth/logging.admin].\n\n\
    {b Long-running operation:} its result is a \
    {!Gcloud_logging_v2.Log_bucket.t} (from [gen/annotations]): wait for it \
-   with [Gcloud_lwt.Operation.wait].\n\n\
+   with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], \
+   [Gcloud_async]).\n\n\
    @param parent Required. The resource in which to create the log bucket: \
    \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" For \
    example:\"projects/my-project/locations/global\" Pattern: \
@@ -113,7 +114,8 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [buckets]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   as [pageToken] (a query parameter): see the runners' [all] and [items] \
+   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param parent Required. The parent resource whose buckets are to be listed: \
    \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" \
    \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]\" \
@@ -198,7 +200,8 @@ val update_async :
    [https://www.googleapis.com/auth/logging.admin].\n\n\
    {b Long-running operation:} its result is a \
    {!Gcloud_logging_v2.Log_bucket.t} (from [gen/annotations]): wait for it \
-   with [Gcloud_lwt.Operation.wait].\n\n\
+   with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], \
+   [Gcloud_async]).\n\n\
    @param name Required. The full resource name of the bucket to update. \
    \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
    \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \

@@ -26,7 +26,8 @@ val list :
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
    {b Pages:} the items are in [effectiveTags]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
+   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param page_size Optional. The maximum number of effective tags to return \
    in the response. The server allows a maximum of 300 effective tags to \
    return in a single page. If unspecified, the server will use 100 as the \

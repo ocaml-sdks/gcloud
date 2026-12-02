@@ -29,8 +29,8 @@ val delete :
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform].\n\n\
    {b Long-running operation:} its result is JSON (no annotation gives its \
-   type; see [Gcloud_runtime.Operation.with_result]): wait for it with \
-   [Gcloud_lwt.Operation.wait].\n\n\
+   type; see [Gcloud_runtime.Operation.with_result]): wait for it with a \
+   runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param name Required. The resource name of the WorkforcePoolSubject. \
    Special characters, like [/] and [:], must be escaped, because all URLs \
    need to conform to the \"When to Escape and Unescape\" section of \
@@ -56,8 +56,8 @@ val revoke_sessions :
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform].\n\n\
    {b Long-running operation:} its result is JSON (no annotation gives its \
-   type; see [Gcloud_runtime.Operation.with_result]): wait for it with \
-   [Gcloud_lwt.Operation.wait].\n\n\
+   type; see [Gcloud_runtime.Operation.with_result]): wait for it with a \
+   runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param name Required. The resource name of the WorkforcePoolSubject. \
    Special characters, such as [/] and [:], must be escaped, because all URLs \
    must conform to the \"When to Escape and Unescape\" section of \
@@ -81,8 +81,8 @@ val undelete :
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform].\n\n\
    {b Long-running operation:} its result is JSON (no annotation gives its \
-   type; see [Gcloud_runtime.Operation.with_result]): wait for it with \
-   [Gcloud_lwt.Operation.wait].\n\n\
+   type; see [Gcloud_runtime.Operation.with_result]): wait for it with a \
+   runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param name Required. The resource name of the WorkforcePoolSubject. \
    Special characters, like [/] and [:], must be escaped, because all URLs \
    need to conform to the \"When to Escape and Unescape\" section of \

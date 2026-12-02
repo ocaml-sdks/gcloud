@@ -41,8 +41,8 @@ val patch :
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform].\n\n\
    {b Long-running operation:} its result is JSON (no annotation gives its \
-   type; see [Gcloud_runtime.Operation.with_result]): wait for it with \
-   [Gcloud_lwt.Operation.wait].\n\n\
+   type; see [Gcloud_runtime.Operation.with_result]): wait for it with a \
+   runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param name Identifier. The name of the TagBindingCollection, following the \
    convention: \
    [locations/{location}/tagBindingCollections/{encoded-full-resource-name}] \

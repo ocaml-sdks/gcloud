@@ -23,7 +23,7 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Tag_hold.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Tag_hold.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param parent Required. The resource name of the TagHold's parent TagValue. Must be of the form: [tagValues/{tag-value-id}]. Pattern: [^tagValues/[^/]+$].
 
@@ -42,7 +42,7 @@ val delete :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation} without result ([google.protobuf.Empty]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation} without result ([google.protobuf.Empty]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name Required. The resource name of the TagHold to delete. Must be of the form: [tagValues/{tag-value-id}/tagHolds/{tag-hold-id}]. Pattern: [^tagValues/[^/]+/tagHolds/[^/]+$].
 
@@ -66,7 +66,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [tagHolds]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
+{b Pages:} the items are in [tagHolds]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param parent Required. The resource name of the parent TagValue. Must be of the form: [tagValues/{tag-value-id}]. Pattern: [^tagValues/[^/]+$].
 

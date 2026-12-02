@@ -13,6 +13,16 @@ end
 
 (** [uint32] members and parameters ({!Openapi_runtime.Uint32}): an [int]
     holds 31 bits with wasm_of_ocaml, 32 with js_of_ocaml. *)
+val path_reserved : string -> string
+(** A path parameter in reserved expansion ([{+name}], Google's resource
+    names: [projects/p/topics/t]), percent-encoded for the path: letters,
+    digits, [-._~], [/], and RFC 3986's sub-delimiters, [:] and [@] are
+    kept (as Google's Go client keeps them), everything else is encoded
+    ([%] as [%25], [?], [#], [\[], [\]], spaces, non-ASCII bytes). Google's
+    servers do not decode [%2B] in such a path: Pub/Sub topic [a+b] must be
+    sent as [a+b]. Shadows {!Openapi_runtime.path_reserved}, which encodes
+    all but [/]. *)
+
 module Uint32 : sig
   include module type of struct
     include Openapi_runtime.Uint32

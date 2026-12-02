@@ -437,3 +437,19 @@ let () =
       Unreachable
         { url = "http://127.0.0.1:9/t?access_token=SECRET"; message = "down" };
     ]
+
+let () =
+  print_endline "== {+name} (Gcloud_runtime.path_reserved; openapi-runtime's)";
+  List.iter
+    (fun s ->
+      Printf.printf "  %S -> %s (%s)\n" s
+        (Gcloud_runtime.path_reserved s)
+        (Openapi_runtime.path_reserved s))
+    [
+      "projects/p/topics/t";
+      "projects/p/topics/r+s~t%41";
+      "projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com";
+      "a b?c#d[e]f";
+      "x!$&'()*,;=:y";
+      "caf\xc3\xa9";
+    ]

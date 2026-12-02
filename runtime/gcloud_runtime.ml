@@ -4,6 +4,28 @@
 
 include Openapi_runtime
 
+(* {+name} (reserved expansion): RFC 3986's pchar (unreserved, sub-delims,
+   ':' and '@') and '/' kept, the rest percent-encoded, '%' included; as
+   google-api-go-client's uritemplates sends them, but '[' and ']' (not
+   pchar) and '?' and '#' (Go's net/url escapes them too). Google's servers
+   decode %25 there but not %2B: Openapi_runtime.path_reserved, which
+   keeps only '/', gives a Pub/Sub topic "a+b" the ID "a%2Bb"
+   (checks/live_api, "names"; dev/notes/review.md). *)
+let path_reserved s =
+  let b = Buffer.create (String.length s) in
+  String.iter
+    (fun c ->
+      match c with
+      | 'A' .. 'Z'
+      | 'a' .. 'z'
+      | '0' .. '9'
+      | '-' | '_' | '.' | '~' | '/' | '!' | '$' | '&' | '\'' | '(' | ')' | '*'
+      | '+' | ',' | ';' | '=' | ':' | '@' ->
+          Buffer.add_char b c
+      | c -> Printf.bprintf b "%%%02X" (Char.code c))
+    s;
+  Buffer.contents b
+
 module Uint32 = struct
   include Openapi_runtime.Uint32
 

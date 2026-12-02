@@ -7,8 +7,8 @@ include Openapi_runtime
 (* {+name} (reserved expansion): RFC 3986's pchar (unreserved, sub-delims,
    ':' and '@') and '/' kept, the rest percent-encoded, '%' included; as
    google-api-go-client's uritemplates sends them, but '[' and ']' (not
-   pchar) and '?' and '#' (Go's net/url escapes them too). Google's servers
-   decode %25 there but not %2B: Openapi_runtime.path_reserved, which
+   pchar) and '?' and '#' (Go's net/url escapes them too). Pub/Sub decodes
+   %25 there but not %2B (live, with curl): Openapi_runtime.path_reserved, which
    keeps only '/', gives a Pub/Sub topic "a+b" the ID "a%2Bb"
    (checks/live_api, "names"; dev/notes/review.md). *)
 let path_reserved s =

@@ -36,9 +36,8 @@ sizes: `dev/notes/size.md`.
 - `runtime/`: `Gcloud_runtime` (`gcloud.runtime`: credentials, Google's
   errors, time types, and `Gcloud_runtime.Api`, the API the runners are
   instantiated with), and the runners `Gcloud_lwt`, `Gcloud_eio` and
-  `Gcloud_async` (`gcloud-lwt`, `gcloud-eio`, `gcloud-async`; Async
-  compiled, not tested), thin layers over `Openapi_lwt.Make
-  (Gcloud_runtime.Api)` and the like.
+  `Gcloud_async` (`gcloud-lwt`, `gcloud-eio`, `gcloud-async`), thin
+  layers over `Openapi_lwt.Make (Gcloud_runtime.Api)` and the like.
   - `auth/`: `Gcloud_auth` (`gcloud.auth`), application default
     credentials, written once over the runners' I/O.
   - `auth/service_account/`: RS256 for service-account keys
@@ -51,7 +50,7 @@ sizes: `dev/notes/size.md`.
   the token endpoints, metadata server, IAM Credentials and STS;
   `test/io/`: pages, operations and retries against a local fake of the
   APIs; `test/media/`: uploads and downloads against a local fake of Cloud
-  Storage's media endpoints, with faults; each with Lwt and Eio.
+  Storage's media endpoints, with faults; each with Lwt, Eio and Async.
 - `checks/live/`: anonymous live checks (Discovery API, a public bucket).
 - `checks/live_api/`: live checks with credentials, creating and deleting
   `gcloud-ocaml-check-*` resources in `GCLOUD_CHECK_PROJECT` (Pub/Sub,
@@ -63,7 +62,9 @@ sizes: `dev/notes/size.md`.
 - `checks/auth/`: which application default credentials this machine has.
 - `checks/js/`: a js_of_ocaml smoke test (`node
   _build/default/checks/js/smoke.bc.js`: a public bucket, anonymously,
-  with `openapi-lwt-js`'s fetch).
+  with `openapi-lwt-js`'s fetch), and `gzip.bc.js` (live, with
+  credentials: a gzip object downloaded with fetch, in a
+  `gcloud-ocaml-check-js-*` bucket of `GCLOUD_CHECK_PROJECT`).
 - `vendor/openapi-gen`: a symlink to the `gcloud-support` worktree of
   `openapi-gen` (`~/tmp/openapi-gen-gcloud`), built as a vendored
   directory (only what is used).
@@ -107,8 +108,11 @@ a value read back is the same instant, not the same text
 - A paginated method returns a `('response, 'item) Gcloud_runtime.Page.t`:
   `run` gives one page (`items`, `next_page_token` and the whole
   `response`, e.g. Storage's `prefixes`); `Gcloud_lwt.fold_pages`, `all`
-  and `items` (an `Lwt_seq.t`; a `Seq.t` with Eio, a pipe with Async)
-  follow the page tokens, in the query or in the request body.
+  and `items` (an `Lwt_seq.t`; a `Seq.t` with Eio, a pipe of results with
+  Async) follow the page tokens, in the query or in the request body, and
+  fail with `Page_cycle` on a token already sent. Compute's
+  `aggregatedList` pages have the map's bindings as items (scope, scoped
+  list).
 - A method starting a long-running operation returns an
   `'a Gcloud_runtime.Operation.t`; `Gcloud_lwt.Operation.wait` polls it
   (the API's `operations.get`, backoff with jitter, a deadline) and
@@ -117,6 +121,7 @@ a value read back is the same instant, not the same text
   (`Gcloud_runtime.Operation.with_result` types it). Compute's operations
   are waited for with their `wait` method. `Operation.cancel` where the API
   can.
+- A wait's deadline bounds it, Compute's blocking `wait` polls included.
 - Errors are `Gcloud_runtime.Error`; `Gcloud_runtime.Details` reads the
   standard details (`ErrorInfo`, `RetryInfo`, `BadRequest`, ...). Rate
   limits (429) are retried whatever the method; transport errors, 408 and
@@ -172,6 +177,12 @@ is retried once with a new token. The quota project (the file's
 `quota_project_id`, `GOOGLE_CLOUD_QUOTA_PROJECT`) is sent as
 `x-goog-user-project`. Off Google Cloud, finding no credentials takes
 about 1 s (the metadata server probe); set `NO_GCE_CHECK=true` to skip it.
+Federation files (`external_account`, `external_account_authorized_user`)
+are refused unless their STS and IAM Credentials URLs are Google's
+(`Gcloud_auth.check_urls`; `~trust_urls:true` to skip): do not load such
+a file from a source you do not trust. Credentials are not sent over
+plain `http` to another machine than this one (`~allow_http:true` to
+allow): an emulator elsewhere normally takes an `Anonymous` client.
 
 ```ocaml
 let* client =

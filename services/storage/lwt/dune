@@ -1,0 +1,11 @@
+; Gcloud_storage over Gcloud_lwt, with Lwt streams.
+
+(library
+ (name gcloud_storage_lwt)
+ (public_name gcloud-services-lwt.storage)
+ (libraries
+  gcloud-lwt
+  gcloud-services.storage
+  gcloud.media
+  gcloud.runtime
+  lwt))

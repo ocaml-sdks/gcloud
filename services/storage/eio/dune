@@ -1,0 +1,11 @@
+; Gcloud_storage over Gcloud_eio, with Eio flows.
+
+(library
+ (name gcloud_storage_eio)
+ (public_name gcloud-services-eio.storage)
+ (libraries
+  eio
+  gcloud-eio
+  gcloud-services.storage
+  gcloud.media
+  gcloud.runtime))

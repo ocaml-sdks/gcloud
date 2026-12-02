@@ -1,0 +1,17 @@
+; Cloud Storage's service layer: the operations written once over a runner
+; (Gcloud_storage.Make), names, errors, V4 signed URLs. Instances: lwt/,
+; eio/, async/.
+
+(library
+ (name gcloud_storage)
+ (public_name gcloud-services.storage)
+ (libraries
+  gcloud.auth
+  gcloud.media
+  gcloud.runtime
+  gcloud-api.iamcredentials.v1
+  gcloud-api.storage.v1
+  jsont
+  jsont.bytesrw
+  openapi-runtime
+  ptime))

@@ -1,0 +1,89 @@
+SHA-256
+  abc: ok
+  448 bits: ok
+  a million a: ok
+  0 bytes: ok
+  1 bytes: ok
+  55 bytes: ok
+  56 bytes: ok
+  63 bytes: ok
+  64 bytes: ok
+  65 bytes: ok
+  119 bytes: ok
+  120 bytes: ok
+  127 bytes: ok
+  128 bytes: ok
+  1000 bytes: ok
+V4 signing vectors
+  Simple GET: ok
+  Simple PUT: ok
+  POST for resumable uploads: ok
+  Vary expiration and timestamp: ok
+  Vary bucket and object: ok
+  Slashes in object name should not be URL encoded: ok
+  Forward Slashes should not be stripped: ok
+  Simple headers: ok
+  Headers with colons: ok
+  Headers should be trimmed: ok
+  Header value with multiple inline values: ok
+  Customer-supplied encryption key: ok
+  List Objects: ok
+  Query Parameter Encoding: ok
+  Query Parameter Ordering: ok
+  Header Ordering: ok
+  Signed Payload Instead of UNSIGNED-PAYLOAD: ok
+  Virtual Hosted Style: ok
+  HTTP Bucket Bound Hostname Support: ok
+  HTTPS Bucket Bound Hostname Support: ok
+  Simple GET with hostname: ok
+  Simple GET with non-default hostname: ok
+  Simple GET with endpoint on client: ok
+  Endpoint on client with scheme: ok
+  Emulator host: ok
+  Endpoint on client takes precedence over emulator: ok
+  Hostname takes precendence over endpoint and emulator: ok
+  Universe domain: ok
+  Universe domain with virtual hosted style: skipped (its canonical request signs the path style's path, its URL has the virtual-hosted one)
+  expires 0: Invalid_argument
+  expires 604801: Invalid_argument
+Names and URIs
+  bucket "my-bucket": ok
+  bucket "a.b_c-d": ok
+  bucket "ab": Error: a bucket name has at least 3 characters
+  bucket "Upper": Error: a bucket name has only lowercase letters, digits, dashes, underscores and dots
+  bucket "-dash": Error: a bucket name starts and ends with a letter or a digit
+  bucket "dash-": Error: a bucket name starts and ends with a letter or a digit
+  bucket (64 bytes): Error: a bucket name without dots has at most 63 characters
+  bucket (65 bytes): ok
+  bucket "a..b": Error: each dot-separated part of a bucket name has 1 to 63 characters
+  bucket "192.168.5.4": Error: a bucket name is not an IP address
+  bucket "goog-x": Error: a bucket name does not start with "goog"
+  bucket "my-google-bucket": Error: a bucket name does not contain "google"
+  bucket "with space": Error: a bucket name has only lowercase letters, digits, dashes, underscores and dots
+  object "a/b/c.txt": ok
+  object "": Error: an object name is not empty
+  object (1025 bytes): Error: an object name has at most 1024 bytes
+  object "\255\254": Error: an object name is UTF-8
+  object "a\nb": Error: an object name has no CR nor LF
+  object ".": Error: an object name is not . nor ..
+  object "..": Error: an object name is not . nor ..
+  object ".well-known/acme-challenge/x": Error: an object name does not start with .well-known/acme-challenge/
+  object "\195\169t\195\169/\226\152\133": ok
+  gs://b-1/a/b.txt: Ok ("b-1", "a/b.txt")
+  gs://b-1: Ok ("b-1", "")
+  gs://b-1/: Ok ("b-1", "")
+  s3://b/x: Error: not a gs:// URI
+  gs://Bucket/x: Error: a bucket name has only lowercase letters, digits, dashes, underscores and dots
+  gs://bucket/a%20b: Ok ("bucket", "a%20b")
+  uri: gs://b-1/a/b c
+  public_url: https://storage.googleapis.com/b-1/dir/a%20b%2Bc%3F%23%C3%A9.txt
+  encode_path: ~a-b_c.d/%C3%A9%25
+Error recognisers
+  Api 404: status 404, not found true, precondition false, conflict false
+  Api 412: status 412, not found false, precondition true, conflict false
+  Api 409: status 409, not found false, precondition false, conflict true
+  Unexpected 404 (a text body): status 404, not found true, precondition false, conflict false
+  Unexpected 200 (undecodable): status -, not found false, precondition false, conflict false
+  Rate_limited 429: status 429, not found false, precondition false, conflict false
+  Transport: status -, not found false, precondition false, conflict false
+  Not_found: status -, not found false, precondition false, conflict false

@@ -1,0 +1,138 @@
+== buckets
+    POST /storage/v1/b?project=p {"iamConfiguration":{"uniformBucketLevelAccess":{"enabled":true}},"labels":{"env":"test","team":"a"},"location":"EUROPE-WEST1","name":"bk-1","softDeletePolicy":{"retentionDurationSeconds":"0"},"storageClass":"STANDARD"}
+  bk-1: EUROPE-WEST1 STANDARD, meta 1, versioning false, uniform true, soft delete 0s, labels env=test,team=a
+  create bk-1 again: HTTP 409 (Your previous request to create the named bucket succeeded and you already own it.) [conflict]
+  get bk-1: bk-1
+  get bk-none: None
+  exists bk-2 true, bk-none false
+  list (pages of 2): bk-1 bk-2 bk-3
+    GET /storage/v1/b?project=p&maxResults=2&prefix=bk- (0 bytes)
+    GET /storage/v1/b?project=p&maxResults=2&prefix=bk-&pageToken=2 (0 bytes)
+    PATCH /storage/v1/b/bk-1?ifMetagenerationMatch=1 {"labels":{"env":null,"owner":"me"}}
+  bk-1: EUROPE-WEST1 STANDARD, meta 2, versioning false, uniform true, soft delete 0s, labels owner=me,team=a
+  update, stale metageneration: HTTP 412 (At least one of the pre-conditions you specified did not hold.) [precondition failed]
+== put, stat, get
+    POST /upload/storage/v1/b/bk-1/o?uploadType=multipart (multipart/related) {"cacheControl":"no-cache","contentType":"text/plain","crc32c":"aZmkHw==","metadata":{"a":"b","k":"v"},"name":"dir/a.txt"}
+  bk-1/dir/a.txt: gen 1001 meta 1, 12 bytes, text/plain, crc32c aZmkHw==, md5 yes, class STANDARD, updated 2026-12-03T10:01:00-00:00, cache no-cache, metadata a=b,k=v
+  crc32c of the data: aZmkHw==
+  stat: 12
+  stat none: None
+  exists true false
+  get_string: "hello, world"
+  get_string 7-10: "worl"
+  get_string 7-: "world"
+  get_string none: None
+  get_string in a missing bucket: None
+  get_to: "hello, world", generation 1001
+  runner stream: "hello, world"
+  runner stream none: None
+  get_string ~if_generation_match:1: HTTP 412 (At least one of the pre-conditions you specified did not hold.) [precondition failed]
+== preconditions on writes
+  create only (exists): HTTP 412 (At least one of the pre-conditions you specified did not hold.) [precondition failed]
+  create only (absent): gen 1002
+  replace if generation: gen 1003
+  replace if metageneration 2: HTTP 412 (At least one of the pre-conditions you specified did not hold.) [precondition failed]
+    POST /upload/storage/v1/b/bk-1/o?ifGenerationMatch=0&uploadType=multipart (261 bytes)
+    POST /upload/storage/v1/b/bk-1/o?ifGenerationMatch=0&uploadType=multipart (255 bytes)
+    POST /upload/storage/v1/b/bk-1/o?ifGenerationMatch=1002&uploadType=multipart (255 bytes)
+    POST /upload/storage/v1/b/bk-1/o?ifMetagenerationMatch=2&uploadType=multipart (255 bytes)
+== checksums
+  a wrong crc32c given: HTTP 400 (Provided CRC32C "uTja5A==" doesn't match calculated CRC32C "rth90Q==".)
+  a wrong crc32c answered: checksum mismatch
+  a corrupt download: checksum mismatch
+== streams
+    POST /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable {"name":"big"}
+    PUT /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable&upload_id=session1 (262144 bytes)
+    PUT /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable&upload_id=session1 (262144 bytes)
+    PUT /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable&upload_id=session1 (75712 bytes)
+  progress: 262144 524288 600000
+  stored true, crc32c true
+    POST /upload/storage/v1/b/bk-1/o?uploadType=multipart (248 bytes)
+  small stream of known length: 6 bytes
+== update
+    PATCH /storage/v1/b/bk-1/o/dir%2Fa.txt?ifMetagenerationMatch=1 {"contentType":"text/markdown","cacheControl":null,"metadata":{"a":null,"n":"1"}}
+  bk-1/dir/a.txt: gen 1001 meta 2, 12 bytes, text/markdown, crc32c aZmkHw==, md5 yes, class STANDARD, updated 2026-12-03T10:02:00-00:00, metadata k=v,n=1
+  update, stale metageneration: HTTP 412 (At least one of the pre-conditions you specified did not hold.) [precondition failed]
+== copy, rewrite, compose
+    POST /storage/v1/b/bk-1/o/dir%2Fa.txt/copyTo/b/bk-2/o/copy.txt {}
+  bk-2/copy.txt: gen 1007 meta 1, 12 bytes, text/markdown, crc32c aZmkHw==, md5 yes, class STANDARD, updated 2026-12-03T10:01:00-00:00, metadata k=v,n=1
+  copy of a missing object: HTTP 404 (No such object: bk-1/none) [not found]
+  copy, the destination exists: HTTP 412 (At least one of the pre-conditions you specified did not hold.) [precondition failed]
+    POST /storage/v1/b/bk-1/o/big/rewriteTo/b/bk-2/o/big-nearline?maxBytesRewrittenPerCall=262144 {"storageClass":"NEARLINE"}
+    POST /storage/v1/b/bk-1/o/big/rewriteTo/b/bk-2/o/big-nearline?maxBytesRewrittenPerCall=262144&rewriteToken=rw:262144 {"storageClass":"NEARLINE"}
+    POST /storage/v1/b/bk-1/o/big/rewriteTo/b/bk-2/o/big-nearline?maxBytesRewrittenPerCall=262144&rewriteToken=rw:524288 {"storageClass":"NEARLINE"}
+  progress: 262144/600000 (rw:262144), 524288/600000 (rw:524288)
+  bk-2/big-nearline: gen 1008 meta 1, 600000 bytes, application/octet-stream, crc32c kMYz+A==, md5 yes, class NEARLINE, updated 2026-12-03T10:01:00-00:00
+  same data true
+    POST /storage/v1/b/bk-1/o/big/rewriteTo/b/bk-2/o/big-2?maxBytesRewrittenPerCall=262144&rewriteToken=rw:524288 {}
+  from a token: 600000 bytes
+    POST /storage/v1/b/bk-1/o/composed/compose {"destination":{"contentType":"text/plain"},"sourceObjects":[{"name":"p1"},{"name":"p2"},{"generation":"1012","name":"p3"}]}
+  bk-1/composed: gen 1013 meta 1, 13 bytes, text/plain, crc32c SSJLYg==, md5 -, class STANDARD, updated 2026-12-03T10:01:00-00:00
+  composed data: one,two,three
+  compose of 33: Invalid_argument: Gcloud_storage.Objects.compose: 1 to 32 sources
+  compose of none: Invalid_argument: Gcloud_storage.Objects.compose: 1 to 32 sources
+== listings
+  delimiter /: a.txt#1014 big-2#1009 big-nearline#1008 copy.txt#1007 dir/(prefix) e.txt#1018
+  delimiter /, pages of 2: a.txt#1014 big-2#1009 big-nearline#1008 copy.txt#1007 dir/(prefix) e.txt#1018
+    GET /storage/v1/b/bk-2/o?delimiter=/ (0 bytes)
+    GET /storage/v1/b/bk-2/o?delimiter=/&maxResults=2 (0 bytes)
+    GET /storage/v1/b/bk-2/o?delimiter=/&maxResults=2&pageToken=2 (0 bytes)
+    GET /storage/v1/b/bk-2/o?delimiter=/&maxResults=2&pageToken=4 (0 bytes)
+  prefix dir/, delimiter /: dir/#1019 dir/sub/(prefix) dir/x#1015 dir/y#1016
+  the same, trailing delimiter: dir/#1019 dir/sub/(prefix) dir/x#1015 dir/y#1016
+  prefix dir/: dir/#1019 dir/sub/z#1017 dir/x#1015 dir/y#1016
+  from b to dir/y: big-2#1009 big-nearline#1008 copy.txt#1007 dir/#1019 dir/sub/z#1017 dir/x#1015
+  fold: 9
+== versions
+  versions: v#1020 v#1021 w#1022
+  live: w#1022
+  first version: first
+  bk-3/v: gen 1020 meta 1, 5 bytes, application/octet-stream, crc32c ij6hUA==, md5 yes, class STANDARD, updated 2026-12-03T10:01:00-00:00, deleted
+  bk-3/v: gen 1021 meta 1, 6 bytes, application/octet-stream, crc32c ev2UKA==, md5 yes, class STANDARD, updated 2026-12-03T10:01:00-00:00, deleted
+  after deleting the first version: v#1021 w#1022
+== delete
+  delete, wrong generation: HTTP 412 (At least one of the pre-conditions you specified did not hold.) [precondition failed]
+  deleted: exists false
+  delete again: HTTP 404 (No such object: bk-1/new) [not found]
+== retries follow preconditions
+  delete, 503, no precondition: HTTP 503 (injected)
+    requests: 1
+  delete, 503, with generation: deleted, requests: 2
+  update, 503, no precondition: HTTP 503 (injected)
+    requests: 1
+  update, 503, with metageneration: done, requests: 2
+  copy, 503, no precondition: HTTP 503 (injected)
+    requests: 1
+  copy, 503, if_generation_match 0: done, requests: 2
+  bucket get, 503: done, requests: 2
+  bucket create, 503: done, requests: 2
+== bucket delete
+  delete bk-3 (not empty): HTTP 409 (The bucket you tried to delete is not empty.) [conflict]
+  deleted with its contents: exists false
+  delete again: HTTP 404 (The specified bucket does not exist.) [not found]
+== resumable sessions
+  first process: Failure: the source broke
+  description saved (JSON)
+    POST /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable {"contentType":"application/x-test","crc32c":"vGOx9w==","metadata":{"m":"1"},"name":"session"}
+    PUT /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable&upload_id=session2 (262144 bytes)
+  status: committed 262144
+  progress 262144
+  progress 524288
+  progress 614400
+    PUT /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable&upload_id=session2 (0 bytes)
+    PUT /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable&upload_id=session2 (0 bytes)
+    PUT /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable&upload_id=session2 (262144 bytes)
+    PUT /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable&upload_id=session2 (90112 bytes)
+  bk-1/session: gen 1026 meta 1, 614400 bytes, application/x-test, crc32c vGOx9w==, md5 yes, class STANDARD, updated 2026-12-03T10:01:00-00:00, metadata m=1
+  stored true
+  status after: done, gen 1026
+  resumed, wrong crc32c expected: HTTP 400 (Provided CRC32C "uTja5A==" doesn't match calculated CRC32C "rth90Q==".)
+  after cancel: HTTP 499 (clientClosedRequest)
+  of_string garbage: Error: not a Gcloud_storage upload session
+== signed URLs
+  key: https://storage.googleapis.com/bk-1/dir/a%20b.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=test-iam-credentials%40dummy-project-id.iam.gserviceaccount.com%2F20261203%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261203T100000Z&X-Goog-Expires=600&X-Goog-SignedHeaders=host&X-Goog-Signature=34d7103f5251448f4154464ce6022e5e4e4e65d1e867a8e3352f855b3d815dc2e56e3950384b5764ff54853803ed222bc0f897ef1e4ee9d063f6a11773015096b2084c1d25f7aa1a06a08997c5c1ee5cc631726c3a591ed0cced4515c022a0fd11b0c84b0c2d938668dbf9d091e7f38feb4cb320ca4981c2d395cc167a543f80cf409421ebfcf8354b138cc10d77cb6497670f7a2aad610d18784094bcf3ea983464a57cb55af09c3c70e0388d92d2996ed08fd9e5c4b5fc2910c743455d9da85cab63349927584758583ab143acd1d457787639a71ba42db6273ae9719334b57cd7e7a3186b4677509dd431c2623b6b0b4ded2ade74f0b44fac70c551758cad
+  key, PUT: https://storage.googleapis.com/bk-1/up.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=test-iam-credentials%40dummy-project-id.iam.gserviceaccount.com%2F20261203%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261203T100000Z&X-Goog-Expires=900&X-Goog-SignedHeaders=content-type%3Bhost&X-Goog-Signature=9bfa21bcd1ae44f78d9c03b44f4e5010ee336a54d0439cca758eb2c0c27e326045f95c18d1f45865e2da91e209f92c7c65d0288b124561a51ac88d8ad56db2a7ef10a77eabe65c692a83a1c7d724bfb11c868abc9688c6386a1b66d802b045c2c8fa48c285b715d7f3400bf6909865ec1b55961c5833d1f5b19787ffb0b79a8391edca89f9e78786490641345da9f30bb1132f15dfc53065416a1c826c9058b69875534f45567b5383ab26338ef3209ec9bb38c1e310ee92a2349878124a23deb1facb00ea9e044a079816128957d77d83c02012c75eabe2f2d01c075b3c47d18c848620b797b269f75f4c2e7583b9702853b7274d41500fc70336aa31e95ac8
+  key_signer of a user's file: Error: not a service-account key: authorized_user
+  signBlob: true
+    POST /v1/projects/-/serviceAccounts/signer@p.iam.gserviceaccount.com:signBlob {"payload":"R09PRzQtUlNBLVNIQTI1NgoyMDI2MTIwM1QxMDAwMDBaCjIwMjYxMjAzL2F1dG8vc3RvcmFnZS9nb29nNF9yZXF1ZXN0CjEwYjJkMmY2NDA0ZWNhMmE1MDYxNTk5YmE0OTU1OGI4NTc0MDcwMWMzMzU1YzgzOWFjNTM5YjEzZGMzYzc4NGU="}
+  expires too long: Invalid_argument: Gcloud_storage.Signed_url.prepare: expires out of 1..604800

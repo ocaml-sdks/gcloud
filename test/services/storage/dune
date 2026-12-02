@@ -1,0 +1,80 @@
+; The Cloud Storage service layer offline. test_storage_pure: SHA-256,
+; V4 signed URLs against Google's conformance vectors, names, errors.
+; v4_signatures.json and test_service_account.not-a-test.json are copied
+; unchanged from github.com/googleapis/conformance-tests, storage/v1
+; (Apache-2.0; commits 905d67f and f415fdc, fetched 2026-12-03): the key is
+; Google's published dummy key for these vectors ("inactive. It's fine for
+; it to be public."), not a credential.
+
+(test
+ (name test_storage_pure)
+ (modules test_storage_pure)
+ (package gcloud-services)
+ (deps v4_signatures.json test_service_account.not-a-test.json)
+ (libraries
+  gcloud-services.storage
+  gcloud.auth
+  gcloud-auth-service-account
+  gcloud.runtime
+  openapi-runtime
+  jsont
+  jsont.bytesrw
+  ptime))
+
+(library
+ (name storage_scenarios)
+ (modules storage_scenarios)
+ (libraries
+  fake_gcs
+  gcloud-services.storage
+  gcloud-auth-service-account
+  gcloud.media
+  gcloud.runtime
+  openapi-runtime
+  ptime))
+
+(test
+ (name test_storage_lwt)
+ (modules test_storage_lwt)
+ (package gcloud-services-lwt)
+ (deps test_service_account.not-a-test.json)
+ (libraries
+  storage_scenarios
+  fake_gcs
+  gcloud-services-lwt.storage
+  gcloud-lwt
+  gcloud.runtime
+  openapi-runtime
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(test
+ (name test_storage_eio)
+ (modules test_storage_eio)
+ (package gcloud-services-eio)
+ (deps test_service_account.not-a-test.json)
+ (libraries
+  storage_scenarios
+  fake_gcs
+  gcloud-services-eio.storage
+  gcloud-eio
+  gcloud.runtime
+  openapi-runtime
+  eio
+  eio_main))
+
+(test
+ (name test_storage_async)
+ (modules test_storage_async)
+ (package gcloud-services-async)
+ (deps test_service_account.not-a-test.json)
+ (libraries
+  storage_scenarios
+  fake_gcs
+  gcloud-services-async.storage
+  gcloud-async
+  gcloud.runtime
+  openapi-runtime
+  async_kernel
+  async_unix))

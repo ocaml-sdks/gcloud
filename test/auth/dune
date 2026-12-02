@@ -49,3 +49,16 @@
   gcloud-eio
   eio
   eio_main))
+
+(test
+ (name test_auth_async)
+ (modules test_auth_async)
+ (package gcloud-async)
+ (deps test_key.pem)
+ (libraries
+  auth_scenarios
+  fake_server
+  gcloud.runtime
+  gcloud-async
+  async_kernel
+  async_unix))

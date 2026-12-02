@@ -95,7 +95,12 @@ module Value : sig
   type datetime = { date : Ptime.date; time : time }
   (** A civil date and time, without time zone (DATETIME). *)
 
-  type interval = { months : int; days : int; nanoseconds : int64 }
+  type interval = {
+    months : int;  (** Years and months. *)
+    days : int;
+    seconds : int64;  (** The time part, whole seconds... *)
+    nanoseconds : int;  (** ...and the rest, of the same sign. *)
+  }
   (** An INTERVAL: its three independently signed parts (years and months,
       days, and time), as BigQuery keeps them. *)
 

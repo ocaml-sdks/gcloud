@@ -6,48 +6,8 @@
 
 (** {1 Types} *)
 
-(** The set of Schema fields to return in the response. If not set, returns Schemas with [name] and [type], but not [definition]. Set to [FULL] to retrieve all fields. *)
-module List_view : sig
-  type t =
-    | SCHEMA_VIEW_UNSPECIFIED
-        (** The default / unset value. The API will default to the BASIC view. *)
-    | BASIC
-        (** Include the name and type of the schema, but not the definition. *)
-    | FULL  (** Include all Schema object fields. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** The set of fields to return in the response. If not set, returns a Schema with all fields filled out. Set to [BASIC] to omit the [definition]. *)
 module View : sig
-  type t =
-    | SCHEMA_VIEW_UNSPECIFIED
-        (** The default / unset value. The API will default to the BASIC view. *)
-    | BASIC
-        (** Include the name and type of the schema, but not the definition. *)
-    | FULL  (** Include all Schema object fields. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The set of Schema fields to return in the response. If not set, returns Schemas with [name] and [type], but not [definition]. Set to [FULL] to retrieve all fields. *)
-module List_revisions_view : sig
   type t =
     | SCHEMA_VIEW_UNSPECIFIED
         (** The default / unset value. The API will default to the BASIC view. *)
@@ -169,7 +129,7 @@ val list :
   parent:string ->
   ?page_size:int ->
   ?page_token:string ->
-  ?view:List_view.t ->
+  ?view:View.t ->
   unit ->
   ( Schemas_projects_schemas.List_schemas_response.t,
     Schemas_projects_schemas.Schema.t )
@@ -197,7 +157,7 @@ val list_revisions :
   name:string ->
   ?page_size:int ->
   ?page_token:string ->
-  ?view:List_revisions_view.t ->
+  ?view:View.t ->
   unit ->
   ( Schemas_projects_schemas.List_schema_revisions_response.t,
     Schemas_projects_schemas.Schema.t )

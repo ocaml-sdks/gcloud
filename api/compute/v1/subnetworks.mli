@@ -26,46 +26,6 @@ module Views : sig
   (** JSON codec. *)
 end
 
-(** Defines the extra views returned back in the subnetwork resource. Supported values:
-
-{ul
-{- WITH_UTILIZATION: Utilization data is included in the response.}} *)
-module Get_views : sig
-  type t =
-    | DEFAULT
-    | WITH_UTILIZATION  (** Utilization data is included in the response. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Defines the extra views returned back in the subnetwork resource. Supported values:
-
-{ul
-{- WITH_UTILIZATION: Utilization data is included in the response.}} *)
-module List_views : sig
-  type t =
-    | DEFAULT
-    | WITH_UTILIZATION  (** Utilization data is included in the response. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
@@ -233,7 +193,7 @@ val get :
   project:string ->
   region:string ->
   subnetwork:string ->
-  ?views:Get_views.t list ->
+  ?views:Views.t list ->
   unit ->
   Schemas_subnetworks.Subnetwork.t Gcloud_runtime.op
 (** Returns the specified subnetwork.
@@ -312,7 +272,7 @@ val list :
   ?max_results:int ->
   ?order_by:string ->
   ?page_token:string ->
-  ?views:List_views.t list ->
+  ?views:Views.t list ->
   unit ->
   ( Schemas_subnetworks.Subnetwork_list.t,
     Schemas_subnetworks.Subnetwork.t )

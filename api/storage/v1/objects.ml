@@ -35,39 +35,6 @@ module Destination_predefined_acl = struct
       Jsont.string
 end
 
-module Copy_destination_predefined_acl = struct
-  type t =
-    | Authenticated_read
-    | Bucket_owner_full_control
-    | Bucket_owner_read
-    | Private
-    | Project_private
-    | Public_read
-    | Other of string
-
-  let of_string = function
-    | "authenticatedRead" -> Authenticated_read
-    | "bucketOwnerFullControl" -> Bucket_owner_full_control
-    | "bucketOwnerRead" -> Bucket_owner_read
-    | "private" -> Private
-    | "projectPrivate" -> Project_private
-    | "publicRead" -> Public_read
-    | s -> Other s
-
-  let to_string = function
-    | Authenticated_read -> "authenticatedRead"
-    | Bucket_owner_full_control -> "bucketOwnerFullControl"
-    | Bucket_owner_read -> "bucketOwnerRead"
-    | Private -> "private"
-    | Project_private -> "projectPrivate"
-    | Public_read -> "publicRead"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Copy_destination_predefined_acl" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
 module Projection = struct
   type t = Full | No_acl | Other of string
 
@@ -76,114 +43,6 @@ module Projection = struct
 
   let jsont =
     Jsont.map ~kind:"Projection" ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Get_projection = struct
-  type t = Full | No_acl | Other of string
-
-  let of_string = function "full" -> Full | "noAcl" -> No_acl | s -> Other s
-  let to_string = function Full -> "full" | No_acl -> "noAcl" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Get_projection" ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Update_predefined_acl = struct
-  type t =
-    | Authenticated_read
-    | Bucket_owner_full_control
-    | Bucket_owner_read
-    | Private
-    | Project_private
-    | Public_read
-    | Other of string
-
-  let of_string = function
-    | "authenticatedRead" -> Authenticated_read
-    | "bucketOwnerFullControl" -> Bucket_owner_full_control
-    | "bucketOwnerRead" -> Bucket_owner_read
-    | "private" -> Private
-    | "projectPrivate" -> Project_private
-    | "publicRead" -> Public_read
-    | s -> Other s
-
-  let to_string = function
-    | Authenticated_read -> "authenticatedRead"
-    | Bucket_owner_full_control -> "bucketOwnerFullControl"
-    | Bucket_owner_read -> "bucketOwnerRead"
-    | Private -> "private"
-    | Project_private -> "projectPrivate"
-    | Public_read -> "publicRead"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Update_predefined_acl" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
-module Update_projection = struct
-  type t = Full | No_acl | Other of string
-
-  let of_string = function "full" -> Full | "noAcl" -> No_acl | s -> Other s
-  let to_string = function Full -> "full" | No_acl -> "noAcl" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Update_projection" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
-module Patch_predefined_acl = struct
-  type t =
-    | Authenticated_read
-    | Bucket_owner_full_control
-    | Bucket_owner_read
-    | Private
-    | Project_private
-    | Public_read
-    | Other of string
-
-  let of_string = function
-    | "authenticatedRead" -> Authenticated_read
-    | "bucketOwnerFullControl" -> Bucket_owner_full_control
-    | "bucketOwnerRead" -> Bucket_owner_read
-    | "private" -> Private
-    | "projectPrivate" -> Project_private
-    | "publicRead" -> Public_read
-    | s -> Other s
-
-  let to_string = function
-    | Authenticated_read -> "authenticatedRead"
-    | Bucket_owner_full_control -> "bucketOwnerFullControl"
-    | Bucket_owner_read -> "bucketOwnerRead"
-    | Private -> "private"
-    | Project_private -> "projectPrivate"
-    | Public_read -> "publicRead"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Patch_predefined_acl" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
-module Patch_projection = struct
-  type t = Full | No_acl | Other of string
-
-  let of_string = function "full" -> Full | "noAcl" -> No_acl | s -> Other s
-  let to_string = function Full -> "full" | No_acl -> "noAcl" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Patch_projection" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
-module List_projection = struct
-  type t = Full | No_acl | Other of string
-
-  let of_string = function "full" -> Full | "noAcl" -> No_acl | s -> Other s
-  let to_string = function Full -> "full" | No_acl -> "noAcl" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"List_projection" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Predefined_acl = struct
@@ -216,82 +75,6 @@ module Predefined_acl = struct
 
   let jsont =
     Jsont.map ~kind:"Predefined_acl" ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Insert_projection = struct
-  type t = Full | No_acl | Other of string
-
-  let of_string = function "full" -> Full | "noAcl" -> No_acl | s -> Other s
-  let to_string = function Full -> "full" | No_acl -> "noAcl" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Insert_projection" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
-module Move_projection = struct
-  type t = Full | No_acl | Other of string
-
-  let of_string = function "full" -> Full | "noAcl" -> No_acl | s -> Other s
-  let to_string = function Full -> "full" | No_acl -> "noAcl" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Move_projection" ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Restore_projection = struct
-  type t = Full | No_acl | Other of string
-
-  let of_string = function "full" -> Full | "noAcl" -> No_acl | s -> Other s
-  let to_string = function Full -> "full" | No_acl -> "noAcl" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Restore_projection" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
-module Rewrite_destination_predefined_acl = struct
-  type t =
-    | Authenticated_read
-    | Bucket_owner_full_control
-    | Bucket_owner_read
-    | Private
-    | Project_private
-    | Public_read
-    | Other of string
-
-  let of_string = function
-    | "authenticatedRead" -> Authenticated_read
-    | "bucketOwnerFullControl" -> Bucket_owner_full_control
-    | "bucketOwnerRead" -> Bucket_owner_read
-    | "private" -> Private
-    | "projectPrivate" -> Project_private
-    | "publicRead" -> Public_read
-    | s -> Other s
-
-  let to_string = function
-    | Authenticated_read -> "authenticatedRead"
-    | Bucket_owner_full_control -> "bucketOwnerFullControl"
-    | Bucket_owner_read -> "bucketOwnerRead"
-    | Private -> "private"
-    | Project_private -> "projectPrivate"
-    | Public_read -> "publicRead"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Rewrite_destination_predefined_acl" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Rewrite_projection = struct
-  type t = Full | No_acl | Other of string
-
-  let of_string = function "full" -> Full | "noAcl" -> No_acl | s -> Other s
-  let to_string = function Full -> "full" | No_acl -> "noAcl" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Rewrite_projection" ~dec:of_string ~enc:to_string
-      Jsont.string
 end
 
 let bulk_restore ~bucket ~body () =
@@ -375,8 +158,7 @@ let copy ~source_bucket ~source_object ~destination_bucket ~destination_object
            Gcloud_runtime.Query.opt "destinationKmsKeyName" Stdlib.Fun.id
              destination_kms_key_name;
            Gcloud_runtime.Query.opt "destinationPredefinedAcl"
-             Copy_destination_predefined_acl.to_string
-             destination_predefined_acl;
+             Destination_predefined_acl.to_string destination_predefined_acl;
            Gcloud_runtime.Query.opt "ifGenerationMatch" Stdlib.Int64.to_string
              if_generation_match;
            Gcloud_runtime.Query.opt "ifGenerationNotMatch"
@@ -456,8 +238,7 @@ let get ~bucket ~object_ ?generation ?if_generation_match
              Stdlib.Int64.to_string if_metageneration_match;
            Gcloud_runtime.Query.opt "ifMetagenerationNotMatch"
              Stdlib.Int64.to_string if_metageneration_not_match;
-           Gcloud_runtime.Query.opt "projection" Get_projection.to_string
-             projection;
+           Gcloud_runtime.Query.opt "projection" Projection.to_string projection;
            Gcloud_runtime.Query.opt "restoreToken" Stdlib.Fun.id restore_token;
            Gcloud_runtime.Query.opt "softDeleted" Stdlib.string_of_bool
              soft_deleted;
@@ -514,8 +295,7 @@ let insert ~bucket ?content_encoding ?if_generation_match
            Gcloud_runtime.Query.opt "name" Stdlib.Fun.id name;
            Gcloud_runtime.Query.opt "predefinedAcl" Predefined_acl.to_string
              predefined_acl;
-           Gcloud_runtime.Query.opt "projection" Insert_projection.to_string
-             projection;
+           Gcloud_runtime.Query.opt "projection" Projection.to_string projection;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
     ~body:(Gcloud_runtime.Json_body (Schemas_objects.Object.jsont, body))
@@ -547,8 +327,7 @@ let list ~bucket ?delimiter ?end_offset ?filter ?include_folders_as_prefixes
              max_results;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "prefix" Stdlib.Fun.id prefix;
-           Gcloud_runtime.Query.opt "projection" List_projection.to_string
-             projection;
+           Gcloud_runtime.Query.opt "projection" Projection.to_string projection;
            Gcloud_runtime.Query.opt "softDeleted" Stdlib.string_of_bool
              soft_deleted;
            Gcloud_runtime.Query.opt "startOffset" Stdlib.Fun.id start_offset;
@@ -602,8 +381,7 @@ let move ~bucket ~source_object ~destination_object ?if_generation_match
              Stdlib.Int64.to_string if_source_metageneration_match;
            Gcloud_runtime.Query.opt "ifSourceMetagenerationNotMatch"
              Stdlib.Int64.to_string if_source_metageneration_not_match;
-           Gcloud_runtime.Query.opt "projection" Move_projection.to_string
-             projection;
+           Gcloud_runtime.Query.opt "projection" Projection.to_string projection;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
     ~response:(Gcloud_runtime.Json Schemas_objects.Object.jsont) ()
@@ -636,10 +414,9 @@ let patch ~bucket ~object_ ?generation ?if_generation_match
              Stdlib.Int64.to_string if_metageneration_not_match;
            Gcloud_runtime.Query.opt "overrideUnlockedRetention"
              Stdlib.string_of_bool override_unlocked_retention;
-           Gcloud_runtime.Query.opt "predefinedAcl"
-             Patch_predefined_acl.to_string predefined_acl;
-           Gcloud_runtime.Query.opt "projection" Patch_projection.to_string
-             projection;
+           Gcloud_runtime.Query.opt "predefinedAcl" Predefined_acl.to_string
+             predefined_acl;
+           Gcloud_runtime.Query.opt "projection" Projection.to_string projection;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
     ~body:(Gcloud_runtime.Json_body (Schemas_objects.Object.jsont, body))
@@ -672,8 +449,7 @@ let restore ~bucket ~object_ ~generation ?copy_source_acl ?if_generation_match
              Stdlib.Int64.to_string if_metageneration_match;
            Gcloud_runtime.Query.opt "ifMetagenerationNotMatch"
              Stdlib.Int64.to_string if_metageneration_not_match;
-           Gcloud_runtime.Query.opt "projection" Restore_projection.to_string
-             projection;
+           Gcloud_runtime.Query.opt "projection" Projection.to_string projection;
            Gcloud_runtime.Query.opt "restoreToken" Stdlib.Fun.id restore_token;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
@@ -706,8 +482,7 @@ let rewrite ~source_bucket ~source_object ~destination_bucket
            Gcloud_runtime.Query.opt "destinationKmsKeyName" Stdlib.Fun.id
              destination_kms_key_name;
            Gcloud_runtime.Query.opt "destinationPredefinedAcl"
-             Rewrite_destination_predefined_acl.to_string
-             destination_predefined_acl;
+             Destination_predefined_acl.to_string destination_predefined_acl;
            Gcloud_runtime.Query.opt_list "dropContextGroups" Stdlib.Fun.id
              drop_context_groups;
            Gcloud_runtime.Query.opt "ifGenerationMatch" Stdlib.Int64.to_string
@@ -728,8 +503,7 @@ let rewrite ~source_bucket ~source_object ~destination_bucket
              Stdlib.Int64.to_string if_source_metageneration_not_match;
            Gcloud_runtime.Query.opt "maxBytesRewrittenPerCall"
              Stdlib.Int64.to_string max_bytes_rewritten_per_call;
-           Gcloud_runtime.Query.opt "projection" Rewrite_projection.to_string
-             projection;
+           Gcloud_runtime.Query.opt "projection" Projection.to_string projection;
            Gcloud_runtime.Query.opt "rewriteToken" Stdlib.Fun.id rewrite_token;
            Gcloud_runtime.Query.opt "sourceGeneration" Stdlib.Int64.to_string
              source_generation;
@@ -811,10 +585,9 @@ let update ~bucket ~object_ ?generation ?if_generation_match
              Stdlib.Int64.to_string if_metageneration_not_match;
            Gcloud_runtime.Query.opt "overrideUnlockedRetention"
              Stdlib.string_of_bool override_unlocked_retention;
-           Gcloud_runtime.Query.opt "predefinedAcl"
-             Update_predefined_acl.to_string predefined_acl;
-           Gcloud_runtime.Query.opt "projection" Update_projection.to_string
-             projection;
+           Gcloud_runtime.Query.opt "predefinedAcl" Predefined_acl.to_string
+             predefined_acl;
+           Gcloud_runtime.Query.opt "projection" Projection.to_string projection;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
     ~body:(Gcloud_runtime.Json_body (Schemas_objects.Object.jsont, body))
@@ -903,7 +676,7 @@ let insert_media ~bucket ?content_encoding ?if_generation_match
               Gcloud_runtime.Query.opt "name" Stdlib.Fun.id name;
               Gcloud_runtime.Query.opt "predefinedAcl" Predefined_acl.to_string
                 predefined_acl;
-              Gcloud_runtime.Query.opt "projection" Insert_projection.to_string
+              Gcloud_runtime.Query.opt "projection" Projection.to_string
                 projection;
               Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
             ])

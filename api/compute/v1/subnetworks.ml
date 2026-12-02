@@ -18,40 +18,6 @@ module Views = struct
   let jsont = Jsont.map ~kind:"Views" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Get_views = struct
-  type t = DEFAULT | WITH_UTILIZATION | Other of string
-
-  let of_string = function
-    | "DEFAULT" -> DEFAULT
-    | "WITH_UTILIZATION" -> WITH_UTILIZATION
-    | s -> Other s
-
-  let to_string = function
-    | DEFAULT -> "DEFAULT"
-    | WITH_UTILIZATION -> "WITH_UTILIZATION"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Get_views" ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module List_views = struct
-  type t = DEFAULT | WITH_UTILIZATION | Other of string
-
-  let of_string = function
-    | "DEFAULT" -> DEFAULT
-    | "WITH_UTILIZATION" -> WITH_UTILIZATION
-    | s -> Other s
-
-  let to_string = function
-    | DEFAULT -> "DEFAULT"
-    | WITH_UTILIZATION -> "WITH_UTILIZATION"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"List_views" ~dec:of_string ~enc:to_string Jsont.string
-end
-
 let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
     ?page_token ?service_project_number ?views () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -147,7 +113,7 @@ let get ~project ~region ~subnetwork ?views () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Gcloud_runtime.Query.opt_list "views" Get_views.to_string views ])
+         [ Gcloud_runtime.Query.opt_list "views" Views.to_string views ])
     ~response:(Gcloud_runtime.Json Schemas_subnetworks.Subnetwork.jsont) ()
 
 let get_iam_policy ~project ~region ~resource ?options_requested_policy_version
@@ -216,7 +182,7 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token ?views () =
              max_results;
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
-           Gcloud_runtime.Query.opt_list "views" List_views.to_string views;
+           Gcloud_runtime.Query.opt_list "views" Views.to_string views;
          ])
     ~paging:Gcloud_runtime.Page.query
     ~response:

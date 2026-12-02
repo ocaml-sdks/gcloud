@@ -24,157 +24,6 @@ module Projection : sig
 end
 
 (** Apply a predefined set of access controls to this bucket. *)
-module Update_predefined_acl : sig
-  type t =
-    | Authenticated_read
-        (** Project team owners get OWNER access, and allAuthenticatedUsers get READER access. *)
-    | Private  (** Project team owners get OWNER access. *)
-    | Project_private
-        (** Project team members get access according to their roles. *)
-    | Public_read
-        (** Project team owners get OWNER access, and allUsers get READER access. *)
-    | Public_read_write
-        (** Project team owners get OWNER access, and allUsers get WRITER access. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Apply a predefined set of default object access controls to this bucket. *)
-module Update_predefined_default_object_acl : sig
-  type t =
-    | Authenticated_read
-        (** Object owner gets OWNER access, and allAuthenticatedUsers get READER access. *)
-    | Bucket_owner_full_control
-        (** Object owner gets OWNER access, and project team owners get OWNER access. *)
-    | Bucket_owner_read
-        (** Object owner gets OWNER access, and project team owners get READER access. *)
-    | Private  (** Object owner gets OWNER access. *)
-    | Project_private
-        (** Object owner gets OWNER access, and project team members get access according to their roles. *)
-    | Public_read
-        (** Object owner gets OWNER access, and allUsers get READER access. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Set of properties to return. Defaults to full. *)
-module Update_projection : sig
-  type t =
-    | Full  (** Include all properties. *)
-    | No_acl  (** Omit owner, acl and defaultObjectAcl properties. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Apply a predefined set of access controls to this bucket. *)
-module Patch_predefined_acl : sig
-  type t =
-    | Authenticated_read
-        (** Project team owners get OWNER access, and allAuthenticatedUsers get READER access. *)
-    | Private  (** Project team owners get OWNER access. *)
-    | Project_private
-        (** Project team members get access according to their roles. *)
-    | Public_read
-        (** Project team owners get OWNER access, and allUsers get READER access. *)
-    | Public_read_write
-        (** Project team owners get OWNER access, and allUsers get WRITER access. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Apply a predefined set of default object access controls to this bucket. *)
-module Patch_predefined_default_object_acl : sig
-  type t =
-    | Authenticated_read
-        (** Object owner gets OWNER access, and allAuthenticatedUsers get READER access. *)
-    | Bucket_owner_full_control
-        (** Object owner gets OWNER access, and project team owners get OWNER access. *)
-    | Bucket_owner_read
-        (** Object owner gets OWNER access, and project team owners get READER access. *)
-    | Private  (** Object owner gets OWNER access. *)
-    | Project_private
-        (** Object owner gets OWNER access, and project team members get access according to their roles. *)
-    | Public_read
-        (** Object owner gets OWNER access, and allUsers get READER access. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Set of properties to return. Defaults to full. *)
-module Patch_projection : sig
-  type t =
-    | Full  (** Include all properties. *)
-    | No_acl  (** Omit owner, acl and defaultObjectAcl properties. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Set of properties to return. Defaults to noAcl. *)
-module List_projection : sig
-  type t =
-    | Full  (** Include all properties. *)
-    | No_acl  (** Omit owner, acl and defaultObjectAcl properties. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Apply a predefined set of access controls to this bucket. *)
 module Predefined_acl : sig
   type t =
     | Authenticated_read
@@ -212,40 +61,6 @@ module Predefined_default_object_acl : sig
         (** Object owner gets OWNER access, and project team members get access according to their roles. *)
     | Public_read
         (** Object owner gets OWNER access, and allUsers get READER access. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Set of properties to return. Defaults to noAcl, unless the bucket resource specifies acl or defaultObjectAcl properties, when it defaults to full. *)
-module Insert_projection : sig
-  type t =
-    | Full  (** Include all properties. *)
-    | No_acl  (** Omit owner, acl and defaultObjectAcl properties. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Set of properties to return. Defaults to full. *)
-module Restore_projection : sig
-  type t =
-    | Full  (** Include all properties. *)
-    | No_acl  (** Omit owner, acl and defaultObjectAcl properties. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -359,7 +174,7 @@ val insert :
   ?enable_object_retention:bool ->
   ?predefined_acl:Predefined_acl.t ->
   ?predefined_default_object_acl:Predefined_default_object_acl.t ->
-  ?projection:Insert_projection.t ->
+  ?projection:Projection.t ->
   ?user_project:string ->
   body:Schemas_buckets.Bucket.t ->
   unit ->
@@ -389,7 +204,7 @@ val list :
   ?max_results:int ->
   ?page_token:string ->
   ?prefix:string ->
-  ?projection:List_projection.t ->
+  ?projection:Projection.t ->
   ?return_partial_success:bool ->
   ?soft_deleted:bool ->
   ?user_project:string ->
@@ -448,9 +263,9 @@ val patch :
   bucket:string ->
   ?if_metageneration_match:int64 ->
   ?if_metageneration_not_match:int64 ->
-  ?predefined_acl:Patch_predefined_acl.t ->
-  ?predefined_default_object_acl:Patch_predefined_default_object_acl.t ->
-  ?projection:Patch_projection.t ->
+  ?predefined_acl:Predefined_acl.t ->
+  ?predefined_default_object_acl:Predefined_default_object_acl.t ->
+  ?projection:Projection.t ->
   ?user_project:string ->
   body:Schemas_buckets.Bucket.t ->
   unit ->
@@ -497,7 +312,7 @@ val relocate :
 val restore :
   bucket:string ->
   generation:int64 ->
-  ?projection:Restore_projection.t ->
+  ?projection:Projection.t ->
   ?user_project:string ->
   unit ->
   Schemas_buckets.Bucket.t Gcloud_runtime.op
@@ -559,9 +374,9 @@ val update :
   bucket:string ->
   ?if_metageneration_match:int64 ->
   ?if_metageneration_not_match:int64 ->
-  ?predefined_acl:Update_predefined_acl.t ->
-  ?predefined_default_object_acl:Update_predefined_default_object_acl.t ->
-  ?projection:Update_projection.t ->
+  ?predefined_acl:Predefined_acl.t ->
+  ?predefined_default_object_acl:Predefined_default_object_acl.t ->
+  ?projection:Projection.t ->
   ?user_project:string ->
   body:Schemas_buckets.Bucket.t ->
   unit ->

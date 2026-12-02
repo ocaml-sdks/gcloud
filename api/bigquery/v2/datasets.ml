@@ -34,33 +34,6 @@ module Dataset_view = struct
     Jsont.map ~kind:"Dataset_view" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Update_update_mode = struct
-  type t =
-    | UPDATE_MODE_UNSPECIFIED
-    | UPDATE_METADATA
-    | UPDATE_ACL
-    | UPDATE_FULL
-    | Other of string
-
-  let of_string = function
-    | "UPDATE_MODE_UNSPECIFIED" -> UPDATE_MODE_UNSPECIFIED
-    | "UPDATE_METADATA" -> UPDATE_METADATA
-    | "UPDATE_ACL" -> UPDATE_ACL
-    | "UPDATE_FULL" -> UPDATE_FULL
-    | s -> Other s
-
-  let to_string = function
-    | UPDATE_MODE_UNSPECIFIED -> "UPDATE_MODE_UNSPECIFIED"
-    | UPDATE_METADATA -> "UPDATE_METADATA"
-    | UPDATE_ACL -> "UPDATE_ACL"
-    | UPDATE_FULL -> "UPDATE_FULL"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Update_update_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
 module Update_mode = struct
   type t =
     | UPDATE_MODE_UNSPECIFIED
@@ -226,7 +199,7 @@ let update ~project_id ~dataset_id ?access_policy_version ?update_mode ~body ()
          [
            Gcloud_runtime.Query.opt "accessPolicyVersion" Stdlib.string_of_int
              access_policy_version;
-           Gcloud_runtime.Query.opt "updateMode" Update_update_mode.to_string
+           Gcloud_runtime.Query.opt "updateMode" Update_mode.to_string
              update_mode;
          ])
     ~body:(Gcloud_runtime.Json_body (Schemas_datasets.Dataset.jsont, body))

@@ -82,7 +82,12 @@ module Client : sig
 end
 
 val run :
-  ?timeout:float -> ?idempotent:bool -> Client.t -> 'a Gcloud_runtime.op -> 'a
+  ?timeout:float ->
+  ?retry:Openapi_runtime.Retry.t ->
+  ?idempotent:bool ->
+  Client.t ->
+  'a Gcloud_runtime.op ->
+  'a
 (** Send the request and decode the response; raises
     [Gcloud_runtime.Error]. Retries as [Gcloud_lwt.run]. *)
 

@@ -53,9 +53,9 @@ module Client = struct
     }
 end
 
-let run ?timeout ?idempotent (client : Client.t) op =
+let run ?timeout ?retry ?idempotent (client : Client.t) op =
   let send op =
-    result (fun () -> R.Client.run ?timeout ?idempotent client.runner op)
+    result (fun () -> R.Client.run ?timeout ?retry ?idempotent client.runner op)
   in
   let finish = function
     | Ok v -> v
@@ -132,7 +132,7 @@ module Media = struct
     let bind x f = Deferred.bind x ~f
     let fail = Io.fail
     let catch = Io.catch
-    let run = run
+    let run ?timeout ?idempotent c op = run ?timeout ?idempotent c op
     let sleep _ d = R.sleep d
     let now _ = R.now ()
     let retry_policy (c : Client.t) = (R.Client.config c.runner).retry

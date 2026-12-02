@@ -81,13 +81,15 @@ end
 
 val run :
   ?timeout:float ->
+  ?retry:Openapi_runtime.Retry.t ->
   ?idempotent:bool ->
   Client.t ->
   'a Gcloud_runtime.op ->
   'a Lwt.t
 (** Send the request and decode the response; fails with
     [Gcloud_runtime.Error]. [timeout]: per attempt (default: the
-    client's). Requests are retried with the client's policy: rate limits
+    client's). Requests are retried with [retry] (default: the client's
+    policy): rate limits
     whatever the method, other failures only if the request is idempotent
     ([idempotent]; default: the operation's, else by method, see
     {!Gcloud_runtime.retry_rules}). *)
@@ -130,7 +132,10 @@ module Operation : sig
       (default {!Gcloud_runtime.Operation.default_backoff}), until done or
       [deadline] seconds have passed (default 3600), then fails with
       [Operation_timeout], after cancelling the operation if
-      [cancel_on_timeout] (default [false]) and its API can. Fails with
+      [cancel_on_timeout] (default [false]) and its API can (one attempt,
+      at most 10 s). A blocking poll (Compute's [wait] method, which
+      answers within 2 minutes) that would outlast the deadline is made
+      once, with the time left as its timeout. Fails with
       [Operation_failed] if it ends with an error. Cancelling the promise
       stops the polling, not the operation. *)
 

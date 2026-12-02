@@ -1027,7 +1027,15 @@ module type RUNNER = sig
   val bind : 'a io -> ('a -> 'b io) -> 'b io
   val fail : exn -> 'a io
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
-  val run : ?timeout:float -> ?idempotent:bool -> client -> 'a op -> 'a io
+
+  val run :
+    ?timeout:float ->
+    ?retry:Retry.t ->
+    ?idempotent:bool ->
+    client ->
+    'a op ->
+    'a io
+
   val sleep : client -> float -> unit io
   val now : client -> float
 end
@@ -1058,15 +1066,24 @@ module Helpers (R : RUNNER) = struct
   (* Compute's wait method answers within about 2 minutes. *)
   let poll_timeout = 150.
 
-  let poll client op =
-    let timeout = if Operation.blocking op then Some poll_timeout else None in
+  (* A cancel after a wait's deadline: one attempt, briefly. *)
+  let cancel_timeout = 10.
+
+  let poll_with ?timeout ?retry client op =
+    let timeout =
+      match timeout with
+      | Some _ -> timeout
+      | None -> if Operation.blocking op then Some poll_timeout else None
+    in
     match Operation.get op with
-    | get -> R.run ?timeout ~idempotent:true client get
+    | get -> R.run ?timeout ?retry ~idempotent:true client get
     | exception e -> R.fail e
 
-  let cancel client op =
+  let poll client op = poll_with client op
+
+  let cancel_with ?timeout ?retry client op =
     match Operation.cancel op with
-    | Some c -> R.run ~idempotent:true client c
+    | Some c -> R.run ?timeout ?retry ~idempotent:true client c
     | None ->
         R.fail
           (Invalid_argument
@@ -1074,31 +1091,59 @@ module Helpers (R : RUNNER) = struct
             ^ " cannot be cancelled"))
     | exception e -> R.fail e
 
+  let cancel client op = cancel_with client op
+
   let wait ?(deadline = 3600.) ?(backoff = Operation.default_backoff)
       ?(cancel_on_timeout = false) client op =
     let start = R.now client in
+    let timed_out op =
+      let* () =
+        if cancel_on_timeout && Operation.cancel op <> None then
+          R.catch
+            (fun () ->
+              cancel_with ~timeout:cancel_timeout ~retry:Retry.none client op)
+            (fun _ -> R.return ())
+        else R.return ()
+      in
+      R.fail
+        (Error
+           (Operation_timeout
+              { name = Operation.name op; waited = R.now client -. start }))
+    in
     let rec loop op attempt =
       match Operation.result op with
       | Some (Ok v) -> R.return v
       | Some (Stdlib.Error e) -> R.fail (Error e)
       | None ->
           let waited = R.now client -. start in
-          if waited >= deadline then
-            let* () =
-              if cancel_on_timeout && Operation.cancel op <> None then
-                R.catch (fun () -> cancel client op) (fun _ -> R.return ())
-              else R.return ()
-            in
-            R.fail
-              (Error (Operation_timeout { name = Operation.name op; waited }))
+          if waited >= deadline then timed_out op
           else
             let d =
               if Operation.blocking op then 0.
               else Operation.delay backoff ~attempt
             in
             let* () = R.sleep client (Float.min d (deadline -. waited)) in
-            let* op = poll client op in
-            loop op (attempt + 1)
+            let left = deadline -. (R.now client -. start) in
+            if Operation.blocking op && left < poll_timeout then
+              (* A blocking poll would outlast the deadline: one attempt,
+                 cut at the deadline. *)
+              let* r =
+                R.catch
+                  (fun () ->
+                    R.bind
+                      (poll_with ~timeout:(Float.max 0.1 left) ~retry:Retry.none
+                         client op)
+                      (fun op -> R.return (Ok op)))
+                  (fun e -> R.return (Stdlib.Error e))
+              in
+              match r with
+              | Ok op -> loop op (attempt + 1)
+              | Stdlib.Error _ when R.now client -. start >= deadline ->
+                  timed_out op
+              | Stdlib.Error e -> R.fail e
+            else
+              let* op = poll client op in
+              loop op (attempt + 1)
     in
     loop op 1
 end

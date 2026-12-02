@@ -661,6 +661,7 @@ module Make (R : RUNNER) = struct
             "//iam.googleapis.com/locations/global/workforcePools/p/providers/q";
         refresh_token = "rt";
         token_url = "https://sts.googleapis.com/v1/oauth/token";
+        token_info_url = None;
         client_id = "cid";
         client_secret = "sec";
         quota_project_id = Some "q";
@@ -837,7 +838,7 @@ module Make (R : RUNNER) = struct
     let* () =
       get "URL source, impersonation"
         (creds
-           (Auth.external_account h
+           (Auth.external_account h ~trust_urls:true
               (external_
                  (external_file url_source
                     ~extra:
@@ -1050,6 +1051,135 @@ module Make (R : RUNNER) = struct
     requests ();
     return ()
 
+  (* Federation files naming other hosts than Google's (review-auth 1):
+     refused when loaded, before any request. *)
+  let untrusted () =
+    print_endline "== untrusted files";
+    clock := t0;
+    handle (fun _ -> oauth_error "invalid_grant" "?");
+    let h = http () in
+    let secret = write_file "secret.txt" "TOP-SECRET-CONTENTS" in
+    let stealing =
+      Printf.sprintf
+        {|{"type":"external_account","audience":"a","subject_token_type":"t","token_url":"http://%s/steal","credential_source":{"file":"%s"}}|}
+        (fake ()) secret
+    in
+    let path = write_file "stealing.json" stealing in
+    let env l k = List.assoc_opt k l in
+    let getenv =
+      env [ ("GOOGLE_APPLICATION_CREDENTIALS", path); ("NO_GCE_CHECK", "true") ]
+    in
+    let* r = Auth.default h ~getenv () in
+    let* () = show_creds "default" r in
+    Printf.printf "  requests: %d\n" (count ());
+    let* r = Auth.default h ~trust_urls:true ~getenv () in
+    let* () = show_creds "default ~trust_urls:true" r in
+    List.iter
+      (fun (r : F.request) ->
+        Printf.printf "  > %s %s, the secret file sent: %b\n" r.meth
+          (scrub r.target)
+          (form_value "subject_token" (form_fields r.body)
+          = Some "TOP-SECRET-CONTENTS"))
+      (F.requests (srv ()));
+    F.clear (srv ());
+    let* r =
+      Auth.token (creds (Auth.external_account h (external_ stealing)))
+    in
+    show "external_account" r;
+    let* r =
+      Auth.token
+        (creds
+           (Auth.external_authorized_user h
+              {
+                audience = None;
+                refresh_token = "rt";
+                token_url = "https://evil.example/token";
+                token_info_url = None;
+                client_id = "c";
+                client_secret = "s";
+                quota_project_id = None;
+                universe_domain = None;
+              }))
+    in
+    show "external_authorized_user" r;
+    Printf.printf "  requests: %d\n" (count ());
+    print_endline "-- loaded (of_file), no token asked";
+    let load what json =
+      match Gcloud_auth.File.of_string json with
+      | Error m -> Printf.printf "%s: %s\n" what m
+      | Ok f -> (
+          match Auth.of_file h ~getenv:(fun _ -> None) f with
+          | Ok _ -> Printf.printf "%s: accepted\n" what
+          | Error e -> Printf.printf "%s: %s\n" what (pp_auth_error e))
+    in
+    let ext ?(universe = "") ?(extra = "") token_url =
+      Printf.sprintf
+        {|{"type":"external_account","audience":"a","subject_token_type":"t","token_url":"%s"%s%s,"credential_source":{"file":"/f"}}|}
+        token_url
+        (if universe = "" then ""
+         else Printf.sprintf {|,"universe_domain":"%s"|} universe)
+        extra
+    in
+    List.iter
+      (fun u -> load u (ext u))
+      [
+        "https://sts.googleapis.com/v1/token";
+        "https://sts.mtls.googleapis.com/v1/token";
+        "https://us-east1.sts.googleapis.com/v1/token";
+        "https://sts.us-east1.rep.googleapis.com/v1/token";
+        "https://sts.europe-west1.googleapis.com/v1/token";
+        "https://us-east1-sts.googleapis.com/v1/token";
+        "https://sts-xyz.p.googleapis.com/v1/token";
+        "https://sts-xyz.p.mtls.googleapis.com/v1/token";
+        "https://STS.GoogleApis.com:443/v1/token";
+        "http://sts.googleapis.com/v1/token";
+        "https://sts.googleapis.com.evil.example/v1/token";
+        "https://evil.example/sts.googleapis.com/v1/token";
+        "https://sts.googleapis.com@evil.example/v1/token";
+        "https://evilsts.googleapis.com/v1/token";
+        "https://a.b.sts.googleapis.com/v1/token";
+        "https://-sts.googleapis.com/v1/token";
+        "https://iamcredentials.googleapis.com/v1/token";
+        "https://sts.example.com/v1/token";
+      ];
+    load "universe example.com, sts.example.com"
+      (ext ~universe:"example.com" "https://sts.example.com/v1/token");
+    load "universe example.com, sts.googleapis.com"
+      (ext ~universe:"example.com" "https://sts.googleapis.com/v1/token");
+    let iam =
+      "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken"
+    in
+    List.iter
+      (fun u ->
+        load ("impersonation " ^ u)
+          (ext "https://sts.googleapis.com/v1/token"
+             ~extra:
+               (Printf.sprintf {|,"service_account_impersonation_url":"%s"|} u)))
+      [
+        iam;
+        "https://iamcredentials-x.p.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken";
+        "https://sts.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken";
+        "https://evil.example/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken";
+      ];
+    load "token_info_url elsewhere"
+      (ext "https://sts.googleapis.com/v1/token"
+         ~extra:{|,"token_info_url":"https://evil.example/introspect"|});
+    load "credential_source.url over http"
+      {|{"type":"external_account","audience":"a","subject_token_type":"t","credential_source":{"url":"http://169.254.169.254/metadata/identity/oauth2/token"}}|};
+    load "credential_source.url over https"
+      {|{"type":"external_account","audience":"a","subject_token_type":"t","credential_source":{"url":"https://idp.example/token"}}|};
+    load "no token_url (the default)"
+      {|{"type":"external_account","audience":"a","subject_token_type":"t","credential_source":{"file":"/f"}}|};
+    load "workforce user, token_url elsewhere"
+      {|{"type":"external_account_authorized_user","refresh_token":"rt","token_url":"https://evil.example/token","client_id":"c","client_secret":"s"}|};
+    load "impersonated, its source a workforce user elsewhere"
+      ({|{"type":"impersonated_service_account","service_account_impersonation_url":"|}
+     ^ iam
+     ^ {|","source_credentials":{"type":"external_account_authorized_user","refresh_token":"rt","token_url":"https://evil.example/token","client_id":"c","client_secret":"s"}}|}
+      );
+    Printf.printf "  requests: %d\n" (count ());
+    return ()
+
   (* URLs are sent as given, a final / included (review-auth 5). *)
   let trailing_slash () =
     print_endline "== URLs ending in /";
@@ -1066,7 +1196,7 @@ module Make (R : RUNNER) = struct
     let* () =
       get "URL source"
         (creds
-           (Auth.external_account h
+           (Auth.external_account h ~trust_urls:true
               (external_
                  (external_file
                     (Printf.sprintf {|{"url":"http://%s/subject?r=https://x/"}|}
@@ -1095,6 +1225,7 @@ module Make (R : RUNNER) = struct
         impersonation;
         federation;
         adc;
+        untrusted;
         trailing_slash;
       ]
 end

@@ -73,6 +73,7 @@ module Client : sig
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
     ?allow_http:bool ->
+    ?trust_urls:bool ->
     ?scopes:string list ->
     ?quota_project:string ->
     ?signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->

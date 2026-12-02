@@ -63,11 +63,11 @@ module Client = struct
       quota_project = None;
     }
 
-  let default ?base_url ?timeout ?retry ?log ?user_agent ?allow_http ?scopes
-      ?quota_project ?signer_of_pem () =
+  let default ?base_url ?timeout ?retry ?log ?user_agent ?allow_http ?trust_urls
+      ?scopes ?quota_project ?signer_of_pem () =
     Deferred.map
-      (Auth.default (http ?log ?user_agent ()) ?scopes ?quota_project
-         ?signer_of_pem ())
+      (Auth.default (http ?log ?user_agent ()) ?trust_urls ?scopes
+         ?quota_project ?signer_of_pem ())
       ~f:(function
         | Ok c ->
             of_credentials ?base_url ?timeout ?retry ?log ?user_agent

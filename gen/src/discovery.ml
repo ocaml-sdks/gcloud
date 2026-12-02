@@ -840,30 +840,47 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
             (assoc "parameters" m))
         ms
     in
-    (* Not a schema's name either: the resource's module refers to them. *)
+    (* Not a schema's name either: the resource's module refers to them.
+       One module per shared parameter (all its methods agree on the
+       values), else per method; names given in the order of their bases,
+       not of the methods (taken: names of schemas, resources and reserved
+       ones only, then). *)
     let local_taken = ref reserved in
     let taken m = List.mem m !local_taken || is_taken m in
-    let locals = ref [] and memo = Hashtbl.create 8 in
-    let local_name p mname ps =
+    let base p mname ps =
       let values = member "enum" ps in
       let shared =
         List.for_all
           (fun (p', _, ps') -> p' <> p || member "enum" ps' = values)
           enums
       in
-      let base =
-        if shared && not (taken (module_name (camel p))) then camel p
-        else camel mname ^ camel p
-      in
+      let users = List.length (List.filter (fun (p', _, _) -> p' = p) enums) in
+      (* A name a schema has: the method's for a parameter of one method,
+         else the parameter's with a number. *)
+      let taken m = List.mem m reserved || is_taken m in
+      if shared && (users > 1 || not (taken (module_name (camel p)))) then
+        camel p
+      else camel mname ^ camel p
+    in
+    let names = Hashtbl.create 8 in
+    List.iter
+      (fun base ->
+        let rec fresh i =
+          let n = if i = 1 then base else base ^ string_of_int i in
+          if taken (module_name n) then fresh (i + 1) else n
+        in
+        let n = fresh 1 in
+        local_taken := module_name n :: !local_taken;
+        Hashtbl.replace names base n)
+      (List.sort_uniq compare
+         (List.map (fun (p, mname, ps) -> base p mname ps) enums));
+    let locals = ref [] and memo = Hashtbl.create 8 in
+    let local_name p mname ps =
+      let base = base p mname ps in
       match Hashtbl.find_opt memo base with
       | Some n -> n
       | None ->
-          let rec fresh i =
-            let n = if i = 1 then base else base ^ string_of_int i in
-            if taken (module_name n) then fresh (i + 1) else n
-          in
-          let n = fresh 1 in
-          local_taken := module_name n :: !local_taken;
+          let n = Hashtbl.find names base in
           let body =
             `Assoc
               (List.filter

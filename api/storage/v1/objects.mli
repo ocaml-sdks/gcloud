@@ -34,154 +34,8 @@ module Destination_predefined_acl : sig
   (** JSON codec. *)
 end
 
-(** Apply a predefined set of access controls to the destination object. *)
-module Copy_destination_predefined_acl : sig
-  type t =
-    | Authenticated_read
-        (** Object owner gets OWNER access, and allAuthenticatedUsers get READER access. *)
-    | Bucket_owner_full_control
-        (** Object owner gets OWNER access, and project team owners get OWNER access. *)
-    | Bucket_owner_read
-        (** Object owner gets OWNER access, and project team owners get READER access. *)
-    | Private  (** Object owner gets OWNER access. *)
-    | Project_private
-        (** Object owner gets OWNER access, and project team members get access according to their roles. *)
-    | Public_read
-        (** Object owner gets OWNER access, and allUsers get READER access. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Set of properties to return. Defaults to noAcl, unless the object resource specifies the acl property, when it defaults to full. *)
 module Projection : sig
-  type t =
-    | Full  (** Include all properties. *)
-    | No_acl  (** Omit the owner, acl property. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Set of properties to return. Defaults to noAcl. *)
-module Get_projection : sig
-  type t =
-    | Full  (** Include all properties. *)
-    | No_acl  (** Omit the owner, acl property. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Apply a predefined set of access controls to this object. *)
-module Update_predefined_acl : sig
-  type t =
-    | Authenticated_read
-        (** Object owner gets OWNER access, and allAuthenticatedUsers get READER access. *)
-    | Bucket_owner_full_control
-        (** Object owner gets OWNER access, and project team owners get OWNER access. *)
-    | Bucket_owner_read
-        (** Object owner gets OWNER access, and project team owners get READER access. *)
-    | Private  (** Object owner gets OWNER access. *)
-    | Project_private
-        (** Object owner gets OWNER access, and project team members get access according to their roles. *)
-    | Public_read
-        (** Object owner gets OWNER access, and allUsers get READER access. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Set of properties to return. Defaults to full. *)
-module Update_projection : sig
-  type t =
-    | Full  (** Include all properties. *)
-    | No_acl  (** Omit the owner, acl property. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Apply a predefined set of access controls to this object. *)
-module Patch_predefined_acl : sig
-  type t =
-    | Authenticated_read
-        (** Object owner gets OWNER access, and allAuthenticatedUsers get READER access. *)
-    | Bucket_owner_full_control
-        (** Object owner gets OWNER access, and project team owners get OWNER access. *)
-    | Bucket_owner_read
-        (** Object owner gets OWNER access, and project team owners get READER access. *)
-    | Private  (** Object owner gets OWNER access. *)
-    | Project_private
-        (** Object owner gets OWNER access, and project team members get access according to their roles. *)
-    | Public_read
-        (** Object owner gets OWNER access, and allUsers get READER access. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Set of properties to return. Defaults to full. *)
-module Patch_projection : sig
-  type t =
-    | Full  (** Include all properties. *)
-    | No_acl  (** Omit the owner, acl property. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Set of properties to return. Defaults to noAcl. *)
-module List_projection : sig
   type t =
     | Full  (** Include all properties. *)
     | No_acl  (** Omit the owner, acl property. *)
@@ -211,100 +65,6 @@ module Predefined_acl : sig
         (** Object owner gets OWNER access, and project team members get access according to their roles. *)
     | Public_read
         (** Object owner gets OWNER access, and allUsers get READER access. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Set of properties to return. Defaults to noAcl, unless the object resource specifies the acl property, when it defaults to full. *)
-module Insert_projection : sig
-  type t =
-    | Full  (** Include all properties. *)
-    | No_acl  (** Omit the owner, acl property. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Set of properties to return. Defaults to noAcl. *)
-module Move_projection : sig
-  type t =
-    | Full  (** Include all properties. *)
-    | No_acl  (** Omit the owner, acl property. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Set of properties to return. Defaults to full. *)
-module Restore_projection : sig
-  type t =
-    | Full  (** Include all properties. *)
-    | No_acl  (** Omit the owner, acl property. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Apply a predefined set of access controls to the destination object. *)
-module Rewrite_destination_predefined_acl : sig
-  type t =
-    | Authenticated_read
-        (** Object owner gets OWNER access, and allAuthenticatedUsers get READER access. *)
-    | Bucket_owner_full_control
-        (** Object owner gets OWNER access, and project team owners get OWNER access. *)
-    | Bucket_owner_read
-        (** Object owner gets OWNER access, and project team owners get READER access. *)
-    | Private  (** Object owner gets OWNER access. *)
-    | Project_private
-        (** Object owner gets OWNER access, and project team members get access according to their roles. *)
-    | Public_read
-        (** Object owner gets OWNER access, and allUsers get READER access. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Set of properties to return. Defaults to noAcl, unless the object resource specifies the acl property, when it defaults to full. *)
-module Rewrite_projection : sig
-  type t =
-    | Full  (** Include all properties. *)
-    | No_acl  (** Omit the owner, acl property. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -384,7 +144,7 @@ val copy :
   destination_bucket:string ->
   destination_object:string ->
   ?destination_kms_key_name:string ->
-  ?destination_predefined_acl:Copy_destination_predefined_acl.t ->
+  ?destination_predefined_acl:Destination_predefined_acl.t ->
   ?if_generation_match:int64 ->
   ?if_generation_not_match:int64 ->
   ?if_metageneration_match:int64 ->
@@ -484,7 +244,7 @@ val get :
   ?if_generation_not_match:int64 ->
   ?if_metageneration_match:int64 ->
   ?if_metageneration_not_match:int64 ->
-  ?projection:Get_projection.t ->
+  ?projection:Projection.t ->
   ?restore_token:string ->
   ?soft_deleted:bool ->
   ?user_project:string ->
@@ -553,7 +313,7 @@ val insert :
   ?kms_key_name:string ->
   ?name:string ->
   ?predefined_acl:Predefined_acl.t ->
-  ?projection:Insert_projection.t ->
+  ?projection:Projection.t ->
   ?user_project:string ->
   body:Schemas_objects.Object.t ->
   unit ->
@@ -599,7 +359,7 @@ val list :
   ?max_results:int ->
   ?page_token:string ->
   ?prefix:string ->
-  ?projection:List_projection.t ->
+  ?projection:Projection.t ->
   ?soft_deleted:bool ->
   ?start_offset:string ->
   ?user_project:string ->
@@ -661,7 +421,7 @@ val move :
   ?if_source_generation_not_match:int64 ->
   ?if_source_metageneration_match:int64 ->
   ?if_source_metageneration_not_match:int64 ->
-  ?projection:Move_projection.t ->
+  ?projection:Projection.t ->
   ?user_project:string ->
   unit ->
   Schemas_objects.Object.t Gcloud_runtime.op
@@ -708,8 +468,8 @@ val patch :
   ?if_metageneration_match:int64 ->
   ?if_metageneration_not_match:int64 ->
   ?override_unlocked_retention:bool ->
-  ?predefined_acl:Patch_predefined_acl.t ->
-  ?projection:Patch_projection.t ->
+  ?predefined_acl:Predefined_acl.t ->
+  ?projection:Projection.t ->
   ?user_project:string ->
   body:Schemas_objects.Object.t ->
   unit ->
@@ -753,7 +513,7 @@ val restore :
   ?if_generation_not_match:int64 ->
   ?if_metageneration_match:int64 ->
   ?if_metageneration_not_match:int64 ->
-  ?projection:Restore_projection.t ->
+  ?projection:Projection.t ->
   ?restore_token:string ->
   ?user_project:string ->
   unit ->
@@ -794,7 +554,7 @@ val rewrite :
   destination_bucket:string ->
   destination_object:string ->
   ?destination_kms_key_name:string ->
-  ?destination_predefined_acl:Rewrite_destination_predefined_acl.t ->
+  ?destination_predefined_acl:Destination_predefined_acl.t ->
   ?drop_context_groups:string list ->
   ?if_generation_match:int64 ->
   ?if_generation_not_match:int64 ->
@@ -805,7 +565,7 @@ val rewrite :
   ?if_source_metageneration_match:int64 ->
   ?if_source_metageneration_not_match:int64 ->
   ?max_bytes_rewritten_per_call:int64 ->
-  ?projection:Rewrite_projection.t ->
+  ?projection:Projection.t ->
   ?rewrite_token:string ->
   ?source_generation:int64 ->
   ?user_project:string ->
@@ -923,8 +683,8 @@ val update :
   ?if_metageneration_match:int64 ->
   ?if_metageneration_not_match:int64 ->
   ?override_unlocked_retention:bool ->
-  ?predefined_acl:Update_predefined_acl.t ->
-  ?projection:Update_projection.t ->
+  ?predefined_acl:Predefined_acl.t ->
+  ?projection:Projection.t ->
   ?user_project:string ->
   body:Schemas_objects.Object.t ->
   unit ->
@@ -997,7 +757,7 @@ val get_media :
   ?if_generation_not_match:int64 ->
   ?if_metageneration_match:int64 ->
   ?if_metageneration_not_match:int64 ->
-  ?projection:Get_projection.t ->
+  ?projection:Projection.t ->
   ?restore_token:string ->
   ?soft_deleted:bool ->
   ?user_project:string ->
@@ -1043,7 +803,7 @@ val insert_media :
   ?kms_key_name:string ->
   ?name:string ->
   ?predefined_acl:Predefined_acl.t ->
-  ?projection:Insert_projection.t ->
+  ?projection:Projection.t ->
   ?user_project:string ->
   ?body:Schemas_objects.Object.t ->
   unit ->

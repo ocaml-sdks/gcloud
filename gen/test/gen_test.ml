@@ -70,6 +70,15 @@ let () =
   print_endline "== projects_items.mli: operations and pages";
   section "projects_items.mli" "(** {b Request:} [POST /v1/{name}:archive]"
     "(** {1 Subresources}";
+  print_endline
+    "== projects_items.mli: enum modules of parameters (one per parameter \
+     whose methods agree on its values, review-gen 4)";
+  In_channel.with_open_bin "projects_items.mli" In_channel.input_lines
+  |> List.iter (fun l ->
+      if
+        String.starts_with ~prefix:"module " l
+        && String.ends_with ~suffix:": sig" l
+      then print_endline ("  " ^ l));
   print_endline "== projects_locations.mli";
   file "projects_locations.mli";
   print_endline "== requests";

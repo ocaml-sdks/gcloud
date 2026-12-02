@@ -141,6 +141,10 @@ val keywords :
 
 
 (** {1 Subresources} *)
+== projects_items.mli: enum modules of parameters (one per parameter whose methods agree on its values, review-gen 4)
+  module Get_view : sig
+  module Projection : sig
+  module List_view : sig
 == projects_locations.mli
 (** Resource [projects.locations] of Example API (example:v1).
 

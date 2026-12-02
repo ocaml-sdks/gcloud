@@ -32,28 +32,6 @@ module Dataset_view : sig
 end
 
 (** Optional. Specifies the fields of dataset that update/patch operation is targeting By default, both metadata and ACL fields are updated. *)
-module Update_update_mode : sig
-  type t =
-    | UPDATE_MODE_UNSPECIFIED
-        (** The default value. Default to the UPDATE_FULL. *)
-    | UPDATE_METADATA
-        (** Includes metadata information for the dataset, such as friendlyName, description, labels, etc. *)
-    | UPDATE_ACL
-        (** Includes ACL information for the dataset, which defines dataset access for one or more entities. *)
-    | UPDATE_FULL  (** Includes both dataset metadata and ACL information. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Optional. Specifies the fields of dataset that update/patch operation is targeting By default, both metadata and ACL fields are updated. *)
 module Update_mode : sig
   type t =
     | UPDATE_MODE_UNSPECIFIED
@@ -232,7 +210,7 @@ val update :
   project_id:string ->
   dataset_id:string ->
   ?access_policy_version:int ->
-  ?update_mode:Update_update_mode.t ->
+  ?update_mode:Update_mode.t ->
   body:Schemas_datasets.Dataset.t ->
   unit ->
   Schemas_datasets.Dataset.t Gcloud_runtime.op

@@ -2,25 +2,6 @@
 
 [@@@warning "-30"]
 
-module List_view = struct
-  type t = SCHEMA_VIEW_UNSPECIFIED | BASIC | FULL | Other of string
-
-  let of_string = function
-    | "SCHEMA_VIEW_UNSPECIFIED" -> SCHEMA_VIEW_UNSPECIFIED
-    | "BASIC" -> BASIC
-    | "FULL" -> FULL
-    | s -> Other s
-
-  let to_string = function
-    | SCHEMA_VIEW_UNSPECIFIED -> "SCHEMA_VIEW_UNSPECIFIED"
-    | BASIC -> "BASIC"
-    | FULL -> "FULL"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"List_view" ~dec:of_string ~enc:to_string Jsont.string
-end
-
 module View = struct
   type t = SCHEMA_VIEW_UNSPECIFIED | BASIC | FULL | Other of string
 
@@ -37,26 +18,6 @@ module View = struct
     | Other s -> s
 
   let jsont = Jsont.map ~kind:"View" ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module List_revisions_view = struct
-  type t = SCHEMA_VIEW_UNSPECIFIED | BASIC | FULL | Other of string
-
-  let of_string = function
-    | "SCHEMA_VIEW_UNSPECIFIED" -> SCHEMA_VIEW_UNSPECIFIED
-    | "BASIC" -> BASIC
-    | "FULL" -> FULL
-    | s -> Other s
-
-  let to_string = function
-    | SCHEMA_VIEW_UNSPECIFIED -> "SCHEMA_VIEW_UNSPECIFIED"
-    | BASIC -> "BASIC"
-    | FULL -> "FULL"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"List_revisions_view" ~dec:of_string ~enc:to_string
-      Jsont.string
 end
 
 let commit ~name ~body () =
@@ -149,7 +110,7 @@ let list ~parent ?page_size ?page_token ?view () =
          [
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
-           Gcloud_runtime.Query.opt "view" List_view.to_string view;
+           Gcloud_runtime.Query.opt "view" View.to_string view;
          ])
     ~paging:Gcloud_runtime.Page.query
     ~response:
@@ -177,7 +138,7 @@ let list_revisions ~name ?page_size ?page_token ?view () =
          [
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
-           Gcloud_runtime.Query.opt "view" List_revisions_view.to_string view;
+           Gcloud_runtime.Query.opt "view" View.to_string view;
          ])
     ~paging:Gcloud_runtime.Page.query
     ~response:

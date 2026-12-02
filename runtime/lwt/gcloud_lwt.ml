@@ -115,7 +115,7 @@ let run ?timeout ?retry ?idempotent (client : Client.t) op =
               | Ok v -> Lwt.return v
               | Error e -> Lwt.fail (Gcloud_runtime.Error e)))
 
-module H = Gcloud_runtime.Helpers (struct
+module Runner = struct
   type 'a io = 'a Lwt.t
   type client = Client.t
 
@@ -126,7 +126,9 @@ module H = Gcloud_runtime.Helpers (struct
   let run = run
   let sleep _ d = R.sleep d
   let now _ = R.now ()
-end)
+end
+
+module H = Gcloud_runtime.Helpers (Runner)
 
 let fold_pages = H.fold_pages
 let all = H.all

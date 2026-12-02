@@ -2,8 +2,8 @@
 
 Bindings to Google APIs generated from their Discovery documents, with
 `openapi-gen`'s generator, runtime and runners
-(`github.com/vouillon/openapi-gen`, `~/tmp/openapi-gen`; a branch of it,
-`gcloud-support`, carries what Google needs and upstream lacks). Phases 0
+(`github.com/vouillon/openapi-gen`, `~/tmp/openapi-gen`), at the commit of
+its `main` in `vendor/OPENAPI_GEN_VERSION`. Phases 0
 to 2 of `PLAN.md` (one thin slice, the generator on every Discovery
 document, application default credentials) and the first half of Phase 3
 (pages, long-running operations, errors and retries), with media upload and
@@ -65,9 +65,12 @@ sizes: `dev/notes/size.md`.
   with `openapi-lwt-js`'s fetch), and `gzip.bc.js` (live, with
   credentials: a gzip object downloaded with fetch, in a
   `gcloud-ocaml-check-js-*` bucket of `GCLOUD_CHECK_PROJECT`).
-- `vendor/openapi-gen`: a symlink to the `gcloud-support` worktree of
-  `openapi-gen` (`~/tmp/openapi-gen-gcloud`), built as a vendored
-  directory (only what is used).
+- `vendor/openapi-gen`: a symlink to a checkout of `openapi-gen`
+  (`~/tmp/openapi-gen-gcloud`, detached at `vendor/OPENAPI_GEN_VERSION`,
+  `0630c70`: upstream `main`, pushed, CI green), built as a vendored
+  directory (only what is used). From fresh clones of both repositories,
+  side by side, in this one:
+  `git -C ../openapi-gen checkout --detach $(cat vendor/OPENAPI_GEN_VERSION) && ln -sfn "$(realpath ../openapi-gen)" vendor/openapi-gen`.
 
 ```ocaml
 let client = Gcloud_lwt.Client.make Gcloud_runtime.Anonymous in

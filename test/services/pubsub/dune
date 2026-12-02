@@ -1,0 +1,88 @@
+; Gcloud_pubsub on an in-memory Pub/Sub (Fake_pubsub): in virtual time,
+; through a fake runner (Harness), with Lwt and Eio (virtual_*); and over
+; HTTP (Fake_api), with the Lwt, Eio and Async instances (test_ps_*).
+
+(library
+ (name ps_scenarios)
+ (modules fake_pubsub harness scenarios)
+ (libraries
+  gcloud.runtime
+  gcloud-services.pubsub
+  gcloud-api.pubsub.v1
+  jsont
+  jsont.bytesrw
+  ptime))
+
+(test
+ (name virtual_lwt)
+ (modules virtual_lwt)
+ (package gcloud-services-lwt)
+ (libraries ps_scenarios gcloud-services.pubsub lwt))
+
+; Eio_mock traces each step of its clock on stderr, from its scheduler
+; (out of reach of a traceln binding).
+
+(test
+ (name virtual_eio)
+ (modules virtual_eio)
+ (package gcloud-services-eio)
+ (libraries ps_scenarios gcloud-services.pubsub eio eio.mock)
+ (action
+  (with-stderr-to
+   %{null}
+   (run %{test}))))
+
+(library
+ (name ps_http)
+ (modules http_scenarios)
+ (libraries
+  ps_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-services.pubsub
+  gcloud-api.pubsub.v1
+  unix))
+
+(test
+ (name test_ps_lwt)
+ (modules test_ps_lwt)
+ (package gcloud-services-lwt)
+ (libraries
+  ps_http
+  fake_api
+  gcloud.runtime
+  gcloud-lwt
+  gcloud-services-lwt.pubsub
+  gcloud-api.pubsub.v1
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(test
+ (name test_ps_eio)
+ (modules test_ps_eio)
+ (package gcloud-services-eio)
+ (libraries
+  ps_http
+  fake_api
+  gcloud.runtime
+  gcloud-eio
+  gcloud-services-eio.pubsub
+  gcloud-api.pubsub.v1
+  eio
+  eio_main))
+
+(test
+ (name test_ps_async)
+ (modules test_ps_async)
+ (package gcloud-services-async)
+ (libraries
+  ps_http
+  fake_api
+  gcloud.runtime
+  gcloud-async
+  gcloud-services-async.pubsub
+  gcloud-api.pubsub.v1
+  async_kernel
+  async_unix
+  core))

@@ -1,0 +1,7 @@
+; Pub/Sub over the generated API, written once over a runner
+; (Gcloud_pubsub.Make); instances in lwt/, eio/, async/.
+
+(library
+ (name gcloud_pubsub)
+ (public_name gcloud-services.pubsub)
+ (libraries gcloud.runtime gcloud-api.pubsub.v1 ptime))

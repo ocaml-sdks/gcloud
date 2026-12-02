@@ -70,6 +70,11 @@ val run :
   'a Async_kernel.Deferred.t
 (** As [Gcloud_lwt.run]. *)
 
+module Runner :
+  Gcloud_runtime.RUNNER with type 'a io = 'a Async_kernel.Deferred.t and type client = Client.t
+(** {!run}, [sleep] and [now] (Async's clock), for code written once over
+    the runners ({!Gcloud_runtime.Helpers}, the service layers). *)
+
 val fold_pages :
   Client.t ->
   ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc Async_kernel.Deferred.t) ->

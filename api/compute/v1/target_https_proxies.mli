@@ -30,8 +30,6 @@ val aggregated_list :
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
-   {b Pages:} the items are in [unreachables]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter).\n\n\
    @param project Name of the project scoping this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param filter A filter expression that filters resources listed in the \
@@ -112,7 +110,7 @@ val delete :
   target_https_proxy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified TargetHttpsProxy resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/targetHttpsProxies/{targetHttpsProxy}]
@@ -120,6 +118,8 @@ val delete :
 {b Method:} [compute.targetHttpsProxies.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -153,7 +153,7 @@ val insert :
   ?request_id:string ->
   body:Schemas_180.Target_https_proxy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a TargetHttpsProxy resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetHttpsProxies]
@@ -161,6 +161,8 @@ val insert :
 {b Method:} [compute.targetHttpsProxies.insert].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -177,7 +179,10 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  Schemas_180.Target_https_proxy_list.t Gcloud_runtime.op
+  ( Schemas_180.Target_https_proxy_list.t,
+    Schemas_180.Target_https_proxy.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of TargetHttpsProxy resources available to the specified \
    project.\n\n\
@@ -188,7 +193,7 @@ val list :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project Project ID for this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param filter A filter expression that filters resources listed in the \
@@ -260,7 +265,7 @@ val patch :
   ?request_id:string ->
   body:Schemas_180.Target_https_proxy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified TargetHttpsProxy resource with the data included in the request. This method supports PATCH semantics and usesJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/targetHttpsProxies/{targetHttpsProxy}]
@@ -268,6 +273,8 @@ val patch :
 {b Method:} [compute.targetHttpsProxies.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -285,7 +292,7 @@ val set_certificate_map :
   ?request_id:string ->
   body:Schemas_33.Target_https_proxies_set_certificate_map_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes the Certificate Map for TargetHttpsProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetHttpsProxies/{targetHttpsProxy}/setCertificateMap]
@@ -293,6 +300,8 @@ val set_certificate_map :
 {b Method:} [compute.targetHttpsProxies.setCertificateMap].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -310,7 +319,7 @@ val set_quic_override :
   ?request_id:string ->
   body:Schemas_33.Target_https_proxies_set_quic_override_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the QUIC override policy for TargetHttpsProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetHttpsProxies/{targetHttpsProxy}/setQuicOverride]
@@ -318,6 +327,8 @@ val set_quic_override :
 {b Method:} [compute.targetHttpsProxies.setQuicOverride].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -335,7 +346,7 @@ val set_ssl_certificates :
   ?request_id:string ->
   body:Schemas_33.Target_https_proxies_set_ssl_certificates_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Replaces SslCertificates for TargetHttpsProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/targetHttpsProxies/{targetHttpsProxy}/setSslCertificates]
@@ -343,6 +354,8 @@ val set_ssl_certificates :
 {b Method:} [compute.targetHttpsProxies.setSslCertificates].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -360,7 +373,7 @@ val set_ssl_policy :
   ?request_id:string ->
   body:Schemas_34.Ssl_policy_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the SSL policy for TargetHttpsProxy. The SSL policy specifies the server-side support for SSL features. This affects connections between clients and the HTTPS proxy load balancer. They do not affect the connection between the load balancer and the backends.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetHttpsProxies/{targetHttpsProxy}/setSslPolicy]
@@ -368,6 +381,8 @@ val set_ssl_policy :
 {b Method:} [compute.targetHttpsProxies.setSslPolicy].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -385,7 +400,7 @@ val set_url_map :
   ?request_id:string ->
   body:Schemas_178.Url_map_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes the URL map for TargetHttpsProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/targetHttpsProxies/{targetHttpsProxy}/setUrlMap]
@@ -393,6 +408,8 @@ val set_url_map :
 {b Method:} [compute.targetHttpsProxies.setUrlMap].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 

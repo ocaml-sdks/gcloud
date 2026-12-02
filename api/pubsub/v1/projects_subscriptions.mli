@@ -112,7 +112,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_4.List_subscriptions_response.t Gcloud_runtime.op
+  ( Schemas_4.List_subscriptions_response.t,
+    Schemas_4.Subscription.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists matching subscriptions.
 
 {b Request:} [GET /v1/{project}/subscriptions]
@@ -121,7 +124,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/pubsub].
 
-{b Pages:} the items are in [subscriptions]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [subscriptions]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param project Required. The name of the project in which to list subscriptions. Format is [projects/{project-id}]. Pattern: [^projects/[^/]+$].
 

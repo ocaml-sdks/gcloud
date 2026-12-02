@@ -68,7 +68,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_4.List_exclusions_response.t Gcloud_runtime.op
+  ( Schemas_4.List_exclusions_response.t,
+    Schemas_1.Log_exclusion.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists all the exclusions on the _Default sink in a parent resource.\n\n\
    {b Request:} [GET /v2/{parent}/exclusions]\n\n\
@@ -79,7 +82,7 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [exclusions]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter).\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param parent Required. The parent resource whose exclusions are to be \
    listed. \"projects/\\[PROJECT_ID\\]\" \
    \"organizations/\\[ORGANIZATION_ID\\]\" \

@@ -7,7 +7,13 @@ let delete ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
+            Jsont.json))
+    ()
 
 let revoke_sessions ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -21,7 +27,13 @@ let revoke_sessions ~name ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_28.Revoke_workforce_pool_subject_sessions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
+            Jsont.json))
+    ()
 
 let undelete ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -35,7 +47,13 @@ let undelete ~name ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_28.Undelete_workforce_pool_subject_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
+            Jsont.json))
+    ()
 
 (** {1 Subresources} *)
 

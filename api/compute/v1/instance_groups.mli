@@ -15,7 +15,7 @@ val add_instances :
   ?request_id:string ->
   body:Schemas_85.Instance_groups_add_instances_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Adds a list of instances to the specified instance group.  All of the instances in the instance group must be in the same network/subnetwork. Read Adding instances for more information.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instanceGroups/{instanceGroup}/addInstances]
@@ -23,6 +23,8 @@ val add_instances :
 {b Method:} [compute.instanceGroups.addInstances].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -56,8 +58,6 @@ val aggregated_list :
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
-   {b Pages:} the items are in [unreachables]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter).\n\n\
    @param project Project ID for this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param filter A filter expression that filters resources listed in the \
@@ -139,7 +139,7 @@ val delete :
   instance_group:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified instance group. The instances in the group are not deleted. Note that instance group must not belong to a backend service. Read Deleting an instance group for more information.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/zones/{zone}/instanceGroups/{instanceGroup}]
@@ -147,6 +147,8 @@ val delete :
 {b Method:} [compute.instanceGroups.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -188,7 +190,7 @@ val insert :
   ?request_id:string ->
   body:Schemas_87.Instance_group.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates an instance group in the specified project using the parameters that are included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instanceGroups]
@@ -196,6 +198,8 @@ val insert :
 {b Method:} [compute.instanceGroups.insert].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -215,7 +219,10 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  Schemas_85.Instance_group_list.t Gcloud_runtime.op
+  ( Schemas_85.Instance_group_list.t,
+    Schemas_87.Instance_group.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of zonal instance group resources contained within the \
    specified zone.\n\n\
@@ -229,7 +236,7 @@ val list :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project Project ID for this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param zone The name of thezone where the instance group is located.\n\n\
@@ -306,7 +313,10 @@ val list_instances :
   ?page_token:string ->
   body:Schemas_85.Instance_groups_list_instances_request.t ->
   unit ->
-  Schemas_85.Instance_groups_list_instances.t Gcloud_runtime.op
+  ( Schemas_85.Instance_groups_list_instances.t,
+    Schemas_87.Instance_with_named_ports.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists the instances in the specified instance group. The orderBy query \
    parameter is not supported. The filter query parameter is supported, but \
@@ -319,7 +329,7 @@ val list_instances :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project Project ID for this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param zone The name of the zone where the instance group is located.\n\n\
@@ -395,7 +405,7 @@ val remove_instances :
   ?request_id:string ->
   body:Schemas_85.Instance_groups_remove_instances_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Removes one or more instances from the specified instance group, but does not delete those instances.
 
 If the group is part of a backend service that has enabled connection draining, it can take up to 60 seconds after the connection draining duration before the VM instance is removed or deleted.
@@ -405,6 +415,8 @@ If the group is part of a backend service that has enabled connection draining, 
 {b Method:} [compute.instanceGroups.removeInstances].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -425,7 +437,7 @@ val set_named_ports :
   ?request_id:string ->
   body:Schemas_85.Instance_groups_set_named_ports_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the named ports for the specified instance group.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instanceGroups/{instanceGroup}/setNamedPorts]
@@ -433,6 +445,8 @@ val set_named_ports :
 {b Method:} [compute.instanceGroups.setNamedPorts].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 

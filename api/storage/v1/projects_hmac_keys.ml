@@ -71,7 +71,17 @@ let list ~project_id ?max_results ?page_token ?service_account_email
              show_deleted_keys;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_5.Hmac_keys_metadata.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_5.Hmac_keys_metadata.items with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_5.Hmac_keys_metadata.next_page_token)
+            Schemas_5.Hmac_keys_metadata.jsont))
+    ()
 
 let update ~project_id ~access_id ?user_project ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://storage.googleapis.com/"

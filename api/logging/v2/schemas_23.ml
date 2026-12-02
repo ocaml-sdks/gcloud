@@ -275,21 +275,6 @@ module Copy_log_entries_metadata = struct
     }
 end
 
-module Copy_log_entries_response = struct
-  type t = { log_entries_copied_count : int64 option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Copy_log_entries_response"
-      (fun log_entries_copied_count -> { log_entries_copied_count })
-    |> Jsont.Object.mem "logEntriesCopiedCount"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_entries_copied_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?log_entries_copied_count () = { log_entries_copied_count }
-end
-
 module Create_link_request = struct
   type t = {
     link : Link.t option;

@@ -26,7 +26,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_9.List_locations_response.t Gcloud_runtime.op
+  ( Schemas_9.List_locations_response.t,
+    Schemas_9.Location.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists information about the supported locations for this service.This \
    method lists locations based on the resource scope provided in the \
@@ -47,7 +50,7 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [locations]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter).\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param name The resource that owns the locations collection, if applicable. \
    Pattern: [^folders/[^/]+$].\n\n\
    @param extra_location_types Optional. Do not use this field unless \

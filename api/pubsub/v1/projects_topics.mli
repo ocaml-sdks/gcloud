@@ -74,7 +74,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_6.List_topics_response.t Gcloud_runtime.op
+  (Schemas_6.List_topics_response.t, Schemas_6.Topic.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists matching topics.
 
 {b Request:} [GET /v1/{project}/topics]
@@ -83,7 +84,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/pubsub].
 
-{b Pages:} the items are in [topics]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [topics]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param project Required. The name of the project in which to list topics. Format is [projects/{project-id}]. Pattern: [^projects/[^/]+$].
 

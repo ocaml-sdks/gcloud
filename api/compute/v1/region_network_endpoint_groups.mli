@@ -15,7 +15,7 @@ val attach_network_endpoints :
   ?request_id:string ->
   body:Schemas_167.Region_network_endpoint_groups_attach_endpoints_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Attach a list of network endpoints to the specified network endpoint group.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/networkEndpointGroups/{networkEndpointGroup}/attachNetworkEndpoints]
@@ -23,6 +23,8 @@ val attach_network_endpoints :
 {b Method:} [compute.regionNetworkEndpointGroups.attachNetworkEndpoints].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -42,7 +44,7 @@ val delete :
   network_endpoint_group:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified network endpoint group. Note that the NEG cannot be deleted if it is configured as a backend of a backend service.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/networkEndpointGroups/{networkEndpointGroup}]
@@ -50,6 +52,8 @@ val delete :
 {b Method:} [compute.regionNetworkEndpointGroups.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -70,7 +74,7 @@ val detach_network_endpoints :
   ?request_id:string ->
   body:Schemas_167.Region_network_endpoint_groups_detach_endpoints_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Detach the network endpoint from the specified network endpoint group.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/networkEndpointGroups/{networkEndpointGroup}/detachNetworkEndpoints]
@@ -78,6 +82,8 @@ val detach_network_endpoints :
 {b Method:} [compute.regionNetworkEndpointGroups.detachNetworkEndpoints].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -117,7 +123,7 @@ val insert :
   ?request_id:string ->
   body:Schemas_56.Network_endpoint_group.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a network endpoint group in the specified project using the parameters that are included in the request.
 
 Note: Use the following APIs to manage network endpoint groups:
@@ -132,6 +138,8 @@ Note: Use the following APIs to manage network endpoint groups:
 {b Method:} [compute.regionNetworkEndpointGroups.insert].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -151,7 +159,10 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  Schemas_56.Network_endpoint_group_list.t Gcloud_runtime.op
+  ( Schemas_56.Network_endpoint_group_list.t,
+    Schemas_56.Network_endpoint_group.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of regional network endpoint groups available to the \
    specified project in the given region.\n\n\
@@ -163,7 +174,7 @@ val list :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project Project ID for this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param region The name of theregion where the network endpoint group is \
@@ -240,7 +251,10 @@ val list_network_endpoints :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  Schemas_56.Network_endpoint_groups_list_network_endpoints.t Gcloud_runtime.op
+  ( Schemas_56.Network_endpoint_groups_list_network_endpoints.t,
+    Schemas_56.Network_endpoint_with_health_status.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists the network endpoints in the specified network endpoint group.\n\n\
    {b Request:} [POST \
@@ -251,7 +265,7 @@ val list_network_endpoints :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project Project ID for this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param region The name of theregion where the network endpoint group is \

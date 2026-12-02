@@ -13,7 +13,7 @@ val delete :
   ?etag:string ->
   ?validate_only:bool ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Schemas_21.Revision.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a Revision.
 
 {b Request:} [DELETE /v2/{name}]
@@ -21,6 +21,8 @@ val delete :
 {b Method:} [run.projects.locations.services.revisions.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
+
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Revision.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the Revision to delete. Format: projects/\{project\}/locations/\{location\}/services/\{service\}/revisions/\{revision\} Pattern: [^projects/[^/]+/locations/[^/]+/services/[^/]+/revisions/[^/]+$].
 
@@ -62,7 +64,10 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_21.List_revisions_response.t Gcloud_runtime.op
+  ( Schemas_21.List_revisions_response.t,
+    Schemas_21.Revision.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists Revisions from a given Service, or from a given location. Results are \
    sorted by creation time, descending.\n\n\
@@ -73,7 +78,7 @@ val list :
    [https://www.googleapis.com/auth/run], \
    [https://www.googleapis.com/auth/run.readonly].\n\n\
    {b Pages:} the items are in [revisions]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter).\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param parent Required. The Service from which the Revisions should be \
    listed. To list all Revisions across Services, use \"-\" instead of Service \
    name. Format: \

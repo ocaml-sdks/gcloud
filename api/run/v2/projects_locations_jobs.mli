@@ -14,7 +14,7 @@ val create :
   ?validate_only:bool ->
   body:Schemas_11.Job.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Schemas_11.Job.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a Job.
 
 {b Request:} [POST /v2/{parent}/jobs]
@@ -22,6 +22,8 @@ val create :
 {b Method:} [run.projects.locations.jobs.create].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
+
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Job.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param parent Required. The location and project in which this Job should be created. Format: projects/\{project\}/locations/\{location\}, where \{project\} can be project id or number. Pattern: [^projects/[^/]+/locations/[^/]+$].
 
@@ -34,7 +36,7 @@ val delete :
   ?etag:string ->
   ?validate_only:bool ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Schemas_11.Job.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a Job.
 
 {b Request:} [DELETE /v2/{name}]
@@ -42,6 +44,8 @@ val delete :
 {b Method:} [run.projects.locations.jobs.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
+
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Job.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The full name of the Job. Format: projects/\{project\}/locations/\{location\}/jobs/\{job\}, where \{project\} can be project id or number. Pattern: [^projects/[^/]+/locations/[^/]+/jobs/[^/]+$].
 
@@ -83,7 +87,8 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_11.List_jobs_response.t Gcloud_runtime.op
+  (Schemas_11.List_jobs_response.t, Schemas_11.Job.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists Jobs. Results are sorted by creation time, descending.
 
 {b Request:} [GET /v2/{parent}/jobs]
@@ -92,7 +97,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run], [https://www.googleapis.com/auth/run.readonly].
 
-{b Pages:} the items are in [jobs]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [jobs]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. The location and project to list resources on. Format: projects/\{project\}/locations/\{location\}, where \{project\} can be project id or number. Pattern: [^projects/[^/]+/locations/[^/]+$].
 
@@ -108,7 +113,7 @@ val patch :
   ?validate_only:bool ->
   body:Schemas_11.Job.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Schemas_11.Job.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates a Job.
 
 {b Request:} [PATCH /v2/{name}]
@@ -116,6 +121,8 @@ val patch :
 {b Method:} [run.projects.locations.jobs.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
+
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Job.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name The fully qualified name of this Job. Format: projects/\{project\}/locations/\{location\}/jobs/\{job\} Pattern: [^projects/[^/]+/locations/[^/]+/jobs/[^/]+$].
 
@@ -127,7 +134,7 @@ val run :
   name:string ->
   body:Schemas_11.Run_job_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Schemas_12.Execution.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Triggers creation of a new Execution of this Job.
 
 {b Request:} [POST /v2/{name}:run]
@@ -135,6 +142,8 @@ val run :
 {b Method:} [run.projects.locations.jobs.run].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
+
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Execution.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The full name of the Job. Format: projects/\{project\}/locations/\{location\}/jobs/\{job\}, where \{project\} can be project id or number. Pattern: [^projects/[^/]+/locations/[^/]+/jobs/[^/]+$]. *)
 

@@ -45,7 +45,8 @@ val list :
   ?page_token:string ->
   ?parent:string ->
   unit ->
-  Schemas_15.List_liens_response.t Gcloud_runtime.op
+  (Schemas_15.List_liens_response.t, Schemas_15.Lien.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists all Liens applied to the [parent] resource. Callers of this method will require permission on the [parent] resource. For example, a Lien with a [parent] of [projects/1234] requires permission [resourcemanager.projects.get].
 
 {b Request:} [GET /v3/liens]
@@ -54,7 +55,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [liens]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [liens]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param page_size The maximum number of items to return. This is a suggestion for the server. The server can return fewer liens than requested. If unspecified, server picks an appropriate default.
 

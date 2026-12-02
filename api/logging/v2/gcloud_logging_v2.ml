@@ -69,7 +69,7 @@ module Copy_log_entries_metadata_state =
   Schemas_23.Copy_log_entries_metadata_state
 
 module Copy_log_entries_metadata = Schemas_23.Copy_log_entries_metadata
-module Copy_log_entries_response = Schemas_23.Copy_log_entries_response
+module Copy_log_entries_response = Schemas_7.Copy_log_entries_response
 module Link_lifecycle_state = Schemas_15.Link_lifecycle_state
 module Link = Schemas_15.Link
 module Create_link_request = Schemas_23.Create_link_request

@@ -32,7 +32,7 @@ val patch :
   ?update_mask:string ->
   body:Schemas_170.Snapshot_settings_schema.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patch region snapshot settings.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/snapshotSettings]
@@ -40,6 +40,8 @@ val patch :
 {b Method:} [compute.regionSnapshotSettings.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 

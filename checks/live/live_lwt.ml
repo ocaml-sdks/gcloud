@@ -20,13 +20,13 @@ let expect_error what f =
           Lwt.return (Format.printf "%s: %a@." what Gcloud_runtime.pp_error e)
       | e -> Lwt.fail e)
 
-let names (l : S.Objects_schema.t) =
+let names (p : (_, S.Object.t) Gcloud_runtime.Page.t) =
   List.iter
     (fun (o : S.Object.t) ->
       Printf.printf "  %s (%s bytes)\n"
         (Option.value ~default:"?" o.name)
         (Option.fold ~none:"?" ~some:Int64.to_string o.size))
-    (Option.value ~default:[] l.items)
+    p.items
 
 let () =
   let client = Gcloud_lwt.Client.make Gcloud_runtime.Anonymous in

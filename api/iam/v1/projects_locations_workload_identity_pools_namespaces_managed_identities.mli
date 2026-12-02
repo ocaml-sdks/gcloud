@@ -12,7 +12,7 @@ val add_attestation_rule :
   resource:string ->
   body:Schemas_14.Add_attestation_rule_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Add an AttestationRule on a WorkloadIdentityPoolManagedIdentity. The total attestation rules after addition must not exceed 50.
 
 {b Request:} [POST /v1/{resource}:addAttestationRule]
@@ -21,6 +21,8 @@ val add_attestation_rule :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param resource Required. The resource name of the managed identity or namespace resource to add an attestation rule to. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/namespaces/[^/]+/managedIdentities/[^/]+$]. *)
 
 val create :
@@ -28,7 +30,7 @@ val create :
   ?workload_identity_pool_managed_identity_id:string ->
   body:Schemas_17.Workload_identity_pool_managed_identity.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a new WorkloadIdentityPoolManagedIdentity in a \
    WorkloadIdentityPoolNamespace.\n\n\
@@ -37,6 +39,9 @@ val create :
    [iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.create].\n\n\
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform].\n\n\
+   {b Long-running operation:} its result is JSON (no annotation gives its \
+   type; see [Gcloud_runtime.Operation.with_result]): wait for it with \
+   [Gcloud_lwt.Operation.wait].\n\n\
    @param parent Required. The parent resource to create the manage identity \
    in. The only supported location is [global]. Pattern: \
    [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/namespaces/[^/]+$].\n\n\
@@ -46,7 +51,8 @@ val create :
    alphanumeric character * end with an alphanumeric character The prefix \
    \"gcp-\" will be reserved for future uses."]
 
-val delete : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
+val delete :
+  name:string -> unit -> Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a WorkloadIdentityPoolManagedIdentity. You can undelete a managed identity for 30 days. After 30 days, deletion is permanent.
 
 {b Request:} [DELETE /v1/{name}]
@@ -54,6 +60,8 @@ val delete : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
 {b Method:} [iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the managed identity to delete. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/namespaces/[^/]+/managedIdentities/[^/]+$]. *)
 
@@ -77,7 +85,9 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_17.List_workload_identity_pool_managed_identities_response.t
+  ( Schemas_17.List_workload_identity_pool_managed_identities_response.t,
+    Schemas_17.Workload_identity_pool_managed_identity.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all non-deleted WorkloadIdentityPoolManagedIdentitys in a namespace. If [show_deleted] is set to [true], then deleted managed identities are also listed.
 
@@ -87,7 +97,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [workloadIdentityPoolManagedIdentities]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [workloadIdentityPoolManagedIdentities]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. The parent resource to list managed identities for. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/namespaces/[^/]+$].
 
@@ -103,7 +113,10 @@ val list_attestation_rules :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_14.List_attestation_rules_response.t Gcloud_runtime.op
+  ( Schemas_14.List_attestation_rules_response.t,
+    Schemas_14.Attestation_rule.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** List all AttestationRule on a WorkloadIdentityPoolManagedIdentity.
 
 {b Request:} [GET /v1/{resource}:listAttestationRules]
@@ -112,7 +125,7 @@ val list_attestation_rules :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [attestationRules]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [attestationRules]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param resource Required. The resource name of the managed identity or namespace resource to list attestation rules of. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/namespaces/[^/]+/managedIdentities/[^/]+$].
 
@@ -127,7 +140,7 @@ val patch :
   ?update_mask:string ->
   body:Schemas_17.Workload_identity_pool_managed_identity.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an existing WorkloadIdentityPoolManagedIdentity in a WorkloadIdentityPoolNamespace.
 
 {b Request:} [PATCH /v1/{name}]
@@ -135,6 +148,8 @@ val patch :
 {b Method:} [iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Identifier. The resource name of the managed identity. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/namespaces/[^/]+/managedIdentities/[^/]+$].
 
@@ -144,7 +159,7 @@ val remove_attestation_rule :
   resource:string ->
   body:Schemas_14.Remove_attestation_rule_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Remove an AttestationRule on a WorkloadIdentityPoolManagedIdentity.
 
 {b Request:} [POST /v1/{resource}:removeAttestationRule]
@@ -153,13 +168,15 @@ val remove_attestation_rule :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param resource Required. The resource name of the managed identity or namespace resource to remove an attestation rule from. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/namespaces/[^/]+/managedIdentities/[^/]+$]. *)
 
 val set_attestation_rules :
   resource:string ->
   body:Schemas_14.Set_attestation_rules_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Set all AttestationRule on a WorkloadIdentityPoolManagedIdentity. A maximum of 50 AttestationRules can be set.
 
 {b Request:} [POST /v1/{resource}:setAttestationRules]
@@ -168,13 +185,15 @@ val set_attestation_rules :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param resource Required. The resource name of the managed identity or namespace resource to add an attestation rule to. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/namespaces/[^/]+/managedIdentities/[^/]+$]. *)
 
 val undelete :
   name:string ->
   body:Schemas_17.Undelete_workload_identity_pool_managed_identity_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Undeletes a WorkloadIdentityPoolManagedIdentity, as long as it was deleted fewer than 30 days ago.
 
 {b Request:} [POST /v1/{name}:undelete]
@@ -182,6 +201,8 @@ val undelete :
 {b Method:} [iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.undelete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the managed identity to undelete. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/namespaces/[^/]+/managedIdentities/[^/]+$]. *)
 

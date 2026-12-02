@@ -8,7 +8,8 @@
 
     Each function describes a request; run it with a transport. *)
 
-val delete : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
+val delete :
+  name:string -> unit -> Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Deletes a WorkforcePoolSubject. Subject must not already be in a deleted \
    state. A WorkforcePoolSubject is automatically created the first time an \
@@ -27,6 +28,9 @@ val delete : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
    {b Method:} [iam.locations.workforcePools.subjects.delete].\n\n\
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform].\n\n\
+   {b Long-running operation:} its result is JSON (no annotation gives its \
+   type; see [Gcloud_runtime.Operation.with_result]): wait for it with \
+   [Gcloud_lwt.Operation.wait].\n\n\
    @param name Required. The resource name of the WorkforcePoolSubject. \
    Special characters, like [/] and [:], must be escaped, because all URLs \
    need to conform to the \"When to Escape and Unescape\" section of \
@@ -38,7 +42,7 @@ val revoke_sessions :
   name:string ->
   body:Schemas_28.Revoke_workforce_pool_subject_sessions_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Revokes all sessions for the specified WorkforcePoolSubject. Revoking \
    sessions invalidates all active sessions and previously issued credentials \
@@ -48,6 +52,9 @@ val revoke_sessions :
    {b Method:} [iam.locations.workforcePools.subjects.revokeSessions].\n\n\
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform].\n\n\
+   {b Long-running operation:} its result is JSON (no annotation gives its \
+   type; see [Gcloud_runtime.Operation.with_result]): wait for it with \
+   [Gcloud_lwt.Operation.wait].\n\n\
    @param name Required. The resource name of the WorkforcePoolSubject. \
    Special characters, such as [/] and [:], must be escaped, because all URLs \
    must conform to the \"When to Escape and Unescape\" section of \
@@ -59,7 +66,7 @@ val undelete :
   name:string ->
   body:Schemas_28.Undelete_workforce_pool_subject_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Undeletes a WorkforcePoolSubject, as long as it was deleted fewer than 30 \
    days ago.\n\n\
@@ -67,6 +74,9 @@ val undelete :
    {b Method:} [iam.locations.workforcePools.subjects.undelete].\n\n\
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform].\n\n\
+   {b Long-running operation:} its result is JSON (no annotation gives its \
+   type; see [Gcloud_runtime.Operation.with_result]): wait for it with \
+   [Gcloud_lwt.Operation.wait].\n\n\
    @param name Required. The resource name of the WorkforcePoolSubject. \
    Special characters, like [/] and [:], must be escaped, because all URLs \
    need to conform to the \"When to Escape and Unescape\" section of \

@@ -145,7 +145,10 @@ val get_query_results :
   ?start_index:int64 ->
   ?timeout_ms:int ->
   unit ->
-  Schemas_7.Get_query_results_response.t Gcloud_runtime.op
+  ( Schemas_7.Get_query_results_response.t,
+    Schemas_13.Table_row.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** RPC to get the results of a query job. # IAM Permissions Requires the following IAM permission(s) to use this method: - [bigquery.jobs.get] on the job. - [bigquery.tables.getData] on the destination table. If the user matches the creator of the job, the following IAM permission(s) are required instead: - [bigquery.jobs.create] on the project. - [bigquery.tables.getData] on the destination table.
 
 {b Request:} [GET /bigquery/v2/projects/{projectId}/queries/{jobId}]
@@ -153,6 +156,8 @@ val get_query_results :
 {b Method:} [bigquery.jobs.getQueryResults].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+{b Pages:} the items are in [rows]; the next page is the [pageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param project_id Required. Project ID of the query job. Pattern: [^[^/]+$].
 
@@ -198,7 +203,8 @@ val list :
   ?projection:Projection.t ->
   ?state_filter:State_filter.t list ->
   unit ->
-  Schemas_8.Job_list.t Gcloud_runtime.op
+  (Schemas_8.Job_list.t, Schemas_8.Job_list_jobs_item.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists all jobs that you started in the specified project. Job information is available for a six month period after creation. The job list is sorted in reverse chronological order, by job creation time. Requires the Can View project role, or the Is Owner project role if you set the allUsers property. # IAM Permissions Requires no specific IAM permission(s) to use this method. Users are able to list the jobs they created. Additional access is granted based on the following permissions: - Users with the [bigquery.jobs.listAll] permission can list all jobs with all metadata. - Users with the [bigquery.jobs.list] permission can list all jobs, but with redacted information for jobs they did not create.
 
 {b Request:} [GET /bigquery/v2/projects/{projectId}/jobs]
@@ -207,7 +213,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [jobs]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [jobs]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param project_id Project ID of the jobs to list. Pattern: [^[^/]+$].
 

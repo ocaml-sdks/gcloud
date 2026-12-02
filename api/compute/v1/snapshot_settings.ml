@@ -32,4 +32,11 @@ let patch ~project ?request_id ?update_mask ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_170.Snapshot_settings_schema.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_7.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.self_link
+               ~base_url:"https://compute.googleapis.com/" ~status:"status"
+               ~done_value:"DONE" ~wait:true ())
+            Schemas_7.Operation.jsont))
+    ()

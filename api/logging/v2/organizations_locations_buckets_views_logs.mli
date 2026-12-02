@@ -14,7 +14,8 @@ val list :
   ?page_token:string ->
   ?resource_names:string list ->
   unit ->
-  Schemas_18.List_logs_response.t Gcloud_runtime.op
+  (Schemas_18.List_logs_response.t, string) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have entries are listed.
 
 {b Request:} [GET /v2/{parent}/logs]
@@ -23,7 +24,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
 
-{b Pages:} the items are in [logNames]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [logNames]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. The resource name to list logs for: projects/\[PROJECT_ID\] organizations/\[ORGANIZATION_ID\] billingAccounts/\[BILLING_ACCOUNT_ID\] folders/\[FOLDER_ID\] Pattern: [^organizations/[^/]+/locations/[^/]+/buckets/[^/]+/views/[^/]+$].
 

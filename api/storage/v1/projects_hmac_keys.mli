@@ -76,7 +76,10 @@ val list :
   ?show_deleted_keys:bool ->
   ?user_project:string ->
   unit ->
-  Schemas_5.Hmac_keys_metadata.t Gcloud_runtime.op
+  ( Schemas_5.Hmac_keys_metadata.t,
+    Schemas_5.Hmac_key_metadata.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Retrieves a list of HMAC keys matching the criteria.
 
 {b Request:} [GET /storage/v1/projects/{projectId}/hmacKeys]
@@ -85,7 +88,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_only].
 
-{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param project_id Name of the project in which to look for HMAC keys.
 

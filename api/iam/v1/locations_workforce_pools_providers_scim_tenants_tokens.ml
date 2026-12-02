@@ -59,9 +59,23 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
            Gcloud_runtime.Query.opt "showDeleted" Stdlib.string_of_bool
              show_deleted;
          ])
+    ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
-         Schemas_27.List_workforce_pool_provider_scim_tokens_response.jsont)
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match
+                r
+                  .Schemas_27.List_workforce_pool_provider_scim_tokens_response
+                   .workforce_pool_provider_scim_tokens
+              with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r
+                .Schemas_27.List_workforce_pool_provider_scim_tokens_response
+                 .next_page_token)
+            Schemas_27.List_workforce_pool_provider_scim_tokens_response.jsont))
     ()
 
 let patch ~name ?update_mask ~body () =

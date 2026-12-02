@@ -54,7 +54,10 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_10.List_oauth_clients_response.t Gcloud_runtime.op
+  ( Schemas_10.List_oauth_clients_response.t,
+    Schemas_10.Oauth_client.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists all non-deleted OauthClients in a project. If [show_deleted] is set to [true], then deleted OauthClients are also listed.
 
 {b Request:} [GET /v1/{parent}/oauthClients]
@@ -63,7 +66,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [oauthClients]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [oauthClients]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. The parent to list OauthClients for. Pattern: [^projects/[^/]+/locations/[^/]+$].
 

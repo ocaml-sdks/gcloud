@@ -1,10 +1,11 @@
-(* gcloud-gen [--no-dune] [--pages FILE] DISCOVERY.json OUTDIR LIBRARY
-   PUBLIC_NAME: one library for an API version, with one module per schema
-   (Gcloud_pubsub_v1.Topic) and one per resource, nested as the resources
-   are (Gcloud_pubsub_v1.Projects.Topics), and its dune file (unless
-   --no-dune: in a dune rule). FILE gives the items member of the paginated
-   methods the rule does not resolve (gen/pages.json). Prints what was not
-   generated. *)
+(* gcloud-gen [--no-dune] [--pages FILE] [--annotations DIR] DISCOVERY.json
+   OUTDIR LIBRARY PUBLIC_NAME: one library for an API version, with one
+   module per schema (Gcloud_pubsub_v1.Topic) and one per resource, nested
+   as the resources are (Gcloud_pubsub_v1.Projects.Topics), and its dune
+   file (unless --no-dune: in a dune rule). FILE gives the items member of
+   the paginated methods the rule does not resolve (gen/pages.json); DIR
+   the result types of long-running operations (gen/annotations,
+   API.VERSION.json). Prints what was not generated. *)
 
 module N = Cloudflare_gen.Normalise
 module E = Cloudflare_gen.Emit
@@ -19,7 +20,8 @@ let append dir f s =
   in
   write dir f (old ^ s)
 
-(* The overrides of one API: method id -> items member. *)
+(* The overrides of one API: method id -> items member, and the member
+   holding the next page token if not nextPageToken. *)
 let pages_overrides file api =
   match file with
   | None -> []
@@ -29,10 +31,28 @@ let pages_overrides file api =
           List.filter_map
             (fun (id, v) ->
               match Discovery.str "items" v with
-              | Some items -> Some (id, items)
+              | Some items -> Some (id, (items, Discovery.str "next" v))
               | None -> None)
             l
       | _ -> [])
+
+(* The annotations of one API (DIR/NAME.VERSION.json): method id -> the
+   result type of the operation it starts (a Discovery schema name, or
+   google.protobuf.Empty). *)
+let annotations dir ~name ~version =
+  match dir with
+  | None -> []
+  | Some dir -> (
+      let f = Filename.concat dir (name ^ "." ^ version ^ ".json") in
+      if not (Sys.file_exists f) then []
+      else
+        match Discovery.member "operations" (Yojson.Safe.from_file f) with
+        | Some (`Assoc l) ->
+            List.filter_map
+              (fun (id, v) ->
+                Option.map (fun r -> (id, r)) (Discovery.str "response" v))
+              l
+        | _ -> [])
 
 (* The schemas, in compilation units of about [chunk] schemas each
    (Schemas_1, ...), in dependency order, mutually recursive ones together;
@@ -144,11 +164,158 @@ let schema_units ~(profile : Cloudflare_gen.Profile.t) ~lib ~classes outdir
   (E.canonical := fun _ -> None);
   List.map (fun (e : N.entry) -> (e.mname, Hashtbl.find home e.mname)) entries
 
-let generate ~dune ~pages ~names_file file outdir lib public_name =
+(* The responses of paginated methods and long-running operations, which
+   the generator's profiles do not describe: [Custom_response]s. *)
+let custom_responses ~(d : Discovery.t) ~homes ~entries (g : Discovery.group)
+    (ops : N.op list) =
+  let entry = Hashtbl.create 1024 in
+  List.iter (fun (e : N.entry) -> Hashtbl.replace entry e.mname e) entries;
+  let qualified m =
+    match List.assoc_opt m homes with Some u -> u ^ "." ^ m | None -> m
+  in
+  let rec qualify : N.ty -> N.ty = function
+    | Named m -> Named (qualified m)
+    | List t -> List (qualify t)
+    | Map t -> Map (qualify t)
+    | Nullable t -> Nullable (qualify t)
+    | (Prim _ | Self) as t -> t
+  in
+  let local m =
+    match String.rindex_opt m '.' with
+    | Some i -> String.sub m (i + 1) (String.length m - i - 1)
+    | None -> m
+  in
+  let rec has_self : N.ty -> bool = function
+    | Self -> true
+    | List t | Map t | Nullable t -> has_self t
+    | Prim _ | Named _ -> false
+  in
+  let page (op : N.op) ~items ~next ~token =
+    match op.response with
+    | Json_response (Named rm as rt) -> (
+        match Hashtbl.find_opt entry (local rm) with
+        | Some { def = Record fields; _ } -> (
+            let field n =
+              List.find_opt (fun (f : N.field) -> f.json_name = n) fields
+            in
+            let plain (f : N.field) = f.required && not f.nullable in
+            match (field items, field next) with
+            | ( Some ({ ty = List it; _ } as fi),
+                Some ({ ty = Prim String; _ } as fn) )
+              when not (has_self it) ->
+                let get (f : N.field) = Printf.sprintf "r.%s.%s" rm f.name in
+                Some
+                  (N.Custom_response
+                     {
+                       custom_ty =
+                         Printf.sprintf "(%s, %s) Gcloud_runtime.Page.t"
+                           (E.ty_s rt)
+                           (E.ty_s (qualify it));
+                       custom_args =
+                         Printf.sprintf
+                           "~paging:Gcloud_runtime.Page.%s\n\
+                           \    ~response:(Gcloud_runtime.Json \
+                            (Gcloud_runtime.Page.jsont ~items:(fun r -> %s) \
+                            ~next:(fun r -> %s) %s))"
+                           (match token with
+                           | `Query -> "query"
+                           | `Body -> "body")
+                           (if plain fi then get fi
+                            else
+                              Printf.sprintf
+                                "match %s with Stdlib.Option.Some l -> l | \
+                                 Stdlib.Option.None -> []"
+                                (get fi))
+                           (if plain fn then "Stdlib.Option.Some " ^ get fn
+                            else get fn)
+                           (E.codec rt);
+                       custom_named = Some rm;
+                     })
+            | _ -> None)
+        | _ -> None)
+    | _ -> None
+  in
+  let poller =
+    match d.poller with
+    | Some (Poll { get; name; cancel }) ->
+        Printf.sprintf
+          "(Gcloud_runtime.Operation.standard ~base_url:%S%s ~get:%S%s ())"
+          d.root_url
+          (match name with
+          | Some n -> Printf.sprintf " ~name:%S" n
+          | None -> "")
+          get
+          (match cancel with
+          | Some (c, true) -> Printf.sprintf " ~cancel:%S" c
+          | Some (c, false) -> Printf.sprintf " ~cancel:%S ~cancel_body:false" c
+          | None -> "")
+    | Some (No_poll why) ->
+        Printf.sprintf "(Gcloud_runtime.Operation.no_poll %S)" why
+    | None -> "(Gcloud_runtime.Operation.no_poll \"no operations.get\")"
+  in
+  let operation (op : N.op) (o : Discovery.operation) =
+    match op.response with
+    | Json_response _ ->
+        let ty, codec, poller =
+          match o with
+          | Standard Untyped -> ("Jsont.json", "Jsont.json", poller)
+          | Standard Empty_result ->
+              ("unit", "Gcloud_runtime.Operation.empty", poller)
+          | Standard (Typed t) | Self_link t -> (
+              let m = qualified (N.module_name t) in
+              ( m ^ ".t",
+                m ^ ".jsont",
+                match (o, d.status_operation) with
+                | Self_link _, Some so ->
+                    Printf.sprintf
+                      "(Gcloud_runtime.Operation.self_link ~base_url:%S \
+                       ~status:%S ~done_value:%S ~wait:%b ())"
+                      d.root_url so.status so.done_value so.wait
+                | _ -> poller ))
+        in
+        Some
+          (N.Custom_response
+             {
+               custom_ty = ty ^ " Gcloud_runtime.Operation.t";
+               custom_args =
+                 Printf.sprintf
+                   "~response:(Gcloud_runtime.Json \
+                    (Gcloud_runtime.Operation.jsont %s %s))"
+                   poller codec;
+               custom_named = None;
+             })
+    | _ -> None
+  in
+  List.map
+    (fun (op : N.op) ->
+      match List.find_opt (fun (m, _) -> N.value_name m = op.fn) g.extras with
+      | Some (_, { page = Some (Pages { items; next; token }); _ }) -> (
+          match page op ~items ~next ~token with
+          | Some r -> { op with response = r }
+          | None ->
+              Printf.printf "  pages not typed %s.%s\n" g.group op.fn;
+              op)
+      | Some (_, { operation = Some o; _ }) -> (
+          match operation op o with
+          | Some r -> { op with response = r }
+          | None -> op)
+      | _ -> op)
+    ops
+
+let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
+    public_name =
   let json = Yojson.Safe.from_file file in
   let api = Option.value ~default:"" (Discovery.str "id" json) in
-  let d = Discovery.convert ~pages_overrides:(pages_overrides pages api) json in
-  let profile = Profile_google.for_api d in
+  let name = Option.value ~default:"" (Discovery.str "name" json)
+  and version = Option.value ~default:"" (Discovery.str "version" json) in
+  let d =
+    Discovery.convert
+      ~pages_overrides:(pages_overrides pages api)
+      ~annotations:(annotations annotations_dir ~name ~version)
+      ~status_operations:Profile_google.status_operations
+      ~operation_names:Profile_google.operation_names json
+  in
+  let profile = Profile_google.for_api ~lib:(String.capitalize_ascii lib) d in
   let code = Cloudflare_gen.Markdown_odoc.code_span in
   (* The schemas, once. *)
   let names = List.map fst d.schemas in
@@ -157,6 +324,7 @@ let generate ~dune ~pages ~names_file file outdir lib public_name =
       ~profile:{ profile with extra_schemas = (fun _ -> names) }
       ~spec:(Discovery.spec d) ~group:"" ~prefix:"" ()
   in
+  let shared_entries = entries in
   (* Which resources use each schema: its class is 0 if several do, 1 + the
      resource's index if one does, the number of resources + 1 if none. *)
   let deps_of = Hashtbl.create 1024 in
@@ -259,6 +427,7 @@ let generate ~dune ~pages ~names_file file outdir lib public_name =
             (fun (a : N.op) (b : N.op) -> compare (index a.fn) (index b.fn))
             (List.concat_map (fun (_, o, _) -> o) runs)
         in
+        let gops = custom_responses ~d ~homes ~entries:shared_entries g gops in
         let gskipped = List.concat_map (fun (_, _, s) -> s) runs in
         let front =
           List.map
@@ -326,6 +495,13 @@ let generate ~dune ~pages ~names_file file outdir lib public_name =
           Printf.printf "  pages unresolved %s: %s\n" id why
       | _, Discovery.Pages _ -> ())
     d.pages;
+  List.iter
+    (fun (id, t) ->
+      Printf.printf "  operation result %s: %s not in the document\n" id t)
+    d.unresolved_results;
+  (match d.poller with
+  | Some (No_poll why) -> Printf.printf "  operations not pollable: %s\n" why
+  | _ -> ());
   (* Nesting: each module ends with aliases to its subgroups, and the main
      module holds the top-level ones (intermediate resources without
      methods become plain structures), as cloudflare-gen --tree does. *)
@@ -417,19 +593,25 @@ let generate ~dune ~pages ~names_file file outdir lib public_name =
     (List.length variants) (List.length d.pages) resolved
 
 let () =
+  let annotations_dir = ref None in
   let rec args ~dune ~pages ~names_file = function
     | "--no-dune" :: rest -> args ~dune:false ~pages ~names_file rest
     | "--pages" :: f :: rest -> args ~dune ~pages:(Some f) ~names_file rest
     | "--names" :: f :: rest -> args ~dune ~pages ~names_file:(Some f) rest
+    | "--annotations" :: d :: rest ->
+        annotations_dir := Some d;
+        args ~dune ~pages ~names_file rest
     | "--chunk" :: n :: rest ->
         chunk := int_of_string n;
         args ~dune ~pages ~names_file rest
     | [ file; outdir; lib; public_name ] ->
-        generate ~dune ~pages ~names_file file outdir lib public_name
+        generate ~dune ~pages ~annotations_dir:!annotations_dir ~names_file file
+          outdir lib public_name
     | _ ->
         prerr_endline
-          "usage: gcloud-gen [--no-dune] [--pages FILE] [--names FILE] \
-           [--chunk N] DISCOVERY.json OUTDIR LIBRARY PUBLIC_NAME";
+          "usage: gcloud-gen [--no-dune] [--pages FILE] [--annotations DIR] \
+           [--names FILE] [--chunk N] DISCOVERY.json OUTDIR LIBRARY \
+           PUBLIC_NAME";
         exit 2
   in
   args ~dune:true ~pages:None ~names_file:None

@@ -21,7 +21,14 @@ let add_instances ~project ~zone ~instance_group ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_85.Instance_groups_add_instances_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_7.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.self_link
+               ~base_url:"https://compute.googleapis.com/" ~status:"status"
+               ~done_value:"DONE" ~wait:true ())
+            Schemas_7.Operation.jsont))
+    ()
 
 let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
     ?page_token ?service_project_number () =
@@ -64,7 +71,14 @@ let delete ~project ~zone ~instance_group ?request_id () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~response:(Gcloud_runtime.Json Schemas_7.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.self_link
+               ~base_url:"https://compute.googleapis.com/" ~status:"status"
+               ~done_value:"DONE" ~wait:true ())
+            Schemas_7.Operation.jsont))
+    ()
 
 let get ~project ~zone ~instance_group () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -95,7 +109,14 @@ let insert ~project ~zone ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:(Gcloud_runtime.Json_body (Schemas_87.Instance_group.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_7.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.self_link
+               ~base_url:"https://compute.googleapis.com/" ~status:"status"
+               ~done_value:"DONE" ~wait:true ())
+            Schemas_7.Operation.jsont))
+    ()
 
 let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -117,7 +138,17 @@ let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_85.Instance_group_list.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_85.Instance_group_list.items with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_85.Instance_group_list.next_page_token)
+            Schemas_85.Instance_group_list.jsont))
+    ()
 
 let list_instances ~project ~zone ~instance_group ?filter ?max_results ?order_by
     ?page_token ~body () =
@@ -145,8 +176,18 @@ let list_instances ~project ~zone ~instance_group ?filter ?max_results ?order_by
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_85.Instance_groups_list_instances_request.jsont, body))
+    ~paging:Gcloud_runtime.Page.query
     ~response:
-      (Gcloud_runtime.Json Schemas_85.Instance_groups_list_instances.jsont) ()
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_85.Instance_groups_list_instances.items with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_85.Instance_groups_list_instances.next_page_token)
+            Schemas_85.Instance_groups_list_instances.jsont))
+    ()
 
 let remove_instances ~project ~zone ~instance_group ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -167,7 +208,14 @@ let remove_instances ~project ~zone ~instance_group ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_85.Instance_groups_remove_instances_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_7.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.self_link
+               ~base_url:"https://compute.googleapis.com/" ~status:"status"
+               ~done_value:"DONE" ~wait:true ())
+            Schemas_7.Operation.jsont))
+    ()
 
 let set_named_ports ~project ~zone ~instance_group ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -188,7 +236,14 @@ let set_named_ports ~project ~zone ~instance_group ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_85.Instance_groups_set_named_ports_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_7.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.self_link
+               ~base_url:"https://compute.googleapis.com/" ~status:"status"
+               ~done_value:"DONE" ~wait:true ())
+            Schemas_7.Operation.jsont))
+    ()
 
 let test_iam_permissions ~project ~zone ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"

@@ -66,7 +66,8 @@ val list :
   ?selected_fields:string ->
   ?start_index:int64 ->
   unit ->
-  Schemas_21.Table_data_list.t Gcloud_runtime.op
+  (Schemas_21.Table_data_list.t, Schemas_13.Table_row.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "List the content of a table in rows. # IAM Permissions Requires the \
    [bigquery.tables.getData] permission on the table.\n\n\
@@ -76,6 +77,8 @@ val list :
    {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], \
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
+   {b Pages:} the items are in [rows]; the next page is the [pageToken] as \
+   [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project_id Required. Project id of the table to list. Pattern: \
    [^[^/]+$].\n\n\
    @param dataset_id Required. Dataset id of the table to list. Pattern: \

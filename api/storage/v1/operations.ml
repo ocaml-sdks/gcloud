@@ -41,7 +41,17 @@ let get ~bucket ~operation_id () =
            "/operations/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id operation_id);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_2.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://storage.googleapis.com/"
+               ~name:"projects/_/buckets/{bucket}/operations/{operationId}"
+               ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
+               ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
+               ~cancel_body:false ())
+            Jsont.json))
+    ()
 
 let list ~bucket ?filter ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
@@ -59,4 +69,15 @@ let list ~bucket ?filter ?page_size ?page_token () =
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_16.List_operations_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_16.List_operations_response.operations with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_16.List_operations_response.next_page_token)
+            Schemas_16.List_operations_response.jsont))
+    ()

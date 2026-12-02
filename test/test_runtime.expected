@@ -16,3 +16,35 @@ GET https://pubsub.googleapis.com/v1/projects/p/topics/t
   Authorization: Bearer ya29.token
 GET https://pubsub.googleapis.com/v1/projects/p/topics?pageSize=10&key=AIza
   User-Agent: GCLOUD
+== details
+  BadRequest secret.ttl: Invalid value (en: invalide)
+  ErrorInfo SERVICE_DISABLED googleapis.com [service=x.googleapis.com]
+  RetryInfo 1.5s
+  QuotaFailure project:p m q 100
+  PreconditionFailure googleapis.com ?error_code=220002
+  Help console https://console.cloud.google.com
+  LocalizedMessage en-US lm
+  ResourceInfo topic t
+  RequestInfo r1
+  DebugInfo 2 d
+  other
+  retry_delay 1.5, error_info SERVICE_DISABLED, 1 field violations
+== google.rpc.Status of operations
+  1: 499 CANCELLED
+  3: 400 INVALID_ARGUMENT
+  5: 404 NOT_FOUND
+  6: 409 ALREADY_EXISTS
+  7: 403 PERMISSION_DENIED
+  8: 429 RESOURCE_EXHAUSTED
+  9: 400 FAILED_PRECONDITION
+  14: 503 UNAVAILABLE
+  16: 401 UNAUTHENTICATED
+  99: 500 UNKNOWN
+== idempotent methods
+  GET: idempotent true, retries 2; forced: 2
+  PUT: idempotent true, retries 2; forced: 2
+  DELETE: idempotent true, retries 2; forced: 2
+  POST: idempotent false, retries 0; forced: 2
+  PATCH: idempotent false, retries 0; forced: 2
+== RetryInfo as the runners' body delay
+  2.

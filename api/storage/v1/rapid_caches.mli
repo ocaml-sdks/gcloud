@@ -12,7 +12,7 @@ val disable :
   bucket:string ->
   rapid_cache_id:string ->
   unit ->
-  Schemas_2.Operation.t Gcloud_runtime.op
+  Schemas_7.Rapid_cache.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Disables a Rapid Cache instance.
 
 {b Request:} [POST /storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}/disable]
@@ -20,6 +20,8 @@ val disable :
 {b Method:} [storage.rapidCaches.disable].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
+
+{b Long-running operation:} its result is a {!Gcloud_storage_v1.Rapid_cache.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param bucket Name of the parent bucket.
 
@@ -46,7 +48,7 @@ val insert :
   bucket:string ->
   body:Schemas_7.Rapid_cache.t ->
   unit ->
-  Schemas_2.Operation.t Gcloud_runtime.op
+  Schemas_7.Rapid_cache.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a Rapid Cache instance.
 
 {b Request:} [POST /storage/v1/b/{bucket}/rapidCaches]
@@ -55,6 +57,8 @@ val insert :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
 
+{b Long-running operation:} its result is a {!Gcloud_storage_v1.Rapid_cache.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param bucket Name of the parent bucket. *)
 
 val list :
@@ -62,7 +66,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_7.Rapid_caches_schema.t Gcloud_runtime.op
+  ( Schemas_7.Rapid_caches_schema.t,
+    Schemas_7.Rapid_cache.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Returns a list of Rapid Cache instances of the bucket.
 
 {b Request:} [GET /storage/v1/b/{bucket}/rapidCaches]
@@ -71,7 +78,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_only], [https://www.googleapis.com/auth/devstorage.read_write].
 
-{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param bucket Name of the parent bucket.
 
@@ -84,7 +91,7 @@ val update :
   rapid_cache_id:string ->
   body:Schemas_7.Rapid_cache.t ->
   unit ->
-  Schemas_2.Operation.t Gcloud_runtime.op
+  Schemas_7.Rapid_cache.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the configuration of a Rapid Cache instance.
 
 {b Request:} [PATCH /storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}]
@@ -92,6 +99,8 @@ val update :
 {b Method:} [storage.rapidCaches.update].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
+
+{b Long-running operation:} its result is a {!Gcloud_storage_v1.Rapid_cache.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param bucket Name of the parent bucket.
 

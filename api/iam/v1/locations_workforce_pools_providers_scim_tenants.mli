@@ -78,7 +78,9 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_26.List_workforce_pool_provider_scim_tenants_response.t
+  ( Schemas_26.List_workforce_pool_provider_scim_tenants_response.t,
+    Schemas_26.Workforce_pool_provider_scim_tenant.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Gemini Enterprise and Looker only. Lists all non-deleted WorkforcePoolProviderScimTenants in a WorkforcePoolProvider. If [show_deleted] is set to [true], then deleted SCIM tenants are also listed.
 
@@ -88,7 +90,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [workforcePoolProviderScimTenants]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [workforcePoolProviderScimTenants]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. Gemini Enterprise and Looker only. The parent to list SCIM tenants. Format: 'locations/\{location\}/workforcePools/\{workforce_pool\}/providers/\{provider\}' Pattern: [^locations/[^/]+/workforcePools/[^/]+/providers/[^/]+$].
 

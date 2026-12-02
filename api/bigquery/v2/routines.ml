@@ -81,7 +81,17 @@ let list ~project_id ~dataset_id ?filter ?max_results ?page_token ?read_mask ()
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "readMask" Stdlib.Fun.id read_mask;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_17.List_routines_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_17.List_routines_response.routines with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_17.List_routines_response.next_page_token)
+            Schemas_17.List_routines_response.jsont))
+    ()
 
 let set_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://bigquery.googleapis.com/"

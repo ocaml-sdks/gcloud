@@ -54,7 +54,8 @@ val list :
   ?max_results:int ->
   ?page_token:string ->
   unit ->
-  Schemas_15.List_models_response.t Gcloud_runtime.op
+  (Schemas_15.List_models_response.t, Schemas_15.Model.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists all models in the specified dataset. Requires the READER dataset role. After retrieving the list of models, you can get information about a particular model by calling the models.get method. # IAM Permissions Requires the [bigquery.models.list] permission on the dataset.
 
 {b Request:} [GET /bigquery/v2/projects/{projectId}/datasets/{datasetId}/models]
@@ -63,7 +64,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [models]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [models]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param project_id Required. Project ID of the models to list. Pattern: [^[^/]+$].
 

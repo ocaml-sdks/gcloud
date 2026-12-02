@@ -24,4 +24,14 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
            Gcloud_runtime.Query.opt "showDeleted" Stdlib.string_of_bool
              show_deleted;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_16.List_tasks_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_16.List_tasks_response.tasks with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_16.List_tasks_response.next_page_token)
+            Schemas_16.List_tasks_response.jsont))
+    ()

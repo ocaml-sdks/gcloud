@@ -30,7 +30,14 @@ let create_async ~parent ?bucket_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "bucketId" Stdlib.Fun.id bucket_id ])
     ~body:(Gcloud_runtime.Json_body (Schemas_11.Log_bucket.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_12.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://logging.googleapis.com/" ~get:"/v2/{+name}"
+               ~cancel:"/v2/{+name}:cancel" ())
+            Schemas_11.Log_bucket.jsont))
+    ()
 
 let delete ~name () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://logging.googleapis.com/"
@@ -61,7 +68,17 @@ let list ~parent ?page_size ?page_token () =
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_11.List_buckets_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_11.List_buckets_response.buckets with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_11.List_buckets_response.next_page_token)
+            Schemas_11.List_buckets_response.jsont))
+    ()
 
 let patch ~name ?update_mask ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://logging.googleapis.com/"
@@ -100,7 +117,14 @@ let update_async ~name ?update_mask ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
     ~body:(Gcloud_runtime.Json_body (Schemas_11.Log_bucket.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_12.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://logging.googleapis.com/" ~get:"/v2/{+name}"
+               ~cancel:"/v2/{+name}:cancel" ())
+            Schemas_11.Log_bucket.jsont))
+    ()
 
 (** {1 Subresources} *)
 

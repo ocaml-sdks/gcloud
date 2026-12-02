@@ -21,4 +21,11 @@ let patch ~name ?update_mask ~body () =
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
     ~body:
       (Gcloud_runtime.Json_body (Schemas_17.Tag_binding_collection.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_3.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://cloudresourcemanager.googleapis.com/"
+               ~get:"/v3/{+name}" ())
+            Jsont.json))
+    ()

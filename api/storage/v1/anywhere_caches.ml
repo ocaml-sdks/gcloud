@@ -37,7 +37,17 @@ let insert ~bucket ~body () =
            "/anywhereCaches";
          ])
     ~body:(Gcloud_runtime.Json_body (Schemas_1.Anywhere_cache.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://storage.googleapis.com/"
+               ~name:"projects/_/buckets/{bucket}/operations/{operationId}"
+               ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
+               ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
+               ~cancel_body:false ())
+            Schemas_1.Anywhere_cache.jsont))
+    ()
 
 let list ~bucket ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
@@ -54,7 +64,17 @@ let list ~bucket ?page_size ?page_token () =
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_1.Anywhere_caches_schema.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_1.Anywhere_caches_schema.items with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_1.Anywhere_caches_schema.next_page_token)
+            Schemas_1.Anywhere_caches_schema.jsont))
+    ()
 
 let resume ~bucket ~anywhere_cache_id () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
@@ -80,4 +100,14 @@ let update ~bucket ~anywhere_cache_id ~body () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id anywhere_cache_id);
          ])
     ~body:(Gcloud_runtime.Json_body (Schemas_1.Anywhere_cache.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://storage.googleapis.com/"
+               ~name:"projects/_/buckets/{bucket}/operations/{operationId}"
+               ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
+               ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
+               ~cancel_body:false ())
+            Schemas_1.Anywhere_cache.jsont))
+    ()

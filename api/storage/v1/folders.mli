@@ -37,7 +37,7 @@ val delete_recursive :
   ?if_metageneration_match:int64 ->
   ?if_metageneration_not_match:int64 ->
   unit ->
-  Schemas_2.Operation.t Gcloud_runtime.op
+  unit Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a folder recursively. Only applicable to buckets with hierarchical namespace enabled.
 
 {b Request:} [POST /storage/v1/b/{bucket}/folders/{folder}/deleteRecursive]
@@ -45,6 +45,8 @@ val delete_recursive :
 {b Method:} [storage.folders.deleteRecursive].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
+
+{b Long-running operation} without result ([google.protobuf.Empty]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param bucket Name of the bucket in which the folder resides.
 
@@ -104,7 +106,8 @@ val list :
   ?prefix:string ->
   ?start_offset:string ->
   unit ->
-  Schemas_12.Folders_schema.t Gcloud_runtime.op
+  (Schemas_12.Folders_schema.t, Schemas_12.Folder.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Retrieves a list of folders matching the criteria. Only applicable to buckets with hierarchical namespace enabled.
 
 {b Request:} [GET /storage/v1/b/{bucket}/folders]
@@ -113,7 +116,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_only], [https://www.googleapis.com/auth/devstorage.read_write].
 
-{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param bucket Name of the bucket in which to look for folders.
 
@@ -136,7 +139,7 @@ val rename :
   ?if_source_metageneration_match:int64 ->
   ?if_source_metageneration_not_match:int64 ->
   unit ->
-  Schemas_2.Operation.t Gcloud_runtime.op
+  Schemas_12.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Renames a source folder to a destination folder. Only applicable to buckets with hierarchical namespace enabled.
 
 {b Request:} [POST /storage/v1/b/{bucket}/folders/{sourceFolder}/renameTo/folders/{destinationFolder}]
@@ -144,6 +147,8 @@ val rename :
 {b Method:} [storage.folders.rename].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
+
+{b Long-running operation:} its result is a {!Gcloud_storage_v1.Folder.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param bucket Name of the bucket in which the folders are in.
 

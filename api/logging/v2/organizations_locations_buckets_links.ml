@@ -13,14 +13,28 @@ let create ~parent ?link_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "linkId" Stdlib.Fun.id link_id ])
     ~body:(Gcloud_runtime.Json_body (Schemas_15.Link.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_12.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://logging.googleapis.com/" ~get:"/v2/{+name}"
+               ~cancel:"/v2/{+name}:cancel" ())
+            Schemas_15.Link.jsont))
+    ()
 
 let delete ~name () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://logging.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_12.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://logging.googleapis.com/" ~get:"/v2/{+name}"
+               ~cancel:"/v2/{+name}:cancel" ())
+            Gcloud_runtime.Operation.empty))
+    ()
 
 let get ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://logging.googleapis.com/"
@@ -42,4 +56,14 @@ let list ~parent ?page_size ?page_token () =
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_15.List_links_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_15.List_links_response.links with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_15.List_links_response.next_page_token)
+            Schemas_15.List_links_response.jsont))
+    ()

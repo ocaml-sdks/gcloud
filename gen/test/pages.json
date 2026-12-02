@@ -2,6 +2,10 @@
   "example:v1": {
     "example.projects.locations.listPairs": {
       "items": "lefts"
+    },
+    "example.projects.items.rows": {
+      "items": "rows",
+      "next": "pageToken"
     }
   }
 }

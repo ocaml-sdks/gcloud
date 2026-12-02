@@ -162,7 +162,10 @@ val list :
   ?max_results:int ->
   ?page_token:string ->
   unit ->
-  Schemas_1.Dataset_list.t Gcloud_runtime.op
+  ( Schemas_1.Dataset_list.t,
+    Schemas_1.Dataset_list_datasets_item.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists all datasets in the specified project to which the user has been granted the READER dataset role. # IAM Permissions Requires no specific IAM permission(s) to use this method. Results are filtered to only include datasets on which the caller has the [bigquery.datasets.get] permission.
 
 {b Request:} [GET /bigquery/v2/projects/{projectId}/datasets]
@@ -171,7 +174,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [datasets]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [datasets]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param project_id Required. Project ID of the datasets to be listed Pattern: [^[^/]+$].
 

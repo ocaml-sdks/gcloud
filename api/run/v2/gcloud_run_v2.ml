@@ -66,7 +66,7 @@ module Cpu_scaling = Schemas_5.Cpu_scaling
 module Docker_build = Schemas_2.Docker_build
 module Empty_dir_volume_source_medium = Schemas_7.Empty_dir_volume_source_medium
 module Empty_dir_volume_source = Schemas_7.Empty_dir_volume_source
-module Execution_launch_stage = Schemas_14.Execution_launch_stage
+module Execution_launch_stage = Schemas_12.Execution_launch_stage
 
 module Task_template_execution_environment =
   Schemas_12.Task_template_execution_environment
@@ -88,7 +88,7 @@ module Workload_identity_config_identity_type =
 
 module Workload_identity_config = Schemas_13.Workload_identity_config
 module Task_template = Schemas_12.Task_template
-module Execution = Schemas_14.Execution
+module Execution = Schemas_12.Execution
 
 module Execution_reference_completion_status =
   Schemas_11.Execution_reference_completion_status

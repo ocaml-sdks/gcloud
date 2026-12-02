@@ -90,7 +90,7 @@ val get_version :
   ?request_id:string ->
   body:Schemas_12.Reservation_sub_blocks_get_version_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Allows customers to get SBOM versions of a reservation subBlock.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/{parentName}/reservationSubBlocks/{reservationSubBlock}/getVersion]
@@ -98,6 +98,8 @@ val get_version :
 {b Method:} [compute.reservationSubBlocks.getVersion].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request.
 
@@ -122,7 +124,10 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  Schemas_12.Reservation_sub_blocks_list_response.t Gcloud_runtime.op
+  ( Schemas_12.Reservation_sub_blocks_list_response.t,
+    Schemas_12.Reservation_sub_block.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of reservation subBlocks under a single reservation.\n\n\
    {b Request:} [GET \
@@ -133,7 +138,7 @@ val list :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project Project ID for this request.\n\n\
    @param zone Name of the zone for this request. Zone name should conform to \
    RFC1035.\n\n\
@@ -211,7 +216,7 @@ val perform_maintenance :
   reservation_sub_block:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Allows customers to perform maintenance on a reservation subBlock
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/{parentName}/reservationSubBlocks/{reservationSubBlock}/performMaintenance]
@@ -219,6 +224,8 @@ val perform_maintenance :
 {b Method:} [compute.reservationSubBlocks.performMaintenance].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request.
 
@@ -242,7 +249,7 @@ val report_faulty :
   ?request_id:string ->
   body:Schemas_12.Reservation_sub_blocks_report_faulty_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Allows customers to report a faulty subBlock.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/{parentName}/reservationSubBlocks/{reservationSubBlock}/reportFaulty]
@@ -250,6 +257,8 @@ val report_faulty :
 {b Method:} [compute.reservationSubBlocks.reportFaulty].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request.
 

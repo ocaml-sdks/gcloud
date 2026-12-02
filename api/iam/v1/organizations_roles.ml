@@ -53,7 +53,17 @@ let list ~parent ?page_size ?page_token ?show_deleted ?view () =
              show_deleted;
            Gcloud_runtime.Query.opt "view" View.to_string view;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_8.List_roles_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_8.List_roles_response.roles with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_8.List_roles_response.next_page_token)
+            Schemas_8.List_roles_response.jsont))
+    ()
 
 let patch ~name ?update_mask ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://iam.googleapis.com/"

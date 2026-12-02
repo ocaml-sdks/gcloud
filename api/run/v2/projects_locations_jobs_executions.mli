@@ -12,7 +12,7 @@ val cancel :
   name:string ->
   body:Schemas_14.Cancel_execution_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Schemas_12.Execution.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Cancels an Execution.
 
 {b Request:} [POST /v2/{name}:cancel]
@@ -21,6 +21,8 @@ val cancel :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
 
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Execution.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param name Required. The name of the Execution to cancel. Format: [projects/{project}/locations/{location}/jobs/{job}/executions/{execution}], where [{project}] can be project id or number. Pattern: [^projects/[^/]+/locations/[^/]+/jobs/[^/]+/executions/[^/]+$]. *)
 
 val delete :
@@ -28,7 +30,7 @@ val delete :
   ?etag:string ->
   ?validate_only:bool ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Schemas_12.Execution.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes an Execution.
 
 {b Request:} [DELETE /v2/{name}]
@@ -36,6 +38,8 @@ val delete :
 {b Method:} [run.projects.locations.jobs.executions.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
+
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Execution.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the Execution to delete. Format: [projects/{project}/locations/{location}/jobs/{job}/executions/{execution}], where [{project}] can be project id or number. Pattern: [^projects/[^/]+/locations/[^/]+/jobs/[^/]+/executions/[^/]+$].
 
@@ -60,7 +64,7 @@ val export_status :
 
 @param operation_id Required. The operation id returned from ExportImage. Pattern: [^[^/]+$]. *)
 
-val get : name:string -> unit -> Schemas_14.Execution.t Gcloud_runtime.op
+val get : name:string -> unit -> Schemas_12.Execution.t Gcloud_runtime.op
 (** Gets information about an Execution.
 
 {b Request:} [GET /v2/{name}]
@@ -77,7 +81,10 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_14.List_executions_response.t Gcloud_runtime.op
+  ( Schemas_14.List_executions_response.t,
+    Schemas_12.Execution.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists Executions from a Job. Results are sorted by creation time, \
    descending.\n\n\
@@ -88,7 +95,7 @@ val list :
    [https://www.googleapis.com/auth/run], \
    [https://www.googleapis.com/auth/run.readonly].\n\n\
    {b Pages:} the items are in [executions]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter).\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param parent Required. The Execution from which the Executions should be \
    listed. To list all Executions across Jobs, use \"-\" instead of Job name. \
    Format: [projects/{project}/locations/{location}/jobs/{job}], where \

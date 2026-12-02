@@ -72,7 +72,8 @@ val list :
   ?show_deleted:bool ->
   ?view:View.t ->
   unit ->
-  Schemas_8.List_roles_response.t Gcloud_runtime.op
+  (Schemas_8.List_roles_response.t, Schemas_8.Role.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists every predefined Role that IAM supports, or every custom role that is \
    defined for an organization or project.\n\n\
@@ -81,7 +82,7 @@ val list :
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform].\n\n\
    {b Pages:} the items are in [roles]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param page_size Optional limit on the number of roles to include in the \
    response. The default is 300, and the maximum is 1,000.\n\n\
    @param page_token Optional pagination token returned in an earlier \
@@ -122,7 +123,10 @@ val list :
 val query_grantable_roles :
   body:Schemas_22.Query_grantable_roles_request.t ->
   unit ->
-  Schemas_22.Query_grantable_roles_response.t Gcloud_runtime.op
+  ( Schemas_22.Query_grantable_roles_response.t,
+    Schemas_8.Role.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists roles that can be granted on a Google Cloud resource. A role is grantable if the IAM policy for the resource can contain bindings to the role.
 
 {b Request:} [POST /v1/roles:queryGrantableRoles]
@@ -131,4 +135,4 @@ val query_grantable_roles :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [roles]; the next page is the [nextPageToken] as [pageToken] (a member of the request body). *)
+{b Pages:} the items are in [roles]; the next page is the [nextPageToken] as [pageToken] (a member of the request body): see [Gcloud_lwt.all]. *)

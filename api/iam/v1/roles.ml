@@ -30,7 +30,17 @@ let list ?page_size ?page_token ?parent ?show_deleted ?view () =
              show_deleted;
            Gcloud_runtime.Query.opt "view" View.to_string view;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_8.List_roles_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_8.List_roles_response.roles with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_8.List_roles_response.next_page_token)
+            Schemas_8.List_roles_response.jsont))
+    ()
 
 let query_grantable_roles ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -38,5 +48,15 @@ let query_grantable_roles ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_22.Query_grantable_roles_request.jsont, body))
+    ~paging:Gcloud_runtime.Page.body
     ~response:
-      (Gcloud_runtime.Json Schemas_22.Query_grantable_roles_response.jsont) ()
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_22.Query_grantable_roles_response.roles with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_22.Query_grantable_roles_response.next_page_token)
+            Schemas_22.Query_grantable_roles_response.jsont))
+    ()

@@ -14,7 +14,13 @@ let delete ~name ?etag ?validate_only () =
            Gcloud_runtime.Query.opt "validateOnly" Stdlib.string_of_bool
              validate_only;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
+            Schemas_21.Revision.jsont))
+    ()
 
 let export_status ~name ~operation_id () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
@@ -53,4 +59,15 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
            Gcloud_runtime.Query.opt "showDeleted" Stdlib.string_of_bool
              show_deleted;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_21.List_revisions_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_21.List_revisions_response.revisions with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_21.List_revisions_response.next_page_token)
+            Schemas_21.List_revisions_response.jsont))
+    ()

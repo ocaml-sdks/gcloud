@@ -14,7 +14,7 @@ val create :
   ?worker_pool_id:string ->
   body:Schemas_5.Worker_pool.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Schemas_5.Worker_pool.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new WorkerPool in a given project and location.
 
 {b Request:} [POST /v2/{parent}/workerPools]
@@ -22,6 +22,8 @@ val create :
 {b Method:} [run.projects.locations.workerPools.create].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
+
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Worker_pool.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param parent Required. The location and project in which this worker pool should be created. Format: [projects/{project}/locations/{location}], where [{project}] can be project id or number. Only lowercase characters, digits, and hyphens. Pattern: [^projects/[^/]+/locations/[^/]+$].
 
@@ -34,7 +36,7 @@ val delete :
   ?etag:string ->
   ?validate_only:bool ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Schemas_5.Worker_pool.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a WorkerPool.
 
 {b Request:} [DELETE /v2/{name}]
@@ -42,6 +44,8 @@ val delete :
 {b Method:} [run.projects.locations.workerPools.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
+
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Worker_pool.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The full name of the WorkerPool. Format: [projects/{project}/locations/{location}/workerPools/{worker_pool}], where [{project}] can be project id or number. Pattern: [^projects/[^/]+/locations/[^/]+/workerPools/[^/]+$].
 
@@ -83,7 +87,10 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_5.List_worker_pools_response.t Gcloud_runtime.op
+  ( Schemas_5.List_worker_pools_response.t,
+    Schemas_5.Worker_pool.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists WorkerPools. Results are sorted by creation time, descending.\n\n\
    {b Request:} [GET /v2/{parent}/workerPools]\n\n\
@@ -93,7 +100,7 @@ val list :
    [https://www.googleapis.com/auth/run], \
    [https://www.googleapis.com/auth/run.readonly].\n\n\
    {b Pages:} the items are in [workerPools]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter).\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param parent Required. The location and project to list resources on. \
    Location must be a valid Google Cloud region, and cannot be the \"-\" \
    wildcard. Format: [projects/{project}/locations/{location}], where \
@@ -113,7 +120,7 @@ val patch :
   ?validate_only:bool ->
   body:Schemas_5.Worker_pool.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Schemas_5.Worker_pool.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates a WorkerPool.
 
 {b Request:} [PATCH /v2/{name}]
@@ -121,6 +128,8 @@ val patch :
 {b Method:} [run.projects.locations.workerPools.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
+
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Worker_pool.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name The fully qualified name of this WorkerPool. In CreateWorkerPoolRequest, this field is ignored, and instead composed from CreateWorkerPoolRequest.parent and CreateWorkerPoolRequest.worker_id. Format: [projects/{project}/locations/{location}/workerPools/{worker_id}] Pattern: [^projects/[^/]+/locations/[^/]+/workerPools/[^/]+$].
 

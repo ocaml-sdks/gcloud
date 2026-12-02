@@ -13,7 +13,7 @@ val create :
   ?workload_identity_pool_namespace_id:string ->
   body:Schemas_16.Workload_identity_pool_namespace.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a new WorkloadIdentityPoolNamespace in a WorkloadIdentityPool.\n\n\
    {b Request:} [POST /v1/{parent}/namespaces]\n\n\
@@ -21,6 +21,9 @@ val create :
    [iam.projects.locations.workloadIdentityPools.namespaces.create].\n\n\
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform].\n\n\
+   {b Long-running operation:} its result is JSON (no annotation gives its \
+   type; see [Gcloud_runtime.Operation.with_result]): wait for it with \
+   [Gcloud_lwt.Operation.wait].\n\n\
    @param parent Required. The parent resource to create the namespace in. The \
    only supported location is [global]. Pattern: \
    [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$].\n\n\
@@ -30,7 +33,8 @@ val create :
    character * end with an alphanumeric character The prefix \"gcp-\" will be \
    reserved for future uses."]
 
-val delete : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
+val delete :
+  name:string -> unit -> Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a WorkloadIdentityPoolNamespace. You can undelete a namespace for 30 days. After 30 days, deletion is permanent.
 
 {b Request:} [DELETE /v1/{name}]
@@ -38,6 +42,8 @@ val delete : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
 {b Method:} [iam.projects.locations.workloadIdentityPools.namespaces.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the namespace to delete. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/namespaces/[^/]+$]. *)
 
@@ -61,7 +67,10 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_16.List_workload_identity_pool_namespaces_response.t Gcloud_runtime.op
+  ( Schemas_16.List_workload_identity_pool_namespaces_response.t,
+    Schemas_16.Workload_identity_pool_namespace.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists all non-deleted WorkloadIdentityPoolNamespaces in a workload identity pool. If [show_deleted] is set to [true], then deleted namespaces are also listed.
 
 {b Request:} [GET /v1/{parent}/namespaces]
@@ -70,7 +79,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [workloadIdentityPoolNamespaces]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [workloadIdentityPoolNamespaces]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. The parent resource to list namespaces for. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$].
 
@@ -85,7 +94,7 @@ val patch :
   ?update_mask:string ->
   body:Schemas_16.Workload_identity_pool_namespace.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an existing WorkloadIdentityPoolNamespace in a WorkloadIdentityPool.
 
 {b Request:} [PATCH /v1/{name}]
@@ -93,6 +102,8 @@ val patch :
 {b Method:} [iam.projects.locations.workloadIdentityPools.namespaces.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Identifier. The resource name of the namespace. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/namespaces/[^/]+$].
 
@@ -102,7 +113,7 @@ val undelete :
   name:string ->
   body:Schemas_16.Undelete_workload_identity_pool_namespace_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Undeletes a WorkloadIdentityPoolNamespace, as long as it was deleted fewer than 30 days ago.
 
 {b Request:} [POST /v1/{name}:undelete]
@@ -110,6 +121,8 @@ val undelete :
 {b Method:} [iam.projects.locations.workloadIdentityPools.namespaces.undelete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the namespace to undelete. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/namespaces/[^/]+$]. *)
 

@@ -11,19 +11,25 @@
 val copy :
   body:Schemas_7.Copy_log_entries_request.t ->
   unit ->
-  Schemas_12.Operation.t Gcloud_runtime.op
+  Schemas_7.Copy_log_entries_response.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Copies a set of log entries from a log bucket to a Cloud Storage bucket.
 
 {b Request:} [POST /v2/entries:copy]
 
 {b Method:} [logging.entries.copy].
 
-{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin]. *)
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+{b Long-running operation:} its result is a {!Gcloud_logging_v2.Copy_log_entries_response.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait]. *)
 
 val list :
   body:Schemas_7.List_log_entries_request.t ->
   unit ->
-  Schemas_7.List_log_entries_response.t Gcloud_runtime.op
+  ( Schemas_7.List_log_entries_response.t,
+    Schemas_7.Log_entry.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists log entries. Use this method to retrieve log entries that originated from a project/folder/organization/billing account. For ways to export log entries, see Routing overview (https://docs.cloud.google.com/logging/docs/routing/overview).
 
 {b Request:} [POST /v2/entries:list]
@@ -32,7 +38,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
 
-{b Pages:} the items are in [entries]; the next page is the [nextPageToken] as [pageToken] (a member of the request body). *)
+{b Pages:} the items are in [entries]; the next page is the [nextPageToken] as [pageToken] (a member of the request body): see [Gcloud_lwt.all]. *)
 
 val tail :
   body:Schemas_7.Tail_log_entries_request.t ->

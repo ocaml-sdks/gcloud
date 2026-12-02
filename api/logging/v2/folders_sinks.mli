@@ -91,7 +91,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_6.List_sinks_response.t Gcloud_runtime.op
+  (Schemas_6.List_sinks_response.t, Schemas_6.Log_sink.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists sinks.\n\n\
    {b Request:} [GET /v2/{parent}/sinks]\n\n\
@@ -102,7 +103,7 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [sinks]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param parent Required. The parent resource whose sinks are to be listed: \
    \"projects/\\[PROJECT_ID\\]\" \"organizations/\\[ORGANIZATION_ID\\]\" \
    \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]\" \"folders/\\[FOLDER_ID\\]\" \

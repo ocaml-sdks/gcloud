@@ -26,7 +26,10 @@ val list :
   ?max_results:int ->
   ?page_token:string ->
   unit ->
-  Schemas_16.Project_list.t Gcloud_runtime.op
+  ( Schemas_16.Project_list.t,
+    Schemas_16.Project_list_projects_item.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** RPC to list projects to which the user has been granted any project role. Users of this method are encouraged to consider the {{:https://cloud.google.com/resource-manager/docs/} Resource Manager} API, which provides the underlying data for this method and has more capabilities. # IAM Permissions Requires no specific IAM permission(s) to use this method. The results are filtered to only include projects on which the caller has been granted a project-level role such as a BigQuery predefined IAM role or a basic role such as Viewer or Owner.
 
 {b Request:} [GET /bigquery/v2/projects]
@@ -35,7 +38,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [projects]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [projects]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param max_results [maxResults] unset returns all results, up to 50 per page. Additionally, the number of projects in a page may be fewer than [maxResults] because projects are retrieved and then filtered to only projects with the BigQuery API enabled.
 

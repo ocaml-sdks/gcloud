@@ -1,0 +1,50 @@
+; Pages, long-running operations and retries against a local fake of
+; Google's APIs, with Lwt and Eio (the same scenarios, the same output).
+
+(library
+ (name fake_api)
+ (modules fake_api)
+ (libraries unix))
+
+(library
+ (name io_scenarios)
+ (wrapped false)
+ (modules scenarios)
+ (libraries
+  fake_api
+  gcloud.runtime
+  gcloud-api.pubsub.v1
+  gcloud-api.logging.v2
+  gcloud-api.run.v2
+  gcloud-api.storage.v1
+  gcloud-api.compute.v1
+  jsont
+  jsont.bytesrw
+  unix))
+
+(test
+ (name test_io_lwt)
+ (modules test_io_lwt)
+ (package gcloud)
+ (libraries
+  io_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud.lwt
+  gcloud-api.run.v2
+  cloudflare-api-lwt-curl
+  lwt
+  lwt.unix))
+
+(test
+ (name test_io_eio)
+ (modules test_io_eio)
+ (package gcloud)
+ (libraries
+  io_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud.eio
+  gcloud-api.run.v2
+  eio
+  eio_main))

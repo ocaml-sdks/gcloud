@@ -18,14 +18,26 @@ let create ~parent ?workload_identity_pool_provider_key_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_19.Workload_identity_pool_provider_key.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
+            Jsont.json))
+    ()
 
 let delete ~name () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://iam.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
+            Jsont.json))
+    ()
 
 let get ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://iam.googleapis.com/"
@@ -51,9 +63,23 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
            Gcloud_runtime.Query.opt "showDeleted" Stdlib.string_of_bool
              show_deleted;
          ])
+    ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
-         Schemas_19.List_workload_identity_pool_provider_keys_response.jsont)
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match
+                r
+                  .Schemas_19.List_workload_identity_pool_provider_keys_response
+                   .workload_identity_pool_provider_keys
+              with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r
+                .Schemas_19.List_workload_identity_pool_provider_keys_response
+                 .next_page_token)
+            Schemas_19.List_workload_identity_pool_provider_keys_response.jsont))
     ()
 
 let undelete ~name ~body () =
@@ -69,7 +95,13 @@ let undelete ~name ~body () =
       (Gcloud_runtime.Json_body
          ( Schemas_19.Undelete_workload_identity_pool_provider_key_request.jsont,
            body ))
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
+            Jsont.json))
+    ()
 
 (** {1 Subresources} *)
 

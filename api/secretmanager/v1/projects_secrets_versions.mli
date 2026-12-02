@@ -84,7 +84,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_4.List_secret_versions_response.t Gcloud_runtime.op
+  ( Schemas_4.List_secret_versions_response.t,
+    Schemas_2.Secret_version.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists SecretVersions. This call does not return secret data.
 
 {b Request:} [GET /v1/{parent}/versions]
@@ -93,7 +96,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [versions]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [versions]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. The resource name of the Secret associated with the SecretVersions to list, in the format [projects/*/secrets/*] or [projects/*/locations/*/secrets/*]. Pattern: [^projects/[^/]+/secrets/[^/]+$].
 

@@ -48,7 +48,17 @@ let list ~project_id ~dataset_id ?max_results ?page_token () =
              max_results;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_15.List_models_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_15.List_models_response.models with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_15.List_models_response.next_page_token)
+            Schemas_15.List_models_response.jsont))
+    ()
 
 let patch ~project_id ~dataset_id ~model_id ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://bigquery.googleapis.com/"

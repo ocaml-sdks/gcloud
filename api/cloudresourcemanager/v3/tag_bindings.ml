@@ -13,7 +13,14 @@ let create ?validate_only ~body () =
              validate_only;
          ])
     ~body:(Gcloud_runtime.Json_body (Schemas_7.Tag_binding.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_3.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://cloudresourcemanager.googleapis.com/"
+               ~get:"/v3/{+name}" ())
+            Schemas_7.Tag_binding.jsont))
+    ()
 
 let delete ~name () =
   Gcloud_runtime.make ~meth:`DELETE
@@ -21,7 +28,14 @@ let delete ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v3/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_3.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://cloudresourcemanager.googleapis.com/"
+               ~get:"/v3/{+name}" ())
+            Gcloud_runtime.Operation.empty))
+    ()
 
 let list ?page_size ?page_token ?parent () =
   Gcloud_runtime.make ~meth:`GET
@@ -34,5 +48,15 @@ let list ?page_size ?page_token ?parent () =
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "parent" Stdlib.Fun.id parent;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_7.List_tag_bindings_response.jsont)
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_7.List_tag_bindings_response.tag_bindings with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_7.List_tag_bindings_response.next_page_token)
+            Schemas_7.List_tag_bindings_response.jsont))
     ()

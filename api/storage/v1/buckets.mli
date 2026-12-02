@@ -394,7 +394,8 @@ val list :
   ?soft_deleted:bool ->
   ?user_project:string ->
   unit ->
-  Schemas_8.Buckets_schema.t Gcloud_runtime.op
+  (Schemas_8.Buckets_schema.t, Schemas_8.Bucket.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Retrieves a list of buckets for a given project.
 
 {b Request:} [GET /storage/v1/b]
@@ -403,7 +404,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_only], [https://www.googleapis.com/auth/devstorage.read_write].
 
-{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param project A valid API project identifier.
 
@@ -478,7 +479,7 @@ val relocate :
   bucket:string ->
   body:Schemas_8.Relocate_bucket_request.t ->
   unit ->
-  Schemas_2.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Initiates a long-running Relocate Bucket operation on the specified bucket.
 
 {b Request:} [POST /storage/v1/b/{bucket}/relocate]
@@ -486,6 +487,8 @@ val relocate :
 {b Method:} [storage.buckets.relocate].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param bucket Name of the bucket to be moved. *)
 

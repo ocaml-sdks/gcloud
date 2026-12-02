@@ -14,7 +14,7 @@ grep -v '^#' gen/apis | while read -r name version; do
   dir="_api.new/$name/$version"
   mkdir -p "$dir"
   lib=$(printf 'gcloud_%s_%s' "$name" "$version" | tr -c 'a-zA-Z0-9_\n' _)
-  "$GEN" --pages gen/pages.json "gen/spec/$name.$version.json" "$dir" "$lib" "gcloud-api.$name.$version"
+  "$GEN" --pages gen/pages.json --annotations gen/annotations "gen/spec/$name.$version.json" "$dir" "$lib" "gcloud-api.$name.$version"
 done
 JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
 find _api.new \( -name '*.ml' -o -name '*.mli' \) -print0 | xargs -0 -P "$JOBS" -n 20 ocamlformat --enable-outside-detected-project -i

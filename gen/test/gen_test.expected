@@ -2,10 +2,13 @@
   not generated files.insert (media upload) (POST /upload/b/{bucket}/f): media upload (simple) not generated; the metadata-only request is
   not generated files.get (media download) (GET /b/{bucket}/f/{file}): media download (alt=media) not generated; the metadata request is
   not generated files.watch (HEAD /b/{bucket}/f): HTTP method HEAD
+  pages unresolved example.projects.items.aggregatedList: arrays: unreachables
+  pages unresolved example.projects.items.keywords: nextPageToken in bytes
   pages unresolved example.projects.items.notes.list: no pageToken parameter or request member
   pages unresolved example.projects.locations.listOdd: arrays: a, b
-example:v1: 23 schemas (6 renamed), 23 types, 5 resources, 18 methods generated, 1 skipped, 2 media variants not generated, 7 paginated (5 resolved)
-== schemas_5.mli: Widget_kind
+  operation result example.projects.items.restore: NoSuchSchema not in the document
+example:v1: 30 schemas (8 renamed), 30 types, 6 resources, 28 methods generated, 1 skipped, 2 media variants not generated, 11 paginated (7 resolved)
+== schemas_6.mli: Widget_kind
 module Widget_kind : sig
   type t =
     | KIND_UNSPECIFIED (** Unspecified. *)
@@ -24,14 +27,14 @@ module Widget_kind : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-== schemas_6.mli: the beginning
-(** Schemas (part 6): see {!Gcloud_example_v1}. *)
+== schemas_7.mli: the beginning
+(** Schemas (part 7): see {!Gcloud_example_v1}. *)
 
 (**/**)
 
-module Nested_thing = Schemas_5.Nested_thing
-module Widget_kind = Schemas_5.Widget_kind
-module Widget_spec_level = Schemas_5.Widget_spec_level
+module Nested_thing = Schemas_6.Nested_thing
+module Widget_kind = Schemas_6.Widget_kind
+module Widget_spec_level = Schemas_6.Widget_spec_level
 == files.mli: list (a list item quirk, the Files schema)
 (** Lists files.
 
@@ -45,12 +48,96 @@ Note: two views:
 
 {b Method:} [example.files.list].
 
-{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter). *)
+{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all]. *)
 val list :
   bucket:string ->
   ?page_token:string ->
   unit ->
-  Schemas_8.Files_schema.t Gcloud_runtime.op
+  ((Schemas_10.Files_schema.t, Schemas_10.File.t) Gcloud_runtime.Page.t) Gcloud_runtime.op
+== projects_items.mli: operations and pages
+(** {b Request:} [POST /v1/{name}:archive]
+
+{b Method:} [example.projects.items.archive].
+
+{b Long-running operation:} its result is a {!Gcloud_example_v1.Item.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait]. *)
+val archive :
+  name:string ->
+  unit ->
+  (Schemas_3.Item.t Gcloud_runtime.Operation.t) Gcloud_runtime.op
+
+(** {b Request:} [POST /v1/{name}:purge]
+
+{b Method:} [example.projects.items.purge].
+
+{b Long-running operation} without result ([google.protobuf.Empty]): wait for it with [Gcloud_lwt.Operation.wait]. *)
+val purge :
+  name:string ->
+  unit ->
+  (unit Gcloud_runtime.Operation.t) Gcloud_runtime.op
+
+(** {b Request:} [POST /v1/{name}:export]
+
+{b Method:} [example.projects.items.export].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait]. *)
+val export :
+  name:string ->
+  unit ->
+  (Jsont.json Gcloud_runtime.Operation.t) Gcloud_runtime.op
+
+(** {b Request:} [POST /v1/{name}:restore]
+
+{b Method:} [example.projects.items.restore].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait]. *)
+val restore :
+  name:string ->
+  unit ->
+  (Jsont.json Gcloud_runtime.Operation.t) Gcloud_runtime.op
+
+(** {b Request:} [GET /v1/{parent}/items:aggregated]
+
+{b Method:} [example.projects.items.aggregatedList]. *)
+val aggregated_list :
+  parent:string ->
+  ?page_token:string ->
+  unit ->
+  Schemas_1.Aggregated_items.t Gcloud_runtime.op
+
+(** {b Request:} [GET /v1/{name}/rows]
+
+{b Method:} [example.projects.items.rows].
+
+{b Pages:} the items are in [rows]; the next page is the [pageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all]. *)
+val rows :
+  name:string ->
+  ?page_token:string ->
+  ?max_results:int ->
+  unit ->
+  ((Schemas_1.Rows_response.t, string) Gcloud_runtime.Page.t) Gcloud_runtime.op
+
+(** {b Request:} [GET /v1/{name}/table]
+
+{b Method:} [example.projects.items.table].
+
+{b Pages:} the items are in [values]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all]. *)
+val table :
+  name:string ->
+  ?page_token:string ->
+  unit ->
+  ((Schemas_1.Table_response.t, Jsont.json list) Gcloud_runtime.Page.t) Gcloud_runtime.op
+
+(** {b Request:} [GET /v1/{name}/keywords]
+
+{b Method:} [example.projects.items.keywords]. *)
+val keywords :
+  name:string ->
+  ?page_token:string ->
+  unit ->
+  Schemas_1.Keywords_response.t Gcloud_runtime.op
+
+
+(** {1 Subresources} *)
 == projects_locations.mli
 (** Resource [projects.locations] of Example API (example:v1).
 
@@ -72,7 +159,7 @@ val list :
 val get :
   name:string ->
   unit ->
-  Schemas_6.Widget.t Gcloud_runtime.op
+  Schemas_7.Widget.t Gcloud_runtime.op
 
 (** Gets its configuration: the same request line as get.
 
@@ -84,7 +171,7 @@ val get :
 val get_config :
   name:string ->
   unit ->
-  Schemas_6.Policy_google_iam_v1.t Gcloud_runtime.op
+  Schemas_7.Policy_google_iam_v1.t Gcloud_runtime.op
 
 (** Deprecated method.
 
@@ -101,41 +188,41 @@ val legacy_get :
   name:string ->
   ?old:string ->
   unit ->
-  Schemas_6.Widget.t Gcloud_runtime.op
+  Schemas_7.Widget.t Gcloud_runtime.op
 
 (** {b Request:} [GET /v1/{parent}/widgets]
 
 {b Method:} [example.projects.locations.listWidgets].
 
-{b Pages:} the items are in [widgets]; the next page is the [nextPageToken] as [pageToken] (a query parameter). *)
+{b Pages:} the items are in [widgets]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all]. *)
 val list_widgets :
   parent:string ->
   ?page_token:string ->
   ?page_size:int ->
   unit ->
-  Schemas_6.List_widgets_response.t Gcloud_runtime.op
+  ((Schemas_7.List_widgets_response.t, Schemas_7.Widget.t) Gcloud_runtime.Page.t) Gcloud_runtime.op
 
 (** {b Request:} [POST /v1/{parent}/widgets:search]
 
 {b Method:} [example.projects.locations.searchWidgets].
 
-{b Pages:} the items are in [results]; the next page is the [nextPageToken] as [pageToken] (a member of the request body). *)
+{b Pages:} the items are in [results]; the next page is the [nextPageToken] as [pageToken] (a member of the request body): see [Gcloud_lwt.all]. *)
 val search_widgets :
   parent:string ->
-  body:Schemas_7.Search_widgets_request.t ->
+  body:Schemas_8.Search_widgets_request.t ->
   unit ->
-  Schemas_7.Search_widgets_response.t Gcloud_runtime.op
+  ((Schemas_8.Search_widgets_response.t, Schemas_7.Widget.t) Gcloud_runtime.Page.t) Gcloud_runtime.op
 
 (** {b Request:} [GET /v1/{parent}/pairs]
 
 {b Method:} [example.projects.locations.listPairs].
 
-{b Pages:} the items are in [lefts]; the next page is the [nextPageToken] as [pageToken] (a query parameter). *)
+{b Pages:} the items are in [lefts]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all]. *)
 val list_pairs :
   parent:string ->
   ?page_token:string ->
   unit ->
-  Schemas_7.List_pairs_response.t Gcloud_runtime.op
+  ((Schemas_8.List_pairs_response.t, string) Gcloud_runtime.Page.t) Gcloud_runtime.op
 
 (** {b Request:} [GET /v1/{parent}/odd]
 
@@ -144,7 +231,7 @@ val list_odd :
   parent:string ->
   ?page_token:string ->
   unit ->
-  Schemas_7.List_odd_response.t Gcloud_runtime.op
+  Schemas_8.List_odd_response.t Gcloud_runtime.op
 
 == requests
 GET https://example.googleapis.com/v1/projects/p%201/items/a/b?view=RAW&projection=ACL
@@ -178,3 +265,20 @@ size: 9007199254740993, state: ARCHIVED, parent's size (a number): 42
 widget: {"name":"w","serial":"18446744073709551615","blob":"+/8=","kind":"SQUARE","thing":{"other":{"name":"o"}},"spec":{"level":"HIGH"}}
 serial: -1 (18446744073709551615), blob: "\251\255", kind: Other OVAL
 bad uint64: decode error: Invalid uint64: "18446744073709551616" (at .serial)
+== operations
+archive: projects/p/operations/o1, done false: running
+GET https://example.googleapis.com/v1/projects/p/operations/o1
+POST https://example.googleapis.com/v1/projects/p/operations/o1:cancel
+  Content-Type: application/json
+  {}
+archive: projects/p/operations/o1, done true: projects/p/items/i
+purge: o2, done true: ()
+export: o3, done true: {"uri":"gs://b/x"}
+restore: o4, done true: operation o4 failed: HTTP 404 NOT_FOUND: gone
+== pages
+GET https://example.googleapis.com/v1/projects/p/items/i/rows?pageToken=P2
+no next page
+GET https://example.googleapis.com/v1/projects/p/items/i/table?pageToken=T
+POST https://example.googleapis.com/v1/projects/p/locations/l/widgets:search
+  Content-Type: application/json
+  {"pageToken":"t2"}

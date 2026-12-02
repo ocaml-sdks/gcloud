@@ -23,7 +23,8 @@ val cancel :
 
 @param name The name of the operation resource to be cancelled. Pattern: [^[^/]+/[^/]+/locations/[^/]+/operations/[^/]+$]. *)
 
-val get : name:string -> unit -> Schemas_12.Operation.t Gcloud_runtime.op
+val get :
+  name:string -> unit -> Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
 
 {b Request:} [GET /v2/{name}]
@@ -31,6 +32,8 @@ val get : name:string -> unit -> Schemas_12.Operation.t Gcloud_runtime.op
 {b Method:} [logging.locations.operations.get].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name The name of the operation resource. Pattern: [^[^/]+/[^/]+/locations/[^/]+/operations/[^/]+$]. *)
 
@@ -41,7 +44,10 @@ val list :
   ?page_token:string ->
   ?return_partial_success:bool ->
   unit ->
-  Schemas_19.List_operations_response.t Gcloud_runtime.op
+  ( Schemas_19.List_operations_response.t,
+    Schemas_12.Operation.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists operations that match the specified filter in the request. If the \
    server doesn't support this method, it returns UNIMPLEMENTED.\n\n\
@@ -53,7 +59,7 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [operations]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter).\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param name The name of the operation's parent resource. Pattern: \
    [^[^/]+/[^/]+/locations/[^/]+$].\n\n\
    @param filter The standard list filter.\n\n\

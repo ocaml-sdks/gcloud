@@ -42,6 +42,95 @@ let formats ~typ ~format : Profile.scalar option =
         }
   | _ -> None
 
+(* Operations with a status enum (PLAN 3.2), polled at their selfLink
+   rather than with operations.get. Only Compute's is done; the others,
+   for later:
+   - sqladmin: Operation, status DONE, GET selfLink (no wait method),
+     error.errors;
+   - container (GKE): Operation, status DONE, selfLink, errors in
+     [error] (a Status) and [statusMessage];
+   - dns: Operation, status "done", polled with managedZoneOperations.get
+     (no selfLink);
+   - deploymentmanager: Operation as Compute's, GET selfLink (no wait). *)
+let status_operations : Discovery.status_operation list =
+  [
+    {
+      api = "compute";
+      schema = "Operation";
+      status = "status";
+      done_value = "DONE";
+      wait = true;
+    };
+  ]
+
+(* Standard operations whose name is not the path of their
+   operations.get: the pattern of their names, whose variables that path
+   takes. *)
+let operation_names =
+  [ ("storage", "projects/_/buckets/{bucket}/operations/{operationId}") ]
+
+(* Paragraphs added to a method's docs. [lib]: the library's main module,
+   through which docs refer to its schemas. *)
+let docs ?lib o =
+  (match str "operationId" o with
+    | Some id -> [ "{b Method:} " ^ code id ^ "." ]
+    | None -> [])
+  @ (match Profile.strings "x-google-scopes" o with
+    | [] -> []
+    | l ->
+        [
+          "{b OAuth scopes} (any of){b :} "
+          ^ String.concat ", " (List.map code l)
+          ^ ".";
+        ])
+  @ (match Profile.member "x-google-pages" o with
+    | Some p -> (
+        match (str "items" p, str "next" p, str "token" p) with
+        | Some items, Some next, Some token ->
+            [
+              Printf.sprintf
+                "{b Pages:} the items are in %s; the next page is the %s as \
+                 [pageToken] (%s): see [Gcloud_lwt.all]."
+                (code items) (code next)
+                (if token = "query" then "a query parameter"
+                 else "a member of the request body");
+            ]
+        | _ -> [])
+    | None -> [])
+  @
+  let wait = "wait for it with [Gcloud_lwt.Operation.wait]" in
+  match Profile.member "x-google-operation" o with
+  | Some op -> (
+      match (Profile.member "result" op, str "status" op) with
+      | _, Some _ ->
+          [
+            "{b Long-running operation:} done when its [status] is [DONE]; "
+            ^ wait ^ ", which returns it.";
+          ]
+      | Some (`String "google.protobuf.Empty"), _ ->
+          [
+            "{b Long-running operation} without result \
+             ([google.protobuf.Empty]): " ^ wait ^ ".";
+          ]
+      | Some (`String t), _ ->
+          let m = Cloudflare_gen.Normalise.module_name t in
+          [
+            Printf.sprintf
+              "{b Long-running operation:} its result is a %s (from \
+               [gen/annotations]): %s."
+              (match lib with
+              | Some l -> Printf.sprintf "{!%s.%s.t}" l m
+              | None -> code m)
+              wait;
+          ]
+      | _ ->
+          [
+            "{b Long-running operation:} its result is JSON (no annotation \
+             gives its type; see [Gcloud_runtime.Operation.with_result]): "
+            ^ wait ^ ".";
+          ])
+  | None -> []
+
 let google =
   {
     Profile.default with
@@ -52,39 +141,12 @@ let google =
     spec = "its Discovery document";
     group = (fun ~path:_ -> str "x-google-resource");
     method_name = (fun ~group:_ ~path:_ ~methods:_ -> str "x-google-method");
-    (* Pages (pageToken, nextPageToken) are left to Phase 3: list methods
-       return their response as it is. Where their items are is in
-       x-google-pages. *)
+    (* Pages and operations are not the generator's shapes: the driver
+       (main.ml) writes their responses, from x-google-pages and
+       x-google-operation. *)
     pages = [];
     link_pages = [];
-    docs =
-      (fun o ->
-        (match str "operationId" o with
-          | Some id -> [ "{b Method:} " ^ code id ^ "." ]
-          | None -> [])
-        @ (match Profile.strings "x-google-scopes" o with
-          | [] -> []
-          | l ->
-              [
-                "{b OAuth scopes} (any of){b :} "
-                ^ String.concat ", " (List.map code l)
-                ^ ".";
-              ])
-        @
-        match Profile.member "x-google-pages" o with
-        | Some p -> (
-            match (str "items" p, str "token" p) with
-            | Some items, Some token ->
-                [
-                  Printf.sprintf
-                    "{b Pages:} the items are in %s; the next page is the \
-                     [nextPageToken] as [pageToken] (%s)."
-                    (code items)
-                    (if token = "query" then "a query parameter"
-                     else "a member of the request body");
-                ]
-            | _ -> [])
-        | None -> []);
+    docs = (fun o -> docs o);
     base_url =
       (fun ~spec _ ->
         match Profile.member "servers" spec with
@@ -94,10 +156,12 @@ let google =
     formats;
   }
 
-(* For one API: its name in the headers of generated files. *)
-let for_api (d : Discovery.t) =
+(* For one API: its name in the headers of generated files, and its
+   library's main module ([lib]) in docs. *)
+let for_api ?lib (d : Discovery.t) =
   {
     google with
+    docs = (fun o -> docs ?lib o);
     api = Printf.sprintf "%s (%s:%s)" d.title d.name d.version;
     spec = Printf.sprintf "its Discovery document (revision %s)" d.revision;
   }

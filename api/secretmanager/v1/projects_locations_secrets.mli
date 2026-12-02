@@ -103,7 +103,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_3.List_secrets_response.t Gcloud_runtime.op
+  (Schemas_3.List_secrets_response.t, Schemas_3.Secret.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists Secrets.
 
 {b Request:} [GET /v1/{parent}/secrets]
@@ -112,7 +113,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [secrets]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [secrets]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. The resource name of the project associated with the Secrets, in the format [projects/*] or [projects/*/locations/*] Pattern: [^projects/[^/]+/locations/[^/]+$].
 

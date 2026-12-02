@@ -132,10 +132,249 @@ let pp_auth_error ppf = function
         (if message = "" then "" else ": " ^ message)
   | Unreachable { url; message } -> Format.fprintf ppf "%s: %s" url message
 
+(* Members of JSON values read leniently: error details, operations. *)
+module J = struct
+  let mem k = function
+    | Jsont.Object (ms, _) ->
+        List.find_map (fun ((n, _), v) -> if n = k then Some v else None) ms
+    | _ -> None
+
+  let str k j =
+    match mem k j with Some (Jsont.String (s, _)) -> Some s | _ -> None
+
+  let str0 k j = Option.value ~default:"" (str k j)
+  let list k j = match mem k j with Some (Jsont.Array (l, _)) -> l | _ -> []
+  let bool k j = match mem k j with Some (Jsont.Bool (b, _)) -> b | _ -> false
+
+  let int64 k j =
+    match mem k j with
+    | Some (Jsont.Number (f, _)) when Float.is_integer f ->
+        Some (Int64.of_float f)
+    | Some (Jsont.String (s, _)) -> Int64.of_string_opt s
+    | _ -> None
+
+  let int k j = Option.map Int64.to_int (int64 k j)
+
+  let strings k j =
+    List.filter_map
+      (function Jsont.String (s, _) -> Some s | _ -> None)
+      (list k j)
+
+  let map k j =
+    match mem k j with
+    | Some (Jsont.Object (ms, _)) ->
+        List.filter_map
+          (fun ((n, _), v) ->
+            match v with Jsont.String (s, _) -> Some (n, s) | _ -> None)
+          ms
+    | _ -> []
+
+  let set k v = function
+    | Jsont.Object (ms, meta) ->
+        Jsont.Object
+          ( List.filter (fun ((n, _), _) -> n <> k) ms
+            @ [ (Jsont.Json.name k, v) ],
+            meta )
+    | j -> j
+
+  let to_string j =
+    match Jsont_bytesrw.encode_string Jsont.json j with
+    | Ok s -> s
+    | Error e -> e
+end
+
+(* A google.protobuf.Duration in JSON ("1.5s"), in seconds. *)
+let duration = function
+  | Jsont.String (s, _) ->
+      let s = String.trim s in
+      let n = String.length s in
+      if n >= 2 && s.[n - 1] = 's' then
+        match float_of_string_opt (String.sub s 0 (n - 1)) with
+        | Some d when Float.is_finite d && d >= 0. -> Some d
+        | _ -> None
+      else None
+  | Jsont.Object _ as j ->
+      (* The proto form, which some APIs write. *)
+      let s = Option.value ~default:0L (J.int64 "seconds" j)
+      and ns = Option.value ~default:0L (J.int64 "nanos" j) in
+      let d = Int64.to_float s +. (Int64.to_float ns /. 1e9) in
+      if d >= 0. then Some d else None
+  | _ -> None
+
+module Details = struct
+  type error_info = {
+    reason : string;
+    domain : string;
+    metadata : (string * string) list;
+  }
+
+  type quota_violation = {
+    subject : string;
+    description : string;
+    api_service : string;
+    quota_metric : string;
+    quota_id : string;
+    quota_dimensions : (string * string) list;
+    quota_value : int64 option;
+    future_quota_value : int64 option;
+  }
+
+  type localized_message = { locale : string; message : string }
+
+  type field_violation = {
+    field : string;
+    description : string;
+    reason : string;
+    localized_message : localized_message option;
+  }
+
+  type precondition_violation = {
+    type_ : string;
+    subject : string;
+    description : string;
+  }
+
+  type link = { description : string; url : string }
+
+  type resource_info = {
+    resource_type : string;
+    resource_name : string;
+    owner : string;
+    description : string;
+  }
+
+  type request_info = { request_id : string; serving_data : string }
+  type debug_info = { stack_entries : string list; detail : string }
+
+  type t =
+    | Error_info of error_info
+    | Retry_info of float
+    | Quota_failure of quota_violation list
+    | Bad_request of field_violation list
+    | Precondition_failure of precondition_violation list
+    | Help of link list
+    | Localized_message of localized_message
+    | Resource_info of resource_info
+    | Request_info of request_info
+    | Debug_info of debug_info
+    | Other of Jsont.json
+
+  (* type.googleapis.com/google.rpc.ErrorInfo: google.rpc.ErrorInfo *)
+  let type_name j =
+    match J.str "@type" j with
+    | Some t -> (
+        match String.rindex_opt t '/' with
+        | Some i -> String.sub t (i + 1) (String.length t - i - 1)
+        | None -> t)
+    | None -> ""
+
+  let localized j : localized_message =
+    { locale = J.str0 "locale" j; message = J.str0 "message" j }
+
+  let decode j =
+    let s = J.str0 in
+    match type_name j with
+    | "google.rpc.ErrorInfo" ->
+        Error_info
+          {
+            reason = s "reason" j;
+            domain = s "domain" j;
+            metadata = J.map "metadata" j;
+          }
+    | "google.rpc.RetryInfo" -> (
+        match Option.bind (J.mem "retryDelay" j) duration with
+        | Some d -> Retry_info d
+        | None -> Other j)
+    | "google.rpc.QuotaFailure" ->
+        Quota_failure
+          (List.map
+             (fun v ->
+               {
+                 subject = s "subject" v;
+                 description = s "description" v;
+                 api_service = s "apiService" v;
+                 quota_metric = s "quotaMetric" v;
+                 quota_id = s "quotaId" v;
+                 quota_dimensions = J.map "quotaDimensions" v;
+                 quota_value = J.int64 "quotaValue" v;
+                 future_quota_value = J.int64 "futureQuotaValue" v;
+               })
+             (J.list "violations" j))
+    | "google.rpc.BadRequest" ->
+        Bad_request
+          (List.map
+             (fun v ->
+               {
+                 field = s "field" v;
+                 description = s "description" v;
+                 reason = s "reason" v;
+                 localized_message =
+                   Option.map localized (J.mem "localizedMessage" v);
+               })
+             (J.list "fieldViolations" j))
+    | "google.rpc.PreconditionFailure" ->
+        Precondition_failure
+          (List.map
+             (fun v : precondition_violation ->
+               {
+                 type_ = s "type" v;
+                 subject = s "subject" v;
+                 description = s "description" v;
+               })
+             (J.list "violations" j))
+    | "google.rpc.Help" ->
+        Help
+          (List.map
+             (fun l : link ->
+               { description = s "description" l; url = s "url" l })
+             (J.list "links" j))
+    | "google.rpc.LocalizedMessage" -> Localized_message (localized j)
+    | "google.rpc.ResourceInfo" ->
+        Resource_info
+          {
+            resource_type = s "resourceType" j;
+            resource_name = s "resourceName" j;
+            owner = s "owner" j;
+            description = s "description" j;
+          }
+    | "google.rpc.RequestInfo" ->
+        Request_info
+          { request_id = s "requestId" j; serving_data = s "servingData" j }
+    | "google.rpc.DebugInfo" ->
+        Debug_info
+          { stack_entries = J.strings "stackEntries" j; detail = s "detail" j }
+    | _ -> Other j
+
+  let of_error (e : api_error) = List.map decode e.details
+  let find f e = List.find_map f (of_error e)
+
+  let all f e =
+    List.concat_map (fun d -> Option.value ~default:[] (f d)) (of_error e)
+
+  let error_info = find (function Error_info i -> Some i | _ -> None)
+  let retry_delay = find (function Retry_info d -> Some d | _ -> None)
+  let quota_failure = all (function Quota_failure l -> Some l | _ -> None)
+  let bad_request = all (function Bad_request l -> Some l | _ -> None)
+
+  let precondition_failure =
+    all (function Precondition_failure l -> Some l | _ -> None)
+
+  let help = all (function Help l -> Some l | _ -> None)
+
+  let localized_message =
+    find (function Localized_message m -> Some m | _ -> None)
+
+  let resource_info = find (function Resource_info r -> Some r | _ -> None)
+  let request_info = find (function Request_info r -> Some r | _ -> None)
+  let debug_info = find (function Debug_info d -> Some d | _ -> None)
+end
+
 type error =
   | Api of api_error
   | Auth of auth_error
   | Other of Cloudflare_runtime.error
+  | Operation_failed of { name : string; error : api_error }
+  | Operation_timeout of { name : string; waited : float }
 
 exception Error of error
 
@@ -151,21 +390,492 @@ let of_runner_error (e : Cloudflare_runtime.error) =
       decode ~status body
   | _ -> Other e
 
+let pp_api_error ppf e =
+  Format.fprintf ppf "HTTP %d%s: %s" e.code
+    (match e.status with Some s -> " " ^ s | None -> "")
+    e.message;
+  Option.iter (Format.fprintf ppf " (%s)") (error_reason e)
+
 let pp_error ppf = function
-  | Api e ->
-      Format.fprintf ppf "HTTP %d%s: %s" e.code
-        (match e.status with Some s -> " " ^ s | None -> "")
-        e.message;
-      Option.iter (Format.fprintf ppf " (%s)") (error_reason e)
+  | Api e -> pp_api_error ppf e
   | Auth e -> pp_auth_error ppf e
   | Other e -> Cloudflare_runtime.pp_error ppf e
+  | Operation_failed { name; error } ->
+      Format.fprintf ppf "operation %s failed: %a" name pp_api_error error
+  | Operation_timeout { name; waited } ->
+      Format.fprintf ppf "operation %s not done after %.1fs" name waited
 
 let () =
   Printexc.register_printer (function
     | Error e -> Some (Format.asprintf "Google API error: %a" pp_error e)
     | _ -> None)
 
+(* The canonical codes of google.rpc.Code, and the HTTP statuses Google
+   maps them to (google/rpc/code.proto). *)
+let canonical =
+  [|
+    ("OK", 200);
+    ("CANCELLED", 499);
+    ("UNKNOWN", 500);
+    ("INVALID_ARGUMENT", 400);
+    ("DEADLINE_EXCEEDED", 504);
+    ("NOT_FOUND", 404);
+    ("ALREADY_EXISTS", 409);
+    ("PERMISSION_DENIED", 403);
+    ("RESOURCE_EXHAUSTED", 429);
+    ("FAILED_PRECONDITION", 400);
+    ("ABORTED", 409);
+    ("OUT_OF_RANGE", 400);
+    ("UNIMPLEMENTED", 501);
+    ("INTERNAL", 500);
+    ("UNAVAILABLE", 503);
+    ("DATA_LOSS", 500);
+    ("UNAUTHENTICATED", 401);
+  |]
+
+let of_status j =
+  let c = Option.value ~default:2 (J.int "code" j) in
+  let c = if c >= 0 && c < Array.length canonical then c else 2 in
+  let status, code = canonical.(c) in
+  {
+    code;
+    message = J.str0 "message" j;
+    status = Some status;
+    details = J.list "details" j;
+    errors = [];
+  }
+
+(* Retries *)
+
+let retry_info_delay ~status:_ body =
+  match decode_json api_error_jsont body with
+  | Ok e -> Details.retry_delay e
+  | Error _ -> None
+
 let retry =
   Cloudflare_runtime.Retry.make
     ~retryable:(fun s -> s = 408 || s = 429 || (s >= 500 && s <= 599))
-    ()
+    ~body_delay:retry_info_delay ()
+
+let idempotent (op : _ op) =
+  match op.meth with `GET | `PUT | `DELETE -> true | `POST | `PATCH -> false
+
+let retry_for ?idempotent:i (policy : Cloudflare_runtime.Retry.t) op =
+  if Option.value i ~default:(idempotent op) then policy
+  else { policy with max_retries = 0 }
+
+(* Pages *)
+
+module Page = struct
+  type ('r, 'i) t = {
+    response : 'r;
+    items : 'i list;
+    next_page_token : string option;
+  }
+
+  let jsont ~items ~next codec =
+    Jsont.map ~kind:"page"
+      ~dec:(fun r ->
+        { response = r; items = items r; next_page_token = next r })
+      ~enc:(fun p -> p.response)
+      codec
+
+  let token = "pageToken"
+
+  let query =
+    {
+      cursor_param = Some token;
+      page_param = None;
+      offset_param = None;
+      backward = None;
+    }
+
+  let body = { query with cursor_param = None }
+
+  let repeated () =
+    raise
+      (Error
+         (Other
+            (Unexpected
+               {
+                 status = 200;
+                 reason = "the next page token is the one just sent";
+                 body = "";
+               })))
+
+  let next (op : _ op) p =
+    match p.next_page_token with
+    | None | Some "" -> None
+    | Some tok -> (
+        match op.paging.cursor_param with
+        | Some param ->
+            if List.assoc_opt param op.query = Some tok then repeated ();
+            Some { op with query = set_query param tok op.query }
+        | None -> (
+            match op.body with
+            | Some (Json_body (c, v)) ->
+                let j =
+                  match Tagged.protect (fun () -> Jsont.Json.encode c v) with
+                  | Ok j -> j
+                  | Error e -> invalid_arg ("Gcloud_runtime.Page.next: " ^ e)
+                in
+                if J.str token j = Some tok then repeated ();
+                Some
+                  {
+                    op with
+                    body =
+                      Some
+                        (Json_body
+                           (Jsont.json, J.set token (Jsont.Json.string tok) j));
+                  }
+            | _ ->
+                invalid_arg
+                  "Gcloud_runtime.Page.next: the page token goes in a JSON \
+                   body, which the request does not have"))
+end
+
+(* Long-running operations *)
+
+module Operation = struct
+  type poller =
+    | Standard of {
+        base_url : string;
+        name : string;
+        get : string;
+        cancel : (string * bool) option;
+      }
+    | Self_link of {
+        base_url : string;
+        status : string;
+        done_value : string;
+        wait : bool;
+      }
+    | No_poll of string
+
+  let standard ~base_url ?(name = "{+name}") ~get ?cancel ?(cancel_body = true)
+      () =
+    Standard
+      {
+        base_url;
+        name;
+        get;
+        cancel = Option.map (fun c -> (c, cancel_body)) cancel;
+      }
+
+  let self_link ~base_url ?(status = "status") ?(done_value = "DONE") ~wait () =
+    Self_link { base_url; status; done_value; wait }
+
+  let no_poll why = No_poll why
+
+  type 'a t = { poller : poller; json : Jsont.json; result : 'a Jsont.t }
+
+  let jsont poller result =
+    Jsont.map ~kind:"operation"
+      ~dec:(fun json -> { poller; json; result })
+      ~enc:(fun t -> t.json)
+      Jsont.json
+
+  let empty =
+    Jsont.map ~kind:"empty"
+      ~dec:(fun _ -> ())
+      ~enc:(fun () -> Jsont.Json.object' [])
+      Jsont.json
+
+  let raw t = t.json
+  let name t = J.str0 "name" t.json
+  let with_result result t = { t with result }
+  let untyped t = { t with result = Jsont.json }
+
+  let is_done t =
+    match t.poller with
+    | Self_link { status; done_value; _ } ->
+        J.str status t.json = Some done_value
+    | Standard _ | No_poll _ -> J.bool "done" t.json
+
+  let metadata t =
+    match t.poller with
+    | Self_link _ -> None
+    | Standard _ | No_poll _ -> J.mem "metadata" t.json
+
+  let metadata_as codec t = Option.map (Jsont.Json.decode codec) (metadata t)
+
+  (* Compute's error: {errors: [{code, location, message, errorDetails}]},
+     with the operation's httpErrorStatusCode. *)
+  let self_link_error t =
+    match J.mem "error" t.json with
+    | None -> None
+    | Some e -> (
+        match J.list "errors" e with
+        | [] -> None
+        | items ->
+            Some
+              {
+                code =
+                  Option.value ~default:500 (J.int "httpErrorStatusCode" t.json);
+                message = String.concat "; " (List.map (J.str0 "message") items);
+                status = None;
+                details = List.concat_map (J.list "errorDetails") items;
+                errors =
+                  List.map
+                    (fun i ->
+                      {
+                        domain = None;
+                        reason = J.str "code" i;
+                        message = J.str "message" i;
+                        location = J.str "location" i;
+                        location_type = None;
+                      })
+                    items;
+              })
+
+  let error t =
+    let failed error = Operation_failed { name = name t; error } in
+    match t.poller with
+    | Self_link _ -> Option.map failed (self_link_error t)
+    | Standard _ | No_poll _ ->
+        Option.map (fun e -> failed (of_status e)) (J.mem "error" t.json)
+
+  let result t =
+    if not (is_done t) then None
+    else
+      match error t with
+      | Some e -> Some (Stdlib.Error e)
+      | None -> (
+          let j =
+            match t.poller with
+            | Self_link _ -> t.json
+            | Standard _ | No_poll _ -> (
+                match J.mem "response" t.json with
+                | Some r -> r
+                | None -> Jsont.Json.object' [])
+          in
+          match Jsont.Json.decode t.result j with
+          | Ok v -> Some (Ok v)
+          | Error m ->
+              Some
+                (Stdlib.Error
+                   (Other
+                      (Unexpected
+                         {
+                           status = 200;
+                           reason =
+                             "the result of operation " ^ name t ^ ": " ^ m;
+                           body = J.to_string j;
+                         }))))
+
+  (* Path templates: {x} is one segment, {+x} the rest (reserved
+     expansion). *)
+  let segments s = String.split_on_char '/' s
+
+  let var s =
+    let n = String.length s in
+    if n >= 2 && s.[0] = '{' && s.[n - 1] = '}' then
+      let v = String.sub s 1 (n - 2) in
+      if String.length v > 0 && v.[0] = '+' then
+        Some (`Rest, String.sub v 1 (String.length v - 1))
+      else Some (`One, v)
+    else None
+
+  (* The variables of a name matching a pattern
+     (projects/_/buckets/{bucket}/operations/{operationId}). *)
+  let bind pattern name =
+    let rec go acc ps ns =
+      match (ps, ns) with
+      | [], [] -> Some (List.rev acc)
+      | p :: ps', _ -> (
+          match (var p, ns) with
+          | Some (`Rest, v), _ :: _ ->
+              Some (List.rev ((v, String.concat "/" ns) :: acc))
+          | Some (`One, v), n :: ns' when n <> "" -> go ((v, n) :: acc) ps' ns'
+          | None, n :: ns' when n = p -> go acc ps' ns'
+          | _ -> None)
+      | [], _ :: _ -> None
+    in
+    go [] (segments pattern) (segments name)
+
+  (* Variables may be followed by a custom verb ({+name}:cancel). *)
+  let expand template vars =
+    let b = Buffer.create (String.length template + 32) in
+    let n = String.length template in
+    let rec go i =
+      if i < n then
+        match (template.[i], String.index_from_opt template i '}') with
+        | '{', Some j ->
+            let k, v =
+              match var (String.sub template i (j - i + 1)) with
+              | Some kv -> kv
+              | None -> invalid_arg ("Gcloud_runtime.Operation: " ^ template)
+            in
+            (match List.assoc_opt v vars with
+            | Some x ->
+                Buffer.add_string b
+                  (if k = `Rest then path_reserved x else path_segment x)
+            | None ->
+                invalid_arg
+                  ("Gcloud_runtime.Operation: no " ^ v ^ " for " ^ template));
+            go (j + 1)
+        | c, _ ->
+            Buffer.add_char b c;
+            go (i + 1)
+    in
+    go 0;
+    Buffer.contents b
+
+  let vars t ~pattern =
+    match bind pattern (name t) with
+    | Some v -> v
+    | None ->
+        invalid_arg
+          (Printf.sprintf
+             "Gcloud_runtime.Operation: the name %S does not match %S" (name t)
+             pattern)
+
+  (* The path of an absolute URL. *)
+  let url_path u =
+    match String.index_opt u ':' with
+    | Some i when i + 2 < String.length u && String.sub u i 3 = "://" -> (
+        let rest = String.sub u (i + 3) (String.length u - i - 3) in
+        match String.index_opt rest '/' with
+        | Some j -> String.sub rest j (String.length rest - j)
+        | None -> "/")
+    | _ -> u
+
+  let blocking t =
+    match t.poller with
+    | Self_link { wait = true; _ } -> true
+    | Self_link _ | Standard _ | No_poll _ -> false
+
+  let get t =
+    let response = Json (jsont t.poller t.result) in
+    match t.poller with
+    | Standard { base_url; name = pattern; get; _ } ->
+        make ~meth:`GET ~base_url
+          ~path:(expand get (vars t ~pattern))
+          ~response ()
+    | Self_link { base_url; wait; _ } -> (
+        match J.str "selfLink" t.json with
+        | None ->
+            invalid_arg
+              ("Gcloud_runtime.Operation.get: operation " ^ name t
+             ^ " has no selfLink")
+        | Some link ->
+            let path = url_path link in
+            (* Organization operations (locations/global/operations) have
+               no wait method. *)
+            let projects =
+              List.mem "projects" (String.split_on_char '/' path)
+            in
+            if wait && projects then
+              make ~meth:`POST ~base_url ~path:(path ^ "/wait") ~response ()
+            else make ~meth:`GET ~base_url ~path ~response ())
+    | No_poll why -> invalid_arg ("Gcloud_runtime.Operation.get: " ^ why)
+
+  let cancel t =
+    match t.poller with
+    | Standard { base_url; name = pattern; cancel = Some (c, body); _ } ->
+        Some
+          (make ~meth:`POST ~base_url
+             ~path:(expand c (vars t ~pattern))
+             ?body:
+               (if body then
+                  Some (Json_body (Jsont.json, Jsont.Json.object' []))
+                else None)
+             ~response:Empty ())
+    | Standard { cancel = None; _ } | Self_link _ | No_poll _ -> None
+
+  type backoff = { initial : float; multiplier : float; max_delay : float }
+
+  let default_backoff = { initial = 1.; multiplier = 1.5; max_delay = 20. }
+
+  (* Between 75% and 100% of the exponential delay. *)
+  let delay b ~attempt =
+    let d =
+      Float.min b.max_delay
+        (b.initial *. (b.multiplier ** float (max 0 (attempt - 1))))
+    in
+    Float.max 0. d *. (1. -. Random.State.float (Domain.DLS.get rng) 0.25)
+end
+
+module type RUNNER = sig
+  type 'a io
+  type client
+
+  val return : 'a -> 'a io
+  val bind : 'a io -> ('a -> 'b io) -> 'b io
+  val fail : exn -> 'a io
+  val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
+  val run : ?timeout:float -> ?idempotent:bool -> client -> 'a op -> 'a io
+  val sleep : client -> float -> unit io
+  val now : client -> float
+end
+
+module Helpers (R : RUNNER) = struct
+  let ( let* ) = R.bind
+
+  (* Pages are reads: retried as idempotent requests. *)
+  let fold_pages client f acc op =
+    let rec loop acc op =
+      let* page = R.run ~idempotent:true client op in
+      let* acc = f acc page in
+      match Page.next op page with
+      | Some op -> loop acc op
+      | None -> R.return acc
+      | exception e -> R.fail e
+    in
+    loop acc op
+
+  let all client op =
+    let* l =
+      fold_pages client
+        (fun acc (p : _ Page.t) -> R.return (List.rev_append p.items acc))
+        [] op
+    in
+    R.return (List.rev l)
+
+  (* Compute's wait method answers within about 2 minutes. *)
+  let poll_timeout = 150.
+
+  let poll client op =
+    let timeout = if Operation.blocking op then Some poll_timeout else None in
+    match Operation.get op with
+    | get -> R.run ?timeout ~idempotent:true client get
+    | exception e -> R.fail e
+
+  let cancel client op =
+    match Operation.cancel op with
+    | Some c -> R.run ~idempotent:true client c
+    | None ->
+        R.fail
+          (Invalid_argument
+             ("Gcloud_runtime.Operation.cancel: operation " ^ Operation.name op
+            ^ " cannot be cancelled"))
+    | exception e -> R.fail e
+
+  let wait ?(deadline = 3600.) ?(backoff = Operation.default_backoff)
+      ?(cancel_on_timeout = false) client op =
+    let start = R.now client in
+    let rec loop op attempt =
+      match Operation.result op with
+      | Some (Ok v) -> R.return v
+      | Some (Stdlib.Error e) -> R.fail (Error e)
+      | None ->
+          let waited = R.now client -. start in
+          if waited >= deadline then
+            let* () =
+              if cancel_on_timeout && Operation.cancel op <> None then
+                R.catch (fun () -> cancel client op) (fun _ -> R.return ())
+              else R.return ()
+            in
+            R.fail
+              (Error (Operation_timeout { name = Operation.name op; waited }))
+          else
+            let d =
+              if Operation.blocking op then 0.
+              else Operation.delay backoff ~attempt
+            in
+            let* () = R.sleep client (Float.min d (deadline -. waited)) in
+            let* op = poll client op in
+            loop op (attempt + 1)
+    in
+    loop op 1
+end

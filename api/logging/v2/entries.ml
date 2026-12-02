@@ -7,14 +7,32 @@ let copy ~body () =
     ~path:(Stdlib.String.concat "" [ "/v2/entries:copy" ])
     ~body:
       (Gcloud_runtime.Json_body (Schemas_7.Copy_log_entries_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_12.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://logging.googleapis.com/" ~get:"/v2/{+name}"
+               ~cancel:"/v2/{+name}:cancel" ())
+            Schemas_7.Copy_log_entries_response.jsont))
+    ()
 
 let list ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://logging.googleapis.com/"
     ~path:(Stdlib.String.concat "" [ "/v2/entries:list" ])
     ~body:
       (Gcloud_runtime.Json_body (Schemas_7.List_log_entries_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_7.List_log_entries_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.body
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_7.List_log_entries_response.entries with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_7.List_log_entries_response.next_page_token)
+            Schemas_7.List_log_entries_response.jsont))
+    ()
 
 let tail ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://logging.googleapis.com/"

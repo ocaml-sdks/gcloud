@@ -38,7 +38,7 @@ val get_health :
   reservation_slot:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Get health info on a reservation slot.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/{parentName}/reservationSlots/{reservationSlot}/getHealth]
@@ -46,6 +46,8 @@ val get_health :
 {b Method:} [compute.reservationSlots.getHealth].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request.
 
@@ -65,7 +67,7 @@ val get_version :
   ?request_id:string ->
   body:Schemas_189.Reservation_slots_get_version_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Allows customers to get SBOM versions of a reservation slot.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/{parentName}/reservationSlots/{reservationSlot}/getVersion]
@@ -73,6 +75,8 @@ val get_version :
 {b Method:} [compute.reservationSlots.getVersion].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request.
 
@@ -97,7 +101,10 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  Schemas_189.Reservation_slots_list_response.t Gcloud_runtime.op
+  ( Schemas_189.Reservation_slots_list_response.t,
+    Schemas_189.Reservation_slot.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of reservation slots under a single reservation.\n\n\
    {b Request:} [GET \
@@ -108,7 +115,7 @@ val list :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project The project ID for this request.\n\n\
    @param zone The name of the zone for this request, formatted as RFC1035.\n\n\
    @param parent_name The name of the parent reservation and parent block, \
@@ -187,7 +194,7 @@ val update :
   ?update_mask:string ->
   body:Schemas_189.Reservation_slot.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Update a reservation slot in the specified sub-block.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/{parentName}/reservationSlots/{reservationSlot}]
@@ -195,6 +202,8 @@ val update :
 {b Method:} [compute.reservationSlots.update].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project The project ID for this request.
 

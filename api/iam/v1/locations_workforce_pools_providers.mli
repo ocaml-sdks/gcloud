@@ -13,7 +13,7 @@ val create :
   ?workforce_pool_provider_id:string ->
   body:Schemas_23.Workforce_pool_provider.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new WorkforcePoolProvider in a WorkforcePool. You cannot reuse the name of a deleted provider until 30 days after deletion.
 
 {b Request:} [POST /v1/{parent}/providers]
@@ -22,11 +22,14 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param parent Required. The pool to create this provider in. Format: [locations/{location}/workforcePools/{workforce_pool_id}] Pattern: [^locations/[^/]+/workforcePools/[^/]+$].
 
 @param workforce_pool_provider_id Required. The ID for the provider, which becomes the final component of the resource name. This value must be 4-32 characters, and may contain the characters [[a-z0-9-]]. The prefix [gcp-] is reserved for use by Google, and may not be specified. *)
 
-val delete : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
+val delete :
+  name:string -> unit -> Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a WorkforcePoolProvider. Deleting a provider does not revoke credentials that have already been issued; they continue to grant access. You can undelete a provider for 30 days. After 30 days, deletion is permanent. You cannot update deleted providers. However, you can view and list them.
 
 {b Request:} [DELETE /v1/{name}]
@@ -34,6 +37,8 @@ val delete : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
 {b Method:} [iam.locations.workforcePools.providers.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the provider to delete. Format: [locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}] Pattern: [^locations/[^/]+/workforcePools/[^/]+/providers/[^/]+$]. *)
 
@@ -55,7 +60,10 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_23.List_workforce_pool_providers_response.t Gcloud_runtime.op
+  ( Schemas_23.List_workforce_pool_providers_response.t,
+    Schemas_23.Workforce_pool_provider.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists all non-deleted WorkforcePoolProviders in a WorkforcePool. If [show_deleted] is set to [true], then deleted providers are also listed.
 
 {b Request:} [GET /v1/{parent}/providers]
@@ -64,7 +72,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [workforcePoolProviders]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [workforcePoolProviders]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. The pool to list providers for. Format: [locations/{location}/workforcePools/{workforce_pool_id}] Pattern: [^locations/[^/]+/workforcePools/[^/]+$].
 
@@ -79,7 +87,7 @@ val patch :
   ?update_mask:string ->
   body:Schemas_23.Workforce_pool_provider.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an existing WorkforcePoolProvider.
 
 {b Request:} [PATCH /v1/{name}]
@@ -87,6 +95,8 @@ val patch :
 {b Method:} [iam.locations.workforcePools.providers.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Identifier. The resource name of the provider. Format: [locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}] Pattern: [^locations/[^/]+/workforcePools/[^/]+/providers/[^/]+$].
 
@@ -96,7 +106,7 @@ val undelete :
   name:string ->
   body:Schemas_23.Undelete_workforce_pool_provider_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Undeletes a WorkforcePoolProvider, as long as it was deleted fewer than 30 days ago.
 
 {b Request:} [POST /v1/{name}:undelete]
@@ -104,6 +114,8 @@ val undelete :
 {b Method:} [iam.locations.workforcePools.providers.undelete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the provider to undelete. Format: [locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}] Pattern: [^locations/[^/]+/workforcePools/[^/]+/providers/[^/]+$]. *)
 

@@ -1,0 +1,15 @@
+{
+  "_comment": "Result types of the operations of discovery.json (gen/annotations format).",
+  "operations": {
+    "example.projects.items.archive": {
+      "response": "Item"
+    },
+    "example.projects.items.purge": {
+      "response": "google.protobuf.Empty"
+    },
+    "example.projects.items.restore": {
+      "response": "NoSuchSchema",
+      "why": "a type not in the document: untyped"
+    }
+  }
+}

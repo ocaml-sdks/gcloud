@@ -1,0 +1,169 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of iam:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "iam.locations.workforcePools.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.locations.workforcePools.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.locations.workforcePools.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.locations.workforcePools.providers.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.locations.workforcePools.providers.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.locations.workforcePools.providers.keys.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.locations.workforcePools.providers.keys.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.locations.workforcePools.providers.keys.undelete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.locations.workforcePools.providers.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.locations.workforcePools.providers.undelete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.locations.workforcePools.subjects.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.locations.workforcePools.subjects.revokeSessions": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.locations.workforcePools.subjects.undelete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.locations.workforcePools.undelete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.addAttestationRule": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.create": {
+      "response": "WorkloadIdentityPool",
+      "metadata": "WorkloadIdentityPoolOperationMetadata",
+      "rpc": "google.iam.v1beta.WorkloadIdentityPools/CreateWorkloadIdentityPool",
+      "match": "name, other version"
+    },
+    "iam.projects.locations.workloadIdentityPools.delete": {
+      "response": "WorkloadIdentityPool",
+      "metadata": "WorkloadIdentityPoolOperationMetadata",
+      "rpc": "google.iam.v1beta.WorkloadIdentityPools/DeleteWorkloadIdentityPool",
+      "match": "name, other version"
+    },
+    "iam.projects.locations.workloadIdentityPools.namespaces.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.namespaces.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.addAttestationRule": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.removeAttestationRule": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.setAttestationRules": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.namespaces.managedIdentities.undelete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.namespaces.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.namespaces.undelete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.patch": {
+      "response": "WorkloadIdentityPool",
+      "metadata": "WorkloadIdentityPoolOperationMetadata",
+      "rpc": "google.iam.v1beta.WorkloadIdentityPools/UpdateWorkloadIdentityPool",
+      "match": "name, other version"
+    },
+    "iam.projects.locations.workloadIdentityPools.providers.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.providers.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.providers.keys.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.providers.keys.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.providers.keys.undelete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.providers.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.providers.undelete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.removeAttestationRule": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.setAttestationRules": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "iam.projects.locations.workloadIdentityPools.undelete": {
+      "response": "WorkloadIdentityPool",
+      "metadata": "WorkloadIdentityPoolOperationMetadata",
+      "rpc": "google.iam.v1beta.WorkloadIdentityPools/UndeleteWorkloadIdentityPool",
+      "match": "name, other version"
+    }
+  }
+}

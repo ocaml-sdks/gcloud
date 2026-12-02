@@ -36,4 +36,14 @@ let list ?page_size ?page_token ?parent () =
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "parent" Stdlib.Fun.id parent;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_15.List_liens_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_15.List_liens_response.liens with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_15.List_liens_response.next_page_token)
+            Schemas_15.List_liens_response.jsont))
+    ()

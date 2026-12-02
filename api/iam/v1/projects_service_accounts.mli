@@ -97,7 +97,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_20.List_service_accounts_response.t Gcloud_runtime.op
+  ( Schemas_20.List_service_accounts_response.t,
+    Schemas_20.Service_account.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists every ServiceAccount that belongs to a specific project.
 
 {b Request:} [GET /v1/{name}/serviceAccounts]
@@ -106,7 +109,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [accounts]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [accounts]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param name Required. The resource name of the project associated with the service accounts, such as [projects/my-project-123]. Pattern: [^projects/[^/]+$].
 

@@ -13,7 +13,7 @@ val create :
   ?capability_config_id:string ->
   body:Schemas_14.Capability_config.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a CapabilityConfig under a parent Organization, Folder or Project. Creating a CapabilityConfig triggers the creation of a Management Project if one is not supplied.
 
 {b Request:} [POST /v3/{parent}/capabilityConfigs]
@@ -22,11 +22,14 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param parent Required. The parent resource under which the CapabilityConfig will be created. Format: [organizations/{organization_id}] or [folders/{folder_id}] or [projects/{project_number}] Pattern: [^organizations/[^/]+$].
 
 @param capability_config_id Required. The user-assigned ID for the CapabilityConfig, which will become the final component of the CapabilityConfig's resource name. Must be unique within the parent resource. It must be 6 to 30 lowercase ASCII letters, digits, or hyphens. It must start with a letter. Trailing hyphens are prohibited. Example: [my-capability-config-123] *)
 
-val delete : name:string -> unit -> Schemas_3.Operation.t Gcloud_runtime.op
+val delete :
+  name:string -> unit -> Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the CapabilityConfig identified by the specified [name] (for example, [folders/123456789/capabilityConfigs/my-capability-config]).
 
 {b Request:} [DELETE /v3/{name}]
@@ -34,6 +37,8 @@ val delete : name:string -> unit -> Schemas_3.Operation.t Gcloud_runtime.op
 {b Method:} [cloudresourcemanager.organizations.capabilityConfigs.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the CapabilityConfig to delete. Format: [organizations/{organization}/capabilityConfigs/{capabilityConfig}] or, [folders/{folder}/capabilityConfigs/{capabilityConfig}] or, [projects/{project}/capabilityConfigs/{capabilityConfig}] Pattern: [^organizations/[^/]+/capabilityConfigs/[^/]+$]. *)
 
@@ -54,7 +59,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_14.List_capability_configs_response.t Gcloud_runtime.op
+  ( Schemas_14.List_capability_configs_response.t,
+    Schemas_14.Capability_config.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists CapabilityConfigs that are direct children of the specified organization, folder or project resource.
 
 {b Request:} [GET /v3/{parent}/capabilityConfigs]
@@ -63,7 +71,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [capabilityConfigs]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [capabilityConfigs]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. The name of the parent resource whose CapabilityConfigs are being listed. Format: [organizations/{organization_id}] or [folders/{folder_id}] Pattern: [^organizations/[^/]+$].
 
@@ -76,7 +84,7 @@ val patch :
   ?update_mask:string ->
   body:Schemas_14.Capability_config.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the [display_name], [types] and [boundaries] of the CapabilityConfig identified by the specified [name] (for example, [folders/123456789/capabilityConfigs/my-capability-config]).
 
 {b Request:} [PATCH /v3/{name}]
@@ -84,6 +92,8 @@ val patch :
 {b Method:} [cloudresourcemanager.organizations.capabilityConfigs.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Identifier. The unique resource name of the CapabilityConfig. Format: [organizations/{organization}/capabilityConfigs/{capabilityConfig}] or, [folders/{folder}/capabilityConfigs/{capabilityConfig}] or, [projects/{project}/capabilityConfigs/{capabilityConfig}] Pattern: [^organizations/[^/]+/capabilityConfigs/[^/]+$].
 

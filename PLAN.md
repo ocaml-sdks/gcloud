@@ -392,8 +392,24 @@ Related: the 875 methods with `updateMask` (a typed field mask, or helpers build
 members set), and APIs with merge-patch semantics (Storage, Compute), where `null` clears a member
 (the generator's `'a option option` for types sent in requests).
 
-Recommendation: (c), tried on Storage, Compute and Pub/Sub in Phase 1 before generating
-everything, since changing it later breaks every user.
+Decided (2026-12-02), replacing the earlier recommendation of (c), which the measurements
+contradict (`dev/notes/optionality.md`, `dev/notes/presence.md`): **the proto3 presence rule**.
+
+- A member matched to a field of a hand-written proto follows that field's presence: a plain
+  scalar, enum, list or map is a plain OCaml value (zero or empty when absent); an `optional`
+  field, a message or a `oneof` member is an `option`.
+- Timestamps, durations, field masks and wrapper types (`BoolValue`…) stay `option`.
+- Everything else stays `option`: members without a matching proto field, and the REST-first APIs
+  (Storage, Compute, BigQuery, Cloud SQL, GKE).
+- The presence of each member comes from the annotation files extracted from the protos
+  (`gen/annotations/`), as the operation result types do.
+
+Condition, to check with the first authenticated live checks before changing the generator:
+production servers omit zero-valued plain fields in responses, as proto3 JSON says.
+
+Known costs: with partial responses (`fields`, views) a plain member not returned reads as zero;
+about 80 plain scalars document a non-zero server default; records of proto-backed and REST-first
+APIs look different.
 
 ### 6.7 Time, 64-bit integers, bytes
 

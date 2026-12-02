@@ -13,7 +13,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_8.List_topic_subscriptions_response.t Gcloud_runtime.op
+  (Schemas_8.List_topic_subscriptions_response.t, string) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists the names of the attached subscriptions on this topic.
 
 {b Request:} [GET /v1/{topic}/subscriptions]
@@ -22,7 +23,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/pubsub].
 
-{b Pages:} the items are in [subscriptions]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [subscriptions]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param topic Required. The name of the topic that subscriptions are attached to. Format is [projects/{project}/topics/{topic}]. Pattern: [^projects/[^/]+/topics/[^/]+$].
 

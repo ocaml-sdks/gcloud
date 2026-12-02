@@ -1,0 +1,201 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of cloudresourcemanager:v3, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "cloudresourcemanager.folders.boundaries.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.folders.boundaries.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.folders.boundaries.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.folders.capabilities.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.folders.capabilityConfigs.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.folders.capabilityConfigs.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.folders.capabilityConfigs.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.folders.create": {
+      "response": "Folder",
+      "metadata": "CreateFolderMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.Folders/CreateFolder",
+      "match": "path"
+    },
+    "cloudresourcemanager.folders.delete": {
+      "response": "Folder",
+      "metadata": "DeleteFolderMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.Folders/DeleteFolder",
+      "match": "path"
+    },
+    "cloudresourcemanager.folders.move": {
+      "response": "Folder",
+      "metadata": "MoveFolderMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.Folders/MoveFolder",
+      "match": "path"
+    },
+    "cloudresourcemanager.folders.patch": {
+      "response": "Folder",
+      "metadata": "UpdateFolderMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.Folders/UpdateFolder",
+      "match": "path"
+    },
+    "cloudresourcemanager.folders.undelete": {
+      "response": "Folder",
+      "metadata": "UndeleteFolderMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.Folders/UndeleteFolder",
+      "match": "path"
+    },
+    "cloudresourcemanager.folders.updateBoundaryConfig": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.locations.tagBindingCollections.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.organizations.boundaries.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.organizations.boundaries.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.organizations.boundaries.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.organizations.capabilityConfigs.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.organizations.capabilityConfigs.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.organizations.capabilityConfigs.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.organizations.updateBoundaryConfig": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.projects.capabilityConfigs.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.projects.capabilityConfigs.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.projects.capabilityConfigs.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudresourcemanager.projects.create": {
+      "response": "Project",
+      "metadata": "CreateProjectMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.Projects/CreateProject",
+      "match": "path"
+    },
+    "cloudresourcemanager.projects.delete": {
+      "response": "Project",
+      "metadata": "DeleteProjectMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.Projects/DeleteProject",
+      "match": "path"
+    },
+    "cloudresourcemanager.projects.move": {
+      "response": "Project",
+      "metadata": "MoveProjectMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.Projects/MoveProject",
+      "match": "path"
+    },
+    "cloudresourcemanager.projects.patch": {
+      "response": "Project",
+      "metadata": "UpdateProjectMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.Projects/UpdateProject",
+      "match": "path"
+    },
+    "cloudresourcemanager.projects.undelete": {
+      "response": "Project",
+      "metadata": "UndeleteProjectMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.Projects/UndeleteProject",
+      "match": "path"
+    },
+    "cloudresourcemanager.tagBindings.create": {
+      "response": "TagBinding",
+      "metadata": "CreateTagBindingMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.TagBindings/CreateTagBinding",
+      "match": "path"
+    },
+    "cloudresourcemanager.tagBindings.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "DeleteTagBindingMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.TagBindings/DeleteTagBinding",
+      "match": "path"
+    },
+    "cloudresourcemanager.tagKeys.create": {
+      "response": "TagKey",
+      "metadata": "CreateTagKeyMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.TagKeys/CreateTagKey",
+      "match": "path"
+    },
+    "cloudresourcemanager.tagKeys.delete": {
+      "response": "TagKey",
+      "metadata": "DeleteTagKeyMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.TagKeys/DeleteTagKey",
+      "match": "path"
+    },
+    "cloudresourcemanager.tagKeys.patch": {
+      "response": "TagKey",
+      "metadata": "UpdateTagKeyMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.TagKeys/UpdateTagKey",
+      "match": "path"
+    },
+    "cloudresourcemanager.tagValues.create": {
+      "response": "TagValue",
+      "metadata": "CreateTagValueMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.TagValues/CreateTagValue",
+      "match": "path"
+    },
+    "cloudresourcemanager.tagValues.delete": {
+      "response": "TagValue",
+      "metadata": "DeleteTagValueMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.TagValues/DeleteTagValue",
+      "match": "path"
+    },
+    "cloudresourcemanager.tagValues.patch": {
+      "response": "TagValue",
+      "metadata": "UpdateTagValueMetadata",
+      "rpc": "google.cloud.resourcemanager.v3.TagValues/UpdateTagValue",
+      "match": "path"
+    },
+    "cloudresourcemanager.tagValues.tagHolds.create": {
+      "response": "TagHold",
+      "metadata": null,
+      "rpc": "google.cloud.resourcemanager.v3.TagHolds/CreateTagHold",
+      "match": "path"
+    },
+    "cloudresourcemanager.tagValues.tagHolds.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.resourcemanager.v3.TagHolds/DeleteTagHold",
+      "match": "path"
+    }
+  }
+}

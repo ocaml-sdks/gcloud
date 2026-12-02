@@ -12,7 +12,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_13.List_monitored_resource_descriptors_response.t Gcloud_runtime.op
+  ( Schemas_13.List_monitored_resource_descriptors_response.t,
+    Schemas_13.Monitored_resource_descriptor.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists the descriptors for monitored resource types used by Logging.
 
 {b Request:} [GET /v2/monitoredResourceDescriptors]
@@ -21,7 +24,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
 
-{b Pages:} the items are in [resourceDescriptors]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [resourceDescriptors]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param page_size Optional. The maximum number of results to return from this request. Non-positive values are ignored. The presence of nextPageToken in the response indicates that more results might be available.
 

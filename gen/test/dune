@@ -7,7 +7,11 @@
 ; enum and member docs, deprecation, Empty responses, pagination (rule and
 ; pages.json), a schema named like a resource, a list item quirk of
 ; descriptions, schemas in units by the resources using them, at most 4
-; schemas each (--chunk). The generated library is compiled, and gen_test prints the
+; schemas each (--chunk); long-running operations (typed by
+; annotations/, Empty, untyped, an annotation naming no schema; get and
+; cancel), items in a map (not paginated), a next page token named
+; pageToken (pages.json), items that are lists, a token in bytes (not
+; typed). The generated library is compiled, and gen_test prints the
 ; generator's report, requests, and values decoded and encoded back.
 
 (rule
@@ -29,6 +33,10 @@
   schemas_7.mli
   schemas_8.ml
   schemas_8.mli
+  schemas_9.ml
+  schemas_9.mli
+  schemas_10.ml
+  schemas_10.mli
   files.ml
   files.mli
   projects_items.ml
@@ -37,9 +45,11 @@
   projects_items_notes.mli
   projects_locations.ml
   projects_locations.mli
+  projects_operations.ml
+  projects_operations.mli
   projects_others.ml
   projects_others.mli)
- (deps discovery.json pages.json)
+ (deps discovery.json pages.json annotations/example.v1.json)
  (action
   (with-stdout-to
    gen.log
@@ -50,6 +60,8 @@
     4
     --pages
     pages.json
+    --annotations
+    annotations
     discovery.json
     .
     gcloud_example_v1
@@ -66,7 +78,13 @@
  (name gen_test)
  (modules gen_test)
  (package gcloud-gen)
- (deps gen.log schemas_5.mli schemas_6.mli files.mli projects_locations.mli)
+ (deps
+  gen.log
+  schemas_6.mli
+  schemas_7.mli
+  files.mli
+  projects_items.mli
+  projects_locations.mli)
  (libraries
   gcloud_example_v1
   gcloud.runtime

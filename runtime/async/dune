@@ -11,4 +11,5 @@
   cloudflare-api.runtime
   cloudflare-api-async
   async_kernel
+  core
   unix))

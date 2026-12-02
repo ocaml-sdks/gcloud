@@ -69,7 +69,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_16.List_views_response.t Gcloud_runtime.op
+  ( Schemas_16.List_views_response.t,
+    Schemas_16.Log_view.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists views on a log bucket.\n\n\
    {b Request:} [GET /v2/{parent}/views]\n\n\
@@ -80,7 +83,7 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [views]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param parent Required. The bucket whose views are to be listed: \
    \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
    Pattern: [^billingAccounts/[^/]+/locations/[^/]+/buckets/[^/]+$].\n\n\

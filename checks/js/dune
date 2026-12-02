@@ -1,0 +1,12 @@
+; A js_of_ocaml smoke test (run with node, not by dune test): an anonymous
+; Storage listing and error through Gcloud_lwt with openapi-lwt-js's fetch.
+
+(executable
+ (name smoke)
+ (modes js)
+ (libraries
+  gcloud.runtime
+  gcloud-lwt
+  gcloud-api.storage.v1
+  openapi-lwt-js
+  lwt))

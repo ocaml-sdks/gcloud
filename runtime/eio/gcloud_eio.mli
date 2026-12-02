@@ -96,6 +96,12 @@ val run :
 (** Send the request and decode the response; raises
     [Gcloud_runtime.Error]. Retries as [Gcloud_lwt.run]. *)
 
+module Runner :
+  Gcloud_runtime.RUNNER with type 'a io = 'a and type client = Client.t
+(** {!run}, and [sleep] and the clock of the client's connection context:
+    what code written once over the runners ({!Gcloud_runtime.Helpers},
+    the service layers) takes. *)
+
 (** {1 Pages} *)
 
 val fold_pages :

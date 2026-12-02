@@ -122,6 +122,25 @@ let is_loopback host =
         l
   | _ -> false
 
+let plain_http_host ?base_url (op : _ op) =
+  match request_base_url ?override:base_url ~default:None op with
+  | Some b -> (
+      match parse_url b with
+      | Some u when u.scheme = "http" && not (is_loopback u.host) -> Some u.host
+      | _ -> None)
+  | None -> None
+
+let check_plain_http ~what ~allow ?base_url op =
+  if not allow then
+    match plain_http_host ?base_url op with
+    | Some h ->
+        invalid_arg
+          (Printf.sprintf
+             "%s: credentials would go to %s over plain http (use an anonymous \
+              client, or ~allow_http:true)"
+             what h)
+    | None -> ()
+
 (* Formats (PLAN 6.7): date-time and date are Openapi_runtime's;
    google-duration and google-fieldmask, protobuf's JSON mapping of
    Duration and FieldMask, are here. *)

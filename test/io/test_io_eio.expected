@@ -1,3 +1,11 @@
+== credentials over plain http
+a token, remote: refused: Gcloud_eio: credentials would go to emulator.invalid over plain http (use an anonymous client, or ~allow_http:true)
+an API key, remote: refused: Gcloud_eio: credentials would go to emulator.invalid over plain http (use an anonymous client, or ~allow_http:true)
+a token, remote, ~allow_http:true: sent (no such host)
+anonymous, remote: sent (no such host)
+a token, https: sent (no such host)
+a token, loopback: sent
+  > GET /v1/projects/p/topics/t
 == pages, token in the query (pubsub topics.list)
 all: t1 t2 t3 t4 t5
   > GET /v1/projects/p/topics?pageSize=2

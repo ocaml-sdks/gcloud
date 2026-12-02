@@ -19,6 +19,11 @@ let () =
         type nonrec client = Gcloud_eio.Client.t
 
         let client = client
+
+        let client_with ?allow_http ~base_url auth =
+          Gcloud_eio.Client.make ?allow_http ~base_url ~timeout:10.
+            ~retry:Openapi_runtime.Retry.none auth conn
+
         let return x = x
         let bind x f = f x
         let catch = Gcloud_eio.Io.catch

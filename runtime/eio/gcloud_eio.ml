@@ -38,11 +38,14 @@ module Client = struct
     runner : R.Client.t;
     credentials : credentials;
     quota_project : string option;
+    allow_http : bool;
     conn : conn;
   }
 
-  let make ?base_url ?timeout ?retry ?log ?user_agent ?quota_project auth conn =
+  let make ?base_url ?timeout ?retry ?log ?user_agent ?quota_project
+      ?(allow_http = false) auth conn =
     {
+      allow_http;
       runner =
         R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
           (Gcloud_runtime.runner_auth auth)
@@ -52,8 +55,10 @@ module Client = struct
       conn;
     }
 
-  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent c conn =
+  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent
+      ?(allow_http = false) c conn =
     {
+      allow_http;
       runner =
         R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
           (Openapi_runtime.Headers []) conn;
@@ -62,22 +67,34 @@ module Client = struct
       conn;
     }
 
-  let default ?base_url ?timeout ?retry ?log ?user_agent ?scopes ?quota_project
-      ?signer_of_pem conn =
+  let default ?base_url ?timeout ?retry ?log ?user_agent ?allow_http ?scopes
+      ?quota_project ?signer_of_pem conn =
     match
       Auth.default
         (http ?log ?user_agent conn)
         ?scopes ?quota_project ?signer_of_pem ()
     with
-    | Ok c -> of_credentials ?base_url ?timeout ?retry ?log ?user_agent c conn
+    | Ok c ->
+        of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?allow_http c
+          conn
     | Error e -> raise (Gcloud_runtime.Error (Gcloud_runtime.Auth e))
 
   let credentials c =
     match c.credentials with Provider p -> Some p | Static _ -> None
 end
 
+(* No credentials over plain http to another machine, unless allowed. *)
+let check_http (client : Client.t) op =
+  match client.credentials with
+  | Static Gcloud_runtime.Anonymous -> ()
+  | Static _ | Provider _ ->
+      Gcloud_runtime.check_plain_http ~what:"Gcloud_eio"
+        ~allow:client.allow_http
+        ?base_url:(R.Client.config client.runner).base_url op
+
 let run ?timeout ?retry ?idempotent (client : Client.t) op =
   let send op = R.Client.run ?timeout ?retry ?idempotent client.runner op in
+  check_http client op;
   match client.credentials with
   | Static auth -> (
       let op = Gcloud_runtime.authorize auth op in
@@ -145,6 +162,7 @@ let runner_errors f =
 
 (* [send op] with the client's credentials, as [run] sends requests. *)
 let authorised (client : Client.t) send op =
+  check_http client op;
   match client.credentials with
   | Static auth ->
       let op = Gcloud_runtime.authorize auth op in
@@ -251,6 +269,9 @@ module Media = struct
                      ~headers:r.headers ~status:r.status r.body)))
         else r
       in
+      if credentials then
+        Gcloud_runtime.check_plain_http ~what:"Gcloud_eio"
+          ~allow:client.allow_http op;
       match client.credentials with
       | _ when not credentials -> runner_errors (fun () -> send op)
       | Static _ ->

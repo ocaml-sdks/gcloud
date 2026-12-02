@@ -36,64 +36,84 @@ module Client = struct
     runner : R.Client.t;
     credentials : credentials;
     quota_project : string option;
+    allow_http : bool;
   }
 
-  let make ?base_url ?timeout ?retry ?log ?user_agent ?quota_project auth =
+  let make ?base_url ?timeout ?retry ?log ?user_agent ?quota_project
+      ?(allow_http = false) auth =
     {
       runner =
         R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
           (Gcloud_runtime.runner_auth auth);
       credentials = Static auth;
       quota_project;
+      allow_http;
     }
 
-  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent c =
+  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent
+      ?(allow_http = false) c =
     {
       runner =
         R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
           (Openapi_runtime.Headers []);
       credentials = Provider c;
       quota_project = None;
+      allow_http;
     }
 
-  let default ?base_url ?timeout ?retry ?log ?user_agent ?scopes ?quota_project
-      ?signer_of_pem () =
+  let default ?base_url ?timeout ?retry ?log ?user_agent ?allow_http ?scopes
+      ?quota_project ?signer_of_pem () =
     Lwt.bind
       (Auth.default (http ?log ?user_agent ()) ?scopes ?quota_project
          ?signer_of_pem ())
       (function
         | Ok c ->
             Lwt.return
-              (of_credentials ?base_url ?timeout ?retry ?log ?user_agent c)
+              (of_credentials ?base_url ?timeout ?retry ?log ?user_agent
+                 ?allow_http c)
         | Error e -> Lwt.fail (Gcloud_runtime.Error (Gcloud_runtime.Auth e)))
 
   let credentials c =
     match c.credentials with Provider p -> Some p | Static _ -> None
 end
 
+(* No credentials over plain http to another machine, unless allowed. *)
+let check_http (client : Client.t) op =
+  match client.credentials with
+  | Static Gcloud_runtime.Anonymous -> ()
+  | Static _ | Provider _ ->
+      Gcloud_runtime.check_plain_http ~what:"Gcloud_lwt"
+        ~allow:client.allow_http
+        ?base_url:(R.Client.config client.runner).base_url op
+
 let run ?timeout ?retry ?idempotent (client : Client.t) op =
   let send op = R.Client.run ?timeout ?retry ?idempotent client.runner op in
-  match client.credentials with
-  | Static auth ->
-      let op = Gcloud_runtime.authorize auth op in
-      let op =
-        match client.quota_project with
-        | Some p ->
-            Gcloud_runtime.with_headers [ ("x-goog-user-project", p) ] op
-        | None -> op
-      in
-      Lwt.catch
-        (fun () -> send op)
-        (function
-          | Openapi_runtime.Error e ->
-              Lwt.fail (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e))
-          | e -> Lwt.fail e)
-  | Provider c ->
-      Lwt.bind
-        (Auth.authorize c (fun headers ->
-             result (send (Gcloud_runtime.with_headers headers op))))
-        (function
-          | Ok v -> Lwt.return v | Error e -> Lwt.fail (Gcloud_runtime.Error e))
+  match check_http client op with
+  | exception e -> Lwt.fail e
+  | () -> (
+      match client.credentials with
+      | Static auth ->
+          let op = Gcloud_runtime.authorize auth op in
+          let op =
+            match client.quota_project with
+            | Some p ->
+                Gcloud_runtime.with_headers [ ("x-goog-user-project", p) ] op
+            | None -> op
+          in
+          Lwt.catch
+            (fun () -> send op)
+            (function
+              | Openapi_runtime.Error e ->
+                  Lwt.fail
+                    (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e))
+              | e -> Lwt.fail e)
+      | Provider c ->
+          Lwt.bind
+            (Auth.authorize c (fun headers ->
+                 result (send (Gcloud_runtime.with_headers headers op))))
+            (function
+              | Ok v -> Lwt.return v
+              | Error e -> Lwt.fail (Gcloud_runtime.Error e)))
 
 module H = Gcloud_runtime.Helpers (struct
   type 'a io = 'a Lwt.t
@@ -145,22 +165,26 @@ let runner_errors f =
 
 (* [send op] with the client's credentials, as [run] sends requests. *)
 let authorised (client : Client.t) send op =
-  match client.credentials with
-  | Static auth ->
-      let op = Gcloud_runtime.authorize auth op in
-      let op =
-        match client.quota_project with
-        | Some p ->
-            Gcloud_runtime.with_headers [ ("x-goog-user-project", p) ] op
-        | None -> op
-      in
-      runner_errors (fun () -> send op)
-  | Provider c ->
-      Lwt.bind
-        (Auth.authorize c (fun headers ->
-             result (send (Gcloud_runtime.with_headers headers op))))
-        (function
-          | Ok v -> Lwt.return v | Error e -> Lwt.fail (Gcloud_runtime.Error e))
+  match check_http client op with
+  | exception e -> Lwt.fail e
+  | () -> (
+      match client.credentials with
+      | Static auth ->
+          let op = Gcloud_runtime.authorize auth op in
+          let op =
+            match client.quota_project with
+            | Some p ->
+                Gcloud_runtime.with_headers [ ("x-goog-user-project", p) ] op
+            | None -> op
+          in
+          runner_errors (fun () -> send op)
+      | Provider c ->
+          Lwt.bind
+            (Auth.authorize c (fun headers ->
+                 result (send (Gcloud_runtime.with_headers headers op))))
+            (function
+              | Ok v -> Lwt.return v
+              | Error e -> Lwt.fail (Gcloud_runtime.Error e)))
 
 let lowercase = List.map (fun (k, v) -> (String.lowercase_ascii k, v))
 
@@ -203,17 +227,26 @@ module Media = struct
                          ~headers:r.headers ~status:r.status r.body)))
             else Lwt.return r)
       in
-      match client.credentials with
-      | _ when not credentials -> runner_errors (fun () -> send op)
-      | Static _ ->
-          let op =
-            match client.quota_project with
-            | Some p ->
-                Gcloud_runtime.with_headers [ ("x-goog-user-project", p) ] op
-            | None -> op
-          in
-          runner_errors (fun () -> send op)
-      | Provider _ -> authorised client send op
+      match
+        if credentials then
+          Gcloud_runtime.check_plain_http ~what:"Gcloud_lwt"
+            ~allow:client.allow_http op
+      with
+      | exception e -> Lwt.fail e
+      | () -> (
+          match client.credentials with
+          | _ when not credentials -> runner_errors (fun () -> send op)
+          | Static _ ->
+              let op =
+                match client.quota_project with
+                | Some p ->
+                    Gcloud_runtime.with_headers
+                      [ ("x-goog-user-project", p) ]
+                      op
+                | None -> op
+              in
+              runner_errors (fun () -> send op)
+          | Provider _ -> authorised client send op)
 
     let with_body ?timeout (client : Client.t) op f =
       Lwt.bind

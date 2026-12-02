@@ -1,0 +1,59 @@
+; Gcloud_secretmanager against an in-memory Secret Manager behind Fake_api
+; (test/io), with Lwt, Eio and Async: the same scenarios, the same output.
+
+(library
+ (name sm_scenarios)
+ (modules fake_secretmanager scenarios)
+ (libraries
+  fake_api
+  gcloud.runtime
+  gcloud.media
+  gcloud-services.secretmanager
+  gcloud-api.secretmanager.v1
+  jsont
+  jsont.bytesrw
+  ptime))
+
+(test
+ (name test_sm_lwt)
+ (modules test_sm_lwt)
+ (package gcloud-services-lwt)
+ (libraries
+  sm_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-lwt
+  gcloud-services-lwt.secretmanager
+  gcloud-api.secretmanager.v1
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(test
+ (name test_sm_eio)
+ (modules test_sm_eio)
+ (package gcloud-services-eio)
+ (libraries
+  sm_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-eio
+  gcloud-services-eio.secretmanager
+  gcloud-api.secretmanager.v1
+  eio
+  eio_main))
+
+(test
+ (name test_sm_async)
+ (modules test_sm_async)
+ (package gcloud-services-async)
+ (libraries
+  sm_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-async
+  gcloud-services-async.secretmanager
+  gcloud-api.secretmanager.v1
+  async_kernel
+  async_unix
+  core))

@@ -1,0 +1,12 @@
+; Secret Manager over the generated API, written once over a runner
+; (Gcloud_secretmanager.Make); instances in lwt/, eio/, async/.
+
+(library
+ (name gcloud_secretmanager)
+ (public_name gcloud-services.secretmanager)
+ (libraries
+  gcloud.runtime
+  gcloud.media
+  gcloud-api.secretmanager.v1
+  openapi-runtime
+  ptime))

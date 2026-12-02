@@ -342,6 +342,14 @@ that branch's additions to a branch of `openapi-gen` and depend on that instead;
 are functors over an `API` module (base URL, User-Agent, log names), which replaces what
 `Gcloud_runtime` works around today.
 
+Done (2026-12-02, `dev/notes/port.md`): `vendor/openapi-gen` is a worktree of `openapi-gen`
+on a branch `gcloud-support` (based on its `main` at `28d2fc7`, dates included) that carries
+one commit per addition Google needs (operations' own base URLs, reserved expansion, enum value
+docs, responses written by a front end, zero-default members, a module header, 64-bit and
+base64 codecs, the library mode's shared schemas as a library function). The runners are
+`Openapi_*.Make (Gcloud_runtime.Api)`; `Gcloud_runtime` builds on `Openapi_runtime`'s errors,
+credentials and retry rules. To do: get the branch upstream, then pin a release.
+
 Earlier recommendation: (c). Google is the "second API that needs the runners" the note was waiting for,
 and its needs (credential providers, nested groups, new primitives, streamed uploads) should be
 known before the shared packages are cut.
@@ -433,6 +441,10 @@ Decided (2026-12-02): `ptime`.
   `openapi-runtime`, since `openapi-gen`'s default profile may map `date-time` to `Ptime.t` too
   (leaning, not decided).
 - A malformed value fails decoding. Re-encoding gives the same instant, not the same bytes.
+
+Done (2026-12-02, `dev/notes/port.md`): `openapi-runtime`'s `date_time` and `date` (its default
+profile maps `date-time` and `date` to them), and `Gcloud_runtime.duration` and `field_mask`;
+these members are `option`s (no zero value), `updateMask` a `string list`.
 
 The questions as first asked:
 

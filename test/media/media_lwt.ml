@@ -7,8 +7,8 @@ module S = Scenarios.Make (struct
   type 'a io = 'a Lwt.t
   type client = Gcloud_lwt.Client.t
 
-  let client ?(auth = Gcloud_runtime.Anonymous) ?base_url () =
-    Gcloud_lwt.Client.make ?base_url ~timeout:10. ~retry auth
+  let client ?(auth = Gcloud_runtime.Anonymous) ?base_url ?log () =
+    Gcloud_lwt.Client.make ?base_url ?log ~timeout:10. ~retry auth
 
   let return = Lwt.return
   let bind = Lwt.bind

@@ -9,8 +9,8 @@ module S = Scenarios.Make (struct
   type 'a io = 'a Deferred.t
   type client = Gcloud_async.Client.t
 
-  let client ?(auth = Gcloud_runtime.Anonymous) ?base_url () =
-    Gcloud_async.Client.make ?base_url ~timeout:10. ~retry auth
+  let client ?(auth = Gcloud_runtime.Anonymous) ?base_url ?log () =
+    Gcloud_async.Client.make ?base_url ?log ~timeout:10. ~retry auth
 
   let return = Deferred.return
   let bind x f = Deferred.bind x ~f

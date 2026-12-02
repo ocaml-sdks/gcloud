@@ -18,8 +18,9 @@ let () =
             type 'a io = 'a
             type client = Gcloud_eio.Client.t
 
-            let client ?(auth = Gcloud_runtime.Anonymous) ?base_url () =
-              Gcloud_eio.Client.make ?base_url ~timeout:10. ~retry auth conn
+            let client ?(auth = Gcloud_runtime.Anonymous) ?base_url ?log () =
+              Gcloud_eio.Client.make ?base_url ?log ~timeout:10. ~retry auth
+                conn
 
             let return x = x
             let bind x f = f x

@@ -5,7 +5,13 @@ module type RUNNER = sig
   type 'a io
   type client
 
-  val client : ?auth:Gcloud_runtime.auth -> ?base_url:string -> unit -> client
+  val client :
+    ?auth:Gcloud_runtime.auth ->
+    ?base_url:string ->
+    ?log:(Openapi_runtime.Log.event -> unit) ->
+    unit ->
+    client
+
   val return : 'a -> 'a io
   val bind : 'a io -> ('a -> 'b io) -> 'b io
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
@@ -468,6 +474,23 @@ module Make (R : RUNNER) = struct
           same "bytes 1000-" got (String.sub d 1000 (String.length d - 1000));
           return ())
     in
+    section "download, a range past the end";
+    let* () =
+      collect ~range:(1000L, Some 999_999L) "obj2" (fun _ got ->
+          same "bytes 1000-999999" got
+            (String.sub d 1000 (String.length d - 1000));
+          return ())
+    in
+    show server;
+    section "download, gzip served as stored and cut";
+    Fake_gcs.inject server (Fake_gcs.Gzip_as_stored { good_hash = true });
+    Fake_gcs.inject server (Fake_gcs.Truncate 50_000);
+    let* () =
+      attempt "cut at 50,000 bytes" (fun () ->
+          collect "obj2" (fun _ got ->
+              same "whole" got d;
+              return ()))
+    in
     show server;
     section "download, empty and missing objects";
     Fake_gcs.put_object server ~bucket ~name:"empty" "";
@@ -483,8 +506,35 @@ module Make (R : RUNNER) = struct
     show server;
     return ()
 
+  (* Session URIs authorise the upload: in logs, pending upstream's
+     Log.redact (review-gen 8). *)
+  let session_logs server =
+    section "session URIs in logs (pending upstream's Log.redact)";
+    let events = ref [] in
+    let c =
+      R.client ~base_url:(Fake_gcs.base_url server)
+        ~log:(fun e ->
+          events := Format.asprintf "%a" Openapi_runtime.Log.pp e :: !events)
+        ()
+    in
+    let* _ =
+      M.upload ~protocol:`Resumable c (insert ~name:"logged" ()) (String "abc")
+    in
+    let has s =
+      let sub = "upload_id=" and n = 10 in
+      let rec go i =
+        i + n <= String.length s && (String.sub s i n = sub || go (i + 1))
+      in
+      go 0
+    in
+    pr "  %d events, upload_id in %d" (List.length !events)
+      (List.length (List.filter has !events));
+    Fake_gcs.clear server;
+    return ()
+
   let main server =
     let c = R.client ~base_url:(Fake_gcs.base_url server) () in
+    let* () = session_logs server in
     let* () = upload_tests server c in
     let* () = credential_tests server in
     download_tests server c

@@ -58,6 +58,9 @@ POST ~idempotent:true, 503 once: ok, attempts 2
 503 with Retry-After 0.5 and RetryInfo 0.1s: ok, attempts 2, waited at least 0.5s: true
 429 with RetryInfo 120s (beyond max_retry_after): error: HTTP 429 RESOURCE_EXHAUSTED: slow down (attempts 1)
 503 with Retry-After as an HTTP date (2 s ahead): ok, attempts 2, waited at least 1s: true
+403 PERMISSION_DENIED with Retry-After: error: HTTP 403 PERMISSION_DENIED: Permission denied (attempts 1)
+403 PERMISSION_DENIED, POST ~idempotent:true: error: HTTP 403 PERMISSION_DENIED: Permission denied (attempts 1)
+403 rateLimitExceeded, POST: ok, attempts 2, waited at least 0s: true
 == operations (run services.delete: a Service)
   started: projects/p/locations/l/operations/op1, done false
 wait: projects/p/locations/l/services/s (uid u1)

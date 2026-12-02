@@ -341,10 +341,12 @@ module Make (R : RUNNER) = struct
         {|{"error":{"code":429,"message":"slow down","status":"RESOURCE_EXHAUSTED","details":[{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"%s"}]}}|}
         d
     in
-    let timed what ?headers status body ~at_least =
+    let timed what ?headers
+        ?(run = fun () -> R.bind (R.run client get) (fun _ -> R.return ()))
+        status body ~at_least =
       fail_first ?headers status body;
       let t0 = Unix.gettimeofday () in
-      let* r = result (fun () -> R.run client get) in
+      let* r = result (fun () -> R.bind (run ()) (fun _ -> R.return ())) in
       let dt = Unix.gettimeofday () -. t0 in
       (match r with
       | Ok _ ->
@@ -387,9 +389,32 @@ module Make (R : RUNNER) = struct
         |].(tm.tm_mon)
         (tm.tm_year + 1900) tm.tm_hour tm.tm_min tm.tm_sec
     in
-    timed "503 with Retry-After as an HTTP date (2 s ahead)"
-      ~headers:[ ("Retry-After", http_date (Unix.gettimeofday () +. 2.)) ]
-      503 unavailable ~at_least:1.
+    let* () =
+      timed "503 with Retry-After as an HTTP date (2 s ahead)"
+        ~headers:[ ("Retry-After", http_date (Unix.gettimeofday () +. 2.)) ]
+        503 unavailable ~at_least:1.
+    in
+    (* A 403 is not retried, even with upstream's rate limit signs, but
+       for Google's rate limit reasons (the older form). *)
+    let denied =
+      {|{"error":{"code":403,"message":"Permission denied","status":"PERMISSION_DENIED"}}|}
+    in
+    let* () =
+      timed "403 PERMISSION_DENIED with Retry-After"
+        ~headers:[ ("Retry-After", "0") ]
+        403 denied ~at_least:0.
+    in
+    let* () =
+      timed "403 PERMISSION_DENIED, POST ~idempotent:true"
+        ~run:(fun () ->
+          R.bind (R.run ~idempotent:true client publish) (fun _ -> R.return ()))
+        403 denied ~at_least:0.
+    in
+    timed "403 rateLimitExceeded, POST"
+      ~run:(fun () -> R.bind (R.run client publish) (fun _ -> R.return ()))
+      403
+      {|{"error":{"code":403,"message":"Rate Limit Exceeded","errors":[{"domain":"usageLimits","reason":"rateLimitExceeded","message":"Rate Limit Exceeded"}]}}|}
+      ~at_least:0.
 
   (* Operations *)
 

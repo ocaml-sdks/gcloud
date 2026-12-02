@@ -304,10 +304,23 @@ val classify :
   Retry.verdict
 (** Which failed responses are retried ({!Openapi_runtime.Retry.val-classify}):
     rate limits (429) whatever the method; 408 and 5xx only for idempotent
-    requests; not 409, which Google uses for conflicts. The delay is
+    requests; not 409, which Google uses for conflicts. A 403 is a
+    permission error, never retried (whatever its [Retry-After] or rate
+    limit headers), unless {!rate_limited_403}: then a rate limit. The
+    delay is
     [Retry-After], else what a [RetryInfo] detail of the error asks (up to
     the policy's [max_retry_after], 60 s by default; beyond, no retry),
     else exponential backoff with jitter. *)
+
+val rate_limit_reasons : string list
+(** [rateLimitExceeded], [userRateLimitExceeded] (google-api-python-client
+    retries a 403 for these; Drive's and BigQuery's docs say to retry with
+    backoff), [apiLimitExceeded] (BigQuery's docs). Not [quotaExceeded],
+    [dailyLimitExceeded]: quotas that do not come back in seconds. *)
+
+val rate_limited_403 : api_error -> bool
+(** A 403 with an item of the older [errors] list whose [reason] is one of
+    {!rate_limit_reasons}: a rate limit. *)
 
 val retry_rules : Retry.rules
 (** {!classify}; idempotent requests are those whose method is ([GET],

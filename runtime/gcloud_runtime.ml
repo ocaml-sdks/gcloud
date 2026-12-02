@@ -679,15 +679,42 @@ let of_status j =
 
 (* Retries: Openapi_runtime's classification (409 is a conflict, not
    retried), with the delay of a RetryInfo detail when there is no
-   Retry-After. *)
+   Retry-After; a 403 is Google's PERMISSION_DENIED, whatever its headers
+   or message, but for the rate limits of the older form. *)
 
 let retry_info_delay body =
   match decode_json api_error_jsont body with
   | Ok e -> Details.retry_delay e
   | Error _ -> None
 
+(* The reasons google-api-python-client retries a 403 for (http.py,
+   _should_retry_response), as Drive's and BigQuery's error docs say to,
+   and BigQuery's apiLimitExceeded ("Retry failed requests with truncated
+   exponential backoff"); not quotaExceeded or dailyLimitExceeded, which
+   last (dev/notes/review.md). *)
+let rate_limit_reasons =
+  [ "rateLimitExceeded"; "userRateLimitExceeded"; "apiLimitExceeded" ]
+
+let rate_limited_403 (e : api_error) =
+  e.code = 403
+  && List.exists
+       (fun (i : error_item) ->
+         match i.reason with
+         | Some r -> List.mem r rate_limit_reasons
+         | None -> false)
+       e.errors
+
 let classify ~now ~status ~headers body : Retry.verdict =
-  match Retry.classify ~now ~status ~headers body with
+  let verdict =
+    if status <> 403 then Retry.classify ~now ~status ~headers body
+    else
+      match decode_json api_error_jsont body with
+      | Ok e when rate_limited_403 { e with code = 403 } ->
+          (* As a 429: Retry-After if any, else backoff. *)
+          Retry.classify ~now ~status:429 ~headers body
+      | _ -> Fail
+  in
+  match verdict with
   | Retry ({ delay = None; _ } as r) ->
       Retry { r with delay = retry_info_delay body }
   | Rate_limit ({ delay = None; _ } as r) ->

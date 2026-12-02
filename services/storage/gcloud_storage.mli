@@ -102,7 +102,7 @@ type bucket = {
   raw : Gcloud_storage_v1.Bucket.t;  (** Everything the response has. *)
 }
 (** A bucket, as the API describes it. Members the API always sends are
-    plain values ([""], [0], {!Ptime.epoch} if a response lacked them). *)
+    plain values ([""], [0], [Ptime.epoch] if a response lacked them). *)
 
 val bucket_of_raw : Gcloud_storage_v1.Bucket.t -> bucket
 
@@ -206,10 +206,30 @@ end
 
 (** {1 The operations} *)
 
-(** What the operations need from a runner: its [run], its media
-    protocols, and the project to bill and create buckets in by default. *)
+(** What the operations need from a runner: {!Gcloud_runtime.RUNNER} (the
+    runners' [Runner]: [Gcloud_lwt.Runner], ...), its media protocols
+    (their [Media]), and the project to create buckets in by default. *)
 module type RUNNER = sig
-  include Gcloud_runtime.RUNNER
+  type 'a io
+  type client
+
+  val return : 'a -> 'a io
+  val bind : 'a io -> ('a -> 'b io) -> 'b io
+  val fail : exn -> 'a io
+  val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
+
+  val run :
+    ?timeout:float ->
+    ?retry:Openapi_runtime.Retry.t ->
+    ?idempotent:bool ->
+    client ->
+    'a Gcloud_runtime.op ->
+    'a io
+  (** Fails with [Gcloud_runtime.Error]. *)
+
+  val sleep : client -> float -> unit io
+  val now : client -> float
+
   module Media : Gcloud_media.S with type 'a io = 'a io and type client = client
 
   val default_project : client -> string option io
@@ -262,13 +282,13 @@ module type S = sig
       string ->
       bucket io
     (** [create client name]: a new bucket in [project] (default: the
-        client's, {!RUNNER.default_project}; [Invalid_argument] if there is
+        client's, {!Gcloud_storage.RUNNER.default_project}; [Invalid_argument] if there is
         none), in [location] (default [US]), with the default
         [storage_class] (default [STANDARD]) of its objects.
         [uniform_access]: IAM only, no ACLs (default: the project's
         organisation policy, usually [true]). [soft_delete_retention]: how
         long deleted objects are kept, restorable (zero: not kept;
-        default: Storage's, 7 days). Fails with 409 ({!is_conflict}) if the
+        default: Storage's, 7 days). Fails with 409 ({!Gcloud_storage.is_conflict}) if the
         name is taken, by anyone. Retried (Google's rules count it
         idempotent): a 409 after a retry can be this call's own success. *)
 
@@ -350,7 +370,7 @@ module type S = sig
         - Preconditions: the write happens only if the live version's
           generation is [if_generation_match] ([0L]: only if there is no
           live version, i.e. create only), and so on; else 412
-          ({!is_precondition_failed}).
+          ({!Gcloud_storage.is_precondition_failed}).
         - Data of known length up to [resumable_threshold] bytes (default
           8 MiB) is sent in one request, held in memory; longer data or a
           stream of unknown length is sent in a resumable session, in
@@ -590,7 +610,7 @@ module type S = sig
       entry stream
     (** The objects of [bucket] whose name starts with [prefix], in name
         order. With [delimiter] (usually ["/"]), the names with it after
-        [prefix] are grouped as {!Prefix} entries (in name order with the
+        [prefix] are grouped as {!Gcloud_storage.Prefix} entries (in name order with the
         objects), as directories. [versions]: every version of each object,
         noncurrent ones included (in generation order). [start_offset]
         (inclusive) and [end_offset] (exclusive) bound the names;
@@ -672,7 +692,7 @@ module type S = sig
       session ->
       (int64 -> data io) ->
       obj io
-    (** [resume client session from]: {!status}, then, unless done,
+    (** [resume client session from]: {!val-status}, then, unless done,
         {!send} of [from n], the data from offset [n], the bytes the server
         has. *)
 
@@ -722,7 +742,7 @@ module type S = sig
     ?name:string ->
     unit ->
     string io
-  (** A V4 signed URL ({!Signed_url.prepare}), valid [expires] seconds
+  (** A V4 signed URL ({!Gcloud_storage.Signed_url.prepare}), valid [expires] seconds
       (default 900, at most 7 days) from [now] (default: the client's
       clock): whoever has it can make that request without credentials. *)
 end

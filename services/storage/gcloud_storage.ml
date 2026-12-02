@@ -491,7 +491,25 @@ end
 (* The operations *)
 
 module type RUNNER = sig
-  include G.RUNNER
+  type 'a io
+  type client
+
+  val return : 'a -> 'a io
+  val bind : 'a io -> ('a -> 'b io) -> 'b io
+  val fail : exn -> 'a io
+  val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
+
+  val run :
+    ?timeout:float ->
+    ?retry:Openapi_runtime.Retry.t ->
+    ?idempotent:bool ->
+    client ->
+    'a G.op ->
+    'a io
+
+  val sleep : client -> float -> unit io
+  val now : client -> float
+
   module Media : Gcloud_media.S with type 'a io = 'a io and type client = client
 
   val default_project : client -> string option io

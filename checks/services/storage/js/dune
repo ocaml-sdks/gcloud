@@ -1,0 +1,32 @@
+; The storage layer under js_of_ocaml, live with credentials (node
+; checks/services/storage/js/storage_js.bc.js, GCLOUD_CHECK_PROJECT set):
+; Gcloud_storage_lwt with openapi-lwt-js's fetch. Optional: skipped where
+; js_of_ocaml's libraries are not installed.
+
+(executable
+ (name storage_js)
+ (modules storage_js)
+ (modes js)
+ (optional)
+ (libraries
+  gcloud-services-lwt.storage
+  gcloud-services.storage
+  gcloud-lwt
+  gcloud-api.storage.v1
+  gcloud.media
+  gcloud.runtime
+  openapi-lwt-js
+  ptime
+  lwt))
+
+; Offline: V4 signing's canonical requests and strings to sign (SHA-256 on
+; js_of_ocaml's 32-bit ints) against the conformance vectors (node
+; signing_js.bc.js test/services/storage/v4_signatures.json). No key: the
+; signatures need mirage-crypto, natively (test/services/storage).
+
+(executable
+ (name signing_js)
+ (modules signing_js)
+ (modes js)
+ (optional)
+ (libraries gcloud-services.storage jsont jsont.bytesrw ptime))

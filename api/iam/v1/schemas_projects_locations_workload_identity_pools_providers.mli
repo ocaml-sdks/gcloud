@@ -187,7 +187,7 @@ module Workload_identity_pool_provider : sig
         (** Optional. Whether the provider is disabled. You cannot use a disabled provider to exchange tokens. However, existing tokens still grant access. *)
     display_name : string option;
         (** Optional. A display name for the provider. Cannot exceed 32 characters. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. Time after which the workload identity pool provider will be permanently purged and cannot be recovered. *)
     name : string option;  (** Identifier. The resource name of the provider. *)
     oidc : Oidc.t option;  (** An OpenId Connect 1.0 identity provider. *)
@@ -208,7 +208,7 @@ module Workload_identity_pool_provider : sig
     ?description:string ->
     ?disabled:bool ->
     ?display_name:string ->
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?name:string ->
     ?oidc:Oidc.t ->
     ?saml:Saml.t ->

@@ -108,7 +108,8 @@ let patch ~name ?update_mask ?validate_only ~body () =
     ~query:
       (Stdlib.List.concat
          [
-           Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
+           Gcloud_runtime.Query.opt "updateMask"
+             Gcloud_runtime.field_mask_to_string update_mask;
            Gcloud_runtime.Query.opt "validateOnly" Stdlib.string_of_bool
              validate_only;
          ])

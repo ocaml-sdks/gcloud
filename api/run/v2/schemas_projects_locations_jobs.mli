@@ -60,10 +60,10 @@ module Execution_reference : sig
   type t = {
     completion_status : Execution_reference_completion_status.t;
         (** Status for the execution completion. *)
-    completion_time : string option;
+    completion_time : Ptime.t option;
         (** Creation timestamp of the execution. *)
-    create_time : string option;  (** Creation timestamp of the execution. *)
-    delete_time : string option;
+    create_time : Ptime.t option;  (** Creation timestamp of the execution. *)
+    delete_time : Ptime.t option;
         (** The deletion time of the execution. It is only populated as a response to a Delete request. *)
     name : string;  (** Name of the execution. *)
   }
@@ -73,9 +73,9 @@ module Execution_reference : sig
 
   val make :
     ?completion_status:Execution_reference_completion_status.t ->
-    ?completion_time:string ->
-    ?create_time:string ->
-    ?delete_time:string ->
+    ?completion_time:Ptime.t ->
+    ?create_time:Ptime.t ->
+    ?delete_time:Ptime.t ->
     ?name:string ->
     unit ->
     t
@@ -194,16 +194,16 @@ module Job : sig
         (** Arbitrary version identifier for the API client. *)
     conditions : Schemas_21b6faff.Condition.t list;
         (** Output only. The Conditions of all other associated sub-resources. They contain additional diagnostics information in case the Job does not reach its desired state. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
-    create_time : string option;  (** Output only. The creation time. *)
+    create_time : Ptime.t option;  (** Output only. The creation time. *)
     creator : string;
         (** Output only. Email address of the authenticated creator. *)
-    delete_time : string option;
+    delete_time : Ptime.t option;
         (** Output only. The deletion time. It is only populated as a response to a Delete request. *)
     etag : string;
         (** Optional. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. *)
     execution_count : int;
         (** Output only. Number of executions created for this job. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. For a deleted resource, the time after which it will be permamently deleted. *)
     functional_type : Job_functional_type.t;
         (** Optional. The functional type of the Job. *)
@@ -234,7 +234,7 @@ module Job : sig
         (** Output only. The Condition of this Job, containing its readiness status, and detailed error information in case it did not reach the desired state. *)
     uid : string;
         (** Output only. Server assigned unique identifier for the Execution. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. *)
-    update_time : string option;  (** Output only. The last-modified time. *)
+    update_time : Ptime.t option;  (** Output only. The last-modified time. *)
   }
 
   val jsont : t Jsont.t
@@ -246,12 +246,12 @@ module Job : sig
     ?client:string ->
     ?client_version:string ->
     ?conditions:Schemas_21b6faff.Condition.t list ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?creator:string ->
-    ?delete_time:string ->
+    ?delete_time:Ptime.t ->
     ?etag:string ->
     ?execution_count:int ->
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?functional_type:Job_functional_type.t ->
     ?generation:int64 ->
     ?labels:string Gcloud_runtime.String_map.t ->
@@ -267,7 +267,7 @@ module Job : sig
     ?template:Execution_template.t ->
     ?terminal_condition:Schemas_21b6faff.Condition.t ->
     ?uid:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -301,7 +301,7 @@ module Overrides : sig
         (** Optional. If true, the system will start the execution within the next 12 hours depending on available capacity. *)
     task_count : int;
         (** Optional. The desired number of tasks the execution should run. Will replace existing task_count value. *)
-    timeout : string option;
+    timeout : Ptime.Span.t option;
         (** Duration in seconds the task may be active before the system will actively try to mark it failed and kill associated containers. Will replace existing timeout_seconds value. *)
   }
 
@@ -312,7 +312,7 @@ module Overrides : sig
     ?container_overrides:Container_override.t list ->
     ?delay_execution:bool ->
     ?task_count:int ->
-    ?timeout:string ->
+    ?timeout:Ptime.Span.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

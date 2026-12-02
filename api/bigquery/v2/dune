@@ -3,6 +3,6 @@
 (library
  (name gcloud_bigquery_v2)
  (public_name gcloud-api.bigquery.v2)
- (libraries gcloud.runtime gcloud.media jsont)
+ (libraries gcloud.runtime gcloud.media jsont ptime)
  (flags
   (:standard -w -a)))

@@ -125,7 +125,8 @@ let patch ~name ?allow_missing ?force_new_revision ?update_mask ?validate_only
              allow_missing;
            Gcloud_runtime.Query.opt "forceNewRevision" Stdlib.string_of_bool
              force_new_revision;
-           Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
+           Gcloud_runtime.Query.opt "updateMask"
+             Gcloud_runtime.field_mask_to_string update_mask;
            Gcloud_runtime.Query.opt "validateOnly" Stdlib.string_of_bool
              validate_only;
          ])

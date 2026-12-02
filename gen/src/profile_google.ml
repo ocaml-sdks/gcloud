@@ -11,10 +11,13 @@ let str = Profile.str
 let code = Openapi_gen.Markdown_odoc.code_span
 let rt = "Gcloud_runtime"
 
-(* The types of string formats (PLAN 6.7). [google-datetime],
-   [google-duration], [google-fieldmask], [date-time] and [date] stay
-   strings for now: giving them a type is a case here. *)
+(* The types of string formats (PLAN 6.7). Timestamps, durations and
+   field masks have no zero value: their members stay options, even with
+   [x-zero-default] (proto3 messages, which have presence anyway). *)
 let formats ~typ ~format : Profile.scalar option =
+  let scalar ?zero ocaml codec to_text : Profile.scalar option =
+    Some { ocaml; codec = rt ^ "." ^ codec; to_text = rt ^ "." ^ to_text; zero }
+  in
   match (typ, format) with
   | "string", "int64" ->
       Some
@@ -25,21 +28,15 @@ let formats ~typ ~format : Profile.scalar option =
           zero = Some "0L";
         }
   | "string", "uint64" ->
-      Some
-        {
-          ocaml = "int64";
-          codec = rt ^ ".uint64_string";
-          to_text = rt ^ ".uint64_to_string";
-          zero = Some "0L";
-        }
-  | "string", "byte" ->
-      Some
-        {
-          ocaml = "string";
-          codec = rt ^ ".base64";
-          to_text = rt ^ ".base64_encode";
-          zero = Some "\"\"";
-        }
+      scalar ~zero:"0L" "int64" "uint64_string" "uint64_to_string"
+  | "string", "byte" -> scalar ~zero:"\"\"" "string" "base64" "base64_encode"
+  | "string", ("google-datetime" | "date-time") ->
+      scalar "Ptime.t" "date_time" "date_time_to_string"
+  | "string", "date" -> scalar "Ptime.date" "date" "date_to_string"
+  | "string", "google-duration" ->
+      scalar "Ptime.Span.t" "duration" "duration_to_string"
+  | "string", "google-fieldmask" ->
+      scalar "string list" "field_mask" "field_mask_to_string"
   | _ -> None
 
 (* Operations with a status enum (PLAN 3.2), polled at their selfLink

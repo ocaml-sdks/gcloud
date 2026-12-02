@@ -389,7 +389,7 @@ module Workforce_pool_provider : sig
            maps the [sub] claim of the incoming credential to the [subject] \
            attribute on a Google token: [{\"google.subject\": \
            \"assertion.sub\"}]"]
-    attribute_sync_interval : string option;
+    attribute_sync_interval : Ptime.Span.t option;
         (** Optional. An interval that determines how often user attributes are synced from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the Google Cloud session length policy is configured. When Google Cloud session length policy is configured and [attribute_sync_interval] is not configured, attributes are synced after a default interval of 30 minutes (1800s). *)
     description : string option;
         (** Optional. A description of the provider. Cannot exceed 256 characters. *)
@@ -399,7 +399,7 @@ module Workforce_pool_provider : sig
         (** Optional. Disables the workforce pool provider. You cannot use a disabled provider to exchange tokens. However, existing tokens still grant access. *)
     display_name : string option;
         (** Optional. A display name for the provider. Cannot exceed 32 characters. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. Time after which the workforce identity pool provider will be permanently purged and cannot be recovered. *)
     extended_attributes_oauth2_client :
       Workforce_pool_provider_extra_attributes_o_auth2_client.t option;
@@ -427,12 +427,12 @@ module Workforce_pool_provider : sig
   val make :
     ?attribute_condition:string ->
     ?attribute_mapping:string Gcloud_runtime.String_map.t ->
-    ?attribute_sync_interval:string ->
+    ?attribute_sync_interval:Ptime.Span.t ->
     ?description:string ->
     ?detailed_audit_logging:bool ->
     ?disabled:bool ->
     ?display_name:string ->
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?extended_attributes_oauth2_client:
       Workforce_pool_provider_extra_attributes_o_auth2_client.t ->
     ?extra_attributes_oauth2_client:

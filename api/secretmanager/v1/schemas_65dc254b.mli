@@ -401,9 +401,9 @@ module Rotation : sig
   type t = {
     managed_rotation_status : Managed_rotation_status.t option;
         (** Output only. The current status of the managed rotation. This field is only applicable to Typed Secrets. This field is set by the service and cannot be set by the user. *)
-    next_rotation_time : string option;
+    next_rotation_time : Ptime.t option;
         (** Optional. Timestamp in UTC at which the Secret is scheduled to rotate. Cannot be set to less than 300s (5 min) in the future and at most 3153600000s (100 years). next_rotation_time MUST be set if rotation_period is set. *)
-    rotation_period : string option;
+    rotation_period : Ptime.Span.t option;
         (** Input only. The Duration between rotation notifications. Must be in seconds and at least 3600s (1h) and at most 3153600000s (100 years). If rotation_period is set, next_rotation_time must be set. next_rotation_time will be advanced by this period when the service automatically sends rotation notifications. *)
   }
 
@@ -412,8 +412,8 @@ module Rotation : sig
 
   val make :
     ?managed_rotation_status:Managed_rotation_status.t ->
-    ?next_rotation_time:string ->
-    ?rotation_period:string ->
+    ?next_rotation_time:Ptime.t ->
+    ?rotation_period:Ptime.Span.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -471,12 +471,12 @@ module Secret : sig
   type t = {
     annotations : string Gcloud_runtime.String_map.t;
         (** Optional. Custom metadata about the secret. Annotations are distinct from various forms of labels. Annotations exist to allow client tools to store their own state information without requiring a database. Annotation keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, begin and end with an alphanumeric character (\[a-z0-9A-Z\]), and may have dashes (-), underscores (_), dots (.), and alphanumerics in between these symbols. The total size of annotation keys and values must be less than 16KiB. *)
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. The time at which the Secret was created. *)
     customer_managed_encryption : Customer_managed_encryption.t option;
         (** Optional. The customer-managed encryption configuration of the regionalized secrets. If no configuration is provided, Google-managed default encryption is used. Updates to the Secret encryption configuration only apply to SecretVersions added afterwards. They do not apply retroactively to existing SecretVersions. *)
     etag : string;  (** Optional. Etag of the currently stored Secret. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Optional. Timestamp in UTC when the Secret is scheduled to expire. This is always provided on output, regardless of what was sent on input. *)
     labels : string Gcloud_runtime.String_map.t;
         (** The labels assigned to this Secret. Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [\\p{Ll}\\p{Lo}{0,62}] Label values must be between 0 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [[\\p{Ll}\\p{Lo}\\p{N}_-]{0,63}] No more than 64 labels can be assigned to a given resource. *)
@@ -499,10 +499,10 @@ module Secret : sig
            evaluation for the resource."]
     topics : Topic.t list;
         (** Optional. A list of up to 10 Pub/Sub topics to which messages are published when control plane operations are called on the secret or its versions. *)
-    ttl : string option;  (** Input only. The TTL for the Secret. *)
+    ttl : Ptime.Span.t option;  (** Input only. The TTL for the Secret. *)
     version_aliases : int64 Gcloud_runtime.String_map.t;
         (** Optional. Mapping from version alias to version name. A version alias is a string with a maximum length of 63 characters and can contain uppercase and lowercase letters, numerals, and the hyphen ([-]) and underscore ('_') characters. An alias string must start with a letter and cannot be the string 'latest' or 'NEW'. No more than 50 aliases can be assigned to a given secret. Version-Alias pairs will be viewable via GetSecret and modifiable via UpdateSecret. Access by alias is only be supported on GetSecretVersion and AccessSecretVersion. *)
-    version_destroy_ttl : string option;
+    version_destroy_ttl : Ptime.Span.t option;
         (** Optional. Secret Version TTL after destruction request This is a part of the Delayed secret version destroy feature. For secret with TTL>0, version destruction doesn't happen immediately on calling destroy instead the version goes to a disabled state and destruction happens after the TTL expires. *)
   }
 
@@ -511,10 +511,10 @@ module Secret : sig
 
   val make :
     ?annotations:string Gcloud_runtime.String_map.t ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?customer_managed_encryption:Customer_managed_encryption.t ->
     ?etag:string ->
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?labels:string Gcloud_runtime.String_map.t ->
     ?name:string ->
     ?policy_member:Resource_policy_member.t ->
@@ -523,9 +523,9 @@ module Secret : sig
     ?secret_type:Secret_secret_type.t ->
     ?tags:string Gcloud_runtime.String_map.t ->
     ?topics:Topic.t list ->
-    ?ttl:string ->
+    ?ttl:Ptime.Span.t ->
     ?version_aliases:int64 Gcloud_runtime.String_map.t ->
-    ?version_destroy_ttl:string ->
+    ?version_destroy_ttl:Ptime.Span.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -632,7 +632,7 @@ module Set_iam_policy_request : sig
   type t = {
     policy : Policy.t option;
         (** REQUIRED: The complete policy to be applied to the [resource]. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. *)
-    update_mask : string option;
+    update_mask : string list option;
         [@ocaml.doc
           "OPTIONAL: A FieldMask specifying which fields of the policy to \
            modify. Only the fields in the mask will be modified. If no mask is \
@@ -643,7 +643,7 @@ module Set_iam_policy_request : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?policy:Policy.t -> ?update_mask:string -> unit -> t
+  val make : ?policy:Policy.t -> ?update_mask:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

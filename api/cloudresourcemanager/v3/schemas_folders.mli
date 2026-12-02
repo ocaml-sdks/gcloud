@@ -30,9 +30,9 @@ module Folder : sig
   type t = {
     configured_capabilities : string list option;
         (** Output only. Optional capabilities configured for this folder (via UpdateCapability API). Example: [folders/123/capabilities/app-management]. *)
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. Timestamp when the folder was created. *)
-    delete_time : string option;
+    delete_time : Ptime.t option;
         (** Output only. Timestamp when the folder was requested to be deleted. *)
     display_name : string;
         (** The folder's display name. A folder's display name must be unique amongst its siblings. For example, no two folders with the same parent can share the same display name. The display name must start and end with a letter or digit, may contain letters, digits, spaces, hyphens and underscores and can be no longer than 30 characters. This is captured by the regular expression: [[\\p{L}\\p{N}]([\\p{L}\\p{N}_- ]{0,28}[\\p{L}\\p{N}])?]. *)
@@ -54,7 +54,7 @@ module Folder : sig
            this folder. Each item in the map must be expressed as \" : \". For \
            example: \"123/environment\" : \"production\", \"123/costCenter\" : \
            \"marketing\" Note: Currently this field is in Preview."]
-    update_time : string option;
+    update_time : Ptime.t option;
         (** Output only. Timestamp when the folder was last modified. *)
   }
 
@@ -63,8 +63,8 @@ module Folder : sig
 
   val make :
     ?configured_capabilities:string list ->
-    ?create_time:string ->
-    ?delete_time:string ->
+    ?create_time:Ptime.t ->
+    ?delete_time:Ptime.t ->
     ?display_name:string ->
     ?etag:string ->
     ?management_project:string ->
@@ -72,7 +72,7 @@ module Folder : sig
     ?parent:string ->
     ?state:Folder_state.t ->
     ?tags:string Gcloud_runtime.String_map.t ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -12,8 +12,8 @@ module Hmac_key_metadata = struct
     self_link : string option;
     service_account_email : string option;
     state : string option;
-    time_created : string option;
-    updated : string option;
+    time_created : Ptime.t option;
+    updated : Ptime.t option;
   }
 
   let jsont =
@@ -66,10 +66,12 @@ module Hmac_key_metadata = struct
     |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "timeCreated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timeCreated"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time_created)
-    |> Jsont.Object.mem "updated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

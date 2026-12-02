@@ -38,7 +38,7 @@ end
 
 module Snapshot = struct
   type t = {
-    expire_time : string option;
+    expire_time : Ptime.t option;
     labels : string Gcloud_runtime.String_map.t;
     name : string;
     topic : string;
@@ -47,7 +47,8 @@ module Snapshot = struct
   let jsont =
     Jsont.Object.map ~kind:"Snapshot" (fun expire_time labels name topic ->
         { expire_time; labels; name; topic })
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expireTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "labels"
@@ -96,7 +97,7 @@ module List_snapshots_response = struct
 end
 
 module Update_snapshot_request = struct
-  type t = { snapshot : Snapshot.t option; update_mask : string option }
+  type t = { snapshot : Snapshot.t option; update_mask : string list option }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_snapshot_request"
@@ -104,7 +105,8 @@ module Update_snapshot_request = struct
     |> Jsont.Object.mem "snapshot" (Jsont.option Snapshot.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.snapshot)
-    |> Jsont.Object.mem "updateMask" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateMask"
+         (Gcloud_runtime.optional Gcloud_runtime.field_mask)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_mask)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

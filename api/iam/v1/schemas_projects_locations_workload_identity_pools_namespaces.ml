@@ -40,7 +40,7 @@ module Workload_identity_pool_namespace = struct
   type t = {
     description : string option;
     disabled : bool option;
-    expire_time : string option;
+    expire_time : Ptime.t option;
     name : string option;
     owner_service : Owner_service.t option;
     state : Workload_identity_pool_namespace_state.t option;
@@ -56,7 +56,8 @@ module Workload_identity_pool_namespace = struct
     |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expireTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

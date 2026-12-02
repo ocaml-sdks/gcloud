@@ -31,7 +31,7 @@ module Tag_key : sig
   type t = {
     allowed_values_regex : string option;
         (** Optional. Regular expression constraint for freeform tag values. If present, it implicitly allows freeform values (constrained by the regex). *)
-    create_time : string option;  (** Output only. Creation time. *)
+    create_time : Ptime.t option;  (** Output only. Creation time. *)
     description : string;
         (** Optional. User-assigned description of the TagKey. Must not exceed 256 characters. Read-write. *)
     etag : string;
@@ -48,7 +48,7 @@ module Tag_key : sig
         (** Optional. Purpose data corresponds to the policy system that the tag is intended for. See documentation for [Purpose] for formatting of this field. Purpose data cannot be changed once set. *)
     short_name : string;
         (** Required. Immutable. The user friendly name for a TagKey. The short name should be unique for TagKeys within the same tag namespace. The short name must be 1-256 characters, beginning and ending with an alphanumeric character (\[a-z0-9A-Z\]) with dashes (-), underscores (_), dots (.), and alphanumerics between. *)
-    update_time : string option;  (** Output only. Update time. *)
+    update_time : Ptime.t option;  (** Output only. Update time. *)
   }
 
   val jsont : t Jsont.t
@@ -56,7 +56,7 @@ module Tag_key : sig
 
   val make :
     ?allowed_values_regex:string ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?description:string ->
     ?etag:string ->
     ?name:string ->
@@ -65,7 +65,7 @@ module Tag_key : sig
     ?purpose:Tag_key_purpose.t ->
     ?purpose_data:string Gcloud_runtime.String_map.t ->
     ?short_name:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

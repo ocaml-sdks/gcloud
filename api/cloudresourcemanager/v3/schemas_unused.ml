@@ -164,12 +164,13 @@ module Create_folder_metadata = struct
 end
 
 module Create_project_metadata = struct
-  type t = { create_time : string option; gettable : bool; ready : bool }
+  type t = { create_time : Ptime.t option; gettable : bool; ready : bool }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_project_metadata"
       (fun create_time gettable ready -> { create_time; gettable; ready })
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "gettable"
@@ -439,7 +440,7 @@ end
 
 module Project_creation_status = struct
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
     gettable : bool option;
     ready : bool option;
   }
@@ -447,7 +448,8 @@ module Project_creation_status = struct
   let jsont =
     Jsont.Object.map ~kind:"Project_creation_status"
       (fun create_time gettable ready -> { create_time; gettable; ready })
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "gettable" (Jsont.option Jsont.bool)

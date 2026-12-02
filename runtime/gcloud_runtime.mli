@@ -35,6 +35,44 @@ val with_headers : (string * string) list -> 'a op -> 'a op
 (** The operation with these headers added, replacing any of the same name
     (case-insensitively): per-request credentials. *)
 
+(** {1 Formats}
+
+    Google's string formats, as the generated types have them (PLAN 6.7):
+    [google-datetime] and [date-time] are [Ptime.t] ({!date_time}), [date]
+    [Ptime.date] ({!date}), [int64] and [uint64] [int64]
+    ({!int64_string}, {!uint64_string}), [byte] decoded bytes
+    ({!base64}), and below, [google-duration] and [google-fieldmask].
+    Members of these types (but the integers and bytes) have no zero
+    value: they are options, [null], absent and [""] being [None]
+    ({!optional}); a malformed value fails decoding. *)
+
+val duration : Ptime.Span.t Jsont.t
+(** A [google.protobuf.Duration]: seconds, with up to 9 fractional digits,
+    negative or not, and the suffix [s] (["3.5s"], ["-0.000000001s"]),
+    within 10,000 years. Encoded as protobuf does, with 0, 3, 6 or 9
+    fractional digits (["3.500s"]; finer than a nanosecond is
+    truncated). *)
+
+val duration_of_string : string -> (Ptime.Span.t, string) result
+(** The value of a duration string, as {!duration} decodes it. *)
+
+val duration_to_string : Ptime.Span.t -> string
+(** The string of a duration, as {!duration} encodes it (for
+    parameters). *)
+
+val field_mask : string list Jsont.t
+(** A [google.protobuf.FieldMask]: its paths, separated by commas in JSON
+    (["name,labels.env"]); an empty path, or one with blanks, fails
+    decoding. The paths are as the API names them in JSON (camel case). *)
+
+val field_mask_of_string : string -> (string list, string) result
+(** The paths of a field mask, as {!field_mask} decodes it ([""] is
+    none). *)
+
+val field_mask_to_string : string list -> string
+(** A field mask's text, as {!field_mask} encodes it (for parameters,
+    e.g. [updateMask]). *)
+
 (** {1 Errors} *)
 
 type error_item = {

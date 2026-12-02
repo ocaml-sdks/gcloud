@@ -51,8 +51,8 @@ module Key_data = struct
     format : Key_data_format.t option;
     key : string option;
     key_spec : Key_data_key_spec.t option;
-    not_after_time : string option;
-    not_before_time : string option;
+    not_after_time : Ptime.t option;
+    not_before_time : Ptime.t option;
   }
 
   let jsont =
@@ -68,10 +68,12 @@ module Key_data = struct
     |> Jsont.Object.mem "keySpec" (Jsont.option Key_data_key_spec.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_spec)
-    |> Jsont.Object.mem "notAfterTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "notAfterTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.not_after_time)
-    |> Jsont.Object.mem "notBeforeTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "notBeforeTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.not_before_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

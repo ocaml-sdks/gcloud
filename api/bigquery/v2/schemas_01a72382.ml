@@ -5,7 +5,7 @@
 module Set_iam_policy_request = struct
   type t = {
     policy : Schemas_5188448d.Policy.t option;
-    update_mask : string option;
+    update_mask : string list option;
   }
 
   let jsont =
@@ -14,7 +14,8 @@ module Set_iam_policy_request = struct
     |> Jsont.Object.mem "policy" (Jsont.option Schemas_5188448d.Policy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policy)
-    |> Jsont.Object.mem "updateMask" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateMask"
+         (Gcloud_runtime.optional Gcloud_runtime.field_mask)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_mask)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

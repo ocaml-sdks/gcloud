@@ -132,8 +132,8 @@ module Operation_metadata = struct
   type t = {
     api_version : string option;
     cancel_requested : bool option;
-    create_time : string option;
-    end_time : string option;
+    create_time : Ptime.t option;
+    end_time : Ptime.t option;
     status_detail : string option;
     target : string option;
     verb : string option;
@@ -165,10 +165,12 @@ module Operation_metadata = struct
     |> Jsont.Object.mem "cancelRequested" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cancel_requested)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "endTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "endTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_time)
     |> Jsont.Object.mem "statusDetail" (Jsont.option Jsont.string)

@@ -7,7 +7,7 @@ module Generate_access_token_request : sig
   type t = {
     delegates : string list;
         (** The sequence of service accounts in a delegation chain. This field is required for {{:https://cloud.google.com/iam/help/credentials/delegated-request} delegated requests}. For {{:https://cloud.google.com/iam/help/credentials/direct-request} direct requests}, which are more common, do not specify this field. Each service account must be granted the [roles/iam.serviceAccountTokenCreator] role on its next service account in the chain. The last service account in the chain must be granted the [roles/iam.serviceAccountTokenCreator] role on the service account that is specified in the [name] field of the request. The delegates must have the following format: [projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}]. The [-] wildcard character is required; replacing it with a project ID is invalid. *)
-    lifetime : string option;
+    lifetime : Ptime.Span.t option;
         (** The desired lifetime duration of the access token in seconds. By default, the maximum allowed value is 1 hour. To set a lifetime of up to 12 hours, you can add the service account as an allowed value in an Organization Policy that enforces the [constraints/iam.allowServiceAccountCredentialLifetimeExtension] constraint. See detailed instructions at https://cloud.google.com/iam/help/credentials/lifetime If a value is not specified, the token's lifetime will be set to a default value of 1 hour. *)
     scope : string list;
         (** Required. Code to identify the scopes to be included in the OAuth 2.0 access token. See https://developers.google.com/identity/protocols/googlescopes for more information. At least one value required. *)
@@ -18,7 +18,7 @@ module Generate_access_token_request : sig
 
   val make :
     ?delegates:string list ->
-    ?lifetime:string ->
+    ?lifetime:Ptime.Span.t ->
     ?scope:string list ->
     unit ->
     t
@@ -29,14 +29,14 @@ end
 module Generate_access_token_response : sig
   type t = {
     access_token : string;  (** The OAuth 2.0 access token. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Token expiration time. The expiration time is always set. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?access_token:string -> ?expire_time:string -> unit -> t
+  val make : ?access_token:string -> ?expire_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

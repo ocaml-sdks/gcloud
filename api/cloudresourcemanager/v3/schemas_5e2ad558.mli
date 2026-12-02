@@ -49,7 +49,7 @@ module Capability_config : sig
   type t = {
     boundaries : string list option;
         (** Optional. The list of Boundaries associated with this CapabilityConfig. Format: [organizations/{organization}/boundaries/{boundary}] or, [folders/{folder}/boundaries/{boundary}] or, [projects/{project}/boundaries/{boundary}] *)
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. The creation time of the CapabilityConfig. *)
     display_name : string option;
         (** Optional. Human-readable non-unique display name of the CapabilityConfig. When present it must be between 4 to 30 characters. Allowed characters are: lowercase and uppercase letters, numbers, hyphen, single-quote, double-quote, space, and exclamation point. Example: [My CapabilityConfig] *)
@@ -63,7 +63,7 @@ module Capability_config : sig
         (** Output only. The lifecycle state of the CapabilityConfig. *)
     types : Capability_config_types_item.t list option;
         (** Required. The CapabilityConfig types. *)
-    update_time : string option;
+    update_time : Ptime.t option;
         (** Output only. The most recent time this CapabilityConfig was modified. *)
   }
 
@@ -72,14 +72,14 @@ module Capability_config : sig
 
   val make :
     ?boundaries:string list ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?display_name:string ->
     ?etag:string ->
     ?management_project:string ->
     ?name:string ->
     ?state:Capability_config_state.t ->
     ?types:Capability_config_types_item.t list ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

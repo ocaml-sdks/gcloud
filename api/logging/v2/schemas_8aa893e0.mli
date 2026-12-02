@@ -7,7 +7,7 @@
 @canonical Gcloud_logging_v2.Log_view *)
 module Log_view : sig
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. The creation timestamp of the view. *)
     description : string;  (** Optional. Describes this view. *)
     filter : string;
@@ -23,7 +23,7 @@ module Log_view : sig
            \"gce_instance\" AND NOT LOG_ID(\"stdout\")"]
     name : string;
         (** Output only. The resource name of the view.For example:projects/my-project/locations/global/buckets/my-bucket/views/my-view *)
-    update_time : string option;
+    update_time : Ptime.t option;
         (** Output only. The last update timestamp of the view. *)
   }
 
@@ -31,11 +31,11 @@ module Log_view : sig
   (** JSON codec. *)
 
   val make :
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?description:string ->
     ?filter:string ->
     ?name:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

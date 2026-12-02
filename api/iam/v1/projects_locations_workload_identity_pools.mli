@@ -157,7 +157,7 @@ val list_attestation_rules :
 
 val patch :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:
     Schemas_projects_locations_workload_identity_pools.Workload_identity_pool.t ->
   unit ->

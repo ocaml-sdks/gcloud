@@ -785,7 +785,7 @@ module
       .t
       option;
         (** Output only. Encountered errors. *)
-    timestamp : string option;
+    timestamp : Ptime.t option;
         (** Output only. Timestamp is shown only if there is an error. The field has // RFC3339 // text format. *)
   }
 
@@ -796,7 +796,7 @@ module
     ?error:
       Instance_group_manager_status_accelerator_topology_accelerator_topology_state_details_error
       .t ->
-    ?timestamp:string ->
+    ?timestamp:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -936,7 +936,7 @@ module Instance_group_manager_status_bulk_instance_operation_last_progress_check
       .t
       option;
         (** Output only. Errors encountered during bulk instance operation. *)
-    timestamp : string option;
+    timestamp : Ptime.t option;
         (** Output only. Timestamp of the last progress check of bulk instance operation. Timestamp is in RFC3339 text format. *)
   }
 
@@ -947,7 +947,7 @@ module Instance_group_manager_status_bulk_instance_operation_last_progress_check
     ?error:
       Instance_group_manager_status_bulk_instance_operation_last_progress_check_error
       .t ->
-    ?timestamp:string ->
+    ?timestamp:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1930,9 +1930,9 @@ end
 @canonical Gcloud_compute_v1.Managed_instance_scheduling *)
 module Managed_instance_scheduling : sig
   type t = {
-    graceful_shutdown_timestamp : string option;
+    graceful_shutdown_timestamp : Ptime.t option;
         (** Output only. The timestamp at which the underlying instance will be triggered for graceful shutdown if it is configured. This is in RFC3339 text format. *)
-    termination_timestamp : string option;
+    termination_timestamp : Ptime.t option;
         (** Output only. The timestamp at which the managed instance will be terminated. This is in RFC3339 text format. *)
   }
 
@@ -1940,8 +1940,8 @@ module Managed_instance_scheduling : sig
   (** JSON codec. *)
 
   val make :
-    ?graceful_shutdown_timestamp:string ->
-    ?termination_timestamp:string ->
+    ?graceful_shutdown_timestamp:Ptime.t ->
+    ?termination_timestamp:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1954,7 +1954,7 @@ module Managed_instance_shutdown_details : sig
   type t = {
     max_duration : Schemas_8d29f933.Duration.t option;
         (** Output only. The duration for graceful shutdown. Only applicable when the instance is in [PENDING_STOP] state. *)
-    request_timestamp : string option;
+    request_timestamp : Ptime.t option;
         (** Output only. Past timestamp indicating the beginning of [PENDING_STOP] state of instance in RFC3339 text format. *)
   }
 
@@ -1963,7 +1963,7 @@ module Managed_instance_shutdown_details : sig
 
   val make :
     ?max_duration:Schemas_8d29f933.Duration.t ->
-    ?request_timestamp:string ->
+    ?request_timestamp:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -5,7 +5,7 @@
 module Risk_details_global_dns_insight = struct
   type t = {
     project_default_is_global_dns : bool option;
-    query_observation_window : string option;
+    query_observation_window : Ptime.Span.t option;
     risky_query_count : int64 option;
     total_query_count : int64 option;
   }
@@ -27,7 +27,8 @@ module Risk_details_global_dns_insight = struct
     |> Jsont.Object.mem "projectDefaultIsGlobalDns" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.project_default_is_global_dns)
-    |> Jsont.Object.mem "queryObservationWindow" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "queryObservationWindow"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.query_observation_window)
     |> Jsont.Object.mem "riskyQueryCount"
@@ -100,9 +101,9 @@ end
 
 module Risk_details = struct
   type t = {
-    duration : string option;
+    duration : Ptime.Span.t option;
     global_dns_insight : Risk_details_global_dns_insight.t option;
-    last_update_timestamp : string option;
+    last_update_timestamp : Ptime.t option;
     severity : Risk_details_severity.t option;
     type_ : Risk_details_type.t option;
   }
@@ -111,14 +112,16 @@ module Risk_details = struct
     Jsont.Object.map ~kind:"Risk_details"
       (fun duration global_dns_insight last_update_timestamp severity type_ ->
         { duration; global_dns_insight; last_update_timestamp; severity; type_ })
-    |> Jsont.Object.mem "duration" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "duration"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.duration)
     |> Jsont.Object.mem "globalDnsInsight"
          (Jsont.option Risk_details_global_dns_insight.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.global_dns_insight)
-    |> Jsont.Object.mem "lastUpdateTimestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "lastUpdateTimestamp"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_update_timestamp)
     |> Jsont.Object.mem "severity" (Jsont.option Risk_details_severity.jsont)

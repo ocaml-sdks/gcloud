@@ -7,7 +7,7 @@ module Boundary_config = struct
     etag : string option;
     name : string option;
     tag_key : string option;
-    update_time : string option;
+    update_time : Ptime.t option;
   }
 
   let jsont =
@@ -23,7 +23,8 @@ module Boundary_config = struct
     |> Jsont.Object.mem "tagKey" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag_key)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -80,7 +80,7 @@ module Oauth_client = struct
     description : string option;
     disabled : bool option;
     display_name : string option;
-    expire_time : string option;
+    expire_time : Ptime.t option;
     name : string option;
     state : Oauth_client_state.t option;
   }
@@ -141,7 +141,8 @@ module Oauth_client = struct
     |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expireTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

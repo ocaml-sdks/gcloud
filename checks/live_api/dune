@@ -17,7 +17,8 @@
   gcloud-api.logging.v2
   gcloud-api.run.v2
   jsont
-  jsont.bytesrw))
+  jsont.bytesrw
+  ptime))
 
 (executable
  (name live_lwt)

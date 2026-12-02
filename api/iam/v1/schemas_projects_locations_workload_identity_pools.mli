@@ -45,7 +45,7 @@ module Inline_certificate_issuance_config : sig
            must match the workload's region (key)."]
     key_algorithm : Inline_certificate_issuance_config_key_algorithm.t option;
         (** Optional. Key algorithm to use when generating the key pair. This key pair will be used to create the certificate. If not specified, this will default to ECDSA_P256. *)
-    lifetime : string option;
+    lifetime : Ptime.Span.t option;
         (** Optional. Lifetime of the workload certificates issued by the CA pool. Must be between 24 hours and 30 days. If not specified, this will be defaulted to 24 hours. *)
     rotation_window_percentage : int option;
         (** Optional. Rotation window percentage, the percentage of remaining lifetime after which certificate rotation is initiated. Must be between 50 and 80. If no value is specified, rotation window percentage is defaulted to 50. *)
@@ -59,7 +59,7 @@ module Inline_certificate_issuance_config : sig
   val make :
     ?ca_pools:string Gcloud_runtime.String_map.t ->
     ?key_algorithm:Inline_certificate_issuance_config_key_algorithm.t ->
-    ?lifetime:string ->
+    ?lifetime:Ptime.Span.t ->
     ?rotation_window_percentage:int ->
     ?use_default_shared_ca:bool ->
     unit ->
@@ -155,7 +155,7 @@ module Workload_identity_pool : sig
         (** Optional. Whether the pool is disabled. You cannot use a disabled pool to exchange tokens, or use existing tokens to access resources. If the pool is re-enabled, existing tokens grant access again. *)
     display_name : string option;
         (** Optional. A display name for the pool. Cannot exceed 32 characters. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. Time after which the workload identity pool will be permanently purged and cannot be recovered. *)
     inline_certificate_issuance_config :
       Inline_certificate_issuance_config.t option;
@@ -176,7 +176,7 @@ module Workload_identity_pool : sig
     ?description:string ->
     ?disabled:bool ->
     ?display_name:string ->
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?inline_certificate_issuance_config:Inline_certificate_issuance_config.t ->
     ?inline_trust_config:Inline_trust_config.t ->
     ?mode:Workload_identity_pool_mode.t ->

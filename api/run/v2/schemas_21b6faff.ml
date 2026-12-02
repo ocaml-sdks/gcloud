@@ -486,7 +486,7 @@ module Condition = struct
   type t = {
     execution_reason : Condition_execution_reason.t option;
     instance_reason : Condition_instance_reason.t option;
-    last_transition_time : string option;
+    last_transition_time : Ptime.t option;
     message : string;
     reason : Condition_reason.t option;
     revision_reason : Condition_revision_reason.t option;
@@ -527,7 +527,8 @@ module Condition = struct
          (Jsont.option Condition_instance_reason.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.instance_reason)
-    |> Jsont.Object.mem "lastTransitionTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "lastTransitionTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_transition_time)
     |> Jsont.Object.mem "message"

@@ -80,7 +80,7 @@ module Task_template : sig
         (** Optional. Configuration for sandboxes. *)
     service_account : string;
         (** Optional. Email address of the IAM service account associated with the Task of a Job. The service account represents the identity of the running task, and determines what permissions the task has. If not provided, the task will use the project's default service account. *)
-    timeout : string option;
+    timeout : Ptime.Span.t option;
         (** Optional. Max allowed time duration the Task may be active before the system will actively try to mark it failed and kill associated containers. This applies per attempt of a task, meaning each retry can run for the full timeout. Defaults to 600 seconds. *)
     volumes : Schemas_21b6faff.Volume.t list;
         (** Optional. A list of Volumes to make available to containers. *)
@@ -103,7 +103,7 @@ module Task_template : sig
     ?node_selector:Schemas_21b6faff.Node_selector.t ->
     ?sandboxes:Schemas_21b6faff.Sandbox_configuration.t ->
     ?service_account:string ->
-    ?timeout:string ->
+    ?timeout:Ptime.Span.t ->
     ?volumes:Schemas_21b6faff.Volume.t list ->
     ?vpc_access:Schemas_21b6faff.Vpc_access.t ->
     ?workload_identity_config:Schemas_4693eaa8.Workload_identity_config.t ->
@@ -125,19 +125,19 @@ module Execution : sig
         (** Output only. Arbitrary identifier for the API client. *)
     client_version : string;
         (** Output only. Arbitrary version identifier for the API client. *)
-    completion_time : string option;
+    completion_time : Ptime.t option;
         (** Output only. Represents time when the execution was completed. It is not guaranteed to be set in happens-before order across separate operations. *)
     conditions : Schemas_21b6faff.Condition.t list;
         (** Output only. The Condition of this Execution, containing its readiness status, and detailed error information in case it did not reach the desired state. *)
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. Represents time when the execution was acknowledged by the execution controller. It is not guaranteed to be set in happens-before order across separate operations. *)
     creator : string;
         (** Output only. Email address of the authenticated creator. *)
-    delete_time : string option;
+    delete_time : Ptime.t option;
         (** Output only. For a deleted resource, the deletion time. It is only populated as a response to a Delete request. *)
     etag : string;
         (** Output only. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. For a deleted resource, the time after which it will be permamently deleted. It is only populated as a response to a Delete request. *)
     failed_count : int;
         (** Output only. The number of tasks which reached phase Failed. *)
@@ -162,7 +162,7 @@ module Execution : sig
     running_count : int;
         (** Output only. The number of actively running tasks. *)
     satisfies_pzs : bool;  (** Output only. Reserved for future use. *)
-    start_time : string option;
+    start_time : Ptime.t option;
         (** Output only. Represents time when the execution started to run. It is not guaranteed to be set in happens-before order across separate operations. *)
     succeeded_count : int;
         (** Output only. The number of tasks which reached phase Succeeded. *)
@@ -172,7 +172,7 @@ module Execution : sig
         (** Output only. The template used to create tasks for this execution. *)
     uid : string;
         (** Output only. Server assigned unique identifier for the Execution. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. *)
-    update_time : string option;  (** Output only. The last-modified time. *)
+    update_time : Ptime.t option;  (** Output only. The last-modified time. *)
   }
 
   val jsont : t Jsont.t
@@ -183,13 +183,13 @@ module Execution : sig
     ?cancelled_count:int ->
     ?client:string ->
     ?client_version:string ->
-    ?completion_time:string ->
+    ?completion_time:Ptime.t ->
     ?conditions:Schemas_21b6faff.Condition.t list ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?creator:string ->
-    ?delete_time:string ->
+    ?delete_time:Ptime.t ->
     ?etag:string ->
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?failed_count:int ->
     ?generation:int64 ->
     ?job:string ->
@@ -203,12 +203,12 @@ module Execution : sig
     ?retried_count:int ->
     ?running_count:int ->
     ?satisfies_pzs:bool ->
-    ?start_time:string ->
+    ?start_time:Ptime.t ->
     ?succeeded_count:int ->
     ?task_count:int ->
     ?template:Task_template.t ->
     ?uid:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -227,7 +227,7 @@ val update :
   project:string ->
   license:string ->
   ?request_id:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_licenses.License.t ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op

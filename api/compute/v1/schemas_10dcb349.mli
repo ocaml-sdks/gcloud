@@ -59,7 +59,7 @@ module Date_time : sig
     seconds : int option;
         (** Optional. Seconds of minutes of the time. Must normally be from 0 to 59, defaults to 0. An API may allow the value 60 if it allows leap-seconds. *)
     time_zone : Time_zone.t option;  (** Time zone. *)
-    utc_offset : string option;
+    utc_offset : Ptime.Span.t option;
         (** UTC offset. Must be whole seconds, between -18 hours and +18 hours. For example, a UTC offset of -4:00 would be represented as \{ seconds: -14400 \}. *)
     year : int option;
         (** Optional. Year of date. Must be from 1 to 9999, or 0 if specifying a datetime without a year. *)
@@ -76,7 +76,7 @@ module Date_time : sig
     ?nanos:int ->
     ?seconds:int ->
     ?time_zone:Time_zone.t ->
-    ?utc_offset:string ->
+    ?utc_offset:Ptime.Span.t ->
     ?year:int ->
     unit ->
     t

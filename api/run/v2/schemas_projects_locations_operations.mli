@@ -31,14 +31,14 @@ end
 @canonical Gcloud_run_v2.Wait_operation_request *)
 module Wait_operation_request : sig
   type t = {
-    timeout : string option;
+    timeout : Ptime.Span.t option;
         (** The maximum duration to wait before timing out. If left blank, the wait will be at most the time permitted by the underlying HTTP/RPC protocol. If RPC context deadline is also specified, the shorter one will be used. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?timeout:string -> unit -> t
+  val make : ?timeout:Ptime.Span.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

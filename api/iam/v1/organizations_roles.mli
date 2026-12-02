@@ -204,7 +204,7 @@ val list :
 
 val patch :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_2d7dc339.Role.t ->
   unit ->
   Schemas_2d7dc339.Role.t Gcloud_runtime.op

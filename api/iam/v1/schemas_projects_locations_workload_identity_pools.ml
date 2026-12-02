@@ -39,7 +39,7 @@ module Inline_certificate_issuance_config = struct
   type t = {
     ca_pools : string Gcloud_runtime.String_map.t option;
     key_algorithm : Inline_certificate_issuance_config_key_algorithm.t option;
-    lifetime : string option;
+    lifetime : Ptime.Span.t option;
     rotation_window_percentage : int option;
     use_default_shared_ca : bool option;
   }
@@ -68,7 +68,8 @@ module Inline_certificate_issuance_config = struct
          (Jsont.option Inline_certificate_issuance_config_key_algorithm.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_algorithm)
-    |> Jsont.Object.mem "lifetime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "lifetime"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.lifetime)
     |> Jsont.Object.mem "rotationWindowPercentage" (Jsont.option Jsont.int)
@@ -161,7 +162,7 @@ module Workload_identity_pool = struct
     description : string option;
     disabled : bool option;
     display_name : string option;
-    expire_time : string option;
+    expire_time : Ptime.t option;
     inline_certificate_issuance_config :
       Inline_certificate_issuance_config.t option;
     inline_trust_config : Inline_trust_config.t option;
@@ -203,7 +204,8 @@ module Workload_identity_pool = struct
     |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expireTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "inlineCertificateIssuanceConfig"

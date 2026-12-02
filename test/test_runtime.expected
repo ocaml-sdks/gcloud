@@ -52,3 +52,41 @@ GET https://pubsub.googleapis.com/v1/projects/p/topics?pageSize=10&key=AIza
   503 with Retry-After: retried after 5.
   409: not retried
   400: not retried
+== durations
+  3.5s -> 3.500s (0 d, 3500000000000 ps)
+  0s -> 0s (0 d, 0 ps)
+  -0.5s -> -0.500s (-1 d, 86399500000000000 ps)
+  1.000000001s -> 1.000000001s (0 d, 1000000001000 ps)
+  -1.000001s -> -1.000001s (-1 d, 86398999999000000 ps)
+  315576000000s -> 315576000000s (3652500 d, 0 ps)
+  315576000000.000000001s -> error: "315576000000.000000001s" is not a duration (seconds, as "3.5s")
+  86400.25s -> 86400.250s (1 d, 250000000000 ps)
+  1.0000000001s -> error: "1.0000000001s" is not a duration (seconds, as "3.5s")
+  3.s -> error: "3.s" is not a duration (seconds, as "3.5s")
+  .5s -> error: ".5s" is not a duration (seconds, as "3.5s")
+  3.5 -> error: "3.5" is not a duration (seconds, as "3.5s")
+  +3s -> error: "+3s" is not a duration (seconds, as "3.5s")
+  1e3s -> error: "1e3s" is not a duration (seconds, as "3.5s")
+   -> error: "" is not a duration (seconds, as "3.5s")
+  finer than a nanosecond: 1.234567891s
+== field masks
+  "name,labels.env" -> [name; labels.env] -> "name,labels.env"
+  "description" -> [description] -> "description"
+  "" -> [] -> ""
+  "a,,b" -> error: "a,,b" is not a field mask (paths separated by commas)
+  "a, b" -> error: "a, b" is not a field mask (paths separated by commas)
+  "a," -> error: "a," is not a field mask (paths separated by commas)
+== timestamps
+  2026-12-02T10:15:40.120Z -> 2026-12-02T10:15:40.12Z
+  2026-12-02T10:15:40.123456789+01:00 -> 2026-12-02T09:15:40.123456789Z
+  2026-12-02T10:15:40.1234567891Z -> 2026-12-02T10:15:40.123456789Z
+  2026-12-02 -> error: "2026-12-02" is not an RFC 3339 date-time: unexpected end of input
+  02/12/2026 -> error: "02/12/2026" is not an RFC 3339 date-time: expected a character in: '0' '1' '2' '3' '4' '5' '6' '7' '8' '9'
+== in a body (Pub/Sub's subscription), read back
+  retention 604800s, ttl 2678400.500s
+  {"bigqueryConfig":{"table":"p.d.t"},"expirationPolicy":{"ttl":"2678400.500s"},"messageRetentionDuration":"604800s","name":"projects/p/subscriptions/s","topic":"projects/p/topics/t"}
+  a malformed duration: "a week" is not a duration (seconds, as "3.5s") (at .messageRetentionDuration)
+== in query parameters
+PATCH https://run.googleapis.com/v2/projects/p/locations/l/services/s?updateMask=description%2Ctemplate.scaling
+  Content-Type: application/json
+  User-Agent: GCLOUD

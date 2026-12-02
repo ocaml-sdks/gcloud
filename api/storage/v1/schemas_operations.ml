@@ -3,15 +3,16 @@
 [@@@warning "-30"]
 
 module Advance_relocate_bucket_operation_request = struct
-  type t = { expire_time : string option; ttl : string option }
+  type t = { expire_time : Ptime.t option; ttl : Ptime.Span.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Advance_relocate_bucket_operation_request"
       (fun expire_time ttl -> { expire_time; ttl })
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expireTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
-    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "ttl" (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

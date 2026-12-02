@@ -176,13 +176,13 @@ end
 @canonical Gcloud_logging_v2.Metric_descriptor_metadata *)
 module Metric_descriptor_metadata : sig
   type t = {
-    ingest_delay : string option;
+    ingest_delay : Ptime.Span.t option;
         (** The delay of data points caused by ingestion. Data points older than this age are guaranteed to be ingested and available to be read, excluding data loss due to errors. *)
     launch_stage : Metric_descriptor_metadata_launch_stage.t;
         (** Deprecated. Must use the MetricDescriptor.launch_stage instead.
 
 {b Deprecated.} *)
-    sample_period : string option;
+    sample_period : Ptime.Span.t option;
         (** The sampling period of metric data points. For metrics which are written periodically, consecutive data points are stored at this time interval, excluding data loss due to errors. Metrics with a higher granularity have a smaller sampling period. *)
     time_series_resource_hierarchy_level :
       Metric_descriptor_metadata_time_series_resource_hierarchy_level_item.t
@@ -194,9 +194,9 @@ module Metric_descriptor_metadata : sig
   (** JSON codec. *)
 
   val make :
-    ?ingest_delay:string ->
+    ?ingest_delay:Ptime.Span.t ->
     ?launch_stage:Metric_descriptor_metadata_launch_stage.t ->
-    ?sample_period:string ->
+    ?sample_period:Ptime.Span.t ->
     ?time_series_resource_hierarchy_level:
       Metric_descriptor_metadata_time_series_resource_hierarchy_level_item.t
       list ->
@@ -393,7 +393,7 @@ module Log_metric : sig
         (** Optional. The resource name of the Log Bucket that owns the Log Metric. Only Log Buckets in projects are supported. The bucket has to be in the same project as the metric.For example:projects/my-project/locations/global/buckets/my-bucketIf empty, then the Log Metric is considered a non-Bucket Log Metric. *)
     bucket_options : Bucket_options.t option;
         (** Optional. The bucket_options are required when the logs-based metric is using a DISTRIBUTION value type and it describes the bucket boundaries used to create a histogram of the extracted values. *)
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. The creation timestamp of the metric.This field may not be present for older metrics. *)
     description : string;
         (** Optional. A description of this metric, which is used in documentation. The maximum length of the description is 8000 characters. *)
@@ -443,7 +443,7 @@ module Log_metric : sig
         [@ocaml.doc
           "Output only. The resource name of the metric: \
            \"projects/\\[PROJECT_ID\\]/metrics/\\[METRIC_ID\\]\""]
-    update_time : string option;
+    update_time : Ptime.t option;
         (** Output only. The last update timestamp of the metric.This field may not be present for older metrics. *)
     value_extractor : string;
         [@ocaml.doc
@@ -474,7 +474,7 @@ module Log_metric : sig
   val make :
     ?bucket_name:string ->
     ?bucket_options:Bucket_options.t ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?description:string ->
     ?disabled:bool ->
     ?filter:string ->
@@ -482,7 +482,7 @@ module Log_metric : sig
     ?metric_descriptor:Metric_descriptor.t ->
     ?name:string ->
     ?resource_name:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     ?value_extractor:string ->
     ?version:Log_metric_version.t ->
     unit ->

@@ -97,7 +97,7 @@ val list :
 
 val patch :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_b8b78ab6.Log_scope.t ->
   unit ->
   Schemas_b8b78ab6.Log_scope.t Gcloud_runtime.op

@@ -24,13 +24,13 @@ end
 
 module Saved_query = struct
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
     description : string option;
     display_name : string option;
     logging_query : Schemas_4ae6cbc8.Logging_query.t option;
     name : string option;
     ops_analytics_query : Schemas_4ae6cbc8.Ops_analytics_query.t option;
-    update_time : string option;
+    update_time : Ptime.t option;
     visibility : Saved_query_visibility.t option;
   }
 
@@ -56,7 +56,8 @@ module Saved_query = struct
           update_time;
           visibility;
         })
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -76,7 +77,8 @@ module Saved_query = struct
          (Jsont.option Schemas_4ae6cbc8.Ops_analytics_query.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ops_analytics_query)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.mem "visibility" (Jsont.option Saved_query_visibility.jsont)

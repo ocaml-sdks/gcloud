@@ -174,7 +174,7 @@ val patch :
   cross_site_network:string ->
   wire_group:string ->
   ?request_id:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   ?validate_only:bool ->
   body:Schemas_wire_groups.Wire_group.t ->
   unit ->

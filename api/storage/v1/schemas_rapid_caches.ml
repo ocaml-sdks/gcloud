@@ -7,7 +7,7 @@ module Rapid_cache = struct
     admission_policy : string option;
     bucket : string option;
     cache_type : string option;
-    create_time : string option;
+    create_time : Ptime.t option;
     id : string option;
     ingest_on_write : bool option;
     kind : string option;
@@ -15,8 +15,8 @@ module Rapid_cache = struct
     rapid_cache_id : string option;
     self_link : string option;
     state : string option;
-    ttl : string option;
-    update_time : string option;
+    ttl : Ptime.Span.t option;
+    update_time : Ptime.t option;
     zone : string option;
   }
 
@@ -63,7 +63,8 @@ module Rapid_cache = struct
     |> Jsont.Object.mem "cacheType" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_type)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -87,10 +88,11 @@ module Rapid_cache = struct
     |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "ttl" (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.mem "zone" (Jsont.option Jsont.string)

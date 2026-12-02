@@ -246,7 +246,7 @@ val update :
   commitment:string ->
   ?paths:string list ->
   ?request_id:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_region_commitments.Commitment.t ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op

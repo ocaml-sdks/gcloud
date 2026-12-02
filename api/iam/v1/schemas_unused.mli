@@ -127,9 +127,9 @@ module Operation_metadata : sig
         (** Output only. API version used to start the operation. *)
     cancel_requested : bool option;
         (** Output only. Identifies whether the user has requested cancellation of the operation. Operations that have been cancelled successfully have google.longrunning.Operation.error value with a google.rpc.Status.code of [1], corresponding to [Code.CANCELLED]. *)
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. The time the operation was created. *)
-    end_time : string option;
+    end_time : Ptime.t option;
         (** Output only. The time the operation finished running. *)
     status_detail : string option;
         (** Output only. Human-readable status of the operation, if any. *)
@@ -145,8 +145,8 @@ module Operation_metadata : sig
   val make :
     ?api_version:string ->
     ?cancel_requested:bool ->
-    ?create_time:string ->
-    ?end_time:string ->
+    ?create_time:Ptime.t ->
+    ?end_time:Ptime.t ->
     ?status_detail:string ->
     ?target:string ->
     ?verb:string ->

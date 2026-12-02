@@ -55,9 +55,9 @@ module Key_data : sig
         (** Output only. The key data. The format of the key is represented by the format field. *)
     key_spec : Key_data_key_spec.t option;
         (** Required. The specifications for the key. *)
-    not_after_time : string option;
+    not_after_time : Ptime.t option;
         (** Output only. Latest timestamp when this key is valid. Attempts to use this key after this time will fail. Only present if the key data represents a X.509 certificate. *)
-    not_before_time : string option;
+    not_before_time : Ptime.t option;
         (** Output only. Earliest timestamp when this key is valid. Attempts to use this key before this time will fail. Only present if the key data represents a X.509 certificate. *)
   }
 
@@ -68,8 +68,8 @@ module Key_data : sig
     ?format:Key_data_format.t ->
     ?key:string ->
     ?key_spec:Key_data_key_spec.t ->
-    ?not_after_time:string ->
-    ?not_before_time:string ->
+    ?not_after_time:Ptime.t ->
+    ?not_before_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

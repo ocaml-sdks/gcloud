@@ -7,7 +7,7 @@
 @canonical Gcloud_logging_v2.Recent_query *)
 module Recent_query : sig
   type t = {
-    last_run_time : string option;
+    last_run_time : Ptime.t option;
         (** Output only. The timestamp when this query was last run. *)
     logging_query : Schemas_4ae6cbc8.Logging_query.t option;
         (** Logging query that can be executed in Logs Explorer or via Logging API. *)
@@ -26,7 +26,7 @@ module Recent_query : sig
   (** JSON codec. *)
 
   val make :
-    ?last_run_time:string ->
+    ?last_run_time:Ptime.t ->
     ?logging_query:Schemas_4ae6cbc8.Logging_query.t ->
     ?name:string ->
     ?ops_analytics_query:Schemas_4ae6cbc8.Ops_analytics_query.t ->

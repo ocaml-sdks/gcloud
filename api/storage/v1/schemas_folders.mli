@@ -24,7 +24,7 @@ module Folder : sig
   type t = {
     bucket : string option;
         (** The name of the bucket containing this folder. *)
-    create_time : string option;
+    create_time : Ptime.t option;
         (** The creation time of the folder in RFC 3339 format. *)
     id : string option;
         (** The ID of the folder, including the bucket name, folder name. *)
@@ -37,7 +37,7 @@ module Folder : sig
     pending_rename_info : Folder_pending_rename_info.t option;
         (** Only present if the folder is part of an ongoing rename folder operation. Contains information which can be used to query the operation status. *)
     self_link : string option;  (** The link to this folder. *)
-    update_time : string option;
+    update_time : Ptime.t option;
         (** The modification time of the folder metadata in RFC 3339 format. *)
   }
 
@@ -46,14 +46,14 @@ module Folder : sig
 
   val make :
     ?bucket:string ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?id:string ->
     ?kind:string ->
     ?metageneration:int64 ->
     ?name:string ->
     ?pending_rename_info:Folder_pending_rename_info.t ->
     ?self_link:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

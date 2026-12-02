@@ -10,7 +10,7 @@ end
 
 module Lien = struct
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
     name : string option;
     origin : string option;
     parent : string option;
@@ -22,7 +22,8 @@ module Lien = struct
     Jsont.Object.map ~kind:"Lien"
       (fun create_time name origin parent reason restrictions ->
         { create_time; name; origin; parent; reason; restrictions })
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

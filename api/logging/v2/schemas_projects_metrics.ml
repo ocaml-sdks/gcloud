@@ -210,9 +210,9 @@ end
 
 module Metric_descriptor_metadata = struct
   type t = {
-    ingest_delay : string option;
+    ingest_delay : Ptime.Span.t option;
     launch_stage : Metric_descriptor_metadata_launch_stage.t;
-    sample_period : string option;
+    sample_period : Ptime.Span.t option;
     time_series_resource_hierarchy_level :
       Metric_descriptor_metadata_time_series_resource_hierarchy_level_item.t
       list;
@@ -232,7 +232,8 @@ module Metric_descriptor_metadata = struct
           sample_period;
           time_series_resource_hierarchy_level;
         })
-    |> Jsont.Object.mem "ingestDelay" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "ingestDelay"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ingest_delay)
     |> Jsont.Object.mem "launchStage"
@@ -244,7 +245,8 @@ module Metric_descriptor_metadata = struct
          ~enc_omit:(fun v ->
            v = Metric_descriptor_metadata_launch_stage.LAUNCH_STAGE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.launch_stage)
-    |> Jsont.Object.mem "samplePeriod" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "samplePeriod"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sample_period)
     |> Jsont.Object.mem "timeSeriesResourceHierarchyLevel"
@@ -477,7 +479,7 @@ module Log_metric = struct
   type t = {
     bucket_name : string;
     bucket_options : Bucket_options.t option;
-    create_time : string option;
+    create_time : Ptime.t option;
     description : string;
     disabled : bool;
     filter : string;
@@ -485,7 +487,7 @@ module Log_metric = struct
     metric_descriptor : Metric_descriptor.t option;
     name : string;
     resource_name : string option;
-    update_time : string option;
+    update_time : Ptime.t option;
     value_extractor : string;
     version : Log_metric_version.t;
   }
@@ -530,7 +532,8 @@ module Log_metric = struct
     |> Jsont.Object.mem "bucketOptions" (Jsont.option Bucket_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bucket_options)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "description"
@@ -566,7 +569,8 @@ module Log_metric = struct
     |> Jsont.Object.mem "resourceName" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource_name)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.mem "valueExtractor"

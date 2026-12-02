@@ -208,7 +208,8 @@ let patch ~project ~security_policy ?request_id ?update_mask ~body () =
       (Stdlib.List.concat
          [
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
-           Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
+           Gcloud_runtime.Query.opt "updateMask"
+             Gcloud_runtime.field_mask_to_string update_mask;
          ])
     ~body:
       (Gcloud_runtime.Json_body (Schemas_9b19cb33.Security_policy.jsont, body))
@@ -237,7 +238,8 @@ let patch_rule ~project ~security_policy ?priority ?update_mask ?validate_only
       (Stdlib.List.concat
          [
            Gcloud_runtime.Query.opt "priority" Stdlib.string_of_int priority;
-           Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
+           Gcloud_runtime.Query.opt "updateMask"
+             Gcloud_runtime.field_mask_to_string update_mask;
            Gcloud_runtime.Query.opt "validateOnly" Stdlib.string_of_bool
              validate_only;
          ])

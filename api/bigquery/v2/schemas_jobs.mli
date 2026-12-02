@@ -330,7 +330,7 @@ module Destination_table_properties : sig
   type t = {
     description : string option;
         (** Optional. The description for the destination table. This will only be used if the destination table is newly created. If the table already exists and a value different than the current description is provided, the job will fail. *)
-    expiration_time : string option;  (** Internal use only. *)
+    expiration_time : Ptime.t option;  (** Internal use only. *)
     friendly_name : string option;
         (** Optional. Friendly name for the destination table. If the table already exists, it should be same as the existing friendly name. *)
     labels : string Gcloud_runtime.String_map.t option;
@@ -342,7 +342,7 @@ module Destination_table_properties : sig
 
   val make :
     ?description:string ->
-    ?expiration_time:string ->
+    ?expiration_time:Ptime.t ->
     ?friendly_name:string ->
     ?labels:string Gcloud_runtime.String_map.t ->
     unit ->
@@ -869,15 +869,15 @@ module Incremental_result_stats : sig
         (** Output only. Reason why incremental query results are/were not written by the query. *)
     disabled_reason_details : string option;
         (** Output only. Additional human-readable clarification, if available, for DisabledReason. *)
-    first_incremental_row_time : string option;
+    first_incremental_row_time : Ptime.t option;
         (** Output only. The time at which the first incremental result was written. If the query needed to restart internally, this only describes the final attempt. *)
     incremental_row_count : int64 option;
         (** Output only. Number of rows that were in the latest result set before query completion. *)
-    last_incremental_row_time : string option;
+    last_incremental_row_time : Ptime.t option;
         (** Output only. The time at which the last incremental result was written. Does not include the final result written after query completion. *)
-    result_set_last_modify_time : string option;
+    result_set_last_modify_time : Ptime.t option;
         (** Output only. The time at which the result table's contents were modified. May be absent if no results have been written or the query has completed. *)
-    result_set_last_replace_time : string option;
+    result_set_last_replace_time : Ptime.t option;
         (** Output only. The time at which the result table's contents were completely replaced. May be absent if no results have been written or the query has completed. *)
   }
 
@@ -887,11 +887,11 @@ module Incremental_result_stats : sig
   val make :
     ?disabled_reason:Incremental_result_stats_disabled_reason.t ->
     ?disabled_reason_details:string ->
-    ?first_incremental_row_time:string ->
+    ?first_incremental_row_time:Ptime.t ->
     ?incremental_row_count:int64 ->
-    ?last_incremental_row_time:string ->
-    ?result_set_last_modify_time:string ->
-    ?result_set_last_replace_time:string ->
+    ?last_incremental_row_time:Ptime.t ->
+    ?result_set_last_modify_time:Ptime.t ->
+    ?result_set_last_replace_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1063,7 +1063,7 @@ module Job_configuration_table_copy : sig
     destination_encryption_configuration :
       Schemas_3602571c.Encryption_configuration.t option;
         (** Custom encryption configuration (e.g., Cloud KMS keys). *)
-    destination_expiration_time : string option;
+    destination_expiration_time : Ptime.t option;
         (** Optional. The time when the destination table expires. Expired tables will be deleted and their storage reclaimed. *)
     destination_table : Schemas_3602571c.Table_reference.t option;
         (** \[Required\] The destination table. *)
@@ -1084,7 +1084,7 @@ module Job_configuration_table_copy : sig
     ?create_disposition:string ->
     ?destination_encryption_configuration:
       Schemas_3602571c.Encryption_configuration.t ->
-    ?destination_expiration_time:string ->
+    ?destination_expiration_time:Ptime.t ->
     ?destination_table:Schemas_3602571c.Table_reference.t ->
     ?operation_type:Job_configuration_table_copy_operation_type.t ->
     ?source_table:Schemas_3602571c.Table_reference.t ->
@@ -2241,7 +2241,7 @@ module Table_metadata_cache_usage : sig
         (** Free form human-readable reason metadata caching was unused for the job. *)
     pruning_stats : Pruning_stats.t option;
         (** The column metadata index pruning statistics. *)
-    staleness : string option;
+    staleness : Ptime.Span.t option;
         (** Duration since last refresh as of this job for managed tables (indicates metadata cache staleness as seen by this job). *)
     table_reference : Schemas_3602571c.Table_reference.t option;
         (** Metadata caching eligible table referenced in the query. *)
@@ -2257,7 +2257,7 @@ module Table_metadata_cache_usage : sig
   val make :
     ?explanation:string ->
     ?pruning_stats:Pruning_stats.t ->
-    ?staleness:string ->
+    ?staleness:Ptime.Span.t ->
     ?table_reference:Schemas_3602571c.Table_reference.t ->
     ?table_type:string ->
     ?unused_reason:Table_metadata_cache_usage_unused_reason.t ->
@@ -2528,7 +2528,7 @@ end
 @canonical Gcloud_bigquery_v2.Metadata_cache_staleness_insight *)
 module Metadata_cache_staleness_insight : sig
   type t = {
-    avg_previous_staleness_ms : string option;
+    avg_previous_staleness_ms : Ptime.Span.t option;
         (** Output only. Average column metadata index staleness of previous runs with the same query hash. *)
     staleness_percentage_increase : float option;
         (** Output only. The percent increase in staleness between the current job and the average staleness of previous jobs with the same query hash. *)
@@ -2538,7 +2538,7 @@ module Metadata_cache_staleness_insight : sig
   (** JSON codec. *)
 
   val make :
-    ?avg_previous_staleness_ms:string ->
+    ?avg_previous_staleness_ms:Ptime.Span.t ->
     ?staleness_percentage_increase:float ->
     unit ->
     t

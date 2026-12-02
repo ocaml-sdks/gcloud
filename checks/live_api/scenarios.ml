@@ -153,6 +153,16 @@ module Make (R : RUNNER) = struct
     | Number (x, _) -> x = 0.
     | _ -> false
 
+  (* Two strings for the same instant or span (PLAN 6.7: re-encoding gives
+     the same value, not the same text). *)
+  let same_time x y =
+    match (G.date_time_of_string x, G.date_time_of_string y) with
+    | Ok a, Ok b -> Ptime.equal a b
+    | _ -> (
+        match (G.duration_of_string x, G.duration_of_string y) with
+        | Ok a, Ok b -> Ptime.Span.equal a b
+        | _ -> false)
+
   (* The generated types against real responses: the response as JSON,
      decoded with the operation's codec and encoded back; what differs
      (members the schema lacks, values written otherwise) is printed. *)
@@ -173,6 +183,10 @@ module Make (R : RUNNER) = struct
     | Array (la, _), Array (lb, _) when List.length la = List.length lb ->
         List.fold_left2 (fun acc x y -> diff (path ^ "[]") x y acc) acc la lb
     | String (x, _), String (y, _) when x = y -> acc
+    | String (x, _), String (y, _) when same_time x y ->
+        (* Timestamps and durations: the same value, written otherwise
+           (UTC, the digits needed; protobuf's digits). *)
+        (path ^ ": the same time, written otherwise (not a mismatch)") :: acc
     | Number (x, _), Number (y, _) when x = y -> acc
     | Bool (x, _), Bool (y, _) when x = y -> acc
     | Null _, Null _ -> acc
@@ -203,8 +217,19 @@ module Make (R : RUNNER) = struct
         | Error e ->
             incr failures;
             pr "shape of %s: %s" what e
-        | Ok back -> (
-            match List.sort_uniq compare (diff "" raw back []) with
+        | Ok back ->
+            let note = ": the same time, written otherwise (not a mismatch)" in
+            let times, l =
+              List.partition
+                (String.ends_with ~suffix:note)
+                (List.sort_uniq compare (diff "" raw back []))
+            in
+            let times =
+              List.map
+                (fun d -> String.sub d 0 (String.length d - String.length note))
+                times
+            in
+            (match l with
             | [] -> pr "shape of %s: as generated" what
             | l ->
                 List.iter
@@ -212,7 +237,10 @@ module Make (R : RUNNER) = struct
                     if String.ends_with ~suffix:"(or not in the schema)" d then
                       incr failures;
                     pr "shape of %s: %s" what d)
-                  l));
+                  l);
+            if times <> [] then
+              pr "shape of %s: same times, written otherwise: %s" what
+                (String.concat ", " times));
         R.return ()
     | _ -> R.return ()
 
@@ -484,7 +512,7 @@ module Make (R : RUNNER) = struct
     on_cleanup ("secret " ^ secret) (fun () ->
         R.run (Sm.Projects.Secrets.delete ~name:secret ()));
     pr "secretmanager: created, create_time %s"
-      (Option.value ~default:"-" s.create_time);
+      (Option.fold ~none:"-" ~some:G.date_time_to_string s.create_time);
     let payloads =
       [ "first \000\001\255"; String.init 300 (fun i -> Char.chr (i mod 256)) ]
     in
@@ -567,18 +595,28 @@ module Make (R : RUNNER) = struct
       shape "a secret access"
         (Sm.Projects.Secrets.Versions.access ~name:(secret ^ "/versions/2") ())
     in
-    (* google-duration members are strings (PLAN 6.7): an invalid one
-       reaches the API, whose JSON parser answers with a BadRequest. *)
+    (* google-duration members are Ptime spans (PLAN 6.7): a malformed one
+       cannot be sent, a negative one is the API's to refuse. *)
+    pr "secretmanager: a malformed duration does not decode: %s"
+      (match G.duration_of_string "bogus" with
+      | Ok _ -> "decoded?!"
+      | Error e -> e);
     let* () =
-      expect_error "secretmanager: 400, an invalid duration" (fun () ->
-          R.run
-            (Sm.Projects.Secrets.create ~parent ~secret_id:(prefix ^ "-ttl")
-               ~body:
-                 (Sm.Secret.make
-                    ~replication:
-                      (Sm.Replication.make ~automatic:(Sm.Automatic.make ()) ())
-                    ~ttl:"bogus" ())
-               ()))
+      expect_error "secretmanager: 400, a negative ttl" (fun () ->
+          let* (s : Sm.Secret.t) =
+            R.run
+              (Sm.Projects.Secrets.create ~parent ~secret_id:(prefix ^ "-ttl")
+                 ~body:
+                   (Sm.Secret.make
+                      ~replication:
+                        (Sm.Replication.make ~automatic:(Sm.Automatic.make ())
+                           ())
+                      ~ttl:(Ptime.Span.of_int_s (-60))
+                      ())
+                 ())
+          in
+          (* Accepted after all: not left behind. *)
+          R.run (Sm.Projects.Secrets.delete ~name:s.name ()))
     in
     expect_error "secretmanager: 400, an invalid secret id" (fun () ->
         R.run
@@ -934,7 +972,7 @@ module Make (R : RUNNER) = struct
     let* r =
       attempt (fun () ->
           let* op =
-            R.run (Sv.patch ~name ~update_mask:"description" ~body ())
+            R.run (Sv.patch ~name ~update_mask:[ "description" ] ~body ())
           in
           R.wait op)
     in

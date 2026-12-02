@@ -240,7 +240,7 @@ module Set_iam_policy_request : sig
   type t = {
     policy : Policy.t option;
         (** REQUIRED: The complete policy to be applied to the [resource]. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. *)
-    update_mask : string option;
+    update_mask : string list option;
         [@ocaml.doc
           "OPTIONAL: A FieldMask specifying which fields of the policy to \
            modify. Only the fields in the mask will be modified. If no mask is \
@@ -251,7 +251,7 @@ module Set_iam_policy_request : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?policy:Policy.t -> ?update_mask:string -> unit -> t
+  val make : ?policy:Policy.t -> ?update_mask:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

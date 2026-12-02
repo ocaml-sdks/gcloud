@@ -42,7 +42,7 @@ end
 
 module Workforce_pool_provider_key = struct
   type t = {
-    expire_time : string option;
+    expire_time : Ptime.t option;
     key_data : Schemas_77cd3ead.Key_data.t option;
     name : string option;
     state : Workforce_pool_provider_key_state.t option;
@@ -53,7 +53,8 @@ module Workforce_pool_provider_key = struct
     Jsont.Object.map ~kind:"Workforce_pool_provider_key"
       (fun expire_time key_data name state use ->
         { expire_time; key_data; name; state; use })
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expireTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "keyData" (Jsont.option Schemas_77cd3ead.Key_data.jsont)

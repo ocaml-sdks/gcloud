@@ -32,7 +32,7 @@ val get :
   project_id:string ->
   dataset_id:string ->
   routine_id:string ->
-  ?read_mask:string ->
+  ?read_mask:string list ->
   unit ->
   Schemas_routines.Routine.t Gcloud_runtime.op
 (** Gets the specified routine resource by routine ID. # IAM Permissions Requires the [bigquery.routines.get] permission on the routine.
@@ -90,7 +90,7 @@ val list :
   ?filter:string ->
   ?max_results:int ->
   ?page_token:string ->
-  ?read_mask:string ->
+  ?read_mask:string list ->
   unit ->
   ( Schemas_routines.List_routines_response.t,
     Schemas_routines.Routine.t )

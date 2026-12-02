@@ -54,15 +54,15 @@ module Task : sig
   type t = {
     annotations : string Gcloud_runtime.String_map.t;
         (** Output only. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects. *)
-    completion_time : string option;
+    completion_time : Ptime.t option;
         (** Output only. Represents time when the Task was completed. It is not guaranteed to be set in happens-before order across separate operations. *)
     conditions : Schemas_21b6faff.Condition.t list;
         (** Output only. The Condition of this Task, containing its readiness status, and detailed error information in case it did not reach the desired state. *)
     containers : Schemas_21b6faff.Container.t list;
         (** Holds the single container that defines the unit of execution for this task. *)
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. Represents time when the task was created by the system. It is not guaranteed to be set in happens-before order across separate operations. *)
-    delete_time : string option;
+    delete_time : Ptime.t option;
         (** Output only. For a deleted resource, the deletion time. It is only populated as a response to a Delete request. *)
     encryption_key : string;
         (** Output only. A reference to a customer managed encryption key (CMEK) to use to encrypt this container image. For more information, go to https://cloud.google.com/run/docs/securing/using-cmek *)
@@ -71,7 +71,7 @@ module Task : sig
     execution : string;  (** Output only. The name of the parent Execution. *)
     execution_environment : Task_execution_environment.t;
         (** The execution environment being used to host this Task. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. For a deleted resource, the time after which it will be permamently deleted. It is only populated as a response to a Delete request. *)
     generation : int64;
         (** Output only. A number that monotonically increases every time the user modifies the desired state. *)
@@ -100,17 +100,17 @@ module Task : sig
     sandboxes : Schemas_21b6faff.Sandbox_configuration.t option;
         (** Configuration for sandboxes. *)
     satisfies_pzs : bool;  (** Output only. Reserved for future use. *)
-    scheduled_time : string option;
+    scheduled_time : Ptime.t option;
         (** Output only. Represents time when the task was scheduled to run by the system. It is not guaranteed to be set in happens-before order across separate operations. *)
     service_account : string;
         (** Email address of the IAM service account associated with the Task of a Job. The service account represents the identity of the running task, and determines what permissions the task has. If not provided, the task will use the project's default service account. *)
-    start_time : string option;
+    start_time : Ptime.t option;
         (** Output only. Represents time when the task started to run. It is not guaranteed to be set in happens-before order across separate operations. *)
-    timeout : string option;
+    timeout : Ptime.Span.t option;
         (** Max allowed time duration the Task may be active before the system will actively try to mark it failed and kill associated containers. This applies per attempt of a task, meaning each retry can run for the full timeout. *)
     uid : string;
         (** Output only. Server assigned unique identifier for the Task. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. *)
-    update_time : string option;  (** Output only. The last-modified time. *)
+    update_time : Ptime.t option;  (** Output only. The last-modified time. *)
     volumes : Schemas_21b6faff.Volume.t list;
         (** A list of Volumes to make available to containers. *)
     vpc_access : Schemas_21b6faff.Vpc_access.t option;
@@ -125,16 +125,16 @@ module Task : sig
 
   val make :
     ?annotations:string Gcloud_runtime.String_map.t ->
-    ?completion_time:string ->
+    ?completion_time:Ptime.t ->
     ?conditions:Schemas_21b6faff.Condition.t list ->
     ?containers:Schemas_21b6faff.Container.t list ->
-    ?create_time:string ->
-    ?delete_time:string ->
+    ?create_time:Ptime.t ->
+    ?delete_time:Ptime.t ->
     ?encryption_key:string ->
     ?etag:string ->
     ?execution:string ->
     ?execution_environment:Task_execution_environment.t ->
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?generation:int64 ->
     ?gpu_zonal_redundancy_disabled:bool ->
     ?index:int ->
@@ -150,12 +150,12 @@ module Task : sig
     ?retried:int ->
     ?sandboxes:Schemas_21b6faff.Sandbox_configuration.t ->
     ?satisfies_pzs:bool ->
-    ?scheduled_time:string ->
+    ?scheduled_time:Ptime.t ->
     ?service_account:string ->
-    ?start_time:string ->
-    ?timeout:string ->
+    ?start_time:Ptime.t ->
+    ?timeout:Ptime.Span.t ->
     ?uid:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     ?volumes:Schemas_21b6faff.Volume.t list ->
     ?vpc_access:Schemas_21b6faff.Vpc_access.t ->
     ?workload_identity_config:Schemas_4693eaa8.Workload_identity_config.t ->

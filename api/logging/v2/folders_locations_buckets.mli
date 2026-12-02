@@ -133,7 +133,7 @@ val list :
 
 val patch :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_5b535a4b.Log_bucket.t ->
   unit ->
   Schemas_5b535a4b.Log_bucket.t Gcloud_runtime.op
@@ -183,7 +183,7 @@ val undelete :
 
 val update_async :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_5b535a4b.Log_bucket.t ->
   unit ->
   Schemas_5b535a4b.Log_bucket.t Gcloud_runtime.Operation.t Gcloud_runtime.op

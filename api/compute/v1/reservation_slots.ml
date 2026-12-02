@@ -138,7 +138,10 @@ let update ~project ~zone ~parent_name ~reservation_slot ?update_mask ~body () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
+         [
+           Gcloud_runtime.Query.opt "updateMask"
+             Gcloud_runtime.field_mask_to_string update_mask;
+         ])
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_reservation_slots.Reservation_slot.jsont, body))

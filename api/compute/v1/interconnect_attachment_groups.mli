@@ -209,7 +209,7 @@ val patch :
   project:string ->
   interconnect_attachment_group:string ->
   ?request_id:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_interconnect_attachment_groups.Interconnect_attachment_group.t ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op

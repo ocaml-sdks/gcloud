@@ -123,7 +123,7 @@ val patch :
   name:string ->
   ?allow_missing:bool ->
   ?force_new_revision:bool ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   ?validate_only:bool ->
   body:Schemas_projects_locations_worker_pools.Worker_pool.t ->
   unit ->

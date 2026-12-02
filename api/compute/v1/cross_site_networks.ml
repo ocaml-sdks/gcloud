@@ -116,7 +116,8 @@ let patch ~project ~cross_site_network ?request_id ?update_mask ?validate_only
       (Stdlib.List.concat
          [
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
-           Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
+           Gcloud_runtime.Query.opt "updateMask"
+             Gcloud_runtime.field_mask_to_string update_mask;
            Gcloud_runtime.Query.opt "validateOnly" Stdlib.string_of_bool
              validate_only;
          ])

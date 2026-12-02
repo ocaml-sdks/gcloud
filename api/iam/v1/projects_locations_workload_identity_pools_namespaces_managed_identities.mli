@@ -147,7 +147,7 @@ val list_attestation_rules :
 
 val patch :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:
     Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
     .Workload_identity_pool_managed_identity

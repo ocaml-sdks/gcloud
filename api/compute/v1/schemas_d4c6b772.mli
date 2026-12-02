@@ -24,7 +24,7 @@ end
 @canonical Gcloud_compute_v1.Instant_snapshot_group_resource_status *)
 module Instant_snapshot_group_resource_status : sig
   type t = {
-    consistency_membership_resolution_time : string option;
+    consistency_membership_resolution_time : Ptime.t option;
         (** Output only. \[Output Only\] *)
     source_info : Instant_snapshot_group_source_info.t option;
         (** Output only. \[Output Only\] *)
@@ -34,7 +34,7 @@ module Instant_snapshot_group_resource_status : sig
   (** JSON codec. *)
 
   val make :
-    ?consistency_membership_resolution_time:string ->
+    ?consistency_membership_resolution_time:Ptime.t ->
     ?source_info:Instant_snapshot_group_source_info.t ->
     unit ->
     t

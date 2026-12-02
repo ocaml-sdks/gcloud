@@ -111,7 +111,7 @@ val move :
 
 val patch :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_projects.Project.t ->
   unit ->
   Schemas_projects.Project.t Gcloud_runtime.Operation.t Gcloud_runtime.op

@@ -50,7 +50,7 @@ module Workload_identity_pool_namespace : sig
         (** Optional. A description of the namespace. Cannot exceed 256 characters. *)
     disabled : bool option;
         (** Optional. Whether the namespace is disabled. If disabled, credentials may no longer be issued for identities within this namespace, however existing credentials will still be accepted until they expire. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. Time after which the namespace will be permanently purged and cannot be recovered. *)
     name : string option;
         (** Identifier. The resource name of the namespace. *)
@@ -66,7 +66,7 @@ module Workload_identity_pool_namespace : sig
   val make :
     ?description:string ->
     ?disabled:bool ->
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?name:string ->
     ?owner_service:Owner_service.t ->
     ?state:Workload_identity_pool_namespace_state.t ->

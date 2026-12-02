@@ -7,7 +7,7 @@
 @canonical Gcloud_logging_v2.Log_scope *)
 module Log_scope : sig
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. The creation timestamp of the log scope. *)
     description : string option;
         (** Optional. Describes this log scope.The maximum length of the description is 8000 characters. *)
@@ -15,7 +15,7 @@ module Log_scope : sig
         (** Output only. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope *)
     resource_names : string list option;
         (** Required. Names of one or more parent resources (organizations and folders are not supported.): projects/\[PROJECT_ID\]May alternatively be one or more views: projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\]A log scope can include a maximum of 5 projects and a maximum of 100 resources in total. *)
-    update_time : string option;
+    update_time : Ptime.t option;
         (** Output only. The last update timestamp of the log scope. *)
   }
 
@@ -23,11 +23,11 @@ module Log_scope : sig
   (** JSON codec. *)
 
   val make :
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?description:string ->
     ?name:string ->
     ?resource_names:string list ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

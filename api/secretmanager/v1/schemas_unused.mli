@@ -65,9 +65,9 @@ module Operation_metadata : sig
   type t = {
     api_version : string;
         (** Output only. API version used to start the operation. *)
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. Time the operation was created. *)
-    end_time : string option;
+    end_time : Ptime.t option;
         (** Output only. Time the operation finished running. *)
     progress : Progress.t option;
         (** Output only. Represents the progress of the operation. This field is populated for operations that involve processing multiple secret versions. *)
@@ -86,8 +86,8 @@ module Operation_metadata : sig
 
   val make :
     ?api_version:string ->
-    ?create_time:string ->
-    ?end_time:string ->
+    ?create_time:Ptime.t ->
+    ?end_time:Ptime.t ->
     ?progress:Progress.t ->
     ?requested_cancellation:bool ->
     ?status_message:string ->

@@ -257,7 +257,7 @@ end
 module Bqml_training_run = struct
   type t = {
     iteration_results : Bqml_iteration_result.t list option;
-    start_time : string option;
+    start_time : Ptime.t option;
     state : string option;
     training_options : Bqml_training_run_training_options.t option;
   }
@@ -270,7 +270,8 @@ module Bqml_training_run = struct
          (Jsont.option (Jsont.list Bqml_iteration_result.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.iteration_results)
-    |> Jsont.Object.mem "startTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "startTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
@@ -289,7 +290,7 @@ end
 module Clone_definition = struct
   type t = {
     base_table_reference : Schemas_3602571c.Table_reference.t option;
-    clone_time : string option;
+    clone_time : Ptime.t option;
   }
 
   let jsont =
@@ -300,7 +301,8 @@ module Clone_definition = struct
          (Jsont.option Schemas_3602571c.Table_reference.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.base_table_reference)
-    |> Jsont.Object.mem "cloneTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "cloneTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.clone_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -607,7 +609,7 @@ end
 module Materialized_view_status = struct
   type t = {
     last_refresh_status : Schemas_b4653649.Error_proto.t option;
-    refresh_watermark : string option;
+    refresh_watermark : Ptime.t option;
   }
 
   let jsont =
@@ -618,7 +620,8 @@ module Materialized_view_status = struct
          (Jsont.option Schemas_b4653649.Error_proto.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_refresh_status)
-    |> Jsont.Object.mem "refreshWatermark" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "refreshWatermark"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.refresh_watermark)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -769,7 +772,7 @@ end
 module Snapshot_definition = struct
   type t = {
     base_table_reference : Schemas_3602571c.Table_reference.t option;
-    snapshot_time : string option;
+    snapshot_time : Ptime.t option;
   }
 
   let jsont =
@@ -780,7 +783,8 @@ module Snapshot_definition = struct
          (Jsont.option Schemas_3602571c.Table_reference.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.base_table_reference)
-    |> Jsont.Object.mem "snapshotTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "snapshotTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.snapshot_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -72,7 +72,8 @@ let patch ~sink_name ?custom_writer_identity ?unique_writer_identity
              custom_writer_identity;
            Gcloud_runtime.Query.opt "uniqueWriterIdentity" Stdlib.string_of_bool
              unique_writer_identity;
-           Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
+           Gcloud_runtime.Query.opt "updateMask"
+             Gcloud_runtime.field_mask_to_string update_mask;
          ])
     ~body:(Gcloud_runtime.Json_body (Schemas_44d5ff57.Log_sink.jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_44d5ff57.Log_sink.jsont) ()
@@ -90,7 +91,8 @@ let update ~sink_name ?custom_writer_identity ?unique_writer_identity
              custom_writer_identity;
            Gcloud_runtime.Query.opt "uniqueWriterIdentity" Stdlib.string_of_bool
              unique_writer_identity;
-           Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
+           Gcloud_runtime.Query.opt "updateMask"
+             Gcloud_runtime.field_mask_to_string update_mask;
          ])
     ~body:(Gcloud_runtime.Json_body (Schemas_44d5ff57.Log_sink.jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_44d5ff57.Log_sink.jsont) ()

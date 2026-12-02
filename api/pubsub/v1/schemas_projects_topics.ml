@@ -366,7 +366,7 @@ module Cloud_storage = struct
     avro_format : Avro_format.t option;
     bucket : string;
     match_glob : string;
-    minimum_object_create_time : string option;
+    minimum_object_create_time : Ptime.t option;
     pubsub_avro_format : Pub_sub_avro_format.t option;
     state : Cloud_storage_state.t;
     text_format : Text_format.t option;
@@ -405,7 +405,8 @@ module Cloud_storage = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.match_glob)
-    |> Jsont.Object.mem "minimumObjectCreateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "minimumObjectCreateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.minimum_object_create_time)
     |> Jsont.Object.mem "pubsubAvroFormat"
@@ -780,7 +781,7 @@ module Topic = struct
     ingestion_data_source_settings : Ingestion_data_source_settings.t option;
     kms_key_name : string;
     labels : string Gcloud_runtime.String_map.t;
-    message_retention_duration : string option;
+    message_retention_duration : Ptime.Span.t option;
     message_storage_policy : Message_storage_policy.t option;
     message_transforms : Schemas_5ec9d213.Message_transform.t list;
     name : string;
@@ -833,7 +834,8 @@ module Topic = struct
          ~dec_absent:Gcloud_runtime.String_map.empty
          ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "messageRetentionDuration" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "messageRetentionDuration"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message_retention_duration)
     |> Jsont.Object.mem "messageStoragePolicy"
@@ -948,7 +950,7 @@ module Publish_response = struct
 end
 
 module Update_topic_request = struct
-  type t = { topic : Topic.t option; update_mask : string option }
+  type t = { topic : Topic.t option; update_mask : string list option }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_topic_request" (fun topic update_mask ->
@@ -956,7 +958,8 @@ module Update_topic_request = struct
     |> Jsont.Object.mem "topic" (Jsont.option Topic.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.topic)
-    |> Jsont.Object.mem "updateMask" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateMask"
+         (Gcloud_runtime.optional Gcloud_runtime.field_mask)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_mask)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

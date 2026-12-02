@@ -75,9 +75,9 @@ end
 module Execution_reference = struct
   type t = {
     completion_status : Execution_reference_completion_status.t;
-    completion_time : string option;
-    create_time : string option;
-    delete_time : string option;
+    completion_time : Ptime.t option;
+    create_time : Ptime.t option;
+    delete_time : Ptime.t option;
     name : string;
   }
 
@@ -95,13 +95,16 @@ module Execution_reference = struct
            v
            = Execution_reference_completion_status.COMPLETION_STATUS_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.completion_status)
-    |> Jsont.Object.mem "completionTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "completionTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.completion_time)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "deleteTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleteTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_time)
     |> Jsont.Object.mem "name"
@@ -279,12 +282,12 @@ module Job = struct
     client : string;
     client_version : string;
     conditions : Schemas_21b6faff.Condition.t list;
-    create_time : string option;
+    create_time : Ptime.t option;
     creator : string;
-    delete_time : string option;
+    delete_time : Ptime.t option;
     etag : string;
     execution_count : int;
-    expire_time : string option;
+    expire_time : Ptime.t option;
     functional_type : Job_functional_type.t;
     generation : int64;
     labels : string Gcloud_runtime.String_map.t;
@@ -300,7 +303,7 @@ module Job = struct
     template : Execution_template.t option;
     terminal_condition : Schemas_21b6faff.Condition.t option;
     uid : string;
-    update_time : string option;
+    update_time : Ptime.t option;
   }
 
   let jsont =
@@ -389,7 +392,8 @@ module Job = struct
          ~dec_absent:[]
          ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.conditions)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "creator"
@@ -397,7 +401,8 @@ module Job = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "deleteTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleteTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_time)
     |> Jsont.Object.mem "etag"
@@ -410,7 +415,8 @@ module Job = struct
          ~dec_absent:0
          ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.execution_count)
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expireTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "functionalType"
@@ -484,7 +490,8 @@ module Job = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -557,7 +564,7 @@ module Overrides = struct
     container_overrides : Container_override.t list;
     delay_execution : bool option;
     task_count : int;
-    timeout : string option;
+    timeout : Ptime.Span.t option;
   }
 
   let jsont =
@@ -577,7 +584,8 @@ module Overrides = struct
          ~dec_absent:0
          ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.task_count)
-    |> Jsont.Object.mem "timeout" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timeout"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

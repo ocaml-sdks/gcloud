@@ -152,7 +152,7 @@ module Http_request = struct
     cache_hit : bool;
     cache_lookup : bool;
     cache_validated_with_origin_server : bool;
-    latency : string option;
+    latency : Ptime.Span.t option;
     protocol : string;
     referer : string;
     remote_ip : string;
@@ -221,7 +221,8 @@ module Http_request = struct
          ~dec_absent:false
          ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.cache_validated_with_origin_server)
-    |> Jsont.Object.mem "latency" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "latency"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.latency)
     |> Jsont.Object.mem "protocol"
@@ -554,14 +555,14 @@ module Log_entry = struct
     operation : Log_entry_operation.t option;
     otel : Jsont.json Gcloud_runtime.String_map.t option;
     proto_payload : Jsont.json Gcloud_runtime.String_map.t option;
-    receive_timestamp : string option;
+    receive_timestamp : Ptime.t option;
     resource : Monitored_resource.t option;
     severity : Log_entry_severity.t;
     source_location : Log_entry_source_location.t option;
     span_id : string;
     split : Log_split.t option;
     text_payload : string option;
-    timestamp : string option;
+    timestamp : Ptime.t option;
     trace : string;
     trace_sampled : bool;
   }
@@ -669,7 +670,8 @@ module Log_entry = struct
          (Jsont.option (Jsont.Object.as_string_map Jsont.json))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.proto_payload)
-    |> Jsont.Object.mem "receiveTimestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "receiveTimestamp"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.receive_timestamp)
     |> Jsont.Object.mem "resource" (Jsont.option Monitored_resource.jsont)
@@ -696,7 +698,8 @@ module Log_entry = struct
     |> Jsont.Object.mem "textPayload" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.text_payload)
-    |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timestamp"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.mem "trace"
@@ -813,7 +816,7 @@ end
 
 module Tail_log_entries_request = struct
   type t = {
-    buffer_window : string option;
+    buffer_window : Ptime.Span.t option;
     filter : string;
     resource_names : string list;
   }
@@ -822,7 +825,8 @@ module Tail_log_entries_request = struct
     Jsont.Object.map ~kind:"Tail_log_entries_request"
       (fun buffer_window filter resource_names ->
         { buffer_window; filter; resource_names })
-    |> Jsont.Object.mem "bufferWindow" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "bufferWindow"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.buffer_window)
     |> Jsont.Object.mem "filter"

@@ -122,12 +122,12 @@ module Instance : sig
         (** Output only. Status information for each of the specified containers. The status includes the resolved digest for specified images. *)
     containers : Schemas_21b6faff.Container.t list;
         (** Required. Holds the single container that defines the unit of execution for this Instance. *)
-    create_time : string option;  (** Output only. The creation time. *)
+    create_time : Ptime.t option;  (** Output only. The creation time. *)
     creator : string;
         (** Output only. Email address of the authenticated creator. *)
     default_uri_disabled : bool;
         (** Optional. Disables public resolution of the default URI of this Instance. *)
-    delete_time : string option;  (** Output only. The deletion time. *)
+    delete_time : Ptime.t option;  (** Output only. The deletion time. *)
     description : string;
         (** User-provided description of the Instance. This field currently has a 512-character limit. *)
     encryption_key : string;
@@ -135,11 +135,11 @@ module Instance : sig
     encryption_key_revocation_action :
       Instance_encryption_key_revocation_action.t;
         (** The action to take if the encryption key is revoked. *)
-    encryption_key_shutdown_duration : string option;
+    encryption_key_shutdown_duration : Ptime.Span.t option;
         (** If [encryption_key_revocation_action] is [SHUTDOWN], the duration before shutting down all instances. The minimum increment is 1 hour. *)
     etag : string;
         (** Optional. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. For a deleted resource, the time after which it will be permamently deleted. *)
     generation : int64;
         (** Output only. A number that monotonically increases every time the user modifies the desired state. Please note that unlike v1, this is an [int64] value. As with most Google APIs, its JSON representation will be a [string] instead of an [integer]. *)
@@ -177,7 +177,7 @@ module Instance : sig
         (** Output only. The Condition of this Instance, containing its readiness status, and detailed error information in case it did not reach a serving state. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
     uid : string;
         (** Output only. Server assigned unique identifier for the trigger. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. *)
-    update_time : string option;  (** Output only. The last-modified time. *)
+    update_time : Ptime.t option;  (** Output only. The last-modified time. *)
     urls : string list;
         (** Output only. All URLs serving traffic for this Instance. *)
     volumes : Schemas_21b6faff.Volume.t list;
@@ -197,17 +197,17 @@ module Instance : sig
     ?conditions:Schemas_21b6faff.Condition.t list ->
     ?container_statuses:Schemas_01bd76a9.Container_status.t list ->
     ?containers:Schemas_21b6faff.Container.t list ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?creator:string ->
     ?default_uri_disabled:bool ->
-    ?delete_time:string ->
+    ?delete_time:Ptime.t ->
     ?description:string ->
     ?encryption_key:string ->
     ?encryption_key_revocation_action:
       Instance_encryption_key_revocation_action.t ->
-    ?encryption_key_shutdown_duration:string ->
+    ?encryption_key_shutdown_duration:Ptime.Span.t ->
     ?etag:string ->
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?generation:int64 ->
     ?gpu_zonal_redundancy_disabled:bool ->
     ?iap_enabled:bool ->
@@ -228,7 +228,7 @@ module Instance : sig
     ?ssh_enabled:bool ->
     ?terminal_condition:Schemas_21b6faff.Condition.t ->
     ?uid:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     ?urls:string list ->
     ?volumes:Schemas_21b6faff.Volume.t list ->
     ?vpc_access:Schemas_21b6faff.Vpc_access.t ->

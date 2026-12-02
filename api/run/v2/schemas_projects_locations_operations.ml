@@ -36,11 +36,12 @@ module List_operations_response = struct
 end
 
 module Wait_operation_request = struct
-  type t = { timeout : string option }
+  type t = { timeout : Ptime.Span.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Wait_operation_request" (fun timeout -> { timeout })
-    |> Jsont.Object.mem "timeout" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timeout"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -275,9 +275,9 @@ end
 @canonical Gcloud_bigquery_v2.Replica *)
 module Replica : sig
   type t = {
-    backfill_completion_time : string option;
+    backfill_completion_time : Ptime.t option;
         (** Output only. The time when the backfill was completed and replica is ready to use. *)
-    creation_time : string option;
+    creation_time : Ptime.t option;
         (** Output only. The timestamp when the replica was created. For any dataset's first replica, this should be set to the dataset's creation_time. *)
     failover_reservation_uri : string option;
         [@ocaml.doc
@@ -294,9 +294,9 @@ module Replica : sig
           "Required. The logical bigquery region where this replica is \
            located. This is upper case if \"US\" or \"EU\", otherwise a lower \
            case cloud region like \"asia-northeast1\"."]
-    primary_assignment_completion_time : string option;
+    primary_assignment_completion_time : Ptime.t option;
         (** Output only. After a new primary assignment is made, this is the time that the dataset's data has been fully replicated to the replica, and after which the system will use current reads in the new primary replica. *)
-    primary_assignment_time : string option;
+    primary_assignment_time : Ptime.t option;
         (** Output only. The time at which the replica was assigned primary. Only one replica will have this field populated at any point. *)
     replica_options : Replica_options.t option;
         (** Optional. Contains modify options on the replica such as set a kms key on the replica. *)
@@ -308,13 +308,13 @@ module Replica : sig
   (** JSON codec. *)
 
   val make :
-    ?backfill_completion_time:string ->
-    ?creation_time:string ->
+    ?backfill_completion_time:Ptime.t ->
+    ?creation_time:Ptime.t ->
     ?failover_reservation_uri:string ->
     ?id:string ->
     ?location:string ->
-    ?primary_assignment_completion_time:string ->
-    ?primary_assignment_time:string ->
+    ?primary_assignment_completion_time:Ptime.t ->
+    ?primary_assignment_time:Ptime.t ->
     ?replica_options:Replica_options.t ->
     ?replica_state:Replica_replica_state.t ->
     unit ->
@@ -576,13 +576,13 @@ end
 @canonical Gcloud_bigquery_v2.Undelete_dataset_request *)
 module Undelete_dataset_request : sig
   type t = {
-    deletion_time : string option;
+    deletion_time : Ptime.t option;
         (** Optional. The exact time when the dataset was deleted. If not specified, the most recently deleted version is undeleted. Undeleting a dataset using deletion time is not supported. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?deletion_time:string -> unit -> t
+  val make : ?deletion_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

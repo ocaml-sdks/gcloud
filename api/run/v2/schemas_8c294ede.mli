@@ -115,23 +115,23 @@ module Revision : sig
         (** Output only. Status information for each of the specified containers. The status includes the resolved digest for specified images. *)
     containers : Schemas_21b6faff.Container.t list;
         (** Holds the list which define the units of execution for this Revision. *)
-    create_time : string option;  (** Output only. The creation time. *)
+    create_time : Ptime.t option;  (** Output only. The creation time. *)
     creator : string;
         (** Output only. Email address of the authenticated creator. *)
-    delete_time : string option;
+    delete_time : Ptime.t option;
         (** Output only. For a deleted resource, the deletion time. It is only populated as a response to a Delete request. *)
     encryption_key : string;
         (** A reference to a customer managed encryption key (CMEK) to use to encrypt this container image. For more information, go to https://cloud.google.com/run/docs/securing/using-cmek *)
     encryption_key_revocation_action :
       Revision_encryption_key_revocation_action.t;
         (** The action to take if the encryption key is revoked. *)
-    encryption_key_shutdown_duration : string option;
+    encryption_key_shutdown_duration : Ptime.Span.t option;
         (** If encryption_key_revocation_action is SHUTDOWN, the duration before shutting down all instances. The minimum increment is 1 hour. *)
     etag : string;
         (** Output only. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. *)
     execution_environment : Revision_execution_environment.t;
         (** The execution environment being used to host this Revision. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. For a deleted resource, the time after which it will be permamently deleted. It is only populated as a response to a Delete request. *)
     generation : int64;
         (** Output only. A number that monotonically increases every time the user modifies the desired state. *)
@@ -165,11 +165,11 @@ module Revision : sig
     service_mesh : Schemas_1b456f2a.Service_mesh.t option;
         (** Enables service mesh connectivity. *)
     session_affinity : bool;  (** Enable session affinity. *)
-    timeout : string option;
+    timeout : Ptime.Span.t option;
         (** Max allowed time for an instance to respond to a request. *)
     uid : string;
         (** Output only. Server assigned unique identifier for the Revision. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. *)
-    update_time : string option;  (** Output only. The last-modified time. *)
+    update_time : Ptime.t option;  (** Output only. The last-modified time. *)
     volumes : Schemas_21b6faff.Volume.t list;
         (** A list of Volumes to make available to containers. *)
     vpc_access : Schemas_21b6faff.Vpc_access.t option;
@@ -190,16 +190,16 @@ module Revision : sig
     ?conditions:Schemas_21b6faff.Condition.t list ->
     ?container_statuses:Schemas_01bd76a9.Container_status.t list ->
     ?containers:Schemas_21b6faff.Container.t list ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?creator:string ->
-    ?delete_time:string ->
+    ?delete_time:Ptime.t ->
     ?encryption_key:string ->
     ?encryption_key_revocation_action:
       Revision_encryption_key_revocation_action.t ->
-    ?encryption_key_shutdown_duration:string ->
+    ?encryption_key_shutdown_duration:Ptime.Span.t ->
     ?etag:string ->
     ?execution_environment:Revision_execution_environment.t ->
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?generation:int64 ->
     ?gpu_zonal_redundancy_disabled:bool ->
     ?labels:string Gcloud_runtime.String_map.t ->
@@ -218,9 +218,9 @@ module Revision : sig
     ?service_account:string ->
     ?service_mesh:Schemas_1b456f2a.Service_mesh.t ->
     ?session_affinity:bool ->
-    ?timeout:string ->
+    ?timeout:Ptime.Span.t ->
     ?uid:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     ?volumes:Schemas_21b6faff.Volume.t list ->
     ?vpc_access:Schemas_21b6faff.Vpc_access.t ->
     ?workload_identity_config:Schemas_4693eaa8.Workload_identity_config.t ->

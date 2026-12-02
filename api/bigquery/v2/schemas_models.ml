@@ -597,7 +597,7 @@ module Training_run = struct
     evaluation_metrics : Schemas_e5198e3e.Evaluation_metrics.t option;
     model_level_global_explanation : Global_explanation.t option;
     results : Schemas_e5198e3e.Iteration_result.t list option;
-    start_time : string option;
+    start_time : Ptime.t option;
     training_options : Schemas_e5198e3e.Training_options.t option;
     training_start_time : int64 option;
     vertex_ai_model_id : string option;
@@ -649,7 +649,8 @@ module Training_run = struct
          (Jsont.option (Jsont.list Schemas_e5198e3e.Iteration_result.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.results)
-    |> Jsont.Object.mem "startTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "startTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.mem "trainingOptions"

@@ -28,7 +28,7 @@ end
 
 module Index_config = struct
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
     field_path : string;
     type_ : Index_config_type.t;
   }
@@ -36,7 +36,8 @@ module Index_config = struct
   let jsont =
     Jsont.Object.map ~kind:"Index_config" (fun create_time field_path type_ ->
         { create_time; field_path; type_ })
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "fieldPath"
@@ -94,7 +95,7 @@ module Log_bucket = struct
   type t = {
     analytics_enabled : bool;
     cmek_settings : Schemas_8b329916.Cmek_settings.t option;
-    create_time : string option;
+    create_time : Ptime.t option;
     description : string;
     index_configs : Index_config.t list;
     lifecycle_state : Log_bucket_lifecycle_state.t;
@@ -102,7 +103,7 @@ module Log_bucket = struct
     name : string;
     restricted_fields : string list;
     retention_days : int;
-    update_time : string option;
+    update_time : Ptime.t option;
   }
 
   let jsont =
@@ -142,7 +143,8 @@ module Log_bucket = struct
          (Jsont.option Schemas_8b329916.Cmek_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cmek_settings)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "description"
@@ -183,7 +185,8 @@ module Log_bucket = struct
          ~dec_absent:0
          ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.retention_days)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

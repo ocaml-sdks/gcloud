@@ -7,7 +7,7 @@
 @canonical Gcloud_cloudresourcemanager_v3.Tag_hold *)
 module Tag_hold : sig
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. The time this TagHold was created. *)
     help_link : string;
         (** Optional. A URL where an end user can learn more about removing this hold. E.g. [https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing] *)
@@ -23,7 +23,7 @@ module Tag_hold : sig
   (** JSON codec. *)
 
   val make :
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?help_link:string ->
     ?holder:string ->
     ?name:string ->

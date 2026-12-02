@@ -303,8 +303,8 @@ module Presence : sig
     items : Schemas_88e97f02_2.Item.t list;
     note : string option; (** proto3 optional. *)
     item : Schemas_88e97f02_2.Item.t option; (** An item. *)
-    expire_time : string option; (** In oneof expiration (a Timestamp). *)
-    ttl : string option; (** In oneof expiration (a Duration). *)
+    expire_time : Ptime.t option; (** In oneof expiration (a Timestamp). *)
+    ttl : Ptime.Span.t option; (** In oneof expiration (a Duration). *)
     limit : int option; (** A google.protobuf.Int32Value. *)
     wrong : string option; (** Annotated as repeated: stays an option. *)
     unannotated : string option; (** Not in the annotations: stays an option. *)
@@ -322,7 +322,7 @@ name "", count 0, size 0, ratio 0, enabled false, blob "", state STATE_UNSPECIFI
   encoded: {}
 zero values of options (kept):
 name "", count 0, size 0, ratio 0, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode MODE_A, tags 0, kinds 0, labels 0, items 0, note "", limit 0
-  encoded: {"mode":"MODE_A","note":"","expireTime":"","limit":0,"wrong":""}
+  encoded: {"mode":"MODE_A","note":"","limit":0,"wrong":""}
 set:
 name "n", count 2, size 3, ratio 0.5, enabled true, blob "\000\001", state ON, severity ERROR, mode None, tags 1, kinds 1, labels 1, items 1, note None, limit None
   encoded: {"name":"n","count":2,"size":"3","ratio":0.5,"enabled":true,"blob":"AAE=","state":"ON","severity":"ERROR","tags":["t"],"kinds":["BIG"],"labels":{"k":"v"},"items":[{"name":"i"}]}
@@ -333,6 +333,20 @@ make, zero values given or not:
 {}
 {}
 {"severity":"DEBUG","note":"","limit":0}
+== time types: decode, encode
+{"expireTime":"2026-12-02T10:15:40.120+01:00","ttl":"3.5s"}
+  expire_time 2026-12-02T09:15:40.12Z, ttl 3.500s
+  encoded: {"expireTime":"2026-12-02T09:15:40.12Z","ttl":"3.500s"}
+{"expireTime":"2026-12-02T09:15:40.123456789Z","ttl":"-0.000000001s"}
+  expire_time 2026-12-02T09:15:40.123456789Z, ttl -0.000000001s
+  encoded: {"expireTime":"2026-12-02T09:15:40.123456789Z","ttl":"-0.000000001s"}
+{"expireTime":"","ttl":null}
+  expire_time None, ttl None
+  encoded: {}
+{"expireTime":"yesterday"}
+  decode error: "yesterday" is not an RFC 3339 date-time: expected a character in: '0' '1' '2' '3' '4' '5' '6' '7' '8' '9' (at .expireTime)
+{"ttl":"3.5"}
+  decode error: "3.5" is not a duration (seconds, as "3.5s") (at .ttl)
 == media: files.mli
 (** {2 Media upload and download}
 

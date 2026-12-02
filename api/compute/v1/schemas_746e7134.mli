@@ -228,7 +228,7 @@ module Get_health_operation_metadata_health_info : sig
     unhealthy_reason :
       Get_health_operation_metadata_health_info_unhealthy_reason.t option;
         (** Output only. The reason for unhealthy status. *)
-    update_time : string option;
+    update_time : Ptime.t option;
         (** Output only. The time when health info was updated. *)
   }
 
@@ -242,7 +242,7 @@ module Get_health_operation_metadata_health_info : sig
     ?repair_category:Get_health_operation_metadata_health_info_repair_category.t ->
     ?unhealthy_reason:
       Get_health_operation_metadata_health_info_unhealthy_reason.t ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

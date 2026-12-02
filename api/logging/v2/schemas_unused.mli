@@ -77,7 +77,7 @@ module Update_bucket_request : sig
            \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
            For \
            example:\"projects/my-project/locations/global/buckets/my-bucket\""]
-    update_mask : string option;
+    update_mask : string list option;
         (** Required. Field mask that specifies the fields in bucket that need an update. A bucket field will be overwritten if, and only if, it is in the update mask. name and output only fields cannot be updated.For a detailed FieldMask definition, see: https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.FieldMaskFor example: updateMask=retention_days *)
   }
 
@@ -87,7 +87,7 @@ module Update_bucket_request : sig
   val make :
     ?bucket:Schemas_5b535a4b.Log_bucket.t ->
     ?name:string ->
-    ?update_mask:string ->
+    ?update_mask:string list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -100,8 +100,8 @@ module Bucket_metadata : sig
   type t = {
     create_bucket_request : Create_bucket_request.t option;
         (** LongRunningCreateBucket RPC request. *)
-    end_time : string option;  (** The end time of an operation. *)
-    start_time : string option;  (** The create time of an operation. *)
+    end_time : Ptime.t option;  (** The end time of an operation. *)
+    start_time : Ptime.t option;  (** The create time of an operation. *)
     state : Bucket_metadata_state.t;  (** Output only. State of an operation. *)
     update_bucket_request : Update_bucket_request.t option;
         (** LongRunningUpdateBucket RPC request. *)
@@ -112,8 +112,8 @@ module Bucket_metadata : sig
 
   val make :
     ?create_bucket_request:Create_bucket_request.t ->
-    ?end_time:string ->
-    ?start_time:string ->
+    ?end_time:Ptime.t ->
+    ?start_time:Ptime.t ->
     ?state:Bucket_metadata_state.t ->
     ?update_bucket_request:Update_bucket_request.t ->
     unit ->
@@ -159,7 +159,7 @@ module Copy_log_entries_metadata : sig
         [@ocaml.doc
           "Destination to which to copy log entries.For example, a Cloud \
            Storage bucket:\"storage.googleapis.com/my-cloud-storage-bucket\""]
-    end_time : string option;  (** The end time of an operation. *)
+    end_time : Ptime.t option;  (** The end time of an operation. *)
     progress : int;  (** Estimated progress of the operation (0 - 100%). *)
     request : Schemas_entries.Copy_log_entries_request.t option;
         (** CopyLogEntries RPC request. This field is deprecated and not used.
@@ -169,7 +169,7 @@ module Copy_log_entries_metadata : sig
         [@ocaml.doc
           "Source from which to copy log entries.For example, a log \
            bucket:\"projects/my-project/locations/global/buckets/my-source-bucket\""]
-    start_time : string option;  (** The create time of an operation. *)
+    start_time : Ptime.t option;  (** The create time of an operation. *)
     state : Copy_log_entries_metadata_state.t;
         (** Output only. State of an operation. *)
     verb : string option;
@@ -189,11 +189,11 @@ module Copy_log_entries_metadata : sig
   val make :
     ?cancellation_requested:bool ->
     ?destination:string ->
-    ?end_time:string ->
+    ?end_time:Ptime.t ->
     ?progress:int ->
     ?request:Schemas_entries.Copy_log_entries_request.t ->
     ?source:string ->
-    ?start_time:string ->
+    ?start_time:Ptime.t ->
     ?state:Copy_log_entries_metadata_state.t ->
     ?verb:string ->
     ?writer_identity:string ->
@@ -286,8 +286,8 @@ module Link_metadata : sig
         (** CreateLink RPC request. *)
     delete_link_request : Delete_link_request.t option;
         (** DeleteLink RPC request. *)
-    end_time : string option;  (** The end time of an operation. *)
-    start_time : string option;  (** The start time of an operation. *)
+    end_time : Ptime.t option;  (** The end time of an operation. *)
+    start_time : Ptime.t option;  (** The start time of an operation. *)
     state : Link_metadata_state.t;  (** Output only. State of an operation. *)
   }
 
@@ -297,8 +297,8 @@ module Link_metadata : sig
   val make :
     ?create_link_request:Create_link_request.t ->
     ?delete_link_request:Delete_link_request.t ->
-    ?end_time:string ->
-    ?start_time:string ->
+    ?end_time:Ptime.t ->
+    ?start_time:Ptime.t ->
     ?state:Link_metadata_state.t ->
     unit ->
     t
@@ -378,7 +378,7 @@ module Log_line : sig
     severity : Log_line_severity.t;  (** Severity of this log entry. *)
     source_location : Source_location.t option;
         (** Where in the source code this log message was written. *)
-    time : string option;  (** Approximate time when this log entry was made. *)
+    time : Ptime.t option;  (** Approximate time when this log entry was made. *)
   }
 
   val jsont : t Jsont.t
@@ -388,7 +388,7 @@ module Log_line : sig
     ?log_message:string ->
     ?severity:Log_line_severity.t ->
     ?source_location:Source_location.t ->
-    ?time:string ->
+    ?time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -425,7 +425,7 @@ module Request_log : sig
     app_id : string;  (** Application that handled this request. *)
     cost : float;
         (** An indication of the relative cost of serving this request. *)
-    end_time : string option;  (** Time when the request finished. *)
+    end_time : Ptime.t option;  (** Time when the request finished. *)
     finished : bool;  (** Whether this request is finished or active. *)
     first : bool;
         (** Whether this is the first RequestLog entry for this request. If an active request has several RequestLog entries written to Stackdriver Logging, then this field will be set for one of them. *)
@@ -438,7 +438,7 @@ module Request_log : sig
     instance_index : int;
         (** If the instance processing this request belongs to a manually scaled module, then this is the 0-based index of the instance. Otherwise, this value is -1. *)
     ip : string;  (** Origin IP address. *)
-    latency : string option;  (** Latency of the request. *)
+    latency : Ptime.Span.t option;  (** Latency of the request. *)
     line : Log_line.t list;
         (** A list of log lines emitted by the application while serving this request. *)
     mega_cycles : int64;
@@ -451,7 +451,7 @@ module Request_log : sig
         (** Module of the application that handled this request. *)
     nickname : string;
         (** The logged-in user who made the request.Most likely, this is the part of the user's email before the \@ sign. The field value is the same for different requests from the same user, but different users can have similar names. This information is also available to the application via the App Engine Users API.This field will be populated starting with App Engine 1.9.21. *)
-    pending_time : string option;
+    pending_time : Ptime.Span.t option;
         (** Time this request spent in the pending request queue. *)
     referrer : string;  (** Referrer URL of request. *)
     request_id : string;
@@ -467,7 +467,7 @@ module Request_log : sig
         (** Source code for the application that handled this request. There can be more than one source reference per deployed application if source code is distributed among multiple repositories. *)
     span_id : string option;
         (** Stackdriver Trace span identifier for this request. *)
-    start_time : string option;  (** Time when the request started. *)
+    start_time : Ptime.t option;  (** Time when the request started. *)
     status : int;  (** HTTP response status code. Example: 200, 404. *)
     task_name : string;
         (** Task name of the request, in the case of an offline request. *)
@@ -491,7 +491,7 @@ module Request_log : sig
     ?app_engine_release:string ->
     ?app_id:string ->
     ?cost:float ->
-    ?end_time:string ->
+    ?end_time:Ptime.t ->
     ?finished:bool ->
     ?first:bool ->
     ?host:string ->
@@ -499,20 +499,20 @@ module Request_log : sig
     ?instance_id:string ->
     ?instance_index:int ->
     ?ip:string ->
-    ?latency:string ->
+    ?latency:Ptime.Span.t ->
     ?line:Log_line.t list ->
     ?mega_cycles:int64 ->
     ?method_:string ->
     ?module_id:string ->
     ?nickname:string ->
-    ?pending_time:string ->
+    ?pending_time:Ptime.Span.t ->
     ?referrer:string ->
     ?request_id:string ->
     ?resource:string ->
     ?response_size:int64 ->
     ?source_reference:Source_reference.t list ->
     ?span_id:string ->
-    ?start_time:string ->
+    ?start_time:Ptime.t ->
     ?status:int ->
     ?task_name:string ->
     ?task_queue_name:string ->

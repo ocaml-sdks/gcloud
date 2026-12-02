@@ -48,7 +48,7 @@ end
 @canonical Gcloud_iam_v1.Workforce_pool_provider_key *)
 module Workforce_pool_provider_key : sig
   type t = {
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. The time after which the key will be permanently deleted and cannot be recovered. Note that the key may get purged before this time if the total limit of keys per provider is exceeded. *)
     key_data : Schemas_77cd3ead.Key_data.t option;
         (** Immutable. Public half of the asymmetric key. *)
@@ -64,7 +64,7 @@ module Workforce_pool_provider_key : sig
   (** JSON codec. *)
 
   val make :
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?key_data:Schemas_77cd3ead.Key_data.t ->
     ?name:string ->
     ?state:Workforce_pool_provider_key_state.t ->

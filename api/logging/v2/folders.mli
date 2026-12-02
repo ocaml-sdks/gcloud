@@ -62,7 +62,7 @@ val get_settings :
 
 val update_settings :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_e5644a69.Settings.t ->
   unit ->
   Schemas_e5644a69.Settings.t Gcloud_runtime.op

@@ -900,7 +900,7 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
           (library\n\
          \ (name %s)\n\
          \ (public_name %s)\n\
-         \ (libraries %s%s jsont)\n\
+         \ (libraries %s%s jsont ptime)\n\
          \ (flags\n\
          \  (:standard -w -a)))\n"
          lib public_name profile.runtime_library

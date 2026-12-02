@@ -240,7 +240,7 @@ module Worker_pool_revision_template : sig
     encryption_key_revocation_action :
       Worker_pool_revision_template_encryption_key_revocation_action.t;
         (** Optional. The action to take if the encryption key is revoked. *)
-    encryption_key_shutdown_duration : string option;
+    encryption_key_shutdown_duration : Ptime.Span.t option;
         (** Optional. If encryption_key_revocation_action is SHUTDOWN, the duration before shutting down all instances. The minimum increment is 1 hour. *)
     gpu_zonal_redundancy_disabled : bool option;
         (** Optional. True if GPU zonal redundancy is disabled on this worker pool. *)
@@ -273,7 +273,7 @@ module Worker_pool_revision_template : sig
     ?encryption_key:string ->
     ?encryption_key_revocation_action:
       Worker_pool_revision_template_encryption_key_revocation_action.t ->
-    ?encryption_key_shutdown_duration:string ->
+    ?encryption_key_shutdown_duration:Ptime.Span.t ->
     ?gpu_zonal_redundancy_disabled:bool ->
     ?labels:string Gcloud_runtime.String_map.t ->
     ?node_selector:Schemas_21b6faff.Node_selector.t ->
@@ -302,20 +302,20 @@ module Worker_pool : sig
         (** Arbitrary version identifier for the API client. *)
     conditions : Schemas_21b6faff.Condition.t list;
         (** Output only. The Conditions of all other associated sub-resources. They contain additional diagnostics information in case the WorkerPool does not reach its Serving state. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
-    create_time : string option;  (** Output only. The creation time. *)
+    create_time : Ptime.t option;  (** Output only. The creation time. *)
     creator : string;
         (** Output only. Email address of the authenticated creator. *)
     custom_audiences : string list;
         (** Deprecated: Not supported, and ignored by Cloud Run.
 
 {b Deprecated.} *)
-    delete_time : string option;
+    delete_time : Ptime.t option;
         (** Output only. The deletion time. It is only populated as a response to a Delete request. *)
     description : string;
         (** User-provided description of the WorkerPool. This field currently has a 512-character limit. *)
     etag : string;
         (** Optional. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. For a deleted resource, the time after which it will be permamently deleted. *)
     generation : int64;
         (** Output only. A number that monotonically increases every time the user modifies the desired state. Please note that unlike v1, this is an int64 value. As with most Google APIs, its JSON representation will be a [string] instead of an [integer]. *)
@@ -350,7 +350,7 @@ module Worker_pool : sig
         (** Output only. Indicates whether Cloud Run Threat Detection monitoring is enabled for the parent project of this worker pool. *)
     uid : string;
         (** Output only. Server assigned unique identifier for the trigger. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. *)
-    update_time : string option;  (** Output only. The last-modified time. *)
+    update_time : Ptime.t option;  (** Output only. The last-modified time. *)
   }
 
   val jsont : t Jsont.t
@@ -362,13 +362,13 @@ module Worker_pool : sig
     ?client:string ->
     ?client_version:string ->
     ?conditions:Schemas_21b6faff.Condition.t list ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?creator:string ->
     ?custom_audiences:string list ->
-    ?delete_time:string ->
+    ?delete_time:Ptime.t ->
     ?description:string ->
     ?etag:string ->
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?generation:int64 ->
     ?instance_split_statuses:Instance_split_status.t list ->
     ?instance_splits:Instance_split.t list ->
@@ -386,7 +386,7 @@ module Worker_pool : sig
     ?terminal_condition:Schemas_21b6faff.Condition.t ->
     ?threat_detection_enabled:bool ->
     ?uid:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

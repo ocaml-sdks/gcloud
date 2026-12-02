@@ -407,8 +407,8 @@ end
 module Rotation = struct
   type t = {
     managed_rotation_status : Managed_rotation_status.t option;
-    next_rotation_time : string option;
-    rotation_period : string option;
+    next_rotation_time : Ptime.t option;
+    rotation_period : Ptime.Span.t option;
   }
 
   let jsont =
@@ -419,10 +419,12 @@ module Rotation = struct
          (Jsont.option Managed_rotation_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.managed_rotation_status)
-    |> Jsont.Object.mem "nextRotationTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "nextRotationTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next_rotation_time)
-    |> Jsont.Object.mem "rotationPeriod" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "rotationPeriod"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rotation_period)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -482,10 +484,10 @@ end
 module Secret = struct
   type t = {
     annotations : string Gcloud_runtime.String_map.t;
-    create_time : string option;
+    create_time : Ptime.t option;
     customer_managed_encryption : Customer_managed_encryption.t option;
     etag : string;
-    expire_time : string option;
+    expire_time : Ptime.t option;
     labels : string Gcloud_runtime.String_map.t;
     name : string;
     policy_member : Resource_policy_member.t option;
@@ -494,9 +496,9 @@ module Secret = struct
     secret_type : Secret_secret_type.t;
     tags : string Gcloud_runtime.String_map.t;
     topics : Topic.t list;
-    ttl : string option;
+    ttl : Ptime.Span.t option;
     version_aliases : int64 Gcloud_runtime.String_map.t;
-    version_destroy_ttl : string option;
+    version_destroy_ttl : Ptime.Span.t option;
   }
 
   let jsont =
@@ -543,7 +545,8 @@ module Secret = struct
          ~dec_absent:Gcloud_runtime.String_map.empty
          ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.annotations)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "customerManagedEncryption"
@@ -555,7 +558,8 @@ module Secret = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expireTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "labels"
@@ -596,7 +600,7 @@ module Secret = struct
          ~dec_absent:[]
          ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.topics)
-    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "ttl" (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.mem "versionAliases"
@@ -605,7 +609,8 @@ module Secret = struct
          ~dec_absent:Gcloud_runtime.String_map.empty
          ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.version_aliases)
-    |> Jsont.Object.mem "versionDestroyTtl" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "versionDestroyTtl"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version_destroy_ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -715,7 +720,7 @@ module Rotate_secret_request = struct
 end
 
 module Set_iam_policy_request = struct
-  type t = { policy : Policy.t option; update_mask : string option }
+  type t = { policy : Policy.t option; update_mask : string list option }
 
   let jsont =
     Jsont.Object.map ~kind:"Set_iam_policy_request" (fun policy update_mask ->
@@ -723,7 +728,8 @@ module Set_iam_policy_request = struct
     |> Jsont.Object.mem "policy" (Jsont.option Policy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policy)
-    |> Jsont.Object.mem "updateMask" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateMask"
+         (Gcloud_runtime.optional Gcloud_runtime.field_mask)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_mask)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

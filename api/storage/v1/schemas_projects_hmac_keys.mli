@@ -20,9 +20,9 @@ module Hmac_key_metadata : sig
         (** The email address of the key's associated service account. *)
     state : string option;
         (** The state of the key. Can be one of ACTIVE, INACTIVE, or DELETED. *)
-    time_created : string option;
+    time_created : Ptime.t option;
         (** The creation time of the HMAC key in RFC 3339 format. *)
-    updated : string option;
+    updated : Ptime.t option;
         (** The last modification time of the HMAC key metadata in RFC 3339 format. *)
   }
 
@@ -38,8 +38,8 @@ module Hmac_key_metadata : sig
     ?self_link:string ->
     ?service_account_email:string ->
     ?state:string ->
-    ?time_created:string ->
-    ?updated:string ->
+    ?time_created:Ptime.t ->
+    ?updated:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -52,7 +52,7 @@ end
 module Log_sink = struct
   type t = {
     bigquery_options : Big_query_options.t option;
-    create_time : string option;
+    create_time : Ptime.t option;
     description : string;
     destination : string;
     disabled : bool;
@@ -63,7 +63,7 @@ module Log_sink = struct
     name : string;
     output_version_format : Log_sink_output_version_format.t;
     resource_name : string option;
-    update_time : string option;
+    update_time : Ptime.t option;
     writer_identity : string;
   }
 
@@ -104,7 +104,8 @@ module Log_sink = struct
     |> Jsont.Object.mem "bigqueryOptions" (Jsont.option Big_query_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bigquery_options)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "description"
@@ -157,7 +158,8 @@ module Log_sink = struct
     |> Jsont.Object.mem "resourceName" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource_name)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.mem "writerIdentity"

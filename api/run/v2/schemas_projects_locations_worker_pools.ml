@@ -299,7 +299,7 @@ module Worker_pool_revision_template = struct
     encryption_key : string;
     encryption_key_revocation_action :
       Worker_pool_revision_template_encryption_key_revocation_action.t;
-    encryption_key_shutdown_duration : string option;
+    encryption_key_shutdown_duration : Ptime.Span.t option;
     gpu_zonal_redundancy_disabled : bool option;
     labels : string Gcloud_runtime.String_map.t;
     node_selector : Schemas_21b6faff.Node_selector.t option;
@@ -390,7 +390,7 @@ module Worker_pool_revision_template = struct
              .ENCRYPTION_KEY_REVOCATION_ACTION_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.encryption_key_revocation_action)
     |> Jsont.Object.mem "encryptionKeyShutdownDuration"
-         (Jsont.option Jsont.string)
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.encryption_key_shutdown_duration)
     |> Jsont.Object.mem "gpuZonalRedundancyDisabled" (Jsont.option Jsont.bool)
@@ -471,13 +471,13 @@ module Worker_pool = struct
     client : string;
     client_version : string;
     conditions : Schemas_21b6faff.Condition.t list;
-    create_time : string option;
+    create_time : Ptime.t option;
     creator : string;
     custom_audiences : string list;
-    delete_time : string option;
+    delete_time : Ptime.t option;
     description : string;
     etag : string;
-    expire_time : string option;
+    expire_time : Ptime.t option;
     generation : int64;
     instance_split_statuses : Instance_split_status.t list;
     instance_splits : Instance_split.t list;
@@ -495,7 +495,7 @@ module Worker_pool = struct
     terminal_condition : Schemas_21b6faff.Condition.t option;
     threat_detection_enabled : bool;
     uid : string;
-    update_time : string option;
+    update_time : Ptime.t option;
   }
 
   let jsont =
@@ -590,7 +590,8 @@ module Worker_pool = struct
          ~dec_absent:[]
          ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.conditions)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "creator"
@@ -603,7 +604,8 @@ module Worker_pool = struct
          ~dec_absent:[]
          ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.custom_audiences)
-    |> Jsont.Object.mem "deleteTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleteTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_time)
     |> Jsont.Object.mem "description"
@@ -616,7 +618,8 @@ module Worker_pool = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expireTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "generation"
@@ -704,7 +707,8 @@ module Worker_pool = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

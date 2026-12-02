@@ -27,7 +27,7 @@ module Date_time = struct
     nanos : int option;
     seconds : int option;
     time_zone : Time_zone.t option;
-    utc_offset : string option;
+    utc_offset : Ptime.Span.t option;
     year : int option;
   }
 
@@ -66,7 +66,8 @@ module Date_time = struct
     |> Jsont.Object.mem "timeZone" (Jsont.option Time_zone.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time_zone)
-    |> Jsont.Object.mem "utcOffset" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "utcOffset"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.utc_offset)
     |> Jsont.Object.mem "year" (Jsont.option Jsont.int)

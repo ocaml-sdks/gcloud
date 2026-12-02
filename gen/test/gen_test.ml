@@ -274,6 +274,30 @@ let () =
       Ex.Presence.make ~severity:Ex.Presence_severity.DEBUG ~note:"" ~limit:0 ();
     ]
 
+(* Timestamps and durations (PLAN 6.7): Ptime values, options; a value
+   read back is the same instant or span, written in UTC with the digits
+   needed (a timestamp) or as protobuf writes it (a duration). *)
+let () =
+  print_endline "== time types: decode, encode";
+  List.iter
+    (fun s ->
+      match Gcloud_runtime.decode_json Ex.Presence.jsont s with
+      | Ok p ->
+          Printf.printf "%s\n  expire_time %s, ttl %s\n  encoded: %s\n" s
+            (Option.fold ~none:"None" ~some:Gcloud_runtime.date_time_to_string
+               p.expire_time)
+            (Option.fold ~none:"None" ~some:Gcloud_runtime.duration_to_string
+               p.ttl)
+            (Result.get_ok (Jsont_bytesrw.encode_string Ex.Presence.jsont p))
+      | Error e -> Printf.printf "%s\n  decode error: %s\n" s e)
+    [
+      {|{"expireTime":"2026-12-02T10:15:40.120+01:00","ttl":"3.5s"}|};
+      {|{"expireTime":"2026-12-02T09:15:40.123456789Z","ttl":"-0.000000001s"}|};
+      {|{"expireTime":"","ttl":null}|};
+      {|{"expireTime":"yesterday"}|};
+      {|{"ttl":"3.5"}|};
+    ]
+
 (* Media variants, run by Gcloud_media's protocols over a runner that
    prints each request (multipart boundaries masked) and answers it at
    once: a session URI to a resumable upload's start, else [answer]. *)

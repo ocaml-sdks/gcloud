@@ -7,7 +7,7 @@
 @canonical Gcloud_logging_v2.Log_exclusion *)
 module Log_exclusion : sig
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. The creation timestamp of the exclusion.This field may not be present for older exclusions. *)
     description : string;  (** Optional. A description of this exclusion. *)
     disabled : bool;
@@ -20,7 +20,7 @@ module Log_exclusion : sig
            \"load-balancer-exclusion\". Identifiers are limited to 100 \
            characters and can include only letters, digits, underscores, \
            hyphens, and periods. First character has to be alphanumeric."]
-    update_time : string option;
+    update_time : Ptime.t option;
         (** Output only. The last update timestamp of the exclusion.This field may not be present for older exclusions. *)
   }
 
@@ -28,12 +28,12 @@ module Log_exclusion : sig
   (** JSON codec. *)
 
   val make :
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?description:string ->
     ?disabled:bool ->
     ?filter:string ->
     ?name:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -13,9 +13,9 @@ val add_resource_policies :
   zone:string ->
   disk:string ->
   ?request_id:string ->
-  body:Schemas_161.Disks_add_resource_policies_request.t ->
+  body:Schemas_disks.Disks_add_resource_policies_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Adds existing resource policies to a disk. You can only add one policy which will be applied to this disk for scheduling snapshot creation.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks/{disk}/addResourcePolicies]
@@ -47,7 +47,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_161.Disk_aggregated_list.t Gcloud_runtime.op
+  Schemas_disks.Disk_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of persistent disks.\n\n\
    To prevent failure, it is recommended that you set the \
@@ -137,9 +137,9 @@ val bulk_insert :
   project:string ->
   zone:string ->
   ?request_id:string ->
-  body:Schemas_165.Bulk_insert_disk_resource.t ->
+  body:Schemas_b3ff930c.Bulk_insert_disk_resource.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Bulk create a set of disks.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks/bulkInsert]
@@ -165,9 +165,9 @@ val bulk_set_labels :
   zone:string ->
   ?request_id:string ->
   ?resource:string ->
-  body:Schemas_161.Bulk_zone_set_labels_request.t ->
+  body:Schemas_disks.Bulk_zone_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on many disks at once. To learn more about labels, read theLabeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks/bulkSetLabels]
@@ -196,9 +196,9 @@ val create_snapshot :
   disk:string ->
   ?guest_flush:bool ->
   ?request_id:string ->
-  body:Schemas_166.Snapshot.t ->
+  body:Schemas_3a29bdd2.Snapshot.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a snapshot of a specified persistent disk. For regular snapshot creation, consider using snapshots.insert instead, as that method supports more features, such as creating snapshots in a project different from the source disk project.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks/{disk}/createSnapshot]
@@ -229,7 +229,7 @@ val delete :
   disk:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified persistent disk. Deleting a disk removes its data permanently and is irreversible. However, deleting a disk does not delete any snapshots previously made from the disk. You must separatelydelete snapshots.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/zones/{zone}/disks/{disk}]
@@ -257,7 +257,7 @@ val get :
   zone:string ->
   disk:string ->
   unit ->
-  Schemas_165.Disk.t Gcloud_runtime.op
+  Schemas_b3ff930c.Disk.t Gcloud_runtime.op
 (** Returns the specified persistent disk.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/disks/{disk}]
@@ -278,7 +278,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/disks/{resource}/getIamPolicy]
@@ -300,9 +300,9 @@ val insert :
   zone:string ->
   ?request_id:string ->
   ?source_image:string ->
-  body:Schemas_165.Disk.t ->
+  body:Schemas_b3ff930c.Disk.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a persistent disk in the specified project using the data in the request. You can create a disk from a source (sourceImage, sourceSnapshot, orsourceDisk) or create an empty 500 GB data disk by omitting all properties. You can also create a disk that is larger than the default size by specifying the sizeGb property.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks]
@@ -333,7 +333,7 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_165.Disk_list.t, Schemas_165.Disk.t) Gcloud_runtime.Page.t
+  (Schemas_b3ff930c.Disk_list.t, Schemas_b3ff930c.Disk.t) Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of persistent disks contained within the specified zone.\n\n\
@@ -417,9 +417,9 @@ val remove_resource_policies :
   zone:string ->
   disk:string ->
   ?request_id:string ->
-  body:Schemas_161.Disks_remove_resource_policies_request.t ->
+  body:Schemas_disks.Disks_remove_resource_policies_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Removes resource policies from a disk.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks/{disk}/removeResourcePolicies]
@@ -447,9 +447,9 @@ val resize :
   zone:string ->
   disk:string ->
   ?request_id:string ->
-  body:Schemas_161.Disks_resize_request.t ->
+  body:Schemas_disks.Disks_resize_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Resizes the specified persistent disk. You can only increase the size of the disk.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks/{disk}/resize]
@@ -476,9 +476,9 @@ val set_iam_policy :
   project:string ->
   zone:string ->
   resource:string ->
-  body:Schemas_163.Zone_set_policy_request.t ->
+  body:Schemas_2206b2a1.Zone_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks/{resource}/setIamPolicy]
@@ -498,9 +498,9 @@ val set_labels :
   zone:string ->
   resource:string ->
   ?request_id:string ->
-  body:Schemas_164.Zone_set_labels_request.t ->
+  body:Schemas_23ee4b2b.Zone_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on a disk. To learn more about labels, read theLabeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks/{resource}/setLabels]
@@ -528,9 +528,9 @@ val start_async_replication :
   zone:string ->
   disk:string ->
   ?request_id:string ->
-  body:Schemas_161.Disks_start_async_replication_request.t ->
+  body:Schemas_disks.Disks_start_async_replication_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Starts asynchronous replication. Must be invoked on the primary disk.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks/{disk}/startAsyncReplication]
@@ -559,7 +559,7 @@ val stop_async_replication :
   disk:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Stops asynchronous replication. Can be invoked either on the primary or on the secondary disk.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks/{disk}/stopAsyncReplication]
@@ -586,9 +586,9 @@ val stop_group_async_replication :
   project:string ->
   zone:string ->
   ?request_id:string ->
-  body:Schemas_165.Disks_stop_group_async_replication_resource.t ->
+  body:Schemas_b3ff930c.Disks_stop_group_async_replication_resource.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Stops asynchronous replication for a consistency group of disks. Can be invoked either in the primary or secondary scope.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks/stopGroupAsyncReplication]
@@ -613,9 +613,9 @@ val test_iam_permissions :
   project:string ->
   zone:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks/{resource}/testIamPermissions]
@@ -637,9 +637,9 @@ val update :
   ?paths:string list ->
   ?request_id:string ->
   ?update_mask:string ->
-  body:Schemas_165.Disk.t ->
+  body:Schemas_b3ff930c.Disk.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified disk with the data included in the request. The update is performed only on selected fields included as part of update-mask.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/zones/{zone}/disks/{disk}]
@@ -669,9 +669,9 @@ val update_kms_key :
   zone:string ->
   disk:string ->
   ?request_id:string ->
-  body:Schemas_161.Disk_update_kms_key_request.t ->
+  body:Schemas_disks.Disk_update_kms_key_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Rotates the customer-managed encryption key to the latest version for the specified persistent disk.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks/{disk}/updateKmsKey]

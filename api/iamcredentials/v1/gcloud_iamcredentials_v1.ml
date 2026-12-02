@@ -25,21 +25,29 @@ end
 
 (** {1 Schemas} *)
 
-module Generate_access_token_request = Schemas_3.Generate_access_token_request
-module Generate_access_token_response = Schemas_3.Generate_access_token_response
-module Generate_id_token_request = Schemas_3.Generate_id_token_request
-module Generate_id_token_response = Schemas_3.Generate_id_token_response
+module Generate_access_token_request =
+  Schemas_projects_service_accounts.Generate_access_token_request
+
+module Generate_access_token_response =
+  Schemas_projects_service_accounts.Generate_access_token_response
+
+module Generate_id_token_request =
+  Schemas_projects_service_accounts.Generate_id_token_request
+
+module Generate_id_token_response =
+  Schemas_projects_service_accounts.Generate_id_token_response
 
 module Service_account_allowed_locations =
-  Schemas_3.Service_account_allowed_locations
+  Schemas_projects_service_accounts.Service_account_allowed_locations
 
-module Sign_blob_request = Schemas_3.Sign_blob_request
-module Sign_blob_response = Schemas_3.Sign_blob_response
-module Sign_jwt_request = Schemas_3.Sign_jwt_request
-module Sign_jwt_response = Schemas_3.Sign_jwt_response
+module Sign_blob_request = Schemas_projects_service_accounts.Sign_blob_request
+module Sign_blob_response = Schemas_projects_service_accounts.Sign_blob_response
+module Sign_jwt_request = Schemas_projects_service_accounts.Sign_jwt_request
+module Sign_jwt_response = Schemas_projects_service_accounts.Sign_jwt_response
 
 module Workforce_pool_allowed_locations =
-  Schemas_1.Workforce_pool_allowed_locations
+  Schemas_locations_workforce_pools.Workforce_pool_allowed_locations
 
 module Workload_identity_pool_allowed_locations =
-  Schemas_2.Workload_identity_pool_allowed_locations
+  Schemas_projects_locations_workload_identity_pools
+  .Workload_identity_pool_allowed_locations

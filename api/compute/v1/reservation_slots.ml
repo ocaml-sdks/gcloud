@@ -17,7 +17,9 @@ let get ~project ~zone ~parent_name ~reservation_slot () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id reservation_slot);
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_189.Reservation_slots_get_response.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_reservation_slots.Reservation_slots_get_response.jsont)
+    ()
 
 let get_health ~project ~zone ~parent_name ~reservation_slot ?request_id () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -43,7 +45,7 @@ let get_health ~project ~zone ~parent_name ~reservation_slot ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get_version ~project ~zone ~parent_name ~reservation_slot ?request_id ~body
@@ -67,14 +69,15 @@ let get_version ~project ~zone ~parent_name ~reservation_slot ?request_id ~body
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_189.Reservation_slots_get_version_request.jsont, body))
+         ( Schemas_reservation_slots.Reservation_slots_get_version_request.jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~zone ~parent_name ?filter ?max_results ?order_by ?page_token
@@ -105,12 +108,18 @@ let list ~project ~zone ~parent_name ?filter ?max_results ?order_by ?page_token
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_189.Reservation_slots_list_response.items with
+              match
+                r
+                  .Schemas_reservation_slots.Reservation_slots_list_response
+                   .items
+              with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_189.Reservation_slots_list_response.next_page_token)
-            Schemas_189.Reservation_slots_list_response.jsont))
+              r
+                .Schemas_reservation_slots.Reservation_slots_list_response
+                 .next_page_token)
+            Schemas_reservation_slots.Reservation_slots_list_response.jsont))
     ()
 
 let update ~project ~zone ~parent_name ~reservation_slot ?update_mask ~body () =
@@ -130,12 +139,14 @@ let update ~project ~zone ~parent_name ~reservation_slot ?update_mask ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_189.Reservation_slot.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_reservation_slots.Reservation_slot.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

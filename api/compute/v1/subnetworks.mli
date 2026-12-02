@@ -80,7 +80,7 @@ val aggregated_list :
   ?service_project_number:int64 ->
   ?views:Views.t list ->
   unit ->
-  Schemas_30.Subnetwork_aggregated_list.t Gcloud_runtime.op
+  Schemas_subnetworks.Subnetwork_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of subnetworks.\n\n\
    To prevent failure, Google recommends that you set the \
@@ -176,7 +176,7 @@ val delete :
   subnetwork:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified subnetwork.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/subnetworks/{subnetwork}]
@@ -204,9 +204,9 @@ val expand_ip_cidr_range :
   region:string ->
   subnetwork:string ->
   ?request_id:string ->
-  body:Schemas_30.Subnetworks_expand_ip_cidr_range_request.t ->
+  body:Schemas_subnetworks.Subnetworks_expand_ip_cidr_range_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Expands the IP CIDR range of the subnetwork to a specified value.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/subnetworks/{subnetwork}/expandIpCidrRange]
@@ -235,7 +235,7 @@ val get :
   subnetwork:string ->
   ?views:Get_views.t list ->
   unit ->
-  Schemas_30.Subnetwork.t Gcloud_runtime.op
+  Schemas_subnetworks.Subnetwork.t Gcloud_runtime.op
 (** Returns the specified subnetwork.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/subnetworks/{subnetwork}]
@@ -261,7 +261,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/subnetworks/{resource}/getIamPolicy]
@@ -282,9 +282,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_30.Subnetwork.t ->
+  body:Schemas_subnetworks.Subnetwork.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a subnetwork in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/subnetworks]
@@ -314,7 +314,9 @@ val list :
   ?page_token:string ->
   ?views:List_views.t list ->
   unit ->
-  (Schemas_30.Subnetwork_list.t, Schemas_30.Subnetwork.t) Gcloud_runtime.Page.t
+  ( Schemas_subnetworks.Subnetwork_list.t,
+    Schemas_subnetworks.Subnetwork.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of subnetworks available to the specified project.\n\n\
@@ -406,8 +408,8 @@ val list_usable :
   ?page_token:string ->
   ?service_project:string ->
   unit ->
-  ( Schemas_30.Usable_subnetworks_aggregated_list.t,
-    Schemas_30.Usable_subnetwork.t )
+  ( Schemas_subnetworks.Usable_subnetworks_aggregated_list.t,
+    Schemas_subnetworks.Usable_subnetwork.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -495,9 +497,9 @@ val patch :
   subnetwork:string ->
   ?drain_timeout_seconds:int ->
   ?request_id:string ->
-  body:Schemas_30.Subnetwork.t ->
+  body:Schemas_subnetworks.Subnetwork.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified subnetwork with the data included in the request. Only certain fields can be updated with a patch request as indicated in the field descriptions. You must specify the current fingerprint of the subnetwork resource being patched.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/subnetworks/{subnetwork}]
@@ -531,9 +533,9 @@ val set_iam_policy :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_120.Region_set_policy_request.t ->
+  body:Schemas_99686d05.Region_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/subnetworks/{resource}/setIamPolicy]
@@ -553,9 +555,9 @@ val set_private_ip_google_access :
   region:string ->
   subnetwork:string ->
   ?request_id:string ->
-  body:Schemas_30.Subnetworks_set_private_ip_google_access_request.t ->
+  body:Schemas_subnetworks.Subnetworks_set_private_ip_google_access_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Set whether VMs in this subnet can access Google services without assigning external IP addresses through Private Google Access.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/subnetworks/{subnetwork}/setPrivateIpGoogleAccess]
@@ -582,9 +584,9 @@ val test_iam_permissions :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/subnetworks/{resource}/testIamPermissions]

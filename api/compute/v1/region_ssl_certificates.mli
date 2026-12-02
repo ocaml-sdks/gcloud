@@ -14,7 +14,7 @@ val delete :
   ssl_certificate:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified SslCertificate resource in the region.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/sslCertificates/{sslCertificate}]
@@ -42,7 +42,7 @@ val get :
   region:string ->
   ssl_certificate:string ->
   unit ->
-  Schemas_173.Ssl_certificate.t Gcloud_runtime.op
+  Schemas_1ee51e83.Ssl_certificate.t Gcloud_runtime.op
 (** Returns the specified SslCertificate resource in the specified region. Get a list of available SSL certificates by making a list() request.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/sslCertificates/{sslCertificate}]
@@ -61,9 +61,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_173.Ssl_certificate.t ->
+  body:Schemas_1ee51e83.Ssl_certificate.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a SslCertificate resource in the specified project and region using the data included in the request
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/sslCertificates]
@@ -92,8 +92,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_173.Ssl_certificate_list.t,
-    Schemas_173.Ssl_certificate.t )
+  ( Schemas_1ee51e83.Ssl_certificate_list.t,
+    Schemas_1ee51e83.Ssl_certificate.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

@@ -10,9 +10,10 @@
 
 val generate_access_token :
   name:string ->
-  body:Schemas_3.Generate_access_token_request.t ->
+  body:Schemas_projects_service_accounts.Generate_access_token_request.t ->
   unit ->
-  Schemas_3.Generate_access_token_response.t Gcloud_runtime.op
+  Schemas_projects_service_accounts.Generate_access_token_response.t
+  Gcloud_runtime.op
 (** Generates an OAuth 2.0 access token for a service account.
 
 {b Request:} [POST /v1/{name}:generateAccessToken]
@@ -25,9 +26,10 @@ val generate_access_token :
 
 val generate_id_token :
   name:string ->
-  body:Schemas_3.Generate_id_token_request.t ->
+  body:Schemas_projects_service_accounts.Generate_id_token_request.t ->
   unit ->
-  Schemas_3.Generate_id_token_response.t Gcloud_runtime.op
+  Schemas_projects_service_accounts.Generate_id_token_response.t
+  Gcloud_runtime.op
 (** Generates an OpenID Connect ID token for a service account.
 
 {b Request:} [POST /v1/{name}:generateIdToken]
@@ -41,7 +43,8 @@ val generate_id_token :
 val get_allowed_locations :
   name:string ->
   unit ->
-  Schemas_3.Service_account_allowed_locations.t Gcloud_runtime.op
+  Schemas_projects_service_accounts.Service_account_allowed_locations.t
+  Gcloud_runtime.op
 (** Returns the trust boundary info for a given service account.
 
 {b Request:} [GET /v1/{name}/allowedLocations]
@@ -52,9 +55,9 @@ val get_allowed_locations :
 
 val sign_blob :
   name:string ->
-  body:Schemas_3.Sign_blob_request.t ->
+  body:Schemas_projects_service_accounts.Sign_blob_request.t ->
   unit ->
-  Schemas_3.Sign_blob_response.t Gcloud_runtime.op
+  Schemas_projects_service_accounts.Sign_blob_response.t Gcloud_runtime.op
 (** Signs a blob using a service account's system-managed private key.
 
 {b Request:} [POST /v1/{name}:signBlob]
@@ -67,9 +70,9 @@ val sign_blob :
 
 val sign_jwt :
   name:string ->
-  body:Schemas_3.Sign_jwt_request.t ->
+  body:Schemas_projects_service_accounts.Sign_jwt_request.t ->
   unit ->
-  Schemas_3.Sign_jwt_response.t Gcloud_runtime.op
+  Schemas_projects_service_accounts.Sign_jwt_response.t Gcloud_runtime.op
 (** Signs a JWT using a service account's system-managed private key.
 
 {b Request:} [POST /v1/{name}:signJwt]

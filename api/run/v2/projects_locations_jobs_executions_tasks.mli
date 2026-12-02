@@ -8,7 +8,10 @@
 
     Each function describes a request; run it with a transport. *)
 
-val get : name:string -> unit -> Schemas_16.Task.t Gcloud_runtime.op
+val get :
+  name:string ->
+  unit ->
+  Schemas_projects_locations_jobs_executions_tasks.Task.t Gcloud_runtime.op
 (** Gets information about a Task.
 
 {b Request:} [GET /v2/{name}]
@@ -25,7 +28,9 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  (Schemas_16.List_tasks_response.t, Schemas_16.Task.t) Gcloud_runtime.Page.t
+  ( Schemas_projects_locations_jobs_executions_tasks.List_tasks_response.t,
+    Schemas_projects_locations_jobs_executions_tasks.Task.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Lists Tasks from an Execution of a Job.\n\n\

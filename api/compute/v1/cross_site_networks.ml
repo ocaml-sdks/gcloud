@@ -21,7 +21,7 @@ let delete ~project ~cross_site_network ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~cross_site_network () =
@@ -34,7 +34,9 @@ let get ~project ~cross_site_network () =
            "/global/crossSiteNetworks/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id cross_site_network);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_139.Cross_site_network.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_cross_site_networks.Cross_site_network.jsont)
+    ()
 
 let insert ~project ?request_id ?validate_only ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -53,14 +55,15 @@ let insert ~project ?request_id ?validate_only ~body () =
              validate_only;
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_139.Cross_site_network.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_cross_site_networks.Cross_site_network.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
@@ -86,12 +89,16 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_139.Cross_site_network_list.items with
+              match
+                r.Schemas_cross_site_networks.Cross_site_network_list.items
+              with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_139.Cross_site_network_list.next_page_token)
-            Schemas_139.Cross_site_network_list.jsont))
+              r
+                .Schemas_cross_site_networks.Cross_site_network_list
+                 .next_page_token)
+            Schemas_cross_site_networks.Cross_site_network_list.jsont))
     ()
 
 let patch ~project ~cross_site_network ?request_id ?update_mask ?validate_only
@@ -114,12 +121,13 @@ let patch ~project ~cross_site_network ?request_id ?update_mask ?validate_only
              validate_only;
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_139.Cross_site_network.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_cross_site_networks.Cross_site_network.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

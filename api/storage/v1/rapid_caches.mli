@@ -12,7 +12,8 @@ val disable :
   bucket:string ->
   rapid_cache_id:string ->
   unit ->
-  Schemas_7.Rapid_cache.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_rapid_caches.Rapid_cache.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Disables a Rapid Cache instance.
 
 {b Request:} [POST /storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}/disable]
@@ -31,7 +32,7 @@ val get :
   bucket:string ->
   rapid_cache_id:string ->
   unit ->
-  Schemas_7.Rapid_cache.t Gcloud_runtime.op
+  Schemas_rapid_caches.Rapid_cache.t Gcloud_runtime.op
 (** Returns the metadata of a Rapid Cache instance.
 
 {b Request:} [GET /storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}]
@@ -46,9 +47,10 @@ val get :
 
 val insert :
   bucket:string ->
-  body:Schemas_7.Rapid_cache.t ->
+  body:Schemas_rapid_caches.Rapid_cache.t ->
   unit ->
-  Schemas_7.Rapid_cache.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_rapid_caches.Rapid_cache.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Creates a Rapid Cache instance.
 
 {b Request:} [POST /storage/v1/b/{bucket}/rapidCaches]
@@ -66,8 +68,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_7.Rapid_caches_schema.t,
-    Schemas_7.Rapid_cache.t )
+  ( Schemas_rapid_caches.Rapid_caches_schema.t,
+    Schemas_rapid_caches.Rapid_cache.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Returns a list of Rapid Cache instances of the bucket.
@@ -89,9 +91,10 @@ val list :
 val update :
   bucket:string ->
   rapid_cache_id:string ->
-  body:Schemas_7.Rapid_cache.t ->
+  body:Schemas_rapid_caches.Rapid_cache.t ->
   unit ->
-  Schemas_7.Rapid_cache.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_rapid_caches.Rapid_cache.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Updates the configuration of a Rapid Cache instance.
 
 {b Request:} [PATCH /storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}]

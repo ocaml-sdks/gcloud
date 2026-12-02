@@ -17,7 +17,9 @@ let batch_delete ~project_id ~dataset_id ~table_id ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_20.Batch_delete_row_access_policies_request.jsont, body))
+         ( Schemas_row_access_policies.Batch_delete_row_access_policies_request
+           .jsont,
+           body ))
     ~response:Gcloud_runtime.Empty ()
 
 let delete ~project_id ~dataset_id ~table_id ~policy_id ?force () =
@@ -53,7 +55,9 @@ let get ~project_id ~dataset_id ~table_id ~policy_id () =
            "/rowAccessPolicies/";
            Gcloud_runtime.path_reserved (Stdlib.Fun.id policy_id);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_20.Row_access_policy.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_row_access_policies.Row_access_policy.jsont)
+    ()
 
 let get_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://bigquery.googleapis.com/"
@@ -65,8 +69,9 @@ let get_iam_policy ~resource ~body () =
            ":getIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_18.Get_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_18.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_5188448d.Get_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_5188448d.Policy.jsont) ()
 
 let insert ~project_id ~dataset_id ~table_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://bigquery.googleapis.com/"
@@ -81,8 +86,12 @@ let insert ~project_id ~dataset_id ~table_id ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id table_id);
            "/rowAccessPolicies";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_20.Row_access_policy.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_20.Row_access_policy.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_row_access_policies.Row_access_policy.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_row_access_policies.Row_access_policy.jsont)
+    ()
 
 let list ~project_id ~dataset_id ~table_id ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://bigquery.googleapis.com/"
@@ -110,14 +119,16 @@ let list ~project_id ~dataset_id ~table_id ?page_size ?page_token () =
             ~items:(fun r ->
               match
                 r
-                  .Schemas_20.List_row_access_policies_response
+                  .Schemas_row_access_policies.List_row_access_policies_response
                    .row_access_policies
               with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_20.List_row_access_policies_response.next_page_token)
-            Schemas_20.List_row_access_policies_response.jsont))
+              r
+                .Schemas_row_access_policies.List_row_access_policies_response
+                 .next_page_token)
+            Schemas_row_access_policies.List_row_access_policies_response.jsont))
     ()
 
 let test_iam_permissions ~resource ~body () =
@@ -131,9 +142,10 @@ let test_iam_permissions ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_18.Test_iam_permissions_request.jsont, body))
+         (Schemas_5188448d.Test_iam_permissions_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_18.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_5188448d.Test_iam_permissions_response.jsont)
+    ()
 
 let update ~project_id ~dataset_id ~table_id ~policy_id ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://bigquery.googleapis.com/"
@@ -149,5 +161,9 @@ let update ~project_id ~dataset_id ~table_id ~policy_id ~body () =
            "/rowAccessPolicies/";
            Gcloud_runtime.path_reserved (Stdlib.Fun.id policy_id);
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_20.Row_access_policy.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_20.Row_access_policy.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_row_access_policies.Row_access_policy.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_row_access_policies.Row_access_policy.jsont)
+    ()

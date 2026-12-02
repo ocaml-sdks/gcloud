@@ -11,9 +11,12 @@
 val create :
   parent:string ->
   ?oauth_client_credential_id:string ->
-  body:Schemas_11.Oauth_client_credential.t ->
+  body:
+    Schemas_projects_locations_oauth_clients_credentials.Oauth_client_credential
+    .t ->
   unit ->
-  Schemas_11.Oauth_client_credential.t Gcloud_runtime.op
+  Schemas_projects_locations_oauth_clients_credentials.Oauth_client_credential.t
+  Gcloud_runtime.op
 (** Creates a new OauthClientCredential.
 
 {b Request:} [POST /v1/{parent}/credentials]
@@ -38,7 +41,10 @@ val delete : name:string -> unit -> unit Gcloud_runtime.op
 @param name Required. The name of the OauthClientCredential to delete. Format: [projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}]. Pattern: [^projects/[^/]+/locations/[^/]+/oauthClients/[^/]+/credentials/[^/]+$]. *)
 
 val get :
-  name:string -> unit -> Schemas_11.Oauth_client_credential.t Gcloud_runtime.op
+  name:string ->
+  unit ->
+  Schemas_projects_locations_oauth_clients_credentials.Oauth_client_credential.t
+  Gcloud_runtime.op
 (** Gets an individual OauthClientCredential.
 
 {b Request:} [GET /v1/{name}]
@@ -52,7 +58,10 @@ val get :
 val list :
   parent:string ->
   unit ->
-  Schemas_11.List_oauth_client_credentials_response.t Gcloud_runtime.op
+  Schemas_projects_locations_oauth_clients_credentials
+  .List_oauth_client_credentials_response
+  .t
+  Gcloud_runtime.op
 (** Lists all OauthClientCredentials in an OauthClient.
 
 {b Request:} [GET /v1/{parent}/credentials]
@@ -66,9 +75,12 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_11.Oauth_client_credential.t ->
+  body:
+    Schemas_projects_locations_oauth_clients_credentials.Oauth_client_credential
+    .t ->
   unit ->
-  Schemas_11.Oauth_client_credential.t Gcloud_runtime.op
+  Schemas_projects_locations_oauth_clients_credentials.Oauth_client_credential.t
+  Gcloud_runtime.op
 (** Updates an existing OauthClientCredential.
 
 {b Request:} [PATCH /v1/{name}]

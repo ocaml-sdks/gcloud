@@ -11,7 +11,7 @@
 val create :
   parent:string ->
   ?workforce_pool_provider_id:string ->
-  body:Schemas_23.Workforce_pool_provider.t ->
+  body:Schemas_locations_workforce_pools_providers.Workforce_pool_provider.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new WorkforcePoolProvider in a WorkforcePool. You cannot reuse the name of a deleted provider until 30 days after deletion.
@@ -43,7 +43,10 @@ val delete :
 @param name Required. The name of the provider to delete. Format: [locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}] Pattern: [^locations/[^/]+/workforcePools/[^/]+/providers/[^/]+$]. *)
 
 val get :
-  name:string -> unit -> Schemas_23.Workforce_pool_provider.t Gcloud_runtime.op
+  name:string ->
+  unit ->
+  Schemas_locations_workforce_pools_providers.Workforce_pool_provider.t
+  Gcloud_runtime.op
 (** Gets an individual WorkforcePoolProvider.
 
 {b Request:} [GET /v1/{name}]
@@ -60,8 +63,10 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  ( Schemas_23.List_workforce_pool_providers_response.t,
-    Schemas_23.Workforce_pool_provider.t )
+  ( Schemas_locations_workforce_pools_providers
+    .List_workforce_pool_providers_response
+    .t,
+    Schemas_locations_workforce_pools_providers.Workforce_pool_provider.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all non-deleted WorkforcePoolProviders in a WorkforcePool. If [show_deleted] is set to [true], then deleted providers are also listed.
@@ -85,7 +90,7 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_23.Workforce_pool_provider.t ->
+  body:Schemas_locations_workforce_pools_providers.Workforce_pool_provider.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an existing WorkforcePoolProvider.
@@ -104,7 +109,10 @@ val patch :
 
 val undelete :
   name:string ->
-  body:Schemas_23.Undelete_workforce_pool_provider_request.t ->
+  body:
+    Schemas_locations_workforce_pools_providers
+    .Undelete_workforce_pool_provider_request
+    .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Undeletes a WorkforcePoolProvider, as long as it was deleted fewer than 30 days ago.

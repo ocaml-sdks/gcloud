@@ -19,9 +19,15 @@ let create ~parent ?workforce_pool_provider_scim_token_id ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_27.Workforce_pool_provider_scim_token.jsont, body))
+         ( Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+           .Workforce_pool_provider_scim_token
+           .jsont,
+           body ))
     ~response:
-      (Gcloud_runtime.Json Schemas_27.Workforce_pool_provider_scim_token.jsont)
+      (Gcloud_runtime.Json
+         Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+         .Workforce_pool_provider_scim_token
+         .jsont)
     ()
 
 let delete ~name () =
@@ -30,7 +36,10 @@ let delete ~name () =
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
     ~response:
-      (Gcloud_runtime.Json Schemas_27.Workforce_pool_provider_scim_token.jsont)
+      (Gcloud_runtime.Json
+         Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+         .Workforce_pool_provider_scim_token
+         .jsont)
     ()
 
 let get ~name () =
@@ -39,7 +48,10 @@ let get ~name () =
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
     ~response:
-      (Gcloud_runtime.Json Schemas_27.Workforce_pool_provider_scim_token.jsont)
+      (Gcloud_runtime.Json
+         Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+         .Workforce_pool_provider_scim_token
+         .jsont)
     ()
 
 let list ~parent ?page_size ?page_token ?show_deleted () =
@@ -66,16 +78,20 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
             ~items:(fun r ->
               match
                 r
-                  .Schemas_27.List_workforce_pool_provider_scim_tokens_response
+                  .Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+                   .List_workforce_pool_provider_scim_tokens_response
                    .workforce_pool_provider_scim_tokens
               with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
               r
-                .Schemas_27.List_workforce_pool_provider_scim_tokens_response
+                .Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+                 .List_workforce_pool_provider_scim_tokens_response
                  .next_page_token)
-            Schemas_27.List_workforce_pool_provider_scim_tokens_response.jsont))
+            Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+            .List_workforce_pool_provider_scim_tokens_response
+            .jsont))
     ()
 
 let patch ~name ?update_mask ~body () =
@@ -88,7 +104,13 @@ let patch ~name ?update_mask ~body () =
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_27.Workforce_pool_provider_scim_token.jsont, body))
+         ( Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+           .Workforce_pool_provider_scim_token
+           .jsont,
+           body ))
     ~response:
-      (Gcloud_runtime.Json Schemas_27.Workforce_pool_provider_scim_token.jsont)
+      (Gcloud_runtime.Json
+         Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+         .Workforce_pool_provider_scim_token
+         .jsont)
     ()

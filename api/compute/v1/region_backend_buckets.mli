@@ -14,7 +14,7 @@ val delete :
   backend_bucket:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified regional BackendBucket resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/backendBuckets/{backendBucket}]
@@ -42,7 +42,7 @@ val get :
   region:string ->
   backend_bucket:string ->
   unit ->
-  Schemas_110.Backend_bucket.t Gcloud_runtime.op
+  Schemas_910aa540.Backend_bucket.t Gcloud_runtime.op
 (** Returns the specified regional BackendBucket resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/backendBuckets/{backendBucket}]
@@ -63,7 +63,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/backendBuckets/{resource}/getIamPolicy]
@@ -84,9 +84,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_110.Backend_bucket.t ->
+  body:Schemas_910aa540.Backend_bucket.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a RegionBackendBucket in the specified project in the given scope using the parameters that are included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/backendBuckets]
@@ -115,8 +115,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_110.Backend_bucket_list.t,
-    Schemas_110.Backend_bucket.t )
+  ( Schemas_910aa540.Backend_bucket_list.t,
+    Schemas_910aa540.Backend_bucket.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -206,8 +206,8 @@ val list_usable :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_110.Backend_bucket_list_usable.t,
-    Schemas_110.Backend_bucket.t )
+  ( Schemas_910aa540.Backend_bucket_list_usable.t,
+    Schemas_910aa540.Backend_bucket.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -295,9 +295,9 @@ val patch :
   region:string ->
   backend_bucket:string ->
   ?request_id:string ->
-  body:Schemas_110.Backend_bucket.t ->
+  body:Schemas_910aa540.Backend_bucket.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified  BackendBucket resource with the data included in the request. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/backendBuckets/{backendBucket}]
@@ -324,9 +324,9 @@ val set_iam_policy :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_120.Region_set_policy_request.t ->
+  body:Schemas_99686d05.Region_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/backendBuckets/{resource}/setIamPolicy]
@@ -345,9 +345,9 @@ val test_iam_permissions :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/backendBuckets/{resource}/testIamPermissions]

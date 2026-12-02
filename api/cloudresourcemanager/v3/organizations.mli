@@ -8,7 +8,8 @@
 
     Each function describes a request; run it with a transport. *)
 
-val get : name:string -> unit -> Schemas_18.Organization.t Gcloud_runtime.op
+val get :
+  name:string -> unit -> Schemas_organizations.Organization.t Gcloud_runtime.op
 [@@ocaml.doc
   "Fetches an organization resource identified by the specified resource name.\n\n\
    {b Request:} [GET /v3/{name}]\n\n\
@@ -22,7 +23,7 @@ val get : name:string -> unit -> Schemas_18.Organization.t Gcloud_runtime.op
    \"organizations/1234\". Pattern: [^organizations/[^/]+$]."]
 
 val get_boundary_config :
-  name:string -> unit -> Schemas_4.Boundary_config.t Gcloud_runtime.op
+  name:string -> unit -> Schemas_1ac54506.Boundary_config.t Gcloud_runtime.op
 (** Retrieves the BoundaryConfig identified by the specified [name] (for example, [folders/123456789/boundaryConfig]).
 
 {b Request:} [GET /v3/{name}]
@@ -35,9 +36,9 @@ val get_boundary_config :
 
 val get_iam_policy :
   resource:string ->
-  body:Schemas_5.Get_iam_policy_request.t ->
+  body:Schemas_5e4df6d6.Get_iam_policy_request.t ->
   unit ->
-  Schemas_5.Policy.t Gcloud_runtime.op
+  Schemas_5e4df6d6.Policy.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets the access control policy for an organization resource. The policy may \
    be empty if no such policy or resource exists. The [resource] field should \
@@ -60,8 +61,8 @@ val search :
   ?page_token:string ->
   ?query:string ->
   unit ->
-  ( Schemas_18.Search_organizations_response.t,
-    Schemas_18.Organization.t )
+  ( Schemas_organizations.Search_organizations_response.t,
+    Schemas_organizations.Organization.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Searches organization resources that are visible to the user and satisfy the specified filter. This method returns organizations in an unspecified order. New organizations do not necessarily appear at the end of the results, and may take a small amount of time to appear. Search will only return organizations on which the user has the permission [resourcemanager.organizations.get] or has super admin privileges.
@@ -82,9 +83,9 @@ val search :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_5.Set_iam_policy_request.t ->
+  body:Schemas_5e4df6d6.Set_iam_policy_request.t ->
   unit ->
-  Schemas_5.Policy.t Gcloud_runtime.op
+  Schemas_5e4df6d6.Policy.t Gcloud_runtime.op
 [@@ocaml.doc
   "Sets the access control policy on an organization resource. Replaces any \
    existing policy. The [resource] field should be the organization's resource \
@@ -102,9 +103,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_5.Test_iam_permissions_request.t ->
+  body:Schemas_5e4df6d6.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_5.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_5e4df6d6.Test_iam_permissions_response.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns the permissions that a caller has on the specified organization. \
    The [resource] field should be the organization's resource name, for \
@@ -123,7 +124,7 @@ val test_iam_permissions :
 val update_boundary_config :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_4.Boundary_config.t ->
+  body:Schemas_1ac54506.Boundary_config.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the BoundaryConfig identified by the specified [name] (for example, [folders/123456789/boundaryConfig]).

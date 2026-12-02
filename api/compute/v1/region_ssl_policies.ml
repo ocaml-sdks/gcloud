@@ -23,7 +23,7 @@ let delete ~project ~region ~ssl_policy ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~region ~ssl_policy () =
@@ -38,7 +38,7 @@ let get ~project ~region ~ssl_policy () =
            "/sslPolicies/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id ssl_policy);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_176.Ssl_policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_838de1b2.Ssl_policy.jsont) ()
 
 let get_iam_policy ~project ~region ~resource ?options_requested_policy_version
     () =
@@ -60,7 +60,7 @@ let get_iam_policy ~project ~region ~resource ?options_requested_policy_version
            Gcloud_runtime.Query.opt "optionsRequestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let insert ~project ~region ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -76,14 +76,14 @@ let insert ~project ~region ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_176.Ssl_policy.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_838de1b2.Ssl_policy.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
@@ -111,11 +111,12 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_176.Ssl_policies_list.items with
+              match r.Schemas_838de1b2.Ssl_policies_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_176.Ssl_policies_list.next_page_token)
-            Schemas_176.Ssl_policies_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_838de1b2.Ssl_policies_list.next_page_token)
+            Schemas_838de1b2.Ssl_policies_list.jsont))
     ()
 
 let list_available_features ~project ~region ?filter ?max_results ?order_by
@@ -141,7 +142,7 @@ let list_available_features ~project ~region ?filter ?max_results ?order_by
          ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_176.Ssl_policies_list_available_features_response.jsont)
+         Schemas_838de1b2.Ssl_policies_list_available_features_response.jsont)
     ()
 
 let patch ~project ~region ~ssl_policy ?request_id ~body () =
@@ -159,14 +160,14 @@ let patch ~project ~region ~ssl_policy ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_176.Ssl_policy.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_838de1b2.Ssl_policy.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_iam_policy ~project ~region ~resource ~body () =
@@ -184,8 +185,8 @@ let set_iam_policy ~project ~region ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_120.Region_set_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+         (Schemas_99686d05.Region_set_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let test_iam_permissions ~project ~region ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -201,5 +202,7 @@ let test_iam_permissions ~project ~region ~resource ~body () =
            "/testIamPermissions";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_8.Test_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Test_permissions_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()

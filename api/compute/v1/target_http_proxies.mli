@@ -17,7 +17,8 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_32.Target_http_proxy_aggregated_list.t Gcloud_runtime.op
+  Schemas_target_http_proxies.Target_http_proxy_aggregated_list.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all TargetHttpProxy resources, regional and global, \
    available to the specified project.\n\n\
@@ -110,7 +111,7 @@ val delete :
   target_http_proxy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified TargetHttpProxy resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/targetHttpProxies/{targetHttpProxy}]
@@ -135,7 +136,7 @@ val get :
   project:string ->
   target_http_proxy:string ->
   unit ->
-  Schemas_177.Target_http_proxy.t Gcloud_runtime.op
+  Schemas_cffe4e0c.Target_http_proxy.t Gcloud_runtime.op
 (** Returns the specified TargetHttpProxy resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/targetHttpProxies/{targetHttpProxy}]
@@ -151,9 +152,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_177.Target_http_proxy.t ->
+  body:Schemas_cffe4e0c.Target_http_proxy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a TargetHttpProxy resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetHttpProxies]
@@ -179,8 +180,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_177.Target_http_proxy_list.t,
-    Schemas_177.Target_http_proxy.t )
+  ( Schemas_cffe4e0c.Target_http_proxy_list.t,
+    Schemas_cffe4e0c.Target_http_proxy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -263,9 +264,9 @@ val patch :
   project:string ->
   target_http_proxy:string ->
   ?request_id:string ->
-  body:Schemas_177.Target_http_proxy.t ->
+  body:Schemas_cffe4e0c.Target_http_proxy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified TargetHttpProxy resource with the data included in the request. This method supports PATCH semantics and usesJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/targetHttpProxies/{targetHttpProxy}]
@@ -290,9 +291,9 @@ val set_url_map :
   project:string ->
   target_http_proxy:string ->
   ?request_id:string ->
-  body:Schemas_178.Url_map_reference.t ->
+  body:Schemas_cbb1b508.Url_map_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes the URL map for TargetHttpProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/targetHttpProxies/{targetHttpProxy}/setUrlMap]

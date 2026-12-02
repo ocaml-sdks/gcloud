@@ -12,9 +12,10 @@ val create :
   parent:string ->
   ?instance_id:string ->
   ?validate_only:bool ->
-  body:Schemas_6.Instance.t ->
+  body:Schemas_projects_locations_instances.Instance.t ->
   unit ->
-  Schemas_6.Instance.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_projects_locations_instances.Instance.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Creates an Instance.
 
 {b Request:} [POST /v2/{parent}/instances]
@@ -36,7 +37,8 @@ val delete :
   ?etag:string ->
   ?validate_only:bool ->
   unit ->
-  Schemas_6.Instance.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_projects_locations_instances.Instance.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Deletes an Instance
 
 {b Request:} [DELETE /v2/{name}]
@@ -53,7 +55,10 @@ val delete :
 
 @param validate_only Optional. Indicates that the request should be validated without actually deleting any resources. *)
 
-val get : name:string -> unit -> Schemas_6.Instance.t Gcloud_runtime.op
+val get :
+  name:string ->
+  unit ->
+  Schemas_projects_locations_instances.Instance.t Gcloud_runtime.op
 (** Gets an Instance
 
 {b Request:} [GET /v2/{name}]
@@ -68,7 +73,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_9.Policy.t Gcloud_runtime.op
+  Schemas_409d9a5d.Policy.t Gcloud_runtime.op
 (** Gets the IAM Access Control policy currently in effect for the given Instance. This result does not include any inherited policies.
 
 {b Request:} [GET /v2/{resource}:getIamPolicy]
@@ -87,8 +92,8 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  ( Schemas_6.List_instances_response.t,
-    Schemas_6.Instance.t )
+  ( Schemas_projects_locations_instances.List_instances_response.t,
+    Schemas_projects_locations_instances.Instance.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists Instances. Results are sorted by creation time, descending.
@@ -114,9 +119,10 @@ val patch :
   ?allow_missing:bool ->
   ?update_mask:string ->
   ?validate_only:bool ->
-  body:Schemas_6.Instance.t ->
+  body:Schemas_projects_locations_instances.Instance.t ->
   unit ->
-  Schemas_6.Instance.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_projects_locations_instances.Instance.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Updates an Instance.
 
 {b Request:} [PATCH /v2/{name}]
@@ -137,9 +143,9 @@ val patch :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_9.Set_iam_policy_request.t ->
+  body:Schemas_409d9a5d.Set_iam_policy_request.t ->
   unit ->
-  Schemas_9.Policy.t Gcloud_runtime.op
+  Schemas_409d9a5d.Policy.t Gcloud_runtime.op
 (** Sets the IAM Access control policy for the specified Instance. Overwrites any existing policy.
 
 {b Request:} [POST /v2/{resource}:setIamPolicy]
@@ -152,9 +158,10 @@ val set_iam_policy :
 
 val start :
   name:string ->
-  body:Schemas_6.Start_instance_request.t ->
+  body:Schemas_projects_locations_instances.Start_instance_request.t ->
   unit ->
-  Schemas_6.Instance.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_projects_locations_instances.Instance.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Starts an Instance.
 
 {b Request:} [POST /v2/{name}:start]
@@ -169,9 +176,10 @@ val start :
 
 val stop :
   name:string ->
-  body:Schemas_6.Stop_instance_request.t ->
+  body:Schemas_projects_locations_instances.Stop_instance_request.t ->
   unit ->
-  Schemas_6.Instance.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_projects_locations_instances.Instance.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Stops an Instance.
 
 {b Request:} [POST /v2/{name}:stop]
@@ -186,9 +194,9 @@ val stop :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_9.Test_iam_permissions_request.t ->
+  body:Schemas_409d9a5d.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_9.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_409d9a5d.Test_iam_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified Instance. There are no permissions required for making this API call.
 
 {b Request:} [POST /v2/{resource}:testIamPermissions]

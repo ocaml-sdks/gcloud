@@ -25,7 +25,9 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
            Gcloud_runtime.Query.opt "serviceProjectNumber"
              Stdlib.Int64.to_string service_project_number;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_147.Commitment_aggregated_list.jsont)
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_region_commitments.Commitment_aggregated_list.jsont)
     ()
 
 let get ~project ~region ~commitment () =
@@ -40,7 +42,8 @@ let get ~project ~region ~commitment () =
            "/commitments/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id commitment);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_147.Commitment.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_region_commitments.Commitment.jsont)
+    ()
 
 let insert ~project ~region ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -56,14 +59,16 @@ let insert ~project ~region ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_147.Commitment.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_region_commitments.Commitment.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
@@ -91,11 +96,12 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_147.Commitment_list.items with
+              match r.Schemas_region_commitments.Commitment_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_147.Commitment_list.next_page_token)
-            Schemas_147.Commitment_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_region_commitments.Commitment_list.next_page_token)
+            Schemas_region_commitments.Commitment_list.jsont))
     ()
 
 let update ~project ~region ~commitment ?paths ?request_id ?update_mask ~body ()
@@ -118,12 +124,14 @@ let update ~project ~region ~commitment ?paths ?request_id ?update_mask ~body ()
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
            Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_147.Commitment.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_region_commitments.Commitment.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

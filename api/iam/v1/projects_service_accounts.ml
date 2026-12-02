@@ -13,8 +13,12 @@ let create ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_20.Create_service_account_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_20.Service_account.jsont) ()
+         ( Schemas_projects_service_accounts.Create_service_account_request.jsont,
+           body ))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts.Service_account.jsont)
+    ()
 
 let delete ~name () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://iam.googleapis.com/"
@@ -32,7 +36,9 @@ let disable ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_20.Disable_service_account_request.jsont, body))
+         ( Schemas_projects_service_accounts.Disable_service_account_request
+           .jsont,
+           body ))
     ~response:Gcloud_runtime.Empty ()
 
 let enable ~name ~body () =
@@ -44,7 +50,8 @@ let enable ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_20.Enable_service_account_request.jsont, body))
+         ( Schemas_projects_service_accounts.Enable_service_account_request.jsont,
+           body ))
     ~response:Gcloud_runtime.Empty ()
 
 let get ~name () =
@@ -52,7 +59,10 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_20.Service_account.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts.Service_account.jsont)
+    ()
 
 let get_iam_policy ~resource ?options_requested_policy_version () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -69,7 +79,7 @@ let get_iam_policy ~resource ?options_requested_policy_version () =
            Gcloud_runtime.Query.opt "options.requestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_6.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_cd13015b.Policy.jsont) ()
 
 let list ~name ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://iam.googleapis.com/"
@@ -91,11 +101,17 @@ let list ~name ?page_size ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              r.Schemas_20.List_service_accounts_response.accounts)
+              r
+                .Schemas_projects_service_accounts.List_service_accounts_response
+                 .accounts)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_20.List_service_accounts_response.next_page_token)
-            Schemas_20.List_service_accounts_response.jsont))
+                r
+                  .Schemas_projects_service_accounts
+                   .List_service_accounts_response
+                   .next_page_token)
+            Schemas_projects_service_accounts.List_service_accounts_response
+            .jsont))
     ()
 
 let patch ~name ~body () =
@@ -105,8 +121,12 @@ let patch ~name ~body () =
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_20.Patch_service_account_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_20.Service_account.jsont) ()
+         ( Schemas_projects_service_accounts.Patch_service_account_request.jsont,
+           body ))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts.Service_account.jsont)
+    ()
 
 let set_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -118,8 +138,9 @@ let set_iam_policy ~resource ~body () =
            ":setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_6.Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_6.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_cd13015b.Set_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_cd13015b.Policy.jsont) ()
 
 let sign_blob ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -130,8 +151,13 @@ let sign_blob ~name ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
            ":signBlob";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_20.Sign_blob_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_20.Sign_blob_response.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_service_accounts.Sign_blob_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts.Sign_blob_response.jsont)
+    ()
 
 let sign_jwt ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -140,8 +166,13 @@ let sign_jwt ~name ~body () =
          [
            "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":signJwt";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_20.Sign_jwt_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_20.Sign_jwt_response.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_service_accounts.Sign_jwt_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts.Sign_jwt_response.jsont)
+    ()
 
 let test_iam_permissions ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -154,9 +185,10 @@ let test_iam_permissions ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_6.Test_iam_permissions_request.jsont, body))
+         (Schemas_cd13015b.Test_iam_permissions_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_6.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_cd13015b.Test_iam_permissions_response.jsont)
+    ()
 
 let undelete ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -169,9 +201,13 @@ let undelete ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_20.Undelete_service_account_request.jsont, body))
+         ( Schemas_projects_service_accounts.Undelete_service_account_request
+           .jsont,
+           body ))
     ~response:
-      (Gcloud_runtime.Json Schemas_20.Undelete_service_account_response.jsont)
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts.Undelete_service_account_response
+         .jsont)
     ()
 
 let update ~name ~body () =
@@ -179,8 +215,13 @@ let update ~name ~body () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_20.Service_account.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_20.Service_account.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_service_accounts.Service_account.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts.Service_account.jsont)
+    ()
 
 (** {1 Subresources} *)
 

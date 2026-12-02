@@ -12,7 +12,7 @@ val get :
   project_id:string ->
   ?user_project:string ->
   unit ->
-  Schemas_6.Service_account.t Gcloud_runtime.op
+  Schemas_projects_service_account.Service_account.t Gcloud_runtime.op
 (** Get the email address of this project's Google Cloud Storage service account.
 
 {b Request:} [GET /storage/v1/projects/{projectId}/serviceAccount]

@@ -7,8 +7,8 @@ let create ~name ~body () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_6.Topic.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_6.Topic.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_projects_topics.Topic.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_projects_topics.Topic.jsont) ()
 
 let delete ~topic () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://pubsub.googleapis.com/"
@@ -22,7 +22,7 @@ let get ~topic () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id topic) ])
-    ~response:(Gcloud_runtime.Json Schemas_6.Topic.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_projects_topics.Topic.jsont) ()
 
 let get_iam_policy ~resource ?options_requested_policy_version () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
@@ -39,7 +39,7 @@ let get_iam_policy ~resource ?options_requested_policy_version () =
            Gcloud_runtime.Query.opt "options.requestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_2.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_3bb5d264.Policy.jsont) ()
 
 let list ~project ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
@@ -60,11 +60,12 @@ let list ~project ?page_size ?page_token () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_6.List_topics_response.topics)
+            ~items:(fun r ->
+              r.Schemas_projects_topics.List_topics_response.topics)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_6.List_topics_response.next_page_token)
-            Schemas_6.List_topics_response.jsont))
+                r.Schemas_projects_topics.List_topics_response.next_page_token)
+            Schemas_projects_topics.List_topics_response.jsont))
     ()
 
 let patch ~name ~body () =
@@ -73,8 +74,9 @@ let patch ~name ~body () =
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_6.Update_topic_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_6.Topic.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_topics.Update_topic_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_projects_topics.Topic.jsont) ()
 
 let publish ~topic ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -85,8 +87,11 @@ let publish ~topic ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id topic);
            ":publish";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_6.Publish_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_6.Publish_response.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_topics.Publish_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_projects_topics.Publish_response.jsont) ()
 
 let set_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -98,8 +103,9 @@ let set_iam_policy ~resource ~body () =
            ":setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_2.Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_3bb5d264.Set_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_3bb5d264.Policy.jsont) ()
 
 let test_iam_permissions ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -112,9 +118,10 @@ let test_iam_permissions ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_2.Test_iam_permissions_request.jsont, body))
+         (Schemas_3bb5d264.Test_iam_permissions_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_2.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_3bb5d264.Test_iam_permissions_response.jsont)
+    ()
 
 (** {1 Subresources} *)
 

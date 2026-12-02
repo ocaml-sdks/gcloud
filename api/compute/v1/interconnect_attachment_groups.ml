@@ -22,7 +22,7 @@ let delete ~project ~interconnect_attachment_group ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~interconnect_attachment_group () =
@@ -37,7 +37,10 @@ let get ~project ~interconnect_attachment_group () =
              (Stdlib.Fun.id interconnect_attachment_group);
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_99.Interconnect_attachment_group.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_interconnect_attachment_groups.Interconnect_attachment_group
+         .jsont)
+    ()
 
 let get_iam_policy ~project ~resource ?options_requested_policy_version () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -56,7 +59,7 @@ let get_iam_policy ~project ~resource ?options_requested_policy_version () =
            Gcloud_runtime.Query.opt "optionsRequestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let get_operational_status ~project ~interconnect_attachment_group () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -72,7 +75,7 @@ let get_operational_status ~project ~interconnect_attachment_group () =
          ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_99
+         Schemas_interconnect_attachment_groups
          .Interconnect_attachment_groups_get_operational_status_response
          .jsont)
     ()
@@ -91,14 +94,16 @@ let insert ~project ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_99.Interconnect_attachment_group.jsont, body))
+         ( Schemas_interconnect_attachment_groups.Interconnect_attachment_group
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
@@ -125,15 +130,21 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
               match
-                r.Schemas_99.Interconnect_attachment_groups_list_response.items
+                r
+                  .Schemas_interconnect_attachment_groups
+                   .Interconnect_attachment_groups_list_response
+                   .items
               with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
               r
-                .Schemas_99.Interconnect_attachment_groups_list_response
+                .Schemas_interconnect_attachment_groups
+                 .Interconnect_attachment_groups_list_response
                  .next_page_token)
-            Schemas_99.Interconnect_attachment_groups_list_response.jsont))
+            Schemas_interconnect_attachment_groups
+            .Interconnect_attachment_groups_list_response
+            .jsont))
     ()
 
 let patch ~project ~interconnect_attachment_group ?request_id ?update_mask ~body
@@ -156,14 +167,16 @@ let patch ~project ~interconnect_attachment_group ?request_id ?update_mask ~body
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_99.Interconnect_attachment_group.jsont, body))
+         ( Schemas_interconnect_attachment_groups.Interconnect_attachment_group
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_iam_policy ~project ~resource ~body () =
@@ -179,8 +192,8 @@ let set_iam_policy ~project ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_106.Global_set_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+         (Schemas_b58fae60.Global_set_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let test_iam_permissions ~project ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -194,5 +207,7 @@ let test_iam_permissions ~project ~resource ~body () =
            "/testIamPermissions";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_8.Test_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Test_permissions_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()

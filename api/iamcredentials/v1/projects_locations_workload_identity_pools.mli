@@ -11,7 +11,10 @@
 val get_allowed_locations :
   name:string ->
   unit ->
-  Schemas_2.Workload_identity_pool_allowed_locations.t Gcloud_runtime.op
+  Schemas_projects_locations_workload_identity_pools
+  .Workload_identity_pool_allowed_locations
+  .t
+  Gcloud_runtime.op
 (** Returns the trust boundary info for a given workload identity pool.
 
 {b Request:} [GET /v1/{name}/allowedLocations]

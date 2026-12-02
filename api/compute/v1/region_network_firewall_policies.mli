@@ -15,9 +15,9 @@ val add_association :
   ?associated_policy_to_be_replaced:string ->
   ?replace_existing_association:bool ->
   ?request_id:string ->
-  body:Schemas_11.Firewall_policy_association.t ->
+  body:Schemas_082eca30.Firewall_policy_association.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts an association for the specified network firewall policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/firewallPolicies/{firewallPolicy}/addAssociation]
@@ -51,9 +51,9 @@ val add_rule :
   ?max_priority:int ->
   ?min_priority:int ->
   ?request_id:string ->
-  body:Schemas_10.Firewall_policy_rule.t ->
+  body:Schemas_30ca9752.Firewall_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts a rule into a network firewall policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/firewallPolicies/{firewallPolicy}/addRule]
@@ -87,7 +87,7 @@ val clone_rules :
   ?request_id:string ->
   ?source_firewall_policy:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Copies rules to the specified network firewall policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/firewallPolicies/{firewallPolicy}/cloneRules]
@@ -118,7 +118,7 @@ val delete :
   firewall_policy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified network firewall policy.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/firewallPolicies/{firewallPolicy}]
@@ -146,7 +146,7 @@ val get :
   region:string ->
   firewall_policy:string ->
   unit ->
-  Schemas_11.Firewall_policy.t Gcloud_runtime.op
+  Schemas_082eca30.Firewall_policy.t Gcloud_runtime.op
 (** Returns the specified network firewall policy.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/firewallPolicies/{firewallPolicy}]
@@ -167,7 +167,7 @@ val get_association :
   firewall_policy:string ->
   ?name:string ->
   unit ->
-  Schemas_11.Firewall_policy_association.t Gcloud_runtime.op
+  Schemas_082eca30.Firewall_policy_association.t Gcloud_runtime.op
 (** Gets an association with the specified name.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/firewallPolicies/{firewallPolicy}/getAssociation]
@@ -189,7 +189,8 @@ val get_effective_firewalls :
   region:string ->
   network:string ->
   unit ->
-  Schemas_168.Region_network_firewall_policies_get_effective_firewalls_response
+  Schemas_region_network_firewall_policies
+  .Region_network_firewall_policies_get_effective_firewalls_response
   .t
   Gcloud_runtime.op
 (** Returns the effective firewalls on a given network.
@@ -212,7 +213,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/firewallPolicies/{resource}/getIamPolicy]
@@ -235,7 +236,7 @@ val get_rule :
   firewall_policy:string ->
   ?priority:int ->
   unit ->
-  Schemas_10.Firewall_policy_rule.t Gcloud_runtime.op
+  Schemas_30ca9752.Firewall_policy_rule.t Gcloud_runtime.op
 (** Gets a rule of the specified priority.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/firewallPolicies/{firewallPolicy}/getRule]
@@ -256,9 +257,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_11.Firewall_policy.t ->
+  body:Schemas_082eca30.Firewall_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new network firewall policy in the specified project and region.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/firewallPolicies]
@@ -287,8 +288,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_11.Firewall_policy_list.t,
-    Schemas_11.Firewall_policy.t )
+  ( Schemas_082eca30.Firewall_policy_list.t,
+    Schemas_082eca30.Firewall_policy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -375,9 +376,9 @@ val patch :
   region:string ->
   firewall_policy:string ->
   ?request_id:string ->
-  body:Schemas_11.Firewall_policy.t ->
+  body:Schemas_082eca30.Firewall_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified network firewall policy.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/firewallPolicies/{firewallPolicy}]
@@ -405,9 +406,9 @@ val patch_association :
   region:string ->
   firewall_policy:string ->
   ?request_id:string ->
-  body:Schemas_11.Firewall_policy_association.t ->
+  body:Schemas_082eca30.Firewall_policy_association.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an association for the specified network firewall policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/firewallPolicies/{firewallPolicy}/patchAssociation]
@@ -436,9 +437,9 @@ val patch_rule :
   firewall_policy:string ->
   ?priority:int ->
   ?request_id:string ->
-  body:Schemas_10.Firewall_policy_rule.t ->
+  body:Schemas_30ca9752.Firewall_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches a rule of the specified priority.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/firewallPolicies/{firewallPolicy}/patchRule]
@@ -470,7 +471,7 @@ val remove_association :
   ?name:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Removes an association for the specified network firewall policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/firewallPolicies/{firewallPolicy}/removeAssociation]
@@ -502,7 +503,7 @@ val remove_rule :
   ?priority:int ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a rule of the specified priority.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/firewallPolicies/{firewallPolicy}/removeRule]
@@ -531,9 +532,9 @@ val set_iam_policy :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_120.Region_set_policy_request.t ->
+  body:Schemas_99686d05.Region_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/firewallPolicies/{resource}/setIamPolicy]
@@ -552,9 +553,9 @@ val test_iam_permissions :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/firewallPolicies/{resource}/testIamPermissions]

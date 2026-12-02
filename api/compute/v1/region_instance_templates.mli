@@ -14,7 +14,7 @@ val delete :
   instance_template:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified instance template. Deleting an instance template is permanent and cannot be undone.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/instanceTemplates/{instanceTemplate}]
@@ -42,7 +42,7 @@ val get :
   region:string ->
   instance_template:string ->
   unit ->
-  Schemas_92.Instance_template.t Gcloud_runtime.op
+  Schemas_bd82cc31.Instance_template.t Gcloud_runtime.op
 (** Returns the specified instance template.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/instanceTemplates/{instanceTemplate}]
@@ -61,9 +61,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_92.Instance_template.t ->
+  body:Schemas_bd82cc31.Instance_template.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates an instance template in the specified project and region using the global instance template whose URL is included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/instanceTemplates]
@@ -92,8 +92,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_92.Instance_template_list.t,
-    Schemas_92.Instance_template.t )
+  ( Schemas_bd82cc31.Instance_template_list.t,
+    Schemas_bd82cc31.Instance_template.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

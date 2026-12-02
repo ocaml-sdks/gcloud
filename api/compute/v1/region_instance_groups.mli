@@ -13,7 +13,7 @@ val get :
   region:string ->
   instance_group:string ->
   unit ->
-  Schemas_87.Instance_group.t Gcloud_runtime.op
+  Schemas_7c81b0ed.Instance_group.t Gcloud_runtime.op
 (** Returns the specified instance group resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/instanceGroups/{instanceGroup}]
@@ -36,8 +36,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_160.Region_instance_group_list.t,
-    Schemas_87.Instance_group.t )
+  ( Schemas_region_instance_groups.Region_instance_group_list.t,
+    Schemas_7c81b0ed.Instance_group.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -126,10 +126,12 @@ val list_instances :
   ?max_results:int ->
   ?order_by:string ->
   ?page_token:string ->
-  body:Schemas_160.Region_instance_groups_list_instances_request.t ->
+  body:
+    Schemas_region_instance_groups.Region_instance_groups_list_instances_request
+    .t ->
   unit ->
-  ( Schemas_160.Region_instance_groups_list_instances.t,
-    Schemas_87.Instance_with_named_ports.t )
+  ( Schemas_region_instance_groups.Region_instance_groups_list_instances.t,
+    Schemas_7c81b0ed.Instance_with_named_ports.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -219,9 +221,12 @@ val set_named_ports :
   region:string ->
   instance_group:string ->
   ?request_id:string ->
-  body:Schemas_160.Region_instance_groups_set_named_ports_request.t ->
+  body:
+    Schemas_region_instance_groups
+    .Region_instance_groups_set_named_ports_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the named ports for the specified regional instance group.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/instanceGroups/{instanceGroup}/setNamedPorts]
@@ -248,9 +253,9 @@ val test_iam_permissions :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/instanceGroups/{resource}/testIamPermissions]

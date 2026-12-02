@@ -15,7 +15,7 @@ let create ~parent ?boundary_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "boundaryId" Stdlib.Fun.id boundary_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_12.Boundary.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_e221a732.Boundary.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -46,7 +46,7 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v3/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_12.Boundary.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_e221a732.Boundary.jsont) ()
 
 let list ~parent ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET
@@ -69,12 +69,12 @@ let list ~parent ?page_size ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_12.List_boundaries_response.boundaries with
+              match r.Schemas_e221a732.List_boundaries_response.boundaries with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_12.List_boundaries_response.next_page_token)
-            Schemas_12.List_boundaries_response.jsont))
+              r.Schemas_e221a732.List_boundaries_response.next_page_token)
+            Schemas_e221a732.List_boundaries_response.jsont))
     ()
 
 let patch ~name ?update_mask ~body () =
@@ -86,7 +86,7 @@ let patch ~name ?update_mask ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_12.Boundary.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_e221a732.Boundary.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

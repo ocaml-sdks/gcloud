@@ -19,7 +19,10 @@ let create ~parent ?workload_identity_pool_namespace_id ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_16.Workload_identity_pool_namespace.jsont, body))
+         ( Schemas_projects_locations_workload_identity_pools_namespaces
+           .Workload_identity_pool_namespace
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -47,7 +50,11 @@ let get ~name () =
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
     ~response:
-      (Gcloud_runtime.Json Schemas_16.Workload_identity_pool_namespace.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_projects_locations_workload_identity_pools_namespaces
+         .Workload_identity_pool_namespace
+         .jsont)
+    ()
 
 let list ~parent ?page_size ?page_token ?show_deleted () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://iam.googleapis.com/"
@@ -73,16 +80,20 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
             ~items:(fun r ->
               match
                 r
-                  .Schemas_16.List_workload_identity_pool_namespaces_response
+                  .Schemas_projects_locations_workload_identity_pools_namespaces
+                   .List_workload_identity_pool_namespaces_response
                    .workload_identity_pool_namespaces
               with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
               r
-                .Schemas_16.List_workload_identity_pool_namespaces_response
+                .Schemas_projects_locations_workload_identity_pools_namespaces
+                 .List_workload_identity_pool_namespaces_response
                  .next_page_token)
-            Schemas_16.List_workload_identity_pool_namespaces_response.jsont))
+            Schemas_projects_locations_workload_identity_pools_namespaces
+            .List_workload_identity_pool_namespaces_response
+            .jsont))
     ()
 
 let patch ~name ?update_mask ~body () =
@@ -95,7 +106,10 @@ let patch ~name ?update_mask ~body () =
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_16.Workload_identity_pool_namespace.jsont, body))
+         ( Schemas_projects_locations_workload_identity_pools_namespaces
+           .Workload_identity_pool_namespace
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -115,7 +129,9 @@ let undelete ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_16.Undelete_workload_identity_pool_namespace_request.jsont,
+         ( Schemas_projects_locations_workload_identity_pools_namespaces
+           .Undelete_workload_identity_pool_namespace_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json

@@ -26,7 +26,8 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
              Stdlib.Int64.to_string service_project_number;
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_33.Target_https_proxy_aggregated_list.jsont)
+      (Gcloud_runtime.Json
+         Schemas_target_https_proxies.Target_https_proxy_aggregated_list.jsont)
     ()
 
 let delete ~project ~target_https_proxy ?request_id () =
@@ -48,7 +49,7 @@ let delete ~project ~target_https_proxy ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~target_https_proxy () =
@@ -61,7 +62,7 @@ let get ~project ~target_https_proxy () =
            "/global/targetHttpsProxies/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id target_https_proxy);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_180.Target_https_proxy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_1a0cbf85.Target_https_proxy.jsont) ()
 
 let insert ~project ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -76,14 +77,14 @@ let insert ~project ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_180.Target_https_proxy.jsont, body))
+      (Gcloud_runtime.Json_body (Schemas_1a0cbf85.Target_https_proxy.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
@@ -109,12 +110,12 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_180.Target_https_proxy_list.items with
+              match r.Schemas_1a0cbf85.Target_https_proxy_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_180.Target_https_proxy_list.next_page_token)
-            Schemas_180.Target_https_proxy_list.jsont))
+              r.Schemas_1a0cbf85.Target_https_proxy_list.next_page_token)
+            Schemas_1a0cbf85.Target_https_proxy_list.jsont))
     ()
 
 let patch ~project ~target_https_proxy ?request_id ~body () =
@@ -131,14 +132,14 @@ let patch ~project ~target_https_proxy ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_180.Target_https_proxy.jsont, body))
+      (Gcloud_runtime.Json_body (Schemas_1a0cbf85.Target_https_proxy.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_certificate_map ~project ~target_https_proxy ?request_id ~body () =
@@ -157,7 +158,9 @@ let set_certificate_map ~project ~target_https_proxy ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_33.Target_https_proxies_set_certificate_map_request.jsont,
+         ( Schemas_target_https_proxies
+           .Target_https_proxies_set_certificate_map_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json
@@ -165,7 +168,7 @@ let set_certificate_map ~project ~target_https_proxy ?request_id ~body () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_quic_override ~project ~target_https_proxy ?request_id ~body () =
@@ -184,14 +187,17 @@ let set_quic_override ~project ~target_https_proxy ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_33.Target_https_proxies_set_quic_override_request.jsont, body))
+         ( Schemas_target_https_proxies
+           .Target_https_proxies_set_quic_override_request
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_ssl_certificates ~project ~target_https_proxy ?request_id ~body () =
@@ -210,7 +216,9 @@ let set_ssl_certificates ~project ~target_https_proxy ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_33.Target_https_proxies_set_ssl_certificates_request.jsont,
+         ( Schemas_target_https_proxies
+           .Target_https_proxies_set_ssl_certificates_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json
@@ -218,7 +226,7 @@ let set_ssl_certificates ~project ~target_https_proxy ?request_id ~body () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_ssl_policy ~project ~target_https_proxy ?request_id ~body () =
@@ -236,14 +244,15 @@ let set_ssl_policy ~project ~target_https_proxy ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_34.Ssl_policy_reference.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_1cf032d7.Ssl_policy_reference.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_url_map ~project ~target_https_proxy ?request_id ~body () =
@@ -260,12 +269,13 @@ let set_url_map ~project ~target_https_proxy ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_178.Url_map_reference.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_cbb1b508.Url_map_reference.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

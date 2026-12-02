@@ -17,7 +17,8 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_21.Service_attachment_aggregated_list.t Gcloud_runtime.op
+  Schemas_service_attachments.Service_attachment_aggregated_list.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all ServiceAttachment resources, regional and global, \
    available to the specified project.\n\n\
@@ -111,7 +112,7 @@ val delete :
   service_attachment:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified ServiceAttachment in the given scope
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/serviceAttachments/{serviceAttachment}]
@@ -140,7 +141,7 @@ val get :
   service_attachment:string ->
   ?show_nat_ips:bool ->
   unit ->
-  Schemas_21.Service_attachment.t Gcloud_runtime.op
+  Schemas_service_attachments.Service_attachment.t Gcloud_runtime.op
 (** Returns the specified ServiceAttachment resource in the given scope.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/serviceAttachments/{serviceAttachment}]
@@ -163,7 +164,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/serviceAttachments/{resource}/getIamPolicy]
@@ -184,9 +185,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_21.Service_attachment.t ->
+  body:Schemas_service_attachments.Service_attachment.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a ServiceAttachment in the specified project in the given scope using the parameters that are included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/serviceAttachments]
@@ -215,8 +216,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_21.Service_attachment_list.t,
-    Schemas_21.Service_attachment.t )
+  ( Schemas_service_attachments.Service_attachment_list.t,
+    Schemas_service_attachments.Service_attachment.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -302,9 +303,9 @@ val patch :
   region:string ->
   service_attachment:string ->
   ?request_id:string ->
-  body:Schemas_21.Service_attachment.t ->
+  body:Schemas_service_attachments.Service_attachment.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified ServiceAttachment resource with the data included in the request. This method supports PATCH semantics and usesJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/serviceAttachments/{serviceAttachment}]
@@ -331,9 +332,9 @@ val set_iam_policy :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_120.Region_set_policy_request.t ->
+  body:Schemas_99686d05.Region_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/serviceAttachments/{resource}/setIamPolicy]
@@ -352,9 +353,9 @@ val test_iam_permissions :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/serviceAttachments/{resource}/testIamPermissions]

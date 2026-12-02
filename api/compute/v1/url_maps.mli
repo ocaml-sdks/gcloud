@@ -17,7 +17,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_44.Url_maps_aggregated_list.t Gcloud_runtime.op
+  Schemas_url_maps.Url_maps_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all UrlMap resources, regional and global, available \
    to the specified project.\n\n\
@@ -109,7 +109,7 @@ val delete :
   url_map:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified UrlMap resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/urlMaps/{urlMap}]
@@ -134,7 +134,7 @@ val get :
   project:string ->
   url_map:string ->
   unit ->
-  Schemas_183.Url_map.t Gcloud_runtime.op
+  Schemas_c74d4e40.Url_map.t Gcloud_runtime.op
 (** Returns the specified UrlMap resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/urlMaps/{urlMap}]
@@ -150,9 +150,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_183.Url_map.t ->
+  body:Schemas_c74d4e40.Url_map.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a UrlMap resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/urlMaps]
@@ -175,9 +175,9 @@ val invalidate_cache :
   project:string ->
   url_map:string ->
   ?request_id:string ->
-  body:Schemas_44.Cache_invalidation_rule.t ->
+  body:Schemas_url_maps.Cache_invalidation_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Initiates a cache invalidation operation, invalidating the specified path, scoped to the specified UrlMap.
 
 For more information, see {{:/cdn/docs/invalidating-cached-content} Invalidating cached content}.
@@ -207,7 +207,9 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_183.Url_map_list.t, Schemas_183.Url_map.t) Gcloud_runtime.Page.t
+  ( Schemas_c74d4e40.Url_map_list.t,
+    Schemas_c74d4e40.Url_map.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of UrlMap resources available to the specified project.\n\n\
@@ -288,9 +290,9 @@ val patch :
   project:string ->
   url_map:string ->
   ?request_id:string ->
-  body:Schemas_183.Url_map.t ->
+  body:Schemas_c74d4e40.Url_map.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified UrlMap resource with the data included in the request. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/urlMaps/{urlMap}]
@@ -314,9 +316,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/urlMaps/{resource}/testIamPermissions]
@@ -333,9 +335,9 @@ val update :
   project:string ->
   url_map:string ->
   ?request_id:string ->
-  body:Schemas_183.Url_map.t ->
+  body:Schemas_c74d4e40.Url_map.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified UrlMap resource with the data included in the request.
 
 {b Request:} [PUT /compute/v1/projects/{project}/global/urlMaps/{urlMap}]
@@ -359,9 +361,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val validate :
   project:string ->
   url_map:string ->
-  body:Schemas_44.Url_maps_validate_request.t ->
+  body:Schemas_url_maps.Url_maps_validate_request.t ->
   unit ->
-  Schemas_183.Url_maps_validate_response.t Gcloud_runtime.op
+  Schemas_c74d4e40.Url_maps_validate_response.t Gcloud_runtime.op
 (** Runs static validation for the UrlMap. In particular, the tests of the provided UrlMap will be run. Calling this method does NOT create the UrlMap.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/urlMaps/{urlMap}/validate]

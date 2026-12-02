@@ -12,5 +12,9 @@ let submit ~parent ~body () =
            "/builds:submit";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_2.Submit_build_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Submit_build_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_locations_builds.Submit_build_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_locations_builds.Submit_build_response.jsont)
+    ()

@@ -13,7 +13,9 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  (Schemas_8.List_topic_subscriptions_response.t, string) Gcloud_runtime.Page.t
+  ( Schemas_projects_topics_subscriptions.List_topic_subscriptions_response.t,
+    string )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists the names of the attached subscriptions on this topic.
 

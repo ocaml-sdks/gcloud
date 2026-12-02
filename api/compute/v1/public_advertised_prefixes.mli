@@ -13,7 +13,7 @@ val announce :
   public_advertised_prefix:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Announces the specified PublicAdvertisedPrefix
 
 {b Request:} [POST /compute/v1/projects/{project}/global/publicAdvertisedPrefixes/{publicAdvertisedPrefix}/announce]
@@ -39,7 +39,7 @@ val delete :
   public_advertised_prefix:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified PublicAdvertisedPrefix
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/publicAdvertisedPrefixes/{publicAdvertisedPrefix}]
@@ -64,7 +64,8 @@ val get :
   project:string ->
   public_advertised_prefix:string ->
   unit ->
-  Schemas_144.Public_advertised_prefix.t Gcloud_runtime.op
+  Schemas_public_advertised_prefixes.Public_advertised_prefix.t
+  Gcloud_runtime.op
 (** Returns the specified PublicAdvertisedPrefix resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/publicAdvertisedPrefixes/{publicAdvertisedPrefix}]
@@ -80,9 +81,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_144.Public_advertised_prefix.t ->
+  body:Schemas_public_advertised_prefixes.Public_advertised_prefix.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a PublicAdvertisedPrefix in the specified project using the parameters that are included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/publicAdvertisedPrefixes]
@@ -108,8 +109,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_144.Public_advertised_prefix_list.t,
-    Schemas_144.Public_advertised_prefix.t )
+  ( Schemas_public_advertised_prefixes.Public_advertised_prefix_list.t,
+    Schemas_public_advertised_prefixes.Public_advertised_prefix.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -192,9 +193,9 @@ val patch :
   project:string ->
   public_advertised_prefix:string ->
   ?request_id:string ->
-  body:Schemas_144.Public_advertised_prefix.t ->
+  body:Schemas_public_advertised_prefixes.Public_advertised_prefix.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified Router resource with the data included in the request. This method supportsPATCH semantics and usesJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/publicAdvertisedPrefixes/{publicAdvertisedPrefix}]
@@ -220,7 +221,7 @@ val withdraw :
   public_advertised_prefix:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Withdraws the specified PublicAdvertisedPrefix
 
 {b Request:} [POST /compute/v1/projects/{project}/global/publicAdvertisedPrefixes/{publicAdvertisedPrefix}/withdraw]

@@ -11,9 +11,9 @@
 val calendar_mode :
   project:string ->
   region:string ->
-  body:Schemas_60.Calendar_mode_advice_request.t ->
+  body:Schemas_advice.Calendar_mode_advice_request.t ->
   unit ->
-  Schemas_60.Calendar_mode_advice_response.t Gcloud_runtime.op
+  Schemas_advice.Calendar_mode_advice_response.t Gcloud_runtime.op
 (** Advise how, where and when to create the requested amount of instances with specified accelerators, within the specified time and location limits. The method recommends creating future reservations for the requested resources.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/advice/calendarMode]
@@ -29,9 +29,9 @@ val calendar_mode :
 val capacity :
   project:string ->
   region:string ->
-  body:Schemas_60.Capacity_advice_request.t ->
+  body:Schemas_advice.Capacity_advice_request.t ->
   unit ->
-  Schemas_60.Capacity_advice_response.t Gcloud_runtime.op
+  Schemas_advice.Capacity_advice_response.t Gcloud_runtime.op
 (** Advice on making real-time decisions (such as choosing zone or machine types) during deployment to maximize your chances of obtaining capacity.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/advice/capacity]
@@ -47,9 +47,9 @@ val capacity :
 val capacity_history :
   project:string ->
   region:string ->
-  body:Schemas_60.Capacity_history_request.t ->
+  body:Schemas_advice.Capacity_history_request.t ->
   unit ->
-  Schemas_60.Capacity_history_response.t Gcloud_runtime.op
+  Schemas_advice.Capacity_history_response.t Gcloud_runtime.op
 (** Gets the capacity history.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/advice/capacityHistory]

@@ -14,7 +14,7 @@ val delete :
   vm_extension_policy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a specified zone VM extension policy within a project.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/zones/{zone}/vmExtensionPolicies/{vmExtensionPolicy}]
@@ -42,7 +42,7 @@ val get :
   zone:string ->
   vm_extension_policy:string ->
   unit ->
-  Schemas_64.Vm_extension_policy.t Gcloud_runtime.op
+  Schemas_4ca28ccf.Vm_extension_policy.t Gcloud_runtime.op
 (** Retrieves details of a specific zone VM extension policy within a project.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/vmExtensionPolicies/{vmExtensionPolicy}]
@@ -61,9 +61,9 @@ val insert :
   project:string ->
   zone:string ->
   ?request_id:string ->
-  body:Schemas_64.Vm_extension_policy.t ->
+  body:Schemas_4ca28ccf.Vm_extension_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new zone-level VM extension policy within a project.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/vmExtensionPolicies]
@@ -92,8 +92,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_48.Vm_extension_policy_list.t,
-    Schemas_64.Vm_extension_policy.t )
+  ( Schemas_zone_vm_extension_policies.Vm_extension_policy_list.t,
+    Schemas_4ca28ccf.Vm_extension_policy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -179,9 +179,9 @@ val update :
   zone:string ->
   vm_extension_policy:string ->
   ?request_id:string ->
-  body:Schemas_64.Vm_extension_policy.t ->
+  body:Schemas_4ca28ccf.Vm_extension_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Modifies an existing zone VM extension policy within a project.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/zones/{zone}/vmExtensionPolicies/{vmExtensionPolicy}]

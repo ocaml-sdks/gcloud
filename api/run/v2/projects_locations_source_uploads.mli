@@ -12,9 +12,10 @@
 
 val upload :
   parent:string ->
-  body:Schemas_22.Upload_source_request.t ->
+  body:Schemas_projects_locations_source_uploads.Upload_source_request.t ->
   unit ->
-  Schemas_22.Upload_source_response.t Gcloud_runtime.op
+  Schemas_projects_locations_source_uploads.Upload_source_response.t
+  Gcloud_runtime.op
 (** Uploads a source archive to a Google Cloud Storage bucket through Cloud Run. The uploaded source object should be used for Cloud Run resource deployments. User is responsible for managing the lifecycle of the uploaded object. If uploading through the Cloud Run API to Cloud Storage is not desired, you can use the IAM Deny Policy to deny the [run.locations.uploadSource] permission for all principals.
 
 {b Request:} [POST /v2/{parent}:uploadSource]
@@ -31,9 +32,10 @@ val upload :
 
 val upload_media :
   parent:string ->
-  ?body:Schemas_22.Upload_source_request.t ->
+  ?body:Schemas_projects_locations_source_uploads.Upload_source_request.t ->
   unit ->
-  Schemas_22.Upload_source_response.t Gcloud_media.upload
+  Schemas_projects_locations_source_uploads.Upload_source_response.t
+  Gcloud_media.upload
 (** Upload variant of {!val-upload}: the data, and the metadata if [body] is given. Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
 
 {b Media upload:} simple and multipart ([POST /upload/v2/{parent}:uploadSource]), not resumable: the data is held in memory.

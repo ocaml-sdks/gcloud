@@ -15,7 +15,7 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_8.Role.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_2d7dc339.Role.jsont) ()
 
 let list ?page_size ?page_token ?parent ?show_deleted ?view () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://iam.googleapis.com/"
@@ -34,10 +34,11 @@ let list ?page_size ?page_token ?parent ?show_deleted ?view () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_8.List_roles_response.roles)
+            ~items:(fun r -> r.Schemas_2d7dc339.List_roles_response.roles)
             ~next:(fun r ->
-              Stdlib.Option.Some r.Schemas_8.List_roles_response.next_page_token)
-            Schemas_8.List_roles_response.jsont))
+              Stdlib.Option.Some
+                r.Schemas_2d7dc339.List_roles_response.next_page_token)
+            Schemas_2d7dc339.List_roles_response.jsont))
     ()
 
 let query_grantable_roles ~body () =
@@ -45,14 +46,15 @@ let query_grantable_roles ~body () =
     ~path:(Stdlib.String.concat "" [ "/v1/roles:queryGrantableRoles" ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_22.Query_grantable_roles_request.jsont, body))
+         (Schemas_roles.Query_grantable_roles_request.jsont, body))
     ~paging:Gcloud_runtime.Page.body
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_22.Query_grantable_roles_response.roles)
+            ~items:(fun r ->
+              r.Schemas_roles.Query_grantable_roles_response.roles)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_22.Query_grantable_roles_response.next_page_token)
-            Schemas_22.Query_grantable_roles_response.jsont))
+                r.Schemas_roles.Query_grantable_roles_response.next_page_token)
+            Schemas_roles.Query_grantable_roles_response.jsont))
     ()

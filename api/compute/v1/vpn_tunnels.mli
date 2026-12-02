@@ -17,7 +17,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_46.Vpn_tunnel_aggregated_list.t Gcloud_runtime.op
+  Schemas_vpn_tunnels.Vpn_tunnel_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of VPN tunnels.\n\n\
    To prevent failure, Google recommends that you set the \
@@ -109,7 +109,7 @@ val delete :
   vpn_tunnel:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified VpnTunnel resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/vpnTunnels/{vpnTunnel}]
@@ -137,7 +137,7 @@ val get :
   region:string ->
   vpn_tunnel:string ->
   unit ->
-  Schemas_46.Vpn_tunnel.t Gcloud_runtime.op
+  Schemas_vpn_tunnels.Vpn_tunnel.t Gcloud_runtime.op
 (** Returns the specified VpnTunnel resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/vpnTunnels/{vpnTunnel}]
@@ -156,9 +156,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_46.Vpn_tunnel.t ->
+  body:Schemas_vpn_tunnels.Vpn_tunnel.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a VpnTunnel resource in the specified project and region using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/vpnTunnels]
@@ -187,7 +187,9 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_46.Vpn_tunnel_list.t, Schemas_46.Vpn_tunnel.t) Gcloud_runtime.Page.t
+  ( Schemas_vpn_tunnels.Vpn_tunnel_list.t,
+    Schemas_vpn_tunnels.Vpn_tunnel.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of VpnTunnel resources contained in the specified project \
@@ -273,9 +275,9 @@ val set_labels :
   region:string ->
   resource:string ->
   ?request_id:string ->
-  body:Schemas_5.Region_set_labels_request.t ->
+  body:Schemas_d9371647.Region_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on a VpnTunnel. To learn more about labels, read theLabeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/vpnTunnels/{resource}/setLabels]

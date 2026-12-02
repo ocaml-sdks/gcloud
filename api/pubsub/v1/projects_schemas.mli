@@ -72,9 +72,9 @@ end
 
 val commit :
   name:string ->
-  body:Schemas_1.Commit_schema_request.t ->
+  body:Schemas_projects_schemas.Commit_schema_request.t ->
   unit ->
-  Schemas_1.Schema.t Gcloud_runtime.op
+  Schemas_projects_schemas.Schema.t Gcloud_runtime.op
 (** Commits a new schema revision to an existing schema.
 
 {b Request:} [POST /v1/{name}:commit]
@@ -88,9 +88,9 @@ val commit :
 val create :
   parent:string ->
   ?schema_id:string ->
-  body:Schemas_1.Schema.t ->
+  body:Schemas_projects_schemas.Schema.t ->
   unit ->
-  Schemas_1.Schema.t Gcloud_runtime.op
+  Schemas_projects_schemas.Schema.t Gcloud_runtime.op
 (** Creates a schema.
 
 {b Request:} [POST /v1/{parent}/schemas]
@@ -118,7 +118,7 @@ val delete_revision :
   name:string ->
   ?revision_id:string ->
   unit ->
-  Schemas_1.Schema.t Gcloud_runtime.op
+  Schemas_projects_schemas.Schema.t Gcloud_runtime.op
 (** Deletes a specific schema revision.
 
 {b Request:} [DELETE /v1/{name}:deleteRevision]
@@ -132,7 +132,10 @@ val delete_revision :
 @param revision_id Optional. This field is deprecated and should not be used for specifying the revision ID. The revision ID should be specified via the [name] parameter. Deprecated. *)
 
 val get :
-  name:string -> ?view:View.t -> unit -> Schemas_1.Schema.t Gcloud_runtime.op
+  name:string ->
+  ?view:View.t ->
+  unit ->
+  Schemas_projects_schemas.Schema.t Gcloud_runtime.op
 (** Gets a schema.
 
 {b Request:} [GET /v1/{name}]
@@ -149,7 +152,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_2.Policy.t Gcloud_runtime.op
+  Schemas_3bb5d264.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 
 {b Request:} [GET /v1/{resource}:getIamPolicy]
@@ -168,7 +171,9 @@ val list :
   ?page_token:string ->
   ?view:List_view.t ->
   unit ->
-  (Schemas_1.List_schemas_response.t, Schemas_1.Schema.t) Gcloud_runtime.Page.t
+  ( Schemas_projects_schemas.List_schemas_response.t,
+    Schemas_projects_schemas.Schema.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists schemas in a project.
 
@@ -194,8 +199,8 @@ val list_revisions :
   ?page_token:string ->
   ?view:List_revisions_view.t ->
   unit ->
-  ( Schemas_1.List_schema_revisions_response.t,
-    Schemas_1.Schema.t )
+  ( Schemas_projects_schemas.List_schema_revisions_response.t,
+    Schemas_projects_schemas.Schema.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all schema revisions for the named schema.
@@ -218,9 +223,9 @@ val list_revisions :
 
 val rollback :
   name:string ->
-  body:Schemas_1.Rollback_schema_request.t ->
+  body:Schemas_projects_schemas.Rollback_schema_request.t ->
   unit ->
-  Schemas_1.Schema.t Gcloud_runtime.op
+  Schemas_projects_schemas.Schema.t Gcloud_runtime.op
 (** Creates a new schema revision that is a copy of the provided revision_id.
 
 {b Request:} [POST /v1/{name}:rollback]
@@ -233,9 +238,9 @@ val rollback :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_2.Set_iam_policy_request.t ->
+  body:Schemas_3bb5d264.Set_iam_policy_request.t ->
   unit ->
-  Schemas_2.Policy.t Gcloud_runtime.op
+  Schemas_3bb5d264.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy. Can return [NOT_FOUND], [INVALID_ARGUMENT], and [PERMISSION_DENIED] errors.
 
 {b Request:} [POST /v1/{resource}:setIamPolicy]
@@ -248,9 +253,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_2.Test_iam_permissions_request.t ->
+  body:Schemas_3bb5d264.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_2.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_3bb5d264.Test_iam_permissions_response.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns permissions that a caller has on the specified resource. If the \
    resource does not exist, this will return an empty set of permissions, not \
@@ -269,9 +274,9 @@ val test_iam_permissions :
 
 val validate :
   parent:string ->
-  body:Schemas_1.Validate_schema_request.t ->
+  body:Schemas_projects_schemas.Validate_schema_request.t ->
   unit ->
-  Schemas_1.Validate_schema_response.t Gcloud_runtime.op
+  Schemas_projects_schemas.Validate_schema_response.t Gcloud_runtime.op
 (** Validates a schema.
 
 {b Request:} [POST /v1/{parent}/schemas:validate]
@@ -284,9 +289,9 @@ val validate :
 
 val validate_message :
   parent:string ->
-  body:Schemas_1.Validate_message_request.t ->
+  body:Schemas_projects_schemas.Validate_message_request.t ->
   unit ->
-  Schemas_1.Validate_message_response.t Gcloud_runtime.op
+  Schemas_projects_schemas.Validate_message_response.t Gcloud_runtime.op
 (** Validates a message against a schema.
 
 {b Request:} [POST /v1/{parent}/schemas:validateMessage]

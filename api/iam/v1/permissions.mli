@@ -9,10 +9,10 @@
     Each function describes a request; run it with a transport. *)
 
 val query_testable_permissions :
-  body:Schemas_9.Query_testable_permissions_request.t ->
+  body:Schemas_permissions.Query_testable_permissions_request.t ->
   unit ->
-  ( Schemas_9.Query_testable_permissions_response.t,
-    Schemas_9.Permission.t )
+  ( Schemas_permissions.Query_testable_permissions_response.t,
+    Schemas_permissions.Permission.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists every permission that you can test on a resource. A permission is testable if you can check whether a principal has that permission on the resource.

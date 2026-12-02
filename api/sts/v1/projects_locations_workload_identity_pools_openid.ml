@@ -11,4 +11,4 @@ let get_jwks ~name () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
            "/openid/jwks";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_1.Jwks.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_3fadb492.Jwks.jsont) ()

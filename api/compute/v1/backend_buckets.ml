@@ -16,14 +16,15 @@ let add_signed_url_key ~project ~backend_bucket ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_105.Signed_url_key.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_2b7ecc9d.Signed_url_key.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
@@ -50,7 +51,9 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
              Stdlib.Int64.to_string service_project_number;
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_104.Backend_bucket_aggregated_list.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_backend_buckets.Backend_bucket_aggregated_list.jsont)
+    ()
 
 let delete ~project ~backend_bucket ?request_id () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://compute.googleapis.com/"
@@ -71,7 +74,7 @@ let delete ~project ~backend_bucket ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete_signed_url_key ~project ~backend_bucket ~key_name ?request_id () =
@@ -97,7 +100,7 @@ let delete_signed_url_key ~project ~backend_bucket ~key_name ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~backend_bucket () =
@@ -110,7 +113,7 @@ let get ~project ~backend_bucket () =
            "/global/backendBuckets/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id backend_bucket);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_110.Backend_bucket.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_910aa540.Backend_bucket.jsont) ()
 
 let get_iam_policy ~project ~resource ?options_requested_policy_version () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -129,7 +132,7 @@ let get_iam_policy ~project ~resource ?options_requested_policy_version () =
            Gcloud_runtime.Query.opt "optionsRequestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let insert ~project ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -143,14 +146,15 @@ let insert ~project ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_110.Backend_bucket.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_910aa540.Backend_bucket.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
@@ -176,11 +180,12 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_110.Backend_bucket_list.items with
+              match r.Schemas_910aa540.Backend_bucket_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_110.Backend_bucket_list.next_page_token)
-            Schemas_110.Backend_bucket_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_910aa540.Backend_bucket_list.next_page_token)
+            Schemas_910aa540.Backend_bucket_list.jsont))
     ()
 
 let list_usable ~project ?filter ?max_results ?order_by ?page_token () =
@@ -206,12 +211,12 @@ let list_usable ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_110.Backend_bucket_list_usable.items with
+              match r.Schemas_910aa540.Backend_bucket_list_usable.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_110.Backend_bucket_list_usable.next_page_token)
-            Schemas_110.Backend_bucket_list_usable.jsont))
+              r.Schemas_910aa540.Backend_bucket_list_usable.next_page_token)
+            Schemas_910aa540.Backend_bucket_list_usable.jsont))
     ()
 
 let patch ~project ~backend_bucket ?request_id ~body () =
@@ -227,14 +232,15 @@ let patch ~project ~backend_bucket ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_110.Backend_bucket.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_910aa540.Backend_bucket.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_edge_security_policy ~project ~backend_bucket ?request_id ~body () =
@@ -253,14 +259,14 @@ let set_edge_security_policy ~project ~backend_bucket ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_107.Security_policy_reference.jsont, body))
+         (Schemas_600e511d.Security_policy_reference.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_iam_policy ~project ~resource ~body () =
@@ -276,8 +282,8 @@ let set_iam_policy ~project ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_106.Global_set_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+         (Schemas_b58fae60.Global_set_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let test_iam_permissions ~project ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -291,8 +297,10 @@ let test_iam_permissions ~project ~resource ~body () =
            "/testIamPermissions";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_8.Test_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Test_permissions_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()
 
 let update ~project ~backend_bucket ?request_id ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://compute.googleapis.com/"
@@ -307,12 +315,13 @@ let update ~project ~backend_bucket ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_110.Backend_bucket.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_910aa540.Backend_bucket.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

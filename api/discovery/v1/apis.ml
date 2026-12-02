@@ -13,7 +13,7 @@ let get_rest ~api ~version () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id version);
            "/rest";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_1.Rest_description.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_apis.Rest_description.jsont) ()
 
 let list ?name ?preferred () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://www.googleapis.com/"
@@ -24,4 +24,4 @@ let list ?name ?preferred () =
            Gcloud_runtime.Query.opt "name" Stdlib.Fun.id name;
            Gcloud_runtime.Query.opt "preferred" Stdlib.string_of_bool preferred;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_1.Directory_list.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_apis.Directory_list.jsont) ()

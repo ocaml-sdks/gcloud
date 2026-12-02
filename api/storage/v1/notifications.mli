@@ -33,7 +33,7 @@ val get :
   notification:string ->
   ?user_project:string ->
   unit ->
-  Schemas_14.Notification.t Gcloud_runtime.op
+  Schemas_notifications.Notification.t Gcloud_runtime.op
 (** View a notification configuration.
 
 {b Request:} [GET /storage/v1/b/{bucket}/notificationConfigs/{notification}]
@@ -51,9 +51,9 @@ val get :
 val insert :
   bucket:string ->
   ?user_project:string ->
-  body:Schemas_14.Notification.t ->
+  body:Schemas_notifications.Notification.t ->
   unit ->
-  Schemas_14.Notification.t Gcloud_runtime.op
+  Schemas_notifications.Notification.t Gcloud_runtime.op
 (** Creates a notification subscription for a given bucket.
 
 {b Request:} [POST /storage/v1/b/{bucket}/notificationConfigs]
@@ -70,7 +70,7 @@ val list :
   bucket:string ->
   ?user_project:string ->
   unit ->
-  Schemas_14.Notifications_schema.t Gcloud_runtime.op
+  Schemas_notifications.Notifications_schema.t Gcloud_runtime.op
 (** Retrieves a list of notification subscriptions for a given bucket.
 
 {b Request:} [GET /storage/v1/b/{bucket}/notificationConfigs]

@@ -67,8 +67,9 @@ let commit ~name ~body () =
            "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":commit";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_1.Commit_schema_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_1.Schema.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_schemas.Commit_schema_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_projects_schemas.Schema.jsont) ()
 
 let create ~parent ?schema_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -82,8 +83,9 @@ let create ~parent ?schema_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "schemaId" Stdlib.Fun.id schema_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_1.Schema.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_1.Schema.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_projects_schemas.Schema.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_projects_schemas.Schema.jsont) ()
 
 let delete ~name () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://pubsub.googleapis.com/"
@@ -104,7 +106,7 @@ let delete_revision ~name ?revision_id () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "revisionId" Stdlib.Fun.id revision_id ])
-    ~response:(Gcloud_runtime.Json Schemas_1.Schema.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_projects_schemas.Schema.jsont) ()
 
 let get ~name ?view () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
@@ -114,7 +116,7 @@ let get ~name ?view () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "view" View.to_string view ])
-    ~response:(Gcloud_runtime.Json Schemas_1.Schema.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_projects_schemas.Schema.jsont) ()
 
 let get_iam_policy ~resource ?options_requested_policy_version () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
@@ -131,7 +133,7 @@ let get_iam_policy ~resource ?options_requested_policy_version () =
            Gcloud_runtime.Query.opt "options.requestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_2.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_3bb5d264.Policy.jsont) ()
 
 let list ~parent ?page_size ?page_token ?view () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
@@ -153,11 +155,12 @@ let list ~parent ?page_size ?page_token ?view () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_1.List_schemas_response.schemas)
+            ~items:(fun r ->
+              r.Schemas_projects_schemas.List_schemas_response.schemas)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_1.List_schemas_response.next_page_token)
-            Schemas_1.List_schemas_response.jsont))
+                r.Schemas_projects_schemas.List_schemas_response.next_page_token)
+            Schemas_projects_schemas.List_schemas_response.jsont))
     ()
 
 let list_revisions ~name ?page_size ?page_token ?view () =
@@ -180,11 +183,14 @@ let list_revisions ~name ?page_size ?page_token ?view () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_1.List_schema_revisions_response.schemas)
+            ~items:(fun r ->
+              r.Schemas_projects_schemas.List_schema_revisions_response.schemas)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_1.List_schema_revisions_response.next_page_token)
-            Schemas_1.List_schema_revisions_response.jsont))
+                r
+                  .Schemas_projects_schemas.List_schema_revisions_response
+                   .next_page_token)
+            Schemas_projects_schemas.List_schema_revisions_response.jsont))
     ()
 
 let rollback ~name ~body () =
@@ -197,8 +203,9 @@ let rollback ~name ~body () =
            ":rollback";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_1.Rollback_schema_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_1.Schema.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_schemas.Rollback_schema_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_projects_schemas.Schema.jsont) ()
 
 let set_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -210,8 +217,9 @@ let set_iam_policy ~resource ~body () =
            ":setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_2.Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_3bb5d264.Set_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_3bb5d264.Policy.jsont) ()
 
 let test_iam_permissions ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -224,9 +232,10 @@ let test_iam_permissions ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_2.Test_iam_permissions_request.jsont, body))
+         (Schemas_3bb5d264.Test_iam_permissions_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_2.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_3bb5d264.Test_iam_permissions_response.jsont)
+    ()
 
 let validate ~parent ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -238,8 +247,12 @@ let validate ~parent ~body () =
            "/schemas:validate";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_1.Validate_schema_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_1.Validate_schema_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_schemas.Validate_schema_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_schemas.Validate_schema_response.jsont)
+    ()
 
 let validate_message ~parent ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -251,5 +264,9 @@ let validate_message ~parent ~body () =
            "/schemas:validateMessage";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_1.Validate_message_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_1.Validate_message_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_schemas.Validate_message_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_schemas.Validate_message_response.jsont)
+    ()

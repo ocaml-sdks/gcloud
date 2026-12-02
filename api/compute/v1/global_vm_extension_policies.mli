@@ -17,7 +17,10 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_63.Vm_extension_policy_aggregated_list_response.t Gcloud_runtime.op
+  Schemas_global_vm_extension_policies
+  .Vm_extension_policy_aggregated_list_response
+  .t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all VM Extension Policy resources available to the \
    specified project.\n\n\
@@ -109,9 +112,12 @@ val delete :
   project:string ->
   global_vm_extension_policy:string ->
   ?request_id:string ->
-  body:Schemas_63.Global_vm_extension_policy_rollout_operation_rollout_input.t ->
+  body:
+    Schemas_global_vm_extension_policies
+    .Global_vm_extension_policy_rollout_operation_rollout_input
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Purge scoped resources (zonal policies) from a global VM extension policy, and then delete the global VM extension policy. Purge of the scoped resources is a pre-condition of the global VM extension policy deletion. The deletion of the global VM extension policy happens after the purge rollout is done, so it's not a part of the LRO. It's an automatic process that triggers in the backend.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/vmExtensionPolicies/{globalVmExtensionPolicy}/delete]
@@ -136,7 +142,8 @@ val get :
   project:string ->
   global_vm_extension_policy:string ->
   unit ->
-  Schemas_63.Global_vm_extension_policy.t Gcloud_runtime.op
+  Schemas_global_vm_extension_policies.Global_vm_extension_policy.t
+  Gcloud_runtime.op
 (** Gets details of a global VM extension policy.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/vmExtensionPolicies/{globalVmExtensionPolicy}]
@@ -152,9 +159,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_63.Global_vm_extension_policy.t ->
+  body:Schemas_global_vm_extension_policies.Global_vm_extension_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new project level GlobalVmExtensionPolicy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/vmExtensionPolicies]
@@ -180,8 +187,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_63.Global_vm_extension_policy_list.t,
-    Schemas_63.Global_vm_extension_policy.t )
+  ( Schemas_global_vm_extension_policies.Global_vm_extension_policy_list.t,
+    Schemas_global_vm_extension_policies.Global_vm_extension_policy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -264,9 +271,9 @@ val update :
   project:string ->
   global_vm_extension_policy:string ->
   ?request_id:string ->
-  body:Schemas_63.Global_vm_extension_policy.t ->
+  body:Schemas_global_vm_extension_policies.Global_vm_extension_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates a global VM extension policy.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/vmExtensionPolicies/{globalVmExtensionPolicy}]

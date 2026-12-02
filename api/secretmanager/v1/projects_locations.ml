@@ -8,7 +8,7 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_1.Location.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_projects_locations.Location.jsont) ()
 
 let list ~name ?extra_location_types ?filter ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET
@@ -33,11 +33,14 @@ let list ~name ?extra_location_types ?filter ?page_size ?page_token () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_1.List_locations_response.locations)
+            ~items:(fun r ->
+              r.Schemas_projects_locations.List_locations_response.locations)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_1.List_locations_response.next_page_token)
-            Schemas_1.List_locations_response.jsont))
+                r
+                  .Schemas_projects_locations.List_locations_response
+                   .next_page_token)
+            Schemas_projects_locations.List_locations_response.jsont))
     ()
 
 (** {1 Subresources} *)

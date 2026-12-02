@@ -305,7 +305,7 @@ let bulk_restore ~bucket ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_15.Bulk_restore_objects_request.jsont, body))
+         (Schemas_objects.Bulk_restore_objects_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -345,8 +345,9 @@ let compose ~destination_bucket ~destination_object ?destination_predefined_acl
            Gcloud_runtime.Query.opt "kmsKeyName" Stdlib.Fun.id kms_key_name;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_15.Compose_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_15.Object.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_objects.Compose_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_objects.Object.jsont) ()
 
 let copy ~source_bucket ~source_object ~destination_bucket ~destination_object
     ?destination_kms_key_name ?destination_predefined_acl ?if_generation_match
@@ -397,8 +398,8 @@ let copy ~source_bucket ~source_object ~destination_bucket ~destination_object
              source_generation;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_15.Object.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_15.Object.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_objects.Object.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_objects.Object.jsont) ()
 
 let delete ~bucket ~object_ ?generation ?if_generation_match
     ?if_generation_not_match ?if_metageneration_match
@@ -462,7 +463,7 @@ let get ~bucket ~object_ ?generation ?if_generation_match
              soft_deleted;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_15.Object.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_objects.Object.jsont) ()
 
 let get_iam_policy ~bucket ~object_ ?generation ?user_project () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
@@ -482,7 +483,7 @@ let get_iam_policy ~bucket ~object_ ?generation ?user_project () =
              generation;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_10.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_d0b1f3f5.Policy.jsont) ()
 
 let insert ~bucket ?content_encoding ?if_generation_match
     ?if_generation_not_match ?if_metageneration_match
@@ -517,8 +518,8 @@ let insert ~bucket ?content_encoding ?if_generation_match
              projection;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_15.Object.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_15.Object.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_objects.Object.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_objects.Object.jsont) ()
 
 let list ~bucket ?delimiter ?end_offset ?filter ?include_folders_as_prefixes
     ?include_trailing_delimiter ?match_glob ?max_results ?page_token ?prefix
@@ -559,11 +560,11 @@ let list ~bucket ?delimiter ?end_offset ?filter ?include_folders_as_prefixes
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_15.Objects_schema.items with
+              match r.Schemas_objects.Objects_schema.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_15.Objects_schema.next_page_token)
-            Schemas_15.Objects_schema.jsont))
+            ~next:(fun r -> r.Schemas_objects.Objects_schema.next_page_token)
+            Schemas_objects.Objects_schema.jsont))
     ()
 
 let move ~bucket ~source_object ~destination_object ?if_generation_match
@@ -605,7 +606,7 @@ let move ~bucket ~source_object ~destination_object ?if_generation_match
              projection;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_15.Object.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_objects.Object.jsont) ()
 
 let patch ~bucket ~object_ ?generation ?if_generation_match
     ?if_generation_not_match ?if_metageneration_match
@@ -641,8 +642,8 @@ let patch ~bucket ~object_ ?generation ?if_generation_match
              projection;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_15.Object.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_15.Object.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_objects.Object.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_objects.Object.jsont) ()
 
 let restore ~bucket ~object_ ~generation ?copy_source_acl ?if_generation_match
     ?if_generation_not_match ?if_metageneration_match
@@ -676,7 +677,7 @@ let restore ~bucket ~object_ ~generation ?copy_source_acl ?if_generation_match
            Gcloud_runtime.Query.opt "restoreToken" Stdlib.Fun.id restore_token;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_15.Object.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_objects.Object.jsont) ()
 
 let rewrite ~source_bucket ~source_object ~destination_bucket
     ~destination_object ?destination_kms_key_name ?destination_predefined_acl
@@ -734,8 +735,8 @@ let rewrite ~source_bucket ~source_object ~destination_bucket
              source_generation;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_15.Object.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_15.Rewrite_response.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_objects.Object.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_objects.Rewrite_response.jsont) ()
 
 let set_iam_policy ~bucket ~object_ ?generation ?user_project ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://storage.googleapis.com/"
@@ -755,8 +756,8 @@ let set_iam_policy ~bucket ~object_ ?generation ?user_project ~body () =
              generation;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_10.Policy.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_10.Policy.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_d0b1f3f5.Policy.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_d0b1f3f5.Policy.jsont) ()
 
 let test_iam_permissions ~bucket ~object_ ~permissions ?generation ?user_project
     () =
@@ -779,7 +780,8 @@ let test_iam_permissions ~bucket ~object_ ~permissions ?generation ?user_project
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_10.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_d0b1f3f5.Test_iam_permissions_response.jsont)
+    ()
 
 let update ~bucket ~object_ ?generation ?if_generation_match
     ?if_generation_not_match ?if_metageneration_match
@@ -815,8 +817,8 @@ let update ~bucket ~object_ ?generation ?if_generation_match
              projection;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_15.Object.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_15.Object.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_objects.Object.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_objects.Object.jsont) ()
 
 let view_full_context ~bucket ~object_ ~context_key ?generation ?user_project ()
     =
@@ -838,7 +840,7 @@ let view_full_context ~bucket ~object_ ~context_key ?generation ?user_project ()
              generation;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_15.Object_full_context.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_objects.Object_full_context.jsont) ()
 
 let get_media ~bucket ~object_ ?generation ?if_generation_match
     ?if_generation_not_match ?if_metageneration_match
@@ -873,7 +875,8 @@ let insert_media ~bucket ?content_encoding ?if_generation_match
     (Gcloud_runtime.make ~meth:`POST
        ?body:
          (Stdlib.Option.map
-            (fun b -> Gcloud_runtime.Json_body (Schemas_15.Object.jsont, b))
+            (fun b ->
+              Gcloud_runtime.Json_body (Schemas_objects.Object.jsont, b))
             body)
        ~base_url:"https://storage.googleapis.com/"
        ~path:
@@ -904,4 +907,4 @@ let insert_media ~bucket ?content_encoding ?if_generation_match
                 projection;
               Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
             ])
-       ~response:(Gcloud_runtime.Json Schemas_15.Object.jsont) ())
+       ~response:(Gcloud_runtime.Json Schemas_objects.Object.jsont) ())

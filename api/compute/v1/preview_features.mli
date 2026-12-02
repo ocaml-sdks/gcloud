@@ -12,7 +12,7 @@ val get :
   project:string ->
   preview_feature:string ->
   unit ->
-  Schemas_138.Preview_feature.t Gcloud_runtime.op
+  Schemas_preview_features.Preview_feature.t Gcloud_runtime.op
 (** Returns the details of the given PreviewFeature.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/previewFeatures/{previewFeature}]
@@ -32,8 +32,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_138.Preview_feature_list.t,
-    Schemas_138.Preview_feature.t )
+  ( Schemas_preview_features.Preview_feature_list.t,
+    Schemas_preview_features.Preview_feature.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -115,9 +115,9 @@ val update :
   project:string ->
   preview_feature:string ->
   ?request_id:string ->
-  body:Schemas_138.Preview_feature.t ->
+  body:Schemas_preview_features.Preview_feature.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the given PreviewFeature. This method is used to enable or disable a PreviewFeature.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/previewFeatures/{previewFeature}]

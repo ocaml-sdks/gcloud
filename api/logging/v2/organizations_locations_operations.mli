@@ -10,7 +10,7 @@
 
 val cancel :
   name:string ->
-  body:Schemas_19.Cancel_operation_request.t ->
+  body:Schemas_0a4cd5e3.Cancel_operation_request.t ->
   unit ->
   unit Gcloud_runtime.op
 (** Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns google.rpc.Code.UNIMPLEMENTED. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of 1, corresponding to Code.CANCELLED.
@@ -44,8 +44,8 @@ val list :
   ?page_token:string ->
   ?return_partial_success:bool ->
   unit ->
-  ( Schemas_19.List_operations_response.t,
-    Schemas_12.Operation.t )
+  ( Schemas_0a4cd5e3.List_operations_response.t,
+    Schemas_d714f770.Operation.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

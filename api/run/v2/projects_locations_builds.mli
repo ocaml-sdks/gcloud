@@ -10,9 +10,9 @@
 
 val submit :
   parent:string ->
-  body:Schemas_2.Submit_build_request.t ->
+  body:Schemas_projects_locations_builds.Submit_build_request.t ->
   unit ->
-  Schemas_2.Submit_build_response.t Gcloud_runtime.op
+  Schemas_projects_locations_builds.Submit_build_response.t Gcloud_runtime.op
 (** Submits a build in a given project.
 
 {b Request:} [POST /v2/{parent}/builds:submit]

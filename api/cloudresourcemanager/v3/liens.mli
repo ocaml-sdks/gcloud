@@ -9,7 +9,7 @@
     Each function describes a request; run it with a transport. *)
 
 val create :
-  body:Schemas_15.Lien.t -> unit -> Schemas_15.Lien.t Gcloud_runtime.op
+  body:Schemas_liens.Lien.t -> unit -> Schemas_liens.Lien.t Gcloud_runtime.op
 (** Creates a Lien which applies to the resource denoted by the [parent] field. Callers of this method will require permission on the [parent] resource. For example, applying to [projects/1234] requires permission [resourcemanager.projects.updateLiens]. NOTE: Some resources may limit the number of Liens which may be applied.
 
 {b Request:} [POST /v3/liens]
@@ -29,7 +29,7 @@ val delete : name:string -> unit -> unit Gcloud_runtime.op
 
 @param name Required. The name/identifier of the Lien to delete. Pattern: [^liens/.*$]. *)
 
-val get : name:string -> unit -> Schemas_15.Lien.t Gcloud_runtime.op
+val get : name:string -> unit -> Schemas_liens.Lien.t Gcloud_runtime.op
 (** Retrieves a Lien by [name]. Callers of this method will require permission on the [parent] resource. For example, a Lien with a [parent] of [projects/1234] requires permission [resourcemanager.projects.get]
 
 {b Request:} [GET /v3/{name}]
@@ -45,7 +45,9 @@ val list :
   ?page_token:string ->
   ?parent:string ->
   unit ->
-  (Schemas_15.List_liens_response.t, Schemas_15.Lien.t) Gcloud_runtime.Page.t
+  ( Schemas_liens.List_liens_response.t,
+    Schemas_liens.Lien.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all Liens applied to the [parent] resource. Callers of this method will require permission on the [parent] resource. For example, a Lien with a [parent] of [projects/1234] requires permission [resourcemanager.projects.get].
 

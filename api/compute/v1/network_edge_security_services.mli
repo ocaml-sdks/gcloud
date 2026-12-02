@@ -17,7 +17,10 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_121.Network_edge_security_service_aggregated_list.t Gcloud_runtime.op
+  Schemas_network_edge_security_services
+  .Network_edge_security_service_aggregated_list
+  .t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all NetworkEdgeSecurityService resources available to \
    the specified project.\n\n\
@@ -111,7 +114,7 @@ val delete :
   network_edge_security_service:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified service.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/networkEdgeSecurityServices/{networkEdgeSecurityService}]
@@ -139,7 +142,8 @@ val get :
   region:string ->
   network_edge_security_service:string ->
   unit ->
-  Schemas_121.Network_edge_security_service.t Gcloud_runtime.op
+  Schemas_network_edge_security_services.Network_edge_security_service.t
+  Gcloud_runtime.op
 (** Gets a specified NetworkEdgeSecurityService.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/networkEdgeSecurityServices/{networkEdgeSecurityService}]
@@ -159,9 +163,9 @@ val insert :
   region:string ->
   ?request_id:string ->
   ?validate_only:bool ->
-  body:Schemas_121.Network_edge_security_service.t ->
+  body:Schemas_network_edge_security_services.Network_edge_security_service.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new service in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/networkEdgeSecurityServices]
@@ -191,9 +195,9 @@ val patch :
   ?paths:string list ->
   ?request_id:string ->
   ?update_mask:string ->
-  body:Schemas_121.Network_edge_security_service.t ->
+  body:Schemas_network_edge_security_services.Network_edge_security_service.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified policy with the data included in the request.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/networkEdgeSecurityServices/{networkEdgeSecurityService}]

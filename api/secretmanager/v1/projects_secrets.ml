@@ -14,8 +14,8 @@ let add_version ~parent ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_3.Add_secret_version_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Secret_version.jsont) ()
+         (Schemas_65dc254b.Add_secret_version_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_f04a4414.Secret_version.jsont) ()
 
 let create ~parent ?secret_id ~body () =
   Gcloud_runtime.make ~meth:`POST
@@ -30,8 +30,8 @@ let create ~parent ?secret_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "secretId" Stdlib.Fun.id secret_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_3.Secret.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_3.Secret.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_65dc254b.Secret.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_65dc254b.Secret.jsont) ()
 
 let delete ~name ?etag () =
   Gcloud_runtime.make ~meth:`DELETE
@@ -56,8 +56,8 @@ let enable_managed_rotation ~parent ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_3.Enable_managed_rotation_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Secret_version.jsont) ()
+         (Schemas_65dc254b.Enable_managed_rotation_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_f04a4414.Secret_version.jsont) ()
 
 let get ~name () =
   Gcloud_runtime.make ~meth:`GET
@@ -65,7 +65,7 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_3.Secret.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_65dc254b.Secret.jsont) ()
 
 let get_iam_policy ~resource ?options_requested_policy_version () =
   Gcloud_runtime.make ~meth:`GET
@@ -83,7 +83,7 @@ let get_iam_policy ~resource ?options_requested_policy_version () =
            Gcloud_runtime.Query.opt "options.requestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_3.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_65dc254b.Policy.jsont) ()
 
 let list ~parent ?filter ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET
@@ -106,11 +106,11 @@ let list ~parent ?filter ?page_size ?page_token () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_3.List_secrets_response.secrets)
+            ~items:(fun r -> r.Schemas_65dc254b.List_secrets_response.secrets)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_3.List_secrets_response.next_page_token)
-            Schemas_3.List_secrets_response.jsont))
+                r.Schemas_65dc254b.List_secrets_response.next_page_token)
+            Schemas_65dc254b.List_secrets_response.jsont))
     ()
 
 let patch ~name ?update_mask ~body () =
@@ -122,8 +122,8 @@ let patch ~name ?update_mask ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_3.Secret.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_3.Secret.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_65dc254b.Secret.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_65dc254b.Secret.jsont) ()
 
 let rotate_secret ~parent ~body () =
   Gcloud_runtime.make ~meth:`POST
@@ -136,8 +136,9 @@ let rotate_secret ~parent ~body () =
            ":rotateSecret";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_3.Rotate_secret_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Secret_version.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_65dc254b.Rotate_secret_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_f04a4414.Secret_version.jsont) ()
 
 let set_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST
@@ -150,8 +151,9 @@ let set_iam_policy ~resource ~body () =
            ":setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_3.Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_3.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_65dc254b.Set_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_65dc254b.Policy.jsont) ()
 
 let test_iam_permissions ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST
@@ -165,9 +167,10 @@ let test_iam_permissions ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_3.Test_iam_permissions_request.jsont, body))
+         (Schemas_65dc254b.Test_iam_permissions_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_3.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_65dc254b.Test_iam_permissions_response.jsont)
+    ()
 
 (** {1 Subresources} *)
 

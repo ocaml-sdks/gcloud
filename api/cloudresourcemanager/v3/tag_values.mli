@@ -10,9 +10,9 @@
 
 val create :
   ?validate_only:bool ->
-  body:Schemas_9.Tag_value.t ->
+  body:Schemas_tag_values.Tag_value.t ->
   unit ->
-  Schemas_9.Tag_value.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_tag_values.Tag_value.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a TagValue as a child of the specified TagKey. If a another request with the same parameters is sent while the original request is in process the second request will receive an error. A maximum of 1000 TagValues can exist under a TagKey at any given time.
 
 {b Request:} [POST /v3/tagValues]
@@ -30,7 +30,7 @@ val delete :
   ?etag:string ->
   ?validate_only:bool ->
   unit ->
-  Schemas_9.Tag_value.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_tag_values.Tag_value.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a TagValue. The TagValue cannot have any bindings when it is deleted.
 
 {b Request:} [DELETE /v3/{name}]
@@ -47,7 +47,8 @@ val delete :
 
 @param validate_only Optional. Set as true to perform the validations necessary for deletion, but not actually perform the action. *)
 
-val get : name:string -> unit -> Schemas_9.Tag_value.t Gcloud_runtime.op
+val get :
+  name:string -> unit -> Schemas_tag_values.Tag_value.t Gcloud_runtime.op
 (** Retrieves a TagValue. This method will return [PERMISSION_DENIED] if the value does not exist or the user does not have permission to view it.
 
 {b Request:} [GET /v3/{name}]
@@ -60,9 +61,9 @@ val get : name:string -> unit -> Schemas_9.Tag_value.t Gcloud_runtime.op
 
 val get_iam_policy :
   resource:string ->
-  body:Schemas_5.Get_iam_policy_request.t ->
+  body:Schemas_5e4df6d6.Get_iam_policy_request.t ->
   unit ->
-  Schemas_5.Policy.t Gcloud_runtime.op
+  Schemas_5e4df6d6.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a TagValue. The returned policy may be empty if no such policy or resource exists. The [resource] field should be the TagValue's resource name. For example: [tagValues/1234]. The caller must have the [cloudresourcemanager.googleapis.com/tagValues.getIamPolicy] permission on the identified TagValue to get the access control policy.
 
 {b Request:} [POST /v3/{resource}:getIamPolicy]
@@ -74,7 +75,7 @@ val get_iam_policy :
 @param resource REQUIRED: The resource for which the policy is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^tagValues/[^/]+$]. *)
 
 val get_namespaced :
-  ?name:string -> unit -> Schemas_9.Tag_value.t Gcloud_runtime.op
+  ?name:string -> unit -> Schemas_tag_values.Tag_value.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a TagValue by its namespaced name. This method will return \
    [PERMISSION_DENIED] if the value does not exist or the user does not have \
@@ -96,8 +97,8 @@ val list :
   ?page_token:string ->
   ?parent:string ->
   unit ->
-  ( Schemas_9.List_tag_values_response.t,
-    Schemas_9.Tag_value.t )
+  ( Schemas_tag_values.List_tag_values_response.t,
+    Schemas_tag_values.Tag_value.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all TagValues for a specific TagKey.
@@ -120,9 +121,9 @@ val patch :
   name:string ->
   ?update_mask:string ->
   ?validate_only:bool ->
-  body:Schemas_9.Tag_value.t ->
+  body:Schemas_tag_values.Tag_value.t ->
   unit ->
-  Schemas_9.Tag_value.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_tag_values.Tag_value.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the attributes of the TagValue resource.
 
 {b Request:} [PATCH /v3/{name}]
@@ -141,9 +142,9 @@ val patch :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_5.Set_iam_policy_request.t ->
+  body:Schemas_5e4df6d6.Set_iam_policy_request.t ->
   unit ->
-  Schemas_5.Policy.t Gcloud_runtime.op
+  Schemas_5e4df6d6.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on a TagValue, replacing any existing policy. The [resource] field should be the TagValue's resource name. For example: [tagValues/1234]. The caller must have [resourcemanager.tagValues.setIamPolicy] permission on the identified tagValue.
 
 {b Request:} [POST /v3/{resource}:setIamPolicy]
@@ -156,9 +157,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_5.Test_iam_permissions_request.t ->
+  body:Schemas_5e4df6d6.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_5.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_5e4df6d6.Test_iam_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified TagValue. The [resource] field should be the TagValue's resource name. For example: [tagValues/1234]. There are no permissions required for making this API call.
 
 {b Request:} [POST /v3/{resource}:testIamPermissions]

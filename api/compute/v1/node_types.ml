@@ -25,7 +25,8 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
            Gcloud_runtime.Query.opt "serviceProjectNumber"
              Stdlib.Int64.to_string service_project_number;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_133.Node_type_aggregated_list.jsont)
+    ~response:
+      (Gcloud_runtime.Json Schemas_node_types.Node_type_aggregated_list.jsont)
     ()
 
 let get ~project ~zone ~node_type () =
@@ -40,7 +41,7 @@ let get ~project ~zone ~node_type () =
            "/nodeTypes/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id node_type);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_133.Node_type.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_node_types.Node_type.jsont) ()
 
 let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -67,9 +68,9 @@ let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_133.Node_type_list.items with
+              match r.Schemas_node_types.Node_type_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_133.Node_type_list.next_page_token)
-            Schemas_133.Node_type_list.jsont))
+            ~next:(fun r -> r.Schemas_node_types.Node_type_list.next_page_token)
+            Schemas_node_types.Node_type_list.jsont))
     ()

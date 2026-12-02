@@ -10,9 +10,9 @@
 
 val create :
   ?validate_only:bool ->
-  body:Schemas_8.Tag_key.t ->
+  body:Schemas_tag_keys.Tag_key.t ->
   unit ->
-  Schemas_8.Tag_key.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_tag_keys.Tag_key.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new TagKey. If another request with the same parameters is sent while the original request is in process, the second request will receive an error. A maximum of 1000 TagKeys can exist under a parent at any given time.
 
 {b Request:} [POST /v3/tagKeys]
@@ -30,7 +30,7 @@ val delete :
   ?etag:string ->
   ?validate_only:bool ->
   unit ->
-  Schemas_8.Tag_key.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_tag_keys.Tag_key.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a TagKey. The TagKey cannot be deleted if it has any child TagValues.
 
 {b Request:} [DELETE /v3/{name}]
@@ -47,7 +47,7 @@ val delete :
 
 @param validate_only Optional. Set as true to perform validations necessary for deletion, but not actually perform the action. *)
 
-val get : name:string -> unit -> Schemas_8.Tag_key.t Gcloud_runtime.op
+val get : name:string -> unit -> Schemas_tag_keys.Tag_key.t Gcloud_runtime.op
 (** Retrieves a TagKey. This method will return [PERMISSION_DENIED] if the key does not exist or the user does not have permission to view it.
 
 {b Request:} [GET /v3/{name}]
@@ -60,9 +60,9 @@ val get : name:string -> unit -> Schemas_8.Tag_key.t Gcloud_runtime.op
 
 val get_iam_policy :
   resource:string ->
-  body:Schemas_5.Get_iam_policy_request.t ->
+  body:Schemas_5e4df6d6.Get_iam_policy_request.t ->
   unit ->
-  Schemas_5.Policy.t Gcloud_runtime.op
+  Schemas_5e4df6d6.Policy.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets the access control policy for a TagKey. The returned policy may be \
    empty if no such policy or resource exists. The [resource] field should be \
@@ -80,7 +80,7 @@ val get_iam_policy :
    [^tagKeys/[^/]+$]."]
 
 val get_namespaced :
-  ?name:string -> unit -> Schemas_8.Tag_key.t Gcloud_runtime.op
+  ?name:string -> unit -> Schemas_tag_keys.Tag_key.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a TagKey by its namespaced name. This method will return \
    [PERMISSION_DENIED] if the key does not exist or the user does not have \
@@ -100,8 +100,8 @@ val list :
   ?page_token:string ->
   ?parent:string ->
   unit ->
-  ( Schemas_8.List_tag_keys_response.t,
-    Schemas_8.Tag_key.t )
+  ( Schemas_tag_keys.List_tag_keys_response.t,
+    Schemas_tag_keys.Tag_key.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all TagKeys for a parent resource.
@@ -124,9 +124,9 @@ val patch :
   name:string ->
   ?update_mask:string ->
   ?validate_only:bool ->
-  body:Schemas_8.Tag_key.t ->
+  body:Schemas_tag_keys.Tag_key.t ->
   unit ->
-  Schemas_8.Tag_key.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_tag_keys.Tag_key.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the attributes of the TagKey resource.
 
 {b Request:} [PATCH /v3/{name}]
@@ -145,9 +145,9 @@ val patch :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_5.Set_iam_policy_request.t ->
+  body:Schemas_5e4df6d6.Set_iam_policy_request.t ->
   unit ->
-  Schemas_5.Policy.t Gcloud_runtime.op
+  Schemas_5e4df6d6.Policy.t Gcloud_runtime.op
 [@@ocaml.doc
   "Sets the access control policy on a TagKey, replacing any existing policy. \
    The [resource] field should be the TagKey's resource name. For example, \
@@ -165,9 +165,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_5.Test_iam_permissions_request.t ->
+  body:Schemas_5e4df6d6.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_5.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_5e4df6d6.Test_iam_permissions_response.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns permissions that a caller has on the specified TagKey. The \
    [resource] field should be the TagKey's resource name. For example, \

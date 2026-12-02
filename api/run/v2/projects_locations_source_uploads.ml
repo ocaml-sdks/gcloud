@@ -12,8 +12,13 @@ let upload ~parent ~body () =
            ":uploadSource";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_22.Upload_source_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_22.Upload_source_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         ( Schemas_projects_locations_source_uploads.Upload_source_request.jsont,
+           body ))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_locations_source_uploads.Upload_source_response.jsont)
+    ()
 
 let upload_media ~parent ?body () =
   Gcloud_media.upload
@@ -30,7 +35,9 @@ let upload_media ~parent ?body () =
          (Stdlib.Option.map
             (fun b ->
               Gcloud_runtime.Json_body
-                (Schemas_22.Upload_source_request.jsont, b))
+                ( Schemas_projects_locations_source_uploads.Upload_source_request
+                  .jsont,
+                  b ))
             body)
        ~base_url:"https://run.googleapis.com/"
        ~path:
@@ -40,5 +47,8 @@ let upload_media ~parent ?body () =
               Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
               ":uploadSource";
             ])
-       ~response:(Gcloud_runtime.Json Schemas_22.Upload_source_response.jsont)
+       ~response:
+         (Gcloud_runtime.Json
+            Schemas_projects_locations_source_uploads.Upload_source_response
+            .jsont)
        ())

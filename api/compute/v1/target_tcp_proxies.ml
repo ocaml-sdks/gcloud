@@ -26,7 +26,9 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
              Stdlib.Int64.to_string service_project_number;
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_42.Target_tcp_proxy_aggregated_list.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_target_tcp_proxies.Target_tcp_proxy_aggregated_list.jsont)
+    ()
 
 let delete ~project ~target_tcp_proxy ?request_id () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://compute.googleapis.com/"
@@ -47,7 +49,7 @@ let delete ~project ~target_tcp_proxy ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~target_tcp_proxy () =
@@ -60,7 +62,7 @@ let get ~project ~target_tcp_proxy () =
            "/global/targetTcpProxies/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id target_tcp_proxy);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_181.Target_tcp_proxy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_ef83ec14.Target_tcp_proxy.jsont) ()
 
 let insert ~project ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -74,14 +76,15 @@ let insert ~project ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_181.Target_tcp_proxy.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_ef83ec14.Target_tcp_proxy.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
@@ -107,11 +110,12 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_181.Target_tcp_proxy_list.items with
+              match r.Schemas_ef83ec14.Target_tcp_proxy_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_181.Target_tcp_proxy_list.next_page_token)
-            Schemas_181.Target_tcp_proxy_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_ef83ec14.Target_tcp_proxy_list.next_page_token)
+            Schemas_ef83ec14.Target_tcp_proxy_list.jsont))
     ()
 
 let set_backend_service ~project ~target_tcp_proxy ?request_id ~body () =
@@ -130,14 +134,17 @@ let set_backend_service ~project ~target_tcp_proxy ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_42.Target_tcp_proxies_set_backend_service_request.jsont, body))
+         ( Schemas_target_tcp_proxies
+           .Target_tcp_proxies_set_backend_service_request
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_proxy_header ~project ~target_tcp_proxy ?request_id ~body () =
@@ -156,14 +163,16 @@ let set_proxy_header ~project ~target_tcp_proxy ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_42.Target_tcp_proxies_set_proxy_header_request.jsont, body))
+         ( Schemas_target_tcp_proxies.Target_tcp_proxies_set_proxy_header_request
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let test_iam_permissions ~project ~resource ~body () =
@@ -178,5 +187,7 @@ let test_iam_permissions ~project ~resource ~body () =
            "/testIamPermissions";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_8.Test_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Test_permissions_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()

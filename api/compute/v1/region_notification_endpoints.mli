@@ -17,7 +17,8 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_169.Notification_endpoint_aggregated_list.t Gcloud_runtime.op
+  Schemas_region_notification_endpoints.Notification_endpoint_aggregated_list.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all NotificationEndpoint resources, regional and \
    global, available to the specified project.\n\n\
@@ -109,7 +110,7 @@ val delete :
   notification_endpoint:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified NotificationEndpoint in the given region
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/notificationEndpoints/{notificationEndpoint}]
@@ -137,7 +138,8 @@ val get :
   region:string ->
   notification_endpoint:string ->
   unit ->
-  Schemas_169.Notification_endpoint.t Gcloud_runtime.op
+  Schemas_region_notification_endpoints.Notification_endpoint.t
+  Gcloud_runtime.op
 (** Returns the specified NotificationEndpoint resource in the given region.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/notificationEndpoints/{notificationEndpoint}]
@@ -156,9 +158,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_169.Notification_endpoint.t ->
+  body:Schemas_region_notification_endpoints.Notification_endpoint.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Create a NotificationEndpoint in the specified project in the given region using the parameters that are included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/notificationEndpoints]
@@ -187,8 +189,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_169.Notification_endpoint_list.t,
-    Schemas_169.Notification_endpoint.t )
+  ( Schemas_region_notification_endpoints.Notification_endpoint_list.t,
+    Schemas_region_notification_endpoints.Notification_endpoint.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -273,9 +275,9 @@ val test_iam_permissions :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/notificationEndpoints/{resource}/testIamPermissions]

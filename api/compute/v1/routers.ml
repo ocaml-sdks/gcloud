@@ -63,7 +63,8 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
            Gcloud_runtime.Query.opt "serviceProjectNumber"
              Stdlib.Int64.to_string service_project_number;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_17.Router_aggregated_list.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_routers.Router_aggregated_list.jsont)
+    ()
 
 let delete ~project ~region ~router ?request_id () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://compute.googleapis.com/"
@@ -86,7 +87,7 @@ let delete ~project ~region ~router ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete_named_set ~project ~region ~router ?named_set ?request_id () =
@@ -114,7 +115,7 @@ let delete_named_set ~project ~region ~router ?named_set ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete_route_policy ~project ~region ~router ?policy ?request_id () =
@@ -142,7 +143,7 @@ let delete_route_policy ~project ~region ~router ?policy ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~region ~router () =
@@ -157,7 +158,7 @@ let get ~project ~region ~router () =
            "/routers/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id router);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_17.Router.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_routers.Router.jsont) ()
 
 let get_named_set ~project ~region ~router ?named_set () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -176,7 +177,8 @@ let get_named_set ~project ~region ~router ?named_set () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "namedSet" Stdlib.Fun.id named_set ])
     ~response:
-      (Gcloud_runtime.Json Schemas_17.Routers_get_named_set_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_routers.Routers_get_named_set_response.jsont)
+    ()
 
 let get_nat_ip_info ~project ~region ~router ?nat_name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -194,7 +196,8 @@ let get_nat_ip_info ~project ~region ~router ?nat_name () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "natName" Stdlib.Fun.id nat_name ])
-    ~response:(Gcloud_runtime.Json Schemas_17.Nat_ip_info_response.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_routers.Nat_ip_info_response.jsont)
+    ()
 
 let get_nat_mapping_info ~project ~region ~router ?filter ?max_results ?nat_name
     ?order_by ?page_token () =
@@ -225,12 +228,12 @@ let get_nat_mapping_info ~project ~region ~router ?filter ?max_results ?nat_name
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_17.Vm_endpoint_nat_mappings_list.result with
+              match r.Schemas_routers.Vm_endpoint_nat_mappings_list.result with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_17.Vm_endpoint_nat_mappings_list.next_page_token)
-            Schemas_17.Vm_endpoint_nat_mappings_list.jsont))
+              r.Schemas_routers.Vm_endpoint_nat_mappings_list.next_page_token)
+            Schemas_routers.Vm_endpoint_nat_mappings_list.jsont))
     ()
 
 let get_route_policy ~project ~region ~router ?policy () =
@@ -250,7 +253,8 @@ let get_route_policy ~project ~region ~router ?policy () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "policy" Stdlib.Fun.id policy ])
     ~response:
-      (Gcloud_runtime.Json Schemas_17.Routers_get_route_policy_response.jsont)
+      (Gcloud_runtime.Json
+         Schemas_routers.Routers_get_route_policy_response.jsont)
     ()
 
 let get_router_status ~project ~region ~router () =
@@ -266,7 +270,8 @@ let get_router_status ~project ~region ~router () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id router);
            "/getRouterStatus";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_17.Router_status_response.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_routers.Router_status_response.jsont)
+    ()
 
 let insert ~project ~region ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -282,14 +287,14 @@ let insert ~project ~region ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_17.Router.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_routers.Router.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
@@ -317,11 +322,11 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_17.Router_list.items with
+              match r.Schemas_routers.Router_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_17.Router_list.next_page_token)
-            Schemas_17.Router_list.jsont))
+            ~next:(fun r -> r.Schemas_routers.Router_list.next_page_token)
+            Schemas_routers.Router_list.jsont))
     ()
 
 let list_bgp_routes ~project ~region ~router ?address_family ?destination_prefix
@@ -361,12 +366,12 @@ let list_bgp_routes ~project ~region ~router ?address_family ?destination_prefix
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_17.Routers_list_bgp_routes.result with
+              match r.Schemas_routers.Routers_list_bgp_routes.result with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_17.Routers_list_bgp_routes.next_page_token)
-            Schemas_17.Routers_list_bgp_routes.jsont))
+              r.Schemas_routers.Routers_list_bgp_routes.next_page_token)
+            Schemas_routers.Routers_list_bgp_routes.jsont))
     ()
 
 let list_named_sets ~project ~region ~router ?filter ?max_results ?order_by
@@ -397,12 +402,12 @@ let list_named_sets ~project ~region ~router ?filter ?max_results ?order_by
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_17.Routers_list_named_sets.result with
+              match r.Schemas_routers.Routers_list_named_sets.result with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_17.Routers_list_named_sets.next_page_token)
-            Schemas_17.Routers_list_named_sets.jsont))
+              r.Schemas_routers.Routers_list_named_sets.next_page_token)
+            Schemas_routers.Routers_list_named_sets.jsont))
     ()
 
 let list_route_policies ~project ~region ~router ?filter ?max_results ?order_by
@@ -433,12 +438,12 @@ let list_route_policies ~project ~region ~router ?filter ?max_results ?order_by
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_17.Routers_list_route_policies.result with
+              match r.Schemas_routers.Routers_list_route_policies.result with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_17.Routers_list_route_policies.next_page_token)
-            Schemas_17.Routers_list_route_policies.jsont))
+              r.Schemas_routers.Routers_list_route_policies.next_page_token)
+            Schemas_routers.Routers_list_route_policies.jsont))
     ()
 
 let patch ~project ~region ~router ?request_id ~body () =
@@ -456,14 +461,14 @@ let patch ~project ~region ~router ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_17.Router.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_routers.Router.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let patch_named_set ~project ~region ~router ?request_id ~body () =
@@ -482,14 +487,14 @@ let patch_named_set ~project ~region ~router ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_17.Named_set.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_routers.Named_set.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let patch_route_policy ~project ~region ~router ?request_id ~body () =
@@ -508,14 +513,14 @@ let patch_route_policy ~project ~region ~router ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_17.Route_policy.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_routers.Route_policy.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let preview ~project ~region ~router ~body () =
@@ -531,8 +536,9 @@ let preview ~project ~region ~router ~body () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id router);
            "/preview";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_17.Router.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_17.Routers_preview_response.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_routers.Router.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_routers.Routers_preview_response.jsont) ()
 
 let update ~project ~region ~router ?request_id ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://compute.googleapis.com/"
@@ -549,14 +555,14 @@ let update ~project ~region ~router ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_17.Router.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_routers.Router.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let update_named_set ~project ~region ~router ?request_id ~body () =
@@ -575,14 +581,14 @@ let update_named_set ~project ~region ~router ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_17.Named_set.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_routers.Named_set.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let update_route_policy ~project ~region ~router ?request_id ~body () =
@@ -601,12 +607,12 @@ let update_route_policy ~project ~region ~router ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_17.Route_policy.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_routers.Route_policy.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

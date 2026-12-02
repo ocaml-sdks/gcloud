@@ -27,7 +27,9 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
          ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_145.Public_delegated_prefix_aggregated_list.jsont)
+         Schemas_public_delegated_prefixes
+         .Public_delegated_prefix_aggregated_list
+         .jsont)
     ()
 
 let announce ~project ~region ~public_delegated_prefix ?request_id () =
@@ -52,7 +54,7 @@ let announce ~project ~region ~public_delegated_prefix ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete ~project ~region ~public_delegated_prefix ?request_id () =
@@ -76,7 +78,7 @@ let delete ~project ~region ~public_delegated_prefix ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~region ~public_delegated_prefix () =
@@ -91,7 +93,8 @@ let get ~project ~region ~public_delegated_prefix () =
            "/publicDelegatedPrefixes/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id public_delegated_prefix);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_62.Public_delegated_prefix.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_f2441631.Public_delegated_prefix.jsont) ()
 
 let insert ~project ~region ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -108,14 +111,15 @@ let insert ~project ~region ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_62.Public_delegated_prefix.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_f2441631.Public_delegated_prefix.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
@@ -143,12 +147,12 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_62.Public_delegated_prefix_list.items with
+              match r.Schemas_f2441631.Public_delegated_prefix_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_62.Public_delegated_prefix_list.next_page_token)
-            Schemas_62.Public_delegated_prefix_list.jsont))
+              r.Schemas_f2441631.Public_delegated_prefix_list.next_page_token)
+            Schemas_f2441631.Public_delegated_prefix_list.jsont))
     ()
 
 let patch ~project ~region ~public_delegated_prefix ?request_id ~body () =
@@ -167,14 +171,15 @@ let patch ~project ~region ~public_delegated_prefix ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_62.Public_delegated_prefix.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_f2441631.Public_delegated_prefix.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let withdraw ~project ~region ~public_delegated_prefix ?request_id () =
@@ -199,5 +204,5 @@ let withdraw ~project ~region ~public_delegated_prefix ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

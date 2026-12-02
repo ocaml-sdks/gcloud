@@ -14,7 +14,7 @@ val delete :
   url_map:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified UrlMap resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/urlMaps/{urlMap}]
@@ -38,7 +38,7 @@ val get :
   region:string ->
   url_map:string ->
   unit ->
-  Schemas_183.Url_map.t Gcloud_runtime.op
+  Schemas_c74d4e40.Url_map.t Gcloud_runtime.op
 (** Returns the specified UrlMap resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/urlMaps/{urlMap}]
@@ -57,9 +57,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_183.Url_map.t ->
+  body:Schemas_c74d4e40.Url_map.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a UrlMap resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/urlMaps]
@@ -84,7 +84,9 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_183.Url_map_list.t, Schemas_183.Url_map.t) Gcloud_runtime.Page.t
+  ( Schemas_c74d4e40.Url_map_list.t,
+    Schemas_c74d4e40.Url_map.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of UrlMap resources available to the specified project \
@@ -169,9 +171,9 @@ val patch :
   region:string ->
   url_map:string ->
   ?request_id:string ->
-  body:Schemas_183.Url_map.t ->
+  body:Schemas_c74d4e40.Url_map.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified UrlMap resource with the data included in the request. This method supportsPATCH semantics and usesJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/urlMaps/{urlMap}]
@@ -195,9 +197,9 @@ val update :
   region:string ->
   url_map:string ->
   ?request_id:string ->
-  body:Schemas_183.Url_map.t ->
+  body:Schemas_c74d4e40.Url_map.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified UrlMap resource with the data included in the request.
 
 {b Request:} [PUT /compute/v1/projects/{project}/regions/{region}/urlMaps/{urlMap}]
@@ -220,9 +222,9 @@ val validate :
   project:string ->
   region:string ->
   url_map:string ->
-  body:Schemas_182.Region_url_maps_validate_request.t ->
+  body:Schemas_region_url_maps.Region_url_maps_validate_request.t ->
   unit ->
-  Schemas_183.Url_maps_validate_response.t Gcloud_runtime.op
+  Schemas_c74d4e40.Url_maps_validate_response.t Gcloud_runtime.op
 (** Runs static validation for the UrlMap. In particular, the tests of the provided UrlMap will be run. Calling this method does NOT create the UrlMap.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/urlMaps/{urlMap}/validate]

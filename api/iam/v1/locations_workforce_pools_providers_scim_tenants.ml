@@ -19,9 +19,15 @@ let create ~parent ?workforce_pool_provider_scim_tenant_id ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_26.Workforce_pool_provider_scim_tenant.jsont, body))
+         ( Schemas_locations_workforce_pools_providers_scim_tenants
+           .Workforce_pool_provider_scim_tenant
+           .jsont,
+           body ))
     ~response:
-      (Gcloud_runtime.Json Schemas_26.Workforce_pool_provider_scim_tenant.jsont)
+      (Gcloud_runtime.Json
+         Schemas_locations_workforce_pools_providers_scim_tenants
+         .Workforce_pool_provider_scim_tenant
+         .jsont)
     ()
 
 let delete ~name ?hard_delete () =
@@ -36,7 +42,10 @@ let delete ~name ?hard_delete () =
              hard_delete;
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_26.Workforce_pool_provider_scim_tenant.jsont)
+      (Gcloud_runtime.Json
+         Schemas_locations_workforce_pools_providers_scim_tenants
+         .Workforce_pool_provider_scim_tenant
+         .jsont)
     ()
 
 let get ~name () =
@@ -45,7 +54,10 @@ let get ~name () =
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
     ~response:
-      (Gcloud_runtime.Json Schemas_26.Workforce_pool_provider_scim_tenant.jsont)
+      (Gcloud_runtime.Json
+         Schemas_locations_workforce_pools_providers_scim_tenants
+         .Workforce_pool_provider_scim_tenant
+         .jsont)
     ()
 
 let get_iam_policy ~resource ~body () =
@@ -58,8 +70,9 @@ let get_iam_policy ~resource ~body () =
            ":getIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_5.Get_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_6.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_5474efd8.Get_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_cd13015b.Policy.jsont) ()
 
 let list ~parent ?page_size ?page_token ?show_deleted () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://iam.googleapis.com/"
@@ -85,16 +98,20 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
             ~items:(fun r ->
               match
                 r
-                  .Schemas_26.List_workforce_pool_provider_scim_tenants_response
+                  .Schemas_locations_workforce_pools_providers_scim_tenants
+                   .List_workforce_pool_provider_scim_tenants_response
                    .workforce_pool_provider_scim_tenants
               with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
               r
-                .Schemas_26.List_workforce_pool_provider_scim_tenants_response
+                .Schemas_locations_workforce_pools_providers_scim_tenants
+                 .List_workforce_pool_provider_scim_tenants_response
                  .next_page_token)
-            Schemas_26.List_workforce_pool_provider_scim_tenants_response.jsont))
+            Schemas_locations_workforce_pools_providers_scim_tenants
+            .List_workforce_pool_provider_scim_tenants_response
+            .jsont))
     ()
 
 let patch ~name ?update_mask ~body () =
@@ -107,9 +124,15 @@ let patch ~name ?update_mask ~body () =
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_26.Workforce_pool_provider_scim_tenant.jsont, body))
+         ( Schemas_locations_workforce_pools_providers_scim_tenants
+           .Workforce_pool_provider_scim_tenant
+           .jsont,
+           body ))
     ~response:
-      (Gcloud_runtime.Json Schemas_26.Workforce_pool_provider_scim_tenant.jsont)
+      (Gcloud_runtime.Json
+         Schemas_locations_workforce_pools_providers_scim_tenants
+         .Workforce_pool_provider_scim_tenant
+         .jsont)
     ()
 
 let set_iam_policy ~resource ~body () =
@@ -122,8 +145,9 @@ let set_iam_policy ~resource ~body () =
            ":setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_6.Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_6.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_cd13015b.Set_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_cd13015b.Policy.jsont) ()
 
 let test_iam_permissions ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -136,9 +160,10 @@ let test_iam_permissions ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_6.Test_iam_permissions_request.jsont, body))
+         (Schemas_cd13015b.Test_iam_permissions_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_6.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_cd13015b.Test_iam_permissions_response.jsont)
+    ()
 
 let undelete ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -151,10 +176,15 @@ let undelete ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_26.Undelete_workforce_pool_provider_scim_tenant_request.jsont,
+         ( Schemas_locations_workforce_pools_providers_scim_tenants
+           .Undelete_workforce_pool_provider_scim_tenant_request
+           .jsont,
            body ))
     ~response:
-      (Gcloud_runtime.Json Schemas_26.Workforce_pool_provider_scim_tenant.jsont)
+      (Gcloud_runtime.Json
+         Schemas_locations_workforce_pools_providers_scim_tenants
+         .Workforce_pool_provider_scim_tenant
+         .jsont)
     ()
 
 (** {1 Subresources} *)

@@ -12,9 +12,9 @@ val add_association :
   security_policy:string ->
   ?replace_existing_association:bool ->
   ?request_id:string ->
-  body:Schemas_136.Security_policy_association.t ->
+  body:Schemas_9b19cb33.Security_policy_association.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts an association for the specified security policy.
 
 This has billing implications.  Projects in the hierarchy with effective hierarchical security policies will be automatically enrolled into Cloud Armor Enterprise if not already enrolled.
@@ -42,9 +42,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val add_rule :
   security_policy:string ->
   ?request_id:string ->
-  body:Schemas_136.Security_policy_rule.t ->
+  body:Schemas_9b19cb33.Security_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts a rule into a security policy.
 
 Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API were used to modify firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.addRule instead.
@@ -70,7 +70,7 @@ val copy_rules :
   ?request_id:string ->
   ?source_security_policy:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Copies rules to the specified security policy.
 
 Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API were used to modify firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.cloneRules instead.
@@ -97,7 +97,7 @@ val delete :
   security_policy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified policy.
 
 Use this API to remove Cloud Armor policies. Previously, alpha and beta versions of this API were used to remove firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.delete instead.
@@ -121,7 +121,7 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val get :
   security_policy:string ->
   unit ->
-  Schemas_136.Security_policy.t Gcloud_runtime.op
+  Schemas_9b19cb33.Security_policy.t Gcloud_runtime.op
 (** List all of the ordered rules present in a single specified policy.
 
 Use this API to read Cloud Armor policies. Previously, alpha and beta versions of this API were used to read firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.get instead.
@@ -138,7 +138,7 @@ val get_association :
   security_policy:string ->
   ?name:string ->
   unit ->
-  Schemas_136.Security_policy_association.t Gcloud_runtime.op
+  Schemas_9b19cb33.Security_policy_association.t Gcloud_runtime.op
 (** Gets an association with the specified name.
 
 Use this API to read Cloud Armor policies. Previously, alpha and beta versions of this API were used to read firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.getAssociation instead.
@@ -157,7 +157,7 @@ val get_rule :
   security_policy:string ->
   ?priority:int ->
   unit ->
-  Schemas_136.Security_policy_rule.t Gcloud_runtime.op
+  Schemas_9b19cb33.Security_policy_rule.t Gcloud_runtime.op
 (** Gets a rule at the specified priority.
 
 Use this API to read Cloud Armor policies. Previously, alpha and beta versions of this API were used to read firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.getRule instead.
@@ -175,9 +175,9 @@ Use this API to read Cloud Armor policies. Previously, alpha and beta versions o
 val insert :
   ?parent_id:string ->
   ?request_id:string ->
-  body:Schemas_136.Security_policy.t ->
+  body:Schemas_9b19cb33.Security_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a new policy in the specified organization using the data included \
    in the request.\n\n\
@@ -212,8 +212,8 @@ val list :
   ?page_token:string ->
   ?parent_id:string ->
   unit ->
-  ( Schemas_136.Security_policy_list.t,
-    Schemas_136.Security_policy.t )
+  ( Schemas_9b19cb33.Security_policy_list.t,
+    Schemas_9b19cb33.Security_policy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -297,7 +297,9 @@ val list :
 val list_associations :
   ?target_resource:string ->
   unit ->
-  Schemas_134.Organization_security_policies_list_associations_response.t
+  Schemas_organization_security_policies
+  .Organization_security_policies_list_associations_response
+  .t
   Gcloud_runtime.op
 (** Lists associations of a specified target, i.e., organization or folder.
 
@@ -318,7 +320,8 @@ val list_preconfigured_expression_sets :
   ?page_token:string ->
   ?parent_id:string ->
   unit ->
-  Schemas_135.Security_policies_list_preconfigured_expression_sets_response.t
+  Schemas_2a625d5f.Security_policies_list_preconfigured_expression_sets_response
+  .t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Gets the current list of preconfigured Web Application Firewall (WAF) \
@@ -400,7 +403,7 @@ val move :
   ?parent_id:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Moves the specified security policy.
 
 Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API were used to modify firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.move instead.
@@ -426,9 +429,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val patch :
   security_policy:string ->
   ?request_id:string ->
-  body:Schemas_136.Security_policy.t ->
+  body:Schemas_9b19cb33.Security_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified policy with the data included in the request.
 
 Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API were used to modify firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.patch instead.
@@ -453,9 +456,9 @@ val patch_rule :
   security_policy:string ->
   ?priority:int ->
   ?request_id:string ->
-  body:Schemas_136.Security_policy_rule.t ->
+  body:Schemas_9b19cb33.Security_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches a rule at the specified priority.
 
 Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API were used to modify firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.patchRule instead.
@@ -483,7 +486,7 @@ val remove_association :
   ?name:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Removes an association for the specified security policy.
 
 Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API were used to modify firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.removeAssociation instead.
@@ -511,7 +514,7 @@ val remove_rule :
   ?priority:int ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a rule at the specified priority.
 
 Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API were used to modify firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.removeRule instead.

@@ -17,7 +17,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_147.Commitment_aggregated_list.t Gcloud_runtime.op
+  Schemas_region_commitments.Commitment_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of commitments by region.\n\n\
    To prevent failure, it is recommended that you set the \
@@ -108,7 +108,7 @@ val get :
   region:string ->
   commitment:string ->
   unit ->
-  Schemas_147.Commitment.t Gcloud_runtime.op
+  Schemas_region_commitments.Commitment.t Gcloud_runtime.op
 (** Returns the specified commitment resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/commitments/{commitment}]
@@ -127,9 +127,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_147.Commitment.t ->
+  body:Schemas_region_commitments.Commitment.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a commitment in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/commitments]
@@ -158,8 +158,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_147.Commitment_list.t,
-    Schemas_147.Commitment.t )
+  ( Schemas_region_commitments.Commitment_list.t,
+    Schemas_region_commitments.Commitment.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -247,9 +247,9 @@ val update :
   ?paths:string list ->
   ?request_id:string ->
   ?update_mask:string ->
-  body:Schemas_147.Commitment.t ->
+  body:Schemas_region_commitments.Commitment.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified commitment with the data included in the request. Update is performed only on selected fields included as part of update-mask. Only the following fields can be updated: auto_renew and plan.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/commitments/{commitment}]

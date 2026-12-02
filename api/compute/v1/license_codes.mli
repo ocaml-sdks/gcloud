@@ -12,7 +12,7 @@ val get :
   project:string ->
   license_code:string ->
   unit ->
-  Schemas_114.License_code.t Gcloud_runtime.op
+  Schemas_license_codes.License_code.t Gcloud_runtime.op
 (** Return a specified license code. License codes are mirrored across all projects that have permissions to read the License Code. {e Caution} This resource is intended for use only by third-party partners who are creatingCloud Marketplace images.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/licenseCodes/{licenseCode}]
@@ -30,7 +30,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists. {e Caution} This resource is intended for use only by third-party partners who are creatingCloud Marketplace images.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/licenseCodes/{resource}/getIamPolicy]
@@ -48,9 +48,9 @@ val get_iam_policy :
 val set_iam_policy :
   project:string ->
   resource:string ->
-  body:Schemas_106.Global_set_policy_request.t ->
+  body:Schemas_b58fae60.Global_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy. {e Caution} This resource is intended for use only by third-party partners who are creatingCloud Marketplace images.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/licenseCodes/{resource}/setIamPolicy]
@@ -66,9 +66,9 @@ val set_iam_policy :
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource. {e Caution} This resource is intended for use only by third-party partners who are creatingCloud Marketplace images.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/licenseCodes/{resource}/testIamPermissions]

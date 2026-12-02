@@ -11,7 +11,9 @@ let acknowledge ~subscription ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id subscription);
            ":acknowledge";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_4.Acknowledge_request.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_subscriptions.Acknowledge_request.jsont, body))
     ~response:Gcloud_runtime.Empty ()
 
 let create ~name ~body () =
@@ -19,8 +21,11 @@ let create ~name ~body () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_4.Subscription.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Subscription.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_subscriptions.Subscription.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_projects_subscriptions.Subscription.jsont) ()
 
 let delete ~subscription () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://pubsub.googleapis.com/"
@@ -38,7 +43,9 @@ let detach ~subscription () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id subscription);
            ":detach";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_4.Detach_subscription_response.jsont)
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_subscriptions.Detach_subscription_response.jsont)
     ()
 
 let get ~subscription () =
@@ -46,7 +53,8 @@ let get ~subscription () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id subscription) ])
-    ~response:(Gcloud_runtime.Json Schemas_4.Subscription.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_projects_subscriptions.Subscription.jsont) ()
 
 let get_iam_policy ~resource ?options_requested_policy_version () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
@@ -63,7 +71,7 @@ let get_iam_policy ~resource ?options_requested_policy_version () =
            Gcloud_runtime.Query.opt "options.requestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_2.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_3bb5d264.Policy.jsont) ()
 
 let list ~project ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
@@ -85,11 +93,15 @@ let list ~project ?page_size ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              r.Schemas_4.List_subscriptions_response.subscriptions)
+              r
+                .Schemas_projects_subscriptions.List_subscriptions_response
+                 .subscriptions)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_4.List_subscriptions_response.next_page_token)
-            Schemas_4.List_subscriptions_response.jsont))
+                r
+                  .Schemas_projects_subscriptions.List_subscriptions_response
+                   .next_page_token)
+            Schemas_projects_subscriptions.List_subscriptions_response.jsont))
     ()
 
 let modify_ack_deadline ~subscription ~body () =
@@ -103,7 +115,7 @@ let modify_ack_deadline ~subscription ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_4.Modify_ack_deadline_request.jsont, body))
+         (Schemas_projects_subscriptions.Modify_ack_deadline_request.jsont, body))
     ~response:Gcloud_runtime.Empty ()
 
 let modify_push_config ~subscription ~body () =
@@ -117,7 +129,7 @@ let modify_push_config ~subscription ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_4.Modify_push_config_request.jsont, body))
+         (Schemas_projects_subscriptions.Modify_push_config_request.jsont, body))
     ~response:Gcloud_runtime.Empty ()
 
 let patch ~name ~body () =
@@ -127,8 +139,9 @@ let patch ~name ~body () =
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_4.Update_subscription_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Subscription.jsont) ()
+         (Schemas_projects_subscriptions.Update_subscription_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_projects_subscriptions.Subscription.jsont) ()
 
 let pull ~subscription ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -139,8 +152,12 @@ let pull ~subscription ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id subscription);
            ":pull";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_4.Pull_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Pull_response.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_subscriptions.Pull_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_projects_subscriptions.Pull_response.jsont)
+    ()
 
 let seek ~subscription ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -151,8 +168,12 @@ let seek ~subscription ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id subscription);
            ":seek";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_4.Seek_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Seek_response.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_subscriptions.Seek_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_projects_subscriptions.Seek_response.jsont)
+    ()
 
 let set_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -164,8 +185,9 @@ let set_iam_policy ~resource ~body () =
            ":setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_2.Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_3bb5d264.Set_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_3bb5d264.Policy.jsont) ()
 
 let test_iam_permissions ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -178,6 +200,7 @@ let test_iam_permissions ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_2.Test_iam_permissions_request.jsont, body))
+         (Schemas_3bb5d264.Test_iam_permissions_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_2.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_3bb5d264.Test_iam_permissions_response.jsont)
+    ()

@@ -30,7 +30,7 @@ let get ~bucket ~notification ?user_project () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
-    ~response:(Gcloud_runtime.Json Schemas_14.Notification.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_notifications.Notification.jsont) ()
 
 let insert ~bucket ?user_project ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
@@ -44,8 +44,9 @@ let insert ~bucket ?user_project ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_14.Notification.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_14.Notification.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_notifications.Notification.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_notifications.Notification.jsont) ()
 
 let list ~bucket ?user_project () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
@@ -59,4 +60,5 @@ let list ~bucket ?user_project () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
-    ~response:(Gcloud_runtime.Json Schemas_14.Notifications_schema.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_notifications.Notifications_schema.jsont) ()

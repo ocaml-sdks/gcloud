@@ -12,7 +12,7 @@ let get ~project ~zone () =
            "/zones/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id zone);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_184.Zone.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_10dcb349.Zone.jsont) ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -37,9 +37,9 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_184.Zone_list.items with
+              match r.Schemas_10dcb349.Zone_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_184.Zone_list.next_page_token)
-            Schemas_184.Zone_list.jsont))
+            ~next:(fun r -> r.Schemas_10dcb349.Zone_list.next_page_token)
+            Schemas_10dcb349.Zone_list.jsont))
     ()

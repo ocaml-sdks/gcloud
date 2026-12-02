@@ -12,7 +12,7 @@ val batch_delete :
   project_id:string ->
   dataset_id:string ->
   table_id:string ->
-  body:Schemas_20.Batch_delete_row_access_policies_request.t ->
+  body:Schemas_row_access_policies.Batch_delete_row_access_policies_request.t ->
   unit ->
   unit Gcloud_runtime.op
 (** Deletes provided row access policies. # IAM Permissions Requires the following IAM permission(s) on the table: - [bigquery.rowAccessPolicies.delete] - [bigquery.rowAccessPolicies.setIamPolicy]
@@ -61,7 +61,7 @@ val get :
   table_id:string ->
   policy_id:string ->
   unit ->
-  Schemas_20.Row_access_policy.t Gcloud_runtime.op
+  Schemas_row_access_policies.Row_access_policy.t Gcloud_runtime.op
 (** Gets the specified row access policy by policy ID. # IAM Permissions Requires the [bigquery.rowAccessPolicies.get] permission on the table.
 
 {b Request:} [GET /bigquery/v2/projects/{projectId}/datasets/{datasetId}/tables/{tableId}/rowAccessPolicies/{policyId}]
@@ -80,9 +80,9 @@ val get :
 
 val get_iam_policy :
   resource:string ->
-  body:Schemas_18.Get_iam_policy_request.t ->
+  body:Schemas_5188448d.Get_iam_policy_request.t ->
   unit ->
-  Schemas_18.Policy.t Gcloud_runtime.op
+  Schemas_5188448d.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 
 {b Request:} [POST /bigquery/v2/{resource}:getIamPolicy]
@@ -97,9 +97,9 @@ val insert :
   project_id:string ->
   dataset_id:string ->
   table_id:string ->
-  body:Schemas_20.Row_access_policy.t ->
+  body:Schemas_row_access_policies.Row_access_policy.t ->
   unit ->
-  Schemas_20.Row_access_policy.t Gcloud_runtime.op
+  Schemas_row_access_policies.Row_access_policy.t Gcloud_runtime.op
 (** Creates a row access policy. # IAM Permissions Requires the following IAM permission(s) on the table: - [bigquery.rowAccessPolicies.create] - [bigquery.rowAccessPolicies.setIamPolicy] - [bigquery.tables.getData]
 
 {b Request:} [POST /bigquery/v2/projects/{projectId}/datasets/{datasetId}/tables/{tableId}/rowAccessPolicies]
@@ -121,8 +121,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_20.List_row_access_policies_response.t,
-    Schemas_20.Row_access_policy.t )
+  ( Schemas_row_access_policies.List_row_access_policies_response.t,
+    Schemas_row_access_policies.Row_access_policy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all row access policies on the specified table. # IAM Permissions Requires the [bigquery.rowAccessPolicies.list] permission on the table.
@@ -147,9 +147,9 @@ val list :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_18.Test_iam_permissions_request.t ->
+  body:Schemas_5188448d.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_18.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_5188448d.Test_iam_permissions_response.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns permissions that a caller has on the specified resource. If the \
    resource does not exist, this will return an empty set of permissions, not \
@@ -171,9 +171,9 @@ val update :
   dataset_id:string ->
   table_id:string ->
   policy_id:string ->
-  body:Schemas_20.Row_access_policy.t ->
+  body:Schemas_row_access_policies.Row_access_policy.t ->
   unit ->
-  Schemas_20.Row_access_policy.t Gcloud_runtime.op
+  Schemas_row_access_policies.Row_access_policy.t Gcloud_runtime.op
 (** Updates a row access policy. # IAM Permissions Requires the following IAM permission(s) on the table: - [bigquery.rowAccessPolicies.update] - [bigquery.rowAccessPolicies.setIamPolicy] - [bigquery.tables.getData]
 
 {b Request:} [PUT /bigquery/v2/projects/{projectId}/datasets/{datasetId}/tables/{tableId}/rowAccessPolicies/{policyId}]

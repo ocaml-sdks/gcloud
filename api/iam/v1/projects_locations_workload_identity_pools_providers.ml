@@ -19,7 +19,10 @@ let create ~parent ?workload_identity_pool_provider_id ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_18.Workload_identity_pool_provider.jsont, body))
+         ( Schemas_projects_locations_workload_identity_pools_providers
+           .Workload_identity_pool_provider
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -47,7 +50,11 @@ let get ~name () =
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
     ~response:
-      (Gcloud_runtime.Json Schemas_18.Workload_identity_pool_provider.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_projects_locations_workload_identity_pools_providers
+         .Workload_identity_pool_provider
+         .jsont)
+    ()
 
 let list ~parent ?page_size ?page_token ?show_deleted () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://iam.googleapis.com/"
@@ -73,16 +80,20 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
             ~items:(fun r ->
               match
                 r
-                  .Schemas_18.List_workload_identity_pool_providers_response
+                  .Schemas_projects_locations_workload_identity_pools_providers
+                   .List_workload_identity_pool_providers_response
                    .workload_identity_pool_providers
               with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
               r
-                .Schemas_18.List_workload_identity_pool_providers_response
+                .Schemas_projects_locations_workload_identity_pools_providers
+                 .List_workload_identity_pool_providers_response
                  .next_page_token)
-            Schemas_18.List_workload_identity_pool_providers_response.jsont))
+            Schemas_projects_locations_workload_identity_pools_providers
+            .List_workload_identity_pool_providers_response
+            .jsont))
     ()
 
 let patch ~name ?update_mask ~body () =
@@ -95,7 +106,10 @@ let patch ~name ?update_mask ~body () =
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_18.Workload_identity_pool_provider.jsont, body))
+         ( Schemas_projects_locations_workload_identity_pools_providers
+           .Workload_identity_pool_provider
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -115,7 +129,9 @@ let undelete ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_18.Undelete_workload_identity_pool_provider_request.jsont,
+         ( Schemas_projects_locations_workload_identity_pools_providers
+           .Undelete_workload_identity_pool_provider_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json

@@ -17,7 +17,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_117.Machine_type_aggregated_list.t Gcloud_runtime.op
+  Schemas_machine_types.Machine_type_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of machine types.\n\n\
    To prevent failure, Google recommends that you set the \
@@ -108,7 +108,7 @@ val get :
   zone:string ->
   machine_type:string ->
   unit ->
-  Schemas_117.Machine_type.t Gcloud_runtime.op
+  Schemas_machine_types.Machine_type.t Gcloud_runtime.op
 (** Returns the specified machine type.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/machineTypes/{machineType}]
@@ -131,8 +131,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_117.Machine_type_list.t,
-    Schemas_117.Machine_type.t )
+  ( Schemas_machine_types.Machine_type_list.t,
+    Schemas_machine_types.Machine_type.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

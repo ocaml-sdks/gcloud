@@ -34,7 +34,7 @@ val get :
   routine_id:string ->
   ?read_mask:string ->
   unit ->
-  Schemas_17.Routine.t Gcloud_runtime.op
+  Schemas_routines.Routine.t Gcloud_runtime.op
 (** Gets the specified routine resource by routine ID. # IAM Permissions Requires the [bigquery.routines.get] permission on the routine.
 
 {b Request:} [GET /bigquery/v2/projects/{projectId}/datasets/{datasetId}/routines/{routineId}]
@@ -53,9 +53,9 @@ val get :
 
 val get_iam_policy :
   resource:string ->
-  body:Schemas_18.Get_iam_policy_request.t ->
+  body:Schemas_5188448d.Get_iam_policy_request.t ->
   unit ->
-  Schemas_18.Policy.t Gcloud_runtime.op
+  Schemas_5188448d.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 
 {b Request:} [POST /bigquery/v2/{resource}:getIamPolicy]
@@ -69,9 +69,9 @@ val get_iam_policy :
 val insert :
   project_id:string ->
   dataset_id:string ->
-  body:Schemas_17.Routine.t ->
+  body:Schemas_routines.Routine.t ->
   unit ->
-  Schemas_17.Routine.t Gcloud_runtime.op
+  Schemas_routines.Routine.t Gcloud_runtime.op
 (** Creates a new routine in the dataset. # IAM Permissions Requires the [bigquery.routines.create] permission on the dataset.
 
 {b Request:} [POST /bigquery/v2/projects/{projectId}/datasets/{datasetId}/routines]
@@ -92,8 +92,8 @@ val list :
   ?page_token:string ->
   ?read_mask:string ->
   unit ->
-  ( Schemas_17.List_routines_response.t,
-    Schemas_17.Routine.t )
+  ( Schemas_routines.List_routines_response.t,
+    Schemas_routines.Routine.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all routines in the specified dataset. Requires the READER dataset role. # IAM Permissions Requires the [bigquery.routines.list] permission on the dataset.
@@ -120,9 +120,9 @@ val list :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_19.Set_iam_policy_request.t ->
+  body:Schemas_01a72382.Set_iam_policy_request.t ->
   unit ->
-  Schemas_18.Policy.t Gcloud_runtime.op
+  Schemas_5188448d.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy. Can return [NOT_FOUND], [INVALID_ARGUMENT], and [PERMISSION_DENIED] errors.
 
 {b Request:} [POST /bigquery/v2/{resource}:setIamPolicy]
@@ -135,9 +135,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_18.Test_iam_permissions_request.t ->
+  body:Schemas_5188448d.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_18.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_5188448d.Test_iam_permissions_response.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns permissions that a caller has on the specified resource. If the \
    resource does not exist, this will return an empty set of permissions, not \
@@ -158,9 +158,9 @@ val update :
   project_id:string ->
   dataset_id:string ->
   routine_id:string ->
-  body:Schemas_17.Routine.t ->
+  body:Schemas_routines.Routine.t ->
   unit ->
-  Schemas_17.Routine.t Gcloud_runtime.op
+  Schemas_routines.Routine.t Gcloud_runtime.op
 (** Updates information in an existing routine. The update method replaces the entire Routine resource. # IAM Permissions Requires the [bigquery.routines.update] permission on the routine.
 
 {b Request:} [PUT /bigquery/v2/projects/{projectId}/datasets/{datasetId}/routines/{routineId}]

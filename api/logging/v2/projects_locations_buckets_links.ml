@@ -12,14 +12,14 @@ let create ~parent ?link_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "linkId" Stdlib.Fun.id link_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_15.Link.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_4da8ee71.Link.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://logging.googleapis.com/" ~get:"/v2/{+name}"
                ~cancel:"/v2/{+name}:cancel" ())
-            Schemas_15.Link.jsont))
+            Schemas_4da8ee71.Link.jsont))
     ()
 
 let delete ~name () =
@@ -41,7 +41,7 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_15.Link.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_4da8ee71.Link.jsont) ()
 
 let list ~parent ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://logging.googleapis.com/"
@@ -60,9 +60,9 @@ let list ~parent ?page_size ?page_token () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_15.List_links_response.links)
+            ~items:(fun r -> r.Schemas_4da8ee71.List_links_response.links)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_15.List_links_response.next_page_token)
-            Schemas_15.List_links_response.jsont))
+                r.Schemas_4da8ee71.List_links_response.next_page_token)
+            Schemas_4da8ee71.List_links_response.jsont))
     ()

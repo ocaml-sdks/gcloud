@@ -11,9 +11,9 @@
 val create :
   parent:string ->
   ?bucket_id:string ->
-  body:Schemas_11.Log_bucket.t ->
+  body:Schemas_5b535a4b.Log_bucket.t ->
   unit ->
-  Schemas_11.Log_bucket.t Gcloud_runtime.op
+  Schemas_5b535a4b.Log_bucket.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a log bucket that can be used to store log entries. After a bucket \
    has been created, the bucket's location cannot be changed.\n\n\
@@ -34,9 +34,9 @@ val create :
 val create_async :
   parent:string ->
   ?bucket_id:string ->
-  body:Schemas_11.Log_bucket.t ->
+  body:Schemas_5b535a4b.Log_bucket.t ->
   unit ->
-  Schemas_11.Log_bucket.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_5b535a4b.Log_bucket.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a log bucket asynchronously that can be used to store log \
    entries.After a bucket has been created, the bucket's location cannot be \
@@ -76,7 +76,7 @@ val delete : name:string -> unit -> unit Gcloud_runtime.op
    For example:\"projects/my-project/locations/global/buckets/my-bucket\" \
    Pattern: [^folders/[^/]+/locations/[^/]+/buckets/[^/]+$]."]
 
-val get : name:string -> unit -> Schemas_11.Log_bucket.t Gcloud_runtime.op
+val get : name:string -> unit -> Schemas_5b535a4b.Log_bucket.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets a log bucket.\n\n\
    {b Request:} [GET /v2/{name}]\n\n\
@@ -99,8 +99,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_11.List_buckets_response.t,
-    Schemas_11.Log_bucket.t )
+  ( Schemas_5b535a4b.List_buckets_response.t,
+    Schemas_5b535a4b.Log_bucket.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -134,9 +134,9 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_11.Log_bucket.t ->
+  body:Schemas_5b535a4b.Log_bucket.t ->
   unit ->
-  Schemas_11.Log_bucket.t Gcloud_runtime.op
+  Schemas_5b535a4b.Log_bucket.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates a log bucket.If the bucket has a lifecycle_state of \
    DELETE_REQUESTED, then FAILED_PRECONDITION will be returned.After a bucket \
@@ -162,7 +162,7 @@ val patch :
 
 val undelete :
   name:string ->
-  body:Schemas_11.Undelete_bucket_request.t ->
+  body:Schemas_5b535a4b.Undelete_bucket_request.t ->
   unit ->
   unit Gcloud_runtime.op
 [@@ocaml.doc
@@ -184,9 +184,9 @@ val undelete :
 val update_async :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_11.Log_bucket.t ->
+  body:Schemas_5b535a4b.Log_bucket.t ->
   unit ->
-  Schemas_11.Log_bucket.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_5b535a4b.Log_bucket.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates a log bucket asynchronously.If the bucket has a lifecycle_state of \
    DELETE_REQUESTED, then FAILED_PRECONDITION will be returned.After a bucket \

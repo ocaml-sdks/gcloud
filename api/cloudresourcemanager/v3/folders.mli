@@ -9,9 +9,9 @@
     Each function describes a request; run it with a transport. *)
 
 val create :
-  body:Schemas_2.Folder.t ->
+  body:Schemas_folders.Folder.t ->
   unit ->
-  Schemas_2.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_folders.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a folder in the resource hierarchy. Returns an [Operation] which can be used to track the progress of the folder creation workflow. Upon success, the [Operation.response] field will be populated with the created Folder. In order to succeed, the addition of this new folder must not violate the folder naming, height, or fanout constraints. + The folder's [display_name] must be distinct from all other folders that share its parent. + The addition of the folder must not cause the active folder hierarchy to exceed a height of 10. Note, the full active + deleted folder hierarchy is allowed to reach a height of 20; this provides additional headroom when moving folders that contain deleted folders. + The addition of the folder must not cause the total number of folders under its parent to exceed 300. If the operation fails due to a folder constraint violation, some errors may be returned by the [CreateFolder] request, with status code [FAILED_PRECONDITION] and an error description. Other folder constraint violations will be communicated in the [Operation], with the specific [PreconditionFailure] returned in the details list in the [Operation.error] field. The caller must have [resourcemanager.folders.create] permission on the identified parent.
 
 {b Request:} [POST /v3/folders]
@@ -25,7 +25,7 @@ val create :
 val delete :
   name:string ->
   unit ->
-  Schemas_2.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_folders.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Requests deletion of a folder. The folder is moved into the DELETE_REQUESTED state immediately, and is deleted approximately 30 days later. This method may only be called on an empty folder, where a folder is empty if it doesn't contain any folders or projects in the ACTIVE state. If called on a folder in DELETE_REQUESTED state the operation will result in a no-op success. The caller must have [resourcemanager.folders.delete] permission on the identified folder.
 
 {b Request:} [DELETE /v3/{name}]
@@ -38,7 +38,7 @@ val delete :
 
 @param name Required. The resource name of the folder to be deleted. Must be of the form [folders/{folder_id}]. Pattern: [^folders/[^/]+$]. *)
 
-val get : name:string -> unit -> Schemas_2.Folder.t Gcloud_runtime.op
+val get : name:string -> unit -> Schemas_folders.Folder.t Gcloud_runtime.op
 (** Retrieves a folder identified by the supplied resource name. Valid folder resource names have the format [folders/{folder_id}] (for example, [folders/1234]). The caller must have [resourcemanager.folders.get] permission on the identified folder.
 
 {b Request:} [GET /v3/{name}]
@@ -50,7 +50,7 @@ val get : name:string -> unit -> Schemas_2.Folder.t Gcloud_runtime.op
 @param name Required. The resource name of the folder to retrieve. Must be of the form [folders/{folder_id}]. Pattern: [^folders/[^/]+$]. *)
 
 val get_boundary_config :
-  name:string -> unit -> Schemas_4.Boundary_config.t Gcloud_runtime.op
+  name:string -> unit -> Schemas_1ac54506.Boundary_config.t Gcloud_runtime.op
 (** Retrieves the BoundaryConfig identified by the specified [name] (for example, [folders/123456789/boundaryConfig]).
 
 {b Request:} [GET /v3/{name}]
@@ -63,9 +63,9 @@ val get_boundary_config :
 
 val get_iam_policy :
   resource:string ->
-  body:Schemas_5.Get_iam_policy_request.t ->
+  body:Schemas_5e4df6d6.Get_iam_policy_request.t ->
   unit ->
-  Schemas_5.Policy.t Gcloud_runtime.op
+  Schemas_5e4df6d6.Policy.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets the access control policy for a folder. The returned policy may be \
    empty if no such policy or resource exists. The [resource] field should be \
@@ -88,7 +88,9 @@ val list :
   ?parent:string ->
   ?show_deleted:bool ->
   unit ->
-  (Schemas_2.List_folders_response.t, Schemas_2.Folder.t) Gcloud_runtime.Page.t
+  ( Schemas_folders.List_folders_response.t,
+    Schemas_folders.Folder.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists the folders that are direct descendants of supplied parent resource. [list()] provides a strongly consistent view of the folders underneath the specified parent resource. [list()] returns folders sorted based upon the (ascending) lexical ordering of their display_name. The caller must have [resourcemanager.folders.list] permission on the identified parent.
 
@@ -110,9 +112,9 @@ val list :
 
 val move :
   name:string ->
-  body:Schemas_2.Move_folder_request.t ->
+  body:Schemas_folders.Move_folder_request.t ->
   unit ->
-  Schemas_2.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_folders.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Moves a folder under a new resource parent. Returns an [Operation] which can be used to track the progress of the folder move workflow. Upon success, the [Operation.response] field will be populated with the moved folder. Upon failure, a [FolderOperationError] categorizing the failure cause will be returned - if the failure occurs synchronously then the [FolderOperationError] will be returned in the [Status.details] field. If it occurs asynchronously, then the FolderOperation will be returned in the [Operation.error] field. In addition, the [Operation.metadata] field will be populated with a [FolderOperation] message as an aid to stateless clients. Folder moves will be rejected if they violate either the naming, height, or fanout constraints described in the CreateFolder documentation. The caller must have [resourcemanager.folders.move] permission on the folder's current and proposed new parent.
 
 {b Request:} [POST /v3/{name}:move]
@@ -128,9 +130,9 @@ val move :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_2.Folder.t ->
+  body:Schemas_folders.Folder.t ->
   unit ->
-  Schemas_2.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_folders.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates a folder, changing its [display_name]. Changes to the folder \
    [display_name] will be rejected if they violate either the [display_name] \
@@ -161,8 +163,8 @@ val search :
   ?page_token:string ->
   ?query:string ->
   unit ->
-  ( Schemas_2.Search_folders_response.t,
-    Schemas_2.Folder.t )
+  ( Schemas_folders.Search_folders_response.t,
+    Schemas_folders.Folder.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -204,9 +206,9 @@ val search :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_5.Set_iam_policy_request.t ->
+  body:Schemas_5e4df6d6.Set_iam_policy_request.t ->
   unit ->
-  Schemas_5.Policy.t Gcloud_runtime.op
+  Schemas_5e4df6d6.Policy.t Gcloud_runtime.op
 [@@ocaml.doc
   "Sets the access control policy on a folder, replacing any existing policy. \
    The [resource] field should be the folder's resource name, for example: \
@@ -224,9 +226,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_5.Test_iam_permissions_request.t ->
+  body:Schemas_5e4df6d6.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_5.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_5e4df6d6.Test_iam_permissions_response.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns permissions that a caller has on the specified folder. The \
    [resource] field should be the folder's resource name, for example: \
@@ -243,9 +245,9 @@ val test_iam_permissions :
 
 val undelete :
   name:string ->
-  body:Schemas_2.Undelete_folder_request.t ->
+  body:Schemas_folders.Undelete_folder_request.t ->
   unit ->
-  Schemas_2.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_folders.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Cancels the deletion request for a folder. This method may be called on a folder in any state. If the folder is in the ACTIVE state the result will be a no-op success. In order to succeed, the folder's parent must be in the ACTIVE state. In addition, reintroducing the folder into the tree must not violate folder naming, height, and fanout constraints described in the CreateFolder documentation. The caller must have [resourcemanager.folders.undelete] permission on the identified folder.
 
 {b Request:} [POST /v3/{name}:undelete]
@@ -261,7 +263,7 @@ val undelete :
 val update_boundary_config :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_4.Boundary_config.t ->
+  body:Schemas_1ac54506.Boundary_config.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the BoundaryConfig identified by the specified [name] (for example, [folders/123456789/boundaryConfig]).

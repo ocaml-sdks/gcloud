@@ -11,7 +11,9 @@
 val create :
   parent:string ->
   ?workforce_pool_provider_key_id:string ->
-  body:Schemas_24.Workforce_pool_provider_key.t ->
+  body:
+    Schemas_locations_workforce_pools_providers_keys.Workforce_pool_provider_key
+    .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new WorkforcePoolProviderKey in a WorkforcePoolProvider.
@@ -45,7 +47,8 @@ val delete :
 val get :
   name:string ->
   unit ->
-  Schemas_24.Workforce_pool_provider_key.t Gcloud_runtime.op
+  Schemas_locations_workforce_pools_providers_keys.Workforce_pool_provider_key.t
+  Gcloud_runtime.op
 (** Gets a WorkforcePoolProviderKey.
 
 {b Request:} [GET /v1/{name}]
@@ -62,8 +65,11 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  ( Schemas_24.List_workforce_pool_provider_keys_response.t,
-    Schemas_24.Workforce_pool_provider_key.t )
+  ( Schemas_locations_workforce_pools_providers_keys
+    .List_workforce_pool_provider_keys_response
+    .t,
+    Schemas_locations_workforce_pools_providers_keys.Workforce_pool_provider_key
+    .t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all non-deleted WorkforcePoolProviderKeys in a WorkforcePoolProvider. If [show_deleted] is set to [true], then deleted keys are also listed.
@@ -86,7 +92,10 @@ val list :
 
 val undelete :
   name:string ->
-  body:Schemas_24.Undelete_workforce_pool_provider_key_request.t ->
+  body:
+    Schemas_locations_workforce_pools_providers_keys
+    .Undelete_workforce_pool_provider_key_request
+    .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Undeletes a WorkforcePoolProviderKey, as long as it was deleted fewer than 30 days ago.

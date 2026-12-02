@@ -14,7 +14,7 @@ val advance :
   ?current_wave_number:int64 ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Advances a Rollout to the next wave, or completes it if no waves remain.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/rollouts/{rollout}/advance]
@@ -43,7 +43,7 @@ val cancel :
   ?request_id:string ->
   ?rollback:bool ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Cancels a Rollout.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/rollouts/{rollout}]
@@ -71,7 +71,7 @@ val delete :
   rollout:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a Rollout.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/rollouts/{rollout}]
@@ -96,7 +96,7 @@ val get :
   project:string ->
   rollout:string ->
   unit ->
-  Schemas_16.Rollout.t Gcloud_runtime.op
+  Schemas_rollouts.Rollout.t Gcloud_runtime.op
 (** Gets details of a single project-scoped Rollout.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/rollouts/{rollout}]
@@ -116,8 +116,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_16.Rollouts_list_response.t,
-    Schemas_16.Rollout.t )
+  ( Schemas_rollouts.Rollouts_list_response.t,
+    Schemas_rollouts.Rollout.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -201,7 +201,7 @@ val pause :
   ?etag:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Pauses a Rollout.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/rollouts/{rollout}/pause]
@@ -230,7 +230,7 @@ val resume :
   ?etag:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Resumes a Rollout.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/rollouts/{rollout}/resume]

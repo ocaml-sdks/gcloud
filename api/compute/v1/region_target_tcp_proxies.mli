@@ -14,7 +14,7 @@ val delete :
   target_tcp_proxy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified TargetTcpProxy resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/targetTcpProxies/{targetTcpProxy}]
@@ -42,7 +42,7 @@ val get :
   region:string ->
   target_tcp_proxy:string ->
   unit ->
-  Schemas_181.Target_tcp_proxy.t Gcloud_runtime.op
+  Schemas_ef83ec14.Target_tcp_proxy.t Gcloud_runtime.op
 (** Returns the specified TargetTcpProxy resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/targetTcpProxies/{targetTcpProxy}]
@@ -61,9 +61,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_181.Target_tcp_proxy.t ->
+  body:Schemas_ef83ec14.Target_tcp_proxy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a TargetTcpProxy resource in the specified project and region using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetTcpProxies]
@@ -92,8 +92,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_181.Target_tcp_proxy_list.t,
-    Schemas_181.Target_tcp_proxy.t )
+  ( Schemas_ef83ec14.Target_tcp_proxy_list.t,
+    Schemas_ef83ec14.Target_tcp_proxy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

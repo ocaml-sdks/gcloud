@@ -11,4 +11,5 @@ let get_openid_configuration ~name () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
            "/.well-known/openid-configuration";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_2.Open_id_provider_config.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_2e85a28d.Open_id_provider_config.jsont) ()

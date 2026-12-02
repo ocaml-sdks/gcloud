@@ -17,7 +17,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_133.Node_type_aggregated_list.t Gcloud_runtime.op
+  Schemas_node_types.Node_type_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of node types.\n\n\
    To prevent failure, Google recommends that you set the \
@@ -108,7 +108,7 @@ val get :
   zone:string ->
   node_type:string ->
   unit ->
-  Schemas_133.Node_type.t Gcloud_runtime.op
+  Schemas_node_types.Node_type.t Gcloud_runtime.op
 (** Returns the specified node type.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/nodeTypes/{nodeType}]
@@ -131,7 +131,9 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_133.Node_type_list.t, Schemas_133.Node_type.t) Gcloud_runtime.Page.t
+  ( Schemas_node_types.Node_type_list.t,
+    Schemas_node_types.Node_type.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of node types available to the specified project.\n\n\

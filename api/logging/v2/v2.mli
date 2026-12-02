@@ -9,7 +9,7 @@
     Each function describes a request; run it with a transport. *)
 
 val get_cmek_settings :
-  name:string -> unit -> Schemas_3.Cmek_settings.t Gcloud_runtime.op
+  name:string -> unit -> Schemas_8b329916.Cmek_settings.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets the Logging CMEK settings for the given resource.Note: CMEK for the \
    Log Router can be configured for Google Cloud projects, folders, \
@@ -36,7 +36,8 @@ val get_cmek_settings :
    projects and folders in the Google Cloud organization. Pattern: \
    [^[^/]+/[^/]+$]."]
 
-val get_settings : name:string -> unit -> Schemas_2.Settings.t Gcloud_runtime.op
+val get_settings :
+  name:string -> unit -> Schemas_e5644a69.Settings.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets the settings for the given resource.Note: Settings can be retrieved \
    for Google Cloud projects, folders, organizations, and billing accounts.See \
@@ -62,9 +63,9 @@ val get_settings : name:string -> unit -> Schemas_2.Settings.t Gcloud_runtime.op
 val update_cmek_settings :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_3.Cmek_settings.t ->
+  body:Schemas_8b329916.Cmek_settings.t ->
   unit ->
-  Schemas_3.Cmek_settings.t Gcloud_runtime.op
+  Schemas_8b329916.Cmek_settings.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates the Log Router CMEK settings for the given resource.Note: CMEK for \
    the Log Router can currently only be configured for Google Cloud \
@@ -98,9 +99,9 @@ val update_cmek_settings :
 val update_settings :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_2.Settings.t ->
+  body:Schemas_e5644a69.Settings.t ->
   unit ->
-  Schemas_2.Settings.t Gcloud_runtime.op
+  Schemas_e5644a69.Settings.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates the settings for the given resource. This method applies to all \
    feature configurations for organization and folders.UpdateSettings fails \

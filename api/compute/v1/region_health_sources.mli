@@ -17,7 +17,8 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_157.Health_source_aggregated_list.t Gcloud_runtime.op
+  Schemas_region_health_sources.Health_source_aggregated_list.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all HealthSource resources (all regional) available \
    to the specified project.\n\n\
@@ -110,7 +111,7 @@ val delete :
   health_source:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified HealthSource in the given region
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/healthSources/{healthSource}]
@@ -138,7 +139,7 @@ val get :
   region:string ->
   health_source:string ->
   unit ->
-  Schemas_157.Health_source.t Gcloud_runtime.op
+  Schemas_region_health_sources.Health_source.t Gcloud_runtime.op
 (** Returns the specified HealthSource resource in the given region.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/healthSources/{healthSource}]
@@ -158,7 +159,7 @@ val get_health :
   region:string ->
   health_source:string ->
   unit ->
-  Schemas_157.Health_source_health.t Gcloud_runtime.op
+  Schemas_region_health_sources.Health_source_health.t Gcloud_runtime.op
 (** Gets the most recent health check results for this regional HealthSource.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/healthSources/{healthSource}/getHealth]
@@ -177,9 +178,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_157.Health_source.t ->
+  body:Schemas_region_health_sources.Health_source.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Create a HealthSource in the specified project in the given region using the parameters that are included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/healthSources]
@@ -208,8 +209,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_157.Health_source_list.t,
-    Schemas_157.Health_source.t )
+  ( Schemas_region_health_sources.Health_source_list.t,
+    Schemas_region_health_sources.Health_source.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -295,9 +296,9 @@ val patch :
   region:string ->
   health_source:string ->
   ?request_id:string ->
-  body:Schemas_157.Health_source.t ->
+  body:Schemas_region_health_sources.Health_source.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified regional HealthSource resource with the data included in the request.  This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/healthSources/{healthSource}]
@@ -324,9 +325,9 @@ val test_iam_permissions :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/healthSources/{resource}/testIamPermissions]

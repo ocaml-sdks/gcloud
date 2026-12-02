@@ -11,9 +11,9 @@
 val create :
   parent:string ->
   ?oauth_client_id:string ->
-  body:Schemas_10.Oauth_client.t ->
+  body:Schemas_projects_locations_oauth_clients.Oauth_client.t ->
   unit ->
-  Schemas_10.Oauth_client.t Gcloud_runtime.op
+  Schemas_projects_locations_oauth_clients.Oauth_client.t Gcloud_runtime.op
 (** Creates a new OauthClient. You cannot reuse the name of a deleted OauthClient until 30 days after deletion.
 
 {b Request:} [POST /v1/{parent}/oauthClients]
@@ -26,7 +26,10 @@ val create :
 
 @param oauth_client_id Required. The ID to use for the OauthClient, which becomes the final component of the resource name. This value should be a string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen. The prefix [gcp-] is reserved for use by Google, and may not be specified. *)
 
-val delete : name:string -> unit -> Schemas_10.Oauth_client.t Gcloud_runtime.op
+val delete :
+  name:string ->
+  unit ->
+  Schemas_projects_locations_oauth_clients.Oauth_client.t Gcloud_runtime.op
 (** Deletes an OauthClient. You cannot use a deleted OauthClient. However, deletion does not revoke access tokens that have already been issued. They continue to grant access. Deletion does revoke refresh tokens that have already been issued. They cannot be used to renew an access token. If the OauthClient is undeleted, and the refresh tokens are not expired, they are valid for token exchange again. You can undelete an OauthClient for 30 days. After 30 days, deletion is permanent. You cannot update deleted OauthClients. However, you can view and list them.
 
 {b Request:} [DELETE /v1/{name}]
@@ -37,7 +40,10 @@ val delete : name:string -> unit -> Schemas_10.Oauth_client.t Gcloud_runtime.op
 
 @param name Required. The name of the OauthClient to delete. Format: [projects/{project}/locations/{location}/oauthClients/{oauth_client}]. Pattern: [^projects/[^/]+/locations/[^/]+/oauthClients/[^/]+$]. *)
 
-val get : name:string -> unit -> Schemas_10.Oauth_client.t Gcloud_runtime.op
+val get :
+  name:string ->
+  unit ->
+  Schemas_projects_locations_oauth_clients.Oauth_client.t Gcloud_runtime.op
 (** Gets an individual OauthClient.
 
 {b Request:} [GET /v1/{name}]
@@ -54,8 +60,8 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  ( Schemas_10.List_oauth_clients_response.t,
-    Schemas_10.Oauth_client.t )
+  ( Schemas_projects_locations_oauth_clients.List_oauth_clients_response.t,
+    Schemas_projects_locations_oauth_clients.Oauth_client.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all non-deleted OauthClients in a project. If [show_deleted] is set to [true], then deleted OauthClients are also listed.
@@ -79,9 +85,9 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_10.Oauth_client.t ->
+  body:Schemas_projects_locations_oauth_clients.Oauth_client.t ->
   unit ->
-  Schemas_10.Oauth_client.t Gcloud_runtime.op
+  Schemas_projects_locations_oauth_clients.Oauth_client.t Gcloud_runtime.op
 (** Updates an existing OauthClient.
 
 {b Request:} [PATCH /v1/{name}]
@@ -96,9 +102,9 @@ val patch :
 
 val undelete :
   name:string ->
-  body:Schemas_10.Undelete_oauth_client_request.t ->
+  body:Schemas_projects_locations_oauth_clients.Undelete_oauth_client_request.t ->
   unit ->
-  Schemas_10.Oauth_client.t Gcloud_runtime.op
+  Schemas_projects_locations_oauth_clients.Oauth_client.t Gcloud_runtime.op
 (** Undeletes an OauthClient, as long as it was deleted fewer than 30 days ago.
 
 {b Request:} [POST /v1/{name}:undelete]

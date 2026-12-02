@@ -6,8 +6,8 @@ let create ~body () =
   Gcloud_runtime.make ~meth:`POST
     ~base_url:"https://cloudresourcemanager.googleapis.com/"
     ~path:(Stdlib.String.concat "" [ "/v3/liens" ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_15.Lien.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_15.Lien.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_liens.Lien.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_liens.Lien.jsont) ()
 
 let delete ~name () =
   Gcloud_runtime.make ~meth:`DELETE
@@ -23,7 +23,7 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v3/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_15.Lien.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_liens.Lien.jsont) ()
 
 let list ?page_size ?page_token ?parent () =
   Gcloud_runtime.make ~meth:`GET
@@ -41,9 +41,9 @@ let list ?page_size ?page_token ?parent () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_15.List_liens_response.liens with
+              match r.Schemas_liens.List_liens_response.liens with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_15.List_liens_response.next_page_token)
-            Schemas_15.List_liens_response.jsont))
+            ~next:(fun r -> r.Schemas_liens.List_liens_response.next_page_token)
+            Schemas_liens.List_liens_response.jsont))
     ()

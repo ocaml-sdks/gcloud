@@ -8,7 +8,8 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v3/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_13.Capability.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_folders_capabilities.Capability.jsont) ()
 
 let patch ~name ?update_mask ~body () =
   Gcloud_runtime.make ~meth:`PATCH
@@ -19,7 +20,9 @@ let patch ~name ?update_mask ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_13.Capability.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_folders_capabilities.Capability.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

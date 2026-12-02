@@ -56,9 +56,9 @@ val add_access_config :
   instance:string ->
   network_interface:string ->
   ?request_id:string ->
-  body:Schemas_91.Access_config.t ->
+  body:Schemas_29b1e9eb.Access_config.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Adds an access config to an instance's network interface.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/addAccessConfig]
@@ -88,9 +88,9 @@ val add_network_interface :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_91.Network_interface.t ->
+  body:Schemas_29b1e9eb.Network_interface.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Adds one dynamic network interface to an active instance.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/addNetworkInterface]
@@ -118,9 +118,9 @@ val add_resource_policies :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_93.Instances_add_resource_policies_request.t ->
+  body:Schemas_instances.Instances_add_resource_policies_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Adds existing resource policies to an instance. You can only add one policy right now which will be applied to this instance for scheduling live migrations.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/addResourcePolicies]
@@ -152,7 +152,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_93.Instance_aggregated_list.t Gcloud_runtime.op
+  Schemas_instances.Instance_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of all of the instances in your project across \
    all regions and zones.\n\n\
@@ -247,9 +247,9 @@ val attach_disk :
   instance:string ->
   ?force_attach:bool ->
   ?request_id:string ->
-  body:Schemas_83.Attached_disk.t ->
+  body:Schemas_f5da7df3.Attached_disk.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Attaches an existing Disk resource to an instance. You must first create the disk before you can attach it. It is not possible to create and attach a disk at the same time. For more information, readAdding a persistent disk to your instance.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/attachDisk]
@@ -278,9 +278,9 @@ val bulk_insert :
   project:string ->
   zone:string ->
   ?request_id:string ->
-  body:Schemas_95.Bulk_insert_instance_resource.t ->
+  body:Schemas_2e64ad44.Bulk_insert_instance_resource.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates multiple instances. Count specifies the number of instances to create. For more information, seeAbout bulk creation of VMs.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/bulkInsert]
@@ -308,7 +308,7 @@ val delete :
   ?no_graceful_shutdown:bool ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified Instance resource. For more information, seeDeleting an instance.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/zones/{zone}/instances/{instance}]
@@ -341,7 +341,7 @@ val delete_access_config :
   network_interface:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes an access config from an instance's network interface.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/deleteAccessConfig]
@@ -375,7 +375,7 @@ val delete_network_interface :
   network_interface_name:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes one dynamic network interface from an active instance. InstancesDeleteNetworkInterfaceRequest indicates:
 
 {ul
@@ -411,7 +411,7 @@ val detach_disk :
   device_name:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Detaches a disk from an instance.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/detachDisk]
@@ -441,7 +441,7 @@ val get :
   zone:string ->
   instance:string ->
   unit ->
-  Schemas_93.Instance.t Gcloud_runtime.op
+  Schemas_instances.Instance.t Gcloud_runtime.op
 (** Returns the specified Instance resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/instances/{instance}]
@@ -462,7 +462,8 @@ val get_effective_firewalls :
   instance:string ->
   network_interface:string ->
   unit ->
-  Schemas_93.Instances_get_effective_firewalls_response.t Gcloud_runtime.op
+  Schemas_instances.Instances_get_effective_firewalls_response.t
+  Gcloud_runtime.op
 (** Returns effective firewalls applied to an interface of the instance.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/getEffectiveFirewalls]
@@ -486,7 +487,7 @@ val get_guest_attributes :
   ?query_path:string ->
   ?variable_key:string ->
   unit ->
-  Schemas_93.Guest_attributes.t Gcloud_runtime.op
+  Schemas_instances.Guest_attributes.t Gcloud_runtime.op
 (** Returns the specified guest attributes entry.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/getGuestAttributes]
@@ -511,7 +512,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/instances/{resource}/getIamPolicy]
@@ -533,7 +534,7 @@ val get_screenshot :
   zone:string ->
   instance:string ->
   unit ->
-  Schemas_93.Screenshot.t Gcloud_runtime.op
+  Schemas_instances.Screenshot.t Gcloud_runtime.op
 (** Returns the screenshot from the specified instance.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/screenshot]
@@ -555,7 +556,7 @@ val get_serial_port_output :
   ?port:int ->
   ?start:int64 ->
   unit ->
-  Schemas_93.Serial_port_output.t Gcloud_runtime.op
+  Schemas_instances.Serial_port_output.t Gcloud_runtime.op
 (** Returns the last 1 MB of serial port output from the specified instance.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/serialPort]
@@ -583,7 +584,7 @@ val get_shielded_instance_identity :
   zone:string ->
   instance:string ->
   unit ->
-  Schemas_93.Shielded_instance_identity.t Gcloud_runtime.op
+  Schemas_instances.Shielded_instance_identity.t Gcloud_runtime.op
 (** Returns the Shielded Instance Identity of an instance
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/getShieldedInstanceIdentity]
@@ -604,9 +605,9 @@ val insert :
   ?request_id:string ->
   ?source_instance_template:string ->
   ?source_machine_image:string ->
-  body:Schemas_93.Instance.t ->
+  body:Schemas_instances.Instance.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates an instance resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances]
@@ -655,7 +656,9 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_93.Instance_list.t, Schemas_93.Instance.t) Gcloud_runtime.Page.t
+  ( Schemas_instances.Instance_list.t,
+    Schemas_instances.Instance.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of instances contained within the specified zone.\n\n\
@@ -743,8 +746,8 @@ val list_referrers :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_93.Instance_list_referrers.t,
-    Schemas_93.Reference.t )
+  ( Schemas_instances.Instance_list_referrers.t,
+    Schemas_instances.Reference.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -837,7 +840,7 @@ val perform_maintenance :
   instance:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Perform a manual maintenance on the instance.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/performMaintenance]
@@ -865,9 +868,9 @@ val remove_resource_policies :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_93.Instances_remove_resource_policies_request.t ->
+  body:Schemas_instances.Instances_remove_resource_policies_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Removes resource policies from an instance.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/removeResourcePolicies]
@@ -895,9 +898,9 @@ val report_host_as_faulty :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_93.Instances_report_host_as_faulty_request.t ->
+  body:Schemas_instances.Instances_report_host_as_faulty_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Mark the host as faulty and try to restart the instance on a new host.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/reportHostAsFaulty]
@@ -926,7 +929,7 @@ val reset :
   instance:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Performs a reset on the instance. This is a hard reset. The VM does not do a graceful shutdown. For more information, seeResetting an instance.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/reset]
@@ -955,7 +958,7 @@ val resume :
   instance:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Resumes an instance that was suspended using theinstances().suspend method.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/resume]
@@ -1005,7 +1008,7 @@ val set_deletion_protection :
   ?deletion_protection:bool ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets deletion protection on the instance.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{resource}/setDeletionProtection]
@@ -1038,7 +1041,7 @@ val set_disk_auto_delete :
   device_name:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the auto-delete flag for a disk attached to an instance.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/setDiskAutoDelete]
@@ -1069,9 +1072,9 @@ val set_iam_policy :
   project:string ->
   zone:string ->
   resource:string ->
-  body:Schemas_163.Zone_set_policy_request.t ->
+  body:Schemas_2206b2a1.Zone_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{resource}/setIamPolicy]
@@ -1091,9 +1094,9 @@ val set_labels :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_93.Instances_set_labels_request.t ->
+  body:Schemas_instances.Instances_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets labels on an instance.  To learn more about labels, read theLabeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/setLabels]
@@ -1121,9 +1124,9 @@ val set_machine_resources :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_93.Instances_set_machine_resources_request.t ->
+  body:Schemas_instances.Instances_set_machine_resources_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes the number and/or type of accelerator for a stopped instance to the values specified in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/setMachineResources]
@@ -1151,9 +1154,9 @@ val set_machine_type :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_93.Instances_set_machine_type_request.t ->
+  body:Schemas_instances.Instances_set_machine_type_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes the machine type for a stopped instance to the machine type specified in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/setMachineType]
@@ -1181,9 +1184,9 @@ val set_metadata :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_90.Metadata.t ->
+  body:Schemas_32f3223e.Metadata.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets metadata for the specified instance to the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/setMetadata]
@@ -1211,9 +1214,9 @@ val set_min_cpu_platform :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_93.Instances_set_min_cpu_platform_request.t ->
+  body:Schemas_instances.Instances_set_min_cpu_platform_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes the minimum CPU platform that this instance should use. This method can only be called on a stopped instance. For more information, readSpecifying a Minimum CPU Platform.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/setMinCpuPlatform]
@@ -1241,9 +1244,9 @@ val set_name :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_93.Instances_set_name_request.t ->
+  body:Schemas_instances.Instances_set_name_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets name of an instance.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/setName]
@@ -1271,9 +1274,9 @@ val set_scheduling :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_91.Scheduling.t ->
+  body:Schemas_29b1e9eb.Scheduling.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets an instance's scheduling options. You can only call this method on astopped instance, that is, a VM instance that is in a [TERMINATED] state. SeeInstance Life Cycle for more information on the possible instance states. For more information about setting scheduling options for a VM, seeSet VM host maintenance policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/setScheduling]
@@ -1301,9 +1304,9 @@ val set_security_policy :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_93.Instances_set_security_policy_request.t ->
+  body:Schemas_instances.Instances_set_security_policy_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the Google Cloud Armor security policy for the specified instance. For more information, seeGoogle Cloud Armor Overview
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/setSecurityPolicy]
@@ -1331,9 +1334,9 @@ val set_service_account :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_93.Instances_set_service_account_request.t ->
+  body:Schemas_instances.Instances_set_service_account_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the service account on the instance. For more information, readChanging the service account and access scopes for an instance.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/setServiceAccount]
@@ -1361,9 +1364,9 @@ val set_shielded_instance_integrity_policy :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_93.Shielded_instance_integrity_policy.t ->
+  body:Schemas_instances.Shielded_instance_integrity_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the Shielded Instance integrity policy for an instance. You can only use this method on a running instance. This method supports PATCH semantics and uses the JSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/setShieldedInstanceIntegrityPolicy]
@@ -1391,9 +1394,9 @@ val set_tags :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_91.Tags.t ->
+  body:Schemas_29b1e9eb.Tags.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets network tags for the specified instance to the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/setTags]
@@ -1423,7 +1426,7 @@ val simulate_maintenance_event :
   ?request_id:string ->
   ?with_extended_notifications:bool ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Simulates a host maintenance event on a VM. For more information, see Simulate a host maintenance event.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/simulateMaintenanceEvent]
@@ -1454,7 +1457,7 @@ val start :
   instance:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Starts an instance that was stopped using theinstances().stop method. For more information, seeRestart an instance.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/start]
@@ -1482,9 +1485,9 @@ val start_with_encryption_key :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_93.Instances_start_with_encryption_key_request.t ->
+  body:Schemas_instances.Instances_start_with_encryption_key_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Starts an instance that was stopped using theinstances().stop method. For more information, seeRestart an instance.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/startWithEncryptionKey]
@@ -1515,7 +1518,7 @@ val stop :
   ?no_graceful_shutdown:bool ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Stops a running instance, shutting it down cleanly, and allows you to restart the instance at a later time. Stopped instances do not incur VM usage charges while they are stopped. However, resources that the VM is using, such as persistent disks and static IP addresses, will continue to be charged until they are deleted. For more information, seeStopping an instance.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/stop]
@@ -1549,7 +1552,7 @@ val suspend :
   ?discard_local_ssd:bool ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** This method suspends a running instance, saving its state to persistent storage, and allows you to resume the instance at a later time. Suspended instances have no compute costs (cores or RAM), and incur only storage charges for the saved VM memory and localSSD data. Any charged resources the virtual machine was using, such as persistent disks and static IP addresses, will continue to be charged while the instance is suspended. For more information, see Suspending and resuming an instance.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/suspend]
@@ -1578,9 +1581,9 @@ val test_iam_permissions :
   project:string ->
   zone:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{resource}/testIamPermissions]
@@ -1603,9 +1606,9 @@ val update :
   ?minimal_action:Minimal_action.t ->
   ?most_disruptive_allowed_action:Most_disruptive_allowed_action.t ->
   ?request_id:string ->
-  body:Schemas_93.Instance.t ->
+  body:Schemas_instances.Instance.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an instance only if the necessary resources are available. This method can update only a specific set of instance properties. See Updating a running instance for a list of updatable instance properties.
 
 {b Request:} [PUT /compute/v1/projects/{project}/zones/{zone}/instances/{instance}]
@@ -1640,9 +1643,9 @@ val update_access_config :
   instance:string ->
   network_interface:string ->
   ?request_id:string ->
-  body:Schemas_91.Access_config.t ->
+  body:Schemas_29b1e9eb.Access_config.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified access config from an instance's network interface with the data included in the request. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/updateAccessConfig]
@@ -1672,9 +1675,9 @@ val update_display_device :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_93.Display_device.t ->
+  body:Schemas_instances.Display_device.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the Display config for a VM instance. You can only use this method on a stopped VM instance. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/updateDisplayDevice]
@@ -1703,9 +1706,9 @@ val update_network_interface :
   instance:string ->
   network_interface:string ->
   ?request_id:string ->
-  body:Schemas_91.Network_interface.t ->
+  body:Schemas_29b1e9eb.Network_interface.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an instance's network interface. This method can only update an interface's alias IP range and attached network. See Modifying alias IP ranges for an existing instance for instructions on changing alias IP ranges. See Migrating a VM between networks for instructions on migrating an interface. This method follows PATCH semantics.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/updateNetworkInterface]
@@ -1735,9 +1738,9 @@ val update_shielded_instance_config :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_91.Shielded_instance_config.t ->
+  body:Schemas_29b1e9eb.Shielded_instance_config.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the Shielded Instance config for an instance. You can only use this method on a stopped instance. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/updateShieldedInstanceConfig]

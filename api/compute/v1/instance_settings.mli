@@ -12,7 +12,7 @@ val get :
   project:string ->
   zone:string ->
   unit ->
-  Schemas_88.Instance_settings_schema.t Gcloud_runtime.op
+  Schemas_instance_settings.Instance_settings_schema.t Gcloud_runtime.op
 (** Get Instance settings.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/instanceSettings]
@@ -30,9 +30,9 @@ val patch :
   zone:string ->
   ?request_id:string ->
   ?update_mask:string ->
-  body:Schemas_88.Instance_settings_schema.t ->
+  body:Schemas_instance_settings.Instance_settings_schema.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patch Instance settings
 
 {b Request:} [PATCH /compute/v1/projects/{project}/zones/{zone}/instanceSettings]

@@ -37,7 +37,8 @@ val get :
   reservation_sub_block:string ->
   ?view:View.t ->
   unit ->
-  Schemas_12.Reservation_sub_blocks_get_response.t Gcloud_runtime.op
+  Schemas_reservation_sub_blocks.Reservation_sub_blocks_get_response.t
+  Gcloud_runtime.op
 (** Retrieves information about the specified reservation subBlock.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/{parentName}/reservationSubBlocks/{reservationSubBlock}]
@@ -63,7 +64,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/{parentResource}/reservationSubBlocks/{resource}/getIamPolicy]
@@ -88,9 +89,10 @@ val get_version :
   parent_name:string ->
   reservation_sub_block:string ->
   ?request_id:string ->
-  body:Schemas_12.Reservation_sub_blocks_get_version_request.t ->
+  body:
+    Schemas_reservation_sub_blocks.Reservation_sub_blocks_get_version_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Allows customers to get SBOM versions of a reservation subBlock.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/{parentName}/reservationSubBlocks/{reservationSubBlock}/getVersion]
@@ -124,8 +126,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_12.Reservation_sub_blocks_list_response.t,
-    Schemas_12.Reservation_sub_block.t )
+  ( Schemas_reservation_sub_blocks.Reservation_sub_blocks_list_response.t,
+    Schemas_reservation_sub_blocks.Reservation_sub_block.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -216,7 +218,7 @@ val perform_maintenance :
   reservation_sub_block:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Allows customers to perform maintenance on a reservation subBlock
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/{parentName}/reservationSubBlocks/{reservationSubBlock}/performMaintenance]
@@ -247,9 +249,11 @@ val report_faulty :
   parent_name:string ->
   reservation_sub_block:string ->
   ?request_id:string ->
-  body:Schemas_12.Reservation_sub_blocks_report_faulty_request.t ->
+  body:
+    Schemas_reservation_sub_blocks.Reservation_sub_blocks_report_faulty_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Allows customers to report a faulty subBlock.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/{parentName}/reservationSubBlocks/{reservationSubBlock}/reportFaulty]
@@ -279,9 +283,9 @@ val set_iam_policy :
   zone:string ->
   parent_resource:string ->
   resource:string ->
-  body:Schemas_188.Zone_set_nested_policy_request.t ->
+  body:Schemas_e0186983.Zone_set_nested_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/{parentResource}/reservationSubBlocks/{resource}/setIamPolicy]
@@ -303,9 +307,9 @@ val test_iam_permissions :
   zone:string ->
   parent_resource:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/{parentResource}/reservationSubBlocks/{resource}/testIamPermissions]

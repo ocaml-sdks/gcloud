@@ -13,7 +13,7 @@ val delete :
   public_delegated_prefix:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified global PublicDelegatedPrefix.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/publicDelegatedPrefixes/{publicDelegatedPrefix}]
@@ -38,7 +38,7 @@ val get :
   project:string ->
   public_delegated_prefix:string ->
   unit ->
-  Schemas_62.Public_delegated_prefix.t Gcloud_runtime.op
+  Schemas_f2441631.Public_delegated_prefix.t Gcloud_runtime.op
 (** Returns the specified global PublicDelegatedPrefix resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/publicDelegatedPrefixes/{publicDelegatedPrefix}]
@@ -54,9 +54,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_62.Public_delegated_prefix.t ->
+  body:Schemas_f2441631.Public_delegated_prefix.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a global PublicDelegatedPrefix in the specified project using the parameters that are included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/publicDelegatedPrefixes]
@@ -82,8 +82,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_62.Public_delegated_prefix_list.t,
-    Schemas_62.Public_delegated_prefix.t )
+  ( Schemas_f2441631.Public_delegated_prefix_list.t,
+    Schemas_f2441631.Public_delegated_prefix.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -166,9 +166,9 @@ val patch :
   project:string ->
   public_delegated_prefix:string ->
   ?request_id:string ->
-  body:Schemas_62.Public_delegated_prefix.t ->
+  body:Schemas_f2441631.Public_delegated_prefix.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified global PublicDelegatedPrefix resource with the data included in the request. This method supportsPATCH semantics and usesJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/publicDelegatedPrefixes/{publicDelegatedPrefix}]

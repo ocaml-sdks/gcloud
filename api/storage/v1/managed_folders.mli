@@ -40,7 +40,7 @@ val get :
   ?if_metageneration_match:int64 ->
   ?if_metageneration_not_match:int64 ->
   unit ->
-  Schemas_13.Managed_folder.t Gcloud_runtime.op
+  Schemas_managed_folders.Managed_folder.t Gcloud_runtime.op
 (** Returns metadata of the specified managed folder.
 
 {b Request:} [GET /storage/v1/b/{bucket}/managedFolders/{managedFolder}]
@@ -63,7 +63,7 @@ val get_iam_policy :
   ?options_requested_policy_version:int ->
   ?user_project:string ->
   unit ->
-  Schemas_10.Policy.t Gcloud_runtime.op
+  Schemas_d0b1f3f5.Policy.t Gcloud_runtime.op
 (** Returns an IAM policy for the specified managed folder.
 
 {b Request:} [GET /storage/v1/b/{bucket}/managedFolders/{managedFolder}/iam]
@@ -82,9 +82,9 @@ val get_iam_policy :
 
 val insert :
   bucket:string ->
-  body:Schemas_13.Managed_folder.t ->
+  body:Schemas_managed_folders.Managed_folder.t ->
   unit ->
-  Schemas_13.Managed_folder.t Gcloud_runtime.op
+  Schemas_managed_folders.Managed_folder.t Gcloud_runtime.op
 (** Creates a new managed folder.
 
 {b Request:} [POST /storage/v1/b/{bucket}/managedFolders]
@@ -101,8 +101,8 @@ val list :
   ?page_token:string ->
   ?prefix:string ->
   unit ->
-  ( Schemas_13.Managed_folders_schema.t,
-    Schemas_13.Managed_folder.t )
+  ( Schemas_managed_folders.Managed_folders_schema.t,
+    Schemas_managed_folders.Managed_folder.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists managed folders in the given bucket.
@@ -127,9 +127,9 @@ val set_iam_policy :
   bucket:string ->
   managed_folder:string ->
   ?user_project:string ->
-  body:Schemas_10.Policy.t ->
+  body:Schemas_d0b1f3f5.Policy.t ->
   unit ->
-  Schemas_10.Policy.t Gcloud_runtime.op
+  Schemas_d0b1f3f5.Policy.t Gcloud_runtime.op
 (** Updates an IAM policy for the specified managed folder.
 
 {b Request:} [PUT /storage/v1/b/{bucket}/managedFolders/{managedFolder}/iam]
@@ -150,7 +150,7 @@ val test_iam_permissions :
   permissions:string list ->
   ?user_project:string ->
   unit ->
-  Schemas_10.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_d0b1f3f5.Test_iam_permissions_response.t Gcloud_runtime.op
 (** Tests a set of permissions on the given managed folder to see which, if any, are held by the caller.
 
 {b Request:} [GET /storage/v1/b/{bucket}/managedFolders/{managedFolder}/iam/testPermissions]
@@ -172,9 +172,9 @@ val update :
   managed_folder:string ->
   ?if_metageneration_match:int64 ->
   ?if_metageneration_not_match:int64 ->
-  body:Schemas_13.Managed_folder.t ->
+  body:Schemas_managed_folders.Managed_folder.t ->
   unit ->
-  Schemas_13.Managed_folder.t Gcloud_runtime.op
+  Schemas_managed_folders.Managed_folder.t Gcloud_runtime.op
 (** Updates a managed folder using patch semantics.
 
 {b Request:} [PATCH /storage/v1/b/{bucket}/managedFolders/{managedFolder}]

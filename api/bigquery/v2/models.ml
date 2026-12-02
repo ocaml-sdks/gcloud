@@ -28,7 +28,7 @@ let get ~project_id ~dataset_id ~model_id () =
            "/models/";
            Gcloud_runtime.path_reserved (Stdlib.Fun.id model_id);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_15.Model.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_models.Model.jsont) ()
 
 let list ~project_id ~dataset_id ?max_results ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://bigquery.googleapis.com/"
@@ -53,11 +53,12 @@ let list ~project_id ~dataset_id ?max_results ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_15.List_models_response.models with
+              match r.Schemas_models.List_models_response.models with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_15.List_models_response.next_page_token)
-            Schemas_15.List_models_response.jsont))
+            ~next:(fun r ->
+              r.Schemas_models.List_models_response.next_page_token)
+            Schemas_models.List_models_response.jsont))
     ()
 
 let patch ~project_id ~dataset_id ~model_id ~body () =
@@ -72,5 +73,5 @@ let patch ~project_id ~dataset_id ~model_id ~body () =
            "/models/";
            Gcloud_runtime.path_reserved (Stdlib.Fun.id model_id);
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_15.Model.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_15.Model.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_models.Model.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_models.Model.jsont) ()

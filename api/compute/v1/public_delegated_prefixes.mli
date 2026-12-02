@@ -17,7 +17,8 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_145.Public_delegated_prefix_aggregated_list.t Gcloud_runtime.op
+  Schemas_public_delegated_prefixes.Public_delegated_prefix_aggregated_list.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists all PublicDelegatedPrefix resources owned by the specific project \
    across all scopes.\n\n\
@@ -111,7 +112,7 @@ val announce :
   public_delegated_prefix:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Announces the specified PublicDelegatedPrefix in the given region.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/publicDelegatedPrefixes/{publicDelegatedPrefix}/announce]
@@ -140,7 +141,7 @@ val delete :
   public_delegated_prefix:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified PublicDelegatedPrefix in the given region.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/publicDelegatedPrefixes/{publicDelegatedPrefix}]
@@ -168,7 +169,7 @@ val get :
   region:string ->
   public_delegated_prefix:string ->
   unit ->
-  Schemas_62.Public_delegated_prefix.t Gcloud_runtime.op
+  Schemas_f2441631.Public_delegated_prefix.t Gcloud_runtime.op
 (** Returns the specified PublicDelegatedPrefix resource in the given region.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/publicDelegatedPrefixes/{publicDelegatedPrefix}]
@@ -187,9 +188,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_62.Public_delegated_prefix.t ->
+  body:Schemas_f2441631.Public_delegated_prefix.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a PublicDelegatedPrefix in the specified project in the given region using the parameters that are included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/publicDelegatedPrefixes]
@@ -218,8 +219,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_62.Public_delegated_prefix_list.t,
-    Schemas_62.Public_delegated_prefix.t )
+  ( Schemas_f2441631.Public_delegated_prefix_list.t,
+    Schemas_f2441631.Public_delegated_prefix.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -305,9 +306,9 @@ val patch :
   region:string ->
   public_delegated_prefix:string ->
   ?request_id:string ->
-  body:Schemas_62.Public_delegated_prefix.t ->
+  body:Schemas_f2441631.Public_delegated_prefix.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified PublicDelegatedPrefix resource with the data included in the request. This method supportsPATCH semantics and usesJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/publicDelegatedPrefixes/{publicDelegatedPrefix}]
@@ -336,7 +337,7 @@ val withdraw :
   public_delegated_prefix:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Withdraws the specified PublicDelegatedPrefix in the given region.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/publicDelegatedPrefixes/{publicDelegatedPrefix}/withdraw]

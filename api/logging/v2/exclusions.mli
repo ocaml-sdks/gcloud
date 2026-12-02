@@ -10,9 +10,9 @@
 
 val create :
   parent:string ->
-  body:Schemas_1.Log_exclusion.t ->
+  body:Schemas_f57f222b.Log_exclusion.t ->
   unit ->
-  Schemas_1.Log_exclusion.t Gcloud_runtime.op
+  Schemas_f57f222b.Log_exclusion.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a new exclusion in the _Default sink in a specified parent \
    resource. Only log entries belonging to that resource can be excluded. You \
@@ -45,7 +45,8 @@ val delete : name:string -> unit -> unit Gcloud_runtime.op
    example:\"projects/my-project/exclusions/my-exclusion\" Pattern: \
    [^[^/]+/[^/]+/exclusions/[^/]+$]."]
 
-val get : name:string -> unit -> Schemas_1.Log_exclusion.t Gcloud_runtime.op
+val get :
+  name:string -> unit -> Schemas_f57f222b.Log_exclusion.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets the description of an exclusion in the _Default sink.\n\n\
    {b Request:} [GET /v2/{name}]\n\n\
@@ -68,8 +69,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_4.List_exclusions_response.t,
-    Schemas_1.Log_exclusion.t )
+  ( Schemas_0e21ed58.List_exclusions_response.t,
+    Schemas_f57f222b.Log_exclusion.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -100,9 +101,9 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_1.Log_exclusion.t ->
+  body:Schemas_f57f222b.Log_exclusion.t ->
   unit ->
-  Schemas_1.Log_exclusion.t Gcloud_runtime.op
+  Schemas_f57f222b.Log_exclusion.t Gcloud_runtime.op
 [@@ocaml.doc
   "Changes one or more properties of an existing exclusion in the _Default \
    sink.\n\n\

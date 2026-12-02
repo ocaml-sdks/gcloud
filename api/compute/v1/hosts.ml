@@ -16,7 +16,7 @@ let get ~project ~zone ~association ~host () =
            "/hosts/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id host);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_67.Host.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_hosts.Host.jsont) ()
 
 let get_version ~project ~zone ~association ~host ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -38,14 +38,14 @@ let get_version ~project ~zone ~association ~host ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_67.Hosts_get_version_request.jsont, body))
+         (Schemas_hosts.Hosts_get_version_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~zone ~association ?filter ?max_results ?order_by ?page_token
@@ -76,9 +76,9 @@ let list ~project ~zone ~association ?filter ?max_results ?order_by ?page_token
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_67.Hosts_list_response.items with
+              match r.Schemas_hosts.Hosts_list_response.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_67.Hosts_list_response.next_page_token)
-            Schemas_67.Hosts_list_response.jsont))
+            ~next:(fun r -> r.Schemas_hosts.Hosts_list_response.next_page_token)
+            Schemas_hosts.Hosts_list_response.jsont))
     ()

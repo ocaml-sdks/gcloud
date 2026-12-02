@@ -13,7 +13,7 @@ val delete :
   route:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified Route resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/routes/{route}]
@@ -35,7 +35,10 @@ For example, consider a situation where you make an initial request and the requ
 The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). *)
 
 val get :
-  project:string -> route:string -> unit -> Schemas_18.Route.t Gcloud_runtime.op
+  project:string ->
+  route:string ->
+  unit ->
+  Schemas_353b9e9f.Route.t Gcloud_runtime.op
 (** Returns the specified Route resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/routes/{route}]
@@ -51,9 +54,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_18.Route.t ->
+  body:Schemas_353b9e9f.Route.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a Route resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/routes]
@@ -79,7 +82,7 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_19.Route_list.t, Schemas_18.Route.t) Gcloud_runtime.Page.t
+  (Schemas_routes.Route_list.t, Schemas_353b9e9f.Route.t) Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of Route resources available to the specified project.\n\n\
@@ -159,9 +162,9 @@ val list :
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/routes/{resource}/testIamPermissions]

@@ -12,7 +12,7 @@ val get :
   project:string ->
   region:string ->
   unit ->
-  Schemas_140.Project_view.t Gcloud_runtime.op
+  Schemas_project_views.Project_view.t Gcloud_runtime.op
 (** Returns the specified global ProjectViews resource, with a regional context. This regional API endpoint reads resource metadata from regional read-only replicas. Because changes are copied to these regional replicas asynchronously, for real-time resource reads or any write operations (creating, updating, or deleting resources), use the global {{:https://cloud.google.com/compute/docs/reference/rest/v1/projects/get} projects.get} endpoint.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/projectViews]

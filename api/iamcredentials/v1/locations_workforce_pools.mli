@@ -11,7 +11,8 @@
 val get_allowed_locations :
   name:string ->
   unit ->
-  Schemas_1.Workforce_pool_allowed_locations.t Gcloud_runtime.op
+  Schemas_locations_workforce_pools.Workforce_pool_allowed_locations.t
+  Gcloud_runtime.op
 (** Returns the trust boundary info for a given workforce pool.
 
 {b Request:} [GET /v1/{name}/allowedLocations]

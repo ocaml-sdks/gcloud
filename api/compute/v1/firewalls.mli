@@ -13,7 +13,7 @@ val delete :
   firewall:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified firewall.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/firewalls/{firewall}]
@@ -38,7 +38,7 @@ val get :
   project:string ->
   firewall:string ->
   unit ->
-  Schemas_24.Firewall.t Gcloud_runtime.op
+  Schemas_71970457.Firewall.t Gcloud_runtime.op
 (** Returns the specified firewall.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/firewalls/{firewall}]
@@ -54,9 +54,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_24.Firewall.t ->
+  body:Schemas_71970457.Firewall.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a firewall rule in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/firewalls]
@@ -82,7 +82,9 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_23.Firewall_list.t, Schemas_24.Firewall.t) Gcloud_runtime.Page.t
+  ( Schemas_firewalls.Firewall_list.t,
+    Schemas_71970457.Firewall.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of firewall rules available to the specified project.\n\n\
@@ -163,9 +165,9 @@ val patch :
   project:string ->
   firewall:string ->
   ?request_id:string ->
-  body:Schemas_24.Firewall.t ->
+  body:Schemas_71970457.Firewall.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified firewall rule with the data included in the request. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/firewalls/{firewall}]
@@ -189,9 +191,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/firewalls/{resource}/testIamPermissions]
@@ -208,9 +210,9 @@ val update :
   project:string ->
   firewall:string ->
   ?request_id:string ->
-  body:Schemas_24.Firewall.t ->
+  body:Schemas_71970457.Firewall.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified firewall rule with the data included in the request. Note that all fields will be updated if using PUT, even fields that are not specified. To update individual fields, please use PATCH instead.
 
 {b Request:} [PUT /compute/v1/projects/{project}/global/firewalls/{firewall}]

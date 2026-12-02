@@ -13,8 +13,8 @@ val list :
   ?page_token:string ->
   ?parent:string ->
   unit ->
-  ( Schemas_1.List_effective_tags_response.t,
-    Schemas_1.Effective_tag.t )
+  ( Schemas_effective_tags.List_effective_tags_response.t,
+    Schemas_effective_tags.Effective_tag.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

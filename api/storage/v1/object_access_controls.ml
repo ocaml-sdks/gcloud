@@ -42,7 +42,8 @@ let get ~bucket ~object_ ~entity ?generation ?user_project () =
              generation;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_9.Object_access_control.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_84ff86a7.Object_access_control.jsont)
+    ()
 
 let insert ~bucket ~object_ ?generation ?user_project ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
@@ -63,8 +64,10 @@ let insert ~bucket ~object_ ?generation ?user_project ~body () =
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_9.Object_access_control.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_9.Object_access_control.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_84ff86a7.Object_access_control.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_84ff86a7.Object_access_control.jsont)
+    ()
 
 let list ~bucket ~object_ ?generation ?user_project () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
@@ -85,7 +88,8 @@ let list ~bucket ~object_ ?generation ?user_project () =
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_11.Object_access_controls_schema.jsont) ()
+      (Gcloud_runtime.Json Schemas_a4a2ee7d.Object_access_controls_schema.jsont)
+    ()
 
 let patch ~bucket ~object_ ~entity ?generation ?user_project ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://storage.googleapis.com/"
@@ -107,8 +111,10 @@ let patch ~bucket ~object_ ~entity ?generation ?user_project ~body () =
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_9.Object_access_control.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_9.Object_access_control.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_84ff86a7.Object_access_control.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_84ff86a7.Object_access_control.jsont)
+    ()
 
 let update ~bucket ~object_ ~entity ?generation ?user_project ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://storage.googleapis.com/"
@@ -130,5 +136,7 @@ let update ~bucket ~object_ ~entity ?generation ?user_project ~body () =
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_9.Object_access_control.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_9.Object_access_control.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_84ff86a7.Object_access_control.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_84ff86a7.Object_access_control.jsont)
+    ()

@@ -10,9 +10,9 @@
 
 val create :
   name:string ->
-  body:Schemas_20.Create_service_account_request.t ->
+  body:Schemas_projects_service_accounts.Create_service_account_request.t ->
   unit ->
-  Schemas_20.Service_account.t Gcloud_runtime.op
+  Schemas_projects_service_accounts.Service_account.t Gcloud_runtime.op
 (** Creates a ServiceAccount.
 
 {b Request:} [POST /v1/{name}/serviceAccounts]
@@ -36,7 +36,7 @@ val delete : name:string -> unit -> unit Gcloud_runtime.op
 
 val disable :
   name:string ->
-  body:Schemas_20.Disable_service_account_request.t ->
+  body:Schemas_projects_service_accounts.Disable_service_account_request.t ->
   unit ->
   unit Gcloud_runtime.op
 (** Disables a ServiceAccount immediately. If an application uses the service account to authenticate, that application can no longer call Google APIs or access Google Cloud resources. Existing access tokens for the service account are rejected, and requests for new access tokens will fail. To re-enable the service account, use EnableServiceAccount. After you re-enable the service account, its existing access tokens will be accepted, and you can request new access tokens. To help avoid unplanned outages, we recommend that you disable the service account before you delete it. Use this method to disable the service account, then wait at least 24 hours and watch for unintended consequences. If there are no unintended consequences, you can delete the service account with DeleteServiceAccount.
@@ -51,7 +51,7 @@ val disable :
 
 val enable :
   name:string ->
-  body:Schemas_20.Enable_service_account_request.t ->
+  body:Schemas_projects_service_accounts.Enable_service_account_request.t ->
   unit ->
   unit Gcloud_runtime.op
 (** Enables a ServiceAccount that was disabled by DisableServiceAccount. If the service account is already enabled, then this method has no effect. If the service account was disabled by other means—for example, if Google disabled the service account because it was compromised—you cannot use this method to enable the service account.
@@ -64,7 +64,10 @@ val enable :
 
 @param name The resource name of the service account. Use one of the following formats: * [projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}] * [projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}] As an alternative, you can use the [-] wildcard character instead of the project ID: * [projects/-/serviceAccounts/{EMAIL_ADDRESS}] * [projects/-/serviceAccounts/{UNIQUE_ID}] When possible, avoid using the [-] wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account [projects/-/serviceAccounts/fake@example.com], which does not exist, the response contains an HTTP [403 Forbidden] error instead of a [404 Not Found] error. Pattern: [^projects/[^/]+/serviceAccounts/[^/]+$]. *)
 
-val get : name:string -> unit -> Schemas_20.Service_account.t Gcloud_runtime.op
+val get :
+  name:string ->
+  unit ->
+  Schemas_projects_service_accounts.Service_account.t Gcloud_runtime.op
 (** Gets a ServiceAccount.
 
 {b Request:} [GET /v1/{name}]
@@ -79,7 +82,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_6.Policy.t Gcloud_runtime.op
+  Schemas_cd13015b.Policy.t Gcloud_runtime.op
 (** Gets the IAM policy that is attached to a ServiceAccount. This IAM policy specifies which principals have access to the service account. This method does not tell you whether the service account has been granted any roles on other resources. To check whether a service account has role grants on a resource, use the [getIamPolicy] method for that resource. For example, to view the role grants for a project, call the Resource Manager API's {{:https://cloud.google.com/resource-manager/reference/rest/v1/projects/getIamPolicy} projects.getIamPolicy} method.
 
 {b Request:} [POST /v1/{resource}:getIamPolicy]
@@ -97,8 +100,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_20.List_service_accounts_response.t,
-    Schemas_20.Service_account.t )
+  ( Schemas_projects_service_accounts.List_service_accounts_response.t,
+    Schemas_projects_service_accounts.Service_account.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists every ServiceAccount that belongs to a specific project.
@@ -119,9 +122,9 @@ val list :
 
 val patch :
   name:string ->
-  body:Schemas_20.Patch_service_account_request.t ->
+  body:Schemas_projects_service_accounts.Patch_service_account_request.t ->
   unit ->
-  Schemas_20.Service_account.t Gcloud_runtime.op
+  Schemas_projects_service_accounts.Service_account.t Gcloud_runtime.op
 (** Patches a ServiceAccount.
 
 {b Request:} [PATCH /v1/{name}]
@@ -134,9 +137,9 @@ val patch :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_6.Set_iam_policy_request.t ->
+  body:Schemas_cd13015b.Set_iam_policy_request.t ->
   unit ->
-  Schemas_6.Policy.t Gcloud_runtime.op
+  Schemas_cd13015b.Policy.t Gcloud_runtime.op
 (** Sets the IAM policy that is attached to a ServiceAccount. Use this method to grant or revoke access to the service account. For example, you could grant a principal the ability to impersonate the service account. This method does not enable the service account to access other resources. To grant roles to a service account on a resource, follow these steps: 1. Call the resource's [getIamPolicy] method to get its current IAM policy. 2. Edit the policy so that it binds the service account to an IAM role for the resource. 3. Call the resource's [setIamPolicy] method to update its IAM policy. For detailed instructions, see {{:https://cloud.google.com/iam/help/service-accounts/granting-access-to-service-accounts} Manage access to project, folders, and organizations} or {{:https://cloud.google.com/iam/help/access/manage-other-resources} Manage access to other resources}.
 
 {b Request:} [POST /v1/{resource}:setIamPolicy]
@@ -149,9 +152,9 @@ val set_iam_policy :
 
 val sign_blob :
   name:string ->
-  body:Schemas_20.Sign_blob_request.t ->
+  body:Schemas_projects_service_accounts.Sign_blob_request.t ->
   unit ->
-  Schemas_20.Sign_blob_response.t Gcloud_runtime.op
+  Schemas_projects_service_accounts.Sign_blob_response.t Gcloud_runtime.op
 (** Signs a blob using the system-managed private key for a ServiceAccount.
 
 {b Request:} [POST /v1/{name}:signBlob]
@@ -166,9 +169,9 @@ val sign_blob :
 
 val sign_jwt :
   name:string ->
-  body:Schemas_20.Sign_jwt_request.t ->
+  body:Schemas_projects_service_accounts.Sign_jwt_request.t ->
   unit ->
-  Schemas_20.Sign_jwt_response.t Gcloud_runtime.op
+  Schemas_projects_service_accounts.Sign_jwt_response.t Gcloud_runtime.op
 (** Signs a JSON Web Token (JWT) using the system-managed private key for a ServiceAccount.
 
 {b Request:} [POST /v1/{name}:signJwt]
@@ -183,9 +186,9 @@ val sign_jwt :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_6.Test_iam_permissions_request.t ->
+  body:Schemas_cd13015b.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_6.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_cd13015b.Test_iam_permissions_response.t Gcloud_runtime.op
 (** Tests whether the caller has the specified permissions on a ServiceAccount.
 
 {b Request:} [POST /v1/{resource}:testIamPermissions]
@@ -198,9 +201,10 @@ val test_iam_permissions :
 
 val undelete :
   name:string ->
-  body:Schemas_20.Undelete_service_account_request.t ->
+  body:Schemas_projects_service_accounts.Undelete_service_account_request.t ->
   unit ->
-  Schemas_20.Undelete_service_account_response.t Gcloud_runtime.op
+  Schemas_projects_service_accounts.Undelete_service_account_response.t
+  Gcloud_runtime.op
 (** Restores a deleted ServiceAccount. {b Important:} It is not always possible to restore a deleted service account. Use this method only as a last resort. After you delete a service account, IAM permanently removes the service account 30 days later. There is no way to restore a deleted service account that has been permanently removed.
 
 {b Request:} [POST /v1/{name}:undelete]
@@ -213,9 +217,9 @@ val undelete :
 
 val update :
   name:string ->
-  body:Schemas_20.Service_account.t ->
+  body:Schemas_projects_service_accounts.Service_account.t ->
   unit ->
-  Schemas_20.Service_account.t Gcloud_runtime.op
+  Schemas_projects_service_accounts.Service_account.t Gcloud_runtime.op
 (** {b Note:} We are in the process of deprecating this method. Use PatchServiceAccount instead. Updates a ServiceAccount. You can update only the [display_name] field.
 
 {b Request:} [PUT /v1/{name}]

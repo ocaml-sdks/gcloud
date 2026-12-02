@@ -28,14 +28,14 @@ let add_association ~project ~region ~firewall_policy
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_11.Firewall_policy_association.jsont, body))
+         (Schemas_082eca30.Firewall_policy_association.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let add_rule ~project ~region ~firewall_policy ?max_priority ?min_priority
@@ -62,14 +62,15 @@ let add_rule ~project ~region ~firewall_policy ?max_priority ?min_priority
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_10.Firewall_policy_rule.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_30ca9752.Firewall_policy_rule.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let clone_rules ~project ~region ~firewall_policy ?request_id
@@ -99,7 +100,7 @@ let clone_rules ~project ~region ~firewall_policy ?request_id
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete ~project ~region ~firewall_policy ?request_id () =
@@ -123,7 +124,7 @@ let delete ~project ~region ~firewall_policy ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~region ~firewall_policy () =
@@ -138,7 +139,7 @@ let get ~project ~region ~firewall_policy () =
            "/firewallPolicies/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id firewall_policy);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_11.Firewall_policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_082eca30.Firewall_policy.jsont) ()
 
 let get_association ~project ~region ~firewall_policy ?name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -156,7 +157,8 @@ let get_association ~project ~region ~firewall_policy ?name () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "name" Stdlib.Fun.id name ])
-    ~response:(Gcloud_runtime.Json Schemas_11.Firewall_policy_association.jsont)
+    ~response:
+      (Gcloud_runtime.Json Schemas_082eca30.Firewall_policy_association.jsont)
     ()
 
 let get_effective_firewalls ~project ~region ~network () =
@@ -173,7 +175,7 @@ let get_effective_firewalls ~project ~region ~network () =
     ~query:(Stdlib.List.concat [ [ ("network", Stdlib.Fun.id network) ] ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_168
+         Schemas_region_network_firewall_policies
          .Region_network_firewall_policies_get_effective_firewalls_response
          .jsont)
     ()
@@ -198,7 +200,7 @@ let get_iam_policy ~project ~region ~resource ?options_requested_policy_version
            Gcloud_runtime.Query.opt "optionsRequestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let get_rule ~project ~region ~firewall_policy ?priority () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -216,7 +218,8 @@ let get_rule ~project ~region ~firewall_policy ?priority () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "priority" Stdlib.string_of_int priority ])
-    ~response:(Gcloud_runtime.Json Schemas_10.Firewall_policy_rule.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_30ca9752.Firewall_policy_rule.jsont)
+    ()
 
 let insert ~project ~region ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -232,14 +235,15 @@ let insert ~project ~region ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_11.Firewall_policy.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_082eca30.Firewall_policy.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
@@ -267,11 +271,12 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_11.Firewall_policy_list.items with
+              match r.Schemas_082eca30.Firewall_policy_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_11.Firewall_policy_list.next_page_token)
-            Schemas_11.Firewall_policy_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_082eca30.Firewall_policy_list.next_page_token)
+            Schemas_082eca30.Firewall_policy_list.jsont))
     ()
 
 let patch ~project ~region ~firewall_policy ?request_id ~body () =
@@ -289,14 +294,15 @@ let patch ~project ~region ~firewall_policy ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_11.Firewall_policy.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_082eca30.Firewall_policy.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let patch_association ~project ~region ~firewall_policy ?request_id ~body () =
@@ -317,14 +323,14 @@ let patch_association ~project ~region ~firewall_policy ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_11.Firewall_policy_association.jsont, body))
+         (Schemas_082eca30.Firewall_policy_association.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let patch_rule ~project ~region ~firewall_policy ?priority ?request_id ~body ()
@@ -348,14 +354,15 @@ let patch_rule ~project ~region ~firewall_policy ?priority ?request_id ~body ()
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_10.Firewall_policy_rule.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_30ca9752.Firewall_policy_rule.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let remove_association ~project ~region ~firewall_policy ?name ?request_id () =
@@ -383,7 +390,7 @@ let remove_association ~project ~region ~firewall_policy ?name ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let remove_rule ~project ~region ~firewall_policy ?priority ?request_id () =
@@ -411,7 +418,7 @@ let remove_rule ~project ~region ~firewall_policy ?priority ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_iam_policy ~project ~region ~resource ~body () =
@@ -429,8 +436,8 @@ let set_iam_policy ~project ~region ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_120.Region_set_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+         (Schemas_99686d05.Region_set_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let test_iam_permissions ~project ~region ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -446,5 +453,7 @@ let test_iam_permissions ~project ~region ~resource ~body () =
            "/testIamPermissions";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_8.Test_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Test_permissions_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()

@@ -12,7 +12,9 @@ let get ~project () =
            "/global/globalFrontendSettings";
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_54.Global_frontend_settings_schema.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_global_frontend_settings.Global_frontend_settings_schema.jsont)
+    ()
 
 let patch ~project ?request_id ?update_mask ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://compute.googleapis.com/"
@@ -31,8 +33,11 @@ let patch ~project ?request_id ?update_mask ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_54.Global_frontend_settings_schema.jsont, body))
+         ( Schemas_global_frontend_settings.Global_frontend_settings_schema.jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
-         Schemas_54.Global_frontend_settings_patch_response.jsont)
+         Schemas_global_frontend_settings
+         .Global_frontend_settings_patch_response
+         .jsont)
     ()

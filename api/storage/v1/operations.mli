@@ -11,7 +11,7 @@
 val advance_relocate_bucket :
   bucket:string ->
   operation_id:string ->
-  body:Schemas_16.Advance_relocate_bucket_operation_request.t ->
+  body:Schemas_operations.Advance_relocate_bucket_operation_request.t ->
   unit ->
   unit Gcloud_runtime.op
 (** Starts asynchronous advancement of the relocate bucket operation in the case of required write downtime, to allow it to lock the bucket at the source location, and proceed with the bucket location swap. The server makes a best effort to advance the relocate bucket operation, but success is not guaranteed.
@@ -65,8 +65,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_16.List_operations_response.t,
-    Schemas_2.Operation.t )
+  ( Schemas_operations.List_operations_response.t,
+    Schemas_4f83dcf0.Operation.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists operations that match the specified filter in the request.

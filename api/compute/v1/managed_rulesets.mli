@@ -12,7 +12,7 @@ val get :
   project:string ->
   managed_ruleset:string ->
   unit ->
-  Schemas_118.Managed_ruleset.t Gcloud_runtime.op
+  Schemas_managed_rulesets.Managed_ruleset.t Gcloud_runtime.op
 (** Gets the details for the specified managed ruleset name.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/managedRulesets/{managedRuleset}]
@@ -32,8 +32,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_118.Managed_ruleset_list.t,
-    Schemas_118.Managed_ruleset.t )
+  ( Schemas_managed_rulesets.Managed_ruleset_list.t,
+    Schemas_managed_rulesets.Managed_ruleset.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

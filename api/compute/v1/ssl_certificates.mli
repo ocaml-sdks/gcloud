@@ -17,7 +17,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_26.Ssl_certificate_aggregated_list.t Gcloud_runtime.op
+  Schemas_ssl_certificates.Ssl_certificate_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all SslCertificate resources, regional and global, \
    available to the specified project.\n\n\
@@ -110,7 +110,7 @@ val delete :
   ssl_certificate:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified SslCertificate resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/sslCertificates/{sslCertificate}]
@@ -135,7 +135,7 @@ val get :
   project:string ->
   ssl_certificate:string ->
   unit ->
-  Schemas_173.Ssl_certificate.t Gcloud_runtime.op
+  Schemas_1ee51e83.Ssl_certificate.t Gcloud_runtime.op
 (** Returns the specified SslCertificate resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/sslCertificates/{sslCertificate}]
@@ -151,9 +151,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_173.Ssl_certificate.t ->
+  body:Schemas_1ee51e83.Ssl_certificate.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a SslCertificate resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/sslCertificates]
@@ -179,8 +179,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_173.Ssl_certificate_list.t,
-    Schemas_173.Ssl_certificate.t )
+  ( Schemas_1ee51e83.Ssl_certificate_list.t,
+    Schemas_1ee51e83.Ssl_certificate.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

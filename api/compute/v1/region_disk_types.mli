@@ -13,7 +13,7 @@ val get :
   region:string ->
   disk_type:string ->
   unit ->
-  Schemas_153.Disk_type.t Gcloud_runtime.op
+  Schemas_6fccaa0e.Disk_type.t Gcloud_runtime.op
 (** Returns the specified regional disk type.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/diskTypes/{diskType}]
@@ -36,8 +36,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_151.Region_disk_type_list.t,
-    Schemas_153.Disk_type.t )
+  ( Schemas_region_disk_types.Region_disk_type_list.t,
+    Schemas_6fccaa0e.Disk_type.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

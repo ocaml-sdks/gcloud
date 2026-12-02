@@ -31,9 +31,9 @@ val add_peering :
   project:string ->
   network:string ->
   ?request_id:string ->
-  body:Schemas_129.Networks_add_peering_request.t ->
+  body:Schemas_networks.Networks_add_peering_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Adds a peering to the specified network.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/networks/{network}/addPeering]
@@ -58,9 +58,9 @@ val cancel_request_remove_peering :
   project:string ->
   network:string ->
   ?request_id:string ->
-  body:Schemas_129.Networks_cancel_request_remove_peering_request.t ->
+  body:Schemas_networks.Networks_cancel_request_remove_peering_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Cancel requests to remove a peering from the specified network. Applicable only for PeeringConnection with update_strategy=CONSENSUS.  Cancels a request to remove a peering from the specified network.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/networks/{network}/cancelRequestRemovePeering]
@@ -86,7 +86,7 @@ val delete :
   network:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified network.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/networks/{network}]
@@ -111,7 +111,7 @@ val get :
   project:string ->
   network:string ->
   unit ->
-  Schemas_129.Network.t Gcloud_runtime.op
+  Schemas_networks.Network.t Gcloud_runtime.op
 (** Returns the specified network.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/networks/{network}]
@@ -128,7 +128,7 @@ val get_effective_firewalls :
   project:string ->
   network:string ->
   unit ->
-  Schemas_129.Networks_get_effective_firewalls_response.t Gcloud_runtime.op
+  Schemas_networks.Networks_get_effective_firewalls_response.t Gcloud_runtime.op
 (** Returns the effective firewalls on a given network.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/networks/{network}/getEffectiveFirewalls]
@@ -144,9 +144,9 @@ val get_effective_firewalls :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_129.Network.t ->
+  body:Schemas_networks.Network.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a network in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/networks]
@@ -172,7 +172,9 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_129.Network_list.t, Schemas_129.Network.t) Gcloud_runtime.Page.t
+  ( Schemas_networks.Network_list.t,
+    Schemas_networks.Network.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of networks available to the specified project.\n\n\
@@ -260,8 +262,8 @@ val list_peering_routes :
   ?peering_name:string ->
   ?region:string ->
   unit ->
-  ( Schemas_129.Exchanged_peering_routes_list.t,
-    Schemas_129.Exchanged_peering_route.t )
+  ( Schemas_networks.Exchanged_peering_routes_list.t,
+    Schemas_networks.Exchanged_peering_route.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -351,9 +353,9 @@ val patch :
   project:string ->
   network:string ->
   ?request_id:string ->
-  body:Schemas_129.Network.t ->
+  body:Schemas_networks.Network.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified network with the data included in the request. Only routingConfig can be modified.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/networks/{network}]
@@ -378,9 +380,9 @@ val remove_peering :
   project:string ->
   network:string ->
   ?request_id:string ->
-  body:Schemas_129.Networks_remove_peering_request.t ->
+  body:Schemas_networks.Networks_remove_peering_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Removes a peering from the specified network.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/networks/{network}/removePeering]
@@ -405,9 +407,9 @@ val request_remove_peering :
   project:string ->
   network:string ->
   ?request_id:string ->
-  body:Schemas_129.Networks_request_remove_peering_request.t ->
+  body:Schemas_networks.Networks_request_remove_peering_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Requests to remove a peering from the specified network. Applicable only for PeeringConnection with update_strategy=CONSENSUS.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/networks/{network}/requestRemovePeering]
@@ -433,7 +435,7 @@ val switch_to_custom_mode :
   network:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Switches the network mode from auto subnet mode to custom subnet mode.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/networks/{network}/switchToCustomMode]
@@ -458,9 +460,9 @@ val update_peering :
   project:string ->
   network:string ->
   ?request_id:string ->
-  body:Schemas_129.Networks_update_peering_request.t ->
+  body:Schemas_networks.Networks_update_peering_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified network peering with the data included in the request. You can only modify the NetworkPeering.export_custom_routes field and the NetworkPeering.import_custom_routes field.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/networks/{network}/updatePeering]

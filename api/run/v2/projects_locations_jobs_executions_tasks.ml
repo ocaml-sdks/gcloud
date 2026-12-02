@@ -7,7 +7,10 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_16.Task.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_locations_jobs_executions_tasks.Task.jsont)
+    ()
 
 let list ~parent ?page_size ?page_token ?show_deleted () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
@@ -28,9 +31,17 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_16.List_tasks_response.tasks)
+            ~items:(fun r ->
+              r
+                .Schemas_projects_locations_jobs_executions_tasks
+                 .List_tasks_response
+                 .tasks)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_16.List_tasks_response.next_page_token)
-            Schemas_16.List_tasks_response.jsont))
+                r
+                  .Schemas_projects_locations_jobs_executions_tasks
+                   .List_tasks_response
+                   .next_page_token)
+            Schemas_projects_locations_jobs_executions_tasks.List_tasks_response
+            .jsont))
     ()

@@ -17,7 +17,8 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_89.Instance_template_aggregated_list.t Gcloud_runtime.op
+  Schemas_instance_templates.Instance_template_aggregated_list.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all InstanceTemplates resources, regional and global, \
    available to the specified project.\n\n\
@@ -110,7 +111,7 @@ val delete :
   instance_template:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified instance template. Deleting an instance template is permanent and cannot be undone. It is not possible to delete templates that are already in use by a managed instance group.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/instanceTemplates/{instanceTemplate}]
@@ -135,7 +136,7 @@ val get :
   project:string ->
   instance_template:string ->
   unit ->
-  Schemas_92.Instance_template.t Gcloud_runtime.op
+  Schemas_bd82cc31.Instance_template.t Gcloud_runtime.op
 (** Returns the specified instance template.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/instanceTemplates/{instanceTemplate}]
@@ -153,7 +154,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/instanceTemplates/{resource}/getIamPolicy]
@@ -171,9 +172,9 @@ val get_iam_policy :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_92.Instance_template.t ->
+  body:Schemas_bd82cc31.Instance_template.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates an instance template in the specified project using the data that is included in the request. If you are creating a new template to update an existing instance group, your new instance template must use the same network or, if applicable, the same subnetwork as the original template.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/instanceTemplates]
@@ -199,8 +200,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_92.Instance_template_list.t,
-    Schemas_92.Instance_template.t )
+  ( Schemas_bd82cc31.Instance_template_list.t,
+    Schemas_bd82cc31.Instance_template.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -282,9 +283,9 @@ val list :
 val set_iam_policy :
   project:string ->
   resource:string ->
-  body:Schemas_106.Global_set_policy_request.t ->
+  body:Schemas_b58fae60.Global_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/instanceTemplates/{resource}/setIamPolicy]
@@ -300,9 +301,9 @@ val set_iam_policy :
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/instanceTemplates/{resource}/testIamPermissions]

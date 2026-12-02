@@ -27,7 +27,9 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
          ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_49.Future_reservations_aggregated_list_response.jsont)
+         Schemas_future_reservations
+         .Future_reservations_aggregated_list_response
+         .jsont)
     ()
 
 let cancel ~project ~zone ~future_reservation ?request_id () =
@@ -52,7 +54,7 @@ let cancel ~project ~zone ~future_reservation ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete ~project ~zone ~future_reservation ?request_id () =
@@ -76,7 +78,7 @@ let delete ~project ~zone ~future_reservation ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~zone ~future_reservation () =
@@ -91,7 +93,9 @@ let get ~project ~zone ~future_reservation () =
            "/futureReservations/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id future_reservation);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_49.Future_reservation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_future_reservations.Future_reservation.jsont)
+    ()
 
 let insert ~project ~zone ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -107,14 +111,16 @@ let insert ~project ~zone ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_49.Future_reservation.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_future_reservations.Future_reservation.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
@@ -142,12 +148,18 @@ let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_49.Future_reservations_list_response.items with
+              match
+                r
+                  .Schemas_future_reservations.Future_reservations_list_response
+                   .items
+              with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_49.Future_reservations_list_response.next_page_token)
-            Schemas_49.Future_reservations_list_response.jsont))
+              r
+                .Schemas_future_reservations.Future_reservations_list_response
+                 .next_page_token)
+            Schemas_future_reservations.Future_reservations_list_response.jsont))
     ()
 
 let update ~project ~zone ~future_reservation ?request_id ?update_mask ~body ()
@@ -169,12 +181,14 @@ let update ~project ~zone ~future_reservation ?request_id ?update_mask ~body ()
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
            Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_49.Future_reservation.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_future_reservations.Future_reservation.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

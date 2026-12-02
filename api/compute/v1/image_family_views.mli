@@ -13,7 +13,7 @@ val get :
   zone:string ->
   family:string ->
   unit ->
-  Schemas_70.Image_family_view.t Gcloud_runtime.op
+  Schemas_image_family_views.Image_family_view.t Gcloud_runtime.op
 (** Returns the latest image that is part of an image family, is not deprecated and is rolled out in the specified zone.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/imageFamilyViews/{family}]

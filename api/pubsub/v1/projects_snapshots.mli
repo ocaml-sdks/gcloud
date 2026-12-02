@@ -10,9 +10,9 @@
 
 val create :
   name:string ->
-  body:Schemas_3.Create_snapshot_request.t ->
+  body:Schemas_projects_snapshots.Create_snapshot_request.t ->
   unit ->
-  Schemas_3.Snapshot.t Gcloud_runtime.op
+  Schemas_projects_snapshots.Snapshot.t Gcloud_runtime.op
 (** Creates a snapshot from the requested subscription. Snapshots are used in {{:https://cloud.google.com/pubsub/docs/replay-overview} Seek} operations, which allow you to manage message acknowledgments in bulk. That is, you can set the acknowledgment state of messages in an existing subscription to the state captured by a snapshot. If the snapshot already exists, returns [ALREADY_EXISTS]. If the requested subscription doesn't exist, returns [NOT_FOUND]. If the backlog in the subscription is too old -- and the resulting snapshot would expire in less than 1 hour -- then [FAILED_PRECONDITION] is returned. See also the [Snapshot.expire_time] field. If the name is not provided in the request, the server will assign a random name for this snapshot on the same project as the subscription, conforming to the {{:https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names} resource name format}. The generated name is populated in the returned Snapshot object. Note that for REST API requests, you must specify a name in the request.
 
 {b Request:} [PUT /v1/{name}]
@@ -34,7 +34,10 @@ val delete : snapshot:string -> unit -> unit Gcloud_runtime.op
 
 @param snapshot Required. The name of the snapshot to delete. Format is [projects/{project}/snapshots/{snap}]. Pattern: [^projects/[^/]+/snapshots/[^/]+$]. *)
 
-val get : snapshot:string -> unit -> Schemas_3.Snapshot.t Gcloud_runtime.op
+val get :
+  snapshot:string ->
+  unit ->
+  Schemas_projects_snapshots.Snapshot.t Gcloud_runtime.op
 (** Gets the configuration details of a snapshot. Snapshots are used in {{:https://cloud.google.com/pubsub/docs/replay-overview} Seek} operations, which allow you to manage message acknowledgments in bulk. That is, you can set the acknowledgment state of messages in an existing subscription to the state captured by a snapshot.
 
 {b Request:} [GET /v1/{snapshot}]
@@ -49,7 +52,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_2.Policy.t Gcloud_runtime.op
+  Schemas_3bb5d264.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 
 {b Request:} [GET /v1/{resource}:getIamPolicy]
@@ -67,8 +70,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_3.List_snapshots_response.t,
-    Schemas_3.Snapshot.t )
+  ( Schemas_projects_snapshots.List_snapshots_response.t,
+    Schemas_projects_snapshots.Snapshot.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists the existing snapshots. Snapshots are used in {{:https://cloud.google.com/pubsub/docs/replay-overview} Seek} operations, which allow you to manage message acknowledgments in bulk. That is, you can set the acknowledgment state of messages in an existing subscription to the state captured by a snapshot.
@@ -89,9 +92,9 @@ val list :
 
 val patch :
   name:string ->
-  body:Schemas_3.Update_snapshot_request.t ->
+  body:Schemas_projects_snapshots.Update_snapshot_request.t ->
   unit ->
-  Schemas_3.Snapshot.t Gcloud_runtime.op
+  Schemas_projects_snapshots.Snapshot.t Gcloud_runtime.op
 (** Updates an existing snapshot by updating the fields specified in the update mask. Snapshots are used in {{:https://cloud.google.com/pubsub/docs/replay-overview} Seek} operations, which allow you to manage message acknowledgments in bulk. That is, you can set the acknowledgment state of messages in an existing subscription to the state captured by a snapshot.
 
 {b Request:} [PATCH /v1/{name}]
@@ -104,9 +107,9 @@ val patch :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_2.Set_iam_policy_request.t ->
+  body:Schemas_3bb5d264.Set_iam_policy_request.t ->
   unit ->
-  Schemas_2.Policy.t Gcloud_runtime.op
+  Schemas_3bb5d264.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy. Can return [NOT_FOUND], [INVALID_ARGUMENT], and [PERMISSION_DENIED] errors.
 
 {b Request:} [POST /v1/{resource}:setIamPolicy]
@@ -119,9 +122,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_2.Test_iam_permissions_request.t ->
+  body:Schemas_3bb5d264.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_2.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_3bb5d264.Test_iam_permissions_response.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns permissions that a caller has on the specified resource. If the \
    resource does not exist, this will return an empty set of permissions, not \

@@ -13,9 +13,9 @@ val add_nodes :
   zone:string ->
   node_group:string ->
   ?request_id:string ->
-  body:Schemas_130.Node_groups_add_nodes_request.t ->
+  body:Schemas_node_groups.Node_groups_add_nodes_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Adds specified number of nodes to the node group.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/nodeGroups/{nodeGroup}/addNodes]
@@ -47,7 +47,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_130.Node_group_aggregated_list.t Gcloud_runtime.op
+  Schemas_node_groups.Node_group_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of node groups. Note: use nodeGroups.listNodes \
    for more details about each group.\n\n\
@@ -140,7 +140,7 @@ val delete :
   node_group:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified NodeGroup resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/zones/{zone}/nodeGroups/{nodeGroup}]
@@ -168,9 +168,9 @@ val delete_nodes :
   zone:string ->
   node_group:string ->
   ?request_id:string ->
-  body:Schemas_130.Node_groups_delete_nodes_request.t ->
+  body:Schemas_node_groups.Node_groups_delete_nodes_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes specified nodes from the node group.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/nodeGroups/{nodeGroup}/deleteNodes]
@@ -198,7 +198,7 @@ val get :
   zone:string ->
   node_group:string ->
   unit ->
-  Schemas_130.Node_group.t Gcloud_runtime.op
+  Schemas_node_groups.Node_group.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns the specified NodeGroup. Get a list of available NodeGroups by \
    making a list() request. Note: the \"nodes\" field should not be used. Use \
@@ -223,7 +223,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/nodeGroups/{resource}/getIamPolicy]
@@ -245,9 +245,9 @@ val insert :
   zone:string ->
   initial_node_count:int ->
   ?request_id:string ->
-  body:Schemas_130.Node_group.t ->
+  body:Schemas_node_groups.Node_group.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a NodeGroup resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/nodeGroups]
@@ -278,8 +278,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_130.Node_group_list.t,
-    Schemas_130.Node_group.t )
+  ( Schemas_node_groups.Node_group_list.t,
+    Schemas_node_groups.Node_group.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -369,8 +369,8 @@ val list_nodes :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_130.Node_groups_list_nodes.t,
-    Schemas_130.Node_group_node.t )
+  ( Schemas_node_groups.Node_groups_list_nodes.t,
+    Schemas_node_groups.Node_group_node.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -458,9 +458,9 @@ val patch :
   zone:string ->
   node_group:string ->
   ?request_id:string ->
-  body:Schemas_130.Node_group.t ->
+  body:Schemas_node_groups.Node_group.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified node group.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/zones/{zone}/nodeGroups/{nodeGroup}]
@@ -488,9 +488,9 @@ val perform_maintenance :
   zone:string ->
   node_group:string ->
   ?request_id:string ->
-  body:Schemas_130.Node_groups_perform_maintenance_request.t ->
+  body:Schemas_node_groups.Node_groups_perform_maintenance_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Perform maintenance on a subset of nodes in the node group.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/nodeGroups/{nodeGroup}/performMaintenance]
@@ -517,9 +517,9 @@ val set_iam_policy :
   project:string ->
   zone:string ->
   resource:string ->
-  body:Schemas_163.Zone_set_policy_request.t ->
+  body:Schemas_2206b2a1.Zone_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/nodeGroups/{resource}/setIamPolicy]
@@ -539,9 +539,9 @@ val set_node_template :
   zone:string ->
   node_group:string ->
   ?request_id:string ->
-  body:Schemas_130.Node_groups_set_node_template_request.t ->
+  body:Schemas_node_groups.Node_groups_set_node_template_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the node template of the node group.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/nodeGroups/{nodeGroup}/setNodeTemplate]
@@ -569,9 +569,9 @@ val simulate_maintenance_event :
   zone:string ->
   node_group:string ->
   ?request_id:string ->
-  body:Schemas_130.Node_groups_simulate_maintenance_event_request.t ->
+  body:Schemas_node_groups.Node_groups_simulate_maintenance_event_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Simulates maintenance event on specified nodes from the node group.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/nodeGroups/{nodeGroup}/simulateMaintenanceEvent]
@@ -598,9 +598,9 @@ val test_iam_permissions :
   project:string ->
   zone:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/nodeGroups/{resource}/testIamPermissions]

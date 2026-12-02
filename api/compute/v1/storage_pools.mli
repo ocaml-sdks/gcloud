@@ -17,7 +17,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_29.Storage_pool_aggregated_list.t Gcloud_runtime.op
+  Schemas_storage_pools.Storage_pool_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of storage pools.\n\n\
    To prevent failure, Google recommends that you set the \
@@ -109,7 +109,7 @@ val delete :
   storage_pool:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified storage pool. Deleting a storagePool removes its data permanently and is irreversible. However, deleting a storagePool does not delete any snapshots previously made from the storagePool. You must separately delete snapshots.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/zones/{zone}/storagePools/{storagePool}]
@@ -137,7 +137,7 @@ val get :
   zone:string ->
   storage_pool:string ->
   unit ->
-  Schemas_29.Storage_pool.t Gcloud_runtime.op
+  Schemas_storage_pools.Storage_pool.t Gcloud_runtime.op
 (** Returns a specified storage pool. Gets a list of available storage pools by making a list() request.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/storagePools/{storagePool}]
@@ -158,7 +158,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/storagePools/{resource}/getIamPolicy]
@@ -179,9 +179,9 @@ val insert :
   project:string ->
   zone:string ->
   ?request_id:string ->
-  body:Schemas_29.Storage_pool.t ->
+  body:Schemas_storage_pools.Storage_pool.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a storage pool in the specified project using the data in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/storagePools]
@@ -210,8 +210,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_29.Storage_pool_list.t,
-    Schemas_29.Storage_pool.t )
+  ( Schemas_storage_pools.Storage_pool_list.t,
+    Schemas_storage_pools.Storage_pool.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -300,8 +300,8 @@ val list_disks :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_29.Storage_pool_list_disks.t,
-    Schemas_29.Storage_pool_disk.t )
+  ( Schemas_storage_pools.Storage_pool_list_disks.t,
+    Schemas_storage_pools.Storage_pool_disk.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -388,9 +388,9 @@ val set_iam_policy :
   project:string ->
   zone:string ->
   resource:string ->
-  body:Schemas_163.Zone_set_policy_request.t ->
+  body:Schemas_2206b2a1.Zone_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/storagePools/{resource}/setIamPolicy]
@@ -409,9 +409,9 @@ val test_iam_permissions :
   project:string ->
   zone:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/storagePools/{resource}/testIamPermissions]
@@ -432,9 +432,9 @@ val update :
   storage_pool:string ->
   ?request_id:string ->
   ?update_mask:string ->
-  body:Schemas_29.Storage_pool.t ->
+  body:Schemas_storage_pools.Storage_pool.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified storagePool with the data included in the request. The update is performed only on selected fields included as part of update-mask. Only the following fields can be modified: pool_provisioned_capacity_gb, pool_provisioned_iops and pool_provisioned_throughput.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/zones/{zone}/storagePools/{storagePool}]

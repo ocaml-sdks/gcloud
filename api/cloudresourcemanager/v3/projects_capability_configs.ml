@@ -18,7 +18,8 @@ let create ~parent ?capability_config_id ~body () =
            Gcloud_runtime.Query.opt "capabilityConfigId" Stdlib.Fun.id
              capability_config_id;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_14.Capability_config.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_5e2ad558.Capability_config.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -49,7 +50,7 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v3/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_14.Capability_config.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_5e2ad558.Capability_config.jsont) ()
 
 let list ~parent ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET
@@ -73,13 +74,17 @@ let list ~parent ?page_size ?page_token () =
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
               match
-                r.Schemas_14.List_capability_configs_response.capability_configs
+                r
+                  .Schemas_5e2ad558.List_capability_configs_response
+                   .capability_configs
               with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_14.List_capability_configs_response.next_page_token)
-            Schemas_14.List_capability_configs_response.jsont))
+              r
+                .Schemas_5e2ad558.List_capability_configs_response
+                 .next_page_token)
+            Schemas_5e2ad558.List_capability_configs_response.jsont))
     ()
 
 let patch ~name ?update_mask ~body () =
@@ -91,7 +96,8 @@ let patch ~name ?update_mask ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_14.Capability_config.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_5e2ad558.Capability_config.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

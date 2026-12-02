@@ -12,7 +12,8 @@ let get_service_account ~project_id () =
            "/serviceAccount";
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_16.Get_service_account_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_projects.Get_service_account_response.jsont)
+    ()
 
 let list ?max_results ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://bigquery.googleapis.com/"
@@ -29,9 +30,9 @@ let list ?max_results ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_16.Project_list.projects with
+              match r.Schemas_projects.Project_list.projects with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_16.Project_list.next_page_token)
-            Schemas_16.Project_list.jsont))
+            ~next:(fun r -> r.Schemas_projects.Project_list.next_page_token)
+            Schemas_projects.Project_list.jsont))
     ()

@@ -60,12 +60,13 @@ let roundtrip name jsont s =
 let () =
   print_endline "== generator report";
   file "gen.log";
-  print_endline "== schemas_6.mli: Widget_kind";
-  section "schemas_6.mli" "module Widget_kind" "end";
-  print_endline "== schemas_7.mli: the beginning";
-  section "schemas_7.mli" "(** Schemas" "module Widget_spec";
+  print_endline "== schemas_projects_locations.mli: Widget_kind";
+  section "schemas_projects_locations.mli" "module Widget_kind" "end";
+  print_endline "== schemas_projects_locations_2.mli: the beginning";
+  section "schemas_projects_locations_2.mli" "(** Part of the schemas"
+    "module Widget_spec";
   print_endline "== files.mli: list (a list item quirk, the Files schema)";
-  section "files.mli" "(** Lists files." "  ((Schemas_10.Files_schema.t";
+  section "files.mli" "(** Lists files." "  ((Schemas_files.Files_schema.t";
   print_endline "== projects_items.mli: operations and pages";
   section "projects_items.mli" "(** {b Request:} [POST /v1/{name}:archive]"
     "(** {1 Subresources}";
@@ -214,8 +215,8 @@ let () =
 (* Presence (PLAN 6.6): plain members decode absent or null as their zero
    value and are not sent at zero; the others stay options. *)
 let () =
-  print_endline "== presence: schemas_12.mli";
-  section "schemas_12.mli" "module Presence : sig" "  val jsont";
+  print_endline "== presence: schemas_unused_2.mli";
+  section "schemas_unused_2.mli" "module Presence : sig" "  val jsont";
   print_endline "== presence: decode, encode";
   let show (p : Ex.Presence.t) =
     Printf.printf

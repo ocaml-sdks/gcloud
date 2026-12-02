@@ -40,7 +40,10 @@ val delete :
 
 val revoke_sessions :
   name:string ->
-  body:Schemas_28.Revoke_workforce_pool_subject_sessions_request.t ->
+  body:
+    Schemas_locations_workforce_pools_subjects
+    .Revoke_workforce_pool_subject_sessions_request
+    .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
@@ -64,7 +67,10 @@ val revoke_sessions :
 
 val undelete :
   name:string ->
-  body:Schemas_28.Undelete_workforce_pool_subject_request.t ->
+  body:
+    Schemas_locations_workforce_pools_subjects
+    .Undelete_workforce_pool_subject_request
+    .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc

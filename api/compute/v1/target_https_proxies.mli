@@ -17,7 +17,8 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_33.Target_https_proxy_aggregated_list.t Gcloud_runtime.op
+  Schemas_target_https_proxies.Target_https_proxy_aggregated_list.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all TargetHttpsProxy resources, regional and global, \
    available to the specified project.\n\n\
@@ -110,7 +111,7 @@ val delete :
   target_https_proxy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified TargetHttpsProxy resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/targetHttpsProxies/{targetHttpsProxy}]
@@ -135,7 +136,7 @@ val get :
   project:string ->
   target_https_proxy:string ->
   unit ->
-  Schemas_180.Target_https_proxy.t Gcloud_runtime.op
+  Schemas_1a0cbf85.Target_https_proxy.t Gcloud_runtime.op
 (** Returns the specified TargetHttpsProxy resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/targetHttpsProxies/{targetHttpsProxy}]
@@ -151,9 +152,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_180.Target_https_proxy.t ->
+  body:Schemas_1a0cbf85.Target_https_proxy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a TargetHttpsProxy resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetHttpsProxies]
@@ -179,8 +180,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_180.Target_https_proxy_list.t,
-    Schemas_180.Target_https_proxy.t )
+  ( Schemas_1a0cbf85.Target_https_proxy_list.t,
+    Schemas_1a0cbf85.Target_https_proxy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -263,9 +264,9 @@ val patch :
   project:string ->
   target_https_proxy:string ->
   ?request_id:string ->
-  body:Schemas_180.Target_https_proxy.t ->
+  body:Schemas_1a0cbf85.Target_https_proxy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified TargetHttpsProxy resource with the data included in the request. This method supports PATCH semantics and usesJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/targetHttpsProxies/{targetHttpsProxy}]
@@ -290,9 +291,12 @@ val set_certificate_map :
   project:string ->
   target_https_proxy:string ->
   ?request_id:string ->
-  body:Schemas_33.Target_https_proxies_set_certificate_map_request.t ->
+  body:
+    Schemas_target_https_proxies
+    .Target_https_proxies_set_certificate_map_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes the Certificate Map for TargetHttpsProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetHttpsProxies/{targetHttpsProxy}/setCertificateMap]
@@ -317,9 +321,11 @@ val set_quic_override :
   project:string ->
   target_https_proxy:string ->
   ?request_id:string ->
-  body:Schemas_33.Target_https_proxies_set_quic_override_request.t ->
+  body:
+    Schemas_target_https_proxies.Target_https_proxies_set_quic_override_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the QUIC override policy for TargetHttpsProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetHttpsProxies/{targetHttpsProxy}/setQuicOverride]
@@ -344,9 +350,12 @@ val set_ssl_certificates :
   project:string ->
   target_https_proxy:string ->
   ?request_id:string ->
-  body:Schemas_33.Target_https_proxies_set_ssl_certificates_request.t ->
+  body:
+    Schemas_target_https_proxies
+    .Target_https_proxies_set_ssl_certificates_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Replaces SslCertificates for TargetHttpsProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/targetHttpsProxies/{targetHttpsProxy}/setSslCertificates]
@@ -371,9 +380,9 @@ val set_ssl_policy :
   project:string ->
   target_https_proxy:string ->
   ?request_id:string ->
-  body:Schemas_34.Ssl_policy_reference.t ->
+  body:Schemas_1cf032d7.Ssl_policy_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the SSL policy for TargetHttpsProxy. The SSL policy specifies the server-side support for SSL features. This affects connections between clients and the HTTPS proxy load balancer. They do not affect the connection between the load balancer and the backends.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetHttpsProxies/{targetHttpsProxy}/setSslPolicy]
@@ -398,9 +407,9 @@ val set_url_map :
   project:string ->
   target_https_proxy:string ->
   ?request_id:string ->
-  body:Schemas_178.Url_map_reference.t ->
+  body:Schemas_cbb1b508.Url_map_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes the URL map for TargetHttpsProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/targetHttpsProxies/{targetHttpsProxy}/setUrlMap]

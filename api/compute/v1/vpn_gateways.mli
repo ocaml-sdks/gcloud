@@ -17,7 +17,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_45.Vpn_gateway_aggregated_list.t Gcloud_runtime.op
+  Schemas_vpn_gateways.Vpn_gateway_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of VPN gateways.\n\n\
    To prevent failure, Google recommends that you set the \
@@ -109,7 +109,7 @@ val delete :
   vpn_gateway:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified VPN gateway.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/vpnGateways/{vpnGateway}]
@@ -137,7 +137,7 @@ val get :
   region:string ->
   vpn_gateway:string ->
   unit ->
-  Schemas_45.Vpn_gateway.t Gcloud_runtime.op
+  Schemas_vpn_gateways.Vpn_gateway.t Gcloud_runtime.op
 (** Returns the specified VPN gateway.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/vpnGateways/{vpnGateway}]
@@ -157,7 +157,7 @@ val get_status :
   region:string ->
   vpn_gateway:string ->
   unit ->
-  Schemas_45.Vpn_gateways_get_status_response.t Gcloud_runtime.op
+  Schemas_vpn_gateways.Vpn_gateways_get_status_response.t Gcloud_runtime.op
 (** Returns the status for the specified VPN gateway.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/vpnGateways/{vpnGateway}/getStatus]
@@ -176,9 +176,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_45.Vpn_gateway.t ->
+  body:Schemas_vpn_gateways.Vpn_gateway.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a VPN gateway in the specified project and region using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/vpnGateways]
@@ -207,8 +207,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_45.Vpn_gateway_list.t,
-    Schemas_45.Vpn_gateway.t )
+  ( Schemas_vpn_gateways.Vpn_gateway_list.t,
+    Schemas_vpn_gateways.Vpn_gateway.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -295,9 +295,9 @@ val set_labels :
   region:string ->
   resource:string ->
   ?request_id:string ->
-  body:Schemas_5.Region_set_labels_request.t ->
+  body:Schemas_d9371647.Region_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on a VpnGateway. To learn more about labels, read theLabeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/vpnGateways/{resource}/setLabels]
@@ -324,9 +324,9 @@ val test_iam_permissions :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/vpnGateways/{resource}/testIamPermissions]

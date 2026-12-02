@@ -35,14 +35,14 @@ let add_peering ~project ~network ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_129.Networks_add_peering_request.jsont, body))
+         (Schemas_networks.Networks_add_peering_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let cancel_request_remove_peering ~project ~network ?request_id ~body () =
@@ -61,14 +61,15 @@ let cancel_request_remove_peering ~project ~network ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_129.Networks_cancel_request_remove_peering_request.jsont, body))
+         ( Schemas_networks.Networks_cancel_request_remove_peering_request.jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete ~project ~network ?request_id () =
@@ -90,7 +91,7 @@ let delete ~project ~network ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~network () =
@@ -103,7 +104,7 @@ let get ~project ~network () =
            "/global/networks/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id network);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_129.Network.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_networks.Network.jsont) ()
 
 let get_effective_firewalls ~project ~network () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -118,7 +119,7 @@ let get_effective_firewalls ~project ~network () =
          ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_129.Networks_get_effective_firewalls_response.jsont)
+         Schemas_networks.Networks_get_effective_firewalls_response.jsont)
     ()
 
 let insert ~project ?request_id ~body () =
@@ -133,14 +134,14 @@ let insert ~project ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_129.Network.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_networks.Network.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
@@ -166,11 +167,11 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_129.Network_list.items with
+              match r.Schemas_networks.Network_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_129.Network_list.next_page_token)
-            Schemas_129.Network_list.jsont))
+            ~next:(fun r -> r.Schemas_networks.Network_list.next_page_token)
+            Schemas_networks.Network_list.jsont))
     ()
 
 let list_peering_routes ~project ~network ?direction ?filter ?max_results
@@ -202,12 +203,12 @@ let list_peering_routes ~project ~network ?direction ?filter ?max_results
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_129.Exchanged_peering_routes_list.items with
+              match r.Schemas_networks.Exchanged_peering_routes_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_129.Exchanged_peering_routes_list.next_page_token)
-            Schemas_129.Exchanged_peering_routes_list.jsont))
+              r.Schemas_networks.Exchanged_peering_routes_list.next_page_token)
+            Schemas_networks.Exchanged_peering_routes_list.jsont))
     ()
 
 let patch ~project ~network ?request_id ~body () =
@@ -223,14 +224,14 @@ let patch ~project ~network ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_129.Network.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_networks.Network.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let remove_peering ~project ~network ?request_id ~body () =
@@ -249,14 +250,14 @@ let remove_peering ~project ~network ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_129.Networks_remove_peering_request.jsont, body))
+         (Schemas_networks.Networks_remove_peering_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let request_remove_peering ~project ~network ?request_id ~body () =
@@ -275,14 +276,14 @@ let request_remove_peering ~project ~network ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_129.Networks_request_remove_peering_request.jsont, body))
+         (Schemas_networks.Networks_request_remove_peering_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let switch_to_custom_mode ~project ~network ?request_id () =
@@ -305,7 +306,7 @@ let switch_to_custom_mode ~project ~network ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let update_peering ~project ~network ?request_id ~body () =
@@ -324,12 +325,12 @@ let update_peering ~project ~network ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_129.Networks_update_peering_request.jsont, body))
+         (Schemas_networks.Networks_update_peering_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

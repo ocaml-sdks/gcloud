@@ -17,7 +17,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_1.Accelerator_type_aggregated_list.t Gcloud_runtime.op
+  Schemas_accelerator_types.Accelerator_type_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of accelerator types.\n\n\
    To prevent failure, it is recommended that you set the \
@@ -109,7 +109,7 @@ val get :
   zone:string ->
   accelerator_type:string ->
   unit ->
-  Schemas_1.Accelerator_type.t Gcloud_runtime.op
+  Schemas_accelerator_types.Accelerator_type.t Gcloud_runtime.op
 (** Returns the specified accelerator type.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/acceleratorTypes/{acceleratorType}]
@@ -132,8 +132,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_1.Accelerator_type_list.t,
-    Schemas_1.Accelerator_type.t )
+  ( Schemas_accelerator_types.Accelerator_type_list.t,
+    Schemas_accelerator_types.Accelerator_type.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

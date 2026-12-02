@@ -6,43 +6,49 @@ let copy ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://logging.googleapis.com/"
     ~path:(Stdlib.String.concat "" [ "/v2/entries:copy" ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_7.Copy_log_entries_request.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_entries.Copy_log_entries_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://logging.googleapis.com/" ~get:"/v2/{+name}"
                ~cancel:"/v2/{+name}:cancel" ())
-            Schemas_7.Copy_log_entries_response.jsont))
+            Schemas_entries.Copy_log_entries_response.jsont))
     ()
 
 let list ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://logging.googleapis.com/"
     ~path:(Stdlib.String.concat "" [ "/v2/entries:list" ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_7.List_log_entries_request.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_entries.List_log_entries_request.jsont, body))
     ~paging:Gcloud_runtime.Page.body
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_7.List_log_entries_response.entries)
+            ~items:(fun r ->
+              r.Schemas_entries.List_log_entries_response.entries)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_7.List_log_entries_response.next_page_token)
-            Schemas_7.List_log_entries_response.jsont))
+                r.Schemas_entries.List_log_entries_response.next_page_token)
+            Schemas_entries.List_log_entries_response.jsont))
     ()
 
 let tail ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://logging.googleapis.com/"
     ~path:(Stdlib.String.concat "" [ "/v2/entries:tail" ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_7.Tail_log_entries_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_7.Tail_log_entries_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_entries.Tail_log_entries_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_entries.Tail_log_entries_response.jsont) ()
 
 let write ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://logging.googleapis.com/"
     ~path:(Stdlib.String.concat "" [ "/v2/entries:write" ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_7.Write_log_entries_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_7.Write_log_entries_response.jsont)
-    ()
+      (Gcloud_runtime.Json_body
+         (Schemas_entries.Write_log_entries_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_entries.Write_log_entries_response.jsont) ()

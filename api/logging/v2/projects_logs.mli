@@ -36,7 +36,7 @@ val list :
   ?page_token:string ->
   ?resource_names:string list ->
   unit ->
-  (Schemas_18.List_logs_response.t, string) Gcloud_runtime.Page.t
+  (Schemas_a413d42f.List_logs_response.t, string) Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have entries are listed.
 

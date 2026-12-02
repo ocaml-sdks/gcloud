@@ -22,9 +22,15 @@ let list ~topic ?page_size ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              r.Schemas_7.List_topic_snapshots_response.snapshots)
+              r
+                .Schemas_projects_topics_snapshots.List_topic_snapshots_response
+                 .snapshots)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_7.List_topic_snapshots_response.next_page_token)
-            Schemas_7.List_topic_snapshots_response.jsont))
+                r
+                  .Schemas_projects_topics_snapshots
+                   .List_topic_snapshots_response
+                   .next_page_token)
+            Schemas_projects_topics_snapshots.List_topic_snapshots_response
+            .jsont))
     ()

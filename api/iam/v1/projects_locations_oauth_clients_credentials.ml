@@ -18,8 +18,17 @@ let create ~parent ?oauth_client_credential_id ~body () =
              oauth_client_credential_id;
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_11.Oauth_client_credential.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_11.Oauth_client_credential.jsont) ()
+      (Gcloud_runtime.Json_body
+         ( Schemas_projects_locations_oauth_clients_credentials
+           .Oauth_client_credential
+           .jsont,
+           body ))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_locations_oauth_clients_credentials
+         .Oauth_client_credential
+         .jsont)
+    ()
 
 let delete ~name () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://iam.googleapis.com/"
@@ -33,7 +42,12 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_11.Oauth_client_credential.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_locations_oauth_clients_credentials
+         .Oauth_client_credential
+         .jsont)
+    ()
 
 let list ~parent () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://iam.googleapis.com/"
@@ -46,7 +60,9 @@ let list ~parent () =
          ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_11.List_oauth_client_credentials_response.jsont)
+         Schemas_projects_locations_oauth_clients_credentials
+         .List_oauth_client_credentials_response
+         .jsont)
     ()
 
 let patch ~name ?update_mask ~body () =
@@ -58,5 +74,14 @@ let patch ~name ?update_mask ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_11.Oauth_client_credential.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_11.Oauth_client_credential.jsont) ()
+      (Gcloud_runtime.Json_body
+         ( Schemas_projects_locations_oauth_clients_credentials
+           .Oauth_client_credential
+           .jsont,
+           body ))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_locations_oauth_clients_credentials
+         .Oauth_client_credential
+         .jsont)
+    ()

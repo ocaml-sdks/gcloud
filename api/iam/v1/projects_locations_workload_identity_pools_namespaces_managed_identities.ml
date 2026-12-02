@@ -13,7 +13,7 @@ let add_attestation_rule ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_14.Add_attestation_rule_request.jsont, body))
+         (Schemas_f7b23e0d.Add_attestation_rule_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -39,7 +39,10 @@ let create ~parent ?workload_identity_pool_managed_identity_id ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_17.Workload_identity_pool_managed_identity.jsont, body))
+         ( Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
+           .Workload_identity_pool_managed_identity
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -68,7 +71,9 @@ let get ~name () =
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_17.Workload_identity_pool_managed_identity.jsont)
+         Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
+         .Workload_identity_pool_managed_identity
+         .jsont)
     ()
 
 let list ~parent ?page_size ?page_token ?show_deleted () =
@@ -95,7 +100,7 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
             ~items:(fun r ->
               match
                 r
-                  .Schemas_17
+                  .Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
                    .List_workload_identity_pool_managed_identities_response
                    .workload_identity_pool_managed_identities
               with
@@ -103,10 +108,11 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
               r
-                .Schemas_17
+                .Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
                  .List_workload_identity_pool_managed_identities_response
                  .next_page_token)
-            Schemas_17.List_workload_identity_pool_managed_identities_response
+            Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
+            .List_workload_identity_pool_managed_identities_response
             .jsont))
     ()
 
@@ -132,13 +138,15 @@ let list_attestation_rules ~resource ?filter ?page_size ?page_token () =
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
               match
-                r.Schemas_14.List_attestation_rules_response.attestation_rules
+                r
+                  .Schemas_f7b23e0d.List_attestation_rules_response
+                   .attestation_rules
               with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_14.List_attestation_rules_response.next_page_token)
-            Schemas_14.List_attestation_rules_response.jsont))
+              r.Schemas_f7b23e0d.List_attestation_rules_response.next_page_token)
+            Schemas_f7b23e0d.List_attestation_rules_response.jsont))
     ()
 
 let patch ~name ?update_mask ~body () =
@@ -151,7 +159,10 @@ let patch ~name ?update_mask ~body () =
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_17.Workload_identity_pool_managed_identity.jsont, body))
+         ( Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
+           .Workload_identity_pool_managed_identity
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -171,7 +182,7 @@ let remove_attestation_rule ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_14.Remove_attestation_rule_request.jsont, body))
+         (Schemas_f7b23e0d.Remove_attestation_rule_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -191,7 +202,7 @@ let set_attestation_rules ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_14.Set_attestation_rules_request.jsont, body))
+         (Schemas_f7b23e0d.Set_attestation_rules_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -211,7 +222,8 @@ let undelete ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_17.Undelete_workload_identity_pool_managed_identity_request
+         ( Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
+           .Undelete_workload_identity_pool_managed_identity_request
            .jsont,
            body ))
     ~response:

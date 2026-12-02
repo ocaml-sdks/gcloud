@@ -12,38 +12,38 @@ module Apis = Apis
 (** {1 Schemas} *)
 
 module Directory_list_items_item_icons =
-  Schemas_1.Directory_list_items_item_icons
+  Schemas_apis.Directory_list_items_item_icons
 
-module Directory_list_items_item = Schemas_1.Directory_list_items_item
-module Directory_list = Schemas_1.Directory_list
-module Json_schema_annotations = Schemas_1.Json_schema_annotations
-module Json_schema_variant_map_item = Schemas_1.Json_schema_variant_map_item
-module Json_schema_variant = Schemas_1.Json_schema_variant
-module Json_schema = Schemas_1.Json_schema
+module Directory_list_items_item = Schemas_apis.Directory_list_items_item
+module Directory_list = Schemas_apis.Directory_list
+module Json_schema_annotations = Schemas_apis.Json_schema_annotations
+module Json_schema_variant_map_item = Schemas_apis.Json_schema_variant_map_item
+module Json_schema_variant = Schemas_apis.Json_schema_variant
+module Json_schema = Schemas_apis.Json_schema
 
 module Rest_description_auth_oauth2_scopes_value =
-  Schemas_1.Rest_description_auth_oauth2_scopes_value
+  Schemas_apis.Rest_description_auth_oauth2_scopes_value
 
-module Rest_description_auth_oauth2 = Schemas_1.Rest_description_auth_oauth2
-module Rest_description_auth = Schemas_1.Rest_description_auth
+module Rest_description_auth_oauth2 = Schemas_apis.Rest_description_auth_oauth2
+module Rest_description_auth = Schemas_apis.Rest_description_auth
 
 module Rest_description_endpoints_item =
-  Schemas_1.Rest_description_endpoints_item
+  Schemas_apis.Rest_description_endpoints_item
 
-module Rest_description_icons = Schemas_1.Rest_description_icons
+module Rest_description_icons = Schemas_apis.Rest_description_icons
 
 module Rest_method_media_upload_protocols_resumable =
-  Schemas_1.Rest_method_media_upload_protocols_resumable
+  Schemas_apis.Rest_method_media_upload_protocols_resumable
 
 module Rest_method_media_upload_protocols_simple =
-  Schemas_1.Rest_method_media_upload_protocols_simple
+  Schemas_apis.Rest_method_media_upload_protocols_simple
 
 module Rest_method_media_upload_protocols =
-  Schemas_1.Rest_method_media_upload_protocols
+  Schemas_apis.Rest_method_media_upload_protocols
 
-module Rest_method_media_upload = Schemas_1.Rest_method_media_upload
-module Rest_method_request = Schemas_1.Rest_method_request
-module Rest_method_response = Schemas_1.Rest_method_response
-module Rest_method = Schemas_1.Rest_method
-module Rest_resource = Schemas_1.Rest_resource
-module Rest_description = Schemas_1.Rest_description
+module Rest_method_media_upload = Schemas_apis.Rest_method_media_upload
+module Rest_method_request = Schemas_apis.Rest_method_request
+module Rest_method_response = Schemas_apis.Rest_method_response
+module Rest_method = Schemas_apis.Rest_method
+module Rest_resource = Schemas_apis.Rest_resource
+module Rest_description = Schemas_apis.Rest_description

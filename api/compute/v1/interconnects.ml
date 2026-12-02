@@ -21,7 +21,7 @@ let delete ~project ~interconnect ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~interconnect () =
@@ -34,7 +34,7 @@ let get ~project ~interconnect () =
            "/global/interconnects/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id interconnect);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_113.Interconnect.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_interconnects.Interconnect.jsont) ()
 
 let get_diagnostics ~project ~interconnect () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -49,7 +49,7 @@ let get_diagnostics ~project ~interconnect () =
          ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_113.Interconnects_get_diagnostics_response.jsont)
+         Schemas_interconnects.Interconnects_get_diagnostics_response.jsont)
     ()
 
 let get_macsec_config ~project ~interconnect () =
@@ -65,7 +65,7 @@ let get_macsec_config ~project ~interconnect () =
          ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_113.Interconnects_get_macsec_config_response.jsont)
+         Schemas_interconnects.Interconnects_get_macsec_config_response.jsont)
     ()
 
 let insert ~project ?request_id ~body () =
@@ -80,14 +80,15 @@ let insert ~project ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_113.Interconnect.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_interconnects.Interconnect.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
@@ -113,11 +114,12 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_113.Interconnect_list.items with
+              match r.Schemas_interconnects.Interconnect_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_113.Interconnect_list.next_page_token)
-            Schemas_113.Interconnect_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_interconnects.Interconnect_list.next_page_token)
+            Schemas_interconnects.Interconnect_list.jsont))
     ()
 
 let patch ~project ~interconnect ?request_id ~body () =
@@ -133,14 +135,15 @@ let patch ~project ~interconnect ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_113.Interconnect.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_interconnects.Interconnect.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_labels ~project ~resource ~body () =
@@ -156,14 +159,14 @@ let set_labels ~project ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_175.Global_set_labels_request.jsont, body))
+         (Schemas_d35cdfb4.Global_set_labels_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_name ~project ~interconnect ?request_id ~body () =
@@ -182,12 +185,12 @@ let set_name ~project ~interconnect ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_113.Interconnects_set_name_request.jsont, body))
+         (Schemas_interconnects.Interconnects_set_name_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

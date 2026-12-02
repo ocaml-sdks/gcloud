@@ -17,7 +17,8 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_100.Interconnect_attachment_aggregated_list.t Gcloud_runtime.op
+  Schemas_interconnect_attachments.Interconnect_attachment_aggregated_list.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of interconnect attachments.\n\n\
    To prevent failure, Google recommends that you set the \
@@ -110,7 +111,7 @@ val delete :
   interconnect_attachment:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified interconnect attachment.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/interconnectAttachments/{interconnectAttachment}]
@@ -138,7 +139,7 @@ val get :
   region:string ->
   interconnect_attachment:string ->
   unit ->
-  Schemas_100.Interconnect_attachment.t Gcloud_runtime.op
+  Schemas_interconnect_attachments.Interconnect_attachment.t Gcloud_runtime.op
 (** Returns the specified interconnect attachment.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/interconnectAttachments/{interconnectAttachment}]
@@ -158,9 +159,9 @@ val insert :
   region:string ->
   ?request_id:string ->
   ?validate_only:bool ->
-  body:Schemas_100.Interconnect_attachment.t ->
+  body:Schemas_interconnect_attachments.Interconnect_attachment.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates an InterconnectAttachment in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/interconnectAttachments]
@@ -191,8 +192,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_100.Interconnect_attachment_list.t,
-    Schemas_100.Interconnect_attachment.t )
+  ( Schemas_interconnect_attachments.Interconnect_attachment_list.t,
+    Schemas_interconnect_attachments.Interconnect_attachment.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -279,9 +280,9 @@ val patch :
   region:string ->
   interconnect_attachment:string ->
   ?request_id:string ->
-  body:Schemas_100.Interconnect_attachment.t ->
+  body:Schemas_interconnect_attachments.Interconnect_attachment.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified interconnect attachment with the data included in the request. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/interconnectAttachments/{interconnectAttachment}]
@@ -309,9 +310,9 @@ val set_labels :
   region:string ->
   resource:string ->
   ?request_id:string ->
-  body:Schemas_5.Region_set_labels_request.t ->
+  body:Schemas_d9371647.Region_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on an InterconnectAttachment. To learn more about labels, read the Labeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/interconnectAttachments/{resource}/setLabels]

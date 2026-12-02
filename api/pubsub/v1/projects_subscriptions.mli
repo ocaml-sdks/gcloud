@@ -10,7 +10,7 @@
 
 val acknowledge :
   subscription:string ->
-  body:Schemas_4.Acknowledge_request.t ->
+  body:Schemas_projects_subscriptions.Acknowledge_request.t ->
   unit ->
   unit Gcloud_runtime.op
 (** Acknowledges the messages associated with the [ack_ids] in the [AcknowledgeRequest]. The Pub/Sub system can remove the relevant messages from the subscription. Acknowledging a message whose ack deadline has expired may succeed, but such a message may be redelivered later. Acknowledging a message more than once will not result in an error.
@@ -25,9 +25,9 @@ val acknowledge :
 
 val create :
   name:string ->
-  body:Schemas_4.Subscription.t ->
+  body:Schemas_projects_subscriptions.Subscription.t ->
   unit ->
-  Schemas_4.Subscription.t Gcloud_runtime.op
+  Schemas_projects_subscriptions.Subscription.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a subscription to a given topic. See the \
    {{:https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names} \
@@ -67,7 +67,8 @@ val delete : subscription:string -> unit -> unit Gcloud_runtime.op
 val detach :
   subscription:string ->
   unit ->
-  Schemas_4.Detach_subscription_response.t Gcloud_runtime.op
+  Schemas_projects_subscriptions.Detach_subscription_response.t
+  Gcloud_runtime.op
 (** Detaches a subscription from this topic. All messages retained in the subscription are dropped. Subsequent [Pull] and [StreamingPull] requests will return FAILED_PRECONDITION. If the subscription is a push subscription, pushes to the endpoint will stop.
 
 {b Request:} [POST /v1/{subscription}:detach]
@@ -79,7 +80,9 @@ val detach :
 @param subscription Required. The subscription to detach. Format is [projects/{project}/subscriptions/{subscription}]. Pattern: [^projects/[^/]+/subscriptions/[^/]+$]. *)
 
 val get :
-  subscription:string -> unit -> Schemas_4.Subscription.t Gcloud_runtime.op
+  subscription:string ->
+  unit ->
+  Schemas_projects_subscriptions.Subscription.t Gcloud_runtime.op
 (** Gets the configuration details of a subscription.
 
 {b Request:} [GET /v1/{subscription}]
@@ -94,7 +97,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_2.Policy.t Gcloud_runtime.op
+  Schemas_3bb5d264.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 
 {b Request:} [GET /v1/{resource}:getIamPolicy]
@@ -112,8 +115,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_4.List_subscriptions_response.t,
-    Schemas_4.Subscription.t )
+  ( Schemas_projects_subscriptions.List_subscriptions_response.t,
+    Schemas_projects_subscriptions.Subscription.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists matching subscriptions.
@@ -134,7 +137,7 @@ val list :
 
 val modify_ack_deadline :
   subscription:string ->
-  body:Schemas_4.Modify_ack_deadline_request.t ->
+  body:Schemas_projects_subscriptions.Modify_ack_deadline_request.t ->
   unit ->
   unit Gcloud_runtime.op
 (** Modifies the ack deadline for a specific message. This method is useful to indicate that more time is needed to process a message by the subscriber, or to make the message available for redelivery if the processing was interrupted. Note that this does not modify the subscription-level [ackDeadlineSeconds] used for subsequent messages.
@@ -149,7 +152,7 @@ val modify_ack_deadline :
 
 val modify_push_config :
   subscription:string ->
-  body:Schemas_4.Modify_push_config_request.t ->
+  body:Schemas_projects_subscriptions.Modify_push_config_request.t ->
   unit ->
   unit Gcloud_runtime.op
 (** Modifies the [PushConfig] for a specified subscription. This may be used to change a push subscription to a pull one (signified by an empty [PushConfig]) or vice versa, or change the endpoint URL and other attributes of a push subscription. Messages will accumulate for delivery continuously through the call regardless of changes to the [PushConfig].
@@ -164,9 +167,9 @@ val modify_push_config :
 
 val patch :
   name:string ->
-  body:Schemas_4.Update_subscription_request.t ->
+  body:Schemas_projects_subscriptions.Update_subscription_request.t ->
   unit ->
-  Schemas_4.Subscription.t Gcloud_runtime.op
+  Schemas_projects_subscriptions.Subscription.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates an existing subscription by updating the fields specified in the \
    update mask. Note that certain properties of a subscription, such as its \
@@ -186,9 +189,9 @@ val patch :
 
 val pull :
   subscription:string ->
-  body:Schemas_4.Pull_request.t ->
+  body:Schemas_projects_subscriptions.Pull_request.t ->
   unit ->
-  Schemas_4.Pull_response.t Gcloud_runtime.op
+  Schemas_projects_subscriptions.Pull_response.t Gcloud_runtime.op
 (** Pulls messages from the server.
 
 {b Request:} [POST /v1/{subscription}:pull]
@@ -201,9 +204,9 @@ val pull :
 
 val seek :
   subscription:string ->
-  body:Schemas_4.Seek_request.t ->
+  body:Schemas_projects_subscriptions.Seek_request.t ->
   unit ->
-  Schemas_4.Seek_response.t Gcloud_runtime.op
+  Schemas_projects_subscriptions.Seek_response.t Gcloud_runtime.op
 (** Seeks an existing subscription to a point in time or to a given snapshot, whichever is provided in the request. Snapshots are used in {{:https://cloud.google.com/pubsub/docs/replay-overview} Seek} operations, which allow you to manage message acknowledgments in bulk. That is, you can set the acknowledgment state of messages in an existing subscription to the state captured by a snapshot. Note that both the subscription and the snapshot must be on the same topic.
 
 {b Request:} [POST /v1/{subscription}:seek]
@@ -216,9 +219,9 @@ val seek :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_2.Set_iam_policy_request.t ->
+  body:Schemas_3bb5d264.Set_iam_policy_request.t ->
   unit ->
-  Schemas_2.Policy.t Gcloud_runtime.op
+  Schemas_3bb5d264.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy. Can return [NOT_FOUND], [INVALID_ARGUMENT], and [PERMISSION_DENIED] errors.
 
 {b Request:} [POST /v1/{resource}:setIamPolicy]
@@ -231,9 +234,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_2.Test_iam_permissions_request.t ->
+  body:Schemas_3bb5d264.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_2.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_3bb5d264.Test_iam_permissions_response.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns permissions that a caller has on the specified resource. If the \
    resource does not exist, this will return an empty set of permissions, not \

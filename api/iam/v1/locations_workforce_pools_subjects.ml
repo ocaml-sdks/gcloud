@@ -26,7 +26,10 @@ let revoke_sessions ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_28.Revoke_workforce_pool_subject_sessions_request.jsont, body))
+         ( Schemas_locations_workforce_pools_subjects
+           .Revoke_workforce_pool_subject_sessions_request
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -46,7 +49,10 @@ let undelete ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_28.Undelete_workforce_pool_subject_request.jsont, body))
+         ( Schemas_locations_workforce_pools_subjects
+           .Undelete_workforce_pool_subject_request
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

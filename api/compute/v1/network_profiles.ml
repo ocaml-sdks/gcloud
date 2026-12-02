@@ -12,7 +12,8 @@ let get ~project ~network_profile () =
            "/global/networkProfiles/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id network_profile);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_128.Network_profile.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_network_profiles.Network_profile.jsont) ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -37,10 +38,14 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_128.Network_profiles_list_response.items with
+              match
+                r.Schemas_network_profiles.Network_profiles_list_response.items
+              with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_128.Network_profiles_list_response.next_page_token)
-            Schemas_128.Network_profiles_list_response.jsont))
+              r
+                .Schemas_network_profiles.Network_profiles_list_response
+                 .next_page_token)
+            Schemas_network_profiles.Network_profiles_list_response.jsont))
     ()

@@ -14,7 +14,7 @@ let get ~project ~region ~disk_type () =
            "/diskTypes/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id disk_type);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_153.Disk_type.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_6fccaa0e.Disk_type.jsont) ()
 
 let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -41,9 +41,10 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_151.Region_disk_type_list.items with
+              match r.Schemas_region_disk_types.Region_disk_type_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_151.Region_disk_type_list.next_page_token)
-            Schemas_151.Region_disk_type_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_region_disk_types.Region_disk_type_list.next_page_token)
+            Schemas_region_disk_types.Region_disk_type_list.jsont))
     ()

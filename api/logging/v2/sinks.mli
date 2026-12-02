@@ -12,9 +12,9 @@ val create :
   parent:string ->
   ?custom_writer_identity:string ->
   ?unique_writer_identity:bool ->
-  body:Schemas_6.Log_sink.t ->
+  body:Schemas_44d5ff57.Log_sink.t ->
   unit ->
-  Schemas_6.Log_sink.t Gcloud_runtime.op
+  Schemas_44d5ff57.Log_sink.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a sink that exports specified log entries to a destination. The \
    export begins upon ingress, unless the sink's writer_identity is not \
@@ -67,7 +67,8 @@ val delete : sink_name:string -> unit -> unit Gcloud_runtime.op
    example:\"projects/my-project/sinks/my-sink\" Pattern: \
    [^[^/]+/[^/]+/sinks/[^/]+$]."]
 
-val get : sink_name:string -> unit -> Schemas_6.Log_sink.t Gcloud_runtime.op
+val get :
+  sink_name:string -> unit -> Schemas_44d5ff57.Log_sink.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets a sink.\n\n\
    {b Request:} [GET /v2/{sinkName}]\n\n\
@@ -91,7 +92,9 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  (Schemas_6.List_sinks_response.t, Schemas_6.Log_sink.t) Gcloud_runtime.Page.t
+  ( Schemas_44d5ff57.List_sinks_response.t,
+    Schemas_44d5ff57.Log_sink.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Lists sinks.\n\n\
@@ -130,9 +133,9 @@ val update :
   ?custom_writer_identity:string ->
   ?unique_writer_identity:bool ->
   ?update_mask:string ->
-  body:Schemas_6.Log_sink.t ->
+  body:Schemas_44d5ff57.Log_sink.t ->
   unit ->
-  Schemas_6.Log_sink.t Gcloud_runtime.op
+  Schemas_44d5ff57.Log_sink.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates a sink. This method replaces the values of the destination and \
    filter fields of the existing sink with the corresponding values from the \

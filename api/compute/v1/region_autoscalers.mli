@@ -14,7 +14,7 @@ val delete :
   autoscaler:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified autoscaler.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/autoscalers/{autoscaler}]
@@ -42,7 +42,7 @@ val get :
   region:string ->
   autoscaler:string ->
   unit ->
-  Schemas_80.Autoscaler.t Gcloud_runtime.op
+  Schemas_bdb65448.Autoscaler.t Gcloud_runtime.op
 (** Returns the specified autoscaler.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/autoscalers/{autoscaler}]
@@ -61,9 +61,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_80.Autoscaler.t ->
+  body:Schemas_bdb65448.Autoscaler.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates an autoscaler in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/autoscalers]
@@ -92,8 +92,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_146.Region_autoscaler_list.t,
-    Schemas_80.Autoscaler.t )
+  ( Schemas_region_autoscalers.Region_autoscaler_list.t,
+    Schemas_bdb65448.Autoscaler.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -179,9 +179,9 @@ val patch :
   region:string ->
   ?autoscaler:string ->
   ?request_id:string ->
-  body:Schemas_80.Autoscaler.t ->
+  body:Schemas_bdb65448.Autoscaler.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an autoscaler in the specified project using the data included in the request. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/autoscalers]
@@ -208,9 +208,9 @@ val test_iam_permissions :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/autoscalers/{resource}/testIamPermissions]
@@ -230,9 +230,9 @@ val update :
   region:string ->
   ?autoscaler:string ->
   ?request_id:string ->
-  body:Schemas_80.Autoscaler.t ->
+  body:Schemas_bdb65448.Autoscaler.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an autoscaler in the specified project using the data included in the request.
 
 {b Request:} [PUT /compute/v1/projects/{project}/regions/{region}/autoscalers]

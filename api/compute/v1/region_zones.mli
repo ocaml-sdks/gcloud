@@ -16,7 +16,7 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_184.Zone_list.t, Schemas_184.Zone.t) Gcloud_runtime.Page.t
+  (Schemas_10dcb349.Zone_list.t, Schemas_10dcb349.Zone.t) Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of Zone resources under the specific region available to \

@@ -14,8 +14,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_20.List_recent_queries_response.t,
-    Schemas_20.Recent_query.t )
+  ( Schemas_7277e4fc.List_recent_queries_response.t,
+    Schemas_7277e4fc.Recent_query.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

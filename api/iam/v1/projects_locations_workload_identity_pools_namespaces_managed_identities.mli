@@ -10,7 +10,7 @@
 
 val add_attestation_rule :
   resource:string ->
-  body:Schemas_14.Add_attestation_rule_request.t ->
+  body:Schemas_f7b23e0d.Add_attestation_rule_request.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Add an AttestationRule on a WorkloadIdentityPoolManagedIdentity. The total attestation rules after addition must not exceed 50.
@@ -28,7 +28,10 @@ val add_attestation_rule :
 val create :
   parent:string ->
   ?workload_identity_pool_managed_identity_id:string ->
-  body:Schemas_17.Workload_identity_pool_managed_identity.t ->
+  body:
+    Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
+    .Workload_identity_pool_managed_identity
+    .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
@@ -68,7 +71,10 @@ val delete :
 val get :
   name:string ->
   unit ->
-  Schemas_17.Workload_identity_pool_managed_identity.t Gcloud_runtime.op
+  Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
+  .Workload_identity_pool_managed_identity
+  .t
+  Gcloud_runtime.op
 (** Gets an individual WorkloadIdentityPoolManagedIdentity.
 
 {b Request:} [GET /v1/{name}]
@@ -85,8 +91,12 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  ( Schemas_17.List_workload_identity_pool_managed_identities_response.t,
-    Schemas_17.Workload_identity_pool_managed_identity.t )
+  ( Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
+    .List_workload_identity_pool_managed_identities_response
+    .t,
+    Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
+    .Workload_identity_pool_managed_identity
+    .t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all non-deleted WorkloadIdentityPoolManagedIdentitys in a namespace. If [show_deleted] is set to [true], then deleted managed identities are also listed.
@@ -113,8 +123,8 @@ val list_attestation_rules :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_14.List_attestation_rules_response.t,
-    Schemas_14.Attestation_rule.t )
+  ( Schemas_f7b23e0d.List_attestation_rules_response.t,
+    Schemas_f7b23e0d.Attestation_rule.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** List all AttestationRule on a WorkloadIdentityPoolManagedIdentity.
@@ -138,7 +148,10 @@ val list_attestation_rules :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_17.Workload_identity_pool_managed_identity.t ->
+  body:
+    Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
+    .Workload_identity_pool_managed_identity
+    .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an existing WorkloadIdentityPoolManagedIdentity in a WorkloadIdentityPoolNamespace.
@@ -157,7 +170,7 @@ val patch :
 
 val remove_attestation_rule :
   resource:string ->
-  body:Schemas_14.Remove_attestation_rule_request.t ->
+  body:Schemas_f7b23e0d.Remove_attestation_rule_request.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Remove an AttestationRule on a WorkloadIdentityPoolManagedIdentity.
@@ -174,7 +187,7 @@ val remove_attestation_rule :
 
 val set_attestation_rules :
   resource:string ->
-  body:Schemas_14.Set_attestation_rules_request.t ->
+  body:Schemas_f7b23e0d.Set_attestation_rules_request.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Set all AttestationRule on a WorkloadIdentityPoolManagedIdentity. A maximum of 50 AttestationRules can be set.
@@ -191,7 +204,10 @@ val set_attestation_rules :
 
 val undelete :
   name:string ->
-  body:Schemas_17.Undelete_workload_identity_pool_managed_identity_request.t ->
+  body:
+    Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
+    .Undelete_workload_identity_pool_managed_identity_request
+    .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Undeletes a WorkloadIdentityPoolManagedIdentity, as long as it was deleted fewer than 30 days ago.

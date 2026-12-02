@@ -22,7 +22,7 @@ let disable ~bucket ~rapid_cache_id () =
                ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
                ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
                ~cancel_body:false ())
-            Schemas_7.Rapid_cache.jsont))
+            Schemas_rapid_caches.Rapid_cache.jsont))
     ()
 
 let get ~bucket ~rapid_cache_id () =
@@ -35,7 +35,7 @@ let get ~bucket ~rapid_cache_id () =
            "/rapidCaches/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id rapid_cache_id);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_7.Rapid_cache.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_rapid_caches.Rapid_cache.jsont) ()
 
 let insert ~bucket ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
@@ -46,7 +46,8 @@ let insert ~bucket ~body () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
            "/rapidCaches";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_7.Rapid_cache.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_rapid_caches.Rapid_cache.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -56,7 +57,7 @@ let insert ~bucket ~body () =
                ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
                ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
                ~cancel_body:false ())
-            Schemas_7.Rapid_cache.jsont))
+            Schemas_rapid_caches.Rapid_cache.jsont))
     ()
 
 let list ~bucket ?page_size ?page_token () =
@@ -79,11 +80,12 @@ let list ~bucket ?page_size ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_7.Rapid_caches_schema.items with
+              match r.Schemas_rapid_caches.Rapid_caches_schema.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_7.Rapid_caches_schema.next_page_token)
-            Schemas_7.Rapid_caches_schema.jsont))
+            ~next:(fun r ->
+              r.Schemas_rapid_caches.Rapid_caches_schema.next_page_token)
+            Schemas_rapid_caches.Rapid_caches_schema.jsont))
     ()
 
 let update ~bucket ~rapid_cache_id ~body () =
@@ -96,7 +98,8 @@ let update ~bucket ~rapid_cache_id ~body () =
            "/rapidCaches/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id rapid_cache_id);
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_7.Rapid_cache.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_rapid_caches.Rapid_cache.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -106,5 +109,5 @@ let update ~bucket ~rapid_cache_id ~body () =
                ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
                ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
                ~cancel_body:false ())
-            Schemas_7.Rapid_cache.jsont))
+            Schemas_rapid_caches.Rapid_cache.jsont))
     ()

@@ -13,7 +13,7 @@ val delete :
   machine_image:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified machine image. Deleting a machine image is permanent and cannot be undone.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/machineImages/{machineImage}]
@@ -38,7 +38,7 @@ val get :
   project:string ->
   machine_image:string ->
   unit ->
-  Schemas_116.Machine_image.t Gcloud_runtime.op
+  Schemas_machine_images.Machine_image.t Gcloud_runtime.op
 (** Returns the specified machine image.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/machineImages/{machineImage}]
@@ -56,7 +56,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/machineImages/{resource}/getIamPolicy]
@@ -75,9 +75,9 @@ val insert :
   project:string ->
   ?request_id:string ->
   ?source_instance:string ->
-  body:Schemas_116.Machine_image.t ->
+  body:Schemas_machine_images.Machine_image.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a machine image in the specified project using the data that is included in the request. If you are creating a new machine image to update an existing instance, your new machine image should use the same network or, if applicable, the same subnetwork as the original instance.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/machineImages]
@@ -105,8 +105,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_116.Machine_image_list.t,
-    Schemas_116.Machine_image.t )
+  ( Schemas_machine_images.Machine_image_list.t,
+    Schemas_machine_images.Machine_image.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -188,9 +188,9 @@ val list :
 val set_iam_policy :
   project:string ->
   resource:string ->
-  body:Schemas_106.Global_set_policy_request.t ->
+  body:Schemas_b58fae60.Global_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/machineImages/{resource}/setIamPolicy]
@@ -206,9 +206,9 @@ val set_iam_policy :
 val set_labels :
   project:string ->
   resource:string ->
-  body:Schemas_175.Global_set_labels_request.t ->
+  body:Schemas_d35cdfb4.Global_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on a machine image. To learn more about labels, read theLabeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/machineImages/{resource}/setLabels]
@@ -226,9 +226,9 @@ val set_labels :
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/machineImages/{resource}/testIamPermissions]

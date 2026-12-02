@@ -11,7 +11,10 @@
 val get :
   name:string ->
   unit ->
-  Schemas_16.Effective_tag_binding_collection.t Gcloud_runtime.op
+  Schemas_locations_effective_tag_binding_collections
+  .Effective_tag_binding_collection
+  .t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Returns effective tag bindings on a GCP resource.\n\n\
    {b Request:} [GET /v3/{name}]\n\n\

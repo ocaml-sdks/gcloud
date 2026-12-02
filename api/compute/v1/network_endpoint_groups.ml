@@ -27,7 +27,8 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
          ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_126.Network_endpoint_group_aggregated_list.jsont)
+         Schemas_network_endpoint_groups.Network_endpoint_group_aggregated_list
+         .jsont)
     ()
 
 let attach_network_endpoints ~project ~zone ~network_endpoint_group ?request_id
@@ -49,7 +50,9 @@ let attach_network_endpoints ~project ~zone ~network_endpoint_group ?request_id
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_126.Network_endpoint_groups_attach_endpoints_request.jsont,
+         ( Schemas_network_endpoint_groups
+           .Network_endpoint_groups_attach_endpoints_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json
@@ -57,7 +60,7 @@ let attach_network_endpoints ~project ~zone ~network_endpoint_group ?request_id
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete ~project ~zone ~network_endpoint_group ?request_id () =
@@ -81,7 +84,7 @@ let delete ~project ~zone ~network_endpoint_group ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let detach_network_endpoints ~project ~zone ~network_endpoint_group ?request_id
@@ -103,7 +106,9 @@ let detach_network_endpoints ~project ~zone ~network_endpoint_group ?request_id
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_126.Network_endpoint_groups_detach_endpoints_request.jsont,
+         ( Schemas_network_endpoint_groups
+           .Network_endpoint_groups_detach_endpoints_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json
@@ -111,7 +116,7 @@ let detach_network_endpoints ~project ~zone ~network_endpoint_group ?request_id
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~zone ~network_endpoint_group () =
@@ -126,7 +131,8 @@ let get ~project ~zone ~network_endpoint_group () =
            "/networkEndpointGroups/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id network_endpoint_group);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_56.Network_endpoint_group.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_6415302b.Network_endpoint_group.jsont) ()
 
 let insert ~project ~zone ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -143,14 +149,15 @@ let insert ~project ~zone ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_56.Network_endpoint_group.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_6415302b.Network_endpoint_group.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
@@ -178,12 +185,12 @@ let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_56.Network_endpoint_group_list.items with
+              match r.Schemas_6415302b.Network_endpoint_group_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_56.Network_endpoint_group_list.next_page_token)
-            Schemas_56.Network_endpoint_group_list.jsont))
+              r.Schemas_6415302b.Network_endpoint_group_list.next_page_token)
+            Schemas_6415302b.Network_endpoint_group_list.jsont))
     ()
 
 let list_network_endpoints ~project ~zone ~network_endpoint_group ?filter
@@ -211,7 +218,10 @@ let list_network_endpoints ~project ~zone ~network_endpoint_group ?filter
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_126.Network_endpoint_groups_list_endpoints_request.jsont, body))
+         ( Schemas_network_endpoint_groups
+           .Network_endpoint_groups_list_endpoints_request
+           .jsont,
+           body ))
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -219,16 +229,18 @@ let list_network_endpoints ~project ~zone ~network_endpoint_group ?filter
             ~items:(fun r ->
               match
                 r
-                  .Schemas_56.Network_endpoint_groups_list_network_endpoints
+                  .Schemas_6415302b
+                   .Network_endpoint_groups_list_network_endpoints
                    .items
               with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
               r
-                .Schemas_56.Network_endpoint_groups_list_network_endpoints
+                .Schemas_6415302b.Network_endpoint_groups_list_network_endpoints
                  .next_page_token)
-            Schemas_56.Network_endpoint_groups_list_network_endpoints.jsont))
+            Schemas_6415302b.Network_endpoint_groups_list_network_endpoints
+            .jsont))
     ()
 
 let test_iam_permissions ~project ~zone ~resource ~body () =
@@ -245,5 +257,7 @@ let test_iam_permissions ~project ~zone ~resource ~body () =
            "/testIamPermissions";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_8.Test_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Test_permissions_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()

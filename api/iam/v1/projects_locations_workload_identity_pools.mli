@@ -10,7 +10,7 @@
 
 val add_attestation_rule :
   resource:string ->
-  body:Schemas_14.Add_attestation_rule_request.t ->
+  body:Schemas_f7b23e0d.Add_attestation_rule_request.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Add an AttestationRule on a WorkloadIdentityPoolManagedIdentity. The total attestation rules after addition must not exceed 50.
@@ -28,9 +28,11 @@ val add_attestation_rule :
 val create :
   parent:string ->
   ?workload_identity_pool_id:string ->
-  body:Schemas_13.Workload_identity_pool.t ->
+  body:
+    Schemas_projects_locations_workload_identity_pools.Workload_identity_pool.t ->
   unit ->
-  Schemas_13.Workload_identity_pool.t Gcloud_runtime.Operation.t
+  Schemas_projects_locations_workload_identity_pools.Workload_identity_pool.t
+  Gcloud_runtime.Operation.t
   Gcloud_runtime.op
 (** Creates a new WorkloadIdentityPool. You cannot reuse the name of a deleted pool until 30 days after deletion.
 
@@ -49,7 +51,8 @@ val create :
 val delete :
   name:string ->
   unit ->
-  Schemas_13.Workload_identity_pool.t Gcloud_runtime.Operation.t
+  Schemas_projects_locations_workload_identity_pools.Workload_identity_pool.t
+  Gcloud_runtime.Operation.t
   Gcloud_runtime.op
 (** Deletes a WorkloadIdentityPool. You cannot use a deleted pool to exchange external credentials for Google Cloud credentials. However, deletion does not revoke credentials that have already been issued. Credentials issued for a deleted pool do not grant access to resources. If the pool is undeleted, and the credentials are not expired, they grant access again. You can undelete a pool for 30 days. After 30 days, deletion is permanent. You cannot update deleted pools. However, you can view and list them.
 
@@ -64,7 +67,10 @@ val delete :
 @param name Required. The name of the pool to delete. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$]. *)
 
 val get :
-  name:string -> unit -> Schemas_13.Workload_identity_pool.t Gcloud_runtime.op
+  name:string ->
+  unit ->
+  Schemas_projects_locations_workload_identity_pools.Workload_identity_pool.t
+  Gcloud_runtime.op
 (** Gets an individual WorkloadIdentityPool.
 
 {b Request:} [GET /v1/{name}]
@@ -77,9 +83,9 @@ val get :
 
 val get_iam_policy :
   resource:string ->
-  body:Schemas_5.Get_iam_policy_request.t ->
+  body:Schemas_5474efd8.Get_iam_policy_request.t ->
   unit ->
-  Schemas_6.Policy.t Gcloud_runtime.op
+  Schemas_cd13015b.Policy.t Gcloud_runtime.op
 (** Gets the IAM policy of a WorkloadIdentityPool.
 
 {b Request:} [POST /v1/{resource}:getIamPolicy]
@@ -96,8 +102,11 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  ( Schemas_13.List_workload_identity_pools_response.t,
-    Schemas_13.Workload_identity_pool.t )
+  ( Schemas_projects_locations_workload_identity_pools
+    .List_workload_identity_pools_response
+    .t,
+    Schemas_projects_locations_workload_identity_pools.Workload_identity_pool.t
+  )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all non-deleted WorkloadIdentityPools in a project. If [show_deleted] is set to [true], then deleted pools are also listed.
@@ -124,8 +133,8 @@ val list_attestation_rules :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_14.List_attestation_rules_response.t,
-    Schemas_14.Attestation_rule.t )
+  ( Schemas_f7b23e0d.List_attestation_rules_response.t,
+    Schemas_f7b23e0d.Attestation_rule.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** List all AttestationRule on a WorkloadIdentityPoolManagedIdentity.
@@ -149,9 +158,11 @@ val list_attestation_rules :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_13.Workload_identity_pool.t ->
+  body:
+    Schemas_projects_locations_workload_identity_pools.Workload_identity_pool.t ->
   unit ->
-  Schemas_13.Workload_identity_pool.t Gcloud_runtime.Operation.t
+  Schemas_projects_locations_workload_identity_pools.Workload_identity_pool.t
+  Gcloud_runtime.Operation.t
   Gcloud_runtime.op
 (** Updates an existing WorkloadIdentityPool.
 
@@ -169,7 +180,7 @@ val patch :
 
 val remove_attestation_rule :
   resource:string ->
-  body:Schemas_14.Remove_attestation_rule_request.t ->
+  body:Schemas_f7b23e0d.Remove_attestation_rule_request.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Remove an AttestationRule on a WorkloadIdentityPoolManagedIdentity.
@@ -186,7 +197,7 @@ val remove_attestation_rule :
 
 val set_attestation_rules :
   resource:string ->
-  body:Schemas_14.Set_attestation_rules_request.t ->
+  body:Schemas_f7b23e0d.Set_attestation_rules_request.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Set all AttestationRule on a WorkloadIdentityPoolManagedIdentity. A maximum of 50 AttestationRules can be set.
@@ -203,9 +214,9 @@ val set_attestation_rules :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_6.Set_iam_policy_request.t ->
+  body:Schemas_cd13015b.Set_iam_policy_request.t ->
   unit ->
-  Schemas_6.Policy.t Gcloud_runtime.op
+  Schemas_cd13015b.Policy.t Gcloud_runtime.op
 (** Sets the IAM policies on a WorkloadIdentityPool
 
 {b Request:} [POST /v1/{resource}:setIamPolicy]
@@ -218,9 +229,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_6.Test_iam_permissions_request.t ->
+  body:Schemas_cd13015b.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_6.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_cd13015b.Test_iam_permissions_response.t Gcloud_runtime.op
 (** Returns the caller's permissions on a WorkloadIdentityPool
 
 {b Request:} [POST /v1/{resource}:testIamPermissions]
@@ -233,9 +244,13 @@ val test_iam_permissions :
 
 val undelete :
   name:string ->
-  body:Schemas_13.Undelete_workload_identity_pool_request.t ->
+  body:
+    Schemas_projects_locations_workload_identity_pools
+    .Undelete_workload_identity_pool_request
+    .t ->
   unit ->
-  Schemas_13.Workload_identity_pool.t Gcloud_runtime.Operation.t
+  Schemas_projects_locations_workload_identity_pools.Workload_identity_pool.t
+  Gcloud_runtime.Operation.t
   Gcloud_runtime.op
 (** Undeletes a WorkloadIdentityPool, as long as it was deleted fewer than 30 days ago.
 

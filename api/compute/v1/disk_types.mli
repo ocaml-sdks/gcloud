@@ -17,7 +17,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_152.Disk_type_aggregated_list.t Gcloud_runtime.op
+  Schemas_disk_types.Disk_type_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of disk types.\n\n\
    To prevent failure, it is recommended that you set the \
@@ -108,7 +108,7 @@ val get :
   zone:string ->
   disk_type:string ->
   unit ->
-  Schemas_153.Disk_type.t Gcloud_runtime.op
+  Schemas_6fccaa0e.Disk_type.t Gcloud_runtime.op
 (** Returns the specified disk type.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/diskTypes/{diskType}]
@@ -131,7 +131,9 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_152.Disk_type_list.t, Schemas_153.Disk_type.t) Gcloud_runtime.Page.t
+  ( Schemas_disk_types.Disk_type_list.t,
+    Schemas_6fccaa0e.Disk_type.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of disk types available to the specified project.\n\n\

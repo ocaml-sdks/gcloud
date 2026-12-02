@@ -8,15 +8,19 @@ let query_testable_permissions ~body () =
       (Stdlib.String.concat "" [ "/v1/permissions:queryTestablePermissions" ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_9.Query_testable_permissions_request.jsont, body))
+         (Schemas_permissions.Query_testable_permissions_request.jsont, body))
     ~paging:Gcloud_runtime.Page.body
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              r.Schemas_9.Query_testable_permissions_response.permissions)
+              r
+                .Schemas_permissions.Query_testable_permissions_response
+                 .permissions)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_9.Query_testable_permissions_response.next_page_token)
-            Schemas_9.Query_testable_permissions_response.jsont))
+                r
+                  .Schemas_permissions.Query_testable_permissions_response
+                   .next_page_token)
+            Schemas_permissions.Query_testable_permissions_response.jsont))
     ()

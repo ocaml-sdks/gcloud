@@ -9,9 +9,9 @@
     Each function describes a request; run it with a transport. *)
 
 val copy :
-  body:Schemas_7.Copy_log_entries_request.t ->
+  body:Schemas_entries.Copy_log_entries_request.t ->
   unit ->
-  Schemas_7.Copy_log_entries_response.t Gcloud_runtime.Operation.t
+  Schemas_entries.Copy_log_entries_response.t Gcloud_runtime.Operation.t
   Gcloud_runtime.op
 (** Copies a set of log entries from a log bucket to a Cloud Storage bucket.
 
@@ -24,10 +24,10 @@ val copy :
 {b Long-running operation:} its result is a {!Gcloud_logging_v2.Copy_log_entries_response.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait]. *)
 
 val list :
-  body:Schemas_7.List_log_entries_request.t ->
+  body:Schemas_entries.List_log_entries_request.t ->
   unit ->
-  ( Schemas_7.List_log_entries_response.t,
-    Schemas_7.Log_entry.t )
+  ( Schemas_entries.List_log_entries_response.t,
+    Schemas_entries.Log_entry.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists log entries. Use this method to retrieve log entries that originated from a project/folder/organization/billing account. For ways to export log entries, see Routing overview (https://docs.cloud.google.com/logging/docs/routing/overview).
@@ -41,9 +41,9 @@ val list :
 {b Pages:} the items are in [entries]; the next page is the [nextPageToken] as [pageToken] (a member of the request body): see [Gcloud_lwt.all]. *)
 
 val tail :
-  body:Schemas_7.Tail_log_entries_request.t ->
+  body:Schemas_entries.Tail_log_entries_request.t ->
   unit ->
-  Schemas_7.Tail_log_entries_response.t Gcloud_runtime.op
+  Schemas_entries.Tail_log_entries_response.t Gcloud_runtime.op
 (** Streaming read of log entries as they are received. Until the stream is terminated, it will continue reading logs.
 
 {b Request:} [POST /v2/entries:tail]
@@ -53,9 +53,9 @@ val tail :
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read]. *)
 
 val write :
-  body:Schemas_7.Write_log_entries_request.t ->
+  body:Schemas_entries.Write_log_entries_request.t ->
   unit ->
-  Schemas_7.Write_log_entries_response.t Gcloud_runtime.op
+  Schemas_entries.Write_log_entries_response.t Gcloud_runtime.op
 (** Writes log entries to Logging. This API method is the only way to send log entries to Logging. This method is used, directly or indirectly, by the Logging agent (fluentd) and all logging libraries configured to use Logging. A single request may contain log entries for a maximum of 1000 different resource names (projects, organizations, billing accounts or folders), where the resource name for a log entry is determined from its logName field.
 
 {b Request:} [POST /v2/entries:write]

@@ -21,7 +21,9 @@ let abandon_instances ~project ~zone ~instance_group_manager ?request_id ~body
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_81.Instance_group_managers_abandon_instances_request.jsont,
+         ( Schemas_instance_group_managers
+           .Instance_group_managers_abandon_instances_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json
@@ -29,7 +31,7 @@ let abandon_instances ~project ~zone ~instance_group_manager ?request_id ~body
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
@@ -57,7 +59,8 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
          ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_81.Instance_group_manager_aggregated_list.jsont)
+         Schemas_instance_group_managers.Instance_group_manager_aggregated_list
+         .jsont)
     ()
 
 let apply_updates_to_instances ~project ~zone ~instance_group_manager ~body () =
@@ -75,14 +78,17 @@ let apply_updates_to_instances ~project ~zone ~instance_group_manager ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_81.Instance_group_managers_apply_updates_request.jsont, body))
+         ( Schemas_instance_group_managers
+           .Instance_group_managers_apply_updates_request
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let create_instances ~project ~zone ~instance_group_manager ?request_id ~body ()
@@ -104,7 +110,9 @@ let create_instances ~project ~zone ~instance_group_manager ?request_id ~body ()
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_81.Instance_group_managers_create_instances_request.jsont,
+         ( Schemas_instance_group_managers
+           .Instance_group_managers_create_instances_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json
@@ -112,7 +120,7 @@ let create_instances ~project ~zone ~instance_group_manager ?request_id ~body ()
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete ~project ~zone ~instance_group_manager ?no_graceful_shutdown
@@ -141,7 +149,7 @@ let delete ~project ~zone ~instance_group_manager ?no_graceful_shutdown
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete_instances ~project ~zone ~instance_group_manager
@@ -167,7 +175,9 @@ let delete_instances ~project ~zone ~instance_group_manager
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_81.Instance_group_managers_delete_instances_request.jsont,
+         ( Schemas_instance_group_managers
+           .Instance_group_managers_delete_instances_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json
@@ -175,7 +185,7 @@ let delete_instances ~project ~zone ~instance_group_manager
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete_per_instance_configs ~project ~zone ~instance_group_manager ~body ()
@@ -194,7 +204,8 @@ let delete_per_instance_configs ~project ~zone ~instance_group_manager ~body ()
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_81.Instance_group_managers_delete_per_instance_configs_req
+         ( Schemas_instance_group_managers
+           .Instance_group_managers_delete_per_instance_configs_req
            .jsont,
            body ))
     ~response:
@@ -203,7 +214,7 @@ let delete_per_instance_configs ~project ~zone ~instance_group_manager ~body ()
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~zone ~instance_group_manager () =
@@ -218,7 +229,8 @@ let get ~project ~zone ~instance_group_manager () =
            "/instanceGroupManagers/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id instance_group_manager);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_84.Instance_group_manager.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_e525e9be.Instance_group_manager.jsont) ()
 
 let insert ~project ~zone ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -235,14 +247,15 @@ let insert ~project ~zone ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_84.Instance_group_manager.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_e525e9be.Instance_group_manager.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
@@ -270,12 +283,18 @@ let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_81.Instance_group_manager_list.items with
+              match
+                r
+                  .Schemas_instance_group_managers.Instance_group_manager_list
+                   .items
+              with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_81.Instance_group_manager_list.next_page_token)
-            Schemas_81.Instance_group_manager_list.jsont))
+              r
+                .Schemas_instance_group_managers.Instance_group_manager_list
+                 .next_page_token)
+            Schemas_instance_group_managers.Instance_group_manager_list.jsont))
     ()
 
 let list_errors ~project ~zone ~instance_group_manager ?filter ?max_results
@@ -307,15 +326,21 @@ let list_errors ~project ~zone ~instance_group_manager ?filter ?max_results
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
               match
-                r.Schemas_81.Instance_group_managers_list_errors_response.items
+                r
+                  .Schemas_instance_group_managers
+                   .Instance_group_managers_list_errors_response
+                   .items
               with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
               r
-                .Schemas_81.Instance_group_managers_list_errors_response
+                .Schemas_instance_group_managers
+                 .Instance_group_managers_list_errors_response
                  .next_page_token)
-            Schemas_81.Instance_group_managers_list_errors_response.jsont))
+            Schemas_instance_group_managers
+            .Instance_group_managers_list_errors_response
+            .jsont))
     ()
 
 let list_managed_instances ~project ~zone ~instance_group_manager ?filter
@@ -348,7 +373,7 @@ let list_managed_instances ~project ~zone ~instance_group_manager ?filter
             ~items:(fun r ->
               match
                 r
-                  .Schemas_81
+                  .Schemas_instance_group_managers
                    .Instance_group_managers_list_managed_instances_response
                    .managed_instances
               with
@@ -356,10 +381,11 @@ let list_managed_instances ~project ~zone ~instance_group_manager ?filter
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
               r
-                .Schemas_81
+                .Schemas_instance_group_managers
                  .Instance_group_managers_list_managed_instances_response
                  .next_page_token)
-            Schemas_81.Instance_group_managers_list_managed_instances_response
+            Schemas_instance_group_managers
+            .Instance_group_managers_list_managed_instances_response
             .jsont))
     ()
 
@@ -393,7 +419,7 @@ let list_per_instance_configs ~project ~zone ~instance_group_manager ?filter
             ~items:(fun r ->
               match
                 r
-                  .Schemas_81
+                  .Schemas_instance_group_managers
                    .Instance_group_managers_list_per_instance_configs_resp
                    .items
               with
@@ -401,10 +427,11 @@ let list_per_instance_configs ~project ~zone ~instance_group_manager ?filter
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
               r
-                .Schemas_81
+                .Schemas_instance_group_managers
                  .Instance_group_managers_list_per_instance_configs_resp
                  .next_page_token)
-            Schemas_81.Instance_group_managers_list_per_instance_configs_resp
+            Schemas_instance_group_managers
+            .Instance_group_managers_list_per_instance_configs_resp
             .jsont))
     ()
 
@@ -424,14 +451,15 @@ let patch ~project ~zone ~instance_group_manager ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_84.Instance_group_manager.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_e525e9be.Instance_group_manager.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let patch_per_instance_configs ~project ~zone ~instance_group_manager
@@ -453,7 +481,8 @@ let patch_per_instance_configs ~project ~zone ~instance_group_manager
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_81.Instance_group_managers_patch_per_instance_configs_req
+         ( Schemas_instance_group_managers
+           .Instance_group_managers_patch_per_instance_configs_req
            .jsont,
            body ))
     ~response:
@@ -462,7 +491,7 @@ let patch_per_instance_configs ~project ~zone ~instance_group_manager
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let recreate_instances ~project ~zone ~instance_group_manager
@@ -488,7 +517,9 @@ let recreate_instances ~project ~zone ~instance_group_manager
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_81.Instance_group_managers_recreate_instances_request.jsont,
+         ( Schemas_instance_group_managers
+           .Instance_group_managers_recreate_instances_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json
@@ -496,7 +527,7 @@ let recreate_instances ~project ~zone ~instance_group_manager
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let resize ~project ~zone ~instance_group_manager ~size ?request_id () =
@@ -524,7 +555,7 @@ let resize ~project ~zone ~instance_group_manager ~size ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let resume_instances ~project ~zone ~instance_group_manager ?request_id ~body ()
@@ -546,7 +577,9 @@ let resume_instances ~project ~zone ~instance_group_manager ?request_id ~body ()
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_81.Instance_group_managers_resume_instances_request.jsont,
+         ( Schemas_instance_group_managers
+           .Instance_group_managers_resume_instances_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json
@@ -554,7 +587,7 @@ let resume_instances ~project ~zone ~instance_group_manager ?request_id ~body ()
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_instance_template ~project ~zone ~instance_group_manager ?request_id
@@ -576,7 +609,9 @@ let set_instance_template ~project ~zone ~instance_group_manager ?request_id
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_81.Instance_group_managers_set_instance_template_request.jsont,
+         ( Schemas_instance_group_managers
+           .Instance_group_managers_set_instance_template_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json
@@ -584,7 +619,7 @@ let set_instance_template ~project ~zone ~instance_group_manager ?request_id
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_target_pools ~project ~zone ~instance_group_manager ?request_id ~body ()
@@ -606,7 +641,9 @@ let set_target_pools ~project ~zone ~instance_group_manager ?request_id ~body ()
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_81.Instance_group_managers_set_target_pools_request.jsont,
+         ( Schemas_instance_group_managers
+           .Instance_group_managers_set_target_pools_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json
@@ -614,7 +651,7 @@ let set_target_pools ~project ~zone ~instance_group_manager ?request_id ~body ()
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let start_instances ~project ~zone ~instance_group_manager ?request_id ~body ()
@@ -636,14 +673,17 @@ let start_instances ~project ~zone ~instance_group_manager ?request_id ~body ()
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_81.Instance_group_managers_start_instances_request.jsont, body))
+         ( Schemas_instance_group_managers
+           .Instance_group_managers_start_instances_request
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let stop_instances ~project ~zone ~instance_group_manager ?no_graceful_shutdown
@@ -669,14 +709,17 @@ let stop_instances ~project ~zone ~instance_group_manager ?no_graceful_shutdown
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_81.Instance_group_managers_stop_instances_request.jsont, body))
+         ( Schemas_instance_group_managers
+           .Instance_group_managers_stop_instances_request
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let suspend_instances ~project ~zone ~instance_group_manager ?request_id ~body
@@ -698,7 +741,9 @@ let suspend_instances ~project ~zone ~instance_group_manager ?request_id ~body
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_81.Instance_group_managers_suspend_instances_request.jsont,
+         ( Schemas_instance_group_managers
+           .Instance_group_managers_suspend_instances_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json
@@ -706,7 +751,7 @@ let suspend_instances ~project ~zone ~instance_group_manager ?request_id ~body
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let update_per_instance_configs ~project ~zone ~instance_group_manager
@@ -728,7 +773,8 @@ let update_per_instance_configs ~project ~zone ~instance_group_manager
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_81.Instance_group_managers_update_per_instance_configs_req
+         ( Schemas_instance_group_managers
+           .Instance_group_managers_update_per_instance_configs_req
            .jsont,
            body ))
     ~response:
@@ -737,5 +783,5 @@ let update_per_instance_configs ~project ~zone ~instance_group_manager
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

@@ -41,7 +41,7 @@ val get :
   ?generation:int64 ->
   ?user_project:string ->
   unit ->
-  Schemas_9.Object_access_control.t Gcloud_runtime.op
+  Schemas_84ff86a7.Object_access_control.t Gcloud_runtime.op
 (** Returns the ACL entry for the specified entity on the specified object.
 
 {b Request:} [GET /storage/v1/b/{bucket}/o/{object}/acl/{entity}]
@@ -65,9 +65,9 @@ val insert :
   object_:string ->
   ?generation:int64 ->
   ?user_project:string ->
-  body:Schemas_9.Object_access_control.t ->
+  body:Schemas_84ff86a7.Object_access_control.t ->
   unit ->
-  Schemas_9.Object_access_control.t Gcloud_runtime.op
+  Schemas_84ff86a7.Object_access_control.t Gcloud_runtime.op
 (** Creates a new ACL entry on the specified object.
 
 {b Request:} [POST /storage/v1/b/{bucket}/o/{object}/acl]
@@ -90,7 +90,7 @@ val list :
   ?generation:int64 ->
   ?user_project:string ->
   unit ->
-  Schemas_11.Object_access_controls_schema.t Gcloud_runtime.op
+  Schemas_a4a2ee7d.Object_access_controls_schema.t Gcloud_runtime.op
 (** Retrieves ACL entries on the specified object.
 
 {b Request:} [GET /storage/v1/b/{bucket}/o/{object}/acl]
@@ -113,9 +113,9 @@ val patch :
   entity:string ->
   ?generation:int64 ->
   ?user_project:string ->
-  body:Schemas_9.Object_access_control.t ->
+  body:Schemas_84ff86a7.Object_access_control.t ->
   unit ->
-  Schemas_9.Object_access_control.t Gcloud_runtime.op
+  Schemas_84ff86a7.Object_access_control.t Gcloud_runtime.op
 (** Patches an ACL entry on the specified object.
 
 {b Request:} [PATCH /storage/v1/b/{bucket}/o/{object}/acl/{entity}]
@@ -140,9 +140,9 @@ val update :
   entity:string ->
   ?generation:int64 ->
   ?user_project:string ->
-  body:Schemas_9.Object_access_control.t ->
+  body:Schemas_84ff86a7.Object_access_control.t ->
   unit ->
-  Schemas_9.Object_access_control.t Gcloud_runtime.op
+  Schemas_84ff86a7.Object_access_control.t Gcloud_runtime.op
 (** Updates an ACL entry on the specified object.
 
 {b Request:} [PUT /storage/v1/b/{bucket}/o/{object}/acl/{entity}]

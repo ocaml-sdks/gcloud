@@ -81,7 +81,7 @@ let cancel ~project_id ~job_id ?location () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "location" Stdlib.Fun.id location ])
-    ~response:(Gcloud_runtime.Json Schemas_8.Job_cancel_response.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_jobs_2.Job_cancel_response.jsont) ()
 
 let delete ~project_id ~job_id ?location () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://bigquery.googleapis.com/"
@@ -112,7 +112,7 @@ let get ~project_id ~job_id ?location () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "location" Stdlib.Fun.id location ])
-    ~response:(Gcloud_runtime.Json Schemas_8.Job.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_jobs_2.Job.jsont) ()
 
 let get_query_results ~project_id ~job_id
     ?format_options_timestamp_output_format ?format_options_use_int64_timestamp
@@ -147,11 +147,12 @@ let get_query_results ~project_id ~job_id
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_7.Get_query_results_response.rows with
+              match r.Schemas_jobs.Get_query_results_response.rows with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_7.Get_query_results_response.page_token)
-            Schemas_7.Get_query_results_response.jsont))
+            ~next:(fun r ->
+              r.Schemas_jobs.Get_query_results_response.page_token)
+            Schemas_jobs.Get_query_results_response.jsont))
     ()
 
 let insert ~project_id ~body () =
@@ -163,8 +164,8 @@ let insert ~project_id ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id project_id);
            "/jobs";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_8.Job.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Job.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_jobs_2.Job.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_jobs_2.Job.jsont) ()
 
 let list ~project_id ?all_users ?max_creation_time ?max_results
     ?min_creation_time ?page_token ?parent_job_id ?projection ?state_filter () =
@@ -197,11 +198,11 @@ let list ~project_id ?all_users ?max_creation_time ?max_results
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_8.Job_list.jobs with
+              match r.Schemas_jobs_2.Job_list.jobs with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_8.Job_list.next_page_token)
-            Schemas_8.Job_list.jsont))
+            ~next:(fun r -> r.Schemas_jobs_2.Job_list.next_page_token)
+            Schemas_jobs_2.Job_list.jsont))
     ()
 
 let query ~project_id ~body () =
@@ -213,8 +214,8 @@ let query ~project_id ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id project_id);
            "/queries";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_8.Query_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Query_response.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_jobs_2.Query_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_jobs_2.Query_response.jsont) ()
 
 let insert_media ~project_id ?body () =
   Gcloud_media.upload
@@ -236,7 +237,7 @@ let insert_media ~project_id ?body () =
     (Gcloud_runtime.make ~meth:`POST
        ?body:
          (Stdlib.Option.map
-            (fun b -> Gcloud_runtime.Json_body (Schemas_8.Job.jsont, b))
+            (fun b -> Gcloud_runtime.Json_body (Schemas_jobs_2.Job.jsont, b))
             body)
        ~base_url:"https://bigquery.googleapis.com/"
        ~path:
@@ -246,4 +247,4 @@ let insert_media ~project_id ?body () =
               Gcloud_runtime.path_reserved (Stdlib.Fun.id project_id);
               "/jobs";
             ])
-       ~response:(Gcloud_runtime.Json Schemas_8.Job.jsont) ())
+       ~response:(Gcloud_runtime.Json Schemas_jobs_2.Job.jsont) ())

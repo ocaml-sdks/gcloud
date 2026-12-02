@@ -24,110 +24,172 @@ end
 
 (** {1 Schemas} *)
 
-module Unstructured_inference = Schemas_5.Unstructured_inference
-module Ai_inference = Schemas_5.Ai_inference
-module Acknowledge_request = Schemas_4.Acknowledge_request
+module Unstructured_inference = Schemas_5ec9d213.Unstructured_inference
+module Ai_inference = Schemas_5ec9d213.Ai_inference
+module Acknowledge_request = Schemas_projects_subscriptions.Acknowledge_request
 
 module Analytics_hub_subscription_info =
-  Schemas_4.Analytics_hub_subscription_info
+  Schemas_projects_subscriptions.Analytics_hub_subscription_info
 
-module Avro_config = Schemas_4.Avro_config
-module Avro_format = Schemas_6.Avro_format
-module Aws_kinesis_state = Schemas_6.Aws_kinesis_state
-module Aws_kinesis = Schemas_6.Aws_kinesis
-module Aws_msk_state = Schemas_6.Aws_msk_state
-module Aws_msk = Schemas_6.Aws_msk
-module Azure_event_hubs_state = Schemas_6.Azure_event_hubs_state
-module Azure_event_hubs = Schemas_6.Azure_event_hubs
-module Big_query_config_state = Schemas_4.Big_query_config_state
-module Big_query_config = Schemas_4.Big_query_config
-module Delimited_key = Schemas_4.Delimited_key
-module Row_key_schema = Schemas_4.Row_key_schema
-module Column_family_mapping = Schemas_4.Column_family_mapping
-module Bigtable_config_state = Schemas_4.Bigtable_config_state
-module Bigtable_config = Schemas_4.Bigtable_config
-module Expr = Schemas_2.Expr
-module Binding = Schemas_2.Binding
-module Pub_sub_avro_format = Schemas_6.Pub_sub_avro_format
-module Cloud_storage_state = Schemas_6.Cloud_storage_state
-module Text_format = Schemas_6.Text_format
-module Cloud_storage = Schemas_6.Cloud_storage
-module Cloud_storage_config_state = Schemas_4.Cloud_storage_config_state
-module Text_config = Schemas_4.Text_config
-module Cloud_storage_config = Schemas_4.Cloud_storage_config
-module Compiled_proto_schema = Schemas_1.Compiled_proto_schema
-module Schema_type = Schemas_1.Schema_type
-module Schema = Schemas_1.Schema
-module Commit_schema_request = Schemas_1.Commit_schema_request
+module Avro_config = Schemas_projects_subscriptions.Avro_config
+module Avro_format = Schemas_projects_topics.Avro_format
+module Aws_kinesis_state = Schemas_projects_topics.Aws_kinesis_state
+module Aws_kinesis = Schemas_projects_topics.Aws_kinesis
+module Aws_msk_state = Schemas_projects_topics.Aws_msk_state
+module Aws_msk = Schemas_projects_topics.Aws_msk
+module Azure_event_hubs_state = Schemas_projects_topics.Azure_event_hubs_state
+module Azure_event_hubs = Schemas_projects_topics.Azure_event_hubs
+
+module Big_query_config_state =
+  Schemas_projects_subscriptions.Big_query_config_state
+
+module Big_query_config = Schemas_projects_subscriptions.Big_query_config
+module Delimited_key = Schemas_projects_subscriptions.Delimited_key
+module Row_key_schema = Schemas_projects_subscriptions.Row_key_schema
+
+module Column_family_mapping =
+  Schemas_projects_subscriptions.Column_family_mapping
+
+module Bigtable_config_state =
+  Schemas_projects_subscriptions.Bigtable_config_state
+
+module Bigtable_config = Schemas_projects_subscriptions.Bigtable_config
+module Expr = Schemas_3bb5d264.Expr
+module Binding = Schemas_3bb5d264.Binding
+module Pub_sub_avro_format = Schemas_projects_topics.Pub_sub_avro_format
+module Cloud_storage_state = Schemas_projects_topics.Cloud_storage_state
+module Text_format = Schemas_projects_topics.Text_format
+module Cloud_storage = Schemas_projects_topics.Cloud_storage
+
+module Cloud_storage_config_state =
+  Schemas_projects_subscriptions.Cloud_storage_config_state
+
+module Text_config = Schemas_projects_subscriptions.Text_config
+
+module Cloud_storage_config =
+  Schemas_projects_subscriptions.Cloud_storage_config
+
+module Compiled_proto_schema = Schemas_projects_schemas.Compiled_proto_schema
+module Schema_type = Schemas_projects_schemas.Schema_type
+module Schema = Schemas_projects_schemas.Schema
+module Commit_schema_request = Schemas_projects_schemas.Commit_schema_request
 
 module Compression_compression_algorithm =
-  Schemas_5.Compression_compression_algorithm
+  Schemas_5ec9d213.Compression_compression_algorithm
 
-module Compression_compression_mode = Schemas_5.Compression_compression_mode
-module Compression = Schemas_5.Compression
-module Confluent_cloud_state = Schemas_6.Confluent_cloud_state
-module Confluent_cloud = Schemas_6.Confluent_cloud
-module Create_snapshot_request = Schemas_3.Create_snapshot_request
-module Dead_letter_policy = Schemas_4.Dead_letter_policy
-module Detach_subscription_response = Schemas_4.Detach_subscription_response
-module Empty = Schemas_2.Empty
-module Expiration_policy = Schemas_4.Expiration_policy
+module Compression_compression_mode =
+  Schemas_5ec9d213.Compression_compression_mode
+
+module Compression = Schemas_5ec9d213.Compression
+module Confluent_cloud_state = Schemas_projects_topics.Confluent_cloud_state
+module Confluent_cloud = Schemas_projects_topics.Confluent_cloud
+
+module Create_snapshot_request =
+  Schemas_projects_snapshots.Create_snapshot_request
+
+module Dead_letter_policy = Schemas_projects_subscriptions.Dead_letter_policy
+
+module Detach_subscription_response =
+  Schemas_projects_subscriptions.Detach_subscription_response
+
+module Empty = Schemas_3bb5d264.Empty
+module Expiration_policy = Schemas_projects_subscriptions.Expiration_policy
 
 module Platform_logs_settings_severity =
-  Schemas_6.Platform_logs_settings_severity
+  Schemas_projects_topics.Platform_logs_settings_severity
 
-module Platform_logs_settings = Schemas_6.Platform_logs_settings
-module Ingestion_data_source_settings = Schemas_6.Ingestion_data_source_settings
-module Java_script_udf = Schemas_5.Java_script_udf
-module List_schema_revisions_response = Schemas_1.List_schema_revisions_response
-module List_schemas_response = Schemas_1.List_schemas_response
-module Snapshot = Schemas_3.Snapshot
-module List_snapshots_response = Schemas_3.List_snapshots_response
-module Message_transform = Schemas_5.Message_transform
-module No_wrapper = Schemas_4.No_wrapper
-module Oidc_token = Schemas_4.Oidc_token
-module Pubsub_wrapper = Schemas_4.Pubsub_wrapper
-module Push_config = Schemas_4.Push_config
-module Retry_policy = Schemas_4.Retry_policy
-module Subscription_state = Schemas_4.Subscription_state
-module Subscription = Schemas_4.Subscription
-module List_subscriptions_response = Schemas_4.List_subscriptions_response
-module List_topic_snapshots_response = Schemas_7.List_topic_snapshots_response
+module Platform_logs_settings = Schemas_projects_topics.Platform_logs_settings
+
+module Ingestion_data_source_settings =
+  Schemas_projects_topics.Ingestion_data_source_settings
+
+module Java_script_udf = Schemas_5ec9d213.Java_script_udf
+
+module List_schema_revisions_response =
+  Schemas_projects_schemas.List_schema_revisions_response
+
+module List_schemas_response = Schemas_projects_schemas.List_schemas_response
+module Snapshot = Schemas_projects_snapshots.Snapshot
+
+module List_snapshots_response =
+  Schemas_projects_snapshots.List_snapshots_response
+
+module Message_transform = Schemas_5ec9d213.Message_transform
+module No_wrapper = Schemas_projects_subscriptions.No_wrapper
+module Oidc_token = Schemas_projects_subscriptions.Oidc_token
+module Pubsub_wrapper = Schemas_projects_subscriptions.Pubsub_wrapper
+module Push_config = Schemas_projects_subscriptions.Push_config
+module Retry_policy = Schemas_projects_subscriptions.Retry_policy
+module Subscription_state = Schemas_projects_subscriptions.Subscription_state
+module Subscription = Schemas_projects_subscriptions.Subscription
+
+module List_subscriptions_response =
+  Schemas_projects_subscriptions.List_subscriptions_response
+
+module List_topic_snapshots_response =
+  Schemas_projects_topics_snapshots.List_topic_snapshots_response
 
 module List_topic_subscriptions_response =
-  Schemas_8.List_topic_subscriptions_response
+  Schemas_projects_topics_subscriptions.List_topic_subscriptions_response
 
-module Message_storage_policy = Schemas_6.Message_storage_policy
-module Schema_settings_encoding = Schemas_6.Schema_settings_encoding
-module Schema_settings = Schemas_6.Schema_settings
-module Topic_state = Schemas_6.Topic_state
-module Topic = Schemas_6.Topic
-module List_topics_response = Schemas_6.List_topics_response
-module Modify_ack_deadline_request = Schemas_4.Modify_ack_deadline_request
-module Modify_push_config_request = Schemas_4.Modify_push_config_request
-module Policy = Schemas_2.Policy
-module Publish_operation = Schemas_9.Publish_operation
-module Pubsub_message = Schemas_5.Pubsub_message
-module Publish_request = Schemas_6.Publish_request
-module Publish_response = Schemas_6.Publish_response
-module Pubsub_client_telemetry = Schemas_9.Pubsub_client_telemetry
-module Pull_request = Schemas_4.Pull_request
-module Received_message = Schemas_4.Received_message
-module Pull_response = Schemas_4.Pull_response
-module Rollback_schema_request = Schemas_1.Rollback_schema_request
-module Seek_request = Schemas_4.Seek_request
-module Seek_response = Schemas_4.Seek_response
-module Set_iam_policy_request = Schemas_2.Set_iam_policy_request
-module Test_iam_permissions_request = Schemas_2.Test_iam_permissions_request
-module Test_iam_permissions_response = Schemas_2.Test_iam_permissions_response
-module Update_snapshot_request = Schemas_3.Update_snapshot_request
-module Update_subscription_request = Schemas_4.Update_subscription_request
-module Update_topic_request = Schemas_6.Update_topic_request
+module Message_storage_policy = Schemas_projects_topics.Message_storage_policy
+
+module Schema_settings_encoding =
+  Schemas_projects_topics.Schema_settings_encoding
+
+module Schema_settings = Schemas_projects_topics.Schema_settings
+module Topic_state = Schemas_projects_topics.Topic_state
+module Topic = Schemas_projects_topics.Topic
+module List_topics_response = Schemas_projects_topics.List_topics_response
+
+module Modify_ack_deadline_request =
+  Schemas_projects_subscriptions.Modify_ack_deadline_request
+
+module Modify_push_config_request =
+  Schemas_projects_subscriptions.Modify_push_config_request
+
+module Policy = Schemas_3bb5d264.Policy
+module Publish_operation = Schemas_unused.Publish_operation
+module Pubsub_message = Schemas_5ec9d213.Pubsub_message
+module Publish_request = Schemas_projects_topics.Publish_request
+module Publish_response = Schemas_projects_topics.Publish_response
+module Pubsub_client_telemetry = Schemas_unused.Pubsub_client_telemetry
+module Pull_request = Schemas_projects_subscriptions.Pull_request
+module Received_message = Schemas_projects_subscriptions.Received_message
+module Pull_response = Schemas_projects_subscriptions.Pull_response
+
+module Rollback_schema_request =
+  Schemas_projects_schemas.Rollback_schema_request
+
+module Seek_request = Schemas_projects_subscriptions.Seek_request
+module Seek_response = Schemas_projects_subscriptions.Seek_response
+module Set_iam_policy_request = Schemas_3bb5d264.Set_iam_policy_request
+
+module Test_iam_permissions_request =
+  Schemas_3bb5d264.Test_iam_permissions_request
+
+module Test_iam_permissions_response =
+  Schemas_3bb5d264.Test_iam_permissions_response
+
+module Update_snapshot_request =
+  Schemas_projects_snapshots.Update_snapshot_request
+
+module Update_subscription_request =
+  Schemas_projects_subscriptions.Update_subscription_request
+
+module Update_topic_request = Schemas_projects_topics.Update_topic_request
 
 module Validate_message_request_encoding =
-  Schemas_1.Validate_message_request_encoding
+  Schemas_projects_schemas.Validate_message_request_encoding
 
-module Validate_message_request = Schemas_1.Validate_message_request
-module Validate_message_response = Schemas_1.Validate_message_response
-module Validate_schema_request = Schemas_1.Validate_schema_request
-module Validate_schema_response = Schemas_1.Validate_schema_response
+module Validate_message_request =
+  Schemas_projects_schemas.Validate_message_request
+
+module Validate_message_response =
+  Schemas_projects_schemas.Validate_message_response
+
+module Validate_schema_request =
+  Schemas_projects_schemas.Validate_schema_request
+
+module Validate_schema_response =
+  Schemas_projects_schemas.Validate_schema_response

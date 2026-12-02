@@ -40,8 +40,8 @@ val list :
   ?page_token:string ->
   ?return_partial_success:bool ->
   unit ->
-  ( Schemas_17.List_operations_response.t,
-    Schemas_4.Operation.t )
+  ( Schemas_projects_locations_operations.List_operations_response.t,
+    Schemas_a25343a3.Operation.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -78,7 +78,7 @@ val list :
 
 val wait :
   name:string ->
-  body:Schemas_17.Wait_operation_request.t ->
+  body:Schemas_projects_locations_operations.Wait_operation_request.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Waits until the specified long-running operation is done or reaches at most a specified timeout, returning the latest state. If the operation is already done, the latest state is immediately returned. If the timeout specified is greater than the default HTTP/RPC timeout, the HTTP/RPC timeout is used. If the server does not support this method, it returns [google.rpc.Code.UNIMPLEMENTED]. Note that this method is on a best-effort basis. It may return the latest state before the specified timeout (including immediately), meaning even an immediate response is no guarantee that the operation is done.

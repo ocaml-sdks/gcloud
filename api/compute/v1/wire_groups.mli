@@ -14,7 +14,7 @@ val delete :
   wire_group:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified wire group in the given scope.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/crossSiteNetworks/{crossSiteNetwork}/wireGroups/{wireGroup}]
@@ -40,7 +40,7 @@ val get :
   cross_site_network:string ->
   wire_group:string ->
   unit ->
-  Schemas_47.Wire_group.t Gcloud_runtime.op
+  Schemas_wire_groups.Wire_group.t Gcloud_runtime.op
 (** Gets the specified wire group resource in the given scope.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/crossSiteNetworks/{crossSiteNetwork}/wireGroups/{wireGroup}]
@@ -58,9 +58,9 @@ val insert :
   cross_site_network:string ->
   ?request_id:string ->
   ?validate_only:bool ->
-  body:Schemas_47.Wire_group.t ->
+  body:Schemas_wire_groups.Wire_group.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a wire group in the specified project in the given scope using the parameters that are included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/crossSiteNetworks/{crossSiteNetwork}/wireGroups]
@@ -89,7 +89,9 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_47.Wire_group_list.t, Schemas_47.Wire_group.t) Gcloud_runtime.Page.t
+  ( Schemas_wire_groups.Wire_group_list.t,
+    Schemas_wire_groups.Wire_group.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Lists the wire groups for a project in the given scope.\n\n\
@@ -174,9 +176,9 @@ val patch :
   ?request_id:string ->
   ?update_mask:string ->
   ?validate_only:bool ->
-  body:Schemas_47.Wire_group.t ->
+  body:Schemas_wire_groups.Wire_group.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified wire group resource with the data included in the request. This method supportsPATCH semantics and usesJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/crossSiteNetworks/{crossSiteNetwork}/wireGroups/{wireGroup}]

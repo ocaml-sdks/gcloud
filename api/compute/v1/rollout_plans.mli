@@ -13,7 +13,7 @@ val delete :
   rollout_plan:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a RolloutPlan.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/rolloutPlans/{rolloutPlan}]
@@ -38,7 +38,7 @@ val get :
   project:string ->
   rollout_plan:string ->
   unit ->
-  Schemas_15.Rollout_plan.t Gcloud_runtime.op
+  Schemas_rollout_plans.Rollout_plan.t Gcloud_runtime.op
 (** Gets details of a single project-scoped RolloutPlan.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/rolloutPlans/{rolloutPlan}]
@@ -54,9 +54,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_15.Rollout_plan.t ->
+  body:Schemas_rollout_plans.Rollout_plan.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new RolloutPlan in a given project and location.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/rolloutPlans]
@@ -82,8 +82,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_15.Rollout_plans_list_response.t,
-    Schemas_15.Rollout_plan.t )
+  ( Schemas_rollout_plans.Rollout_plans_list_response.t,
+    Schemas_rollout_plans.Rollout_plan.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

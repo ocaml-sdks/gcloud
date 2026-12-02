@@ -11,9 +11,9 @@
 val create :
   parent:string ->
   ?saved_query_id:string ->
-  body:Schemas_22.Saved_query.t ->
+  body:Schemas_6a8b1694.Saved_query.t ->
   unit ->
-  Schemas_22.Saved_query.t Gcloud_runtime.op
+  Schemas_6a8b1694.Saved_query.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a new SavedQuery for the user making the request.\n\n\
    {b Request:} [POST /v2/{parent}/savedQueries]\n\n\
@@ -54,7 +54,8 @@ val delete : name:string -> unit -> unit Gcloud_runtime.op
    \"projects/my-project/locations/global/savedQueries/my-saved-query\" \
    Pattern: [^projects/[^/]+/locations/[^/]+/savedQueries/[^/]+$]."]
 
-val get : name:string -> unit -> Schemas_22.Saved_query.t Gcloud_runtime.op
+val get :
+  name:string -> unit -> Schemas_6a8b1694.Saved_query.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns all data associated with the requested query.\n\n\
    {b Request:} [GET /v2/{name}]\n\n\
@@ -79,8 +80,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_22.List_saved_queries_response.t,
-    Schemas_22.Saved_query.t )
+  ( Schemas_6a8b1694.List_saved_queries_response.t,
+    Schemas_6a8b1694.Saved_query.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -125,9 +126,9 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_22.Saved_query.t ->
+  body:Schemas_6a8b1694.Saved_query.t ->
   unit ->
-  Schemas_22.Saved_query.t Gcloud_runtime.op
+  Schemas_6a8b1694.Saved_query.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates an existing SavedQuery.\n\n\
    {b Request:} [PATCH /v2/{name}]\n\n\

@@ -11,7 +11,7 @@
 val create :
   location:string ->
   ?workforce_pool_id:string ->
-  body:Schemas_3.Workforce_pool.t ->
+  body:Schemas_locations_workforce_pools.Workforce_pool.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new WorkforcePool. You cannot reuse the name of a deleted pool until 30 days after deletion.
@@ -42,7 +42,10 @@ val delete :
 
 @param name Required. The name of the pool to delete. Format: [locations/{location}/workforcePools/{workforce_pool_id}] Pattern: [^locations/[^/]+/workforcePools/[^/]+$]. *)
 
-val get : name:string -> unit -> Schemas_3.Workforce_pool.t Gcloud_runtime.op
+val get :
+  name:string ->
+  unit ->
+  Schemas_locations_workforce_pools.Workforce_pool.t Gcloud_runtime.op
 (** Gets an individual WorkforcePool.
 
 {b Request:} [GET /v1/{name}]
@@ -55,9 +58,9 @@ val get : name:string -> unit -> Schemas_3.Workforce_pool.t Gcloud_runtime.op
 
 val get_iam_policy :
   resource:string ->
-  body:Schemas_5.Get_iam_policy_request.t ->
+  body:Schemas_5474efd8.Get_iam_policy_request.t ->
   unit ->
-  Schemas_6.Policy.t Gcloud_runtime.op
+  Schemas_cd13015b.Policy.t Gcloud_runtime.op
 (** Gets IAM policies on a WorkforcePool.
 
 {b Request:} [POST /v1/{resource}:getIamPolicy]
@@ -75,8 +78,8 @@ val list :
   ?parent:string ->
   ?show_deleted:bool ->
   unit ->
-  ( Schemas_3.List_workforce_pools_response.t,
-    Schemas_3.Workforce_pool.t )
+  ( Schemas_locations_workforce_pools.List_workforce_pools_response.t,
+    Schemas_locations_workforce_pools.Workforce_pool.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all non-deleted WorkforcePools under the specified parent. If [show_deleted] is set to [true], then deleted pools are also listed.
@@ -102,7 +105,7 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_3.Workforce_pool.t ->
+  body:Schemas_locations_workforce_pools.Workforce_pool.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an existing WorkforcePool.
@@ -121,9 +124,9 @@ val patch :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_6.Set_iam_policy_request.t ->
+  body:Schemas_cd13015b.Set_iam_policy_request.t ->
   unit ->
-  Schemas_6.Policy.t Gcloud_runtime.op
+  Schemas_cd13015b.Policy.t Gcloud_runtime.op
 (** Sets IAM policies on a WorkforcePool.
 
 {b Request:} [POST /v1/{resource}:setIamPolicy]
@@ -136,9 +139,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_6.Test_iam_permissions_request.t ->
+  body:Schemas_cd13015b.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_6.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_cd13015b.Test_iam_permissions_response.t Gcloud_runtime.op
 (** Returns the caller's permissions on the WorkforcePool. If the pool doesn't exist, this call returns an empty set of permissions. It doesn't return a [NOT_FOUND] error.
 
 {b Request:} [POST /v1/{resource}:testIamPermissions]
@@ -151,7 +154,7 @@ val test_iam_permissions :
 
 val undelete :
   name:string ->
-  body:Schemas_3.Undelete_workforce_pool_request.t ->
+  body:Schemas_locations_workforce_pools.Undelete_workforce_pool_request.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Undeletes a WorkforcePool, as long as it was deleted fewer than 30 days ago.

@@ -55,7 +55,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_17.Router_aggregated_list.t Gcloud_runtime.op
+  Schemas_routers.Router_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of routers.\n\n\
    To prevent failure, Google recommends that you set the \
@@ -147,7 +147,7 @@ val delete :
   router:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified Router resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/routers/{router}]
@@ -177,7 +177,7 @@ val delete_named_set :
   ?named_set:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes Named Set
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/routers/{router}/deleteNamedSet]
@@ -209,7 +209,7 @@ val delete_route_policy :
   ?policy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes Route Policy
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/routers/{router}/deleteRoutePolicy]
@@ -239,7 +239,7 @@ val get :
   region:string ->
   router:string ->
   unit ->
-  Schemas_17.Router.t Gcloud_runtime.op
+  Schemas_routers.Router.t Gcloud_runtime.op
 (** Returns the specified Router resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/routers/{router}]
@@ -260,7 +260,7 @@ val get_named_set :
   router:string ->
   ?named_set:string ->
   unit ->
-  Schemas_17.Routers_get_named_set_response.t Gcloud_runtime.op
+  Schemas_routers.Routers_get_named_set_response.t Gcloud_runtime.op
 (** Returns specified Named Set
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/routers/{router}/getNamedSet]
@@ -283,7 +283,7 @@ val get_nat_ip_info :
   router:string ->
   ?nat_name:string ->
   unit ->
-  Schemas_17.Nat_ip_info_response.t Gcloud_runtime.op
+  Schemas_routers.Nat_ip_info_response.t Gcloud_runtime.op
 (** Retrieves runtime NAT IP information.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/routers/{router}/getNatIpInfo]
@@ -310,8 +310,8 @@ val get_nat_mapping_info :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_17.Vm_endpoint_nat_mappings_list.t,
-    Schemas_17.Vm_endpoint_nat_mappings.t )
+  ( Schemas_routers.Vm_endpoint_nat_mappings_list.t,
+    Schemas_routers.Vm_endpoint_nat_mappings.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -404,7 +404,7 @@ val get_route_policy :
   router:string ->
   ?policy:string ->
   unit ->
-  Schemas_17.Routers_get_route_policy_response.t Gcloud_runtime.op
+  Schemas_routers.Routers_get_route_policy_response.t Gcloud_runtime.op
 (** Returns specified Route Policy
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/routers/{router}/getRoutePolicy]
@@ -426,7 +426,7 @@ val get_router_status :
   region:string ->
   router:string ->
   unit ->
-  Schemas_17.Router_status_response.t Gcloud_runtime.op
+  Schemas_routers.Router_status_response.t Gcloud_runtime.op
 (** Retrieves runtime information of the specified router.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/routers/{router}/getRouterStatus]
@@ -445,9 +445,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_17.Router.t ->
+  body:Schemas_routers.Router.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a Router resource in the specified project and region using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/routers]
@@ -476,7 +476,9 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_17.Router_list.t, Schemas_17.Router.t) Gcloud_runtime.Page.t
+  ( Schemas_routers.Router_list.t,
+    Schemas_routers.Router.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of Router resources available to the specified project.\n\n\
@@ -569,8 +571,8 @@ val list_bgp_routes :
   ?policy_applied:bool ->
   ?route_type:Route_type.t ->
   unit ->
-  ( Schemas_17.Routers_list_bgp_routes.t,
-    Schemas_17.Bgp_route.t )
+  ( Schemas_routers.Routers_list_bgp_routes.t,
+    Schemas_routers.Bgp_route.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -673,8 +675,8 @@ val list_named_sets :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_17.Routers_list_named_sets.t,
-    Schemas_17.Named_set.t )
+  ( Schemas_routers.Routers_list_named_sets.t,
+    Schemas_routers.Named_set.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -768,8 +770,8 @@ val list_route_policies :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_17.Routers_list_route_policies.t,
-    Schemas_17.Route_policy.t )
+  ( Schemas_routers.Routers_list_route_policies.t,
+    Schemas_routers.Route_policy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -859,9 +861,9 @@ val patch :
   region:string ->
   router:string ->
   ?request_id:string ->
-  body:Schemas_17.Router.t ->
+  body:Schemas_routers.Router.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified Router resource with the data included in the request. This method supportsPATCH semantics and usesJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/routers/{router}]
@@ -889,9 +891,9 @@ val patch_named_set :
   region:string ->
   router:string ->
   ?request_id:string ->
-  body:Schemas_17.Named_set.t ->
+  body:Schemas_routers.Named_set.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches Named Set
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/routers/{router}/patchNamedSet]
@@ -919,9 +921,9 @@ val patch_route_policy :
   region:string ->
   router:string ->
   ?request_id:string ->
-  body:Schemas_17.Route_policy.t ->
+  body:Schemas_routers.Route_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches Route Policy
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/routers/{router}/patchRoutePolicy]
@@ -948,9 +950,9 @@ val preview :
   project:string ->
   region:string ->
   router:string ->
-  body:Schemas_17.Router.t ->
+  body:Schemas_routers.Router.t ->
   unit ->
-  Schemas_17.Routers_preview_response.t Gcloud_runtime.op
+  Schemas_routers.Routers_preview_response.t Gcloud_runtime.op
 (** Preview fields auto-generated during router create andupdate operations. Calling this method does NOT create or update the router.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/routers/{router}/preview]
@@ -970,9 +972,9 @@ val update :
   region:string ->
   router:string ->
   ?request_id:string ->
-  body:Schemas_17.Router.t ->
+  body:Schemas_routers.Router.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified Router resource with the data included in the request.  This method conforms toPUT semantics, which requests that the state of the target resource be created or replaced with the state defined by the representation enclosed in the request message payload.
 
 {b Request:} [PUT /compute/v1/projects/{project}/regions/{region}/routers/{router}]
@@ -1000,9 +1002,9 @@ val update_named_set :
   region:string ->
   router:string ->
   ?request_id:string ->
-  body:Schemas_17.Named_set.t ->
+  body:Schemas_routers.Named_set.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates or creates new Named Set
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/routers/{router}/updateNamedSet]
@@ -1030,9 +1032,9 @@ val update_route_policy :
   region:string ->
   router:string ->
   ?request_id:string ->
-  body:Schemas_17.Route_policy.t ->
+  body:Schemas_routers.Route_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates or creates new Route Policy
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/routers/{router}/updateRoutePolicy]

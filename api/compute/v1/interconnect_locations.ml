@@ -12,7 +12,10 @@ let get ~project ~interconnect_location () =
            "/global/interconnectLocations/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id interconnect_location);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_111.Interconnect_location.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_interconnect_locations.Interconnect_location.jsont)
+    ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -37,10 +40,16 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_111.Interconnect_location_list.items with
+              match
+                r
+                  .Schemas_interconnect_locations.Interconnect_location_list
+                   .items
+              with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_111.Interconnect_location_list.next_page_token)
-            Schemas_111.Interconnect_location_list.jsont))
+              r
+                .Schemas_interconnect_locations.Interconnect_location_list
+                 .next_page_token)
+            Schemas_interconnect_locations.Interconnect_location_list.jsont))
     ()

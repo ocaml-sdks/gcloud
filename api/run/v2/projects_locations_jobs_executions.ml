@@ -10,13 +10,16 @@ let cancel ~name ~body () =
            "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":cancel";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_14.Cancel_execution_request.jsont, body))
+      (Gcloud_runtime.Json_body
+         ( Schemas_projects_locations_jobs_executions.Cancel_execution_request
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
-            Schemas_12.Execution.jsont))
+            Schemas_83922caf.Execution.jsont))
     ()
 
 let delete ~name ?etag ?validate_only () =
@@ -36,7 +39,7 @@ let delete ~name ?etag ?validate_only () =
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
-            Schemas_12.Execution.jsont))
+            Schemas_83922caf.Execution.jsont))
     ()
 
 let export_status ~name ~operation_id () =
@@ -50,14 +53,15 @@ let export_status ~name ~operation_id () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id operation_id);
            ":exportStatus";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_15.Export_status_response.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_3b0674bc.Export_status_response.jsont) ()
 
 let get ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_12.Execution.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_83922caf.Execution.jsont) ()
 
 let list ~parent ?page_size ?page_token ?show_deleted () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
@@ -80,11 +84,19 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_14.List_executions_response.executions)
+            ~items:(fun r ->
+              r
+                .Schemas_projects_locations_jobs_executions
+                 .List_executions_response
+                 .executions)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_14.List_executions_response.next_page_token)
-            Schemas_14.List_executions_response.jsont))
+                r
+                  .Schemas_projects_locations_jobs_executions
+                   .List_executions_response
+                   .next_page_token)
+            Schemas_projects_locations_jobs_executions.List_executions_response
+            .jsont))
     ()
 
 (** {1 Subresources} *)

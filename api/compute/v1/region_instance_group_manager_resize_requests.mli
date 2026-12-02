@@ -15,7 +15,7 @@ val cancel :
   resize_request:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Cancels the specified resize request. Cancelled resize request no longer waits for the resources to be provisioned. Cancel is only possible for requests that are in accepted state.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/instanceGroupManagers/{instanceGroupManager}/resizeRequests/{resizeRequest}/cancel]
@@ -47,7 +47,7 @@ val delete :
   resize_request:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified, inactive resize request. Requests that are still active cannot be deleted. Deleting request does not delete instances that were provisioned previously.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/instanceGroupManagers/{instanceGroupManager}/resizeRequests/{resizeRequest}]
@@ -78,7 +78,7 @@ val get :
   instance_group_manager:string ->
   resize_request:string ->
   unit ->
-  Schemas_77.Instance_group_manager_resize_request.t Gcloud_runtime.op
+  Schemas_4a7329ef.Instance_group_manager_resize_request.t Gcloud_runtime.op
 (** Returns all of the details about the specified resize request.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/instanceGroupManagers/{instanceGroupManager}/resizeRequests/{resizeRequest}]
@@ -100,9 +100,9 @@ val insert :
   region:string ->
   instance_group_manager:string ->
   ?request_id:string ->
-  body:Schemas_77.Instance_group_manager_resize_request.t ->
+  body:Schemas_4a7329ef.Instance_group_manager_resize_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new Resize Request that starts provisioning VMs immediately or queues VM creation.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/instanceGroupManagers/{instanceGroupManager}/resizeRequests]
@@ -134,8 +134,10 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_158.Region_instance_group_manager_resize_requests_list_response.t,
-    Schemas_77.Instance_group_manager_resize_request.t )
+  ( Schemas_region_instance_group_manager_resize_requests
+    .Region_instance_group_manager_resize_requests_list_response
+    .t,
+    Schemas_4a7329ef.Instance_group_manager_resize_request.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

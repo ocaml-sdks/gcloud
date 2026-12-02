@@ -12,9 +12,9 @@ val add_signed_url_key :
   project:string ->
   backend_bucket:string ->
   ?request_id:string ->
-  body:Schemas_105.Signed_url_key.t ->
+  body:Schemas_2b7ecc9d.Signed_url_key.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Adds a key for validating requests with signed URLs for this backend bucket.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendBuckets/{backendBucket}/addSignedUrlKey]
@@ -44,7 +44,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_104.Backend_bucket_aggregated_list.t Gcloud_runtime.op
+  Schemas_backend_buckets.Backend_bucket_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all BackendBucket resources, regional and global, \
    available to the specified project.\n\n\
@@ -136,7 +136,7 @@ val delete :
   backend_bucket:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified BackendBucket resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/backendBuckets/{backendBucket}]
@@ -163,7 +163,7 @@ val delete_signed_url_key :
   key_name:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a key for validating requests with signed URLs for this backend bucket.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendBuckets/{backendBucket}/deleteSignedUrlKey]
@@ -190,7 +190,7 @@ val get :
   project:string ->
   backend_bucket:string ->
   unit ->
-  Schemas_110.Backend_bucket.t Gcloud_runtime.op
+  Schemas_910aa540.Backend_bucket.t Gcloud_runtime.op
 (** Returns the specified BackendBucket resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/backendBuckets/{backendBucket}]
@@ -208,7 +208,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/backendBuckets/{resource}/getIamPolicy]
@@ -226,9 +226,9 @@ val get_iam_policy :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_110.Backend_bucket.t ->
+  body:Schemas_910aa540.Backend_bucket.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a BackendBucket resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendBuckets]
@@ -254,8 +254,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_110.Backend_bucket_list.t,
-    Schemas_110.Backend_bucket.t )
+  ( Schemas_910aa540.Backend_bucket_list.t,
+    Schemas_910aa540.Backend_bucket.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -341,8 +341,8 @@ val list_usable :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_110.Backend_bucket_list_usable.t,
-    Schemas_110.Backend_bucket.t )
+  ( Schemas_910aa540.Backend_bucket_list_usable.t,
+    Schemas_910aa540.Backend_bucket.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -425,9 +425,9 @@ val patch :
   project:string ->
   backend_bucket:string ->
   ?request_id:string ->
-  body:Schemas_110.Backend_bucket.t ->
+  body:Schemas_910aa540.Backend_bucket.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified BackendBucket resource with the data included in the request. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/backendBuckets/{backendBucket}]
@@ -452,9 +452,9 @@ val set_edge_security_policy :
   project:string ->
   backend_bucket:string ->
   ?request_id:string ->
-  body:Schemas_107.Security_policy_reference.t ->
+  body:Schemas_600e511d.Security_policy_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the edge security policy for the specified backend bucket.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendBuckets/{backendBucket}/setEdgeSecurityPolicy]
@@ -478,9 +478,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val set_iam_policy :
   project:string ->
   resource:string ->
-  body:Schemas_106.Global_set_policy_request.t ->
+  body:Schemas_b58fae60.Global_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendBuckets/{resource}/setIamPolicy]
@@ -496,9 +496,9 @@ val set_iam_policy :
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendBuckets/{resource}/testIamPermissions]
@@ -515,9 +515,9 @@ val update :
   project:string ->
   backend_bucket:string ->
   ?request_id:string ->
-  body:Schemas_110.Backend_bucket.t ->
+  body:Schemas_910aa540.Backend_bucket.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified BackendBucket resource with the data included in the request.
 
 {b Request:} [PUT /compute/v1/projects/{project}/global/backendBuckets/{backendBucket}]

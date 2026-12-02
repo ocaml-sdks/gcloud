@@ -18,58 +18,83 @@ end
 
 (** {1 Schemas} *)
 
-module Secret_payload = Schemas_2.Secret_payload
-module Access_secret_version_response = Schemas_4.Access_secret_version_response
-module Add_secret_version_request = Schemas_3.Add_secret_version_request
-module Audit_log_config_log_type = Schemas_3.Audit_log_config_log_type
-module Audit_log_config = Schemas_3.Audit_log_config
-module Audit_config = Schemas_3.Audit_config
-module Customer_managed_encryption = Schemas_3.Customer_managed_encryption
-module Automatic = Schemas_3.Automatic
+module Secret_payload = Schemas_f04a4414.Secret_payload
+
+module Access_secret_version_response =
+  Schemas_eff0fbad.Access_secret_version_response
+
+module Add_secret_version_request = Schemas_65dc254b.Add_secret_version_request
+module Audit_log_config_log_type = Schemas_65dc254b.Audit_log_config_log_type
+module Audit_log_config = Schemas_65dc254b.Audit_log_config
+module Audit_config = Schemas_65dc254b.Audit_config
+
+module Customer_managed_encryption =
+  Schemas_65dc254b.Customer_managed_encryption
+
+module Automatic = Schemas_65dc254b.Automatic
 
 module Customer_managed_encryption_status =
-  Schemas_2.Customer_managed_encryption_status
+  Schemas_f04a4414.Customer_managed_encryption_status
 
-module Automatic_status = Schemas_2.Automatic_status
-module Expr = Schemas_3.Expr
-module Binding = Schemas_3.Binding
+module Automatic_status = Schemas_f04a4414.Automatic_status
+module Expr = Schemas_65dc254b.Expr
+module Binding = Schemas_65dc254b.Binding
 
 module Cloud_sql_single_user_credentials =
-  Schemas_3.Cloud_sql_single_user_credentials
+  Schemas_65dc254b.Cloud_sql_single_user_credentials
 
-module Destroy_secret_version_request = Schemas_4.Destroy_secret_version_request
-module Disable_secret_version_request = Schemas_4.Disable_secret_version_request
-module Empty = Schemas_3.Empty
+module Destroy_secret_version_request =
+  Schemas_eff0fbad.Destroy_secret_version_request
+
+module Disable_secret_version_request =
+  Schemas_eff0fbad.Disable_secret_version_request
+
+module Empty = Schemas_65dc254b.Empty
 
 module Enable_managed_rotation_request =
-  Schemas_3.Enable_managed_rotation_request
+  Schemas_65dc254b.Enable_managed_rotation_request
 
-module Enable_secret_version_request = Schemas_4.Enable_secret_version_request
-module Location = Schemas_1.Location
-module List_locations_response = Schemas_1.List_locations_response
-module Replica_status = Schemas_2.Replica_status
-module User_managed_status = Schemas_2.User_managed_status
-module Replication_status = Schemas_2.Replication_status
-module Secret_version_state = Schemas_2.Secret_version_state
-module Secret_version = Schemas_2.Secret_version
-module List_secret_versions_response = Schemas_4.List_secret_versions_response
-module Resource_policy_member = Schemas_3.Resource_policy_member
-module Replica = Schemas_3.Replica
-module User_managed = Schemas_3.User_managed
-module Replication = Schemas_3.Replication
-module Status = Schemas_3.Status
-module Managed_rotation_status_state = Schemas_3.Managed_rotation_status_state
-module Managed_rotation_status = Schemas_3.Managed_rotation_status
-module Rotation = Schemas_3.Rotation
-module Secret_secret_type = Schemas_3.Secret_secret_type
-module Topic = Schemas_3.Topic
-module Secret = Schemas_3.Secret
-module List_secrets_response = Schemas_3.List_secrets_response
-module Operation = Schemas_5.Operation
-module Progress = Schemas_5.Progress
-module Operation_metadata = Schemas_5.Operation_metadata
-module Policy = Schemas_3.Policy
-module Rotate_secret_request = Schemas_3.Rotate_secret_request
-module Set_iam_policy_request = Schemas_3.Set_iam_policy_request
-module Test_iam_permissions_request = Schemas_3.Test_iam_permissions_request
-module Test_iam_permissions_response = Schemas_3.Test_iam_permissions_response
+module Enable_secret_version_request =
+  Schemas_eff0fbad.Enable_secret_version_request
+
+module Location = Schemas_projects_locations.Location
+
+module List_locations_response =
+  Schemas_projects_locations.List_locations_response
+
+module Replica_status = Schemas_f04a4414.Replica_status
+module User_managed_status = Schemas_f04a4414.User_managed_status
+module Replication_status = Schemas_f04a4414.Replication_status
+module Secret_version_state = Schemas_f04a4414.Secret_version_state
+module Secret_version = Schemas_f04a4414.Secret_version
+
+module List_secret_versions_response =
+  Schemas_eff0fbad.List_secret_versions_response
+
+module Resource_policy_member = Schemas_65dc254b.Resource_policy_member
+module Replica = Schemas_65dc254b.Replica
+module User_managed = Schemas_65dc254b.User_managed
+module Replication = Schemas_65dc254b.Replication
+module Status = Schemas_65dc254b.Status
+
+module Managed_rotation_status_state =
+  Schemas_65dc254b.Managed_rotation_status_state
+
+module Managed_rotation_status = Schemas_65dc254b.Managed_rotation_status
+module Rotation = Schemas_65dc254b.Rotation
+module Secret_secret_type = Schemas_65dc254b.Secret_secret_type
+module Topic = Schemas_65dc254b.Topic
+module Secret = Schemas_65dc254b.Secret
+module List_secrets_response = Schemas_65dc254b.List_secrets_response
+module Operation = Schemas_unused.Operation
+module Progress = Schemas_unused.Progress
+module Operation_metadata = Schemas_unused.Operation_metadata
+module Policy = Schemas_65dc254b.Policy
+module Rotate_secret_request = Schemas_65dc254b.Rotate_secret_request
+module Set_iam_policy_request = Schemas_65dc254b.Set_iam_policy_request
+
+module Test_iam_permissions_request =
+  Schemas_65dc254b.Test_iam_permissions_request
+
+module Test_iam_permissions_response =
+  Schemas_65dc254b.Test_iam_permissions_response

@@ -17,7 +17,10 @@ let create ~parent ?workload_identity_pool_provider_key_id ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_19.Workload_identity_pool_provider_key.jsont, body))
+         ( Schemas_projects_locations_workload_identity_pools_providers_keys
+           .Workload_identity_pool_provider_key
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -45,7 +48,10 @@ let get ~name () =
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
     ~response:
-      (Gcloud_runtime.Json Schemas_19.Workload_identity_pool_provider_key.jsont)
+      (Gcloud_runtime.Json
+         Schemas_projects_locations_workload_identity_pools_providers_keys
+         .Workload_identity_pool_provider_key
+         .jsont)
     ()
 
 let list ~parent ?page_size ?page_token ?show_deleted () =
@@ -70,16 +76,20 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
             ~items:(fun r ->
               match
                 r
-                  .Schemas_19.List_workload_identity_pool_provider_keys_response
+                  .Schemas_projects_locations_workload_identity_pools_providers_keys
+                   .List_workload_identity_pool_provider_keys_response
                    .workload_identity_pool_provider_keys
               with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
               r
-                .Schemas_19.List_workload_identity_pool_provider_keys_response
+                .Schemas_projects_locations_workload_identity_pools_providers_keys
+                 .List_workload_identity_pool_provider_keys_response
                  .next_page_token)
-            Schemas_19.List_workload_identity_pool_provider_keys_response.jsont))
+            Schemas_projects_locations_workload_identity_pools_providers_keys
+            .List_workload_identity_pool_provider_keys_response
+            .jsont))
     ()
 
 let undelete ~name ~body () =
@@ -93,7 +103,9 @@ let undelete ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_19.Undelete_workload_identity_pool_provider_key_request.jsont,
+         ( Schemas_projects_locations_workload_identity_pools_providers_keys
+           .Undelete_workload_identity_pool_provider_key_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json

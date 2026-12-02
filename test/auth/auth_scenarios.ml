@@ -1328,6 +1328,18 @@ module Make (R : RUNNER) = struct
                        (fake ()))))))
     in
     requests ();
+    (* A URL in an error is redacted (review-gen 8). *)
+    handle (fun _ -> F.json "");
+    let* () =
+      get "URL source with a key, empty answer"
+        (creds
+           (Auth.external_account h
+              (external_
+                 (external_file
+                    (Printf.sprintf {|{"url":"http://%s/subject?key=SECRET"}|}
+                       (fake ()))))))
+    in
+    F.clear (srv ());
     return ()
 
   let main s =

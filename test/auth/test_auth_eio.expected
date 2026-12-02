@@ -376,5 +376,6 @@ URL source: sts-1, expires at t0+3600
     requested_token_type = urn:ietf:params:oauth:token-type:access_token
     subject_token = {"access_token":"source-user","expires_in":3600,"token_type":"Bearer"}
     subject_token_type = urn:ietf:params:oauth:token-type:jwt
+URL source with a key, empty answer: error: invalid credentials: http://FAKE/subject?key=REDACTED: empty subject token
 == Eio: a refresh cancelled midway
 first: cancelled; second: t2; then: t2; refreshes: 2

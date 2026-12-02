@@ -18,9 +18,10 @@ val path_reserved : string -> string
     names: [projects/p/topics/t]), percent-encoded for the path: letters,
     digits, [-._~], [/], and RFC 3986's sub-delimiters, [:] and [@] are
     kept (as Google's Go client keeps them), everything else is encoded
-    ([%] as [%25], [?], [#], [\[], [\]], spaces, non-ASCII bytes). Google's
-    servers do not decode [%2B] in such a path: Pub/Sub topic [a+b] must be
-    sent as [a+b]. Shadows {!Openapi_runtime.path_reserved}, which encodes
+    ([%] as [%25], [?], [#], [\[], [\]], spaces, non-ASCII bytes). Pub/Sub
+    does not decode [%2B] in such a path (checked live): topic [a+b] must be
+    sent as [a+b]; whether [\[] and [\]] (not in Pub/Sub's names) are
+    decoded was not checked. Shadows {!Openapi_runtime.path_reserved}, which encodes
     all but [/]. *)
 
 module Uint32 : sig

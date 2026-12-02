@@ -295,7 +295,8 @@ module File = struct
                  (Printf.sprintf "%s: source credentials of type %s" w (kind s))));
         let url = required w j "service_account_impersonation_url" in
         if impersonation_target url = None then
-          raise (Bad (w ^ ": no service account in " ^ url));
+          raise
+            (Bad (w ^ ": no service account in " ^ Gcloud_runtime.redact_url url));
         Impersonated
           {
             service_account_impersonation_url = url;
@@ -1677,7 +1678,9 @@ module Make (Io : IO) = struct
         | Error message -> return (Error (Unreachable { url; message }))
         | Ok r when r.status < 200 || r.status >= 300 ->
             return (Error (refused ~url r))
-        | Ok r -> return (extract ~where:url format r.body))
+        | Ok r ->
+            return
+              (extract ~where:(Gcloud_runtime.redact_url url) format r.body))
     | Executable_source _ ->
         return
           (Error (Unsupported "external_account: executable credential sources"))
@@ -1737,7 +1740,10 @@ module Make (Io : IO) = struct
             match File.impersonation_target iurl with
             | None ->
                 return
-                  (Error (Invalid_credentials ("no service account in " ^ iurl)))
+                  (Error
+                     (Invalid_credentials
+                        ("no service account in "
+                        ^ Gcloud_runtime.redact_url iurl)))
             | Some _ ->
                 let source = static t.token in
                 let lifetime =
@@ -1811,7 +1817,8 @@ module Make (Io : IO) = struct
                 Error
                   (Invalid_credentials
                      ("no service account in "
-                    ^ i.service_account_impersonation_url))
+                     ^ Gcloud_runtime.redact_url
+                         i.service_account_impersonation_url))
             | Some email ->
                 let source =
                   credentials ~now:http.now ~describe:"impersonation source" p

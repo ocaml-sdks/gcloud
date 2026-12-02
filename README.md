@@ -101,7 +101,8 @@ let topic = Gcloud_pubsub_v1.Topic.make ~name:"projects/p/topics/t" () in
 Formats (PLAN 6.7): `google-datetime` and `date-time` are `Ptime.t`,
 `date` is `Ptime.date`, `google-duration` is `Ptime.Span.t` (`"3.5s"`),
 `google-fieldmask` is a `string list` (`updateMask`), `int64` and
-`uint64` are `int64`, `byte` is decoded bytes. Times, durations and masks
+`uint64` are `int64`, `uint32` is `Gcloud_runtime.Uint32.t` (`~max_results:(Gcloud_runtime.Uint32.of_int_exn 10)`),
+`byte` is decoded bytes. Times, durations and masks
 are always `option`s (no zero value); a malformed value fails decoding, and
 a value read back is the same instant, not the same text
 (`Gcloud_runtime.date_time`, `duration`, `field_mask` and their
@@ -128,12 +129,15 @@ a value read back is the same instant, not the same text
 - A wait's deadline bounds it, Compute's blocking `wait` polls included.
 - Errors are `Gcloud_runtime.Error`; `Gcloud_runtime.Details` reads the
   standard details (`ErrorInfo`, `RetryInfo`, `BadRequest`, ...). Rate
-  limits (429) are retried whatever the method; transport errors, 408 and
+  limits (429, and a 403 whose older-form reason is `rateLimitExceeded`,
+  `userRateLimitExceeded` or `apiLimitExceeded`) are retried whatever the
+  method; any other 403 never; transport errors, 408 and
   5xx only if the request is idempotent by its HTTP method, unless
   `~idempotent:true`; the delay is `Retry-After`, else `RetryInfo`, else
   backoff (`Gcloud_runtime.retry_rules`; 409 is a conflict, not retried).
   `GCLOUD_LOG=debug` (or `info`) logs requests (or retries and failures)
-  on stderr.
+  on stderr, API keys, session URIs and other secrets in URLs redacted
+  (`Gcloud_runtime.log_redact`).
 
 ```ocaml
 let* topics = Gcloud_lwt.all client (Topics.list ~project:"projects/p" ()) in
@@ -181,10 +185,14 @@ is retried once with a new token. The quota project (the file's
 `quota_project_id`, `GOOGLE_CLOUD_QUOTA_PROJECT`) is sent as
 `x-goog-user-project`. Off Google Cloud, finding no credentials takes
 about 1 s (the metadata server probe); set `NO_GCE_CHECK=true` to skip it.
-Federation files (`external_account`, `external_account_authorized_user`)
-are refused unless their STS and IAM Credentials URLs are Google's
-(`Gcloud_auth.check_urls`; `~trust_urls:true` to skip): do not load such
-a file from a source you do not trust. Credentials are not sent over
+A credential file of another universe than the caller's
+(`~universe_domain`, else `GOOGLE_CLOUD_UNIVERSE_DOMAIN`, else
+`googleapis.com`) is refused (`Gcloud_auth.check_universe`). Federation
+files (`external_account`, `external_account_authorized_user`) are refused
+unless their STS and IAM Credentials URLs are Google's, and a subject
+token URL is https or a metadata server's (`169.254.0.0/16`,
+`fd00:ec2::254`, loopback) (`Gcloud_auth.check_urls`; `~trust_urls:true`
+to skip): do not load such a file from a source you do not trust. Credentials are not sent over
 plain `http` to another machine than this one (`~allow_http:true` to
 allow): an emulator elsewhere normally takes an `Anonymous` client.
 

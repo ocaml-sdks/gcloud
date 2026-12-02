@@ -13,11 +13,24 @@ all: e1 e2 e3
   > POST /v2/entries:list {"pageSize":2,"resourceNames":["projects/p"]}
   > POST /v2/entries:list {"pageSize":2,"resourceNames":["projects/p"],"pageToken":"X"}
 == pages, a token repeated
-all: error: HTTP 200, unexpected response: the next page token is the one just sent
+all: error: pages: the next page token "same" was already sent
   > GET /v1/projects/p/topics?pageToken=same
-all, in the body: error: HTTP 200, unexpected response: the next page token is the one just sent
+all, in the body: error: pages: the next page token "same" was already sent
   > POST /v2/entries:list {"pageSize":2,"resourceNames":["projects/p"]}
   > POST /v2/entries:list {"pageSize":2,"resourceNames":["projects/p"],"pageToken":"same"}
+== pages, a cycle of tokens (review-auth 9)
+all: error: pages: the next page token "A" was already sent
+  > GET /v1/projects/p/topics
+  > GET /v1/projects/p/topics?pageToken=A
+  > GET /v1/projects/p/topics?pageToken=B
+the iterator's first 10 items: error: pages: the next page token "A" was already sent
+  > GET /v1/projects/p/topics
+  > GET /v1/projects/p/topics?pageToken=A
+  > GET /v1/projects/p/topics?pageToken=B
+all, in the body: error: pages: the next page token "X" was already sent
+  > POST /v2/entries:list {"pageSize":2,"resourceNames":["projects/p"]}
+  > POST /v2/entries:list {"pageSize":2,"resourceNames":["projects/p"],"pageToken":"X"}
+  > POST /v2/entries:list {"pageSize":2,"resourceNames":["projects/p"],"pageToken":"Y"}
 == pages, no nextPageToken
 all: 1
   > GET /v1/projects/p/topics

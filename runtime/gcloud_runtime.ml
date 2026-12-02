@@ -566,6 +566,7 @@ type error =
   | Api of api_error
   | Auth of auth_error
   | Other of Openapi_runtime.error
+  | Page_cycle of { token : string }
   | Operation_failed of { name : string; error : api_error }
   | Operation_timeout of { name : string; waited : float }
 
@@ -595,6 +596,8 @@ let pp_error ppf = function
   | Api e -> pp_api_error ppf e
   | Auth e -> pp_auth_error ppf e
   | Other e -> Openapi_runtime.pp_error ppf e
+  | Page_cycle { token } ->
+      Format.fprintf ppf "pages: the next page token %S was already sent" token
   | Operation_failed { name; error } ->
       Format.fprintf ppf "operation %s failed: %a" name pp_api_error error
   | Operation_timeout { name; waited } ->
@@ -704,46 +707,51 @@ module Page = struct
 
   let body = { query with cursor_param = None }
 
-  let repeated () =
-    raise
-      (Error
-         (Other
-            (Unexpected
-               {
-                 status = 200;
-                 reason = "the next page token is the one just sent";
-                 body = "";
-               })))
+  module Tokens = Set.Make (String)
 
-  let next (op : _ op) p =
+  type sent = Tokens.t
+
+  let none_sent = Tokens.empty
+
+  (* The request for the next page, and the token the request sent. *)
+  let step (op : _ op) tok =
+    match op.paging.cursor_param with
+    | Some param ->
+        ( List.assoc_opt param op.query,
+          { op with query = set_query param tok op.query } )
+    | None -> (
+        match op.body with
+        | Some (Json_body (c, v)) ->
+            let j =
+              match Tagged.protect (fun () -> Jsont.Json.encode c v) with
+              | Ok j -> j
+              | Error e -> invalid_arg ("Gcloud_runtime.Page.next: " ^ e)
+            in
+            ( J.str token j,
+              {
+                op with
+                body =
+                  Some
+                    (Json_body
+                       (Jsont.json, J.set token (Jsont.Json.string tok) j));
+              } )
+        | _ ->
+            invalid_arg
+              "Gcloud_runtime.Page.next: the page token goes in a JSON body, \
+               which the request does not have")
+
+  let follow sent (op : _ op) p =
     match p.next_page_token with
     | None | Some "" -> None
-    | Some tok -> (
-        match op.paging.cursor_param with
-        | Some param ->
-            if List.assoc_opt param op.query = Some tok then repeated ();
-            Some { op with query = set_query param tok op.query }
-        | None -> (
-            match op.body with
-            | Some (Json_body (c, v)) ->
-                let j =
-                  match Tagged.protect (fun () -> Jsont.Json.encode c v) with
-                  | Ok j -> j
-                  | Error e -> invalid_arg ("Gcloud_runtime.Page.next: " ^ e)
-                in
-                if J.str token j = Some tok then repeated ();
-                Some
-                  {
-                    op with
-                    body =
-                      Some
-                        (Json_body
-                           (Jsont.json, J.set token (Jsont.Json.string tok) j));
-                  }
-            | _ ->
-                invalid_arg
-                  "Gcloud_runtime.Page.next: the page token goes in a JSON \
-                   body, which the request does not have"))
+    | Some tok ->
+        let before, next = step op tok in
+        let sent =
+          match before with Some t -> Tokens.add t sent | None -> sent
+        in
+        if Tokens.mem tok sent then raise (Error (Page_cycle { token = tok }));
+        Some (next, sent)
+
+  let next op p = Option.map fst (follow none_sent op p)
 end
 
 (* Long-running operations *)
@@ -1029,15 +1037,15 @@ module Helpers (R : RUNNER) = struct
 
   (* Pages are reads: retried as idempotent requests. *)
   let fold_pages client f acc op =
-    let rec loop acc op =
+    let rec loop sent acc op =
       let* page = R.run ~idempotent:true client op in
       let* acc = f acc page in
-      match Page.next op page with
-      | Some op -> loop acc op
+      match Page.follow sent op page with
+      | Some (op, sent) -> loop sent acc op
       | None -> R.return acc
       | exception e -> R.fail e
     in
-    loop acc op
+    loop Page.none_sent acc op
 
   let all client op =
     let* l =

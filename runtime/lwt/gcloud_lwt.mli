@@ -102,7 +102,8 @@ val fold_pages :
   'acc Lwt.t
 (** Fetch the pages of a paginated list one after the other, from the one
     the operation asks for, following [nextPageToken]: until a page has
-    none or an empty one; fails if a page gives back the token just sent.
+    none or an empty one; fails with [Page_cycle] if a page gives back a
+    token already sent.
     Page requests are retried as idempotent. *)
 
 val all :

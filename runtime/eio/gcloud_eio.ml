@@ -115,16 +115,17 @@ let fold_pages = H.fold_pages
 let all = H.all
 
 let items client op =
-  let rec from op () =
+  let rec from sent op () =
     let (p : _ Gcloud_runtime.Page.t) = run ~idempotent:true client op in
     let rest =
-      match Gcloud_runtime.Page.next op p with
-      | Some op -> from op
+      match Gcloud_runtime.Page.follow sent op p with
+      | Some (op, sent) -> from sent op
       | None -> Seq.empty
+      | exception e -> fun () -> raise e
     in
     Seq.append (List.to_seq p.items) rest ()
   in
-  from op
+  from Gcloud_runtime.Page.none_sent op
 
 module Operation = struct
   let poll = H.poll

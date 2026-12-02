@@ -176,7 +176,7 @@ module Packet_mirroring = struct
     mirrored_resources : Packet_mirroring_mirrored_resource_info.t option;
     name : string option;
     network : Packet_mirroring_network_info.t option;
-    priority : int option;
+    priority : Gcloud_runtime.Uint32.t option;
     region : string option;
     self_link : string option;
   }
@@ -246,7 +246,7 @@ module Packet_mirroring = struct
          (Jsont.option Packet_mirroring_network_info.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.network)
-    |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "priority" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.mem "region" (Jsont.option Jsont.string)

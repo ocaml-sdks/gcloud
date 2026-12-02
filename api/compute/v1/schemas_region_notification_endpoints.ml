@@ -8,7 +8,7 @@ module Notification_endpoint_grpc_settings = struct
     endpoint : string option;
     payload_name : string option;
     resend_interval : Schemas_8d29f933.Duration.t option;
-    retry_duration_sec : int option;
+    retry_duration_sec : Gcloud_runtime.Uint32.t option;
   }
 
   let jsont =
@@ -34,7 +34,8 @@ module Notification_endpoint_grpc_settings = struct
          (Jsont.option Schemas_8d29f933.Duration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resend_interval)
-    |> Jsont.Object.mem "retryDurationSec" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "retryDurationSec"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_duration_sec)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

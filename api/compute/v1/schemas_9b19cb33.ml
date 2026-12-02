@@ -698,7 +698,7 @@ module Security_policy_rule_network_matcher = struct
     dest_ip_ranges : string list option;
     dest_ports : string list option;
     ip_protocols : string list option;
-    src_asns : int list option;
+    src_asns : Gcloud_runtime.Uint32.t list option;
     src_ip_ranges : string list option;
     src_ports : string list option;
     src_region_codes : string list option;
@@ -742,7 +742,7 @@ module Security_policy_rule_network_matcher = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ip_protocols)
     |> Jsont.Object.mem "srcAsns"
-         (Jsont.option (Jsont.list Jsont.int))
+         (Jsont.option (Jsont.list Gcloud_runtime.Uint32.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.src_asns)
     |> Jsont.Object.mem "srcIpRanges"

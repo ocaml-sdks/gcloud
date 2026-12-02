@@ -137,7 +137,7 @@ val list :
   project_id:string ->
   ?all:bool ->
   ?filter:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?page_token:string ->
   unit ->
   ( Schemas_datasets.Dataset_list.t,

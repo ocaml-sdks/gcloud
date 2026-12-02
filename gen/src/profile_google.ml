@@ -37,6 +37,12 @@ let formats ~typ ~format : Profile.scalar option =
       scalar "Ptime.Span.t" "duration" "duration_to_string"
   | "string", "google-fieldmask" ->
       scalar "string list" "field_mask" "field_mask_to_string"
+  (* Beyond an int's 31 bits with wasm_of_ocaml and 32 with js_of_ocaml
+     (Compute's 4-byte ASNs). Upstream's Profile.integer_formats names
+     Openapi_runtime, which generated code here does not depend on. *)
+  | "integer", "uint32" ->
+      scalar ~zero:(rt ^ ".Uint32.zero") (rt ^ ".Uint32.t") "Uint32.jsont"
+        "Uint32.to_string"
   | _ -> None
 
 (* Operations with a status enum (PLAN 3.2), polled at their selfLink

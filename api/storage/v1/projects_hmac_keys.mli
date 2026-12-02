@@ -70,7 +70,7 @@ val get :
 
 val list :
   project_id:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?page_token:string ->
   ?service_account_email:string ->
   ?show_deleted_keys:bool ->

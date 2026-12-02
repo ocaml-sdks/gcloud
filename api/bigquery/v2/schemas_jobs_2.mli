@@ -708,7 +708,7 @@ module Query_request : sig
         (** Optional. The labels associated with this query. Labels can be used to organize and group query jobs. Label keys and values can be no longer than 63 characters, can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label keys must start with a letter and each label in the list must have a different key. *)
     location : string option;
         (** The geographic location where the job should run. For more information, see how to {{:https://cloud.google.com/bigquery/docs/locations#specify_locations} specify locations}. *)
-    max_results : int option;
+    max_results : Gcloud_runtime.Uint32.t option;
         (** Optional. The maximum number of rows of data to return per page of results. Setting this flag to a small value such as 1000 and then paging through results might improve reliability when the query result set is large. In addition to this limit, responses are also limited to 10 MB. By default, there is no maximum row count, and only the byte limit applies. *)
     max_slots : int option;
         (** Optional. A target limit on the rate of slot consumption by this query. If set to a value > 0, BigQuery will attempt to limit the rate of slot consumption by this query to keep it below the configured limit, even if the query is eligible for more slots based on fair scheduling. The unused slots will be available for other jobs and queries to use. Note: This feature is not yet generally available. *)
@@ -735,7 +735,7 @@ module Query_request : sig
         (** Optional. The reservation that jobs.query request would use. User can specify a reservation to execute the job.query. The expected format is [projects/{project}/locations/{location}/reservations/{reservation}]. Forces the query to use on-demand billing when set to [none]. This requires the project or organization to have [reservation_override_mode] set to [ALLOW_ANY_OVERRIDE]. *)
     secure_context : Schemas_jobs.Secure_context.t option;
         (** Optional. A set of key-value pairs representing the secure context. This can be used to pass sensitive or context-specific information. They can be retrieved via the SECURE_CONTEXT() function and used to modify the run-time behavior of a query. *)
-    timeout_ms : int option;
+    timeout_ms : Gcloud_runtime.Uint32.t option;
         (** Optional. Optional: Specifies the maximum amount of time, in milliseconds, that the client is willing to wait for the query to complete. By default, this limit is 10 seconds (10,000 milliseconds). If the query is complete, the jobComplete field in the response is true. If the query has not yet completed, jobComplete is false. You can request a longer timeout period in the timeoutMs field. However, the call is not guaranteed to wait for the specified timeout; it typically returns after around 200 seconds (200,000 milliseconds), even if the query is not complete. If jobComplete is false, you can continue to wait for the query to complete by calling the getQueryResults method until the jobComplete field in the getQueryResults response is true. *)
     use_legacy_sql : bool option;
         (** Specifies whether to use BigQuery's legacy SQL dialect for this query. The default value is true. If set to false, the query uses BigQuery's {{:https://docs.cloud.google.com/bigquery/docs/introduction-sql} GoogleSQL}. When useLegacySql is set to false, the value of flattenResults is ignored; query will be run as if flattenResults is false. Default: [true]. *)
@@ -763,7 +763,7 @@ module Query_request : sig
     ?kind:string ->
     ?labels:string Gcloud_runtime.String_map.t ->
     ?location:string ->
-    ?max_results:int ->
+    ?max_results:Gcloud_runtime.Uint32.t ->
     ?max_slots:int ->
     ?maximum_bytes_billed:int64 ->
     ?parameter_mode:string ->
@@ -774,7 +774,7 @@ module Query_request : sig
     ?request_id:string ->
     ?reservation:string ->
     ?secure_context:Schemas_jobs.Secure_context.t ->
-    ?timeout_ms:int ->
+    ?timeout_ms:Gcloud_runtime.Uint32.t ->
     ?use_legacy_sql:bool ->
     ?use_query_cache:bool ->
     ?write_incremental_results:bool ->

@@ -88,7 +88,7 @@ val list :
   project_id:string ->
   dataset_id:string ->
   ?filter:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?page_token:string ->
   ?read_mask:string list ->
   unit ->

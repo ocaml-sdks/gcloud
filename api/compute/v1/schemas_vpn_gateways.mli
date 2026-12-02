@@ -81,7 +81,7 @@ end
 @canonical Gcloud_compute_v1.Vpn_gateway_vpn_gateway_interface *)
 module Vpn_gateway_vpn_gateway_interface : sig
   type t = {
-    id : int option;
+    id : Gcloud_runtime.Uint32.t option;
         (** Output only. \[Output Only\] Numeric identifier for this VPN interface associated with the VPN gateway. *)
     interconnect_attachment : string option;
         (** URL of the VLAN attachment (interconnectAttachment) resource for this VPN gateway interface. When the value of this field is present, the VPN gateway is used for HA VPN over Cloud Interconnect; all egress or ingress traffic for this VPN gateway interface goes through the specified VLAN attachment resource. *)
@@ -95,7 +95,7 @@ module Vpn_gateway_vpn_gateway_interface : sig
   (** JSON codec. *)
 
   val make :
-    ?id:int ->
+    ?id:Gcloud_runtime.Uint32.t ->
     ?interconnect_attachment:string ->
     ?ip_address:string ->
     ?ipv6_address:string ->
@@ -671,9 +671,9 @@ end
 @canonical Gcloud_compute_v1.Vpn_gateway_status_tunnel *)
 module Vpn_gateway_status_tunnel : sig
   type t = {
-    local_gateway_interface : int option;
+    local_gateway_interface : Gcloud_runtime.Uint32.t option;
         (** Output only. The VPN gateway interface this VPN tunnel is associated with. *)
-    peer_gateway_interface : int option;
+    peer_gateway_interface : Gcloud_runtime.Uint32.t option;
         (** Output only. The peer gateway interface this VPN tunnel is connected to, the peer gateway could either be an external VPN gateway or a Google Cloud VPN gateway. *)
     tunnel_url : string option;
         (** Output only. URL reference to the VPN tunnel. *)
@@ -683,8 +683,8 @@ module Vpn_gateway_status_tunnel : sig
   (** JSON codec. *)
 
   val make :
-    ?local_gateway_interface:int ->
-    ?peer_gateway_interface:int ->
+    ?local_gateway_interface:Gcloud_runtime.Uint32.t ->
+    ?peer_gateway_interface:Gcloud_runtime.Uint32.t ->
     ?tunnel_url:string ->
     unit ->
     t

@@ -255,7 +255,7 @@ val list :
   project:string ->
   region:string ->
   ?filter:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->
@@ -347,7 +347,7 @@ val list_errors :
   region:string ->
   instance_group_manager:string ->
   ?filter:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->
@@ -446,7 +446,7 @@ val list_managed_instances :
   region:string ->
   instance_group_manager:string ->
   ?filter:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->
@@ -544,7 +544,7 @@ val list_per_instance_configs :
   region:string ->
   instance_group_manager:string ->
   ?filter:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->

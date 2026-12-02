@@ -410,12 +410,15 @@ module Host_rule = struct
 end
 
 module Http_fault_abort = struct
-  type t = { http_status : int option; percentage : float option }
+  type t = {
+    http_status : Gcloud_runtime.Uint32.t option;
+    percentage : float option;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Http_fault_abort" (fun http_status percentage ->
         { http_status; percentage })
-    |> Jsont.Object.mem "httpStatus" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "httpStatus" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.http_status)
     |> Jsont.Object.mem "percentage" (Jsont.option Jsont.number)
@@ -758,7 +761,7 @@ end
 
 module Http_retry_policy = struct
   type t = {
-    num_retries : int option;
+    num_retries : Gcloud_runtime.Uint32.t option;
     per_try_timeout : Schemas_8d29f933.Duration.t option;
     retry_conditions : string list option;
   }
@@ -767,7 +770,7 @@ module Http_retry_policy = struct
     Jsont.Object.map ~kind:"Http_retry_policy"
       (fun num_retries per_try_timeout retry_conditions ->
         { num_retries; per_try_timeout; retry_conditions })
-    |> Jsont.Object.mem "numRetries" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "numRetries" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.num_retries)
     |> Jsont.Object.mem "perTryTimeout"
@@ -909,7 +912,7 @@ module Weighted_backend_service = struct
   type t = {
     backend_service : string option;
     header_action : Http_header_action.t option;
-    weight : int option;
+    weight : Gcloud_runtime.Uint32.t option;
   }
 
   let jsont =
@@ -922,7 +925,7 @@ module Weighted_backend_service = struct
     |> Jsont.Object.mem "headerAction" (Jsont.option Http_header_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.header_action)
-    |> Jsont.Object.mem "weight" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "weight" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.weight)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -38,7 +38,7 @@ module Service_attachment_connected_endpoint : sig
         (** The url of a connected endpoint with resource id. *)
     nat_ips : string list option;
         (** NAT IPs of the connected PSC endpoint and those of other endpoints propagated from it. *)
-    propagated_connection_count : int option;
+    propagated_connection_count : Gcloud_runtime.Uint32.t option;
         (** The number of consumer Network Connectivity Center spokes that the connected Private Service Connect endpoint has propagated to. *)
     psc_connection_id : int64 option;
         (** The PSC connection id of the connected endpoint. *)
@@ -54,7 +54,7 @@ module Service_attachment_connected_endpoint : sig
     ?endpoint:string ->
     ?endpoint_with_id:string ->
     ?nat_ips:string list ->
-    ?propagated_connection_count:int ->
+    ?propagated_connection_count:Gcloud_runtime.Uint32.t ->
     ?psc_connection_id:int64 ->
     ?status:Service_attachment_connected_endpoint_status.t ->
     unit ->
@@ -87,7 +87,7 @@ end
 @canonical Gcloud_compute_v1.Service_attachment_consumer_project_limit *)
 module Service_attachment_consumer_project_limit : sig
   type t = {
-    connection_limit : int option;
+    connection_limit : Gcloud_runtime.Uint32.t option;
         (** The value of the limit to set. For endpoint_url, the limit should be no more than 1. *)
     endpoint_url : string option;  (** The URL for the PSC endpoint to accept *)
     network_url : string option;
@@ -100,7 +100,7 @@ module Service_attachment_consumer_project_limit : sig
   (** JSON codec. *)
 
   val make :
-    ?connection_limit:int ->
+    ?connection_limit:Gcloud_runtime.Uint32.t ->
     ?endpoint_url:string ->
     ?network_url:string ->
     ?project_id_or_num:string ->
@@ -147,7 +147,7 @@ module Service_attachment : sig
         (** Metadata of the service attachment. *)
     name : string option;
         (** Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression [[a-z]([-a-z0-9]*[a-z0-9])?] which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. Pattern: [[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?]. *)
-    nat_ips_per_endpoint : int option;
+    nat_ips_per_endpoint : Gcloud_runtime.Uint32.t option;
         (** The number of NAT IP addresses to be allocated per connected endpoint. If not specified, the default value is 1. *)
     nat_subnets : string list option;
         (** An array of URLs where each entry is the URL of a subnet provided by the service producer to use for NAT in this service attachment. *)
@@ -155,7 +155,7 @@ module Service_attachment : sig
         (** The URL of a forwarding rule with loadBalancingScheme INTERNAL* that is serving the endpoint identified by this service attachment.
 
 {b Deprecated.} *)
-    propagated_connection_limit : int option;
+    propagated_connection_limit : Gcloud_runtime.Uint32.t option;
         (** The number of consumer spokes that connected Private Service Connect endpoints can be propagated to through Network Connectivity Center. This limit lets the service producer limit how many propagated Private Service Connect connections can be established to this service attachment from a single consumer.
 
 If the connection preference of the service attachment is ACCEPT_MANUAL, the limit applies to each project or network that is listed in the consumer accept list. If the connection preference of the service attachment is ACCEPT_AUTOMATIC, the limit applies to each project that contains a connected endpoint.
@@ -201,10 +201,10 @@ For newly created service attachment, this boolean defaults to false. *)
     ?kind:string ->
     ?metadata:string Gcloud_runtime.String_map.t ->
     ?name:string ->
-    ?nat_ips_per_endpoint:int ->
+    ?nat_ips_per_endpoint:Gcloud_runtime.Uint32.t ->
     ?nat_subnets:string list ->
     ?producer_forwarding_rule:string ->
-    ?propagated_connection_limit:int ->
+    ?propagated_connection_limit:Gcloud_runtime.Uint32.t ->
     ?psc_service_attachment_id:Schemas_daa1d054.Uint128.t ->
     ?reconcile_connections:bool ->
     ?region:string ->

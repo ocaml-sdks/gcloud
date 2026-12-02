@@ -671,7 +671,9 @@ module Make (R : RUNNER) = struct
     in
     let* () = insert b1 in
     let* () = insert ~hns:true b2 in
-    let list () = S.Buckets.list ~project ~prefix ~max_results:1 () in
+    let list () =
+      S.Buckets.list ~project ~prefix ~max_results:(G.Uint32.of_int_exn 1) ()
+    in
     let* pages, names =
       R.fold_pages
         (fun (pages, names) (p : _ G.Page.t) ->

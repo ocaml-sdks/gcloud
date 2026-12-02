@@ -562,7 +562,7 @@ module Security_policy_rule_network_matcher : sig
            element can be an 8-bit unsigned decimal number (e.g. \"6\"), range \
            (e.g. \"253-254\"), or one of the following protocol names: \
            \"tcp\", \"udp\", \"icmp\", \"esp\", \"ah\", \"ipip\", or \"sctp\"."]
-    src_asns : int list option;
+    src_asns : Gcloud_runtime.Uint32.t list option;
         (** BGP Autonomous System Number associated with the source IP address. *)
     src_ip_ranges : string list option;
         (** Source IPv4/IPv6 addresses or CIDR prefixes, in standard text format. *)
@@ -585,7 +585,7 @@ module Security_policy_rule_network_matcher : sig
     ?dest_ip_ranges:string list ->
     ?dest_ports:string list ->
     ?ip_protocols:string list ->
-    ?src_asns:int list ->
+    ?src_asns:Gcloud_runtime.Uint32.t list ->
     ?src_ip_ranges:string list ->
     ?src_ports:string list ->
     ?src_region_codes:string list ->

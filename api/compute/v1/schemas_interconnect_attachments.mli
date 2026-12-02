@@ -171,14 +171,14 @@ end
 @canonical Gcloud_compute_v1.Interconnect_attachment_l2_forwarding_geneve_header *)
 module Interconnect_attachment_l2_forwarding_geneve_header : sig
   type t = {
-    vni : int option;
+    vni : Gcloud_runtime.Uint32.t option;
         (** Optional. VNI is a 24-bit unique virtual network identifier, from 0 to 16,777,215. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?vni:int -> unit -> t
+  val make : ?vni:Gcloud_runtime.Uint32.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -321,14 +321,14 @@ end
 @canonical Gcloud_compute_v1.Interconnect_attachment_private_info *)
 module Interconnect_attachment_private_info : sig
   type t = {
-    tag8021q : int option;
+    tag8021q : Gcloud_runtime.Uint32.t option;
         (** \[Output Only\] 802.1q encapsulation tag to be used for traffic between Google and the customer, going to and from this network and region. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?tag8021q:int -> unit -> t
+  val make : ?tag8021q:Gcloud_runtime.Uint32.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

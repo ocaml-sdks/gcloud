@@ -31,12 +31,16 @@ end
 
 @canonical Gcloud_compute_v1.Interconnect_attachment_configuration_constraints_bgp_peer_asn_range *)
 module Interconnect_attachment_configuration_constraints_bgp_peer_asn_range : sig
-  type t = { max : int option; min : int option }
+  type t = {
+    max : Gcloud_runtime.Uint32.t option;
+    min : Gcloud_runtime.Uint32.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?max:int -> ?min:int -> unit -> t
+  val make :
+    ?max:Gcloud_runtime.Uint32.t -> ?min:Gcloud_runtime.Uint32.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

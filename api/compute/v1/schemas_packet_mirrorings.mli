@@ -207,7 +207,7 @@ The default is TRUE. *)
         (** Name of the resource; provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression [[a-z]([-a-z0-9]*[a-z0-9])?] which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. Pattern: [[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?]. *)
     network : Packet_mirroring_network_info.t option;
         (** Specifies the mirrored VPC network. Only packets in this network will be mirrored. All mirrored VMs should have a NIC in the given network. All mirrored subnetworks should belong to the given network. *)
-    priority : int option;
+    priority : Gcloud_runtime.Uint32.t option;
         (** The priority of applying this configuration. Priority is used to break ties in cases where there is more than one matching rule. In the case of two rules that apply for a given Instance, the one with the lowest-numbered priority value wins.
 
 Default value is 1000. Valid range is 0 through 65535. *)
@@ -231,7 +231,7 @@ Default value is 1000. Valid range is 0 through 65535. *)
     ?mirrored_resources:Packet_mirroring_mirrored_resource_info.t ->
     ?name:string ->
     ?network:Packet_mirroring_network_info.t ->
-    ?priority:int ->
+    ?priority:Gcloud_runtime.Uint32.t ->
     ?region:string ->
     ?self_link:string ->
     unit ->

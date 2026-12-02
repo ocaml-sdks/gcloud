@@ -403,7 +403,7 @@ end
 @canonical Gcloud_compute_v1.Http_fault_abort *)
 module Http_fault_abort : sig
   type t = {
-    http_status : int option;
+    http_status : Gcloud_runtime.Uint32.t option;
         (** The HTTP status code used to abort the request.
 
 The value must be from 200 to 599 inclusive.
@@ -418,7 +418,8 @@ The value must be from 0.0 to 100.0 inclusive. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?http_status:int -> ?percentage:float -> unit -> t
+  val make :
+    ?http_status:Gcloud_runtime.Uint32.t -> ?percentage:float -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -745,7 +746,7 @@ end
 @canonical Gcloud_compute_v1.Http_retry_policy *)
 module Http_retry_policy : sig
   type t = {
-    num_retries : int option;
+    num_retries : Gcloud_runtime.Uint32.t option;
         (** Specifies the allowed number retries. This number must be > 0. If not specified, defaults to 1. *)
     per_try_timeout : Schemas_8d29f933.Duration.t option;
         (** Specifies a non-zero timeout per retry attempt.
@@ -782,7 +783,7 @@ Only the following codes are supported when the URL map is bound to target gRPC 
   (** JSON codec. *)
 
   val make :
-    ?num_retries:int ->
+    ?num_retries:Gcloud_runtime.Uint32.t ->
     ?per_try_timeout:Schemas_8d29f933.Duration.t ->
     ?retry_conditions:string list ->
     unit ->
@@ -961,7 +962,7 @@ headerAction specified here take effect beforeheaderAction in the enclosing Http
 headerAction is not supported for load balancers that have their loadBalancingScheme set to EXTERNAL.
 
 Not supported when the URL map is bound to a target gRPC proxy that has validateForProxyless field set to true. *)
-    weight : int option;
+    weight : Gcloud_runtime.Uint32.t option;
         (** Specifies the fraction of traffic sent to a backend service, computed asweight / (sum of all weightedBackendService weights in routeAction).
 
 The selection of a backend service is determined only for new traffic. Once a user's request has been directed to a backend service, subsequent requests are sent to the same backend service as determined by the backend service's session affinity policy. Don't configure session affinity if you're using weighted traffic splitting. If you do, the weighted traffic splitting configuration takes precedence.
@@ -975,7 +976,7 @@ The value must be from 0 to 1000. *)
   val make :
     ?backend_service:string ->
     ?header_action:Http_header_action.t ->
-    ?weight:int ->
+    ?weight:Gcloud_runtime.Uint32.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

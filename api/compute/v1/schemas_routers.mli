@@ -66,27 +66,27 @@ module Bfd_packet : sig
         (** The diagnostic code specifies the local system's reason for the last change in session state. This allows remote systems to determine the reason that the previous session failed, for example. These diagnostic codes are specified in section 4.1 ofRFC5880 *)
     final : bool option;
         (** The Final bit of the BFD packet. This is specified in section 4.1 ofRFC5880 *)
-    length : int option;
+    length : Gcloud_runtime.Uint32.t option;
         (** The length of the BFD Control packet in bytes. This is specified in section 4.1 ofRFC5880 *)
-    min_echo_rx_interval_ms : int option;
+    min_echo_rx_interval_ms : Gcloud_runtime.Uint32.t option;
         (** The Required Min Echo RX Interval value in the BFD packet. This is specified in section 4.1 ofRFC5880 *)
-    min_rx_interval_ms : int option;
+    min_rx_interval_ms : Gcloud_runtime.Uint32.t option;
         (** The Required Min RX Interval value in the BFD packet. This is specified in section 4.1 ofRFC5880 *)
-    min_tx_interval_ms : int option;
+    min_tx_interval_ms : Gcloud_runtime.Uint32.t option;
         (** The Desired Min TX Interval value in the BFD packet. This is specified in section 4.1 ofRFC5880 *)
-    multiplier : int option;
+    multiplier : Gcloud_runtime.Uint32.t option;
         (** The detection time multiplier of the BFD packet. This is specified in section 4.1 ofRFC5880 *)
     multipoint : bool option;
         (** The multipoint bit of the BFD packet. This is specified in section 4.1 ofRFC5880 *)
-    my_discriminator : int option;
+    my_discriminator : Gcloud_runtime.Uint32.t option;
         (** The My Discriminator value in the BFD packet. This is specified in section 4.1 ofRFC5880 *)
     poll : bool option;
         (** The Poll bit of the BFD packet. This is specified in section 4.1 ofRFC5880 *)
     state : Bfd_packet_state.t option;
         (** The current BFD session state as seen by the transmitting system. These states are specified in section 4.1 ofRFC5880 *)
-    version : int option;
+    version : Gcloud_runtime.Uint32.t option;
         (** The version number of the BFD protocol, as specified in section 4.1 ofRFC5880. *)
-    your_discriminator : int option;
+    your_discriminator : Gcloud_runtime.Uint32.t option;
         (** The Your Discriminator value in the BFD packet. This is specified in section 4.1 ofRFC5880 *)
   }
 
@@ -99,17 +99,17 @@ module Bfd_packet : sig
     ?demand:bool ->
     ?diagnostic:Bfd_packet_diagnostic.t ->
     ?final:bool ->
-    ?length:int ->
-    ?min_echo_rx_interval_ms:int ->
-    ?min_rx_interval_ms:int ->
-    ?min_tx_interval_ms:int ->
-    ?multiplier:int ->
+    ?length:Gcloud_runtime.Uint32.t ->
+    ?min_echo_rx_interval_ms:Gcloud_runtime.Uint32.t ->
+    ?min_rx_interval_ms:Gcloud_runtime.Uint32.t ->
+    ?min_tx_interval_ms:Gcloud_runtime.Uint32.t ->
+    ?multiplier:Gcloud_runtime.Uint32.t ->
     ?multipoint:bool ->
-    ?my_discriminator:int ->
+    ?my_discriminator:Gcloud_runtime.Uint32.t ->
     ?poll:bool ->
     ?state:Bfd_packet_state.t ->
-    ?version:int ->
-    ?your_discriminator:int ->
+    ?version:Gcloud_runtime.Uint32.t ->
+    ?your_discriminator:Gcloud_runtime.Uint32.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -140,13 +140,13 @@ end
 @canonical Gcloud_compute_v1.Bfd_status_packet_counts *)
 module Bfd_status_packet_counts : sig
   type t = {
-    num_rx : int option;
+    num_rx : Gcloud_runtime.Uint32.t option;
         (** Number of packets received since the beginning of the current BFD session. *)
-    num_rx_rejected : int option;
+    num_rx_rejected : Gcloud_runtime.Uint32.t option;
         (** Number of packets received that were rejected because of errors since the beginning of the current BFD session. *)
-    num_rx_successful : int option;
+    num_rx_successful : Gcloud_runtime.Uint32.t option;
         (** Number of packets received that were successfully processed since the beginning of the current BFD session. *)
-    num_tx : int option;
+    num_tx : Gcloud_runtime.Uint32.t option;
         (** Number of packets transmitted since the beginning of the current BFD session. *)
   }
 
@@ -154,10 +154,10 @@ module Bfd_status_packet_counts : sig
   (** JSON codec. *)
 
   val make :
-    ?num_rx:int ->
-    ?num_rx_rejected:int ->
-    ?num_rx_successful:int ->
-    ?num_tx:int ->
+    ?num_rx:Gcloud_runtime.Uint32.t ->
+    ?num_rx_rejected:Gcloud_runtime.Uint32.t ->
+    ?num_rx_successful:Gcloud_runtime.Uint32.t ->
+    ?num_tx:Gcloud_runtime.Uint32.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -307,7 +307,7 @@ module Bfd_status : sig
         (** The diagnostic code specifies the local system's reason for the last change in session state. This allows remote systems to determine the reason that the previous session failed, for example. These diagnostic codes are specified in section 4.1 ofRFC5880 *)
     local_state : Bfd_status_local_state.t option;
         (** The current BFD session state as seen by the transmitting system. These states are specified in section 4.1 ofRFC5880 *)
-    negotiated_local_control_tx_interval_ms : int option;
+    negotiated_local_control_tx_interval_ms : Gcloud_runtime.Uint32.t option;
         (** Negotiated transmit interval for control packets. *)
     rx_packet : Bfd_packet.t option;
         (** The most recent Rx control packet for this BFD session. *)
@@ -328,7 +328,7 @@ module Bfd_status : sig
     ?control_packet_intervals:Packet_intervals.t list ->
     ?local_diagnostic:Bfd_status_local_diagnostic.t ->
     ?local_state:Bfd_status_local_state.t ->
-    ?negotiated_local_control_tx_interval_ms:int ->
+    ?negotiated_local_control_tx_interval_ms:Gcloud_runtime.Uint32.t ->
     ?rx_packet:Bfd_packet.t ->
     ?tx_packet:Bfd_packet.t ->
     ?uptime_ms:int64 ->
@@ -363,7 +363,7 @@ module Bgp_route_as_path : sig
   type t = {
     asns : int list option;
         (** Output only. \[Output only\] ASNs in the path segment. When type is SEQUENCE, these are ordered. *)
-    asns32 : int list option;
+    asns32 : Gcloud_runtime.Uint32.t list option;
         (** Output only. \[Output only\] ASNs in the path segment. This field is for better support of 32 bit ASNs as the other asns field suffers from overflow when the ASN is larger. When type is SEQUENCE, these are ordered. *)
     type_ : Bgp_route_as_path_type.t option;
         (** Output only. \[Output only\] Type of AS-PATH segment (SEQUENCE or SET) *)
@@ -374,7 +374,7 @@ module Bgp_route_as_path : sig
 
   val make :
     ?asns:int list ->
-    ?asns32:int list ->
+    ?asns32:Gcloud_runtime.Uint32.t list ->
     ?type_:Bgp_route_as_path_type.t ->
     unit ->
     t
@@ -386,7 +386,7 @@ end
 @canonical Gcloud_compute_v1.Bgp_route_network_layer_reachability_information *)
 module Bgp_route_network_layer_reachability_information : sig
   type t = {
-    path_id : int option;
+    path_id : Gcloud_runtime.Uint32.t option;
         (** If the BGP session supports multiple paths (RFC 7911), the path identifier for this route. *)
     prefix : string option;
         (** Human readable CIDR notation for a prefix. E.g. 10.42.0.0/16. *)
@@ -395,7 +395,7 @@ module Bgp_route_network_layer_reachability_information : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?path_id:int -> ?prefix:string -> unit -> t
+  val make : ?path_id:Gcloud_runtime.Uint32.t -> ?prefix:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -430,7 +430,7 @@ module Bgp_route : sig
         (** Output only. \[Output only\] BGP communities in human-readable A:B format. *)
     destination : Bgp_route_network_layer_reachability_information.t option;
         (** Output only. \[Output only\] Destination IP range for the route, in human-readable CIDR format *)
-    med : int option;
+    med : Gcloud_runtime.Uint32.t option;
         (** Output only. \[Output only\] BGP multi-exit discriminator *)
     origin : Bgp_route_origin.t option;
         (** Output only. \[Output only\] BGP origin (EGP, IGP or INCOMPLETE) *)
@@ -443,7 +443,7 @@ module Bgp_route : sig
     ?as_paths:Bgp_route_as_path.t list ->
     ?communities:string list ->
     ?destination:Bgp_route_network_layer_reachability_information.t ->
-    ?med:int ->
+    ?med:Gcloud_runtime.Uint32.t ->
     ?origin:Bgp_route_origin.t ->
     unit ->
     t
@@ -723,7 +723,7 @@ module Router_bgp : sig
         (** User-specified list of prefix groups to advertise in custom mode. This field can only be populated if advertise_mode is CUSTOM and is advertised to all peers of the router. These groups will be advertised in addition to any specified prefixes. Leave this field blank to advertise no custom groups. *)
     advertised_ip_ranges : Router_advertised_ip_range.t list option;
         (** User-specified list of individual IP ranges to advertise in custom mode. This field can only be populated if advertise_mode is CUSTOM and is advertised to all peers of the router. These IP ranges will be advertised in addition to any specified groups. Leave this field blank to advertise no custom IP ranges. *)
-    asn : int option;
+    asn : Gcloud_runtime.Uint32.t option;
         (** Local BGP Autonomous System Number (ASN). Must be anRFC6996 private ASN, either 16-bit or 32-bit. The value will be fixed for this router resource. All VPN tunnels that link to this router will have the same local ASN. *)
     identifier_range : string option;
         [@ocaml.doc
@@ -732,7 +732,7 @@ module Router_bgp : sig
            169.254.0.0/16), of size at least /30, even if the BGP sessions are \
            over IPv6. It must not overlap with any IPv4 BGP session ranges.\n\n\
            Other vendors commonly call this \"router ID\"."]
-    keepalive_interval : int option;
+    keepalive_interval : Gcloud_runtime.Uint32.t option;
         (** The interval in seconds between BGP keepalive messages that are sent to the peer.
 
 Hold time is three times the interval at which keepalive messages are sent, and the hold time is the maximum number of seconds allowed to elapse between successive keepalive messages that BGP receives from a peer.
@@ -749,9 +749,9 @@ If set, this value must be between 20 and 60. The default is 20. *)
     ?advertise_mode:Router_bgp_advertise_mode.t ->
     ?advertised_groups:string list ->
     ?advertised_ip_ranges:Router_advertised_ip_range.t list ->
-    ?asn:int ->
+    ?asn:Gcloud_runtime.Uint32.t ->
     ?identifier_range:string ->
-    ?keepalive_interval:int ->
+    ?keepalive_interval:Gcloud_runtime.Uint32.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -803,19 +803,19 @@ end
 @canonical Gcloud_compute_v1.Router_bgp_peer_bfd *)
 module Router_bgp_peer_bfd : sig
   type t = {
-    min_receive_interval : int option;
+    min_receive_interval : Gcloud_runtime.Uint32.t option;
         (** The minimum interval, in milliseconds, between BFD control packets received from the peer router. The actual value is negotiated between the two routers and is equal to the greater of this value and the transmit interval of the other router.
 
 If set, this value must be between 1000 and 30000.
 
 The default is 1000. *)
-    min_transmit_interval : int option;
+    min_transmit_interval : Gcloud_runtime.Uint32.t option;
         (** The minimum interval, in milliseconds, between BFD control packets transmitted to the peer router. The actual value is negotiated between the two routers and is equal to the greater of this value and the corresponding receive interval of the other router.
 
 If set, this value must be between 1000 and 30000.
 
 The default is 1000. *)
-    multiplier : int option;
+    multiplier : Gcloud_runtime.Uint32.t option;
         (** The number of consecutive BFD packets that must be missed before BFD declares that a peer is unavailable.
 
 If set, the value must be a value between 5 and 16.
@@ -832,9 +832,9 @@ If set to ACTIVE, the Cloud Router will initiate the BFD session for this BGP pe
   (** JSON codec. *)
 
   val make :
-    ?min_receive_interval:int ->
-    ?min_transmit_interval:int ->
-    ?multiplier:int ->
+    ?min_receive_interval:Gcloud_runtime.Uint32.t ->
+    ?min_transmit_interval:Gcloud_runtime.Uint32.t ->
+    ?multiplier:Gcloud_runtime.Uint32.t ->
     ?session_initialization_mode:
       Router_bgp_peer_bfd_session_initialization_mode.t ->
     unit ->
@@ -932,7 +932,7 @@ module Router_bgp_peer : sig
            message). These IP ranges are advertised in addition to any \
            specified groups. Leave this field blank to advertise no custom IP \
            ranges."]
-    advertised_route_priority : int option;
+    advertised_route_priority : Gcloud_runtime.Uint32.t option;
         (** The priority of routes advertised to this BGP peer. Where there is more than one matching route of maximum length, the routes with the lowest priority value win. *)
     bfd : Router_bgp_peer_bfd.t option;
         (** BFD configuration for the BGP peering. *)
@@ -971,7 +971,7 @@ If set to FALSE, any active session with the peer is terminated and all associat
         (** Present if MD5 authentication is enabled for the peering. Must be the name of one of the entries in the Router.md5_authentication_keys. The field must comply with RFC1035. *)
     name : string option;
         (** Name of this BGP peer. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression [[a-z]([-a-z0-9]*[a-z0-9])?] which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. Pattern: [[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?]. *)
-    peer_asn : int option;
+    peer_asn : Gcloud_runtime.Uint32.t option;
         (** Peer BGP Autonomous System Number (ASN). Each BGP interface may use a different value. *)
     peer_ip_address : string option;
         (** IP address of the BGP interface outside Google Cloud Platform. *)
@@ -990,7 +990,7 @@ If set to FALSE, any active session with the peer is terminated and all associat
     ?advertise_mode:Router_bgp_peer_advertise_mode.t ->
     ?advertised_groups:string list ->
     ?advertised_ip_ranges:Router_advertised_ip_range.t list ->
-    ?advertised_route_priority:int ->
+    ?advertised_route_priority:Gcloud_runtime.Uint32.t ->
     ?bfd:Router_bgp_peer_bfd.t ->
     ?custom_learned_ip_ranges:Router_bgp_peer_custom_learned_ip_range.t list ->
     ?custom_learned_route_priority:int ->
@@ -1006,7 +1006,7 @@ If set to FALSE, any active session with the peer is terminated and all associat
     ?management_type:Router_bgp_peer_management_type.t ->
     ?md5_authentication_key_name:string ->
     ?name:string ->
-    ?peer_asn:int ->
+    ?peer_asn:Gcloud_runtime.Uint32.t ->
     ?peer_ip_address:string ->
     ?peer_ipv4_nexthop_address:string ->
     ?peer_ipv6_nexthop_address:string ->
@@ -1319,7 +1319,7 @@ The following examples are valid match expressions for private NAT:
 [nexthop.is_hybrid]
 
 (NAT 64) [isIPv6(source.ip)] *)
-    rule_number : int option;
+    rule_number : Gcloud_runtime.Uint32.t option;
         (** An integer uniquely identifying a rule in the list. The rule number must be a positive value between 0 and 65000, and must be unique among rules within a NAT. *)
   }
 
@@ -1330,7 +1330,7 @@ The following examples are valid match expressions for private NAT:
     ?action:Router_nat_rule_action.t ->
     ?description:string ->
     ?match_:string ->
-    ?rule_number:int ->
+    ?rule_number:Gcloud_runtime.Uint32.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2222,7 +2222,7 @@ module Router_status_bgp_peer_status : sig
         (** Informs whether MD5 authentication is enabled on this BGP peer. *)
     name : string option;
         (** Output only. Name of this BGP peer. Unique within the Routers resource. *)
-    num_learned_routes : int option;
+    num_learned_routes : Gcloud_runtime.Uint32.t option;
         (** Output only. Number of routes learned from the remote BGP Peer. *)
     peer_ip_address : string option;
         (** Output only. IP address of the remote BGP interface. *)
@@ -2259,7 +2259,7 @@ module Router_status_bgp_peer_status : sig
     ?linked_vpn_tunnel:string ->
     ?md5_auth_enabled:bool ->
     ?name:string ->
-    ?num_learned_routes:int ->
+    ?num_learned_routes:Gcloud_runtime.Uint32.t ->
     ?peer_ip_address:string ->
     ?peer_ipv4_nexthop_address:string ->
     ?peer_ipv6_nexthop_address:string ->

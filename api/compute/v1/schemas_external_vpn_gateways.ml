@@ -4,7 +4,7 @@
 
 module External_vpn_gateway_interface = struct
   type t = {
-    id : int option;
+    id : Gcloud_runtime.Uint32.t option;
     ip_address : string option;
     ipv6_address : string option;
   }
@@ -12,7 +12,7 @@ module External_vpn_gateway_interface = struct
   let jsont =
     Jsont.Object.map ~kind:"External_vpn_gateway_interface"
       (fun id ip_address ipv6_address -> { id; ip_address; ipv6_address })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "ipAddress" (Jsont.option Jsont.string)

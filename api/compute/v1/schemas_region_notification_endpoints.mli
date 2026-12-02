@@ -17,7 +17,7 @@ module Notification_endpoint_grpc_settings : sig
            field in gRPC requests."]
     resend_interval : Schemas_8d29f933.Duration.t option;
         (** Optional. This field is used to configure how often to send a full update of all non-healthy backends. If unspecified, full updates are not sent. If specified, must be in the range between 600 seconds to 3600 seconds. Nanos are disallowed. Can only be set for regional notification endpoints. *)
-    retry_duration_sec : int option;
+    retry_duration_sec : Gcloud_runtime.Uint32.t option;
         (** How much time (in seconds) is spent attempting notification retries until a successful response is received. Default is 30s. Limit is 20m (1200s). Must be a positive number. *)
   }
 
@@ -29,7 +29,7 @@ module Notification_endpoint_grpc_settings : sig
     ?endpoint:string ->
     ?payload_name:string ->
     ?resend_interval:Schemas_8d29f933.Duration.t ->
-    ?retry_duration_sec:int ->
+    ?retry_duration_sec:Gcloud_runtime.Uint32.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

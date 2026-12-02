@@ -31,7 +31,7 @@ end
 @canonical Gcloud_compute_v1.Interconnect_application_aware_interconnect_bandwidth_percentage *)
 module Interconnect_application_aware_interconnect_bandwidth_percentage : sig
   type t = {
-    percentage : int option;
+    percentage : Gcloud_runtime.Uint32.t option;
         (** Bandwidth percentage for a specific traffic class. *)
     traffic_class :
       Interconnect_application_aware_interconnect_bandwidth_percentage_traffic_class
@@ -44,7 +44,7 @@ module Interconnect_application_aware_interconnect_bandwidth_percentage : sig
   (** JSON codec. *)
 
   val make :
-    ?percentage:int ->
+    ?percentage:Gcloud_runtime.Uint32.t ->
     ?traffic_class:
       Interconnect_application_aware_interconnect_bandwidth_percentage_traffic_class
       .t ->

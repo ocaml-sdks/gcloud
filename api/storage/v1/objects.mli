@@ -356,7 +356,7 @@ val list :
   ?include_folders_as_prefixes:bool ->
   ?include_trailing_delimiter:bool ->
   ?match_glob:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?page_token:string ->
   ?prefix:string ->
   ?projection:Projection.t ->

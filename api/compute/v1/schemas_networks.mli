@@ -33,7 +33,8 @@ module Exchanged_peering_route : sig
         (** True if the peering route has been imported from a peer. The actual import happens if the field networkPeering.importCustomRoutes is true for this network, and networkPeering.exportCustomRoutes is true for the peer network, and the import does not result in a route conflict. *)
     next_hop_region : string option;
         (** The region of peering route next hop, only applies to dynamic routes. *)
-    priority : int option;  (** The priority of the peering route. *)
+    priority : Gcloud_runtime.Uint32.t option;
+        (** The priority of the peering route. *)
     type_ : Exchanged_peering_route_type.t option;
         (** The type of the peering route. *)
   }
@@ -45,7 +46,7 @@ module Exchanged_peering_route : sig
     ?dest_range:string ->
     ?imported:bool ->
     ?next_hop_region:string ->
-    ?priority:int ->
+    ?priority:Gcloud_runtime.Uint32.t ->
     ?type_:Exchanged_peering_route_type.t ->
     unit ->
     t

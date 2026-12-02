@@ -32,7 +32,7 @@ val list :
   project:string ->
   region:string ->
   ?filter:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->

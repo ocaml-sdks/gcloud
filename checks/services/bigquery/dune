@@ -1,0 +1,38 @@
+; Live checks of the BigQuery layer (opt-in, not run by dune test), with
+; the Lwt and Eio instances, in the project GCLOUD_CHECK_PROJECT: they
+; create a dataset gcloud_ocaml_check_* and delete it. See scenarios.ml.
+
+(library
+ (name bigquery_live_scenarios)
+ (modules scenarios)
+ (libraries
+  gcloud_bigquery
+  gcloud.runtime
+  gcloud-api.bigquery.v2
+  jsont
+  ptime))
+
+(executable
+ (name live_lwt)
+ (modules live_lwt)
+ (libraries
+  bigquery_live_scenarios
+  gcloud_bigquery
+  gcloud_bigquery_lwt
+  gcloud.runtime
+  gcloud-lwt
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(executable
+ (name live_eio)
+ (modules live_eio)
+ (libraries
+  bigquery_live_scenarios
+  gcloud_bigquery
+  gcloud_bigquery_eio
+  gcloud.runtime
+  gcloud-eio
+  eio
+  eio_main))

@@ -70,3 +70,32 @@
  (depends (ocaml (>= 5.1)) dune (yojson (>= 2.0.0)) openapi-gen
   (gcloud (and (= :version) :with-test)) (openapi-runtime :with-test)
   (jsont (and (>= 0.4.0) :with-test)) (bytesrw (and (>= 0.1.0) :with-test))))
+
+(package
+ (name gcloud-services)
+ (synopsis "Hand-written layers over the generated Google APIs, written once over a runner")
+ (description "One library per service (gcloud-services.bigquery, gcloud-services.logging, ...): a small interface for the common tasks, as a functor over a runner; instances in gcloud-services-lwt, gcloud-services-eio and gcloud-services-async. gcloud-services.logging-logs (a Logs reporter) is built where logs is installed.")
+ (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-api (= :version))
+  (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0)) (ptime (>= 1.1.0)))
+ (depopts logs))
+
+(package
+ (name gcloud-services-async)
+ (synopsis "The gcloud service layers with Async")
+ (depends (ocaml (>= 5.1)) dune (async_kernel (>= v0.16)) (core (>= v0.16))
+  (gcloud (= :version)) (gcloud-api (= :version)) (gcloud-async (= :version))
+  (gcloud-services (= :version)) (async_unix :with-test)))
+
+(package
+ (name gcloud-services-eio)
+ (synopsis "The gcloud service layers with Eio")
+ (depends (ocaml (>= 5.1)) dune (eio (>= 1.0)) (gcloud (= :version))
+  (gcloud-api (= :version)) (gcloud-eio (= :version))
+  (gcloud-services (= :version)) (eio_main :with-test)))
+
+(package
+ (name gcloud-services-lwt)
+ (synopsis "The gcloud service layers with Lwt")
+ (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-api (= :version))
+  (gcloud-lwt (= :version)) (gcloud-services (= :version)) (lwt (>= 5.7.0))
+  (openapi-lwt-curl :with-test)))

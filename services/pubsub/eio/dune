@@ -1,0 +1,9 @@
+(library
+ (name gcloud_pubsub_eio)
+ (public_name gcloud-services-eio.pubsub)
+ (libraries
+  gcloud-services.pubsub
+  gcloud-api.pubsub.v1
+  gcloud.runtime
+  gcloud-eio
+  eio))

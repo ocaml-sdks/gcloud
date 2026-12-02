@@ -74,6 +74,7 @@ module Client : sig
     ?user_agent:string ->
     ?allow_http:bool ->
     ?trust_urls:bool ->
+    ?universe_domain:string ->
     ?scopes:string list ->
     ?quota_project:string ->
     ?signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->

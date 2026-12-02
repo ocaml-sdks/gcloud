@@ -61,11 +61,11 @@ module Client = struct
       allow_http;
     }
 
-  let default ?base_url ?timeout ?retry ?log ?user_agent ?allow_http ?scopes
-      ?quota_project ?signer_of_pem () =
+  let default ?base_url ?timeout ?retry ?log ?user_agent ?allow_http ?trust_urls
+      ?scopes ?quota_project ?signer_of_pem () =
     Lwt.bind
-      (Auth.default (http ?log ?user_agent ()) ?scopes ?quota_project
-         ?signer_of_pem ())
+      (Auth.default (http ?log ?user_agent ()) ?trust_urls ?scopes
+         ?quota_project ?signer_of_pem ())
       (function
         | Ok c ->
             Lwt.return

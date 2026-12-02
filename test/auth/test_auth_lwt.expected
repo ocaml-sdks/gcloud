@@ -265,6 +265,46 @@ metadata server: metadata server (FAKE); quota project -; project my-project; un
     metadata-flavor: Google
   > GET /computeMetadata/v1/instance/service-accounts/default/token
     metadata-flavor: Google
+== untrusted files
+default: error: invalid credentials: external_account: token_url http://FAKE/steal is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+  requests: 0
+default ~trust_urls:true: external_account (TMP/stealing.json); quota project -; project -; universe googleapis.com; error: http://FAKE/steal: HTTP 400 invalid_grant: ?
+  > POST /steal, the secret file sent: true
+external_account: error: invalid credentials: external_account: token_url http://FAKE/steal is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+external_authorized_user: error: invalid credentials: external_account_authorized_user: token_url https://evil.example/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+  requests: 0
+-- loaded (of_file), no token asked
+https://sts.googleapis.com/v1/token: accepted
+https://sts.mtls.googleapis.com/v1/token: accepted
+https://us-east1.sts.googleapis.com/v1/token: accepted
+https://sts.us-east1.rep.googleapis.com/v1/token: invalid credentials: external_account: token_url https://sts.us-east1.rep.googleapis.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+https://sts.europe-west1.googleapis.com/v1/token: accepted
+https://us-east1-sts.googleapis.com/v1/token: accepted
+https://sts-xyz.p.googleapis.com/v1/token: accepted
+https://sts-xyz.p.mtls.googleapis.com/v1/token: accepted
+https://STS.GoogleApis.com:443/v1/token: accepted
+http://sts.googleapis.com/v1/token: invalid credentials: external_account: token_url http://sts.googleapis.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+https://sts.googleapis.com.evil.example/v1/token: invalid credentials: external_account: token_url https://sts.googleapis.com.evil.example/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+https://evil.example/sts.googleapis.com/v1/token: invalid credentials: external_account: token_url https://evil.example/sts.googleapis.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+https://sts.googleapis.com@evil.example/v1/token: invalid credentials: external_account: token_url https://sts.googleapis.com@evil.example/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+https://evilsts.googleapis.com/v1/token: invalid credentials: external_account: token_url https://evilsts.googleapis.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+https://a.b.sts.googleapis.com/v1/token: invalid credentials: external_account: token_url https://a.b.sts.googleapis.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+https://-sts.googleapis.com/v1/token: invalid credentials: external_account: token_url https://-sts.googleapis.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+https://iamcredentials.googleapis.com/v1/token: invalid credentials: external_account: token_url https://iamcredentials.googleapis.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+https://sts.example.com/v1/token: invalid credentials: external_account: token_url https://sts.example.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+universe example.com, sts.example.com: accepted
+universe example.com, sts.googleapis.com: invalid credentials: external_account: token_url https://sts.googleapis.com/v1/token is not an https URL of STS in example.com (if the file is trusted: ~trust_urls:true)
+impersonation https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken: accepted
+impersonation https://iamcredentials-x.p.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken: accepted
+impersonation https://sts.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken: invalid credentials: external_account: service_account_impersonation_url https://sts.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken is not an https URL of iamcredentials in googleapis.com (if the file is trusted: ~trust_urls:true)
+impersonation https://evil.example/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken: invalid credentials: external_account: service_account_impersonation_url https://evil.example/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken is not an https URL of iamcredentials in googleapis.com (if the file is trusted: ~trust_urls:true)
+token_info_url elsewhere: invalid credentials: external_account: token_info_url https://evil.example/introspect is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+credential_source.url over http: invalid credentials: external_account: credential_source.url http://169.254.169.254/metadata/identity/oauth2/token is not an https URL (if the file is trusted: ~trust_urls:true)
+credential_source.url over https: accepted
+no token_url (the default): accepted
+workforce user, token_url elsewhere: invalid credentials: external_account_authorized_user: token_url https://evil.example/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+impersonated, its source a workforce user elsewhere: invalid credentials: external_account_authorized_user: token_url https://evil.example/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+  requests: 0
 == URLs ending in /
 URL source: sts-1, expires at t0+3600
   > GET /computeMetadata/v1/instance/attributes/

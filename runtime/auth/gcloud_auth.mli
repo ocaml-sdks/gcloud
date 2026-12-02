@@ -112,6 +112,7 @@ module File : sig
     audience : string;
     subject_token_type : string;
     token_url : string option;  (** Default [https://sts.UNIVERSE/v1/token]. *)
+    token_info_url : string option;  (** Checked ({!check_urls}), not used. *)
     service_account_impersonation_url : string option;
     token_lifetime_seconds : int option;
         (** [service_account_impersonation.token_lifetime_seconds]. *)
@@ -128,6 +129,7 @@ module File : sig
     audience : string option;  (** The workforce pool provider; not used. *)
     refresh_token : string;
     token_url : string;  (** [https://sts.googleapis.com/v1/oauth/token]. *)
+    token_info_url : string option;  (** Checked ({!check_urls}), not used. *)
     client_id : string;
     client_secret : string;
     quota_project_id : string option;
@@ -135,8 +137,8 @@ module File : sig
   }
   (** [external_account_authorized_user]: what
       [gcloud auth application-default login] writes for a workforce
-      identity federation user. [token_info_url], [revoke_url], and a
-      [token] with its [expiry] are ignored. *)
+      identity federation user. [revoke_url], and a [token] with its
+      [expiry] are ignored. *)
 
   type t =
     | Authorized_user of authorized_user
@@ -167,6 +169,40 @@ module File : sig
   (** The service account of an impersonation URL
       ([.../serviceAccounts/EMAIL:generateAccessToken]). *)
 end
+
+(** {1:untrusted Untrusted files}
+
+    A credential file names URLs the library sends requests to, with
+    secrets: an [external_account] file's subject token (read from a local
+    file or a URL it names) goes to its [token_url]. Google's warning
+    (cloud.google.com/docs/authentication/client-libraries, "Security
+    requirements when using credential configurations from an external
+    source", 2026-12-01): "When you accept credential configurations from
+    an external source, you must validate the configuration before using
+    it. If you don't validate the configuration, a malicious actor could
+    use the credential to compromise your systems and data." Google's
+    libraries do not check the URLs; this one does, by default
+    ({!check_urls}), with [~trust_urls:true] to skip it. The subject
+    token's own source ([credential_source.file], a local path, and
+    [credential_source.url], an identity provider's endpoint) cannot be
+    checked that way: do not load a file of [external_account] type from
+    a source you do not trust. *)
+
+val check_urls : File.t -> (unit, error) result
+(** What the default chain, {!S.of_file}, {!S.external_account} and
+    {!S.external_authorized_user} check unless [~trust_urls:true]: in
+    [external_account] and [external_account_authorized_user] files
+    (also as the source of an impersonation), [token_url],
+    [token_info_url] and [service_account_impersonation_url] are [https]
+    URLs of STS and IAM Credentials hosts of the file's universe domain
+    (UNIVERSE, by default [googleapis.com]): [sts.UNIVERSE],
+    [L.sts.UNIVERSE], [sts.L.UNIVERSE], [L-sts.UNIVERSE],
+    [sts-L.p.UNIVERSE] ([L] one DNS label; for STS, [.mtls] may precede
+    [.UNIVERSE]), and the same with [iamcredentials] (the patterns
+    google-auth-library-python applied from 2.7.0 to 2.16.0, which Google
+    removed to support other universes); [credential_source.url] is an
+    [https] URL. A refused file is {!Invalid_credentials} naming the
+    field. AWS sources (not implemented) are not checked. *)
 
 (** {1 Where ADC looks} *)
 
@@ -367,12 +403,14 @@ module type S = sig
       [exp] claim. (The Python library's [Credentials.id_token].) *)
 
   val external_authorized_user :
-    http -> File.external_authorized_user -> provider
+    http -> ?trust_urls:bool -> File.external_authorized_user -> provider
   (** Workforce identity federation users
       ([gcloud auth application-default login] with a login configuration):
       a refresh-token grant at the file's [token_url] (STS), with the client
       id and secret by HTTP basic authentication. [expires_in] is required
-      in the answer. A rotated refresh token is used from then on. *)
+      in the answer. A rotated refresh token is used from then on. The
+      URLs are checked first ({!Gcloud_auth.check_urls}) unless
+      [trust_urls] (default [false]). *)
 
   val service_account :
     http ->
@@ -525,6 +563,7 @@ module type S = sig
 
   val external_account :
     http ->
+    ?trust_urls:bool ->
     ?read_file:(string -> (string, string) result) ->
     ?scopes:string list ->
     File.external_account ->
@@ -532,12 +571,16 @@ module type S = sig
   (** Workload identity federation: the subject token (file or URL source),
       exchanged at STS, then, with [service_account_impersonation_url],
       exchanged for the service account's token. Executable and AWS sources
-      fail with {!Gcloud_auth.Unsupported}. *)
+      fail with {!Gcloud_auth.Unsupported}. The URLs are checked first
+      ({!Gcloud_auth.check_urls}) unless [trust_urls] (default [false]):
+      see {{!Gcloud_auth.untrusted}untrusted files} for what is left to
+      the caller. *)
 
   (** {2 The default chain} *)
 
   val of_file :
     http ->
+    ?trust_urls:bool ->
     ?getenv:(string -> string option) ->
     ?read_file:(string -> (string, string) result) ->
     ?signer_of_pem:(string -> (Jwt.signer, string) result) ->
@@ -552,10 +595,13 @@ module type S = sig
       self-signed JWT with scopes. The quota project is [quota_project],
       else [GOOGLE_CLOUD_QUOTA_PROJECT], else the file's. The project id is
       [GOOGLE_CLOUD_PROJECT] (or [GCLOUD_PROJECT]), else the key's
-      [project_id]. *)
+      [project_id]. Federation files are refused unless their URLs pass
+      {!Gcloud_auth.check_urls} or [trust_urls] (default [false]): see
+      {{!Gcloud_auth.untrusted}untrusted files}. *)
 
   val default :
     http ->
+    ?trust_urls:bool ->
     ?getenv:(string -> string option) ->
     ?read_file:(string -> (string, string) result) ->
     ?file_exists:(string -> bool) ->
@@ -576,7 +622,7 @@ module type S = sig
       ({!Gcloud_auth.gcloud_project}); for the metadata server, to
       [project/project-id].
       [read_file] defaults to reading with the standard library,
-      [file_exists] to [Sys.file_exists]. *)
+      [file_exists] to [Sys.file_exists]. [trust_urls] as in {!of_file}. *)
 end
 
 module Make (Io : IO) : S with type 'a io = 'a Io.t

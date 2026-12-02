@@ -1026,6 +1026,68 @@ module Make (R : RUNNER) = struct
 
   (* After the cleanup: what is named gcloud-ocaml-check-*, this run's
      (a failure) and others' (printed: another run, the media checks). *)
+  (* Reserved expansion ({+topic}): a topic ID with the characters Pub/Sub
+     allows beyond [A-Za-z0-9-_.] (+, ~, %), its path written by
+     Gcloud_runtime.path_reserved (+ kept, % as %25, as
+     google-api-go-client does), by Openapi_runtime.path_reserved (+ as
+     %2B too), and verbatim (python's uritemplate 4.2, for a value with a
+     valid %XX). Each topic is created, read back and deleted at the same
+     path; the name the server gives is shown after the prefix. Only the
+     first must be the ID asked for. *)
+  let reserved_names () =
+    let parent = "projects/" ^ project in
+    let* () =
+      iter
+        (fun (what, tag, encode) ->
+          let id = Printf.sprintf "%s-%s-r+s~t%%41" prefix tag in
+          let name = parent ^ "/topics/" ^ id in
+          let create =
+            P.Projects.Topics.create ~name ~body:(P.Topic.make ()) ()
+          in
+          let dir = Filename.dirname create.path in
+          let at (op : _ G.op) = { op with path = dir ^ "/" ^ encode id } in
+          let short n =
+            let p = String.length prefix in
+            match String.index_opt n '/' with
+            | _ when has_prefix prefix (Filename.basename n) ->
+                "PREFIX"
+                ^ String.sub (Filename.basename n) p
+                    (String.length (Filename.basename n) - p)
+            | _ -> n
+          in
+          pr "names, %s: path .../%s" what (short (encode id));
+          let* r = attempt (fun () -> R.run (at create)) in
+          match r with
+          | Error e ->
+              Format.printf "names, %s: create: %a@." what G.pp_error e;
+              R.return ()
+          | Ok (t : P.Topic.t) ->
+              let delete = at (P.Projects.Topics.delete ~topic:name ()) in
+              on_cleanup ("topic " ^ t.name) (fun () -> R.run delete);
+              pr "names, %s: created %s (the ID asked for: %b)" what
+                (short t.name) (t.name = name);
+              if tag = "a" then
+                check "names: Gcloud_runtime.path_reserved's ID" (t.name = name);
+              let* g =
+                attempt (fun () ->
+                    R.run (at (P.Projects.Topics.get ~topic:name ())))
+              in
+              pr "names, %s: get at the same path: %s" what
+                (match g with
+                | Ok (g : P.Topic.t) -> short g.name
+                | Error e -> Format.asprintf "%a" G.pp_error e);
+              let* () = R.run delete in
+              cleaned ("topic " ^ t.name);
+              pr "names, %s: deleted at the same path" what;
+              R.return ())
+        [
+          ("Gcloud_runtime.path_reserved", "a", G.path_reserved);
+          ("Openapi_runtime.path_reserved", "b", Openapi_runtime.path_reserved);
+          ("verbatim", "c", Fun.id);
+        ]
+    in
+    R.return ()
+
   let leftovers () =
     let parent = "projects/" ^ project in
     let ours n = has_prefix prefix (Filename.basename n) in
@@ -1084,6 +1146,7 @@ module Make (R : RUNNER) = struct
       R.catch
         (fun () ->
           let* () = part "pubsub" pubsub in
+          let* () = part "names" reserved_names in
           let* () = part "secretmanager" secretmanager in
           let* () = part "storage" storage in
           let* () = part "logging" logging in

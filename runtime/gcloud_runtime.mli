@@ -58,6 +58,16 @@ val is_loopback : string -> bool
 (** Whether a host ({!url}[.host]) is this machine's: [localhost],
     [*.localhost], [127.x.y.z], [[::1]]. *)
 
+val plain_http_host : ?base_url:string -> 'a op -> string option
+(** The host an operation's request goes to ([base_url]: the client's
+    override), if over plain [http] and not loopback ({!is_loopback}). *)
+
+val check_plain_http :
+  what:string -> allow:bool -> ?base_url:string -> 'a op -> unit
+(** Raises [Invalid_argument] (naming [what]) if credentials sent with
+    the operation would go over plain [http] to another machine, unless
+    [allow]: how the runners refuse it. *)
+
 (** {1 Formats}
 
     Google's string formats, as the generated types have them (PLAN 6.7):

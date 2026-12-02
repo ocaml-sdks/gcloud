@@ -11,6 +11,10 @@ module type RUNNER = sig
   val client : base_url:string -> client
   (** Anonymous, retrying after 10 ms. *)
 
+  val client_with :
+    ?allow_http:bool -> base_url:string -> Gcloud_runtime.auth -> client
+  (** With these credentials, no retry. *)
+
   val return : 'a -> 'a io
   val bind : 'a io -> ('a -> 'b io) -> 'b io
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
@@ -635,8 +639,46 @@ module Make (R : RUNNER) = struct
     F.clear server;
     R.return ()
 
+  (* Credentials over plain http go to this machine only, unless allowed
+     (review-auth 10). *)
+  let plain_http server =
+    pr "== credentials over plain http";
+    F.set_handler server (fun _ -> F.json {|{"name":"t"}|});
+    let get = P.Projects.Topics.get ~topic:"projects/p/topics/t" () in
+    let try_ what ?allow_http base_url auth =
+      let* r =
+        R.catch
+          (fun () ->
+            R.bind
+              (R.run (R.client_with ?allow_http ~base_url auth) get)
+              (fun _ -> R.return "sent"))
+          (function
+            | Invalid_argument m -> R.return ("refused: " ^ m)
+            | G.Error (G.Other (Openapi_runtime.Transport _)) ->
+                R.return "sent (no such host)"
+            | e -> R.return (Printexc.to_string e))
+      in
+      pr "%s: %s" what r;
+      R.return ()
+    in
+    let remote = "http://emulator.invalid:8085" in
+    let* () = try_ "a token, remote" remote (G.Bearer "secret-token") in
+    let* () = try_ "an API key, remote" remote (G.Api_key "secret-key") in
+    let* () =
+      try_ "a token, remote, ~allow_http:true" ~allow_http:true remote
+        (G.Bearer "secret-token")
+    in
+    let* () = try_ "anonymous, remote" remote G.Anonymous in
+    let* () = try_ "a token, https" "https://emulator.invalid" (G.Bearer "t") in
+    let* () =
+      try_ "a token, loopback" (F.base_url server) (G.Bearer "secret-token")
+    in
+    show_requests server;
+    R.return ()
+
   let main server =
     let client = R.client ~base_url:(F.base_url server) in
+    let* () = plain_http server in
     let* () = pages server client in
     let* () = retries server client in
     let* () = operations server client in

@@ -38,10 +38,13 @@ module Client = struct
     runner : R.Client.t;
     credentials : credentials;
     quota_project : string option;
+    allow_http : bool;
   }
 
-  let make ?base_url ?timeout ?retry ?log ?user_agent ?quota_project auth =
+  let make ?base_url ?timeout ?retry ?log ?user_agent ?quota_project
+      ?(allow_http = false) auth =
     {
+      allow_http;
       runner =
         R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
           (Gcloud_runtime.runner_auth auth);
@@ -49,8 +52,10 @@ module Client = struct
       quota_project;
     }
 
-  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent c =
+  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent
+      ?(allow_http = false) c =
     {
+      allow_http;
       runner =
         R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
           (Openapi_runtime.Headers []);
@@ -58,13 +63,15 @@ module Client = struct
       quota_project = None;
     }
 
-  let default ?base_url ?timeout ?retry ?log ?user_agent ?scopes ?quota_project
-      ?signer_of_pem () =
+  let default ?base_url ?timeout ?retry ?log ?user_agent ?allow_http ?scopes
+      ?quota_project ?signer_of_pem () =
     Deferred.map
       (Auth.default (http ?log ?user_agent ()) ?scopes ?quota_project
          ?signer_of_pem ())
       ~f:(function
-        | Ok c -> of_credentials ?base_url ?timeout ?retry ?log ?user_agent c
+        | Ok c ->
+            of_credentials ?base_url ?timeout ?retry ?log ?user_agent
+              ?allow_http c
         | Error e -> raise (Gcloud_runtime.Error (Gcloud_runtime.Auth e)))
 
   let credentials c =
@@ -78,24 +85,38 @@ let static (client : Client.t) auth op =
   | Some p -> Gcloud_runtime.with_headers [ ("x-goog-user-project", p) ] op
   | None -> op
 
-let run ?timeout ?retry ?idempotent (client : Client.t) op =
-  let send op =
-    result (fun () -> R.Client.run ?timeout ?retry ?idempotent client.runner op)
-  in
-  let finish = function
-    | Ok v -> v
-    | Error e -> raise (Gcloud_runtime.Error e)
-  in
+(* No credentials over plain http to another machine, unless allowed. *)
+let check_http (client : Client.t) op =
   match client.credentials with
-  | Static auth ->
-      Deferred.map
-        (send (static client auth op))
-        ~f:(fun r -> finish (Result.map_error Gcloud_runtime.of_runner_error r))
-  | Provider c ->
-      Deferred.map
-        (Auth.authorize c (fun headers ->
-             send (Gcloud_runtime.with_headers headers op)))
-        ~f:finish
+  | Static Gcloud_runtime.Anonymous -> ()
+  | Static _ | Provider _ ->
+      Gcloud_runtime.check_plain_http ~what:"Gcloud_async"
+        ~allow:client.allow_http
+        ?base_url:(R.Client.config client.runner).base_url op
+
+let run ?timeout ?retry ?idempotent (client : Client.t) op =
+  match check_http client op with
+  | exception e -> Io.fail e
+  | () -> (
+      let send op =
+        result (fun () ->
+            R.Client.run ?timeout ?retry ?idempotent client.runner op)
+      in
+      let finish = function
+        | Ok v -> v
+        | Error e -> raise (Gcloud_runtime.Error e)
+      in
+      match client.credentials with
+      | Static auth ->
+          Deferred.map
+            (send (static client auth op))
+            ~f:(fun r ->
+              finish (Result.map_error Gcloud_runtime.of_runner_error r))
+      | Provider c ->
+          Deferred.map
+            (Auth.authorize c (fun headers ->
+                 send (Gcloud_runtime.with_headers headers op)))
+            ~f:finish)
 
 module H = Gcloud_runtime.Helpers (struct
   type 'a io = 'a Deferred.t
@@ -150,13 +171,18 @@ let runner_errors f =
 
 (* [send op] with the client's credentials, as [run] sends requests. *)
 let authorised (client : Client.t) send op =
-  match client.credentials with
-  | Static auth -> runner_errors (fun () -> send (static client auth op))
-  | Provider c ->
-      Deferred.map
-        (Auth.authorize c (fun headers ->
-             result (fun () -> send (Gcloud_runtime.with_headers headers op))))
-        ~f:(function Ok v -> v | Error e -> raise (Gcloud_runtime.Error e))
+  match check_http client op with
+  | exception e -> Io.fail e
+  | () -> (
+      match client.credentials with
+      | Static auth -> runner_errors (fun () -> send (static client auth op))
+      | Provider c ->
+          Deferred.map
+            (Auth.authorize c (fun headers ->
+                 result (fun () ->
+                     send (Gcloud_runtime.with_headers headers op))))
+            ~f:(function
+              | Ok v -> v | Error e -> raise (Gcloud_runtime.Error e)))
 
 module Media = struct
   module M = Gcloud_media.Make (struct
@@ -197,17 +223,26 @@ module Media = struct
                          ~headers:r.headers ~status:r.status r.body)))
             else r)
       in
-      match client.credentials with
-      | Provider _ when credentials -> authorised client send op
-      | Static _ when credentials ->
-          let op =
-            match client.quota_project with
-            | Some p ->
-                Gcloud_runtime.with_headers [ ("x-goog-user-project", p) ] op
-            | None -> op
-          in
-          runner_errors (fun () -> send op)
-      | Static _ | Provider _ -> runner_errors (fun () -> send op)
+      match
+        if credentials then
+          Gcloud_runtime.check_plain_http ~what:"Gcloud_async"
+            ~allow:client.allow_http op
+      with
+      | exception e -> Io.fail e
+      | () -> (
+          match client.credentials with
+          | Provider _ when credentials -> authorised client send op
+          | Static _ when credentials ->
+              let op =
+                match client.quota_project with
+                | Some p ->
+                    Gcloud_runtime.with_headers
+                      [ ("x-goog-user-project", p) ]
+                      op
+                | None -> op
+              in
+              runner_errors (fun () -> send op)
+          | Static _ | Provider _ -> runner_errors (fun () -> send op))
 
     let with_body ?timeout (client : Client.t) op f =
       Deferred.bind

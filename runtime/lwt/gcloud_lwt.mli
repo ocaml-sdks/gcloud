@@ -38,10 +38,15 @@ module Client : sig
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
     ?quota_project:string ->
+    ?allow_http:bool ->
     Gcloud_runtime.auth ->
     t
   (** [base_url] replaces the root URL of every operation (e.g. an emulator's,
-      [http://localhost:8085/]). [timeout]: per attempt, in seconds (default
+      [http://localhost:8085/]; emulators normally take an [Anonymous]
+      client). Credentials (but [Anonymous]) are not sent over plain [http]
+      to another machine than this one: such a request fails with
+      [Invalid_argument] before any token is fetched, unless [allow_http]
+      (default [false]). [timeout]: per attempt, in seconds (default
       60). [user_agent] is prepended to {!Gcloud_runtime.user_agent}.
       [quota_project] is sent as [x-goog-user-project]. [retry]: the policy
       (default {!Openapi_runtime.Retry.default}: 2 retries); what is retried
@@ -54,11 +59,12 @@ module Client : sig
     ?retry:Openapi_runtime.Retry.t ->
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
+    ?allow_http:bool ->
     Auth.credentials ->
     t
   (** A client whose requests carry the credentials' token (renewed as
       needed) and quota project. A request refused with 401 is sent once
-      more with a new token. *)
+      more with a new token. [allow_http] as in {!make}. *)
 
   val default :
     ?base_url:string ->
@@ -66,6 +72,7 @@ module Client : sig
     ?retry:Openapi_runtime.Retry.t ->
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
+    ?allow_http:bool ->
     ?scopes:string list ->
     ?quota_project:string ->
     ?signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->

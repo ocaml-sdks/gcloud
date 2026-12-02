@@ -48,6 +48,7 @@ module Client : sig
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
     ?quota_project:string ->
+    ?allow_http:bool ->
     Gcloud_runtime.auth ->
     conn ->
     t
@@ -59,6 +60,7 @@ module Client : sig
     ?retry:Openapi_runtime.Retry.t ->
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
+    ?allow_http:bool ->
     Auth.credentials ->
     conn ->
     t
@@ -70,6 +72,7 @@ module Client : sig
     ?retry:Openapi_runtime.Retry.t ->
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
+    ?allow_http:bool ->
     ?scopes:string list ->
     ?quota_project:string ->
     ?signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->

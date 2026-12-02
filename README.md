@@ -1,12 +1,14 @@
 # gcloud: Google APIs from OCaml
 
-Bindings to Google APIs generated from their Discovery documents, with the
-OpenAPI generator, runtime and runners of the Cloudflare bindings
-(`~/tmp/cloudflare`). Phases 0 to 2 of `PLAN.md` (one thin slice, the
-generator on every Discovery document, application default credentials)
-and the first half of Phase 3 (pages, long-running operations, errors and
-retries), with media upload and download. Decisions and open problems:
-`dev/notes/phase0.md`, `phase1.md`, `auth.md`, `phase3.md`, `media.md`;
+Bindings to Google APIs generated from their Discovery documents, with
+`openapi-gen`'s generator, runtime and runners
+(`github.com/vouillon/openapi-gen`, `~/tmp/openapi-gen`; a branch of it,
+`gcloud-support`, carries what Google needs and upstream lacks). Phases 0
+to 2 of `PLAN.md` (one thin slice, the generator on every Discovery
+document, application default credentials) and the first half of Phase 3
+(pages, long-running operations, errors and retries), with media upload and
+download. Decisions and open problems: `dev/notes/phase0.md`, `phase1.md`,
+`auth.md`, `phase3.md`, `media.md`, `port.md` (the move to `openapi-gen`);
 sizes: `dev/notes/size.md`.
 
 ## What exists
@@ -32,9 +34,11 @@ sizes: `dev/notes/size.md`.
   generates (`dev/notes/phase1.md`). Operations perform no I/O: they
   return a `Gcloud_runtime.op`.
 - `runtime/`: `Gcloud_runtime` (`gcloud.runtime`: credentials, Google's
-  errors), and the runners `Gcloud_lwt`, `Gcloud_eio` and `Gcloud_async`
-  (`gcloud-lwt`, `gcloud-eio`, `gcloud-async`; Async compiled, not
-  tested), thin layers over Cloudflare's.
+  errors, time types, and `Gcloud_runtime.Api`, the API the runners are
+  instantiated with), and the runners `Gcloud_lwt`, `Gcloud_eio` and
+  `Gcloud_async` (`gcloud-lwt`, `gcloud-eio`, `gcloud-async`; Async
+  compiled, not tested), thin layers over `Openapi_lwt.Make
+  (Gcloud_runtime.Api)` and the like.
   - `auth/`: `Gcloud_auth` (`gcloud.auth`), application default
     credentials, written once over the runners' I/O.
   - `auth/service_account/`: RS256 for service-account keys
@@ -57,8 +61,12 @@ sizes: `dev/notes/size.md`.
   `gcloud-ocaml-check-media-*` bucket of `GCLOUD_CHECK_PROJECT`, deleted at
   the end.
 - `checks/auth/`: which application default credentials this machine has.
-- `vendor/cloudflare`: a symlink to the `gcloud-support` worktree of the
-  Cloudflare repository, built as a vendored directory (only what is used).
+- `checks/js/`: a js_of_ocaml smoke test (`node
+  _build/default/checks/js/smoke.bc.js`: a public bucket, anonymously,
+  with `openapi-lwt-js`'s fetch).
+- `vendor/openapi-gen`: a symlink to the `gcloud-support` worktree of
+  `openapi-gen` (`~/tmp/openapi-gen-gcloud`), built as a vendored
+  directory (only what is used).
 
 ```ocaml
 let client = Gcloud_lwt.Client.make Gcloud_runtime.Anonymous in
@@ -82,8 +90,17 @@ as zero where a member is left out.
 ```ocaml
 let topic = Gcloud_pubsub_v1.Topic.make ~name:"projects/p/topics/t" () in
 (* topic.labels : string Gcloud_runtime.String_map.t (empty),
-   topic.message_retention_duration : string option (a Duration) *)
+   topic.message_retention_duration : Ptime.Span.t option (a Duration) *)
 ```
+
+Formats (PLAN 6.7): `google-datetime` and `date-time` are `Ptime.t`,
+`date` is `Ptime.date`, `google-duration` is `Ptime.Span.t` (`"3.5s"`),
+`google-fieldmask` is a `string list` (`updateMask`), `int64` and
+`uint64` are `int64`, `byte` is decoded bytes. Times, durations and masks
+are always `option`s (no zero value); a malformed value fails decoding, and
+a value read back is the same instant, not the same text
+(`Gcloud_runtime.date_time`, `duration`, `field_mask` and their
+`_of_string`, `_to_string`).
 
 ## Pages, operations, errors
 
@@ -101,10 +118,13 @@ let topic = Gcloud_pubsub_v1.Topic.make ~name:"projects/p/topics/t" () in
   are waited for with their `wait` method. `Operation.cancel` where the API
   can.
 - Errors are `Gcloud_runtime.Error`; `Gcloud_runtime.Details` reads the
-  standard details (`ErrorInfo`, `RetryInfo`, `BadRequest`, ...). Requests
-  are retried (transport errors, 408, 429, 5xx; `Retry-After`, else
-  `RetryInfo`) only if idempotent by their HTTP method, unless
-  `~idempotent:true`.
+  standard details (`ErrorInfo`, `RetryInfo`, `BadRequest`, ...). Rate
+  limits (429) are retried whatever the method; transport errors, 408 and
+  5xx only if the request is idempotent by its HTTP method, unless
+  `~idempotent:true`; the delay is `Retry-After`, else `RetryInfo`, else
+  backoff (`Gcloud_runtime.retry_rules`; 409 is a conflict, not retried).
+  `GCLOUD_LOG=debug` (or `info`) logs requests (or retries and failures)
+  on stderr.
 
 ```ocaml
 let* topics = Gcloud_lwt.all client (Topics.list ~project:"projects/p" ()) in
@@ -169,18 +189,18 @@ Gcloud_lwt.run client (Gcloud_pubsub_v1.Projects.Topics.list ~project:"projects/
 
 ## Packages
 
-As the Cloudflare project's (`dune-project`; the `cloudflare-api*` and
-`cloudflare-gen` packages are the vendored ones):
+As `openapi-gen`'s (`dune-project`; the `openapi-*` packages are the
+vendored ones):
 
 | Package | Libraries | Depends on |
 |---|---|---|
-| `gcloud` | `gcloud.runtime`, `gcloud.auth`, `gcloud.media` | jsont, bytesrw, cloudflare-api |
-| `gcloud-lwt` | `gcloud-lwt` | gcloud, cloudflare-api, cloudflare-api-lwt (link a backend, e.g. cloudflare-api-lwt-curl), lwt |
-| `gcloud-eio` | `gcloud-eio` | gcloud, cloudflare-api, cloudflare-api-eio, eio, x509 |
-| `gcloud-async` | `gcloud-async` | gcloud, cloudflare-api, cloudflare-api-async, async_kernel, core |
+| `gcloud` | `gcloud.runtime`, `gcloud.auth`, `gcloud.media` | jsont, bytesrw, ptime, openapi-runtime |
+| `gcloud-lwt` | `gcloud-lwt` | gcloud, openapi-runtime, openapi-lwt (link a backend: openapi-lwt-curl, openapi-lwt-cohttp, openapi-lwt-js), lwt |
+| `gcloud-eio` | `gcloud-eio` | gcloud, openapi-runtime, openapi-eio, eio, x509 |
+| `gcloud-async` | `gcloud-async` | gcloud, openapi-runtime, openapi-async, async_kernel, core |
 | `gcloud-auth-service-account` | `gcloud-auth-service-account` | gcloud, mirage-crypto-pk, mirage-crypto-rng, x509 |
-| `gcloud-api` | `gcloud-api.<api>.<version>` | gcloud, jsont |
-| `gcloud-gen` | `gcloud-gen` (executable) | cloudflare-gen, yojson |
+| `gcloud-api` | `gcloud-api.<api>.<version>` | gcloud, jsont, ptime |
+| `gcloud-gen` | `gcloud-gen` (executable) | openapi-gen, yojson |
 
 Tests are in the package of what they exercise: `test/auth` in
 `gcloud-auth-service-account`, `gcloud-lwt` and `gcloud-eio`; `test/`,
@@ -198,6 +218,7 @@ GCLOUD_CHECK_PROJECT=p ./_build/default/checks/live_api/live_eio.exe  # resource
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/media/live_lwt.exe     # a bucket in p, ~4 MiB
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/media/live_eio.exe
 ./_build/default/checks/auth/auth_check.exe # prints the ADC source; no token
+node _build/default/checks/js/smoke.bc.js   # js_of_ocaml, network, no credentials
 ```
 
 ## Regenerating

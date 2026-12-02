@@ -158,6 +158,7 @@ type auth_error =
           that is not a token. *)
 
 val pp_auth_error : Format.formatter -> auth_error -> unit
+(** URLs printed with {!redact_url}. *)
 
 (** {2 Typed details}
 
@@ -303,12 +304,23 @@ val retry_rules : Retry.rules
     [:testIamPermissions]), and Storage's [PATCH] with
     [ifMetagenerationMatch] is idempotent. *)
 
+val log_redact : string list
+(** The query parameters whose values are secrets, replaced in logged URLs
+    and in this library's messages:
+    {!Openapi_runtime.Log.default_redact} ([key], [access_token],
+    [upload_id], signed URLs' [X-Goog-Signature]...) and Discovery's
+    [oauth_token]. *)
+
+val redact_url : string -> string
+(** A URL with the values of the {!log_redact} parameters replaced by
+    [REDACTED] ({!Openapi_runtime.Log.redact_url}). *)
+
 module Api : API
 (** Google's APIs for the runners ([Openapi_lwt.Make (Api)], ...): no
     default base URL (each operation has its API's root URL), the
-    {!val-user_agent}, {!retry_rules}, no pacing, and logs on stderr with
-    [GCLOUD_LOG=debug] (every request) or [info] (retries and failures).
-    Logs show URLs, an API key included. *)
+    {!val-user_agent}, {!retry_rules}, no pacing, logs on stderr with
+    [GCLOUD_LOG=debug] (every request) or [info] (retries and failures),
+    their URLs redacted ({!log_redact}: API keys, session URIs). *)
 
 (** {1 Pages}
 

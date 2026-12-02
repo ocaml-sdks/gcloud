@@ -767,12 +767,9 @@ module Make (R : RUNNER) = struct
       case "a token, no server" ~base_url:"http://127.0.0.1:9" token
         "secret-token" ok
     in
-    let* () =
-      case "an API key, 401 (pending: Log.redact upstream)" key "secret-key"
-        unauthenticated
-    in
-    case "an API key, no server (pending)" ~base_url:"http://127.0.0.1:9" key
-      "secret-key" ok
+    let* () = case "an API key, 401" key "secret-key" unauthenticated in
+    case "an API key, no server" ~base_url:"http://127.0.0.1:9" key "secret-key"
+      ok
 
   let main server =
     let client = R.client ~base_url:(F.base_url server) in

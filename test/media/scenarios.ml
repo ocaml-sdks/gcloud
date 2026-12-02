@@ -451,14 +451,23 @@ module Make (R : RUNNER) = struct
     section "download, transcoded and cut (review-gen 2)";
     Fake_gcs.inject server Fake_gcs.Gzip_stored;
     Fake_gcs.inject server (Fake_gcs.Truncate 50_000);
-    (* Detected, the download is resumed (with a range, served whole here
-       as the object is not transcoded any more); pending upstream with
-       cohttp and Eio, which take the connection's end for the body's. *)
+    (* Detected by every backend (cohttp and Eio since openapi-gen
+       0630c70): the download is resumed (with a range, served whole here
+       as the object is not transcoded any more), or, without retries,
+       fails with a transport error. *)
     let* () =
       attempt "the chunked body without its last chunk" (fun () ->
           collect "obj2" (fun _ got ->
               same "whole" got d;
               return ()))
+    in
+    show server;
+    Fake_gcs.inject server Fake_gcs.Gzip_stored;
+    Fake_gcs.inject server (Fake_gcs.Truncate 50_000);
+    let* () =
+      expect_error "without retries" (fun () ->
+          M.download_to ~retry:Openapi_runtime.Retry.none c (get "obj2")
+            (fun _ -> return ()))
     in
     show server;
     section "download, a 206 shorter than the range asked (review-gen 6)";
@@ -506,10 +515,10 @@ module Make (R : RUNNER) = struct
     show server;
     return ()
 
-  (* Session URIs authorise the upload: in logs, pending upstream's
-     Log.redact (review-gen 8). *)
+  (* Session URIs authorise the upload: their upload_id is redacted in
+     logs (Gcloud_runtime.log_redact, review-gen 8). *)
   let session_logs server =
-    section "session URIs in logs (pending upstream's Log.redact)";
+    section "session URIs in logs";
     let events = ref [] in
     let c =
       R.client ~base_url:(Fake_gcs.base_url server)
@@ -520,15 +529,18 @@ module Make (R : RUNNER) = struct
     let* _ =
       M.upload ~protocol:`Resumable c (insert ~name:"logged" ()) (String "abc")
     in
-    let has s =
-      let sub = "upload_id=" and n = 10 in
+    let has sub s =
+      let n = String.length sub in
       let rec go i =
         i + n <= String.length s && (String.sub s i n = sub || go (i + 1))
       in
       go 0
     in
-    pr "  %d events, upload_id in %d" (List.length !events)
-      (List.length (List.filter has !events));
+    let count sub = List.length (List.filter (has sub) !events) in
+    (* The fake's session ids are "sessionN". *)
+    pr "  %d events, the session id in %d, upload_id=REDACTED in %d"
+      (List.length !events) (count "session")
+      (count "upload_id=REDACTED");
     Fake_gcs.clear server;
     return ()
 

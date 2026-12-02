@@ -359,3 +359,29 @@ let () =
       "https:///nohost";
       "http://127.0.0.1.evil.example/";
     ]
+
+let () =
+  print_endline "== URLs redacted (Gcloud_runtime.redact_url)";
+  List.iter
+    (fun u -> Printf.printf "  %s\n" (Gcloud_runtime.redact_url u))
+    [
+      "https://pubsub.googleapis.com/v1/projects/p/topics?key=AIzaSECRET&pageSize=3";
+      "https://storage.googleapis.com/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=SECRET";
+      "https://www.googleapis.com/discovery/v1/apis?oauth_token=ya29.SECRET&access_token=ya29.SECRET";
+      "https://storage.googleapis.com/b/o?X-Goog-Signature=SECRET&X-Goog-Credential=SECRET&X-Goog-Date=20261202T000000Z";
+      "https://storage.googleapis.com/b/o?GoogleAccessId=sa%40p.iam.gserviceaccount.com&Expires=1&Signature=SECRET";
+      "https://example.com/no-query";
+    ];
+  List.iter
+    (Format.printf "  %a@." Gcloud_runtime.pp_auth_error)
+    [
+      Refused
+        {
+          url = "https://idp.example/token?key=SECRET";
+          status = 403;
+          error = None;
+          message = "denied";
+        };
+      Unreachable
+        { url = "http://127.0.0.1:9/t?access_token=SECRET"; message = "down" };
+    ]

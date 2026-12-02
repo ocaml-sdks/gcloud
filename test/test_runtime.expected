@@ -110,3 +110,12 @@ PATCH https://run.googleapis.com/v2/projects/p/locations/l/services/s?updateMask
   /relative -> -
   https:///nohost -> -
   http://127.0.0.1.evil.example/ -> http://127.0.0.1.evil.example /
+== URLs redacted (Gcloud_runtime.redact_url)
+  https://pubsub.googleapis.com/v1/projects/p/topics?key=REDACTED&pageSize=3
+  https://storage.googleapis.com/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=REDACTED
+  https://www.googleapis.com/discovery/v1/apis?oauth_token=REDACTED&access_token=REDACTED
+  https://storage.googleapis.com/b/o?X-Goog-Signature=REDACTED&X-Goog-Credential=REDACTED&X-Goog-Date=20261202T000000Z
+  https://storage.googleapis.com/b/o?GoogleAccessId=sa%40p.iam.gserviceaccount.com&Expires=1&Signature=REDACTED
+  https://example.com/no-query
+  https://idp.example/token?key=REDACTED: HTTP 403: denied
+  http://127.0.0.1:9/t?access_token=REDACTED: down

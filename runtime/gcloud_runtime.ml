@@ -334,15 +334,21 @@ type auth_error =
     }
   | Unreachable of { url : string; message : string }
 
+(* Discovery's standard query parameters include [oauth_token], an access
+   token as [access_token] is. *)
+let log_redact = Log.default_redact @ [ "oauth_token" ]
+let redact_url = Log.redact_url log_redact
+
 let pp_auth_error ppf = function
   | No_credentials m -> Format.fprintf ppf "no credentials: %s" m
   | Invalid_credentials m -> Format.fprintf ppf "invalid credentials: %s" m
   | Unsupported m -> Format.fprintf ppf "unsupported credentials: %s" m
   | Refused { url; status; error; message } ->
-      Format.fprintf ppf "%s: HTTP %d%s%s" url status
+      Format.fprintf ppf "%s: HTTP %d%s%s" (redact_url url) status
         (match error with Some e -> " " ^ e | None -> "")
         (if message = "" then "" else ": " ^ message)
-  | Unreachable { url; message } -> Format.fprintf ppf "%s: %s" url message
+  | Unreachable { url; message } ->
+      Format.fprintf ppf "%s: %s" (redact_url url) message
 
 (* Members of JSON values read leniently: error details, operations. *)
 module J = struct
@@ -684,6 +690,7 @@ let retry_rules = { Retry.default_rules with classify }
 module Api = struct
   let google_user_agent = user_agent
   let google_retry_rules = retry_rules
+  let google_log_redact = log_redact
 
   (* GCLOUD_LOG; no credentials from the environment (Gcloud_auth's
      application default credentials are the clients'). *)
@@ -696,6 +703,7 @@ module Api = struct
 
   let user_agent = google_user_agent
   let retry_rules = google_retry_rules
+  let log_redact = google_log_redact
 end
 
 (* Pages *)

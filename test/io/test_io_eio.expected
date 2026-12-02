@@ -3,8 +3,8 @@ a token, 200: 2 events, the secret in: logs false, the error false
 a token, 401: 3 events, the secret in: logs false, the error false
 a token, 503 then 200: 5 events, the secret in: logs false, the error false
 a token, no server: 6 events, the secret in: logs false, the error false
-an API key, 401 (pending: Log.redact upstream): 3 events, the secret in: logs true, the error false
-an API key, no server (pending): 6 events, the secret in: logs true, the error false
+an API key, 401: 3 events, the secret in: logs false, the error false
+an API key, no server: 6 events, the secret in: logs false, the error false
 == credentials over plain http
 a token, remote: refused: Gcloud_eio: credentials would go to emulator.invalid over plain http (use an anonymous client, or ~allow_http:true)
 an API key, remote: refused: Gcloud_eio: credentials would go to emulator.invalid over plain http (use an anonymous client, or ~allow_http:true)

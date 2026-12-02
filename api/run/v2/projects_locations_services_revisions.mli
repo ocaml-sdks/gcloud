@@ -22,7 +22,7 @@ val delete :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
 
-{b Long-running operation:} its result is a {!Gcloud_run_v2.Revision.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Revision.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name Required. The name of the Revision to delete. Format: projects/\{project\}/locations/\{location\}/services/\{service\}/revisions/\{revision\} Pattern: [^projects/[^/]+/locations/[^/]+/services/[^/]+/revisions/[^/]+$].
 
@@ -78,7 +78,8 @@ val list :
    [https://www.googleapis.com/auth/run], \
    [https://www.googleapis.com/auth/run.readonly].\n\n\
    {b Pages:} the items are in [revisions]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
+   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param parent Required. The Service from which the Revisions should be \
    listed. To list all Revisions across Services, use \"-\" instead of Service \
    name. Format: \

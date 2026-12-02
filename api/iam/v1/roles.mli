@@ -84,7 +84,8 @@ val list :
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform].\n\n\
    {b Pages:} the items are in [roles]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   as [pageToken] (a query parameter): see the runners' [all] and [items] \
+   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param page_size Optional limit on the number of roles to include in the \
    response. The default is 300, and the maximum is 1,000.\n\n\
    @param page_token Optional pagination token returned in an earlier \
@@ -137,4 +138,4 @@ val query_grantable_roles :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [roles]; the next page is the [nextPageToken] as [pageToken] (a member of the request body): see [Gcloud_lwt.all]. *)
+{b Pages:} the items are in [roles]; the next page is the [nextPageToken] as [pageToken] (a member of the request body): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)

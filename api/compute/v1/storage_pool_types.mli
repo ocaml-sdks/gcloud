@@ -17,7 +17,9 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_storage_pool_types.Storage_pool_type_aggregated_list.t
+  ( Schemas_storage_pool_types.Storage_pool_type_aggregated_list.t,
+    string * Schemas_storage_pool_types.Storage_pool_types_scoped_list.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of storage pool types.\n\n\
@@ -30,6 +32,9 @@ val aggregated_list :
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
+   {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
+   as [pageToken] (a query parameter): see the runners' [all] and [items] \
+   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param project Project ID for this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param filter A filter expression that filters resources listed in the \
@@ -147,7 +152,8 @@ val list :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   as [pageToken] (a query parameter): see the runners' [all] and [items] \
+   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param project Project ID for this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param zone The name of the zone for this request. Pattern: \

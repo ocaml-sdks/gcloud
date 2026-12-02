@@ -80,7 +80,8 @@ val list :
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
    {b Pages:} the items are in [rows]; the next page is the [pageToken] as \
-   [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   [pageToken] (a query parameter): see the runners' [all] and [items] \
+   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param project_id Required. Project id of the table to list. Pattern: \
    [^[^/]+$].\n\n\
    @param dataset_id Required. Dataset id of the table to list. Pattern: \

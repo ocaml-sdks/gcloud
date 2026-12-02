@@ -96,7 +96,8 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [views]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   as [pageToken] (a query parameter): see the runners' [all] and [items] \
+   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param parent Required. The bucket whose views are to be listed: \
    \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
    Pattern: [^projects/[^/]+/locations/[^/]+/buckets/[^/]+$].\n\n\

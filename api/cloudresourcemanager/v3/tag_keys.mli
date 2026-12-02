@@ -21,7 +21,7 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Tag_key.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Tag_key.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param validate_only Optional. Set to true to perform validations necessary for creating the resource, but not actually perform the action. *)
 
@@ -39,7 +39,7 @@ val delete :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Tag_key.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Tag_key.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name Required. The resource name of a TagKey to be deleted in the format [tagKeys/123]. The TagKey cannot be a parent of any existing TagValues or it will not be deleted successfully. Pattern: [^tagKeys/[^/]+$].
 
@@ -112,7 +112,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [tagKeys]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
+{b Pages:} the items are in [tagKeys]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param page_size Optional. The maximum number of TagKeys to return in the response. The server allows a maximum of 300 TagKeys to return. If unspecified, the server will use 100 as the default.
 
@@ -135,7 +135,7 @@ val patch :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Tag_key.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Tag_key.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name Immutable. The resource name for a TagKey. Must be in the format [tagKeys/{tag_key_id}], where [tag_key_id] is the generated numeric id for the TagKey. Pattern: [^tagKeys/[^/]+$].
 

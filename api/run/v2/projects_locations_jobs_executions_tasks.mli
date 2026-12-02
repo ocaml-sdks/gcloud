@@ -41,7 +41,8 @@ val list :
    [https://www.googleapis.com/auth/run], \
    [https://www.googleapis.com/auth/run.readonly].\n\n\
    {b Pages:} the items are in [tasks]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   as [pageToken] (a query parameter): see the runners' [all] and [items] \
+   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param parent Required. The Execution from which the Tasks should be \
    listed. To list all Tasks across Executions of a Job, use \"-\" instead of \
    Execution name. To list all Tasks across Jobs, use \"-\" instead of Job \

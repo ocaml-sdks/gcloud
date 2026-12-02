@@ -24,7 +24,8 @@ val create :
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/logging.admin].\n\n\
    {b Long-running operation:} its result is a {!Gcloud_logging_v2.Link.t} \
-   (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].\n\n\
+   (from [gen/annotations]): wait for it with a runner's [Operation.wait] \
+   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param parent Required. The full resource name of the bucket to create a \
    link for. \
    \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
@@ -44,7 +45,8 @@ val delete :
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/logging.admin].\n\n\
    {b Long-running operation} without result ([google.protobuf.Empty]): wait \
-   for it with [Gcloud_lwt.Operation.wait].\n\n\
+   for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], \
+   [Gcloud_async]).\n\n\
    @param name Required. The full resource name of the link to delete. \
    \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
    \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
@@ -88,7 +90,8 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [links]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   as [pageToken] (a query parameter): see the runners' [all] and [items] \
+   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param parent Required. The parent resource whose links are to be listed: \
    \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
    \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \

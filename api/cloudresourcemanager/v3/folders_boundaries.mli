@@ -22,7 +22,7 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param parent Required. The parent resource under which the Boundary will be created. Format: [organizations/{organization_id}] or [folders/{folder_id}] Pattern: [^folders/[^/]+$].
 
@@ -38,7 +38,7 @@ val delete :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name Required. The name of the Boundary to delete. Format: [organizations/{organization_id}/boundaries/{boundary_id}] or [folders/{folder_id}/boundaries/{boundary_id}] Pattern: [^folders/[^/]+/boundaries/[^/]+$]. *)
 
@@ -70,7 +70,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [boundaries]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
+{b Pages:} the items are in [boundaries]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param parent Required. The name of the parent resource whose Boundaries are being listed. Format: [organizations/{organization_id}] or [folders/{folder_id}] Pattern: [^folders/[^/]+$].
 
@@ -92,7 +92,7 @@ val patch :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name Identifier. The unique resource name of the Boundary. Format: - [organizations/{organization_id}/boundaries/{boundary_id}] - [folders/{folder_id}/boundaries/{boundary_id}] Example: [folders/123456789/boundaries/my-boundary] Pattern: [^folders/[^/]+/boundaries/[^/]+$].
 

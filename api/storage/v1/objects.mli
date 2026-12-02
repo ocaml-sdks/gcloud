@@ -94,7 +94,7 @@ val bulk_restore :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
 
-{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param bucket Name of the bucket in which the object resides. *)
 
@@ -377,7 +377,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_only], [https://www.googleapis.com/auth/devstorage.read_write].
 
-{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
+{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param bucket Name of the bucket in which to look for objects.
 
@@ -763,7 +763,7 @@ val get_media :
   ?user_project:string ->
   unit ->
   Gcloud_media.download
-(** Download variant of {!val-get}: the data instead of the metadata. Run it with [Gcloud_lwt.Media.download] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+(** Download variant of {!val-get}: the data instead of the metadata. Run it with a runner's [Media.download] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 {b Media download:} [GET /storage/v1/b/{bucket}/o/{object}?alt=media]. A transfer broken off is resumed from the next byte, on the generation first served.
 
@@ -808,7 +808,7 @@ val insert_media :
   ?body:Schemas_objects.Object.t ->
   unit ->
   Schemas_objects.Object.t Gcloud_media.upload
-(** Upload variant of {!val-insert}: the data, and the metadata if [body] is given. Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+(** Upload variant of {!val-insert}: the data, and the metadata if [body] is given. Run it with a runner's [Media.upload] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 {b Media upload:} simple and multipart ([POST /upload/storage/v1/b/{bucket}/o]); resumable ([POST /resumable/upload/storage/v1/b/{bucket}/o]).
 

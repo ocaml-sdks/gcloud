@@ -219,7 +219,17 @@ let () =
     (Locations.search_widgets ~parent:"projects/p/locations/l"
        ~body:(Ex.Search_widgets_request.make ~page_token:"t" ())
        ())
-    {|{"results":[{"name":"w"}],"nextPageToken":"t2"}|}
+    {|{"results":[{"name":"w"}],"nextPageToken":"t2"}|};
+  (* Items in a map (aggregatedList): its bindings (review-gen 11). *)
+  let agg = Items.aggregated_list ~parent:"projects/p" () in
+  let body =
+    {|{"items":{"zones/a":{"nextPageToken":"x"},"zones/b":{}},"unreachables":["zones/c"],"nextPageToken":"A2"}|}
+  in
+  let (p : _ Gcloud_runtime.Page.t) = decode agg body in
+  Printf.printf "aggregated: items %s, unreachables %s\n"
+    (String.concat " " (List.map fst p.items))
+    (String.concat " " (Option.value ~default:[] p.response.unreachables));
+  next agg body
 
 (* Presence (PLAN 6.6): plain members decode absent or null as their zero
    value and are not sent at zero; the others stay options. *)

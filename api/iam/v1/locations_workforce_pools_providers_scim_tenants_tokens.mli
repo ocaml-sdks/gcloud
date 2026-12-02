@@ -88,7 +88,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [workforcePoolProviderScimTokens]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
+{b Pages:} the items are in [workforcePoolProviderScimTokens]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param parent Required. Gemini Enterprise and Looker only. The parent to list SCIM tokens. Format: 'locations/\{location\}/workforcePools/\{workforce_pool\}/providers/\{provider\}/scimTenants/\{scim_tenant\}' Pattern: [^locations/[^/]+/workforcePools/[^/]+/providers/[^/]+/scimTenants/[^/]+$].
 

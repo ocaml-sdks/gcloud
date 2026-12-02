@@ -22,7 +22,7 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Tag_binding.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Tag_binding.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param validate_only Optional. Set to true to perform the validations necessary for creating the resource, but not actually perform the action. *)
 
@@ -36,7 +36,7 @@ val delete :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation} without result ([google.protobuf.Empty]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation} without result ([google.protobuf.Empty]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
 @param name Required. The name of the TagBinding. This is a String of the form: [tagBindings/{id}] (e.g. [tagBindings/%2F%2Fcloudresourcemanager.googleapis.com%2Fprojects%2F123/tagValues/456]). Pattern: [^tagBindings/.*$]. *)
 
@@ -60,7 +60,8 @@ val list :
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
    {b Pages:} the items are in [tagBindings]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
+   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param page_size Optional. The maximum number of TagBindings to return in \
    the response. The server allows a maximum of 300 TagBindings to return. If \
    unspecified, the server will use 100 as the default.\n\n\

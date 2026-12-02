@@ -620,8 +620,22 @@ let pages ~schema_of ?override (m : json) =
                 Pages { items; next = next_member; token }
               else Unresolved ("pages.json: " ^ items ^ " is not an array")
           | None -> (
+              (* A map of lists by scope (Compute's aggregatedList): its
+                 bindings are the items. *)
+              let maps =
+                List.filter_map
+                  (fun (k, p) ->
+                    if
+                      str "type" p = Some "object"
+                      && member "additionalProperties" p <> None
+                    then Some k
+                    else None)
+                  props
+              in
               match List.filter (fun a -> not (List.mem a side)) arrays with
               | [ items ] -> Pages { items; next = next_member; token }
+              | [] when List.length maps = 1 ->
+                  Pages { items = List.hd maps; next = next_member; token }
               | [] when arrays = [] -> Unresolved "no array in the response"
               | [] -> Unresolved ("arrays: " ^ String.concat ", " arrays)
               | _ -> Unresolved ("arrays: " ^ String.concat ", " arrays))))

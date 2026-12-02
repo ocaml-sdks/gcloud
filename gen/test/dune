@@ -9,7 +9,7 @@
 ; descriptions, schemas in units by the resources using them (openapi-gen's Shared), at most 4
 ; schemas each (--chunk); long-running operations (typed by
 ; annotations/, Empty, untyped, an annotation naming no schema; get and
-; cancel), items in a map (not paginated), a next page token named
+; cancel), items in a map (aggregatedList: pages of its bindings), a next page token named
 ; pageToken (pages.json), items that are lists, a token in bytes (not
 ; typed), members of every proto3 presence class (annotations/: plain
 ; scalars, enums, lists and maps; options for the others, for a mismatched

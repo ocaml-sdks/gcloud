@@ -27,7 +27,7 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
-{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -55,7 +55,7 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
-{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -81,7 +81,7 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
-{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -108,7 +108,7 @@ Use this API to remove Cloud Armor policies. Previously, alpha and beta versions
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
-{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param security_policy Name of the security policy to delete. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -190,7 +190,8 @@ val insert :
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/compute].\n\n\
    {b Long-running operation:} done when its [status] is [DONE]; wait for it \
-   with [Gcloud_lwt.Operation.wait], which returns it.\n\n\
+   with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], \
+   [Gcloud_async]), which returns it.\n\n\
    @param parent_id Parent ID for this request. The ID can be either be \
    \"folders/\\[FOLDER_ID\\]\" if the parent is a folder or \
    \"organizations/\\[ORGANIZATION_ID\\]\" if the parent is an organization.\n\n\
@@ -229,7 +230,8 @@ val list :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
+   as [pageToken] (a query parameter): see the runners' [all] and [items] \
+   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
    @param filter A filter expression that filters resources listed in the \
    response. Most Compute resources support two types of filter expressions: \
    expressions that support regular expressions and expressions that follow \
@@ -414,7 +416,7 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
-{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -442,7 +444,7 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
-{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -469,7 +471,7 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
-{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -497,7 +499,7 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
-{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -525,7 +527,7 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
-{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 

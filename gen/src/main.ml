@@ -126,18 +126,28 @@ let custom_responses ~(d : Discovery.t) ~(shared : Openapi_gen.Shared.t)
             let plain (f : N.field) =
               (f.required && not f.nullable) || f.absent <> None
             in
+            (* Items in a map: its bindings, (key, value) pairs. *)
+            let items_of (fi : N.field) =
+              match fi.ty with
+              | List it -> Some (E.ty_s (qualify it), "")
+              | Map it ->
+                  Some
+                    ( Printf.sprintf "(string * %s)" (E.ty_s (qualify it)),
+                      "Gcloud_runtime.String_map.bindings " )
+              | _ -> None
+            in
             match (field items, field next) with
-            | ( Some ({ ty = List it; _ } as fi),
+            | ( Some ({ ty = List it | Map it; _ } as fi),
                 Some ({ ty = Prim String; _ } as fn) )
               when not (has_self it) ->
+                let item_ty, bindings = Option.get (items_of fi) in
                 let get (f : N.field) = Printf.sprintf "r.%s.%s" rm f.name in
                 Some
                   (N.Custom_response
                      {
                        custom_ty =
                          Printf.sprintf "(%s, %s) Gcloud_runtime.Page.t"
-                           (E.ty_s rt)
-                           (E.ty_s (qualify it));
+                           (E.ty_s rt) item_ty;
                        custom_args =
                          Printf.sprintf
                            "~paging:Gcloud_runtime.Page.%s\n\
@@ -147,12 +157,12 @@ let custom_responses ~(d : Discovery.t) ~(shared : Openapi_gen.Shared.t)
                            (match token with
                            | `Query -> "query"
                            | `Body -> "body")
-                           (if plain fi then get fi
+                           (if plain fi then bindings ^ get fi
                             else
                               Printf.sprintf
-                                "match %s with Stdlib.Option.Some l -> l | \
+                                "match %s with Stdlib.Option.Some l -> %sl | \
                                  Stdlib.Option.None -> []"
-                                (get fi))
+                                (get fi) bindings)
                            (if plain fn then "Stdlib.Option.Some " ^ get fn
                             else get fn)
                            (E.codec rt);
@@ -285,8 +295,8 @@ let media ~entries (g : Discovery.group) (ops : N.op list) =
   let variants = ref [] and not_generated = ref [] in
   let runners what =
     Printf.sprintf
-      "Run it with [Gcloud_lwt.Media.%s] (or [Gcloud_eio.Media], \
-       [Gcloud_async.Media])."
+      "Run it with a runner's [Media.%s] ([Gcloud_lwt], [Gcloud_eio], \
+       [Gcloud_async])."
       what
   in
   let emit (mname, (x : Discovery.extra)) =

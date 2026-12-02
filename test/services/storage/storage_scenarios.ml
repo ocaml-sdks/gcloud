@@ -696,6 +696,22 @@ module Make (R : RUNNER) = struct
     in
     return ()
 
+  let requester_pays server c =
+    section "requester pays";
+    let* _ =
+      St.Objects.stat ~user_project:"payer" c ~bucket:"bk-1" ~name:"dir/a.txt"
+    in
+    let* _ =
+      St.Objects.get_string ~user_project:"payer" c ~bucket:"bk-1"
+        ~name:"dir/a.txt"
+    in
+    let* _ =
+      St.to_list
+        (St.Objects.list ~user_project:"payer" ~prefix:"dir/" c ~bucket:"bk-1")
+    in
+    show server;
+    return ()
+
   let main server =
     let c = R.client ~base_url:(Fake_gcs.base_url server) () in
     let* () = buckets server c in
@@ -704,5 +720,6 @@ module Make (R : RUNNER) = struct
     let* () = listings server c in
     let* () = deletes_and_retries server c in
     let* () = sessions server in
+    let* () = requester_pays server c in
     signing server c
 end

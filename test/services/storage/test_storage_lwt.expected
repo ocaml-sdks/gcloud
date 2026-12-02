@@ -130,6 +130,10 @@
   resumed, wrong crc32c expected: HTTP 400 (Provided CRC32C "uTja5A==" doesn't match calculated CRC32C "rth90Q==".)
   after cancel: HTTP 499 (clientClosedRequest)
   of_string garbage: Error: not a Gcloud_storage upload session
+== requester pays
+    GET /storage/v1/b/bk-1/o/dir%2Fa.txt?userProject=payer (0 bytes)
+    GET /storage/v1/b/bk-1/o/dir%2Fa.txt?userProject=payer&alt=media (0 bytes)
+    GET /storage/v1/b/bk-1/o?prefix=dir/&userProject=payer (0 bytes)
 == signed URLs
   key: https://storage.googleapis.com/bk-1/dir/a%20b.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=test-iam-credentials%40dummy-project-id.iam.gserviceaccount.com%2F20261203%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261203T100000Z&X-Goog-Expires=600&X-Goog-SignedHeaders=host&X-Goog-Signature=34d7103f5251448f4154464ce6022e5e4e4e65d1e867a8e3352f855b3d815dc2e56e3950384b5764ff54853803ed222bc0f897ef1e4ee9d063f6a11773015096b2084c1d25f7aa1a06a08997c5c1ee5cc631726c3a591ed0cced4515c022a0fd11b0c84b0c2d938668dbf9d091e7f38feb4cb320ca4981c2d395cc167a543f80cf409421ebfcf8354b138cc10d77cb6497670f7a2aad610d18784094bcf3ea983464a57cb55af09c3c70e0388d92d2996ed08fd9e5c4b5fc2910c743455d9da85cab63349927584758583ab143acd1d457787639a71ba42db6273ae9719334b57cd7e7a3186b4677509dd431c2623b6b0b4ded2ade74f0b44fac70c551758cad
   key, PUT: https://storage.googleapis.com/bk-1/up.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=test-iam-credentials%40dummy-project-id.iam.gserviceaccount.com%2F20261203%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261203T100000Z&X-Goog-Expires=900&X-Goog-SignedHeaders=content-type%3Bhost&X-Goog-Signature=9bfa21bcd1ae44f78d9c03b44f4e5010ee336a54d0439cca758eb2c0c27e326045f95c18d1f45865e2da91e209f92c7c65d0288b124561a51ac88d8ad56db2a7ef10a77eabe65c692a83a1c7d724bfb11c868abc9688c6386a1b66d802b045c2c8fa48c285b715d7f3400bf6909865ec1b55961c5833d1f5b19787ffb0b79a8391edca89f9e78786490641345da9f30bb1132f15dfc53065416a1c826c9058b69875534f45567b5383ab26338ef3209ec9bb38c1e310ee92a2349878124a23deb1facb00ea9e044a079816128957d77d83c02012c75eabe2f2d01c075b3c47d18c848620b797b269f75f4c2e7583b9702853b7274d41500fc70336aa31e95ac8

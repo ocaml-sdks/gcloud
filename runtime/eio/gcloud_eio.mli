@@ -96,10 +96,10 @@ val run :
 (** Send the request and decode the response; raises
     [Gcloud_runtime.Error]. Retries as [Gcloud_lwt.run]. *)
 
-module Runner :
-  Gcloud_runtime.RUNNER with type 'a io = 'a and type client = Client.t
 (** {!run}, [sleep] and [now] (the client's connection context's clock), for code written once over
     the runners ({!Gcloud_runtime.Helpers}, the service layers). *)
+module Runner :
+  Gcloud_runtime.RUNNER with type 'a io = 'a and type client = Client.t
 
 (** {1 Pages} *)
 

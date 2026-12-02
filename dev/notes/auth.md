@@ -380,3 +380,18 @@ source).
 - mTLS to the metadata server, regional STS, trust boundaries: not done.
 - Web Crypto signing for the JavaScript backends (PLAN 6.8).
 - `Gcloud_async` compiles; no test runs it.
+
+## Impersonation, live (2026-12-02)
+
+Run with `GCLOUD_CHECK_IMPERSONATE` on a temporary service account (setup and teardown as
+above), Lwt and Eio, same results:
+- `generateAccessToken` with lifetime 600 s: a token expiring in 599 s; Pub/Sub topics with it:
+  200.
+- `generateIdToken`: `aud` is the audience asked for, `email` is the account.
+- An in-memory `impersonated_service_account` file over the user credentials: 200.
+- The Token Creator binding took a few minutes to apply: the first runs got 403
+  `PERMISSION_DENIED` from `iamcredentials`, decoded as such.
+
+Service-account keys remain tested against fakes only: the project's organisation forbids key
+creation (`constraints/iam.disableServiceAccountKeyCreation`), so `GCLOUD_CHECK_SA_KEY` was not
+run. The account, its bindings and the IAM Credentials API were removed afterwards.

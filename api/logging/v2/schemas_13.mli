@@ -45,23 +45,23 @@ end
 
 module Monitored_resource_descriptor : sig
   type t = {
-    description : string option;
+    description : string;
         (** Optional. A detailed description of the monitored resource type that might be used in documentation. *)
-    display_name : string option;
+    display_name : string;
         [@ocaml.doc
           "Optional. A concise name for the monitored resource type that might \
            be displayed in user interfaces. It should be a Title Cased Noun \
            Phrase, without any article or other determiners. For example, \
            \"Google Cloud SQL Database\"."]
-    labels : Label_descriptor.t list option;
+    labels : Label_descriptor.t list;
         [@ocaml.doc
           "Required. A set of labels used to describe instances of this \
            monitored resource type. For example, an individual Google Cloud \
            SQL database is identified by values for the labels \"database_id\" \
            and \"zone\"."]
-    launch_stage : Monitored_resource_descriptor_launch_stage.t option;
+    launch_stage : Monitored_resource_descriptor_launch_stage.t;
         (** Optional. The launch stage of the monitored resource definition. *)
-    name : string option;
+    name : string;
         [@ocaml.doc
           "Optional. The resource name of the monitored resource descriptor: \
            \"projects/\\{project_id\\}/monitoredResourceDescriptors/\\{type\\}\" \
@@ -70,7 +70,7 @@ module Monitored_resource_descriptor : sig
            for accessing the type. APIs that do not use project information \
            can use the resource name format \
            \"monitoredResourceDescriptors/\\{type\\}\"."]
-    type_ : string option;
+    type_ : string;
         [@ocaml.doc
           "Required. The monitored resource type. For example, the type \
            \"cloudsql_database\" represents databases in Google Cloud SQL. For \
@@ -109,9 +109,9 @@ end
 @canonical Gcloud_logging_v2.List_monitored_resource_descriptors_response *)
 module List_monitored_resource_descriptors_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** If there might be more results than those appearing in this response, then nextPageToken is included. To get the next set of results, call this method again using the value of nextPageToken as pageToken. *)
-    resource_descriptors : Monitored_resource_descriptor.t list option;
+    resource_descriptors : Monitored_resource_descriptor.t list;
         (** A list of resource descriptors. *)
   }
 

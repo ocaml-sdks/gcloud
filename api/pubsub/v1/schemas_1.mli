@@ -5,9 +5,9 @@
 @canonical Gcloud_pubsub_v1.Compiled_proto_schema *)
 module Compiled_proto_schema : sig
   type t = {
-    compiled_bytes : string option;
+    compiled_bytes : string;
         (** Required. The compiled FileDescriptorSet binary. *)
-    root_message : string option;
+    root_message : string;
         (** Required. The name of the root message type in the schema. *)
   }
 
@@ -45,15 +45,15 @@ module Schema : sig
   type t = {
     compiled_proto_schema : Compiled_proto_schema.t option;
         (** Optional. Configuration for a schema provided as a pre-compiled Protocol Buffer FileDescriptorSet. The [type] field above must be set to PROTOCOL_BUFFER. *)
-    definition : string option;
+    definition : string;
         (** The definition of the schema. This should contain a string representing the full definition of the schema that is a valid schema definition of the type specified in [type]. *)
-    name : string option;
+    name : string;
         (** Required. Name of the schema. Format is [projects/{project}/schemas/{schema}]. *)
     revision_create_time : string option;
         (** Output only. The timestamp that the revision was created. *)
-    revision_id : string option;
+    revision_id : string;
         (** Output only. Immutable. The revision ID of the schema. *)
-    type_ : Schema_type.t option;  (** The type of the schema definition. *)
+    type_ : Schema_type.t;  (** The type of the schema definition. *)
   }
 
   val jsont : t Jsont.t
@@ -91,9 +91,9 @@ end
 @canonical Gcloud_pubsub_v1.List_schema_revisions_response *)
 module List_schema_revisions_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** A token that can be sent as [page_token] to retrieve the next page. If this field is empty, there are no subsequent pages. *)
-    schemas : Schema.t list option;  (** The revisions of the schema. *)
+    schemas : Schema.t list;  (** The revisions of the schema. *)
   }
 
   val jsont : t Jsont.t
@@ -108,9 +108,9 @@ end
 @canonical Gcloud_pubsub_v1.List_schemas_response *)
 module List_schemas_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** If not empty, indicates that there may be more schemas that match the request; this value should be passed in a new [ListSchemasRequest]. *)
-    schemas : Schema.t list option;  (** The resulting schemas. *)
+    schemas : Schema.t list;  (** The resulting schemas. *)
   }
 
   val jsont : t Jsont.t
@@ -125,7 +125,7 @@ end
 @canonical Gcloud_pubsub_v1.Rollback_schema_request *)
 module Rollback_schema_request : sig
   type t = {
-    revision_id : string option;
+    revision_id : string;
         (** Required. The revision ID to roll back to. It must be a revision of the same schema. Example: c7cfa2a8 *)
   }
 
@@ -162,9 +162,9 @@ end
 @canonical Gcloud_pubsub_v1.Validate_message_request *)
 module Validate_message_request : sig
   type t = {
-    encoding : Validate_message_request_encoding.t option;
+    encoding : Validate_message_request_encoding.t;
         (** The encoding expected for messages *)
-    message : string option;
+    message : string;
         (** Message to validate against the provided [schema_spec]. *)
     name : string option;
         (** Name of the schema against which to validate. Format is [projects/{project}/schemas/{schema}]. *)

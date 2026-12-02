@@ -1,6 +1,6 @@
 ; Credentials (application default credentials), written once over the
 ; runners' I/O. No cryptography: service-account keys are signed by
-; gcloud.auth-service-account.
+; gcloud-auth-service-account.
 
 (library
  (name gcloud_auth)

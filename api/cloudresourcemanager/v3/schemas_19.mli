@@ -135,8 +135,8 @@ end
 @canonical Gcloud_cloudresourcemanager_v3.Create_folder_metadata *)
 module Create_folder_metadata : sig
   type t = {
-    display_name : string option;  (** The display name of the folder. *)
-    parent : string option;
+    display_name : string;  (** The display name of the folder. *)
+    parent : string;
         (** The resource name of the folder or organization we are creating the folder under. *)
   }
 
@@ -154,10 +154,9 @@ module Create_project_metadata : sig
   type t = {
     create_time : string option;
         (** Creation time of the project creation workflow. *)
-    gettable : bool option;
+    gettable : bool;
         (** True if the project can be retrieved using [GetProject]. No other operations on the project are guaranteed to work until the project creation is complete. *)
-    ready : bool option;
-        (** True if the project creation process is complete. *)
+    ready : bool;  (** True if the project creation process is complete. *)
   }
 
   val jsont : t Jsont.t
@@ -440,11 +439,10 @@ end
 @canonical Gcloud_cloudresourcemanager_v3.Move_folder_metadata *)
 module Move_folder_metadata : sig
   type t = {
-    destination_parent : string option;
+    destination_parent : string;
         (** The resource name of the folder or organization to move the folder to. *)
-    display_name : string option;  (** The display name of the folder. *)
-    source_parent : string option;
-        (** The resource name of the folder's parent. *)
+    display_name : string;  (** The display name of the folder. *)
+    source_parent : string;  (** The resource name of the folder's parent. *)
   }
 
   val jsont : t Jsont.t

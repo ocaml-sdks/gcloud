@@ -165,5 +165,561 @@
       "rpc": "google.iam.v1beta.WorkloadIdentityPools/UndeleteWorkloadIdentityPool",
       "match": "name, other version"
     }
+  },
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of iam:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.iam.admin.v1"
+    ],
+    "schemas": {
+      "AccessRestrictions": {
+        "message": null,
+        "unmatched": ["allowedServices", "disableProgrammaticSignin"]
+      },
+      "AddAttestationRuleRequest": {
+        "message": null,
+        "unmatched": ["attestationRule"]
+      },
+      "AdminAuditData": {
+        "message": null,
+        "unmatched": ["permissionDelta"]
+      },
+      "AttestationRule": {
+        "message": null,
+        "unmatched": ["googleCloudResource"]
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "AuditData": {
+        "message": null,
+        "unmatched": ["policyDelta"]
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "exemptedMembers": {"class": "repeated"},
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"}
+        }
+      },
+      "AuditableService": {
+        "message": "google.iam.admin.v1.QueryAuditableServicesResponse.AuditableService",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "Aws": {
+        "message": null,
+        "unmatched": ["accountId"]
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "BindingDelta": {
+        "message": "google.iam.v1.BindingDelta",
+        "members": {
+          "action": {"class": "enum", "zero": "ACTION_UNSPECIFIED"},
+          "condition": {"class": "message"},
+          "member": {"class": "scalar"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "CreateRoleRequest": {
+        "message": "google.iam.admin.v1.CreateRoleRequest",
+        "members": {
+          "role": {"class": "message"},
+          "roleId": {"class": "scalar"}
+        }
+      },
+      "CreateServiceAccountKeyRequest": {
+        "message": "google.iam.admin.v1.CreateServiceAccountKeyRequest",
+        "members": {
+          "keyAlgorithm": {"class": "enum", "zero": "KEY_ALG_UNSPECIFIED"},
+          "privateKeyType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "CreateServiceAccountRequest": {
+        "message": "google.iam.admin.v1.CreateServiceAccountRequest",
+        "members": {
+          "accountId": {"class": "scalar"},
+          "serviceAccount": {"class": "message"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "ExtendedStatus": {
+        "message": null,
+        "unmatched": ["key", "value"]
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2Client": {
+        "message": null,
+        "unmatched": ["attributesType", "clientId", "clientSecret", "issuerUri", "queryParameters"]
+      },
+      "GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2ClientQueryParameters": {
+        "message": null,
+        "unmatched": ["filter"]
+      },
+      "GoogleIamAdminV1WorkforcePoolProviderOidc": {
+        "message": null,
+        "unmatched": ["clientId", "clientSecret", "issuerUri", "jwksJson", "webSsoConfig"]
+      },
+      "GoogleIamAdminV1WorkforcePoolProviderOidcClientSecret": {
+        "message": null,
+        "unmatched": ["value"]
+      },
+      "GoogleIamAdminV1WorkforcePoolProviderOidcClientSecretValue": {
+        "message": null,
+        "unmatched": ["plainText", "thumbprint"]
+      },
+      "GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfig": {
+        "message": null,
+        "unmatched": ["additionalScopes", "assertionClaimsBehavior", "responseType"]
+      },
+      "GoogleIamAdminV1WorkforcePoolProviderSaml": {
+        "message": null,
+        "unmatched": ["idpMetadataXml"]
+      },
+      "InlineCertificateIssuanceConfig": {
+        "message": null,
+        "unmatched": ["caPools", "keyAlgorithm", "lifetime", "rotationWindowPercentage", "useDefaultSharedCa"]
+      },
+      "InlineTrustConfig": {
+        "message": null,
+        "unmatched": ["additionalTrustBundles"]
+      },
+      "IntermediateCA": {
+        "message": null,
+        "unmatched": ["pemCertificate"]
+      },
+      "KeyData": {
+        "message": null,
+        "unmatched": ["format", "key", "keySpec", "notAfterTime", "notBeforeTime"]
+      },
+      "LintPolicyRequest": {
+        "message": "google.iam.admin.v1.LintPolicyRequest",
+        "members": {
+          "condition": {"class": "oneof", "oneof": "lint_object"},
+          "fullResourceName": {"class": "scalar"}
+        }
+      },
+      "LintPolicyResponse": {
+        "message": "google.iam.admin.v1.LintPolicyResponse",
+        "members": {
+          "lintResults": {"class": "repeated"}
+        }
+      },
+      "LintResult": {
+        "message": "google.iam.admin.v1.LintResult",
+        "members": {
+          "debugMessage": {"class": "scalar"},
+          "fieldName": {"class": "scalar"},
+          "level": {"class": "enum", "zero": "LEVEL_UNSPECIFIED"},
+          "locationOffset": {"class": "scalar"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"},
+          "validationUnitName": {"class": "scalar"}
+        }
+      },
+      "ListAttestationRulesResponse": {
+        "message": null,
+        "unmatched": ["attestationRules", "nextPageToken"]
+      },
+      "ListOauthClientCredentialsResponse": {
+        "message": null,
+        "unmatched": ["oauthClientCredentials"]
+      },
+      "ListOauthClientsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "oauthClients"]
+      },
+      "ListRolesResponse": {
+        "message": "google.iam.admin.v1.ListRolesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "roles": {"class": "repeated"}
+        }
+      },
+      "ListServiceAccountKeysResponse": {
+        "message": "google.iam.admin.v1.ListServiceAccountKeysResponse",
+        "members": {
+          "keys": {"class": "repeated"}
+        }
+      },
+      "ListServiceAccountsResponse": {
+        "message": "google.iam.admin.v1.ListServiceAccountsResponse",
+        "members": {
+          "accounts": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListWorkforcePoolProviderKeysResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "workforcePoolProviderKeys"]
+      },
+      "ListWorkforcePoolProviderScimTenantsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "workforcePoolProviderScimTenants"]
+      },
+      "ListWorkforcePoolProviderScimTokensResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "workforcePoolProviderScimTokens"]
+      },
+      "ListWorkforcePoolProvidersResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "workforcePoolProviders"]
+      },
+      "ListWorkforcePoolsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "workforcePools"]
+      },
+      "ListWorkloadIdentityPoolManagedIdentitiesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "workloadIdentityPoolManagedIdentities"]
+      },
+      "ListWorkloadIdentityPoolNamespacesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "workloadIdentityPoolNamespaces"]
+      },
+      "ListWorkloadIdentityPoolProviderKeysResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "workloadIdentityPoolProviderKeys"]
+      },
+      "ListWorkloadIdentityPoolProvidersResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "workloadIdentityPoolProviders"]
+      },
+      "ListWorkloadIdentityPoolsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "workloadIdentityPools"]
+      },
+      "OauthClient": {
+        "message": null,
+        "unmatched": ["allowedGrantTypes", "allowedRedirectUris", "allowedScopes", "clientId", "clientType", "description", "disabled", "displayName", "expireTime", "name", "state"]
+      },
+      "OauthClientCredential": {
+        "message": null,
+        "unmatched": ["clientSecret", "disabled", "displayName", "name"]
+      },
+      "Oidc": {
+        "message": null,
+        "unmatched": ["allowedAudiences", "discoveryUri", "issuerUri", "jwksJson"]
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "cancelRequested", "createTime", "endTime", "statusDetail", "target", "verb"]
+      },
+      "OwnerService": {
+        "message": null,
+        "unmatched": ["principalSubject"]
+      },
+      "PatchServiceAccountRequest": {
+        "message": "google.iam.admin.v1.PatchServiceAccountRequest",
+        "members": {
+          "serviceAccount": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "Permission": {
+        "message": "google.iam.admin.v1.Permission",
+        "members": {
+          "apiDisabled": {"class": "scalar"},
+          "customRolesSupportLevel": {"class": "enum", "zero": "SUPPORTED"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "onlyInPredefinedRoles": {"class": "scalar"},
+          "primaryPermission": {"class": "scalar"},
+          "stage": {"class": "enum", "zero": "ALPHA"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "PermissionDelta": {
+        "message": "google.iam.admin.v1.AuditData.PermissionDelta",
+        "members": {
+          "addedPermissions": {"class": "repeated"},
+          "removedPermissions": {"class": "repeated"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "auditConfigs": {"class": "repeated"},
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "PolicyDelta": {
+        "message": "google.iam.v1.PolicyDelta",
+        "members": {
+          "bindingDeltas": {"class": "repeated"}
+        }
+      },
+      "QueryAuditableServicesRequest": {
+        "message": "google.iam.admin.v1.QueryAuditableServicesRequest",
+        "members": {
+          "fullResourceName": {"class": "scalar"}
+        }
+      },
+      "QueryAuditableServicesResponse": {
+        "message": "google.iam.admin.v1.QueryAuditableServicesResponse",
+        "members": {
+          "services": {"class": "repeated"}
+        }
+      },
+      "QueryGrantableRolesRequest": {
+        "message": "google.iam.admin.v1.QueryGrantableRolesRequest",
+        "members": {
+          "fullResourceName": {"class": "scalar"},
+          "pageSize": {"class": "scalar"},
+          "pageToken": {"class": "scalar"},
+          "view": {"class": "enum", "zero": "BASIC"}
+        }
+      },
+      "QueryGrantableRolesResponse": {
+        "message": "google.iam.admin.v1.QueryGrantableRolesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "roles": {"class": "repeated"}
+        }
+      },
+      "QueryTestablePermissionsRequest": {
+        "message": "google.iam.admin.v1.QueryTestablePermissionsRequest",
+        "members": {
+          "fullResourceName": {"class": "scalar"},
+          "pageSize": {"class": "scalar"},
+          "pageToken": {"class": "scalar"}
+        }
+      },
+      "QueryTestablePermissionsResponse": {
+        "message": "google.iam.admin.v1.QueryTestablePermissionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "ReconciliationOperationMetadata": {
+        "message": null,
+        "unmatched": ["deleteResource", "exclusiveAction"]
+      },
+      "RemoveAttestationRuleRequest": {
+        "message": null,
+        "unmatched": ["attestationRule"]
+      },
+      "Role": {
+        "message": "google.iam.admin.v1.Role",
+        "members": {
+          "deleted": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "includedPermissions": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "stage": {"class": "enum", "zero": "ALPHA"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "Saml": {
+        "message": null,
+        "unmatched": ["idpMetadataXml"]
+      },
+      "ServiceAccount": {
+        "message": "google.iam.admin.v1.ServiceAccount",
+        "members": {
+          "description": {"class": "scalar"},
+          "disabled": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "email": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "oauth2ClientId": {"class": "scalar"},
+          "projectId": {"class": "scalar"},
+          "uniqueId": {"class": "scalar"}
+        }
+      },
+      "ServiceAccountKey": {
+        "message": "google.iam.admin.v1.ServiceAccountKey",
+        "members": {
+          "disabled": {"class": "scalar"},
+          "keyAlgorithm": {"class": "enum", "zero": "KEY_ALG_UNSPECIFIED"},
+          "keyOrigin": {"class": "enum", "zero": "ORIGIN_UNSPECIFIED"},
+          "keyType": {"class": "enum", "zero": "KEY_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "privateKeyData": {"class": "scalar"},
+          "privateKeyType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "publicKeyData": {"class": "scalar"},
+          "validAfterTime": {"class": "message", "wkt": "Timestamp"},
+          "validBeforeTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["disableReason", "extendedStatus"]
+      },
+      "ServiceConfig": {
+        "message": null,
+        "unmatched": ["domain"]
+      },
+      "SetAttestationRulesRequest": {
+        "message": null,
+        "unmatched": ["attestationRules"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "SignBlobRequest": {
+        "message": "google.iam.admin.v1.SignBlobRequest",
+        "members": {
+          "bytesToSign": {"class": "scalar"}
+        }
+      },
+      "SignBlobResponse": {
+        "message": "google.iam.admin.v1.SignBlobResponse",
+        "members": {
+          "keyId": {"class": "scalar"},
+          "signature": {"class": "scalar"}
+        }
+      },
+      "SignJwtRequest": {
+        "message": "google.iam.admin.v1.SignJwtRequest",
+        "members": {
+          "payload": {"class": "scalar"}
+        }
+      },
+      "SignJwtResponse": {
+        "message": "google.iam.admin.v1.SignJwtResponse",
+        "members": {
+          "keyId": {"class": "scalar"},
+          "signedJwt": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TrustAnchor": {
+        "message": null,
+        "unmatched": ["pemCertificate"]
+      },
+      "TrustStore": {
+        "message": null,
+        "unmatched": ["intermediateCas", "trustAnchors", "trustDefaultSharedCa"]
+      },
+      "UndeleteRoleRequest": {
+        "message": "google.iam.admin.v1.UndeleteRoleRequest",
+        "members": {
+          "etag": {"class": "scalar"}
+        }
+      },
+      "UndeleteServiceAccountResponse": {
+        "message": "google.iam.admin.v1.UndeleteServiceAccountResponse",
+        "members": {
+          "restoredAccount": {"class": "message"}
+        }
+      },
+      "UploadServiceAccountKeyRequest": {
+        "message": "google.iam.admin.v1.UploadServiceAccountKeyRequest",
+        "members": {
+          "publicKeyData": {"class": "scalar"}
+        }
+      },
+      "WorkforcePool": {
+        "message": null,
+        "unmatched": ["accessRestrictions", "description", "disabled", "displayName", "expireTime", "name", "parent", "sessionDuration", "state"]
+      },
+      "WorkforcePoolProvider": {
+        "message": null,
+        "unmatched": ["attributeCondition", "attributeMapping", "attributeSyncInterval", "description", "detailedAuditLogging", "disabled", "displayName", "expireTime", "extendedAttributesOauth2Client", "extraAttributesOauth2Client", "name", "oidc", "saml", "scimUsage", "state", "vendorType"]
+      },
+      "WorkforcePoolProviderKey": {
+        "message": null,
+        "unmatched": ["expireTime", "keyData", "name", "state", "use"]
+      },
+      "WorkforcePoolProviderScimTenant": {
+        "message": null,
+        "unmatched": ["baseUri", "claimMapping", "description", "displayName", "name", "purgeTime", "serviceAgent", "state"]
+      },
+      "WorkforcePoolProviderScimToken": {
+        "message": null,
+        "unmatched": ["displayName", "name", "securityToken", "state"]
+      },
+      "WorkloadIdentityPool": {
+        "message": null,
+        "unmatched": ["description", "disabled", "displayName", "expireTime", "inlineCertificateIssuanceConfig", "inlineTrustConfig", "mode", "name", "state"]
+      },
+      "WorkloadIdentityPoolManagedIdentity": {
+        "message": null,
+        "unmatched": ["description", "disabled", "expireTime", "name", "state"]
+      },
+      "WorkloadIdentityPoolNamespace": {
+        "message": null,
+        "unmatched": ["description", "disabled", "expireTime", "name", "ownerService", "state"]
+      },
+      "WorkloadIdentityPoolProvider": {
+        "message": null,
+        "unmatched": ["actorProviders", "attributeCondition", "attributeMapping", "aws", "description", "disabled", "displayName", "expireTime", "name", "oidc", "saml", "state", "x509"]
+      },
+      "WorkloadIdentityPoolProviderKey": {
+        "message": null,
+        "unmatched": ["expireTime", "keyData", "name", "state", "use"]
+      },
+      "X509": {
+        "message": null,
+        "unmatched": ["trustStore"]
+      }
+    }
   }
 }

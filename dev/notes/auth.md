@@ -323,6 +323,9 @@ dependency of `gcloud-eio` (`Gcloud_eio.conn` takes an
 `X509.Authenticator.t`; TLS through `cloudflare-api-eio`). `dune-project`
 is shared: not changed.
 
+Done (2026-12-02), with `gcloud-api` and `gcloud-gen` beside them and the
+tests moved to the package they exercise: README, "Packages".
+
 ## Sources (fetched 2026-12-01)
 
 - google-auth-library-python, `main`

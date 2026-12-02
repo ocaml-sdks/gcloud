@@ -56,27 +56,36 @@ module Instance_split_type = struct
 end
 
 module Instance_split = struct
-  type t = {
-    percent : int option;
-    revision : string option;
-    type_ : Instance_split_type.t option;
-  }
+  type t = { percent : int; revision : string; type_ : Instance_split_type.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Instance_split" (fun percent revision type_ ->
         { percent; revision; type_ })
-    |> Jsont.Object.mem "percent" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "percent"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.percent)
-    |> Jsont.Object.mem "revision" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "revision"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.revision)
-    |> Jsont.Object.mem "type" (Jsont.option Instance_split_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "type"
+         (Gcloud_runtime.lenient
+            Instance_split_type.INSTANCE_SPLIT_ALLOCATION_TYPE_UNSPECIFIED
+            Instance_split_type.jsont)
+         ~dec_absent:
+           Instance_split_type.INSTANCE_SPLIT_ALLOCATION_TYPE_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v = Instance_split_type.INSTANCE_SPLIT_ALLOCATION_TYPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?percent ?revision ?type_ () = { percent; revision; type_ }
+  let make ?(percent = 0) ?(revision = "")
+      ?(type_ = Instance_split_type.INSTANCE_SPLIT_ALLOCATION_TYPE_UNSPECIFIED)
+      () =
+    { percent; revision; type_ }
 end
 
 module Instance_split_status_type = struct
@@ -111,26 +120,43 @@ end
 
 module Instance_split_status = struct
   type t = {
-    percent : int option;
-    revision : string option;
-    type_ : Instance_split_status_type.t option;
+    percent : int;
+    revision : string;
+    type_ : Instance_split_status_type.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Instance_split_status"
       (fun percent revision type_ -> { percent; revision; type_ })
-    |> Jsont.Object.mem "percent" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "percent"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.percent)
-    |> Jsont.Object.mem "revision" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "revision"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.revision)
-    |> Jsont.Object.mem "type" (Jsont.option Instance_split_status_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "type"
+         (Gcloud_runtime.lenient
+            Instance_split_status_type
+            .INSTANCE_SPLIT_ALLOCATION_TYPE_UNSPECIFIED
+            Instance_split_status_type.jsont)
+         ~dec_absent:
+           Instance_split_status_type.INSTANCE_SPLIT_ALLOCATION_TYPE_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v
+           = Instance_split_status_type
+             .INSTANCE_SPLIT_ALLOCATION_TYPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?percent ?revision ?type_ () = { percent; revision; type_ }
+  let make ?(percent = 0) ?(revision = "")
+      ?(type_ =
+        Instance_split_status_type.INSTANCE_SPLIT_ALLOCATION_TYPE_UNSPECIFIED)
+      () =
+    { percent; revision; type_ }
 end
 
 module Worker_pool_launch_stage = struct
@@ -275,22 +301,22 @@ end
 
 module Worker_pool_revision_template = struct
   type t = {
-    annotations : string Gcloud_runtime.String_map.t option;
-    client : string option;
-    client_version : string option;
-    containers : Container.t list option;
-    encryption_key : string option;
+    annotations : string Gcloud_runtime.String_map.t;
+    client : string;
+    client_version : string;
+    containers : Container.t list;
+    encryption_key : string;
     encryption_key_revocation_action :
-      Worker_pool_revision_template_encryption_key_revocation_action.t option;
+      Worker_pool_revision_template_encryption_key_revocation_action.t;
     encryption_key_shutdown_duration : string option;
     gpu_zonal_redundancy_disabled : bool option;
-    labels : string Gcloud_runtime.String_map.t option;
+    labels : string Gcloud_runtime.String_map.t;
     node_selector : Node_selector.t option;
-    revision : string option;
+    revision : string;
     sandboxes : Sandbox_configuration.t option;
-    service_account : string option;
+    service_account : string;
     service_mesh : Service_mesh.t option;
-    volumes : Volume.t list option;
+    volumes : Volume.t list;
     vpc_access : Vpc_access.t option;
   }
 
@@ -333,26 +359,43 @@ module Worker_pool_revision_template = struct
           vpc_access;
         })
     |> Jsont.Object.mem "annotations"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.annotations)
-    |> Jsont.Object.mem "client" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "client"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.client)
-    |> Jsont.Object.mem "clientVersion" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "clientVersion"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.client_version)
     |> Jsont.Object.mem "containers"
-         (Jsont.option (Jsont.list Container.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Container.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.containers)
-    |> Jsont.Object.mem "encryptionKey" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "encryptionKey"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.encryption_key)
     |> Jsont.Object.mem "encryptionKeyRevocationAction"
-         (Jsont.option
+         (Gcloud_runtime.lenient
+            Worker_pool_revision_template_encryption_key_revocation_action
+            .ENCRYPTION_KEY_REVOCATION_ACTION_UNSPECIFIED
             Worker_pool_revision_template_encryption_key_revocation_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:
+           Worker_pool_revision_template_encryption_key_revocation_action
+           .ENCRYPTION_KEY_REVOCATION_ACTION_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v
+           = Worker_pool_revision_template_encryption_key_revocation_action
+             .ENCRYPTION_KEY_REVOCATION_ACTION_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.encryption_key_revocation_action)
     |> Jsont.Object.mem "encryptionKeyShutdownDuration"
          (Jsont.option Jsont.string)
@@ -362,37 +405,49 @@ module Worker_pool_revision_template = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.gpu_zonal_redundancy_disabled)
     |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.mem "nodeSelector" (Jsont.option Node_selector.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.node_selector)
-    |> Jsont.Object.mem "revision" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "revision"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.revision)
     |> Jsont.Object.mem "sandboxes" (Jsont.option Sandbox_configuration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sandboxes)
-    |> Jsont.Object.mem "serviceAccount" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "serviceAccount"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.service_account)
     |> Jsont.Object.mem "serviceMesh" (Jsont.option Service_mesh.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.service_mesh)
     |> Jsont.Object.mem "volumes"
-         (Jsont.option (Jsont.list Volume.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Volume.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.volumes)
     |> Jsont.Object.mem "vpcAccess" (Jsont.option Vpc_access.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vpc_access)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?annotations ?client ?client_version ?containers ?encryption_key
-      ?encryption_key_revocation_action ?encryption_key_shutdown_duration
-      ?gpu_zonal_redundancy_disabled ?labels ?node_selector ?revision ?sandboxes
-      ?service_account ?service_mesh ?volumes ?vpc_access () =
+  let make ?(annotations = Gcloud_runtime.String_map.empty) ?(client = "")
+      ?(client_version = "") ?(containers = []) ?(encryption_key = "")
+      ?(encryption_key_revocation_action =
+        Worker_pool_revision_template_encryption_key_revocation_action
+        .ENCRYPTION_KEY_REVOCATION_ACTION_UNSPECIFIED)
+      ?encryption_key_shutdown_duration ?gpu_zonal_redundancy_disabled
+      ?(labels = Gcloud_runtime.String_map.empty) ?node_selector
+      ?(revision = "") ?sandboxes ?(service_account = "") ?service_mesh
+      ?(volumes = []) ?vpc_access () =
     {
       annotations;
       client;
@@ -415,35 +470,35 @@ end
 
 module Worker_pool = struct
   type t = {
-    annotations : string Gcloud_runtime.String_map.t option;
+    annotations : string Gcloud_runtime.String_map.t;
     binary_authorization : Binary_authorization.t option;
-    client : string option;
-    client_version : string option;
-    conditions : Condition.t list option;
+    client : string;
+    client_version : string;
+    conditions : Condition.t list;
     create_time : string option;
-    creator : string option;
-    custom_audiences : string list option;
+    creator : string;
+    custom_audiences : string list;
     delete_time : string option;
-    description : string option;
-    etag : string option;
+    description : string;
+    etag : string;
     expire_time : string option;
-    generation : int64 option;
-    instance_split_statuses : Instance_split_status.t list option;
-    instance_splits : Instance_split.t list option;
-    labels : string Gcloud_runtime.String_map.t option;
-    last_modifier : string option;
-    latest_created_revision : string option;
-    latest_ready_revision : string option;
-    launch_stage : Worker_pool_launch_stage.t option;
-    name : string option;
-    observed_generation : int64 option;
-    reconciling : bool option;
-    satisfies_pzs : bool option;
+    generation : int64;
+    instance_split_statuses : Instance_split_status.t list;
+    instance_splits : Instance_split.t list;
+    labels : string Gcloud_runtime.String_map.t;
+    last_modifier : string;
+    latest_created_revision : string;
+    latest_ready_revision : string;
+    launch_stage : Worker_pool_launch_stage.t;
+    name : string;
+    observed_generation : int64;
+    reconciling : bool;
+    satisfies_pzs : bool;
     scaling : Worker_pool_scaling.t option;
     template : Worker_pool_revision_template.t option;
     terminal_condition : Condition.t option;
-    threat_detection_enabled : bool option;
-    uid : string option;
+    threat_detection_enabled : bool;
+    uid : string;
     update_time : string option;
   }
 
@@ -514,85 +569,122 @@ module Worker_pool = struct
           update_time;
         })
     |> Jsont.Object.mem "annotations"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.annotations)
     |> Jsont.Object.mem "binaryAuthorization"
          (Jsont.option Binary_authorization.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.binary_authorization)
-    |> Jsont.Object.mem "client" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "client"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.client)
-    |> Jsont.Object.mem "clientVersion" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "clientVersion"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.client_version)
     |> Jsont.Object.mem "conditions"
-         (Jsont.option (Jsont.list Condition.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Condition.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.conditions)
     |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "creator"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.mem "customAudiences"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.custom_audiences)
     |> Jsont.Object.mem "deleteTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_time)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "description"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "etag"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
     |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
-    |> Jsont.Object.mem "generation" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "generation"
+         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+         ~dec_absent:0L
+         ~enc_omit:(fun v -> v = 0L)
          ~enc:(fun (r : t) -> r.generation)
     |> Jsont.Object.mem "instanceSplitStatuses"
-         (Jsont.option (Jsont.list Instance_split_status.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Instance_split_status.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.instance_split_statuses)
     |> Jsont.Object.mem "instanceSplits"
-         (Jsont.option (Jsont.list Instance_split.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Instance_split.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.instance_splits)
     |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "lastModifier" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "lastModifier"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.last_modifier)
-    |> Jsont.Object.mem "latestCreatedRevision" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "latestCreatedRevision"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.latest_created_revision)
-    |> Jsont.Object.mem "latestReadyRevision" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "latestReadyRevision"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.latest_ready_revision)
     |> Jsont.Object.mem "launchStage"
-         (Jsont.option Worker_pool_launch_stage.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Worker_pool_launch_stage.LAUNCH_STAGE_UNSPECIFIED
+            Worker_pool_launch_stage.jsont)
+         ~dec_absent:Worker_pool_launch_stage.LAUNCH_STAGE_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v = Worker_pool_launch_stage.LAUNCH_STAGE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.launch_stage)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "observedGeneration"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+         ~dec_absent:0L
+         ~enc_omit:(fun v -> v = 0L)
          ~enc:(fun (r : t) -> r.observed_generation)
-    |> Jsont.Object.mem "reconciling" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "reconciling"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.reconciling)
-    |> Jsont.Object.mem "satisfiesPzs" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "satisfiesPzs"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.satisfies_pzs)
     |> Jsont.Object.mem "scaling" (Jsont.option Worker_pool_scaling.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -604,24 +696,32 @@ module Worker_pool = struct
     |> Jsont.Object.mem "terminalCondition" (Jsont.option Condition.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.terminal_condition)
-    |> Jsont.Object.mem "threatDetectionEnabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "threatDetectionEnabled"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.threat_detection_enabled)
-    |> Jsont.Object.mem "uid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "uid"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?annotations ?binary_authorization ?client ?client_version
-      ?conditions ?create_time ?creator ?custom_audiences ?delete_time
-      ?description ?etag ?expire_time ?generation ?instance_split_statuses
-      ?instance_splits ?labels ?last_modifier ?latest_created_revision
-      ?latest_ready_revision ?launch_stage ?name ?observed_generation
-      ?reconciling ?satisfies_pzs ?scaling ?template ?terminal_condition
-      ?threat_detection_enabled ?uid ?update_time () =
+  let make ?(annotations = Gcloud_runtime.String_map.empty)
+      ?binary_authorization ?(client = "") ?(client_version = "")
+      ?(conditions = []) ?create_time ?(creator = "") ?(custom_audiences = [])
+      ?delete_time ?(description = "") ?(etag = "") ?expire_time
+      ?(generation = 0L) ?(instance_split_statuses = []) ?(instance_splits = [])
+      ?(labels = Gcloud_runtime.String_map.empty) ?(last_modifier = "")
+      ?(latest_created_revision = "") ?(latest_ready_revision = "")
+      ?(launch_stage = Worker_pool_launch_stage.LAUNCH_STAGE_UNSPECIFIED)
+      ?(name = "") ?(observed_generation = 0L) ?(reconciling = false)
+      ?(satisfies_pzs = false) ?scaling ?template ?terminal_condition
+      ?(threat_detection_enabled = false) ?(uid = "") ?update_time () =
     {
       annotations;
       binary_authorization;
@@ -657,22 +757,23 @@ module Worker_pool = struct
 end
 
 module List_worker_pools_response = struct
-  type t = {
-    next_page_token : string option;
-    worker_pools : Worker_pool.t list option;
-  }
+  type t = { next_page_token : string; worker_pools : Worker_pool.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"List_worker_pools_response"
       (fun next_page_token worker_pools -> { next_page_token; worker_pools })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "workerPools"
-         (Jsont.option (Jsont.list Worker_pool.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Worker_pool.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.worker_pools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?worker_pools () = { next_page_token; worker_pools }
+  let make ?(next_page_token = "") ?(worker_pools = []) () =
+    { next_page_token; worker_pools }
 end

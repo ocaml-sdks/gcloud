@@ -5,39 +5,44 @@
 module Execution = Schemas_12.Execution
 
 module Cancel_execution_request = struct
-  type t = { etag : string option; validate_only : bool option }
+  type t = { etag : string; validate_only : bool }
 
   let jsont =
     Jsont.Object.map ~kind:"Cancel_execution_request" (fun etag validate_only ->
         { etag; validate_only })
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "etag"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "validateOnly" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "validateOnly"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.validate_only)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?etag ?validate_only () = { etag; validate_only }
+  let make ?(etag = "") ?(validate_only = false) () = { etag; validate_only }
 end
 
 module List_executions_response = struct
-  type t = {
-    executions : Execution.t list option;
-    next_page_token : string option;
-  }
+  type t = { executions : Execution.t list; next_page_token : string }
 
   let jsont =
     Jsont.Object.map ~kind:"List_executions_response"
       (fun executions next_page_token -> { executions; next_page_token })
     |> Jsont.Object.mem "executions"
-         (Jsont.option (Jsont.list Execution.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Execution.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.executions)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?executions ?next_page_token () = { executions; next_page_token }
+  let make ?(executions = []) ?(next_page_token = "") () =
+    { executions; next_page_token }
 end

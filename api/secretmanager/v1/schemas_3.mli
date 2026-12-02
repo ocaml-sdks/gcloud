@@ -45,9 +45,9 @@ end
 
 module Audit_log_config : sig
   type t = {
-    exempted_members : string list option;
+    exempted_members : string list;
         (** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. *)
-    log_type : Audit_log_config_log_type.t option;
+    log_type : Audit_log_config_log_type.t;
         (** The log type that this config enables. *)
   }
 
@@ -72,9 +72,9 @@ end
 
 module Audit_config : sig
   type t = {
-    audit_log_configs : Audit_log_config.t list option;
+    audit_log_configs : Audit_log_config.t list;
         (** The configuration for logging of each type of permission. *)
-    service : string option;
+    service : string;
         (** Specifies a service that will be enabled for audit logging. For example, [storage.googleapis.com], [cloudsql.googleapis.com]. [allServices] is a special value that covers all services. *)
   }
 
@@ -111,7 +111,7 @@ end
 @canonical Gcloud_secretmanager_v1.Customer_managed_encryption *)
 module Customer_managed_encryption : sig
   type t = {
-    kms_key_name : string option;
+    kms_key_name : string;
         (** Required. The resource name of the Cloud KMS CryptoKey used to encrypt secret payloads. For secrets using the UserManaged replication policy type, Cloud KMS CryptoKeys must reside in the same location as the replica location. For secrets using the Automatic replication policy type, Cloud KMS CryptoKeys must reside in [global]. The expected format is [projects/*/locations/*/keyRings/*/cryptoKeys/*]. *)
   }
 
@@ -141,13 +141,13 @@ end
 
 module Expr : sig
   type t = {
-    description : string option;
+    description : string;
         (** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. *)
-    expression : string option;
+    expression : string;
         (** Textual representation of an expression in Common Expression Language syntax. *)
-    location : string option;
+    location : string;
         (** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. *)
-    title : string option;
+    title : string;
         (** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. *)
   }
 
@@ -189,9 +189,9 @@ module Binding : sig
   type t = {
     condition : Expr.t option;
         (** The condition that is associated with this binding. If the condition evaluates to [true], then this binding applies to the current request. If the condition evaluates to [false], then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the {{:https://cloud.google.com/iam/help/conditions/resource-policies} IAM documentation}. *)
-    members : string list option;
+    members : string list;
         (** Specifies the principals requesting access for a Google Cloud resource. [members] can have the following values: * [allUsers]: A special identifier that represents anyone who is on the internet; with or without a Google account. * [allAuthenticatedUsers]: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * [user:{emailid}]: An email address that represents a specific Google account. For example, [alice@example.com] . * [serviceAccount:{emailid}]: An email address that represents a Google service account. For example, [my-other-app@appspot.gserviceaccount.com]. * [serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]]: An identifier for a {{:https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts} Kubernetes service account}. For example, [my-project.svc.id.goog[my-namespace/my-kubernetes-sa]]. * [group:{emailid}]: An email address that represents a Google group. For example, [admins@example.com]. * [domain:{domain}]: The G Suite domain (primary) that represents all the users of that domain. For example, [google.com] or [example.com]. * [principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}]: A single identity in a workforce identity pool. * [principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}]: All workforce identities in a group. * [principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}]: All workforce identities with a specific attribute value. * [principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*]: All identities in a workforce identity pool. * [principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}]: A single identity in a workload identity pool. * [principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}]: A workload identity pool group. * [principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}]: All identities in a workload identity pool with a certain attribute. * [principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*]: All identities in a workload identity pool. * [deleted:user:{emailid}?uid={uniqueid}]: An email address (plus unique identifier) representing a user that has been recently deleted. For example, [alice@example.com?uid=123456789012345678901]. If the user is recovered, this value reverts to [user:{emailid}] and the recovered user retains the role in the binding. * [deleted:serviceAccount:{emailid}?uid={uniqueid}]: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, [my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901]. If the service account is undeleted, this value reverts to [serviceAccount:{emailid}] and the undeleted service account retains the role in the binding. * [deleted:group:{emailid}?uid={uniqueid}]: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, [admins@example.com?uid=123456789012345678901]. If the group is recovered, this value reverts to [group:{emailid}] and the recovered group retains the role in the binding. * [deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}]: Deleted single identity in a workforce identity pool. For example, [deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value]. *)
-    role : string option;
+    role : string;
         (** Role that is assigned to the list of [members], or principals. For example, [roles/viewer], [roles/editor], or [roles/owner]. For an overview of the IAM roles and permissions, see the {{:https://cloud.google.com/iam/docs/roles-overview} IAM documentation}. For a list of the available pre-defined roles, see {{:https://cloud.google.com/iam/docs/understanding-roles} here}. *)
   }
 
@@ -208,12 +208,11 @@ end
 @canonical Gcloud_secretmanager_v1.Cloud_sql_single_user_credentials *)
 module Cloud_sql_single_user_credentials : sig
   type t = {
-    instance_id : string option;
+    instance_id : string;
         (** Required. Instance ID of the Cloud SQL instance. *)
-    password : string option;
+    password : string;
         (** Optional. Password of the Cloud SQL instance. If this is not provided, a random password will be generated. *)
-    username : string option;
-        (** Required. Username of the Cloud SQL instance. *)
+    username : string;  (** Required. Username of the Cloud SQL instance. *)
   }
 
   val jsont : t Jsont.t
@@ -260,9 +259,9 @@ end
 @canonical Gcloud_secretmanager_v1.Resource_policy_member *)
 module Resource_policy_member : sig
   type t = {
-    iam_policy_name_principal : string option;
+    iam_policy_name_principal : string;
         (** Output only. IAM policy binding member referring to a Google Cloud resource by user-assigned name (https://google.aip.dev/122). If a resource is deleted and recreated with the same name, the binding will be applicable to the new resource. Example: [principal://parametermanager.googleapis.com/projects/12345/name/locations/us-central1-a/parameters/my-parameter] *)
-    iam_policy_uid_principal : string option;
+    iam_policy_uid_principal : string;
         (** Output only. IAM policy binding member referring to a Google Cloud resource by system-assigned unique identifier (https://google.aip.dev/148#uid). If a resource is deleted and recreated with the same name, the binding will not be applicable to the new resource Example: [principal://parametermanager.googleapis.com/projects/12345/uid/locations/us-central1-a/parameters/a918fed5] *)
   }
 
@@ -284,7 +283,7 @@ module Replica : sig
   type t = {
     customer_managed_encryption : Customer_managed_encryption.t option;
         (** Optional. The customer-managed encryption configuration of the User-Managed Replica. If no configuration is provided, Google-managed default encryption is used. Updates to the Secret encryption configuration only apply to SecretVersions added afterwards. They do not apply retroactively to existing SecretVersions. *)
-    location : string option;
+    location : string;
         [@ocaml.doc
           "The canonical IDs of the location to replicate data. For example: \
            [\"us-east1\"]."]
@@ -306,7 +305,7 @@ end
 @canonical Gcloud_secretmanager_v1.User_managed *)
 module User_managed : sig
   type t = {
-    replicas : Replica.t list option;
+    replicas : Replica.t list;
         (** Required. The list of Replicas for this Secret. Cannot be empty. *)
   }
 
@@ -340,11 +339,11 @@ end
 @canonical Gcloud_secretmanager_v1.Status *)
 module Status : sig
   type t = {
-    code : int option;
+    code : int;
         (** The status code, which should be an enum value of google.rpc.Code. *)
-    details : Jsont.json Gcloud_runtime.String_map.t list option;
+    details : Jsont.json Gcloud_runtime.String_map.t list;
         (** A list of messages that carry the error details. There is a common set of message types for APIs to use. *)
-    message : string option;
+    message : string;
         (** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. *)
   }
 
@@ -387,7 +386,7 @@ module Managed_rotation_status : sig
   type t = {
     error : Status.t option;
         (** Output only. Displays customer-facing issues that occurred during an asynchronous managed rotation. For example, if there are some permission errors. *)
-    state : Managed_rotation_status_state.t option;
+    state : Managed_rotation_status_state.t;
         (** Output only. Indicates whether the Managed Rotation is active or not. *)
   }
 
@@ -458,7 +457,7 @@ end
 @canonical Gcloud_secretmanager_v1.Topic *)
 module Topic : sig
   type t = {
-    name : string option;
+    name : string;
         (** Identifier. The resource name of the Pub/Sub topic that will be published to, in the following format: [projects/*/topics/*]. For publication to succeed, the Secret Manager service agent must have the [pubsub.topic.publish] permission on the topic. The Pub/Sub Publisher role ([roles/pubsub.publisher]) includes this permission. *)
   }
 
@@ -474,18 +473,18 @@ end
 @canonical Gcloud_secretmanager_v1.Secret *)
 module Secret : sig
   type t = {
-    annotations : string Gcloud_runtime.String_map.t option;
+    annotations : string Gcloud_runtime.String_map.t;
         (** Optional. Custom metadata about the secret. Annotations are distinct from various forms of labels. Annotations exist to allow client tools to store their own state information without requiring a database. Annotation keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, begin and end with an alphanumeric character (\[a-z0-9A-Z\]), and may have dashes (-), underscores (_), dots (.), and alphanumerics in between these symbols. The total size of annotation keys and values must be less than 16KiB. *)
     create_time : string option;
         (** Output only. The time at which the Secret was created. *)
     customer_managed_encryption : Customer_managed_encryption.t option;
         (** Optional. The customer-managed encryption configuration of the regionalized secrets. If no configuration is provided, Google-managed default encryption is used. Updates to the Secret encryption configuration only apply to SecretVersions added afterwards. They do not apply retroactively to existing SecretVersions. *)
-    etag : string option;  (** Optional. Etag of the currently stored Secret. *)
+    etag : string;  (** Optional. Etag of the currently stored Secret. *)
     expire_time : string option;
         (** Optional. Timestamp in UTC when the Secret is scheduled to expire. This is always provided on output, regardless of what was sent on input. *)
-    labels : string Gcloud_runtime.String_map.t option;
+    labels : string Gcloud_runtime.String_map.t;
         (** The labels assigned to this Secret. Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [\\p{Ll}\\p{Lo}{0,62}] Label values must be between 0 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [[\\p{Ll}\\p{Lo}\\p{N}_-]{0,63}] No more than 64 labels can be assigned to a given resource. *)
-    name : string option;
+    name : string;
         (** Output only. The resource name of the Secret in the format [projects/*/secrets/*]. *)
     policy_member : Resource_policy_member.t option;
         (** Output only. Defines the policy member for the secret. This will be used to check if the caller has the permission to perform certain operations on the typed secret. *)
@@ -493,19 +492,19 @@ module Secret : sig
         (** Optional. Immutable. The replication policy of the secret data attached to the Secret. The replication policy cannot be changed after the Secret has been created. *)
     rotation : Rotation.t option;
         (** Optional. Rotation policy attached to the Secret. May be excluded if there is no rotation policy. *)
-    secret_type : Secret_secret_type.t option;
+    secret_type : Secret_secret_type.t;
         (** Optional. Immutable. This defines the type of the secret. Enforces certain structural requirements on the SecretVersions. For secret of type UNSPECIFIED, the SecretVersions can be of any type. *)
-    tags : string Gcloud_runtime.String_map.t option;
+    tags : string Gcloud_runtime.String_map.t;
         [@ocaml.doc
           "Optional. Input only. Immutable. Mapping of Tag keys/values \
            directly bound to this resource. For example: \"123/environment\": \
            \"production\", \"123/costCenter\": \"marketing\" Tags are used to \
            organize and group resources. Tags can be used to control policy \
            evaluation for the resource."]
-    topics : Topic.t list option;
+    topics : Topic.t list;
         (** Optional. A list of up to 10 Pub/Sub topics to which messages are published when control plane operations are called on the secret or its versions. *)
     ttl : string option;  (** Input only. The TTL for the Secret. *)
-    version_aliases : int64 Gcloud_runtime.String_map.t option;
+    version_aliases : int64 Gcloud_runtime.String_map.t;
         (** Optional. Mapping from version alias to version name. A version alias is a string with a maximum length of 63 characters and can contain uppercase and lowercase letters, numerals, and the hyphen ([-]) and underscore ('_') characters. An alias string must start with a letter and cannot be the string 'latest' or 'NEW'. No more than 50 aliases can be assigned to a given secret. Version-Alias pairs will be viewable via GetSecret and modifiable via UpdateSecret. Access by alias is only be supported on GetSecretVersion and AccessSecretVersion. *)
     version_destroy_ttl : string option;
         (** Optional. Secret Version TTL after destruction request This is a part of the Delayed secret version destroy feature. For secret with TTL>0, version destruction doesn't happen immediately on calling destroy instead the version goes to a disabled state and destruction happens after the TTL expires. *)
@@ -541,11 +540,11 @@ end
 @canonical Gcloud_secretmanager_v1.List_secrets_response *)
 module List_secrets_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** A token to retrieve the next page of results. Pass this value in ListSecretsRequest.page_token to retrieve the next page. *)
-    secrets : Secret.t list option;
+    secrets : Secret.t list;
         (** The list of Secrets sorted in reverse by create_time (newest first). *)
-    total_size : int option;
+    total_size : int;
         (** The total number of Secrets but 0 when the ListSecretsRequest.filter field is set. *)
   }
 
@@ -563,13 +562,13 @@ end
 
 module Policy : sig
   type t = {
-    audit_configs : Audit_config.t list option;
+    audit_configs : Audit_config.t list;
         (** Specifies cloud audit logging configuration for this policy. *)
-    bindings : Binding.t list option;
+    bindings : Binding.t list;
         (** Associates a list of [members], or principals, with a [role]. Optionally, may specify a [condition] that determines how and when the [bindings] are applied. Each of the [bindings] must contain at least one principal. The [bindings] in a [Policy] can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the [bindings] grant 50 different roles to [user:alice@example.com], and not to any other principal, then you can add another 1,450 principals to the [bindings] in the [Policy]. *)
-    etag : string option;
+    etag : string;
         (** [etag] is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the [etag] in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An [etag] is returned in the response to [getIamPolicy], and systems are expected to put that etag in the request to [setIamPolicy] to ensure that their change will be applied to the same version of the policy. {b Important:} If you use IAM Conditions, you must include the [etag] field whenever you call [setIamPolicy]. If you omit this field, then IAM allows you to overwrite a version [3] policy with a version [1] policy, and all of the conditions in the version [3] policy are lost. *)
-    version : int option;
+    version : int;
         (** Specifies the format of the policy. Valid values are [0], [1], and [3]. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version [3]. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions {b Important:} If you use IAM Conditions, you must include the [etag] field whenever you call [setIamPolicy]. If you omit this field, then IAM allows you to overwrite a version [3] policy with a version [1] policy, and all of the conditions in the version [3] policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the {{:https://cloud.google.com/iam/help/conditions/resource-policies} IAM documentation}. *)
   }
 
@@ -657,7 +656,7 @@ end
 @canonical Gcloud_secretmanager_v1.Test_iam_permissions_request *)
 module Test_iam_permissions_request : sig
   type t = {
-    permissions : string list option;
+    permissions : string list;
         (** The set of permissions to check for the [resource]. Permissions with wildcards (such as [*] or [storage.*]) are not allowed. For more information see {{:https://cloud.google.com/iam/docs/overview#permissions} IAM Overview}. *)
   }
 
@@ -673,7 +672,7 @@ end
 @canonical Gcloud_secretmanager_v1.Test_iam_permissions_response *)
 module Test_iam_permissions_response : sig
   type t = {
-    permissions : string list option;
+    permissions : string list;
         (** A subset of [TestPermissionsRequest.permissions] that the caller is allowed. *)
   }
 

@@ -1,7 +1,7 @@
 (** Runtime of the Google API bindings ([gcloud-api]).
 
     Generated operations perform no I/O: they return an {!op}, which a
-    runner executes ({!Gcloud_lwt}, {!Gcloud_eio}). Each operation carries
+    runner executes ([Gcloud_lwt], [Gcloud_eio]). Each operation carries
     its API's root URL ([base_url]), so one client serves every API. This
     module is [Openapi_runtime] (what generated code needs), with Google's
     credentials and errors. *)
@@ -195,7 +195,7 @@ type error =
           (seconds waited). *)
 
 exception Error of error
-(** How {!Gcloud_lwt} and {!Gcloud_eio} report failures. *)
+(** How [Gcloud_lwt] and [Gcloud_eio] report failures. *)
 
 val of_runner_error : Cloudflare_runtime.error -> error
 (** Google's error, from the body kept by the runner's error. *)

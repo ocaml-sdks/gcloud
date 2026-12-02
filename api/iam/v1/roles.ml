@@ -34,11 +34,9 @@ let list ?page_size ?page_token ?parent ?show_deleted ?view () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r ->
-              match r.Schemas_8.List_roles_response.roles with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_8.List_roles_response.next_page_token)
+            ~items:(fun r -> r.Schemas_8.List_roles_response.roles)
+            ~next:(fun r ->
+              Stdlib.Option.Some r.Schemas_8.List_roles_response.next_page_token)
             Schemas_8.List_roles_response.jsont))
     ()
 
@@ -52,11 +50,9 @@ let query_grantable_roles ~body () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r ->
-              match r.Schemas_22.Query_grantable_roles_response.roles with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
+            ~items:(fun r -> r.Schemas_22.Query_grantable_roles_response.roles)
             ~next:(fun r ->
-              r.Schemas_22.Query_grantable_roles_response.next_page_token)
+              Stdlib.Option.Some
+                r.Schemas_22.Query_grantable_roles_response.next_page_token)
             Schemas_22.Query_grantable_roles_response.jsont))
     ()

@@ -5,24 +5,24 @@
 @canonical Gcloud_iam_v1.Service_account *)
 module Service_account : sig
   type t = {
-    description : string option;
+    description : string;
         (** Optional. A user-specified, human-readable description of the service account. The maximum length is 256 UTF-8 bytes. *)
-    disabled : bool option;
+    disabled : bool;
         (** Output only. Whether the service account is disabled. *)
-    display_name : string option;
+    display_name : string;
         (** Optional. A user-specified, human-readable name for the service account. The maximum length is 100 UTF-8 bytes. *)
-    email : string option;
+    email : string;
         (** Output only. The email address of the service account. *)
-    etag : string option;  (** Deprecated. Do not use.
+    etag : string;  (** Deprecated. Do not use.
 
 {b Deprecated.} *)
-    name : string option;
+    name : string;
         (** The resource name of the service account. Use one of the following formats: * [projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}] * [projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}] As an alternative, you can use the [-] wildcard character instead of the project ID: * [projects/-/serviceAccounts/{EMAIL_ADDRESS}] * [projects/-/serviceAccounts/{UNIQUE_ID}] When possible, avoid using the [-] wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account [projects/-/serviceAccounts/fake@example.com], which does not exist, the response contains an HTTP [403 Forbidden] error instead of a [404 Not Found] error. *)
-    oauth2_client_id : string option;
+    oauth2_client_id : string;
         (** Output only. The OAuth 2.0 client ID for the service account. *)
-    project_id : string option;
+    project_id : string;
         (** Output only. The ID of the project that owns the service account. *)
-    unique_id : string option;
+    unique_id : string;
         (** Output only. The unique, stable numeric ID for the service account. Each service account retains its unique ID even if you delete the service account. For example, if you delete a service account, then create a new service account with the same name, the new service account has a different unique ID than the deleted service account. *)
   }
 
@@ -49,7 +49,7 @@ end
 @canonical Gcloud_iam_v1.Create_service_account_request *)
 module Create_service_account_request : sig
   type t = {
-    account_id : string option;
+    account_id : string;
         (** Required. The account id that is used to generate the service account email address and a stable unique id. It is unique within a project, must be 6-30 characters long, and match the regular expression [[a-z]([-a-z0-9]*[a-z0-9])] to comply with RFC1035. *)
     service_account : Service_account.t option;
         (** The ServiceAccount resource to create. Currently, only the following values are user assignable: [display_name] and [description]. *)
@@ -90,9 +90,9 @@ end
 @canonical Gcloud_iam_v1.List_service_accounts_response *)
 module List_service_accounts_response : sig
   type t = {
-    accounts : Service_account.t list option;
+    accounts : Service_account.t list;
         (** The list of matching service accounts. *)
-    next_page_token : string option;
+    next_page_token : string;
         (** To retrieve the next page of results, set ListServiceAccountsRequest.page_token to this value. *)
   }
 
@@ -127,7 +127,7 @@ end
 @canonical Gcloud_iam_v1.Sign_blob_request *)
 module Sign_blob_request : sig
   type t = {
-    bytes_to_sign : string option;
+    bytes_to_sign : string;
         (** Required. Deprecated. {{:https://cloud.google.com/iam/help/credentials/migrate-api} Migrate to Service Account Credentials API}. The bytes to sign.
 
 {b Deprecated.} *)
@@ -145,11 +145,11 @@ end
 @canonical Gcloud_iam_v1.Sign_blob_response *)
 module Sign_blob_response : sig
   type t = {
-    key_id : string option;
+    key_id : string;
         (** Deprecated. {{:https://cloud.google.com/iam/help/credentials/migrate-api} Migrate to Service Account Credentials API}. The id of the key used to sign the blob.
 
 {b Deprecated.} *)
-    signature : string option;
+    signature : string;
         (** Deprecated. {{:https://cloud.google.com/iam/help/credentials/migrate-api} Migrate to Service Account Credentials API}. The signed blob.
 
 {b Deprecated.} *)
@@ -167,7 +167,7 @@ end
 @canonical Gcloud_iam_v1.Sign_jwt_request *)
 module Sign_jwt_request : sig
   type t = {
-    payload : string option;
+    payload : string;
         [@ocaml.doc
           "Required. Deprecated. \
            {{:https://cloud.google.com/iam/help/credentials/migrate-api} \
@@ -194,11 +194,11 @@ end
 @canonical Gcloud_iam_v1.Sign_jwt_response *)
 module Sign_jwt_response : sig
   type t = {
-    key_id : string option;
+    key_id : string;
         (** Deprecated. {{:https://cloud.google.com/iam/help/credentials/migrate-api} Migrate to Service Account Credentials API}. The id of the key used to sign the JWT.
 
 {b Deprecated.} *)
-    signed_jwt : string option;
+    signed_jwt : string;
         (** Deprecated. {{:https://cloud.google.com/iam/help/credentials/migrate-api} Migrate to Service Account Credentials API}. The signed JWT.
 
 {b Deprecated.} *)

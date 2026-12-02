@@ -1,0 +1,554 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of pubsub:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.pubsub.v1"
+    ],
+    "schemas": {
+      "AIInference": {
+        "message": "google.pubsub.v1.AIInference",
+        "members": {
+          "endpoint": {"class": "scalar"},
+          "serviceAccountEmail": {"class": "scalar"},
+          "unstructuredInference": {"class": "oneof", "oneof": "inference_mode"}
+        }
+      },
+      "AcknowledgeRequest": {
+        "message": "google.pubsub.v1.AcknowledgeRequest",
+        "members": {
+          "ackIds": {"class": "repeated"}
+        }
+      },
+      "AnalyticsHubSubscriptionInfo": {
+        "message": "google.pubsub.v1.Subscription.AnalyticsHubSubscriptionInfo",
+        "members": {
+          "listing": {"class": "scalar"},
+          "subscription": {"class": "scalar"}
+        }
+      },
+      "AvroConfig": {
+        "message": "google.pubsub.v1.CloudStorageConfig.AvroConfig",
+        "members": {
+          "useTopicSchema": {"class": "scalar"},
+          "writeMetadata": {"class": "scalar"}
+        }
+      },
+      "AwsKinesis": {
+        "message": "google.pubsub.v1.IngestionDataSourceSettings.AwsKinesis",
+        "members": {
+          "awsRoleArn": {"class": "scalar"},
+          "consumerArn": {"class": "scalar"},
+          "gcpServiceAccount": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "streamArn": {"class": "scalar"}
+        }
+      },
+      "AwsMsk": {
+        "message": "google.pubsub.v1.IngestionDataSourceSettings.AwsMsk",
+        "members": {
+          "awsRoleArn": {"class": "scalar"},
+          "clusterArn": {"class": "scalar"},
+          "gcpServiceAccount": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "topic": {"class": "scalar"}
+        }
+      },
+      "AzureEventHubs": {
+        "message": "google.pubsub.v1.IngestionDataSourceSettings.AzureEventHubs",
+        "members": {
+          "clientId": {"class": "scalar"},
+          "eventHub": {"class": "scalar"},
+          "gcpServiceAccount": {"class": "scalar"},
+          "namespace": {"class": "scalar"},
+          "resourceGroup": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "subscriptionId": {"class": "scalar"},
+          "tenantId": {"class": "scalar"}
+        }
+      },
+      "BigQueryConfig": {
+        "message": "google.pubsub.v1.BigQueryConfig",
+        "members": {
+          "dropUnknownFields": {"class": "scalar"},
+          "serviceAccountEmail": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "table": {"class": "scalar"},
+          "useTableSchema": {"class": "scalar"},
+          "useTopicSchema": {"class": "scalar"},
+          "writeMetadata": {"class": "scalar"}
+        }
+      },
+      "BigtableConfig": {
+        "message": "google.pubsub.v1.BigtableConfig",
+        "members": {
+          "appProfileId": {"class": "scalar"},
+          "columnFamilyMapping": {"class": "oneof", "oneof": "message_mapping"},
+          "serviceAccountEmail": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "table": {"class": "scalar"},
+          "writeMetadata": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "CloudStorage": {
+        "message": "google.pubsub.v1.IngestionDataSourceSettings.CloudStorage",
+        "members": {
+          "avroFormat": {"class": "oneof", "oneof": "input_format"},
+          "bucket": {"class": "scalar"},
+          "matchGlob": {"class": "scalar"},
+          "minimumObjectCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "pubsubAvroFormat": {"class": "oneof", "oneof": "input_format"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "textFormat": {"class": "oneof", "oneof": "input_format"}
+        }
+      },
+      "CloudStorageConfig": {
+        "message": "google.pubsub.v1.CloudStorageConfig",
+        "members": {
+          "avroConfig": {"class": "oneof", "oneof": "output_format"},
+          "bucket": {"class": "scalar"},
+          "filenameDatetimeFormat": {"class": "scalar"},
+          "filenamePrefix": {"class": "scalar"},
+          "filenameSuffix": {"class": "scalar"},
+          "maxBytes": {"class": "scalar"},
+          "maxDuration": {"class": "message", "wkt": "Duration"},
+          "maxMessages": {"class": "scalar"},
+          "serviceAccountEmail": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "textConfig": {"class": "oneof", "oneof": "output_format"}
+        }
+      },
+      "ColumnFamilyMapping": {
+        "message": "google.pubsub.v1.BigtableConfig.ColumnFamilyMapping",
+        "members": {
+          "delimitedKey": {"class": "oneof", "oneof": "key_definition"},
+          "rowKeySchema": {"class": "oneof", "oneof": "key_definition"}
+        }
+      },
+      "CommitSchemaRequest": {
+        "message": "google.pubsub.v1.CommitSchemaRequest",
+        "members": {
+          "schema": {"class": "message"}
+        }
+      },
+      "CompiledProtoSchema": {
+        "message": "google.pubsub.v1.CompiledProtoSchema",
+        "members": {
+          "compiledBytes": {"class": "scalar"},
+          "rootMessage": {"class": "scalar"}
+        }
+      },
+      "Compression": {
+        "message": "google.pubsub.v1.Compression",
+        "members": {
+          "compressionAlgorithm": {"class": "enum", "zero": "COMPRESSION_ALGORITHM_UNSPECIFIED"},
+          "compressionMode": {"class": "enum", "zero": "COMPRESSION_MODE_UNSPECIFIED"}
+        }
+      },
+      "ConfluentCloud": {
+        "message": "google.pubsub.v1.IngestionDataSourceSettings.ConfluentCloud",
+        "members": {
+          "bootstrapServer": {"class": "scalar"},
+          "clusterId": {"class": "scalar"},
+          "gcpServiceAccount": {"class": "scalar"},
+          "identityPoolId": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "topic": {"class": "scalar"}
+        }
+      },
+      "CreateSnapshotRequest": {
+        "message": "google.pubsub.v1.CreateSnapshotRequest",
+        "members": {
+          "labels": {"class": "map"},
+          "subscription": {"class": "scalar"},
+          "tags": {"class": "map"}
+        }
+      },
+      "DeadLetterPolicy": {
+        "message": "google.pubsub.v1.DeadLetterPolicy",
+        "members": {
+          "deadLetterTopic": {"class": "scalar"},
+          "maxDeliveryAttempts": {"class": "scalar"}
+        }
+      },
+      "DelimitedKey": {
+        "message": "google.pubsub.v1.BigtableConfig.ColumnFamilyMapping.DelimitedKey",
+        "members": {
+          "delimiter": {"class": "scalar"},
+          "keyFields": {"class": "repeated"}
+        }
+      },
+      "ExpirationPolicy": {
+        "message": "google.pubsub.v1.ExpirationPolicy",
+        "members": {
+          "ttl": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "IngestionDataSourceSettings": {
+        "message": "google.pubsub.v1.IngestionDataSourceSettings",
+        "members": {
+          "awsKinesis": {"class": "oneof", "oneof": "source"},
+          "awsMsk": {"class": "oneof", "oneof": "source"},
+          "azureEventHubs": {"class": "oneof", "oneof": "source"},
+          "cloudStorage": {"class": "oneof", "oneof": "source"},
+          "confluentCloud": {"class": "oneof", "oneof": "source"},
+          "platformLogsSettings": {"class": "message"}
+        }
+      },
+      "JavaScriptUDF": {
+        "message": "google.pubsub.v1.JavaScriptUDF",
+        "members": {
+          "code": {"class": "scalar"},
+          "functionName": {"class": "scalar"}
+        }
+      },
+      "ListSchemaRevisionsResponse": {
+        "message": "google.pubsub.v1.ListSchemaRevisionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "schemas": {"class": "repeated"}
+        }
+      },
+      "ListSchemasResponse": {
+        "message": "google.pubsub.v1.ListSchemasResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "schemas": {"class": "repeated"}
+        }
+      },
+      "ListSnapshotsResponse": {
+        "message": "google.pubsub.v1.ListSnapshotsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "snapshots": {"class": "repeated"}
+        }
+      },
+      "ListSubscriptionsResponse": {
+        "message": "google.pubsub.v1.ListSubscriptionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "subscriptions": {"class": "repeated"}
+        }
+      },
+      "ListTopicSnapshotsResponse": {
+        "message": "google.pubsub.v1.ListTopicSnapshotsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "snapshots": {"class": "repeated"}
+        }
+      },
+      "ListTopicSubscriptionsResponse": {
+        "message": "google.pubsub.v1.ListTopicSubscriptionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "subscriptions": {"class": "repeated"}
+        }
+      },
+      "ListTopicsResponse": {
+        "message": "google.pubsub.v1.ListTopicsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "topics": {"class": "repeated"}
+        }
+      },
+      "MessageStoragePolicy": {
+        "message": "google.pubsub.v1.MessageStoragePolicy",
+        "members": {
+          "allowedPersistenceRegions": {"class": "repeated"},
+          "enforceInTransit": {"class": "scalar"}
+        }
+      },
+      "MessageTransform": {
+        "message": "google.pubsub.v1.MessageTransform",
+        "members": {
+          "aiInference": {"class": "oneof", "oneof": "transform"},
+          "compression": {"class": "oneof", "oneof": "transform"},
+          "disabled": {"class": "scalar"},
+          "enabled": {"class": "scalar"},
+          "javascriptUdf": {"class": "oneof", "oneof": "transform"}
+        }
+      },
+      "ModifyAckDeadlineRequest": {
+        "message": "google.pubsub.v1.ModifyAckDeadlineRequest",
+        "members": {
+          "ackDeadlineSeconds": {"class": "scalar"},
+          "ackIds": {"class": "repeated"}
+        }
+      },
+      "ModifyPushConfigRequest": {
+        "message": "google.pubsub.v1.ModifyPushConfigRequest",
+        "members": {
+          "pushConfig": {"class": "message"}
+        }
+      },
+      "NoWrapper": {
+        "message": "google.pubsub.v1.PushConfig.NoWrapper",
+        "members": {
+          "writeMetadata": {"class": "scalar"}
+        }
+      },
+      "OidcToken": {
+        "message": "google.pubsub.v1.PushConfig.OidcToken",
+        "members": {
+          "audience": {"class": "scalar"},
+          "serviceAccountEmail": {"class": "scalar"}
+        }
+      },
+      "PlatformLogsSettings": {
+        "message": "google.pubsub.v1.PlatformLogsSettings",
+        "members": {
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "PublishOperation": {
+        "message": "google.pubsub.v1.PubsubClientTelemetry.PublishOperation",
+        "members": {
+          "hedgedAttemptCount": {"class": "scalar"},
+          "publishStartTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "PublishRequest": {
+        "message": "google.pubsub.v1.PublishRequest",
+        "members": {
+          "messages": {"class": "repeated"}
+        }
+      },
+      "PublishResponse": {
+        "message": "google.pubsub.v1.PublishResponse",
+        "members": {
+          "messageIds": {"class": "repeated"}
+        }
+      },
+      "PubsubClientTelemetry": {
+        "message": "google.pubsub.v1.PubsubClientTelemetry",
+        "members": {
+          "publishOperation": {"class": "oneof", "oneof": "operation"}
+        }
+      },
+      "PubsubMessage": {
+        "message": "google.pubsub.v1.PubsubMessage",
+        "members": {
+          "attributes": {"class": "map"},
+          "data": {"class": "scalar"},
+          "messageId": {"class": "scalar"},
+          "orderingKey": {"class": "scalar"},
+          "publishTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "PullRequest": {
+        "message": "google.pubsub.v1.PullRequest",
+        "members": {
+          "maxMessages": {"class": "scalar"},
+          "returnImmediately": {"class": "scalar"}
+        }
+      },
+      "PullResponse": {
+        "message": "google.pubsub.v1.PullResponse",
+        "members": {
+          "receivedMessages": {"class": "repeated"}
+        }
+      },
+      "PushConfig": {
+        "message": "google.pubsub.v1.PushConfig",
+        "members": {
+          "attributes": {"class": "map"},
+          "noWrapper": {"class": "oneof", "oneof": "wrapper"},
+          "oidcToken": {"class": "oneof", "oneof": "authentication_method"},
+          "pubsubWrapper": {"class": "oneof", "oneof": "wrapper"},
+          "pushEndpoint": {"class": "scalar"}
+        }
+      },
+      "ReceivedMessage": {
+        "message": "google.pubsub.v1.ReceivedMessage",
+        "members": {
+          "ackId": {"class": "scalar"},
+          "deliveryAttempt": {"class": "scalar"},
+          "message": {"class": "message"}
+        }
+      },
+      "RetryPolicy": {
+        "message": "google.pubsub.v1.RetryPolicy",
+        "members": {
+          "maximumBackoff": {"class": "message", "wkt": "Duration"},
+          "minimumBackoff": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "RollbackSchemaRequest": {
+        "message": "google.pubsub.v1.RollbackSchemaRequest",
+        "members": {
+          "revisionId": {"class": "scalar"}
+        }
+      },
+      "Schema": {
+        "message": "google.pubsub.v1.Schema",
+        "members": {
+          "compiledProtoSchema": {"class": "oneof", "oneof": "configuration"},
+          "definition": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "revisionCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "revisionId": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "SchemaSettings": {
+        "message": "google.pubsub.v1.SchemaSettings",
+        "members": {
+          "encoding": {"class": "enum", "zero": "ENCODING_UNSPECIFIED"},
+          "firstRevisionId": {"class": "scalar"},
+          "lastRevisionId": {"class": "scalar"},
+          "schema": {"class": "scalar"}
+        }
+      },
+      "SeekRequest": {
+        "message": "google.pubsub.v1.SeekRequest",
+        "members": {
+          "snapshot": {"class": "oneof", "oneof": "target"},
+          "time": {"class": "oneof", "wkt": "Timestamp", "oneof": "target"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"}
+        }
+      },
+      "Snapshot": {
+        "message": "google.pubsub.v1.Snapshot",
+        "members": {
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "topic": {"class": "scalar"}
+        }
+      },
+      "Subscription": {
+        "message": "google.pubsub.v1.Subscription",
+        "members": {
+          "ackDeadlineSeconds": {"class": "scalar"},
+          "analyticsHubSubscriptionInfo": {"class": "message"},
+          "bigqueryConfig": {"class": "message"},
+          "bigtableConfig": {"class": "message"},
+          "cloudStorageConfig": {"class": "message"},
+          "deadLetterPolicy": {"class": "message"},
+          "detached": {"class": "scalar"},
+          "enableExactlyOnceDelivery": {"class": "scalar"},
+          "enableMessageOrdering": {"class": "scalar"},
+          "expirationPolicy": {"class": "message"},
+          "filter": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "messageRetentionDuration": {"class": "message", "wkt": "Duration"},
+          "messageTransforms": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "pushConfig": {"class": "message"},
+          "retainAckedMessages": {"class": "scalar"},
+          "retryPolicy": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "tags": {"class": "map"},
+          "topic": {"class": "scalar"},
+          "topicMessageRetentionDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TextFormat": {
+        "message": "google.pubsub.v1.IngestionDataSourceSettings.CloudStorage.TextFormat",
+        "members": {
+          "delimiter": {"class": "optional"}
+        }
+      },
+      "Topic": {
+        "message": "google.pubsub.v1.Topic",
+        "members": {
+          "ingestionDataSourceSettings": {"class": "message"},
+          "kmsKeyName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "messageRetentionDuration": {"class": "message", "wkt": "Duration"},
+          "messageStoragePolicy": {"class": "message"},
+          "messageTransforms": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "satisfiesPzs": {"class": "scalar"},
+          "schemaSettings": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "tags": {"class": "map"}
+        }
+      },
+      "UnstructuredInference": {
+        "message": "google.pubsub.v1.AIInference.UnstructuredInference",
+        "members": {
+          "parameters": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "UpdateSnapshotRequest": {
+        "message": "google.pubsub.v1.UpdateSnapshotRequest",
+        "members": {
+          "snapshot": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "UpdateSubscriptionRequest": {
+        "message": "google.pubsub.v1.UpdateSubscriptionRequest",
+        "members": {
+          "subscription": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "UpdateTopicRequest": {
+        "message": "google.pubsub.v1.UpdateTopicRequest",
+        "members": {
+          "topic": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "ValidateMessageRequest": {
+        "message": "google.pubsub.v1.ValidateMessageRequest",
+        "members": {
+          "encoding": {"class": "enum", "zero": "ENCODING_UNSPECIFIED"},
+          "message": {"class": "scalar"},
+          "name": {"class": "oneof", "oneof": "schema_spec"},
+          "schema": {"class": "oneof", "oneof": "schema_spec"}
+        }
+      },
+      "ValidateSchemaRequest": {
+        "message": "google.pubsub.v1.ValidateSchemaRequest",
+        "members": {
+          "schema": {"class": "message"}
+        }
+      }
+    }
+  }
+}

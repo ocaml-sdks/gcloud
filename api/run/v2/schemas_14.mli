@@ -11,9 +11,9 @@ module Execution = Schemas_12.Execution
 @canonical Gcloud_run_v2.Cancel_execution_request *)
 module Cancel_execution_request : sig
   type t = {
-    etag : string option;
+    etag : string;
         (** A system-generated fingerprint for this version of the resource. This may be used to detect modification conflict during updates. *)
-    validate_only : bool option;
+    validate_only : bool;
         (** Indicates that the request should be validated without actually cancelling any resources. *)
   }
 
@@ -29,9 +29,8 @@ end
 @canonical Gcloud_run_v2.List_executions_response *)
 module List_executions_response : sig
   type t = {
-    executions : Execution.t list option;
-        (** The resulting list of Executions. *)
-    next_page_token : string option;
+    executions : Execution.t list;  (** The resulting list of Executions. *)
+    next_page_token : string;
         (** A token indicating there are more items than page_size. Use it in the next ListExecutions request to continue. *)
   }
 

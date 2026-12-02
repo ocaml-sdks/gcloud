@@ -3,14 +3,16 @@
 [@@@warning "-30"]
 
 module Service_mesh = struct
-  type t = { mesh : string option }
+  type t = { mesh : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Service_mesh" (fun mesh -> { mesh })
-    |> Jsont.Object.mem "mesh" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "mesh"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.mesh)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?mesh () = { mesh }
+  let make ?(mesh = "") () = { mesh }
 end

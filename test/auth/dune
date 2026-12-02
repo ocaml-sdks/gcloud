@@ -9,9 +9,9 @@
 (test
  (name test_auth)
  (modules test_auth)
- (package gcloud)
+ (package gcloud-auth-service-account)
  (deps test_key.pem)
- (libraries gcloud.auth gcloud.auth-service-account jsont))
+ (libraries gcloud.auth gcloud-auth-service-account jsont))
 
 (library
  (name auth_scenarios)
@@ -20,19 +20,19 @@
   fake_server
   gcloud.runtime
   gcloud.auth
-  gcloud.auth-service-account
+  gcloud-auth-service-account
   unix))
 
 (test
  (name test_auth_lwt)
  (modules test_auth_lwt)
- (package gcloud)
+ (package gcloud-lwt)
  (deps test_key.pem)
  (libraries
   auth_scenarios
   fake_server
   gcloud.runtime
-  gcloud.lwt
+  gcloud-lwt
   cloudflare-api.runtime
   cloudflare-api-lwt-curl
   lwt
@@ -41,13 +41,13 @@
 (test
  (name test_auth_eio)
  (modules test_auth_eio)
- (package gcloud)
+ (package gcloud-eio)
  (deps test_key.pem)
  (libraries
   auth_scenarios
   fake_server
   gcloud.runtime
-  gcloud.eio
+  gcloud-eio
   cloudflare-api.runtime
   eio
   eio_main))

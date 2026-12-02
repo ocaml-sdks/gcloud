@@ -48,9 +48,9 @@ end
 @canonical Gcloud_run_v2.Secret_key_selector *)
 module Secret_key_selector : sig
   type t = {
-    secret : string option;
+    secret : string;
         (** Required. The name of the secret in Cloud Secret Manager. Format: \{secret_name\} if the secret is in the same project. projects/\{project\}/secrets/\{secret_name\} if the secret is in a different project. *)
-    version : string option;
+    version : string;
         (** The Cloud Secret Manager secret version. Can be 'latest' for the latest version, an integer for a specific version, or a version alias. *)
   }
 
@@ -82,7 +82,7 @@ end
 @canonical Gcloud_run_v2.Env_var *)
 module Env_var : sig
   type t = {
-    name : string option;
+    name : string;
         (** Required. Name of the environment variable. Must not exceed 32768 characters. *)
     value : string option;
         [@ocaml.doc
@@ -179,9 +179,9 @@ end
 @canonical Gcloud_run_v2.Build_info *)
 module Build_info : sig
   type t = {
-    function_target : string option;
+    function_target : string;
         (** Output only. Entry point of the function when the image is a Cloud Run function. *)
-    source_location : string option;
+    source_location : string;
         (** Output only. Source code location of the image. *)
   }
 
@@ -197,7 +197,7 @@ end
 @canonical Gcloud_run_v2.Cloud_sql_instance *)
 module Cloud_sql_instance : sig
   type t = {
-    instances : string list option;
+    instances : string list;
         (** A list of Cloud SQL instance connection names. Cloud Run uses these to establish connections to the specified Cloud SQL instances. While the SQL instance name itself is unique within a project, the full connection name requires the location for proper routing. Format: [{project}:{location}:{instance}] Example: [my-project:us-central1:my-instance] You can find this value on the instance's {b Overview} page in the Google Cloud console or by using the following [gcloud] command: [sh gcloud sql instances describe INSTANCE_NAME \\ --format='value(connectionName)' ] Visit https://cloud.google.com/sql/docs/mysql/connect-run for more information on how to connect Cloud SQL and Cloud Run. *)
   }
 
@@ -394,17 +394,16 @@ module Condition : sig
         (** Output only. A reason for the instance condition. *)
     last_transition_time : string option;
         (** Output only. Last time the condition transitioned from one status to another. *)
-    message : string option;
+    message : string;
         (** Output only. Human readable message indicating details about the current status. *)
     reason : Condition_reason.t option;
         (** Output only. A common (service-level) reason for this condition. *)
     revision_reason : Condition_revision_reason.t option;
         (** Output only. A reason for the revision condition. *)
-    severity : Condition_severity.t option;
+    severity : Condition_severity.t;
         (** Output only. How to interpret failures of this condition, one of Error, Warning, Info *)
-    state : Condition_state.t option;
-        (** Output only. State of the condition. *)
-    type_ : string option;
+    state : Condition_state.t;  (** Output only. State of the condition. *)
+    type_ : string;
         [@ocaml.doc
           "Output only. type is used to communicate the status of the \
            reconciliation process. See also: \
@@ -436,9 +435,9 @@ end
 @canonical Gcloud_run_v2.Grpc_action *)
 module Grpc_action : sig
   type t = {
-    port : int option;
+    port : int;
         (** Optional. Port number of the gRPC service. Number must be in the range 1 to 65535. If not specified, defaults to the exposed port of the container, which is the value of container.ports\[0\].containerPort. *)
-    service : string option;
+    service : string;
         (** Optional. Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md ). If this is not specified, the default behavior is defined by gRPC. *)
   }
 
@@ -454,8 +453,8 @@ end
 @canonical Gcloud_run_v2.Http_header *)
 module Http_header : sig
   type t = {
-    name : string option;  (** Required. The header field name *)
-    value : string option;  (** Optional. The header field value *)
+    name : string;  (** Required. The header field name *)
+    value : string;  (** Optional. The header field value *)
   }
 
   val jsont : t Jsont.t
@@ -470,11 +469,11 @@ end
 @canonical Gcloud_run_v2.Http_get_action *)
 module Http_get_action : sig
   type t = {
-    http_headers : Http_header.t list option;
+    http_headers : Http_header.t list;
         (** Optional. Custom headers to set in the request. HTTP allows repeated headers. *)
-    path : string option;
+    path : string;
         (** Optional. Path to access on the HTTP server. Defaults to '/'. *)
-    port : int option;
+    port : int;
         (** Optional. Port number to access on the container. Must be in the range 1 to 65535. If not specified, defaults to the exposed port of the container, which is the value of container.ports\[0\].containerPort. *)
   }
 
@@ -491,7 +490,7 @@ end
 @canonical Gcloud_run_v2.Tcp_socket_action *)
 module Tcp_socket_action : sig
   type t = {
-    port : int option;
+    port : int;
         (** Optional. Port number to access on the container. Must be in the range 1 to 65535. If not specified, defaults to the exposed port of the container, which is the value of container.ports\[0\].containerPort. *)
   }
 
@@ -507,19 +506,19 @@ end
 @canonical Gcloud_run_v2.Probe *)
 module Probe : sig
   type t = {
-    failure_threshold : int option;
+    failure_threshold : int;
         (** Optional. Minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1. *)
     grpc : Grpc_action.t option;
         (** Optional. GRPC specifies an action involving a gRPC port. Exactly one of httpGet, tcpSocket, or grpc must be specified. *)
     http_get : Http_get_action.t option;
         (** Optional. HTTPGet specifies the http request to perform. Exactly one of httpGet, tcpSocket, or grpc must be specified. *)
-    initial_delay_seconds : int option;
+    initial_delay_seconds : int;
         (** Optional. Number of seconds after the container has started before the probe is initiated. Defaults to 0 seconds. Minimum value is 0. Maximum value for liveness probe is 3600. Maximum value for startup probe is 240. *)
-    period_seconds : int option;
+    period_seconds : int;
         (** Optional. How often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1. Maximum value for liveness probe is 3600. Maximum value for startup probe is 240. Must be greater or equal than timeout_seconds. *)
     tcp_socket : Tcp_socket_action.t option;
         (** Optional. TCPSocket specifies an action involving a TCP port. Exactly one of httpGet, tcpSocket, or grpc must be specified. *)
-    timeout_seconds : int option;
+    timeout_seconds : int;
         (** Optional. Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. Maximum value is 3600. Must be smaller than period_seconds. *)
   }
 
@@ -544,9 +543,9 @@ end
 @canonical Gcloud_run_v2.Container_port *)
 module Container_port : sig
   type t = {
-    container_port : int option;
+    container_port : int;
         (** Port number the container listens on. This must be a valid TCP port number, 0 < container_port < 65536. *)
-    name : string option;
+    name : string;
         [@ocaml.doc
           "If specified, used to specify which protocol to use. Allowed values \
            are \"http1\" and \"h2c\"."]
@@ -564,11 +563,11 @@ end
 @canonical Gcloud_run_v2.Resource_requirements *)
 module Resource_requirements : sig
   type t = {
-    cpu_idle : bool option;
+    cpu_idle : bool;
         (** Determines whether CPU is only allocated during requests (true by default). However, if ResourceRequirements is set, the caller must explicitly set this field to true to preserve the default behavior. *)
-    limits : string Gcloud_runtime.String_map.t option;
+    limits : string Gcloud_runtime.String_map.t;
         (** Only [memory], [cpu] and [nvidia.com/gpu] keys in the map are supported. Notes: * The only supported values for CPU are '1', '2', '4', and '8'. Setting 4 CPU requires at least 2Gi of memory. For more information, go to https://cloud.google.com/run/docs/configuring/cpu. * For supported 'memory' values and syntax, go to https://cloud.google.com/run/docs/configuring/memory-limits * The only supported 'nvidia.com/gpu' value is '1'. *)
-    startup_cpu_boost : bool option;
+    startup_cpu_boost : bool;
         (** Determines whether CPU should be boosted on startup of a new container instance above the requested CPU threshold, this can help reduce cold-start latency. *)
   }
 
@@ -589,9 +588,9 @@ end
 @canonical Gcloud_run_v2.Source_file *)
 module Source_file : sig
   type t = {
-    content : string option;
+    content : string;
         (** Required. Input only. Represents the exact, literal, and complete source code of the file. Placeholders like [...] or comments such as [# [rest of code]] should NEVER be used as omission. Every character in this field will be built into the final container. Any omission will result in a broken application. *)
-    filename : string option;
+    filename : string;
         [@ocaml.doc
           "Required. Input only. The file name for the source code. e.g., \
            [\"index.js\"] or [\"node_modules/dependency.js\"]. The filename \
@@ -613,8 +612,7 @@ end
 @canonical Gcloud_run_v2.Inlined_source *)
 module Inlined_source : sig
   type t = {
-    sources : Source_file.t list option;
-        (** Required. Input only. The source code. *)
+    sources : Source_file.t list;  (** Required. Input only. The source code. *)
   }
 
   val jsont : t Jsont.t
@@ -651,11 +649,10 @@ end
 @canonical Gcloud_run_v2.Volume_mount *)
 module Volume_mount : sig
   type t = {
-    mount_path : string option;
+    mount_path : string;
         (** Required. Path within the container at which the volume should be mounted. Must not contain ':'. For Cloud SQL volumes, it can be left empty, or must otherwise be [/cloudsql]. All instances defined in the Volume will be available as [/cloudsql/[instance]]. For more information on Cloud SQL volumes, visit https://cloud.google.com/sql/docs/mysql/connect-run *)
-    name : string option;
-        (** Required. This must match the Name of a Volume. *)
-    sub_path : string option;
+    name : string;  (** Required. This must match the Name of a Volume. *)
+    sub_path : string;
         [@ocaml.doc
           "Optional. Path within the volume from which the container's volume \
            should be mounted. Defaults to \"\" (volume's root). This field is \
@@ -674,27 +671,27 @@ end
 @canonical Gcloud_run_v2.Container *)
 module Container : sig
   type t = {
-    args : string list option;
+    args : string list;
         (** Arguments to the entrypoint. The docker image's CMD is used if this is not provided. *)
-    base_image_uri : string option;
+    base_image_uri : string;
         (** Base image for this container. Only supported for services. If set, it indicates that the service is enrolled into automatic base image update. *)
     build_config : Build_configuration.t option;
         (** Optional. The build configuration for the container image. *)
     build_info : Build_info.t option;
         (** Output only. The build info of the container image. *)
-    command : string list option;
+    command : string list;
         (** Entrypoint array. Not executed within a shell. The docker image's ENTRYPOINT is used if this is not provided. *)
-    depends_on : string list option;
+    depends_on : string list;
         (** Names of the containers that must start before this container. *)
-    env : Env_var.t list option;
+    env : Env_var.t list;
         (** List of environment variables to set in the container. *)
-    image : string option;
+    image : string;
         (** Required. Name of the container image in Dockerhub, Google Artifact Registry, or Google Container Registry. If the host is not provided, Dockerhub is assumed. *)
     liveness_probe : Probe.t option;
         (** Periodic probe of container liveness. Container will be restarted if the probe fails. *)
-    name : string option;
+    name : string;
         (** Name of the container specified as a DNS_LABEL (RFC 1123). *)
-    ports : Container_port.t list option;
+    ports : Container_port.t list;
         (** List of ports to expose from the container. Only a single port can be specified. The specified ports must be listening on all interfaces (0.0.0.0) within the container to be accessible. If omitted, a port number will be chosen and passed to the container through the PORT environment variable for the container to listen on. *)
     readiness_probe : Probe.t option;
         (** Readiness probe to be used for health checks. *)
@@ -706,9 +703,9 @@ module Container : sig
         (** Optional. Location of the source. This field is only supported in Cloud Run Service. *)
     startup_probe : Probe.t option;
         (** Startup probe of application within the container. All other probes are disabled if a startup probe is provided, until it succeeds. Container will not be added to service endpoints if the probe fails. *)
-    volume_mounts : Volume_mount.t list option;
+    volume_mounts : Volume_mount.t list;
         (** Volume to mount into the container's filesystem. *)
-    working_dir : string option;
+    working_dir : string;
         (** Container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. *)
   }
 
@@ -765,9 +762,9 @@ end
 @canonical Gcloud_run_v2.Empty_dir_volume_source *)
 module Empty_dir_volume_source : sig
   type t = {
-    medium : Empty_dir_volume_source_medium.t option;
+    medium : Empty_dir_volume_source_medium.t;
         (** The medium on which the data is stored. Acceptable values are [MEMORY], [DISK], or unset ([MEDIUM_UNSPECIFIED]). When unset, the default is currently memory-backed but could change over time. *)
-    size_limit : string option;
+    size_limit : string;
         (** Limit on the storage usable by this EmptyDir volume. The size limit is also applicable for memory medium. The maximum usage on memory medium EmptyDir would be the minimum value between the SizeLimit specified here and the sum of memory limits of all containers. The default is nil which means that the limit is undefined. For more information, see {{:https://cloud.google.com/run/docs/configuring/in-memory-volumes#configure-volume} Configure in-memory volume mounts} and the {{:https://kubernetes.io/docs/concepts/storage/volumes/#emptydir} Kubernetes [emptyDir] volume documentation}. *)
   }
 
@@ -784,7 +781,7 @@ end
 @canonical Gcloud_run_v2.Node_selector *)
 module Node_selector : sig
   type t = {
-    accelerator : string option;
+    accelerator : string;
         (** Required. GPU accelerator type to attach to an instance. *)
   }
 
@@ -800,19 +797,19 @@ end
 @canonical Gcloud_run_v2.Sandbox_template *)
 module Sandbox_template : sig
   type t = {
-    args : string list option;
+    args : string list;
         (** Optional. Arguments to the entrypoint. The docker image's CMD is used if this is not provided. *)
-    command : string list option;
+    command : string list;
         (** Optional. Entrypoint array. Not executed within a shell. The docker image's ENTRYPOINT is used if this is not provided. *)
-    env : Env_var.t list option;
+    env : Env_var.t list;
         (** Optional. List of environment variables to set in the sandbox. *)
-    image : string option;
+    image : string;
         (** Required. Name of the container image in Dockerhub or Artifact Registry. If the host is not provided, Dockerhub is assumed. *)
-    name : string option;
+    name : string;
         (** Required. Name of the sandbox specified as a DNS_LABEL (RFC 1123). *)
-    volume_mounts : Volume_mount.t list option;
+    volume_mounts : Volume_mount.t list;
         (** Optional. Volume to mount into the container's filesystem. *)
-    working_dir : string option;
+    working_dir : string;
         (** Optional. Container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. *)
   }
 
@@ -837,7 +834,7 @@ end
 @canonical Gcloud_run_v2.Sandbox_configuration *)
 module Sandbox_configuration : sig
   type t = {
-    templates : Sandbox_template.t list option;
+    templates : Sandbox_template.t list;
         (** Required. Sandbox templates that can be launched through the [sandbox] CLI. *)
   }
 
@@ -853,12 +850,12 @@ end
 @canonical Gcloud_run_v2.Gcs_volume_source *)
 module Gcs_volume_source : sig
   type t = {
-    bucket : string option;  (** Cloud Storage Bucket name. *)
-    mount_options : string list option;
+    bucket : string;  (** Cloud Storage Bucket name. *)
+    mount_options : string list;
         [@ocaml.doc
           "A list of additional flags to pass to the gcsfuse CLI. Options \
            should be specified without the leading \"--\"."]
-    read_only : bool option;
+    read_only : bool;
         (** If true, the volume will be mounted as read only for all mounts. *)
   }
 
@@ -875,10 +872,10 @@ end
 @canonical Gcloud_run_v2.Nfs_volume_source *)
 module Nfs_volume_source : sig
   type t = {
-    path : string option;  (** Path that is exported by the NFS server. *)
-    read_only : bool option;
+    path : string;  (** Path that is exported by the NFS server. *)
+    read_only : bool;
         (** If true, the volume will be mounted as read only for all mounts. *)
-    server : string option;  (** Hostname or IP address of the NFS server *)
+    server : string;  (** Hostname or IP address of the NFS server *)
   }
 
   val jsont : t Jsont.t
@@ -893,11 +890,11 @@ end
 @canonical Gcloud_run_v2.Version_to_path *)
 module Version_to_path : sig
   type t = {
-    mode : int option;
+    mode : int;
         (** Integer octal mode bits to use on this file, must be a value between 01 and 0777 (octal). If 0 or not set, the Volume's default mode will be used. Notes * Internally, a umask of 0222 will be applied to any non-zero value. * This is an integer representation of the mode bits. So, the octal integer value should look exactly as the chmod numeric notation with a leading zero. Some examples: for chmod 640 (u=rw,g=r), set to 0640 (octal) or 416 (base-10). For chmod 755 (u=rwx,g=rx,o=rx), set to 0755 (octal) or 493 (base-10). * This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. *)
-    path : string option;
+    path : string;
         (** Required. The relative path of the secret in the container. *)
-    version : string option;
+    version : string;
         (** The Cloud Secret Manager secret version. Can be 'latest' for the latest value, or an integer or a secret alias for a specific version. *)
   }
 
@@ -913,11 +910,11 @@ end
 @canonical Gcloud_run_v2.Secret_volume_source *)
 module Secret_volume_source : sig
   type t = {
-    default_mode : int option;
+    default_mode : int;
         (** Integer representation of mode bits to use on created files by default. Must be a value between 0000 and 0777 (octal), defaulting to 0444. Directories within the path are not affected by this setting. Notes * Internally, a umask of 0222 will be applied to any non-zero value. * This is an integer representation of the mode bits. So, the octal integer value should look exactly as the chmod numeric notation with a leading zero. Some examples: for chmod 640 (u=rw,g=r), set to 0640 (octal) or 416 (base-10). For chmod 755 (u=rwx,g=rx,o=rx), set to 0755 (octal) or 493 (base-10). * This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. This might be in conflict with other options that affect the file mode, like fsGroup, and as a result, other mode bits could be set. *)
-    items : Version_to_path.t list option;
+    items : Version_to_path.t list;
         (** If unspecified, the volume will expose a file whose name is the secret, relative to VolumeMount.mount_path + VolumeMount.sub_path. If specified, the key will be used as the version to fetch from Cloud Secret Manager and the path will be the name of the file exposed in the volume. When items are defined, they must specify a path and a version. *)
-    secret : string option;
+    secret : string;
         (** Required. The name of the secret in Cloud Secret Manager. Format: \{secret\} if the secret is in the same project. projects/\{project\}/secrets/\{secret\} if the secret is in a different project. *)
   }
 
@@ -944,7 +941,7 @@ module Volume : sig
         (** Ephemeral storage used as a shared volume. *)
     gcs : Gcs_volume_source.t option;
         (** Persistent storage backed by a Google Cloud Storage bucket. *)
-    name : string option;  (** Required. Volume's name. *)
+    name : string;  (** Required. Volume's name. *)
     nfs : Nfs_volume_source.t option;
         (** For NFS Voumes, contains the path to the nfs Volume *)
     secret : Secret_volume_source.t option;
@@ -993,11 +990,11 @@ end
 @canonical Gcloud_run_v2.Network_interface *)
 module Network_interface : sig
   type t = {
-    network : string option;
+    network : string;
         (** Optional. The VPC network that the Cloud Run resource will be able to send traffic to. At least one of network or subnetwork must be specified. If both network and subnetwork are specified, the given VPC subnetwork must belong to the given VPC network. If network is not specified, it will be looked up from the subnetwork. *)
-    subnetwork : string option;
+    subnetwork : string;
         (** Optional. The VPC subnetwork that the Cloud Run resource will get IPs from. At least one of network or subnetwork must be specified. If both network and subnetwork are specified, the given VPC subnetwork must belong to the given VPC network. If subnetwork is not specified, the subnetwork with the same name with the network will be used. *)
-    tags : string list option;
+    tags : string list;
         (** Optional. Network tags applied to this Cloud Run resource. *)
   }
 
@@ -1014,11 +1011,11 @@ end
 @canonical Gcloud_run_v2.Vpc_access *)
 module Vpc_access : sig
   type t = {
-    connector : string option;
+    connector : string;
         (** VPC Access connector name. Format: [projects/{project}/locations/{location}/connectors/{connector}], where [{project}] can be project id or number. For more information on sending traffic to a VPC network via a connector, visit https://cloud.google.com/run/docs/configuring/vpc-connectors. *)
-    egress : Vpc_access_egress.t option;
+    egress : Vpc_access_egress.t;
         (** Optional. Traffic VPC egress settings. If not provided, it defaults to PRIVATE_RANGES_ONLY. *)
-    network_interfaces : Network_interface.t list option;
+    network_interfaces : Network_interface.t list;
         (** Optional. Direct VPC egress settings. Currently only single network interface is supported. *)
   }
 

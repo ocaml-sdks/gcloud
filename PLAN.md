@@ -333,7 +333,16 @@ Cloudflare's `auth` type and client.
   public there; the runners used through `Headers` credentials plus the provider hook), with
   step 4 done once Google's requirements have shaped the interfaces.
 
-Recommendation: (c). Google is the "second API that needs the runners" the note was waiting for,
+Overtaken (2026-12-02): step 4 was done on 2026-12-01. The generator, runtime and runners are
+now `github.com/vouillon/openapi-gen` (`~/tmp/openapi-gen`; packages `openapi-gen`,
+`openapi-runtime`, `openapi-lwt` with its backends, `openapi-eio`, `openapi-async`), and the
+Cloudflare bindings depend on it. This project still vendors a worktree of the Cloudflare
+repository from before the split (`~/tmp/cloudflare-gcloud`, branch `gcloud-support`). To do: port
+that branch's additions to a branch of `openapi-gen` and depend on that instead; the runners there
+are functors over an `API` module (base URL, User-Agent, log names), which replaces what
+`Gcloud_runtime` works around today.
+
+Earlier recommendation: (c). Google is the "second API that needs the runners" the note was waiting for,
 and its needs (credential providers, nested groups, new primitives, streamed uploads) should be
 known before the shared packages are cut.
 
@@ -406,6 +415,8 @@ contradict (`dev/notes/optionality.md`, `dev/notes/presence.md`): **the proto3 p
 
 Condition, to check with the first authenticated live checks before changing the generator:
 production servers omit zero-valued plain fields in responses, as proto3 JSON says.
+Met (2026-12-02, `checks/live_api`, both runners): Pub/Sub, Secret Manager, Logging and Cloud Run
+omit them, and accept requests without them. Implemented: `dev/notes/presence-impl.md`.
 
 Known costs: with partial responses (`fields`, views) a plain member not returned reads as zero;
 about 80 plain scalars document a non-zero server default; records of proto-backed and REST-first

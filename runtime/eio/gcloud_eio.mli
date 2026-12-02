@@ -50,7 +50,7 @@ module Client : sig
     Gcloud_runtime.auth ->
     conn ->
     t
-  (** As {!Gcloud_lwt.Client.make}, with a connection context. *)
+  (** As [Gcloud_lwt.Client.make], with a connection context. *)
 
   val of_credentials :
     ?base_url:string ->
@@ -61,7 +61,7 @@ module Client : sig
     Auth.credentials ->
     conn ->
     t
-  (** As {!Gcloud_lwt.Client.of_credentials}. *)
+  (** As [Gcloud_lwt.Client.of_credentials]. *)
 
   val default :
     ?base_url:string ->
@@ -74,7 +74,7 @@ module Client : sig
     ?signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->
     conn ->
     t
-  (** As {!Gcloud_lwt.Client.default}; raises [Gcloud_runtime.Error (Auth _)]
+  (** As [Gcloud_lwt.Client.default]; raises [Gcloud_runtime.Error (Auth _)]
       without credentials. *)
 
   val credentials : t -> Auth.credentials option
@@ -83,7 +83,7 @@ end
 val run :
   ?timeout:float -> ?idempotent:bool -> Client.t -> 'a Gcloud_runtime.op -> 'a
 (** Send the request and decode the response; raises
-    {!Gcloud_runtime.Error}. Retries as {!Gcloud_lwt.run}. *)
+    {!Gcloud_runtime.Error}. Retries as [Gcloud_lwt.run]. *)
 
 (** {1 Pages} *)
 
@@ -93,7 +93,7 @@ val fold_pages :
   'acc ->
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
   'acc
-(** As {!Gcloud_lwt.fold_pages}. *)
+(** As [Gcloud_lwt.fold_pages]. *)
 
 val all :
   Client.t -> ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op -> 'i list
@@ -114,7 +114,7 @@ module Operation : sig
     Client.t ->
     'a Gcloud_runtime.Operation.t ->
     'a
-  (** As {!Gcloud_lwt.Operation.wait}; cancelling the fiber stops the
+  (** As [Gcloud_lwt.Operation.wait]; cancelling the fiber stops the
       polling, not the operation. *)
 
   val poll :
@@ -130,4 +130,52 @@ module Operation : sig
     Client.t ->
     'a Gcloud_runtime.Operation.t Gcloud_runtime.op ->
     'a
+end
+
+(** {1 Media}
+
+    Uploads and downloads of media methods ({!Gcloud_media}): e.g.
+    [Media.upload client (Objects.insert_media ~bucket ~name ()) (String
+    data)]. Failures raise {!Gcloud_runtime.Error}. *)
+
+module Media : sig
+  (** @inline *)
+  include Gcloud_media.S with type 'a io = 'a and type client = Client.t
+
+  val of_flow : ?length:int64 -> _ Eio.Flow.source -> data
+  (** Data read from a flow ([length]: how many bytes it gives, if
+      known). *)
+
+  val download :
+    ?range:int64 * int64 option ->
+    ?retry:Cloudflare_runtime.Retry.t ->
+    ?timeout:float ->
+    Client.t ->
+    Gcloud_media.download ->
+    (Gcloud_media.media -> Eio.Flow.source_ty Eio.Resource.t -> 'a) ->
+    'a
+  (** [download client d f]: [f] with the first response's
+      {!Gcloud_media.media} and the body as a flow, resumed after failures
+      as {!download_to} does (in a fiber of its own, a few chunks ahead of
+      [f]); reading it raises the error that ends the download (including a
+      CRC32C mismatch, at the end). The transfer stops when [f] returns. *)
+
+  val download_into :
+    ?range:int64 * int64 option ->
+    ?retry:Cloudflare_runtime.Retry.t ->
+    ?timeout:float ->
+    Client.t ->
+    Gcloud_media.download ->
+    _ Eio.Flow.sink ->
+    Gcloud_media.media
+  (** The body written to a sink. *)
+
+  val download_string :
+    ?range:int64 * int64 option ->
+    ?retry:Cloudflare_runtime.Retry.t ->
+    ?timeout:float ->
+    Client.t ->
+    Gcloud_media.download ->
+    Gcloud_media.media * string
+  (** The whole body, in memory. *)
 end

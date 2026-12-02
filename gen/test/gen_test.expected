@@ -7,7 +7,9 @@
   pages unresolved example.projects.items.notes.list: no pageToken parameter or request member
   pages unresolved example.projects.locations.listOdd: arrays: a, b
   operation result example.projects.items.restore: NoSuchSchema not in the document
-example:v1: 30 schemas (8 renamed), 30 types, 6 resources, 28 methods generated, 1 skipped, 2 media variants not generated, 11 paginated (7 resolved)
+  presence not applied Presence.mode: enum: value 0 is MODE_UNSPECIFIED, Discovery's first MODE_A
+  presence not applied Presence.wrong: repeated, but not of that shape in Discovery
+example:v1: 35 schemas (8 renamed), 35 types, 6 resources, 28 methods generated, 1 skipped, 2 media variants not generated, 11 paginated (7 resolved), 12 of 87 members plain
 == schemas_6.mli: Widget_kind
 module Widget_kind : sig
   type t =
@@ -282,3 +284,51 @@ GET https://example.googleapis.com/v1/projects/p/items/i/table?pageToken=T
 POST https://example.googleapis.com/v1/projects/p/locations/l/widgets:search
   Content-Type: application/json
   {"pageToken":"t2"}
+== presence: schemas_12.mli
+module Presence : sig
+  type t = {
+    name : string;
+    count : int;
+    size : int64;
+    ratio : float;
+    enabled : bool;
+    blob : string;
+    state : Presence_state.t;
+    severity : Presence_severity.t; (** A meaningful zero: DEFAULT. *)
+    mode : Presence_mode.t option; (** Annotated with a value 0 Discovery does not list first: stays an option. *)
+    tags : string list;
+    kinds : Presence_kinds_item.t list;
+    labels : string Gcloud_runtime.String_map.t;
+    items : Item.t list;
+    note : string option; (** proto3 optional. *)
+    item : Item.t option; (** An item. *)
+    expire_time : string option; (** In oneof expiration (a Timestamp). *)
+    ttl : string option; (** In oneof expiration (a Duration). *)
+    limit : int option; (** A google.protobuf.Int32Value. *)
+    wrong : string option; (** Annotated as repeated: stays an option. *)
+    unannotated : string option; (** Not in the annotations: stays an option. *)
+  }
+  val jsont : t Jsont.t
+== presence: decode, encode
+absent:
+name "", count 0, size 0, ratio 0, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode None, tags 0, kinds 0, labels 0, items 0, note None, limit None
+  encoded: {}
+null:
+name "", count 0, size 0, ratio 0, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode None, tags 0, kinds 0, labels 0, items 0, note None, limit None
+  encoded: {}
+zero values sent by a server:
+name "", count 0, size 0, ratio 0, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode None, tags 0, kinds 0, labels 0, items 0, note None, limit None
+  encoded: {}
+zero values of options (kept):
+name "", count 0, size 0, ratio 0, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode MODE_A, tags 0, kinds 0, labels 0, items 0, note "", limit 0
+  encoded: {"mode":"MODE_A","note":"","expireTime":"","limit":0,"wrong":""}
+set:
+name "n", count 2, size 3, ratio 0.5, enabled true, blob "\000\001", state ON, severity ERROR, mode None, tags 1, kinds 1, labels 1, items 1, note None, limit None
+  encoded: {"name":"n","count":2,"size":"3","ratio":0.5,"enabled":true,"blob":"AAE=","state":"ON","severity":"ERROR","tags":["t"],"kinds":["BIG"],"labels":{"k":"v"},"items":[{"name":"i"}]}
+unknown enum values:
+name "", count 0, size 0, ratio 0, enabled false, blob "", state Other DIMMED, severity Other FATAL, mode None, tags 0, kinds 1, labels 0, items 0, note None, limit None
+  encoded: {"state":"DIMMED","severity":"FATAL","kinds":["HUGE"]}
+make, zero values given or not:
+{}
+{}
+{"severity":"DEBUG","note":"","limit":0}

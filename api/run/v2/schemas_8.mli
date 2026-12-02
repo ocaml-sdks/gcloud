@@ -5,10 +5,9 @@
 @canonical Gcloud_run_v2.Cloud_storage_source *)
 module Cloud_storage_source : sig
   type t = {
-    bucket : string option;  (** Required. The Cloud Storage bucket name. *)
-    generation : int64 option;
-        (** Optional. The Cloud Storage object generation. *)
-    object_ : string option;  (** Required. The Cloud Storage object name. *)
+    bucket : string;  (** Required. The Cloud Storage bucket name. *)
+    generation : int64;  (** Optional. The Cloud Storage object generation. *)
+    object_ : string;  (** Required. The Cloud Storage object name. *)
   }
 
   val jsont : t Jsont.t

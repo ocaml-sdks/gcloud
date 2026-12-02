@@ -5,11 +5,11 @@
 @canonical Gcloud_pubsub_v1.Create_snapshot_request *)
 module Create_snapshot_request : sig
   type t = {
-    labels : string Gcloud_runtime.String_map.t option;
+    labels : string Gcloud_runtime.String_map.t;
         (** Optional. See {{:https://cloud.google.com/pubsub/docs/labels} Creating and managing labels}. *)
-    subscription : string option;
+    subscription : string;
         (** Required. The subscription whose backlog the snapshot retains. Specifically, the created snapshot is guaranteed to retain: (a) The existing backlog on the subscription. More precisely, this is defined as the messages in the subscription's backlog that are unacknowledged upon the successful completion of the [CreateSnapshot] request; as well as: (b) Any messages published to the subscription's topic following the successful completion of the CreateSnapshot request. Format is [projects/{project}/subscriptions/{sub}]. *)
-    tags : string Gcloud_runtime.String_map.t option;
+    tags : string Gcloud_runtime.String_map.t;
         [@ocaml.doc
           "Optional. Input only. Immutable. Tag keys/values directly bound to \
            this resource. For example: \"123/environment\": \"production\", \
@@ -37,10 +37,10 @@ module Snapshot : sig
   type t = {
     expire_time : string option;
         (** Optional. The snapshot is guaranteed to exist up until this time. A newly-created snapshot expires no later than 7 days from the time of its creation. Its exact lifetime is determined at creation by the existing backlog in the source subscription. Specifically, the lifetime of the snapshot is [7 days - (age of oldest unacked message in the subscription)]. For example, consider a subscription whose oldest unacked message is 3 days old. If a snapshot is created from this subscription, the snapshot -- which will always capture this 3-day-old backlog as long as the snapshot exists -- will expire in 4 days. The service will refuse to create a snapshot that would expire in less than 1 hour after creation. *)
-    labels : string Gcloud_runtime.String_map.t option;
+    labels : string Gcloud_runtime.String_map.t;
         (** Optional. See {{:https://cloud.google.com/pubsub/docs/labels} Creating and managing labels}. *)
-    name : string option;  (** Optional. The name of the snapshot. *)
-    topic : string option;
+    name : string;  (** Optional. The name of the snapshot. *)
+    topic : string;
         (** Optional. The name of the topic from which this snapshot is retaining messages. *)
   }
 
@@ -62,10 +62,9 @@ end
 @canonical Gcloud_pubsub_v1.List_snapshots_response *)
 module List_snapshots_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** Optional. If not empty, indicates that there may be more snapshot that match the request; this value should be passed in a new [ListSnapshotsRequest]. *)
-    snapshots : Snapshot.t list option;
-        (** Optional. The resulting snapshots. *)
+    snapshots : Snapshot.t list;  (** Optional. The resulting snapshots. *)
   }
 
   val jsont : t Jsont.t

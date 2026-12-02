@@ -3,10 +3,11 @@
 
 (library
  (name gcloud_eio)
- (public_name gcloud.eio)
+ (public_name gcloud-eio)
  (libraries
   gcloud.runtime
   gcloud.auth
+  gcloud.media
   cloudflare-api.runtime
   cloudflare-api-eio
   eio

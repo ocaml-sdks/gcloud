@@ -121,77 +121,77 @@ end
 @canonical Gcloud_run_v2.Instance *)
 module Instance : sig
   type t = {
-    annotations : string Gcloud_runtime.String_map.t option;
+    annotations : string Gcloud_runtime.String_map.t;
     binary_authorization : Binary_authorization.t option;
         (** Settings for the Binary Authorization feature. *)
-    client : string option;  (** Arbitrary identifier for the API client. *)
-    client_version : string option;
+    client : string;  (** Arbitrary identifier for the API client. *)
+    client_version : string;
         (** Arbitrary version identifier for the API client. *)
-    conditions : Condition.t list option;
+    conditions : Condition.t list;
         (** Output only. The Conditions of all other associated sub-resources. They contain additional diagnostics information in case the Instance does not reach its Serving state. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
-    container_statuses : Container_status.t list option;
+    container_statuses : Container_status.t list;
         (** Output only. Status information for each of the specified containers. The status includes the resolved digest for specified images. *)
-    containers : Container.t list option;
+    containers : Container.t list;
         (** Required. Holds the single container that defines the unit of execution for this Instance. *)
     create_time : string option;  (** Output only. The creation time. *)
-    creator : string option;
+    creator : string;
         (** Output only. Email address of the authenticated creator. *)
-    default_uri_disabled : bool option;
+    default_uri_disabled : bool;
         (** Optional. Disables public resolution of the default URI of this Instance. *)
     delete_time : string option;  (** Output only. The deletion time. *)
-    description : string option;
+    description : string;
         (** User-provided description of the Instance. This field currently has a 512-character limit. *)
-    encryption_key : string option;
+    encryption_key : string;
         (** A reference to a customer managed encryption key (CMEK) to use to encrypt this container image. For more information, go to https://cloud.google.com/run/docs/securing/using-cmek *)
     encryption_key_revocation_action :
-      Instance_encryption_key_revocation_action.t option;
+      Instance_encryption_key_revocation_action.t;
         (** The action to take if the encryption key is revoked. *)
     encryption_key_shutdown_duration : string option;
         (** If [encryption_key_revocation_action] is [SHUTDOWN], the duration before shutting down all instances. The minimum increment is 1 hour. *)
-    etag : string option;
+    etag : string;
         (** Optional. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. *)
     expire_time : string option;
         (** Output only. For a deleted resource, the time after which it will be permamently deleted. *)
-    generation : int64 option;
+    generation : int64;
         (** Output only. A number that monotonically increases every time the user modifies the desired state. Please note that unlike v1, this is an [int64] value. As with most Google APIs, its JSON representation will be a [string] instead of an [integer]. *)
     gpu_zonal_redundancy_disabled : bool option;
         (** Optional. True if GPU zonal redundancy is disabled on this instance. *)
-    iap_enabled : bool option;  (** Optional. IAP settings on the Instance. *)
-    ingress : Instance_ingress.t option;
+    iap_enabled : bool;  (** Optional. IAP settings on the Instance. *)
+    ingress : Instance_ingress.t;
         (** Optional. Provides the ingress settings for this Instance. On output, returns the currently observed ingress settings, or [INGRESS_TRAFFIC_UNSPECIFIED] if no revision is active. *)
-    invoker_iam_disabled : bool option;
+    invoker_iam_disabled : bool;
         (** Optional. Disables IAM permission check for [run.routes.invoke] for callers of this Instance. For more information, visit https://cloud.google.com/run/docs/securing/managing-access#invoker_check. *)
-    labels : string Gcloud_runtime.String_map.t option;
-    last_modifier : string option;
+    labels : string Gcloud_runtime.String_map.t;
+    last_modifier : string;
         (** Output only. Email address of the last authenticated modifier. *)
-    launch_stage : Instance_launch_stage.t option;
+    launch_stage : Instance_launch_stage.t;
         (** The launch stage as defined by {{:https://cloud.google.com/terms/launch-stages} Google Cloud Platform Launch Stages}. Cloud Run supports [ALPHA], [BETA], and [GA]. If no value is specified, [GA] is assumed. Set the launch stage to a preview stage on input to allow use of preview features in that stage. On read (or output), describes whether the resource uses preview features. For example, if [ALPHA] is provided as input, but only [BETA] and [GA]-level features are used, this field will be [BETA] on output. *)
-    log_uri : string option;
+    log_uri : string;
         (** Output only. The Google Console URI to obtain logs for the Instance. *)
-    name : string option;
+    name : string;
         (** The fully qualified name of this Instance. In [CreateInstanceRequest], this field is ignored, and instead composed from [CreateInstanceRequest.parent] and [CreateInstanceRequest.instance_id]. *)
     node_selector : Node_selector.t option;
         (** Optional. The node selector for the instance. *)
-    observed_generation : int64 option;
+    observed_generation : int64;
         (** Output only. The generation of this Instance currently serving traffic. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. Please note that unlike v1, this is an [int64] value. As with most Google APIs, its JSON representation will be a [string] instead of an [integer]. *)
-    reconciling : bool option;
+    reconciling : bool;
         (** Output only. Returns [true] if the Instance is currently being acted upon by the system to bring it into the desired state. When a new Instance is created, or an existing one is updated, Cloud Run will asynchronously perform all necessary steps to bring the Instance to the desired serving state. This process is called reconciliation. While reconciliation is in process, [observed_generation] will have a transient value that might mismatch the intended state. Once reconciliation is over (and this field is [false]), there are two possible outcomes: reconciliation succeeded and the serving state matches the Instance, or there was an error, and reconciliation failed. This state can be found in [terminal_condition.state]. *)
-    restart_policy : Instance_restart_policy.t option;
+    restart_policy : Instance_restart_policy.t;
         (** Optional. Restart policy for the Instance. *)
     sandboxes : Sandbox_configuration.t option;
         (** Optional. Configuration for sandboxes. *)
-    satisfies_pzs : bool option;  (** Output only. Reserved for future use. *)
-    service_account : string option;
+    satisfies_pzs : bool;  (** Output only. Reserved for future use. *)
+    service_account : string;
     ssh_enabled : bool option;
         (** Optional. Enables SSH access to the Instance. *)
     terminal_condition : Condition.t option;
         (** Output only. The Condition of this Instance, containing its readiness status, and detailed error information in case it did not reach a serving state. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
-    uid : string option;
+    uid : string;
         (** Output only. Server assigned unique identifier for the trigger. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. *)
     update_time : string option;  (** Output only. The last-modified time. *)
-    urls : string list option;
+    urls : string list;
         (** Output only. All URLs serving traffic for this Instance. *)
-    volumes : Volume.t list option;
+    volumes : Volume.t list;
         (** A list of Volumes to make available to containers. *)
     vpc_access : Vpc_access.t option;
         (** Optional. VPC Access configuration to use for this Revision. For more information, visit https://cloud.google.com/run/docs/configuring/connecting-vpc. *)
@@ -253,8 +253,8 @@ end
 @canonical Gcloud_run_v2.List_instances_response *)
 module List_instances_response : sig
   type t = {
-    instances : Instance.t list option;  (** The resulting list of Instances. *)
-    next_page_token : string option;
+    instances : Instance.t list;  (** The resulting list of Instances. *)
+    next_page_token : string;
         (** A token indicating there are more items than page_size. Use it in the next ListInstances request to continue. *)
   }
 
@@ -270,9 +270,9 @@ end
 @canonical Gcloud_run_v2.Start_instance_request *)
 module Start_instance_request : sig
   type t = {
-    etag : string option;
+    etag : string;
         (** Optional. A system-generated fingerprint for this version of the resource. This may be used to detect modification conflict during updates. *)
-    validate_only : bool option;
+    validate_only : bool;
         (** Optional. Indicates that the request should be validated without actually stopping any resources. *)
   }
 
@@ -288,9 +288,9 @@ end
 @canonical Gcloud_run_v2.Stop_instance_request *)
 module Stop_instance_request : sig
   type t = {
-    etag : string option;
+    etag : string;
         (** Optional. A system-generated fingerprint for this version of the resource. This may be used to detect modification conflict during updates. *)
-    validate_only : bool option;
+    validate_only : bool;
         (** Optional. Indicates that the request should be validated without actually stopping any resources. *)
   }
 

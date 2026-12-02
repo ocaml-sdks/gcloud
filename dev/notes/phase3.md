@@ -217,6 +217,44 @@ also on failure. Lwt and Eio: 0 failures (2026-12-02); about 75 s each.
   next run, with `CLOUDFLARE_LOG=info`, took 77 s with no retry. Cause
   unknown; to watch.
 
+### Cloud Run (added 2026-12-02, after the presence rule)
+
+Run enabled by the user. `run ()` in `checks/live_api`, both runners, 0
+failures: a service `gcloud-ocaml-check-RUNNER-RANDOM` in `europe-west1`
+from `us-docker.pkg.dev/cloudrun/container/hello`, revision
+`maxInstanceCount` 1, no IAM change, its URL never called.
+
+- **Typed operations, first outside Storage.** `services.create`,
+  `patch` and `delete` return `Service.t Operation.t` (annotation:
+  `google.cloud.run.v2.Services/CreateService`, by path). Live: running,
+  the operation has no `response` and its `metadata` is
+  `type.googleapis.com/google.cloud.run.v2.Service`; done, `response` is
+  `type.googleapis.com/google.cloud.run.v2.Service` too, decoded as
+  `Service.t` (name, generation 1, terminal condition
+  `CONDITION_SUCCEEDED`). The annotation's `metadata` (Service) is right.
+  `delete`'s result is the deleted service.
+- **`services.list ~page_size:1`:** one page (one service in the region),
+  ours in it.
+- **`patch`:** sending back the service as read with one member changed,
+  without `updateMask`, works (output-only members and `etag` are
+  accepted). Without `updateMask`, a `description` set to `""` (so not
+  sent) is cleared: the update replaces the service, omitted is the zero.
+  With `updateMask=description` and the body `{}`, `description` is
+  cleared and the rest (template, scaling) kept. A second patch built from
+  a stale read fails with 409 `ABORTED` (etag): read again first.
+- **Presence:** a new service's JSON has no `labels`, `annotations`,
+  `client`, `clientVersion`, `customAudiences`, `defaultUriDisabled`,
+  `iapEnabled`, `invokerIamDisabled`, `reconciling`, `satisfiesPzs`; they
+  decode as zero; no zero is sent (decoded and encoded back: no member
+  lost). Members present: `name`, `description`, `uid`, `generation`,
+  `createTime`, `updateTime`, `creator`, `lastModifier`, `ingress`,
+  `launchStage`, `template`, `traffic`, `scaling`, `urls`,
+  `observedGeneration`, `terminalCondition`, `conditions`,
+  `latestReadyRevision`, `latestCreatedRevision`, `trafficStatuses`, `uri`,
+  `etag`.
+- No mismatch between the generated types and the responses.
+- Leftovers: none (listed after the cleanup, with the other resources).
+
 ### Mismatches between generated code and real responses
 
 - None in the shapes above (all members optional, as Phase 1 left them,
@@ -254,9 +292,6 @@ build ./gen ./runtime ./test ./api` and `dune runtest --force ./gen
 - Media, endpoints, server streaming (Phase 3, second half).
 - Cloud SQL, GKE, DNS, Deployment Manager operations (noted above).
 - Aggregated lists (items in a map) have no paging helper.
-- A live operation with a typed non-Storage result: Run, Logging's
-  `createAsync` and IAM pools would do, but Run is not enabled and
-  Logging buckets stay 7 days in `DELETE_REQUESTED` after deletion. The
-  cheapest to enable for a check: `run` (`services.create` and `delete`
-  of a tiny service), or `artifactregistry` (repository create/delete).
+- ~~A live operation with a typed non-Storage result~~: done with Run
+  (above, 2026-12-02).
 - Metadata of operations is not typed (JSON; `metadata_as`).

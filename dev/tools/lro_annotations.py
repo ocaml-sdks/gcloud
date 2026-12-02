@@ -15,6 +15,10 @@ listed with "response": null and why.
 Usage: python3 -I lro_annotations.py STUDY_OUT SPEC_DIR APIS_FILE OUT_DIR"""
 import json, os, sys, collections
 
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import annotations_file  # noqa: E402
+
 out_dir_study, spec_dir, apis_file, out_dir = sys.argv[1:5]
 P = json.load(open(os.path.join(out_dir_study, 'protos.json')))['files']
 M = json.load(open(os.path.join(out_dir_study, 'match.json')))
@@ -142,12 +146,11 @@ for line in open(apis_file):
         ops[m['id']] = entry
     if not ops:
         continue
-    out = {
-        '_comment': 'gen/annotations: result types of the long-running operations of %s, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).' % api,
-        'operations': dict(sorted(ops.items())),
-    }
-    with open(os.path.join(out_dir, name + '.' + version + '.json'), 'w') as f:
-        json.dump(out, f, indent=2)
-        f.write('\n')
+    path = os.path.join(out_dir, name + '.' + version + '.json')
+    # The other sections (presence) are kept.
+    out = annotations_file.load(path)
+    out['_comment'] = 'gen/annotations: result types of the long-running operations of %s, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).' % api
+    out['operations'] = dict(sorted(ops.items()))
+    annotations_file.save(path, out)
     print(api, collections.Counter((e['response'] is not None) for e in ops.values()))
 print(dict(total))

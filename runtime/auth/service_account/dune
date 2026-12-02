@@ -3,7 +3,7 @@
 
 (library
  (name gcloud_auth_service_account)
- (public_name gcloud.auth-service-account)
+ (public_name gcloud-auth-service-account)
  (libraries
   gcloud.auth
   mirage-crypto-pk

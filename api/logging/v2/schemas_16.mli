@@ -7,8 +7,8 @@ module Log_view : sig
   type t = {
     create_time : string option;
         (** Output only. The creation timestamp of the view. *)
-    description : string option;  (** Optional. Describes this view. *)
-    filter : string option;
+    description : string;  (** Optional. Describes this view. *)
+    filter : string;
         [@ocaml.doc
           "Optional. Filter that restricts which log entries in a bucket are \
            visible in this view.Filters must be logical conjunctions that use \
@@ -19,7 +19,7 @@ module Log_view : sig
            the negations of these qualifiers with the NOT operator.For \
            example:SOURCE(\"projects/myproject\") AND resource.type = \
            \"gce_instance\" AND NOT LOG_ID(\"stdout\")"]
-    name : string option;
+    name : string;
         (** Output only. The resource name of the view.For example:projects/my-project/locations/global/buckets/my-bucket/views/my-view *)
     update_time : string option;
         (** Output only. The last update timestamp of the view. *)
@@ -44,9 +44,9 @@ end
 @canonical Gcloud_logging_v2.List_views_response *)
 module List_views_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** If there might be more results than appear in this response, then nextPageToken is included. To get the next set of results, call the same method again using the value of nextPageToken as pageToken. *)
-    views : Log_view.t list option;  (** A list of views. *)
+    views : Log_view.t list;  (** A list of views. *)
   }
 
   val jsont : t Jsont.t

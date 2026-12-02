@@ -5,11 +5,11 @@
 @canonical Gcloud_run_v2.Status *)
 module Status : sig
   type t = {
-    code : int option;
+    code : int;
         (** The status code, which should be an enum value of google.rpc.Code. *)
-    details : Jsont.json Gcloud_runtime.String_map.t list option;
+    details : Jsont.json Gcloud_runtime.String_map.t list;
         (** A list of messages that carry the error details. There is a common set of message types for APIs to use. *)
-    message : string option;
+    message : string;
         (** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. *)
   }
 

@@ -72,11 +72,10 @@ let list ~parent ?page_size ?page_token () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r ->
-              match r.Schemas_11.List_buckets_response.buckets with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_11.List_buckets_response.next_page_token)
+            ~items:(fun r -> r.Schemas_11.List_buckets_response.buckets)
+            ~next:(fun r ->
+              Stdlib.Option.Some
+                r.Schemas_11.List_buckets_response.next_page_token)
             Schemas_11.List_buckets_response.jsont))
     ()
 

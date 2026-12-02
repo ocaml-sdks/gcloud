@@ -29,14 +29,14 @@ module Tag_key = struct
   type t = {
     allowed_values_regex : string option;
     create_time : string option;
-    description : string option;
-    etag : string option;
-    name : string option;
-    namespaced_name : string option;
-    parent : string option;
-    purpose : Tag_key_purpose.t option;
-    purpose_data : string Gcloud_runtime.String_map.t option;
-    short_name : string option;
+    description : string;
+    etag : string;
+    name : string;
+    namespaced_name : string;
+    parent : string;
+    purpose : Tag_key_purpose.t;
+    purpose_data : string Gcloud_runtime.String_map.t;
+    short_name : string;
     update_time : string option;
   }
 
@@ -74,39 +74,58 @@ module Tag_key = struct
     |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "description"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "etag"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "namespacedName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "namespacedName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.namespaced_name)
-    |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "parent"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.mem "purpose" (Jsont.option Tag_key_purpose.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "purpose"
+         (Gcloud_runtime.lenient Tag_key_purpose.PURPOSE_UNSPECIFIED
+            Tag_key_purpose.jsont)
+         ~dec_absent:Tag_key_purpose.PURPOSE_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Tag_key_purpose.PURPOSE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.purpose)
     |> Jsont.Object.mem "purposeData"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.purpose_data)
-    |> Jsont.Object.mem "shortName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "shortName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.short_name)
     |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_values_regex ?create_time ?description ?etag ?name
-      ?namespaced_name ?parent ?purpose ?purpose_data ?short_name ?update_time
-      () =
+  let make ?allowed_values_regex ?create_time ?(description = "") ?(etag = "")
+      ?(name = "") ?(namespaced_name = "") ?(parent = "")
+      ?(purpose = Tag_key_purpose.PURPOSE_UNSPECIFIED)
+      ?(purpose_data = Gcloud_runtime.String_map.empty) ?(short_name = "")
+      ?update_time () =
     {
       allowed_values_regex;
       create_time;
@@ -123,19 +142,23 @@ module Tag_key = struct
 end
 
 module List_tag_keys_response = struct
-  type t = { next_page_token : string option; tag_keys : Tag_key.t list option }
+  type t = { next_page_token : string; tag_keys : Tag_key.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"List_tag_keys_response"
       (fun next_page_token tag_keys -> { next_page_token; tag_keys })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "tagKeys"
-         (Jsont.option (Jsont.list Tag_key.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Tag_key.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.tag_keys)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?tag_keys () = { next_page_token; tag_keys }
+  let make ?(next_page_token = "") ?(tag_keys = []) () =
+    { next_page_token; tag_keys }
 end

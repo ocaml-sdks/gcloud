@@ -22,10 +22,10 @@ end
 @canonical Gcloud_logging_v2.List_operations_response *)
 module List_operations_response : sig
   type t = {
-    next_page_token : string option;  (** The standard List next-page token. *)
-    operations : Operation.t list option;
+    next_page_token : string;  (** The standard List next-page token. *)
+    operations : Operation.t list;
         (** A list of operations that matches the specified filter in the request. *)
-    unreachable : string list option;
+    unreachable : string list;
         (** Unordered list. Unreachable resources. Populated when the request sets ListOperationsRequest.return_partial_success and reads across collections. For example, when attempting to list all resources across all supported locations. *)
   }
 

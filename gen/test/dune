@@ -11,7 +11,9 @@
 ; annotations/, Empty, untyped, an annotation naming no schema; get and
 ; cancel), items in a map (not paginated), a next page token named
 ; pageToken (pages.json), items that are lists, a token in bytes (not
-; typed). The generated library is compiled, and gen_test prints the
+; typed), members of every proto3 presence class (annotations/: plain
+; scalars, enums, lists and maps; options for the others, for a mismatched
+; annotation and for a member without one). The generated library is compiled, and gen_test prints the
 ; generator's report, requests, and values decoded and encoded back.
 
 (rule
@@ -37,6 +39,10 @@
   schemas_9.mli
   schemas_10.ml
   schemas_10.mli
+  schemas_11.ml
+  schemas_11.mli
+  schemas_12.ml
+  schemas_12.mli
   files.ml
   files.mli
   projects_items.ml
@@ -82,6 +88,7 @@
   gen.log
   schemas_6.mli
   schemas_7.mli
+  schemas_12.mli
   files.mli
   projects_items.mli
   projects_locations.mli)

@@ -1,0 +1,12 @@
+; Media uploads (simple, multipart, resumable) and downloads, written once
+; over the runners (Gcloud_media.Make); CRC32C in OCaml.
+
+(library
+ (name gcloud_media)
+ (public_name gcloud.media)
+ (libraries
+  gcloud.runtime
+  cloudflare-api.openapi-runtime
+  cloudflare-api.runtime
+  jsont
+  jsont.bytesrw))

@@ -21,21 +21,23 @@ retries). Decisions and open problems: `dev/notes/phase0.md`,
     `googleapis/discovery-artifact-manager` (`spec/VERSION`). `apis` lists
     the API versions generated; `pages.json` the items member of the
     paginated methods the generator's rule does not resolve;
-    `annotations/` the result types of long-running operations, from the
-    protos (`dev/tools/lro_annotations.py`).
+    `annotations/` the result types of long-running operations
+    (`dev/tools/lro_annotations.py`) and the proto3 presence of members
+    (`dev/tools/presence_annotations.py`), from the protos.
   - `test/`: the generator on a synthetic Discovery document.
 - `api/<api>/<version>/`: the generated libraries (committed), e.g.
   `gcloud-api.storage.v1` (`Gcloud_storage_v1.Objects.list`): 12 API
   versions (`gen/apis`), Compute's included. Every Discovery document
   generates (`dev/notes/phase1.md`). Operations perform no I/O: they
   return a `Gcloud_runtime.op`.
-- `runtime/`: `Gcloud_runtime` (credentials, Google's errors), and the
-  runners `Gcloud_lwt`, `Gcloud_eio` and `Gcloud_async` (compiled, not
+- `runtime/`: `Gcloud_runtime` (`gcloud.runtime`: credentials, Google's
+  errors), and the runners `Gcloud_lwt`, `Gcloud_eio` and `Gcloud_async`
+  (`gcloud-lwt`, `gcloud-eio`, `gcloud-async`; Async compiled, not
   tested), thin layers over Cloudflare's.
   - `auth/`: `Gcloud_auth` (`gcloud.auth`), application default
     credentials, written once over the runners' I/O.
   - `auth/service_account/`: RS256 for service-account keys
-    (`gcloud.auth-service-account`: mirage-crypto-pk, x509).
+    (`gcloud-auth-service-account`: mirage-crypto-pk, x509).
 - `test/`: `Gcloud_runtime` offline (errors and their details,
   credentials, URLs); `test/auth/`: credentials against a local fake of
   the token endpoints, metadata server, IAM Credentials and STS;
@@ -44,7 +46,8 @@ retries). Decisions and open problems: `dev/notes/phase0.md`,
 - `checks/live/`: anonymous live checks (Discovery API, a public bucket).
 - `checks/live_api/`: live checks with credentials, creating and deleting
   `gcloud-ocaml-check-*` resources in `GCLOUD_CHECK_PROJECT` (Pub/Sub,
-  Secret Manager, Storage, Logging read only, errors).
+  Secret Manager, Storage, Cloud Run, Logging read only, presence,
+  errors).
 - `checks/auth/`: which application default credentials this machine has.
 - `vendor/cloudflare`: a symlink to the `gcloud-support` worktree of the
   Cloudflare repository, built as a vendored directory (only what is used).
@@ -53,6 +56,25 @@ retries). Decisions and open problems: `dev/notes/phase0.md`,
 let client = Gcloud_lwt.Client.make Gcloud_runtime.Anonymous in
 Gcloud_lwt.run client
   (Gcloud_storage_v1.Objects.list ~bucket:"gcp-public-data-landsat" ~max_results:3 ())
+```
+
+## Records
+
+Members are `option`s, except in APIs with hand-written protos (7 of the
+12: Pub/Sub, Secret Manager, Run, IAM, IAM Credentials, Resource Manager,
+Logging), where a member matched to a proto3 field without presence (a
+plain scalar, enum, list or map) is a plain value: absent from JSON is its
+zero value (`""`, `0`, `false`, `[]`, an empty map, the enum's first
+constructor, usually `*_UNSPECIFIED`), and the zero value is not sent
+(PLAN 6.6, `dev/notes/presence-impl.md`). `make` takes every member as an
+optional argument. To set a plain member to zero in an update, name it in
+`updateMask`. A response trimmed by `fields`, a view or a read mask reads
+as zero where a member is left out.
+
+```ocaml
+let topic = Gcloud_pubsub_v1.Topic.make ~name:"projects/p/topics/t" () in
+(* topic.labels : string Gcloud_runtime.String_map.t (empty),
+   topic.message_retention_duration : string option (a Duration) *)
 ```
 
 ## Pages, operations, errors
@@ -91,7 +113,7 @@ Application default credentials (ADC), as Google's libraries find them:
 `GOOGLE_APPLICATION_CREDENTIALS`, then gcloud's
 `application_default_credentials.json`, then the metadata server.
 Supported files: `authorized_user`, `service_account` (with
-`gcloud.auth-service-account`), `impersonated_service_account`,
+`gcloud-auth-service-account`), `impersonated_service_account`,
 `external_account` (file and URL subject tokens),
 `external_account_authorized_user`. Tokens are cached, renewed 225 s
 before expiry with one refresh in flight, and a request refused with 401
@@ -113,6 +135,27 @@ Gcloud_lwt.run client (Gcloud_pubsub_v1.Projects.Topics.list ~project:"projects/
 `Client.of_credentials`. Checked live with user credentials
 (`checks/auth/live_lwt.exe`, `live_eio.exe`); details and sources:
 `dev/notes/auth.md`.
+
+## Packages
+
+As the Cloudflare project's (`dune-project`; the `cloudflare-api*` and
+`cloudflare-gen` packages are the vendored ones):
+
+| Package | Libraries | Depends on |
+|---|---|---|
+| `gcloud` | `gcloud.runtime`, `gcloud.auth`, `gcloud.media` | jsont, bytesrw, cloudflare-api |
+| `gcloud-lwt` | `gcloud-lwt` | gcloud, cloudflare-api, cloudflare-api-lwt (link a backend, e.g. cloudflare-api-lwt-curl), lwt |
+| `gcloud-eio` | `gcloud-eio` | gcloud, cloudflare-api, cloudflare-api-eio, eio, x509 |
+| `gcloud-async` | `gcloud-async` | gcloud, cloudflare-api, cloudflare-api-async, async_kernel, core |
+| `gcloud-auth-service-account` | `gcloud-auth-service-account` | gcloud, mirage-crypto-pk, mirage-crypto-rng, x509 |
+| `gcloud-api` | `gcloud-api.<api>.<version>` | gcloud, jsont |
+| `gcloud-gen` | `gcloud-gen` (executable) | cloudflare-gen, yojson |
+
+Tests are in the package of what they exercise: `test/auth` in
+`gcloud-auth-service-account`, `gcloud-lwt` and `gcloud-eio`; `test/` and
+`test/io` in `gcloud-api`; `gen/test` in `gcloud-gen`. `test/media` (in
+progress) is still in `gcloud` but links `gcloud-lwt`, `gcloud-eio` and
+`gcloud-api.storage.v1`: it belongs in `gcloud-api`.
 
 ## Building and testing
 

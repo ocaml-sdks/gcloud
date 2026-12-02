@@ -11,8 +11,7 @@ module Label_descriptor = Schemas_14.Label_descriptor
 @canonical Gcloud_logging_v2.Explicit *)
 module Explicit : sig
   type t = {
-    bounds : float list option;
-        (** The values must be monotonically increasing. *)
+    bounds : float list;  (** The values must be monotonically increasing. *)
   }
 
   val jsont : t Jsont.t
@@ -27,9 +26,9 @@ end
 @canonical Gcloud_logging_v2.Exponential *)
 module Exponential : sig
   type t = {
-    growth_factor : float option;  (** Must be greater than 1. *)
-    num_finite_buckets : int option;  (** Must be greater than 0. *)
-    scale : float option;  (** Must be greater than 0. *)
+    growth_factor : float;  (** Must be greater than 1. *)
+    num_finite_buckets : int;  (** Must be greater than 0. *)
+    scale : float;  (** Must be greater than 0. *)
   }
 
   val jsont : t Jsont.t
@@ -45,9 +44,9 @@ end
 @canonical Gcloud_logging_v2.Linear *)
 module Linear : sig
   type t = {
-    num_finite_buckets : int option;  (** Must be greater than 0. *)
-    offset : float option;  (** Lower bound of the first bucket. *)
-    width : float option;  (** Must be greater than 0. *)
+    num_finite_buckets : int;  (** Must be greater than 0. *)
+    offset : float;  (** Lower bound of the first bucket. *)
+    width : float;  (** Must be greater than 0. *)
   }
 
   val jsont : t Jsont.t
@@ -183,7 +182,7 @@ module Metric_descriptor_metadata : sig
   type t = {
     ingest_delay : string option;
         (** The delay of data points caused by ingestion. Data points older than this age are guaranteed to be ingested and available to be read, excluding data loss due to errors. *)
-    launch_stage : Metric_descriptor_metadata_launch_stage.t option;
+    launch_stage : Metric_descriptor_metadata_launch_stage.t;
         (** Deprecated. Must use the MetricDescriptor.launch_stage instead.
 
 {b Deprecated.} *)
@@ -191,8 +190,7 @@ module Metric_descriptor_metadata : sig
         (** The sampling period of metric data points. For metrics which are written periodically, consecutive data points are stored at this time interval, excluding data loss due to errors. Metrics with a higher granularity have a smaller sampling period. *)
     time_series_resource_hierarchy_level :
       Metric_descriptor_metadata_time_series_resource_hierarchy_level_item.t
-      list
-      option;
+      list;
         (** The scope of the timeseries data of the metric. *)
   }
 
@@ -264,27 +262,27 @@ end
 @canonical Gcloud_logging_v2.Metric_descriptor *)
 module Metric_descriptor : sig
   type t = {
-    description : string option;
+    description : string;
         (** A detailed description of the metric, which can be used in documentation. *)
-    display_name : string option;
+    display_name : string;
         [@ocaml.doc
           "A concise name for the metric, which can be displayed in user \
            interfaces. Use sentence case without an ending period, for example \
            \"Request count\". This field is optional but it is recommended to \
            be set for any metrics associated with user-visible concepts, such \
            as Quota."]
-    labels : Label_descriptor.t list option;
+    labels : Label_descriptor.t list;
         (** The set of labels that can be used to describe a specific instance of this metric type. For example, the appengine.googleapis.com/http/server/response_latencies metric type has a label for the HTTP response code, response_code, so you can look at latencies for successful responses or just for responses that failed. *)
-    launch_stage : Metric_descriptor_launch_stage.t option;
+    launch_stage : Metric_descriptor_launch_stage.t;
         (** Optional. The launch stage of the metric definition. *)
     metadata : Metric_descriptor_metadata.t option;
         (** Optional. Metadata which can be used to guide usage of the metric. *)
-    metric_kind : Metric_descriptor_metric_kind.t option;
+    metric_kind : Metric_descriptor_metric_kind.t;
         (** Whether the metric records instantaneous values, changes to a value, etc. Some combinations of metric_kind and value_type might not be supported. *)
-    monitored_resource_types : string list option;
+    monitored_resource_types : string list;
         (** Read-only. If present, then a time series, which is identified partially by a metric type and a MonitoredResourceDescriptor, that is associated with this metric type can only be associated with one of the monitored resource types listed here. *)
-    name : string option;  (** The resource name of the metric descriptor. *)
-    type_ : string option;
+    name : string;  (** The resource name of the metric descriptor. *)
+    type_ : string;
         [@ocaml.doc
           "The metric type, including its DNS name prefix. The type is not \
            URL-encoded. All user-defined metric types have the DNS name \
@@ -293,7 +291,7 @@ module Metric_descriptor : sig
            \"custom.googleapis.com/invoice/paid/amount\" \
            \"external.googleapis.com/prometheus/up\" \
            \"appengine.googleapis.com/http/server/response_latencies\""]
-    unit : string option;
+    unit : string;
         [@ocaml.doc
           "The units in which the metric value is reported. It is only \
            applicable if the value_type is INT64, DOUBLE, or DISTRIBUTION. The \
@@ -347,7 +345,7 @@ module Metric_descriptor : sig
            indicates a metric contains a ratio, typically in the range 0..1, \
            that will be multiplied by 100 and displayed as a percentage (so a \
            metric value 0.03 means \"3 percent\")."]
-    value_type : Metric_descriptor_value_type.t option;
+    value_type : Metric_descriptor_value_type.t;
         (** Whether the measurement is an integer, a floating-point number, etc. Some combinations of metric_kind and value_type might not be supported. *)
   }
 
@@ -395,24 +393,24 @@ end
 @canonical Gcloud_logging_v2.Log_metric *)
 module Log_metric : sig
   type t = {
-    bucket_name : string option;
+    bucket_name : string;
         (** Optional. The resource name of the Log Bucket that owns the Log Metric. Only Log Buckets in projects are supported. The bucket has to be in the same project as the metric.For example:projects/my-project/locations/global/buckets/my-bucketIf empty, then the Log Metric is considered a non-Bucket Log Metric. *)
     bucket_options : Bucket_options.t option;
         (** Optional. The bucket_options are required when the logs-based metric is using a DISTRIBUTION value type and it describes the bucket boundaries used to create a histogram of the extracted values. *)
     create_time : string option;
         (** Output only. The creation timestamp of the metric.This field may not be present for older metrics. *)
-    description : string option;
+    description : string;
         (** Optional. A description of this metric, which is used in documentation. The maximum length of the description is 8000 characters. *)
-    disabled : bool option;
+    disabled : bool;
         (** Optional. If set to True, then this metric is disabled and it does not generate any points. *)
-    filter : string option;
+    filter : string;
         [@ocaml.doc
           "Required. An advanced logs filter \
            (https://cloud.google.com/logging/docs/view/advanced_filters) which \
            is used to match log entries. Example: \"resource.type=gae_app AND \
            severity>=ERROR\" The maximum length of the filter is 20000 \
            characters."]
-    label_extractors : string Gcloud_runtime.String_map.t option;
+    label_extractors : string Gcloud_runtime.String_map.t;
         (** Optional. A map from a label key string to an extractor expression which is used to extract data from a log entry field and assign as the label value. Each label key specified in the LabelDescriptor must have an associated extractor expression in this map. The syntax of the extractor expression is the same as for the value_extractor field.The extracted value is converted to the type defined in the label descriptor. If either the extraction or the type conversion fails, the label will have a default value. The default value for a string label is an empty string, for an integer label its 0, and for a boolean label its false.Note that there are upper bounds on the maximum number of labels and the number of active time series that are allowed in a project. *)
     metric_descriptor : Metric_descriptor.t option;
         [@ocaml.doc
@@ -432,7 +430,7 @@ module Log_metric : sig
            be updated once initially configured. New labels can be added in \
            the metric_descriptor, but existing labels cannot be modified \
            except for their description."]
-    name : string option;
+    name : string;
         [@ocaml.doc
           "Required. The client-assigned metric identifier. Examples: \
            \"error_count\", \"nginx/requests\".Metric identifiers are limited \
@@ -451,7 +449,7 @@ module Log_metric : sig
            \"projects/\\[PROJECT_ID\\]/metrics/\\[METRIC_ID\\]\""]
     update_time : string option;
         (** Output only. The last update timestamp of the metric.This field may not be present for older metrics. *)
-    value_extractor : string option;
+    value_extractor : string;
         [@ocaml.doc
           "Optional. A value_extractor is required when using a distribution \
            logs-based metric to extract the values to record from a log entry. \
@@ -468,7 +466,7 @@ module Log_metric : sig
            either the extraction or the conversion to double fails, then those \
            values are not recorded in the distribution.Example: \
            REGEXP_EXTRACT(jsonPayload.request, \".{e quantity=(\\\\d+).}\")"]
-    version : Log_metric_version.t option;
+    version : Log_metric_version.t;
         (** Deprecated. The API version that created or updated this metric. The v2 format is used by default and cannot be changed.
 
 {b Deprecated.} *)
@@ -501,8 +499,8 @@ end
 @canonical Gcloud_logging_v2.List_log_metrics_response *)
 module List_log_metrics_response : sig
   type t = {
-    metrics : Log_metric.t list option;  (** A list of logs-based metrics. *)
-    next_page_token : string option;
+    metrics : Log_metric.t list;  (** A list of logs-based metrics. *)
+    next_page_token : string;
         (** If there might be more results than appear in this response, then nextPageToken is included. To get the next set of results, call this method again using the value of nextPageToken as pageToken. *)
   }
 

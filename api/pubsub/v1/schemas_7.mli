@@ -5,9 +5,9 @@
 @canonical Gcloud_pubsub_v1.List_topic_snapshots_response *)
 module List_topic_snapshots_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** Optional. If not empty, indicates that there may be more snapshots that match the request; this value should be passed in a new [ListTopicSnapshotsRequest] to get more snapshots. *)
-    snapshots : string list option;
+    snapshots : string list;
         (** Optional. The names of the snapshots that match the request. *)
   }
 

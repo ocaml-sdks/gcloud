@@ -26,12 +26,12 @@ module Folder = struct
     configured_capabilities : string list option;
     create_time : string option;
     delete_time : string option;
-    display_name : string option;
-    etag : string option;
+    display_name : string;
+    etag : string;
     management_project : string option;
-    name : string option;
-    parent : string option;
-    state : Folder_state.t option;
+    name : string;
+    parent : string;
+    state : Folder_state.t;
     tags : string Gcloud_runtime.String_map.t option;
     update_time : string option;
   }
@@ -74,23 +74,34 @@ module Folder = struct
     |> Jsont.Object.mem "deleteTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_time)
-    |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "displayName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "etag"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
     |> Jsont.Object.mem "managementProject" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.management_project)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "parent"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.mem "state" (Jsont.option Folder_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "state"
+         (Gcloud_runtime.lenient Folder_state.STATE_UNSPECIFIED
+            Folder_state.jsont)
+         ~dec_absent:Folder_state.STATE_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Folder_state.STATE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
@@ -101,8 +112,10 @@ module Folder = struct
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?configured_capabilities ?create_time ?delete_time ?display_name
-      ?etag ?management_project ?name ?parent ?state ?tags ?update_time () =
+  let make ?configured_capabilities ?create_time ?delete_time
+      ?(display_name = "") ?(etag = "") ?management_project ?(name = "")
+      ?(parent = "") ?(state = Folder_state.STATE_UNSPECIFIED) ?tags
+      ?update_time () =
     {
       configured_capabilities;
       create_time;
@@ -119,53 +132,63 @@ module Folder = struct
 end
 
 module List_folders_response = struct
-  type t = { folders : Folder.t list option; next_page_token : string option }
+  type t = { folders : Folder.t list; next_page_token : string }
 
   let jsont =
     Jsont.Object.map ~kind:"List_folders_response"
       (fun folders next_page_token -> { folders; next_page_token })
     |> Jsont.Object.mem "folders"
-         (Jsont.option (Jsont.list Folder.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Folder.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.folders)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?folders ?next_page_token () = { folders; next_page_token }
+  let make ?(folders = []) ?(next_page_token = "") () =
+    { folders; next_page_token }
 end
 
 module Move_folder_request = struct
-  type t = { destination_parent : string option }
+  type t = { destination_parent : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Move_folder_request" (fun destination_parent ->
         { destination_parent })
-    |> Jsont.Object.mem "destinationParent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "destinationParent"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.destination_parent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?destination_parent () = { destination_parent }
+  let make ?(destination_parent = "") () = { destination_parent }
 end
 
 module Search_folders_response = struct
-  type t = { folders : Folder.t list option; next_page_token : string option }
+  type t = { folders : Folder.t list; next_page_token : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Search_folders_response"
       (fun folders next_page_token -> { folders; next_page_token })
     |> Jsont.Object.mem "folders"
-         (Jsont.option (Jsont.list Folder.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Folder.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.folders)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?folders ?next_page_token () = { folders; next_page_token }
+  let make ?(folders = []) ?(next_page_token = "") () =
+    { folders; next_page_token }
 end
 
 module Undelete_folder_request = struct

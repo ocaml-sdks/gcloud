@@ -3,17 +3,19 @@
 [@@@warning "-30"]
 
 module Big_query_dataset = struct
-  type t = { dataset_id : string option }
+  type t = { dataset_id : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Big_query_dataset" (fun dataset_id ->
         { dataset_id })
-    |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "datasetId"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.dataset_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?dataset_id () = { dataset_id }
+  let make ?(dataset_id = "") () = { dataset_id }
 end
 
 module Link_lifecycle_state = struct
@@ -53,9 +55,9 @@ module Link = struct
   type t = {
     bigquery_dataset : Big_query_dataset.t option;
     create_time : string option;
-    description : string option;
-    lifecycle_state : Link_lifecycle_state.t option;
-    name : string option;
+    description : string;
+    lifecycle_state : Link_lifecycle_state.t;
+    name : string;
   }
 
   let jsont =
@@ -68,37 +70,49 @@ module Link = struct
     |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "description"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "lifecycleState"
-         (Jsont.option Link_lifecycle_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Link_lifecycle_state.LIFECYCLE_STATE_UNSPECIFIED
+            Link_lifecycle_state.jsont)
+         ~dec_absent:Link_lifecycle_state.LIFECYCLE_STATE_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v = Link_lifecycle_state.LIFECYCLE_STATE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.lifecycle_state)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?bigquery_dataset ?create_time ?description ?lifecycle_state ?name ()
-      =
+  let make ?bigquery_dataset ?create_time ?(description = "")
+      ?(lifecycle_state = Link_lifecycle_state.LIFECYCLE_STATE_UNSPECIFIED)
+      ?(name = "") () =
     { bigquery_dataset; create_time; description; lifecycle_state; name }
 end
 
 module List_links_response = struct
-  type t = { links : Link.t list option; next_page_token : string option }
+  type t = { links : Link.t list; next_page_token : string }
 
   let jsont =
     Jsont.Object.map ~kind:"List_links_response" (fun links next_page_token ->
         { links; next_page_token })
     |> Jsont.Object.mem "links"
-         (Jsont.option (Jsont.list Link.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Link.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.links)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?links ?next_page_token () = { links; next_page_token }
+  let make ?(links = []) ?(next_page_token = "") () = { links; next_page_token }
 end

@@ -32,19 +32,19 @@ module Folder : sig
         (** Output only. Timestamp when the folder was created. *)
     delete_time : string option;
         (** Output only. Timestamp when the folder was requested to be deleted. *)
-    display_name : string option;
+    display_name : string;
         (** The folder's display name. A folder's display name must be unique amongst its siblings. For example, no two folders with the same parent can share the same display name. The display name must start and end with a letter or digit, may contain letters, digits, spaces, hyphens and underscores and can be no longer than 30 characters. This is captured by the regular expression: [[\\p{L}\\p{N}]([\\p{L}\\p{N}_- ]{0,28}[\\p{L}\\p{N}])?]. *)
-    etag : string option;
+    etag : string;
         (** Output only. A checksum computed by the server based on the current value of the folder resource. This may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. *)
     management_project : string option;
         (** Output only. Management Project associated with this folder (if app-management capability is enabled). Example: [projects/google-mp-123] OUTPUT ONLY. *)
-    name : string option;
+    name : string;
         [@ocaml.doc
           "Identifier. The resource name of the folder. Its format is \
            [folders/{folder_id}], for example: \"folders/1234\"."]
-    parent : string option;
+    parent : string;
         (** Required. The folder's parent's resource name. Updates to the folder's parent must be performed using MoveFolder. *)
-    state : Folder_state.t option;
+    state : Folder_state.t;
         (** Output only. The lifecycle state of the folder. Updates to the state must be performed using DeleteFolder and UndeleteFolder. *)
     tags : string Gcloud_runtime.String_map.t option;
         [@ocaml.doc
@@ -81,9 +81,9 @@ end
 @canonical Gcloud_cloudresourcemanager_v3.List_folders_response *)
 module List_folders_response : sig
   type t = {
-    folders : Folder.t list option;
+    folders : Folder.t list;
         (** A possibly paginated list of folders that are direct descendants of the specified parent resource. *)
-    next_page_token : string option;
+    next_page_token : string;
         (** A pagination token returned from a previous call to [ListFolders] that indicates from where listing should continue. *)
   }
 
@@ -99,7 +99,7 @@ end
 @canonical Gcloud_cloudresourcemanager_v3.Move_folder_request *)
 module Move_folder_request : sig
   type t = {
-    destination_parent : string option;
+    destination_parent : string;
         (** Required. The resource name of the folder or organization which should be the folder's new parent. Must be of the form [folders/{folder_id}] or [organizations/{org_id}]. *)
   }
 
@@ -115,9 +115,9 @@ end
 @canonical Gcloud_cloudresourcemanager_v3.Search_folders_response *)
 module Search_folders_response : sig
   type t = {
-    folders : Folder.t list option;
+    folders : Folder.t list;
         (** A possibly paginated folder search results. the specified parent resource. *)
-    next_page_token : string option;
+    next_page_token : string;
         (** A pagination token returned from a previous call to [SearchFolders] that indicates from where searching should continue. *)
   }
 

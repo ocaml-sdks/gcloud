@@ -15,13 +15,13 @@ module Create_bucket_request : sig
   type t = {
     bucket : Log_bucket.t option;
         (** Required. The new bucket. The region specified in the new bucket must be compliant with any Location Restriction Org Policy. The name field in the bucket is ignored. *)
-    bucket_id : string option;
+    bucket_id : string;
         [@ocaml.doc
           "Required. A client-assigned identifier such as \"my-bucket\". \
            Identifiers are limited to 100 characters and can include only \
            letters, digits, underscores, hyphens, and periods. Bucket \
            identifiers must start with an alphanumeric character."]
-    parent : string option;
+    parent : string;
         [@ocaml.doc
           "Required. The resource in which to create the log bucket: \
            \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" For \
@@ -69,7 +69,7 @@ end
 module Update_bucket_request : sig
   type t = {
     bucket : Log_bucket.t option;  (** Required. The updated bucket. *)
-    name : string option;
+    name : string;
         [@ocaml.doc
           "Required. The full resource name of the bucket to update. \
            \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
@@ -99,8 +99,7 @@ module Bucket_metadata : sig
         (** LongRunningCreateBucket RPC request. *)
     end_time : string option;  (** The end time of an operation. *)
     start_time : string option;  (** The create time of an operation. *)
-    state : Bucket_metadata_state.t option;
-        (** Output only. State of an operation. *)
+    state : Bucket_metadata_state.t;  (** Output only. State of an operation. *)
     update_bucket_request : Update_bucket_request.t option;
         (** LongRunningUpdateBucket RPC request. *)
   }
@@ -151,15 +150,14 @@ end
 @canonical Gcloud_logging_v2.Copy_log_entries_metadata *)
 module Copy_log_entries_metadata : sig
   type t = {
-    cancellation_requested : bool option;
+    cancellation_requested : bool;
         (** Identifies whether the user has requested cancellation of the operation. *)
     destination : string option;
         [@ocaml.doc
           "Destination to which to copy log entries.For example, a Cloud \
            Storage bucket:\"storage.googleapis.com/my-cloud-storage-bucket\""]
     end_time : string option;  (** The end time of an operation. *)
-    progress : int option;
-        (** Estimated progress of the operation (0 - 100%). *)
+    progress : int;  (** Estimated progress of the operation (0 - 100%). *)
     request : Copy_log_entries_request.t option;
         (** CopyLogEntries RPC request. This field is deprecated and not used.
 
@@ -169,12 +167,12 @@ module Copy_log_entries_metadata : sig
           "Source from which to copy log entries.For example, a log \
            bucket:\"projects/my-project/locations/global/buckets/my-source-bucket\""]
     start_time : string option;  (** The create time of an operation. *)
-    state : Copy_log_entries_metadata_state.t option;
+    state : Copy_log_entries_metadata_state.t;
         (** Output only. State of an operation. *)
     verb : string option;
         [@ocaml.doc
           "Name of the verb executed by the operation.For example,\"copy\""]
-    writer_identity : string option;
+    writer_identity : string;
         [@ocaml.doc
           "The IAM identity of a service account that must be granted access \
            to the destination.If the service account is not granted permission \
@@ -207,9 +205,9 @@ end
 module Create_link_request : sig
   type t = {
     link : Link.t option;  (** Required. The new link. *)
-    link_id : string option;
+    link_id : string;
         (** Required. The ID to use for the link. The link_id can have up to 100 characters. A valid link_id must only have alphanumeric characters and underscores within it. *)
-    parent : string option;
+    parent : string;
         [@ocaml.doc
           "Required. The full resource name of the bucket to create a link \
            for. \
@@ -228,7 +226,7 @@ end
 @canonical Gcloud_logging_v2.Delete_link_request *)
 module Delete_link_request : sig
   type t = {
-    name : string option;
+    name : string;
         [@ocaml.doc
           "Required. The full resource name of the link to delete. \
            \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
@@ -282,8 +280,7 @@ module Link_metadata : sig
         (** DeleteLink RPC request. *)
     end_time : string option;  (** The end time of an operation. *)
     start_time : string option;  (** The start time of an operation. *)
-    state : Link_metadata_state.t option;
-        (** Output only. State of an operation. *)
+    state : Link_metadata_state.t;  (** Output only. State of an operation. *)
   }
 
   val jsont : t Jsont.t
@@ -305,7 +302,7 @@ end
 @canonical Gcloud_logging_v2.Location_metadata *)
 module Location_metadata : sig
   type t = {
-    log_analytics_enabled : bool option;
+    log_analytics_enabled : bool;
         (** Indicates whether or not Log Analytics features are supported in the given location. *)
   }
 
@@ -350,11 +347,11 @@ end
 @canonical Gcloud_logging_v2.Source_location *)
 module Source_location : sig
   type t = {
-    file : string option;
+    file : string;
         (** Source file name. Depending on the runtime environment, this might be a simple name or a fully-qualified name. *)
-    function_name : string option;
+    function_name : string;
         (** Human-readable name of the function or method being invoked, with optional context such as the class or package name. This information is used in contexts such as the logs viewer, where a file and line number are less meaningful. The format can vary by language. For example: qual.if.ied.Class.method (Java), dir/package.func (Go), function (Python). *)
-    line : int64 option;  (** Line within the source file. *)
+    line : int64;  (** Line within the source file. *)
   }
 
   val jsont : t Jsont.t
@@ -369,8 +366,8 @@ end
 @canonical Gcloud_logging_v2.Log_line *)
 module Log_line : sig
   type t = {
-    log_message : string option;  (** App-provided log message. *)
-    severity : Log_line_severity.t option;  (** Severity of this log entry. *)
+    log_message : string;  (** App-provided log message. *)
+    severity : Log_line_severity.t;  (** Severity of this log entry. *)
     source_location : Source_location.t option;
         (** Where in the source code this log message was written. *)
     time : string option;  (** Approximate time when this log entry was made. *)
@@ -394,11 +391,11 @@ end
 @canonical Gcloud_logging_v2.Source_reference *)
 module Source_reference : sig
   type t = {
-    repository : string option;
+    repository : string;
         [@ocaml.doc
           "Optional. A URI string identifying the repository. Example: \
            \"https://github.com/GoogleCloudPlatform/kubernetes.git\""]
-    revision_id : string option;
+    revision_id : string;
         [@ocaml.doc
           "The canonical and persistent identifier of the deployed revision. \
            Example (git): \"0035781c50ec7aa23385dc841529ce8a4b70db1b\""]
@@ -416,69 +413,66 @@ end
 @canonical Gcloud_logging_v2.Request_log *)
 module Request_log : sig
   type t = {
-    app_engine_release : string option;  (** App Engine release version. *)
-    app_id : string option;  (** Application that handled this request. *)
-    cost : float option;
+    app_engine_release : string;  (** App Engine release version. *)
+    app_id : string;  (** Application that handled this request. *)
+    cost : float;
         (** An indication of the relative cost of serving this request. *)
     end_time : string option;  (** Time when the request finished. *)
-    finished : bool option;  (** Whether this request is finished or active. *)
-    first : bool option;
+    finished : bool;  (** Whether this request is finished or active. *)
+    first : bool;
         (** Whether this is the first RequestLog entry for this request. If an active request has several RequestLog entries written to Stackdriver Logging, then this field will be set for one of them. *)
-    host : string option;
+    host : string;
         (** Internet host and port number of the resource being requested. *)
-    http_version : string option;
+    http_version : string;
         [@ocaml.doc "HTTP version of request. Example: \"HTTP/1.1\"."]
-    instance_id : string option;
+    instance_id : string;
         (** An identifier for the instance that handled the request. *)
-    instance_index : int option;
+    instance_index : int;
         (** If the instance processing this request belongs to a manually scaled module, then this is the 0-based index of the instance. Otherwise, this value is -1. *)
-    ip : string option;  (** Origin IP address. *)
+    ip : string;  (** Origin IP address. *)
     latency : string option;  (** Latency of the request. *)
-    line : Log_line.t list option;
+    line : Log_line.t list;
         (** A list of log lines emitted by the application while serving this request. *)
-    mega_cycles : int64 option;
+    mega_cycles : int64;
         (** Number of CPU megacycles used to process request. *)
-    method_ : string option;
+    method_ : string;
         [@ocaml.doc
           "Request method. Example: \"GET\", \"HEAD\", \"PUT\", \"POST\", \
            \"DELETE\"."]
-    module_id : string option;
+    module_id : string;
         (** Module of the application that handled this request. *)
-    nickname : string option;
+    nickname : string;
         (** The logged-in user who made the request.Most likely, this is the part of the user's email before the \@ sign. The field value is the same for different requests from the same user, but different users can have similar names. This information is also available to the application via the App Engine Users API.This field will be populated starting with App Engine 1.9.21. *)
     pending_time : string option;
         (** Time this request spent in the pending request queue. *)
-    referrer : string option;  (** Referrer URL of request. *)
-    request_id : string option;
+    referrer : string;  (** Referrer URL of request. *)
+    request_id : string;
         (** Globally unique identifier for a request, which is based on the request start time. Request IDs for requests which started later will compare greater as strings than those for requests which started earlier. *)
-    resource : string option;
+    resource : string;
         [@ocaml.doc
           "Contains the path and query portion of the URL that was requested. \
            For example, if the URL was \"http://example.com/app?name=val\", \
            the resource would be \"/app?name=val\". The fragment identifier, \
            which is identified by the # character, is not included."]
-    response_size : int64 option;
-        (** Size in bytes sent back to client by request. *)
-    source_reference : Source_reference.t list option;
+    response_size : int64;  (** Size in bytes sent back to client by request. *)
+    source_reference : Source_reference.t list;
         (** Source code for the application that handled this request. There can be more than one source reference per deployed application if source code is distributed among multiple repositories. *)
     span_id : string option;
         (** Stackdriver Trace span identifier for this request. *)
     start_time : string option;  (** Time when the request started. *)
-    status : int option;  (** HTTP response status code. Example: 200, 404. *)
-    task_name : string option;
+    status : int;  (** HTTP response status code. Example: 200, 404. *)
+    task_name : string;
         (** Task name of the request, in the case of an offline request. *)
-    task_queue_name : string option;
+    task_queue_name : string;
         (** Queue name of the request, in the case of an offline request. *)
-    trace_id : string option;
-        (** Stackdriver Trace identifier for this request. *)
-    trace_sampled : bool option;
+    trace_id : string;  (** Stackdriver Trace identifier for this request. *)
+    trace_sampled : bool;
         (** If true, the value in the 'trace_id' field was sampled for storage in a trace backend. *)
-    url_map_entry : string option;
-        (** File or class that handled the request. *)
-    user_agent : string option;  (** User agent that made the request. *)
-    version_id : string option;
+    url_map_entry : string;  (** File or class that handled the request. *)
+    user_agent : string;  (** User agent that made the request. *)
+    version_id : string;
         (** Version of the application that handled this request. *)
-    was_loading_request : bool option;
+    was_loading_request : bool;
         (** Whether this was a loading request for the instance. *)
   }
 

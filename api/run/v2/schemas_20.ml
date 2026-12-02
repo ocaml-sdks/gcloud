@@ -28,7 +28,7 @@ end
 
 module Ambient_networking = struct
   type t = {
-    ambient_scope : Ambient_networking_ambient_scope.t option;
+    ambient_scope : Ambient_networking_ambient_scope.t;
     enabled : bool option;
   }
 
@@ -36,23 +36,31 @@ module Ambient_networking = struct
     Jsont.Object.map ~kind:"Ambient_networking" (fun ambient_scope enabled ->
         { ambient_scope; enabled })
     |> Jsont.Object.mem "ambientScope"
-         (Jsont.option Ambient_networking_ambient_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Ambient_networking_ambient_scope.AMBIENT_SCOPE_UNSPECIFIED
+            Ambient_networking_ambient_scope.jsont)
+         ~dec_absent:Ambient_networking_ambient_scope.AMBIENT_SCOPE_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v = Ambient_networking_ambient_scope.AMBIENT_SCOPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.ambient_scope)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ambient_scope ?enabled () = { ambient_scope; enabled }
+  let make
+      ?(ambient_scope =
+        Ambient_networking_ambient_scope.AMBIENT_SCOPE_UNSPECIFIED) ?enabled ()
+      =
+    { ambient_scope; enabled }
 end
 
 module Revision_scaling = struct
   type t = {
     concurrency_utilization : float option;
     cpu_utilization : float option;
-    max_instance_count : int option;
-    min_instance_count : int option;
+    max_instance_count : int;
+    min_instance_count : int;
   }
 
   let jsont =
@@ -75,16 +83,20 @@ module Revision_scaling = struct
     |> Jsont.Object.mem "cpuUtilization" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cpu_utilization)
-    |> Jsont.Object.mem "maxInstanceCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "maxInstanceCount"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.max_instance_count)
-    |> Jsont.Object.mem "minInstanceCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "minInstanceCount"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.min_instance_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?concurrency_utilization ?cpu_utilization ?max_instance_count
-      ?min_instance_count () =
+  let make ?concurrency_utilization ?cpu_utilization ?(max_instance_count = 0)
+      ?(min_instance_count = 0) () =
     {
       concurrency_utilization;
       cpu_utilization;

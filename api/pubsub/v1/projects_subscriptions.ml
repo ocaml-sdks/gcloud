@@ -85,11 +85,10 @@ let list ~project ?page_size ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_4.List_subscriptions_response.subscriptions with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
+              r.Schemas_4.List_subscriptions_response.subscriptions)
             ~next:(fun r ->
-              r.Schemas_4.List_subscriptions_response.next_page_token)
+              Stdlib.Option.Some
+                r.Schemas_4.List_subscriptions_response.next_page_token)
             Schemas_4.List_subscriptions_response.jsont))
     ()
 

@@ -1,6 +1,7 @@
 ; Live checks with application default credentials (opt-in, not run by
-; dune test): pages, long-running operations and errors on Pub/Sub, Secret
-; Manager and Storage (and Logging, read only), with the Lwt and Eio runners. They create resources
+; dune test): pages, long-running operations, presence and errors on
+; Pub/Sub, Secret Manager, Storage and Cloud Run (and Logging, read only),
+; with the Lwt and Eio runners. They create resources
 ; named gcloud-ocaml-check-* in the project GCLOUD_CHECK_PROJECT and delete
 ; them, also on failure. See checks/live_api/scenarios.ml.
 
@@ -14,7 +15,9 @@
   gcloud-api.storage.v1
   gcloud-api.cloudresourcemanager.v3
   gcloud-api.logging.v2
-  jsont))
+  gcloud-api.run.v2
+  jsont
+  jsont.bytesrw))
 
 (executable
  (name live_lwt)
@@ -22,7 +25,7 @@
  (libraries
   live_api_scenarios
   gcloud.runtime
-  gcloud.lwt
+  gcloud-lwt
   cloudflare-api-lwt-curl
   lwt
   lwt.unix))
@@ -30,4 +33,4 @@
 (executable
  (name live_eio)
  (modules live_eio)
- (libraries live_api_scenarios gcloud.runtime gcloud.eio eio eio_main))
+ (libraries live_api_scenarios gcloud.runtime gcloud-eio eio eio_main))

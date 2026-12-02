@@ -6,17 +6,17 @@
 module Tag_value : sig
   type t = {
     create_time : string option;  (** Output only. Creation time. *)
-    description : string option;
+    description : string;
         (** Optional. User-assigned description of the TagValue. Must not exceed 256 characters. Read-write. *)
-    etag : string option;
+    etag : string;
         (** Optional. Entity tag which users can pass to prevent race conditions. This field is always set in server responses. See UpdateTagValueRequest for details. *)
-    name : string option;
+    name : string;
         (** Immutable. Resource name for TagValue in the format [tagValues/456]. *)
-    namespaced_name : string option;
+    namespaced_name : string;
         (** Output only. The namespaced name of the TagValue. Can be in the form [{organization_id}/{tag_key_short_name}/{tag_value_short_name}] or [{project_id}/{tag_key_short_name}/{tag_value_short_name}] or [{project_number}/{tag_key_short_name}/{tag_value_short_name}]. *)
-    parent : string option;
+    parent : string;
         (** Immutable. The resource name of the new TagValue's parent TagKey. Must be of the form [tagKeys/{tag_key_id}]. *)
-    short_name : string option;
+    short_name : string;
         (** Required. Immutable. User-assigned short name for TagValue. The short name should be unique for TagValues within the same parent TagKey. The short name must be 256 characters or less, beginning and ending with an alphanumeric character (\[a-z0-9A-Z\]) with dashes (-), underscores (_), dots (.), and alphanumerics between. *)
     update_time : string option;  (** Output only. Update time. *)
   }
@@ -43,9 +43,9 @@ end
 @canonical Gcloud_cloudresourcemanager_v3.List_tag_values_response *)
 module List_tag_values_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** A pagination token returned from a previous call to [ListTagValues] that indicates from where listing should continue. *)
-    tag_values : Tag_value.t list option;
+    tag_values : Tag_value.t list;
         (** A possibly paginated list of TagValues that are direct descendants of the specified parent TagKey. *)
   }
 

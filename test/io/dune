@@ -25,12 +25,12 @@
 (test
  (name test_io_lwt)
  (modules test_io_lwt)
- (package gcloud)
+ (package gcloud-api)
  (libraries
   io_scenarios
   fake_api
   gcloud.runtime
-  gcloud.lwt
+  gcloud-lwt
   gcloud-api.run.v2
   cloudflare-api-lwt-curl
   lwt
@@ -39,12 +39,12 @@
 (test
  (name test_io_eio)
  (modules test_io_eio)
- (package gcloud)
+ (package gcloud-api)
  (libraries
   io_scenarios
   fake_api
   gcloud.runtime
-  gcloud.eio
+  gcloud-eio
   gcloud-api.run.v2
   eio
   eio_main))

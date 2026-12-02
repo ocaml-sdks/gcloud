@@ -153,11 +153,10 @@ let list ~parent ?page_size ?page_token ?view () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r ->
-              match r.Schemas_1.List_schemas_response.schemas with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_1.List_schemas_response.next_page_token)
+            ~items:(fun r -> r.Schemas_1.List_schemas_response.schemas)
+            ~next:(fun r ->
+              Stdlib.Option.Some
+                r.Schemas_1.List_schemas_response.next_page_token)
             Schemas_1.List_schemas_response.jsont))
     ()
 
@@ -181,12 +180,10 @@ let list_revisions ~name ?page_size ?page_token ?view () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r ->
-              match r.Schemas_1.List_schema_revisions_response.schemas with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
+            ~items:(fun r -> r.Schemas_1.List_schema_revisions_response.schemas)
             ~next:(fun r ->
-              r.Schemas_1.List_schema_revisions_response.next_page_token)
+              Stdlib.Option.Some
+                r.Schemas_1.List_schema_revisions_response.next_page_token)
             Schemas_1.List_schema_revisions_response.jsont))
     ()
 

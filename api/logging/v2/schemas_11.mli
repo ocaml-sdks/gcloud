@@ -33,9 +33,9 @@ module Index_config : sig
   type t = {
     create_time : string option;
         (** Output only. The timestamp when the index was last modified.This is used to return the timestamp, and will be ignored if supplied during update. *)
-    field_path : string option;
+    field_path : string;
         (** Required. The LogEntry field path to index.Note that some paths are automatically indexed, and other paths are not eligible for indexing. See indexing documentation( https://docs.cloud.google.com/logging/docs/analyze/custom-index) for details.For example: jsonPayload.request.status *)
-    type_ : Index_config_type.t option;
+    type_ : Index_config_type.t;
         (** Required. The type of data in this index. *)
   }
 
@@ -83,24 +83,24 @@ end
 @canonical Gcloud_logging_v2.Log_bucket *)
 module Log_bucket : sig
   type t = {
-    analytics_enabled : bool option;
+    analytics_enabled : bool;
         (** Optional. Whether log analytics is enabled for this bucket.Once enabled, log analytics features cannot be disabled. *)
     cmek_settings : Cmek_settings.t option;
         (** Optional. The CMEK settings of the log bucket. If present, new log entries written to this log bucket are encrypted using the CMEK key provided in this configuration. If a log bucket has CMEK settings, the CMEK settings cannot be disabled later by updating the log bucket. Changing the KMS key is allowed. *)
     create_time : string option;
         (** Output only. The creation timestamp of the bucket. This is not set for any of the default buckets. *)
-    description : string option;  (** Optional. Describes this bucket. *)
-    index_configs : Index_config.t list option;
+    description : string;  (** Optional. Describes this bucket. *)
+    index_configs : Index_config.t list;
         (** Optional. A list of indexed fields and related configuration data. *)
-    lifecycle_state : Log_bucket_lifecycle_state.t option;
+    lifecycle_state : Log_bucket_lifecycle_state.t;
         (** Output only. The bucket lifecycle state. *)
-    locked : bool option;
+    locked : bool;
         (** Optional. Whether the bucket is locked.The retention period on a locked bucket cannot be changed. Locked buckets may only be deleted if they are empty. *)
-    name : string option;
+    name : string;
         (** Output only. The resource name of the bucket.For example:projects/my-project/locations/global/buckets/my-bucketFor a list of supported locations, see Supported Regions (https://docs.cloud.google.com/logging/docs/region-support)For the location of global it is unspecified where log entries are actually stored.After a bucket has been created, the location cannot be changed. *)
-    restricted_fields : string list option;
+    restricted_fields : string list;
         (** Optional. Log entry field paths that are denied access in this bucket.The following fields and their children are eligible: textPayload, jsonPayload, protoPayload, httpRequest, labels, sourceLocation.Restricting a repeated field will restrict all values. Adding a parent will block all child fields. (e.g. foo.bar will block foo.bar.baz) *)
-    retention_days : int option;
+    retention_days : int;
         (** Optional. Logs will be retained by default for this amount of time, after which they will automatically be deleted. The minimum retention period is 1 day. If this value is set to zero at bucket creation time, the default time of 30 days will be used. *)
     update_time : string option;
         (** Output only. The last update timestamp of the bucket. *)
@@ -131,8 +131,8 @@ end
 @canonical Gcloud_logging_v2.List_buckets_response *)
 module List_buckets_response : sig
   type t = {
-    buckets : Log_bucket.t list option;  (** A list of buckets. *)
-    next_page_token : string option;
+    buckets : Log_bucket.t list;  (** A list of buckets. *)
+    next_page_token : string;
         (** If there might be more results than appear in this response, then nextPageToken is included. To get the next set of results, call the same method again using the value of nextPageToken as pageToken. *)
   }
 

@@ -3,19 +3,23 @@
 [@@@warning "-30"]
 
 module List_topic_snapshots_response = struct
-  type t = { next_page_token : string option; snapshots : string list option }
+  type t = { next_page_token : string; snapshots : string list }
 
   let jsont =
     Jsont.Object.map ~kind:"List_topic_snapshots_response"
       (fun next_page_token snapshots -> { next_page_token; snapshots })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "snapshots"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.snapshots)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?snapshots () = { next_page_token; snapshots }
+  let make ?(next_page_token = "") ?(snapshots = []) () =
+    { next_page_token; snapshots }
 end

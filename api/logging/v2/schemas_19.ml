@@ -12,28 +12,32 @@ end
 
 module List_operations_response = struct
   type t = {
-    next_page_token : string option;
-    operations : Operation.t list option;
-    unreachable : string list option;
+    next_page_token : string;
+    operations : Operation.t list;
+    unreachable : string list;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"List_operations_response"
       (fun next_page_token operations unreachable ->
         { next_page_token; operations; unreachable })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "operations"
-         (Jsont.option (Jsont.list Operation.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Operation.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.operations)
     |> Jsont.Object.mem "unreachable"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.unreachable)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?operations ?unreachable () =
+  let make ?(next_page_token = "") ?(operations = []) ?(unreachable = []) () =
     { next_page_token; operations; unreachable }
 end

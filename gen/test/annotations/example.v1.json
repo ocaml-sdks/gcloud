@@ -11,5 +11,39 @@
       "response": "NoSuchSchema",
       "why": "a type not in the document: untyped"
     }
+  },
+  "presence": {
+    "_comment": "Presence of the members of Presence (gen/annotations format).",
+    "googleapis": null,
+    "packages": [
+      "example.v1"
+    ],
+    "schemas": {
+      "Presence": {
+        "message": "example.v1.Presence",
+        "members": {
+          "name": {"class": "scalar"},
+          "count": {"class": "scalar"},
+          "size": {"class": "scalar"},
+          "ratio": {"class": "scalar"},
+          "enabled": {"class": "scalar"},
+          "blob": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "severity": {"class": "enum", "zero": "DEFAULT"},
+          "mode": {"class": "enum", "zero": "MODE_UNSPECIFIED"},
+          "tags": {"class": "repeated"},
+          "kinds": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "items": {"class": "repeated"},
+          "note": {"class": "optional"},
+          "item": {"class": "message"},
+          "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"},
+          "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"},
+          "limit": {"class": "message", "wrapper": "Int32Value"},
+          "wrong": {"class": "repeated"}
+        },
+        "unmatched": ["unannotated"]
+      }
+    }
   }
 }

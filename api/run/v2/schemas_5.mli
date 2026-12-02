@@ -57,11 +57,11 @@ end
 @canonical Gcloud_run_v2.Instance_split *)
 module Instance_split : sig
   type t = {
-    percent : int option;
+    percent : int;
         (** Specifies percent of the instance split to this Revision. This defaults to zero if unspecified. *)
-    revision : string option;
+    revision : string;
         (** Revision to which to assign this portion of instances, if split allocation is by revision. *)
-    type_ : Instance_split_type.t option;
+    type_ : Instance_split_type.t;
         (** The allocation type for this instance split. *)
   }
 
@@ -105,11 +105,11 @@ end
 @canonical Gcloud_run_v2.Instance_split_status *)
 module Instance_split_status : sig
   type t = {
-    percent : int option;
+    percent : int;
         (** Specifies percent of the instance split to this Revision. *)
-    revision : string option;
+    revision : string;
         (** Revision to which this instance split is assigned. *)
-    type_ : Instance_split_status_type.t option;
+    type_ : Instance_split_status_type.t;
         (** The allocation type for this instance split. *)
   }
 
@@ -239,36 +239,35 @@ end
 @canonical Gcloud_run_v2.Worker_pool_revision_template *)
 module Worker_pool_revision_template : sig
   type t = {
-    annotations : string Gcloud_runtime.String_map.t option;
+    annotations : string Gcloud_runtime.String_map.t;
         (** Optional. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects. Cloud Run API v2 does not support annotations with [run.googleapis.com], [cloud.googleapis.com], [serving.knative.dev], or [autoscaling.knative.dev] namespaces, and they will be rejected. All system annotations in v1 now have a corresponding field in v2 WorkerPoolRevisionTemplate. This field follows Kubernetes annotations' namespacing, limits, and rules. *)
-    client : string option;
-        (** Optional. Arbitrary identifier for the API client. *)
-    client_version : string option;
+    client : string;  (** Optional. Arbitrary identifier for the API client. *)
+    client_version : string;
         (** Optional. Arbitrary version identifier for the API client. *)
-    containers : Container.t list option;
+    containers : Container.t list;
         (** Holds list of the containers that defines the unit of execution for this Revision. *)
-    encryption_key : string option;
+    encryption_key : string;
         (** A reference to a customer managed encryption key (CMEK) to use to encrypt this container image. For more information, go to https://cloud.google.com/run/docs/securing/using-cmek *)
     encryption_key_revocation_action :
-      Worker_pool_revision_template_encryption_key_revocation_action.t option;
+      Worker_pool_revision_template_encryption_key_revocation_action.t;
         (** Optional. The action to take if the encryption key is revoked. *)
     encryption_key_shutdown_duration : string option;
         (** Optional. If encryption_key_revocation_action is SHUTDOWN, the duration before shutting down all instances. The minimum increment is 1 hour. *)
     gpu_zonal_redundancy_disabled : bool option;
         (** Optional. True if GPU zonal redundancy is disabled on this worker pool. *)
-    labels : string Gcloud_runtime.String_map.t option;
+    labels : string Gcloud_runtime.String_map.t;
         (** Optional. Unstructured key value map that can be used to organize and categorize objects. User-provided labels are shared with Google's billing system, so they can be used to filter, or break down billing charges by team, component, environment, state, etc. For more information, visit https://cloud.google.com/resource-manager/docs/creating-managing-labels or https://cloud.google.com/run/docs/configuring/labels. Cloud Run API v2 does not support labels with [run.googleapis.com], [cloud.googleapis.com], [serving.knative.dev], or [autoscaling.knative.dev] namespaces, and they will be rejected. All system labels in v1 now have a corresponding field in v2 WorkerPoolRevisionTemplate. *)
     node_selector : Node_selector.t option;
         (** Optional. The node selector for the revision template. *)
-    revision : string option;
+    revision : string;
         (** Optional. The unique name for the revision. If this field is omitted, it will be automatically generated based on the WorkerPool name. *)
     sandboxes : Sandbox_configuration.t option;
         (** Optional. Configuration for sandboxes. *)
-    service_account : string option;
+    service_account : string;
         (** Optional. Email address of the IAM service account associated with the revision of the service. The service account represents the identity of the running revision, and determines what permissions the revision has. If not provided, the revision will use the project's default service account. *)
     service_mesh : Service_mesh.t option;
         (** Optional. Enables service mesh connectivity. *)
-    volumes : Volume.t list option;
+    volumes : Volume.t list;
         (** Optional. A list of Volumes to make available to containers. *)
     vpc_access : Vpc_access.t option;
         (** Optional. VPC Access configuration to use for this Revision. For more information, visit https://cloud.google.com/run/docs/configuring/connecting-vpc. *)
@@ -305,62 +304,62 @@ end
 @canonical Gcloud_run_v2.Worker_pool *)
 module Worker_pool : sig
   type t = {
-    annotations : string Gcloud_runtime.String_map.t option;
+    annotations : string Gcloud_runtime.String_map.t;
         (** Optional. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects. Cloud Run API v2 does not support annotations with [run.googleapis.com], [cloud.googleapis.com], [serving.knative.dev], or [autoscaling.knative.dev] namespaces, and they will be rejected in new resources. All system annotations in v1 now have a corresponding field in v2 WorkerPool. This field follows Kubernetes annotations' namespacing, limits, and rules. *)
     binary_authorization : Binary_authorization.t option;
         (** Optional. Settings for the Binary Authorization feature. *)
-    client : string option;  (** Arbitrary identifier for the API client. *)
-    client_version : string option;
+    client : string;  (** Arbitrary identifier for the API client. *)
+    client_version : string;
         (** Arbitrary version identifier for the API client. *)
-    conditions : Condition.t list option;
+    conditions : Condition.t list;
         (** Output only. The Conditions of all other associated sub-resources. They contain additional diagnostics information in case the WorkerPool does not reach its Serving state. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
     create_time : string option;  (** Output only. The creation time. *)
-    creator : string option;
+    creator : string;
         (** Output only. Email address of the authenticated creator. *)
-    custom_audiences : string list option;
+    custom_audiences : string list;
         (** Deprecated: Not supported, and ignored by Cloud Run.
 
 {b Deprecated.} *)
     delete_time : string option;
         (** Output only. The deletion time. It is only populated as a response to a Delete request. *)
-    description : string option;
+    description : string;
         (** User-provided description of the WorkerPool. This field currently has a 512-character limit. *)
-    etag : string option;
+    etag : string;
         (** Optional. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. *)
     expire_time : string option;
         (** Output only. For a deleted resource, the time after which it will be permamently deleted. *)
-    generation : int64 option;
+    generation : int64;
         (** Output only. A number that monotonically increases every time the user modifies the desired state. Please note that unlike v1, this is an int64 value. As with most Google APIs, its JSON representation will be a [string] instead of an [integer]. *)
-    instance_split_statuses : Instance_split_status.t list option;
+    instance_split_statuses : Instance_split_status.t list;
         (** Output only. Detailed status information for corresponding instance splits. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
-    instance_splits : Instance_split.t list option;
+    instance_splits : Instance_split.t list;
         (** Optional. Specifies how to distribute instances over a collection of Revisions belonging to the WorkerPool. If instance split is empty or not provided, defaults to 100% instances assigned to the latest [Ready] Revision. *)
-    labels : string Gcloud_runtime.String_map.t option;
+    labels : string Gcloud_runtime.String_map.t;
         (** Optional. Unstructured key value map that can be used to organize and categorize objects. User-provided labels are shared with Google's billing system, so they can be used to filter, or break down billing charges by team, component, environment, state, etc. For more information, visit https://cloud.google.com/resource-manager/docs/creating-managing-labels or https://cloud.google.com/run/docs/configuring/labels. Cloud Run API v2 does not support labels with [run.googleapis.com], [cloud.googleapis.com], [serving.knative.dev], or [autoscaling.knative.dev] namespaces, and they will be rejected. All system labels in v1 now have a corresponding field in v2 WorkerPool. *)
-    last_modifier : string option;
+    last_modifier : string;
         (** Output only. Email address of the last authenticated modifier. *)
-    latest_created_revision : string option;
+    latest_created_revision : string;
         (** Output only. Name of the last created revision. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
-    latest_ready_revision : string option;
+    latest_ready_revision : string;
         (** Output only. Name of the latest revision that is serving workloads. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
-    launch_stage : Worker_pool_launch_stage.t option;
+    launch_stage : Worker_pool_launch_stage.t;
         (** Optional. The launch stage as defined by {{:https://cloud.google.com/terms/launch-stages} Google Cloud Platform Launch Stages}. Cloud Run supports [ALPHA], [BETA], and [GA]. If no value is specified, GA is assumed. Set the launch stage to a preview stage on input to allow use of preview features in that stage. On read (or output), describes whether the resource uses preview features. For example, if ALPHA is provided as input, but only BETA and GA-level features are used, this field will be BETA on output. *)
-    name : string option;
+    name : string;
         (** The fully qualified name of this WorkerPool. In CreateWorkerPoolRequest, this field is ignored, and instead composed from CreateWorkerPoolRequest.parent and CreateWorkerPoolRequest.worker_id. Format: [projects/{project}/locations/{location}/workerPools/{worker_id}] *)
-    observed_generation : int64 option;
+    observed_generation : int64;
         (** Output only. The generation of this WorkerPool currently serving workloads. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. Please note that unlike v1, this is an int64 value. As with most Google APIs, its JSON representation will be a [string] instead of an [integer]. *)
-    reconciling : bool option;
+    reconciling : bool;
         (** Output only. Returns true if the WorkerPool is currently being acted upon by the system to bring it into the desired state. When a new WorkerPool is created, or an existing one is updated, Cloud Run will asynchronously perform all necessary steps to bring the WorkerPool to the desired serving state. This process is called reconciliation. While reconciliation is in process, [observed_generation], [latest_ready_revison], [instance_split_statuses], and [uri] will have transient values that might mismatch the intended state: Once reconciliation is over (and this field is false), there are two possible outcomes: reconciliation succeeded and the serving state matches the WorkerPool, or there was an error, and reconciliation failed. This state can be found in [terminal_condition.state]. If reconciliation succeeded, the following fields will match: [instance_splits] and [instance_split_statuses], [observed_generation] and [generation], [latest_ready_revision] and [latest_created_revision]. If reconciliation failed, [instance_split_statuses], [observed_generation], and [latest_ready_revision] will have the state of the last serving revision, or empty for newly created WorkerPools. Additional information on the failure can be found in [terminal_condition] and [conditions]. *)
-    satisfies_pzs : bool option;  (** Output only. Reserved for future use. *)
+    satisfies_pzs : bool;  (** Output only. Reserved for future use. *)
     scaling : Worker_pool_scaling.t option;
         (** Optional. Specifies worker-pool-level scaling settings *)
     template : Worker_pool_revision_template.t option;
         (** Required. The template used to create revisions for this WorkerPool. *)
     terminal_condition : Condition.t option;
         (** Output only. The Condition of this WorkerPool, containing its readiness status, and detailed error information in case it did not reach a serving state. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
-    threat_detection_enabled : bool option;
+    threat_detection_enabled : bool;
         (** Output only. Indicates whether Cloud Run Threat Detection monitoring is enabled for the parent project of this worker pool. *)
-    uid : string option;
+    uid : string;
         (** Output only. Server assigned unique identifier for the trigger. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. *)
     update_time : string option;  (** Output only. The last-modified time. *)
   }
@@ -409,10 +408,9 @@ end
 @canonical Gcloud_run_v2.List_worker_pools_response *)
 module List_worker_pools_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** A token indicating there are more items than page_size. Use it in the next ListWorkerPools request to continue. *)
-    worker_pools : Worker_pool.t list option;
-        (** The resulting list of WorkerPools. *)
+    worker_pools : Worker_pool.t list;  (** The resulting list of WorkerPools. *)
   }
 
   val jsont : t Jsont.t

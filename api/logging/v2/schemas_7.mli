@@ -100,13 +100,13 @@ end
 @canonical Gcloud_logging_v2.Copy_log_entries_request *)
 module Copy_log_entries_request : sig
   type t = {
-    destination : string option;
+    destination : string;
         [@ocaml.doc
           "Required. Destination to which to copy log entries. For example: \
            \"storage.googleapis.com/GCS_BUCKET\""]
-    filter : string option;
+    filter : string;
         (** Optional. A filter specifying which log entries to copy. The filter must be no more than 20k characters. An empty filter matches all log entries. *)
-    name : string option;
+    name : string;
         [@ocaml.doc
           "Required. Log bucket from which to copy log entries.For \
            example:\"projects/my-project/locations/global/buckets/my-source-bucket\""]
@@ -124,8 +124,7 @@ end
 @canonical Gcloud_logging_v2.Copy_log_entries_response *)
 module Copy_log_entries_response : sig
   type t = {
-    log_entries_copied_count : int64 option;
-        (** Number of log entries copied. *)
+    log_entries_copied_count : int64;  (** Number of log entries copied. *)
   }
 
   val jsont : t Jsont.t
@@ -140,46 +139,45 @@ end
 @canonical Gcloud_logging_v2.Http_request *)
 module Http_request : sig
   type t = {
-    cache_fill_bytes : int64 option;
+    cache_fill_bytes : int64;
         (** The number of HTTP response bytes inserted into cache. Set only when a cache fill was attempted. *)
-    cache_hit : bool option;
+    cache_hit : bool;
         (** Whether or not an entity was served from cache (with or without validation). *)
-    cache_lookup : bool option;
-        (** Whether or not a cache lookup was attempted. *)
-    cache_validated_with_origin_server : bool option;
+    cache_lookup : bool;  (** Whether or not a cache lookup was attempted. *)
+    cache_validated_with_origin_server : bool;
         (** Whether or not the response was validated with the origin server before being served from cache. This field is only meaningful if cache_hit is True. *)
     latency : string option;
         (** The request processing latency on the server, from the time the request was received until the response was sent. For WebSocket connections, this field refers to the entire time duration of the connection. *)
-    protocol : string option;
+    protocol : string;
         [@ocaml.doc
           "Protocol used for the request. Examples: \"HTTP/1.1\", \"HTTP/2\""]
-    referer : string option;
+    referer : string;
         (** The referer URL of the request, as defined in HTTP/1.1 Header Field Definitions (https://datatracker.ietf.org/doc/html/rfc2616#section-14.36). *)
-    remote_ip : string option;
+    remote_ip : string;
         [@ocaml.doc
           "The IP address (IPv4 or IPv6) of the client that issued the HTTP \
            request. This field can include port information. Examples: \
            \"192.168.1.1\", \"10.0.0.1:80\", \"FE80::0202:B3FF:FE1E:8329\"."]
-    request_method : string option;
+    request_method : string;
         [@ocaml.doc
           "The request method. Examples: \"GET\", \"HEAD\", \"PUT\", \"POST\"."]
-    request_size : int64 option;
+    request_size : int64;
         (** The size of the HTTP request message in bytes, including the request headers and the request body. *)
-    request_url : string option;
+    request_url : string;
         [@ocaml.doc
           "The scheme (http, https), the host name, the path and the query \
            portion of the URL that was requested. Example: \
            \"http://example.com/some/info?color=red\"."]
-    response_size : int64 option;
+    response_size : int64;
         (** The size of the HTTP response message sent back to the client, in bytes, including the response headers and the response body. *)
-    server_ip : string option;
+    server_ip : string;
         [@ocaml.doc
           "The IP address (IPv4 or IPv6) of the origin server that the request \
            was sent to. This field can include port information. Examples: \
            \"192.168.1.1\", \"10.0.0.1:80\", \"FE80::0202:B3FF:FE1E:8329\"."]
-    status : int option;
+    status : int;
         (** The response code indicating the status of response. Examples: 200, 404. *)
-    user_agent : string option;
+    user_agent : string;
         [@ocaml.doc
           "The user agent sent by the client. Example: \"Mozilla/4.0 \
            (compatible; MSIE 6.0; Windows 98; Q312461; .NET CLR 1.0.3705)\"."]
@@ -214,9 +212,9 @@ end
 @canonical Gcloud_logging_v2.List_log_entries_request *)
 module List_log_entries_request : sig
   type t = {
-    filter : string option;
+    filter : string;
         (** Optional. A filter that chooses which log entries to return. For more information, see Logging query language (https://docs.cloud.google.com/logging/docs/view/logging-query-language).Only log entries that match the filter are returned. An empty filter matches all log entries in the resources listed in resource_names. Referencing a parent resource that is not listed in resource_names will cause the filter to return no results. The maximum length of a filter is 20,000 characters.To make queries faster, you can make the filter more selective by using restrictions on indexed fields (https://docs.cloud.google.com/logging/docs/view/logging-query-language#indexed-fields) as well as limit the time range of the query by adding range restrictions on the timestamp field. *)
-    order_by : string option;
+    order_by : string;
         [@ocaml.doc
           "Optional. How the results should be sorted. Presently, the only \
            permitted values are \"timestamp asc\" (default) and \"timestamp \
@@ -228,9 +226,9 @@ module List_log_entries_request : sig
            \"timestamp desc\" when listing recently ingested log entries. If \
            not set, the default value of \"timestamp asc\" may take a long \
            time to fetch matching logs that are only recently ingested."]
-    page_size : int option;
+    page_size : int;
         (** Optional. The maximum number of results to return from this request. Default is 50. If the value is negative, the request is rejected.The presence of next_page_token in the response indicates that more results might be available. *)
-    page_token : string option;
+    page_token : string;
         (** Optional. If present, then retrieve the next batch of results from the preceding call to this method. page_token must be the value of next_page_token from the previous response. The values of other method parameters should be identical to those in the previous call. *)
     project_ids : string list option;
         [@ocaml.doc
@@ -238,7 +236,7 @@ module List_log_entries_request : sig
            project identifiers or project numbers from which to retrieve log \
            entries. Example: \"my-project-1A\".\n\n\
            {b Deprecated.}"]
-    resource_names : string list option;
+    resource_names : string list;
         (** Required. Names of one or more parent resources from which to retrieve log entries. Resources may either be resource containers or specific LogViews. For the case of resource containers, all logs ingested into that container will be returned regardless of which LogBuckets they are actually stored in - i.e. these queries may fan out to multiple regions. In the event of region unavailability, specify a specific set of LogViews that do not include the unavailable region. projects/\[PROJECT_ID\] organizations/\[ORGANIZATION_ID\] billingAccounts/\[BILLING_ACCOUNT_ID\] folders/\[FOLDER_ID\] projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\] organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\] billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\] folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\]Projects listed in the project_ids field are added to this list. A maximum of 100 resources may be specified in a single request. *)
   }
 
@@ -297,7 +295,7 @@ module Monitored_resource_metadata : sig
            values, or a list of strings. For example: \\{ \"name\": \
            \"my-test-instance\", \"security_group\": \\[\"a\", \"b\", \
            \"c\"\\], \"spot_instance\": false \\}"]
-    user_labels : string Gcloud_runtime.String_map.t option;
+    user_labels : string Gcloud_runtime.String_map.t;
         (** Output only. A map of user-defined metadata labels. *)
   }
 
@@ -317,13 +315,13 @@ end
 @canonical Gcloud_logging_v2.Log_entry_operation *)
 module Log_entry_operation : sig
   type t = {
-    first : bool option;
+    first : bool;
         (** Optional. Set this to True if this is the first log entry in the operation. *)
-    id : string option;
+    id : string;
         (** Optional. An arbitrary operation identifier. Log entries with the same identifier are assumed to be part of the same operation. *)
-    last : bool option;
+    last : bool;
         (** Optional. Set this to True if this is the last log entry in the operation. *)
-    producer : string option;
+    producer : string;
         [@ocaml.doc
           "Optional. An arbitrary producer identifier. The combination of id \
            and producer must be globally unique. Examples for producer: \
@@ -341,13 +339,13 @@ end
 
 module Monitored_resource : sig
   type t = {
-    labels : string Gcloud_runtime.String_map.t option;
+    labels : string Gcloud_runtime.String_map.t;
         [@ocaml.doc
           "Required. Values for all of the labels listed in the associated \
            monitored resource descriptor. For example, Compute Engine VM \
            instances use the labels \"project_id\", \"instance_id\", and \
            \"zone\"."]
-    type_ : string option;
+    type_ : string;
         (** Required. The monitored resource type. This field must match the type field of a MonitoredResourceDescriptor object. For example, the type of a Compute Engine VM instance is gce_instance. Some descriptors include the service name in the type; for example, the type of a Datastream stream is datastream.googleapis.com/Stream. *)
   }
 
@@ -406,11 +404,11 @@ end
 @canonical Gcloud_logging_v2.Log_entry_source_location *)
 module Log_entry_source_location : sig
   type t = {
-    file : string option;
+    file : string;
         (** Optional. Source file name. Depending on the runtime environment, this might be a simple name or a fully-qualified name. *)
-    function_ : string option;
+    function_ : string;
         (** Optional. Human-readable name of the function or method being invoked, with optional context such as the class or package name. This information may be used in contexts such as the logs viewer, where a file and line number are less meaningful. The format can vary by language. For example: qual.if.ied.Class.method (Java), dir/package.func (Go), function (Python). *)
-    line : int64 option;
+    line : int64;
         (** Optional. Line within the source file. 1-based; 0 indicates no line number available. *)
   }
 
@@ -426,11 +424,11 @@ end
 @canonical Gcloud_logging_v2.Log_split *)
 module Log_split : sig
   type t = {
-    index : int option;
+    index : int;
         (** The index of this LogEntry in the sequence of split log entries. Log entries are given |index| values 0, 1, ..., n-1 for a sequence of n log entries. *)
-    total_splits : int option;
+    total_splits : int;
         (** The total number of log entries that the original LogEntry was split into. *)
-    uid : string option;
+    uid : string;
         (** A globally unique identifier for all log entries in a sequence of split log entries. All log entries with the same |LogSplit.uid| are assumed to be part of the same sequence of split log entries. *)
   }
 
@@ -463,13 +461,13 @@ module Log_entry : sig
         (** Output only. The Error Reporting (https://cloud.google.com/error-reporting) error groups associated with this LogEntry. Error Reporting sets the values for this field during error group creation.This field is populated only when log entries are stored in Cloud Logging storage (Logs Explorer and Observability Analytics). It is not available for use in log sink filters, log-based metrics, or log-based alerts, and it is excluded from log exports (Cloud Storage, BigQuery, and Pub/Sub).For more information, see View error details( https://cloud.google.com/error-reporting/docs/viewing-errors#view_error_details) *)
     http_request : Http_request.t option;
         (** Optional. Information about the HTTP request associated with this log entry, if applicable. *)
-    insert_id : string option;
+    insert_id : string;
         (** Optional. A unique identifier for the log entry. If you provide a value, then Logging considers other log entries in the same project, with the same timestamp, and with the same insert_id to be duplicates which are removed in a single query result. However, there are no guarantees of de-duplication in the export of logs.If the insert_id is omitted when writing a log entry, the Logging API assigns its own unique identifier in this field.In queries, the insert_id is also used to order log entries that have the same log_name and timestamp values. *)
     json_payload : Jsont.json Gcloud_runtime.String_map.t option;
         (** The log entry payload, represented as a structure that is expressed as a JSON object. *)
-    labels : string Gcloud_runtime.String_map.t option;
+    labels : string Gcloud_runtime.String_map.t;
         (** Optional. A map of key, value pairs that provides additional information about the log entry. The labels can be user-defined or system-defined.User-defined labels are arbitrary key, value pairs that you can use to classify logs.System-defined labels are defined by cloud services for platform logs. They have two components - a service namespace component and the attribute name. For example: compute.googleapis.com/resource_name.Cloud Logging truncates label keys that exceed 512 B and label values that exceed 64 KB upon their associated log entry being written. The truncation is indicated by an ellipsis at the end of the character string. *)
-    log_name : string option;
+    log_name : string;
         [@ocaml.doc
           "Required. The resource name of the log to which this log entry \
            belongs: \"projects/\\[PROJECT_ID\\]/logs/\\[LOG_ID\\]\" \
@@ -509,11 +507,11 @@ module Log_entry : sig
         (** Output only. The time the log entry was received by Logging. *)
     resource : Monitored_resource.t option;
         (** Required. The monitored resource that produced this log entry.Example: a log entry that reports a database error would be associated with the monitored resource designating the particular database that reported the error. *)
-    severity : Log_entry_severity.t option;
+    severity : Log_entry_severity.t;
         (** Optional. The severity of the log entry. The default value is LogSeverity.DEFAULT. *)
     source_location : Log_entry_source_location.t option;
         (** Optional. Source code location information associated with the log entry, if any. *)
-    span_id : string option;
+    span_id : string;
         (** Optional. The ID of the Cloud Trace (https://docs.cloud.google.com/trace/docs) span associated with the current operation in which the log is being written.A Span (https://docs.cloud.google.com/trace/docs/reference/v2/rest/v2/projects.traces/batchWrite#Span) represents a single operation within a trace. Whereas a trace may involve multiple different microservices running on multiple different machines, a span generally corresponds to a single logical operation being performed in a single instance of a microservice on one specific machine. Spans are the nodes within the tree that is a trace.Applications that are instrumented for tracing (https://docs.cloud.google.com/trace/docs/setup) will generally assign a new, unique span ID on each incoming request. It is also common to create and record additional spans corresponding to internal processing elements as well as issuing requests to dependencies.The span ID is expected to be a 16-character, hexadecimal encoding of an 8-byte array and should not be zero. It should be unique within the trace and should, ideally, be generated in a manner that is uniformly random.Example values: 000000000000004a 7a2190356c3fc94b 0000f00300090021 d39223e101960076 *)
     split : Log_split.t option;
         (** Optional. Information indicating this LogEntry is part of a sequence of multiple log entries split from a single LogEntry. *)
@@ -521,7 +519,7 @@ module Log_entry : sig
         (** The log entry payload, represented as a Unicode string (UTF-8). *)
     timestamp : string option;
         (** Optional. The time the event described by the log entry occurred. This time is used to compute the log entry's age and to enforce the logs retention period. If this field is omitted in a new log entry, then Logging assigns it the current time. Timestamps have nanosecond accuracy, but trailing zeros in the fractional seconds might be omitted when the timestamp is displayed. *)
-    trace : string option;
+    trace : string;
         [@ocaml.doc
           "Optional. The trace ID being written to Cloud Trace \
            (https://docs.cloud.google.com/trace/docs) in association with this \
@@ -534,7 +532,7 @@ module Log_entry : sig
            \"projects/my-trace-project/traces/12345\".The trace field provides \
            the link between logs and traces. By using this field, you can \
            navigate from a log entry to a trace."]
-    trace_sampled : bool option;
+    trace_sampled : bool;
         (** Optional. The sampling decision of the span associated with the log entry at the time the log entry was created. This field corresponds to the sampled flag in the W3C trace-context specification (https://www.w3.org/TR/trace-context/#sampled-flag). A non-sampled trace value is still useful as a request correlation identifier. The default is False. *)
   }
 
@@ -575,9 +573,9 @@ end
 @canonical Gcloud_logging_v2.List_log_entries_response *)
 module List_log_entries_response : sig
   type t = {
-    entries : Log_entry.t list option;
+    entries : Log_entry.t list;
         (** A list of log entries. If entries is empty, nextPageToken may still be returned, indicating that more entries may exist. See nextPageToken for more information. *)
-    next_page_token : string option;
+    next_page_token : string;
         (** If there might be more results than those appearing in this response, then nextPageToken is included. To get the next set of results, call this method again using the value of nextPageToken as pageToken.If a value for next_page_token appears and the entries field is empty, it means that the search found no log entries so far but it did not have time to search all the possible log entries. Retry the method with this value for page_token to continue the search. Alternatively, consider speeding up the search by changing your filter to specify a single log name or resource type, or to narrow the time range of the search. *)
   }
 
@@ -615,9 +613,9 @@ end
 @canonical Gcloud_logging_v2.Suppression_info *)
 module Suppression_info : sig
   type t = {
-    reason : Suppression_info_reason.t option;
+    reason : Suppression_info_reason.t;
         (** The reason that entries were omitted from the session. *)
-    suppressed_count : int option;
+    suppressed_count : int;
         (** A lower bound on the count of entries omitted due to reason. *)
   }
 
@@ -636,9 +634,9 @@ module Tail_log_entries_request : sig
   type t = {
     buffer_window : string option;
         (** Optional. The amount of time to buffer log entries at the server before being returned to prevent out of order results due to late arriving log entries. Valid values are between 0-60000 milliseconds. Defaults to 2000 milliseconds. *)
-    filter : string option;
+    filter : string;
         (** Optional. A filter that chooses which log entries to return. For more information, see Logging query language (https://docs.cloud.google.com/logging/docs/view/logging-query-language).Only log entries that match the filter are returned. An empty filter matches all log entries in the resources listed in resource_names. Referencing a parent resource that is not listed in resource_names will cause the filter to return no results. The maximum length of a filter is 20,000 characters. *)
-    resource_names : string list option;
+    resource_names : string list;
         (** Required. Name of a parent resource from which to retrieve log entries: projects/\[PROJECT_ID\] organizations/\[ORGANIZATION_ID\] billingAccounts/\[BILLING_ACCOUNT_ID\] folders/\[FOLDER_ID\]May alternatively be one or more views: projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\] organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\] billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\] folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\] *)
   }
 
@@ -659,9 +657,9 @@ end
 @canonical Gcloud_logging_v2.Tail_log_entries_response *)
 module Tail_log_entries_response : sig
   type t = {
-    entries : Log_entry.t list option;
+    entries : Log_entry.t list;
         (** A list of log entries. Each response in the stream will order entries with increasing values of LogEntry.timestamp. Ordering is not guaranteed between separate responses. *)
-    suppression_info : Suppression_info.t list option;
+    suppression_info : Suppression_info.t list;
         (** If entries that otherwise would have been included in the session were not sent back to the client, counts of relevant entries omitted from the session with the reason that they were not included. There will be at most one of each reason per response. The counts represent the number of suppressed entries since the last streamed response. *)
   }
 
@@ -681,13 +679,13 @@ end
 @canonical Gcloud_logging_v2.Write_log_entries_request *)
 module Write_log_entries_request : sig
   type t = {
-    dry_run : bool option;
+    dry_run : bool;
         (** Optional. If true, the request should expect normal response, but the entries won't be persisted nor exported. Useful for checking whether the logging API endpoints are working properly before sending valuable data. *)
-    entries : Log_entry.t list option;
+    entries : Log_entry.t list;
         (** Required. The log entries to send to Logging. The order of log entries in this list does not matter. Values supplied in this method's log_name, resource, and labels fields are copied into those log entries in this list that do not include values for their corresponding fields. For more information, see the LogEntry type.If the timestamp or insert_id fields are missing in log entries, then this method supplies the current time or a unique identifier, respectively. The supplied values are chosen so that, among the log entries that did not supply their own values, the entries earlier in the list will sort before the entries later in the list. See the entries.list method.Log entries with timestamps that are more than the logs retention period (https://docs.cloud.google.com/logging/quotas) in the past or more than 24 hours in the future will not be available when calling entries.list. However, those log entries can still be exported with LogSinks (https://docs.cloud.google.com/logging/docs/routing/overview).To improve throughput and to avoid exceeding the quota limit (https://docs.cloud.google.com/logging/quotas) for calls to entries.write, you should try to include several log entries in this list, rather than calling this method for each individual log entry. *)
-    labels : string Gcloud_runtime.String_map.t option;
+    labels : string Gcloud_runtime.String_map.t;
         (** Optional. Default labels that are added to the labels field of all log entries in entries. If a log entry already has a label with the same key as a label in this parameter, then the log entry's label is not changed. See LogEntry. *)
-    log_name : string option;
+    log_name : string;
         [@ocaml.doc
           "Optional. A default log resource name that is assigned to all log \
            entries in entries that do not specify a value for log_name: \
@@ -702,7 +700,7 @@ module Write_log_entries_request : sig
            entries, whether the resource is specified in logName or in an \
            individual log entry.Only platform services can write logs to \
            billing accounts."]
-    partial_success : bool option;
+    partial_success : bool;
         (** Optional. Whether a batch's valid entries should be written even if some other entry failed due to a permanent error such as INVALID_ARGUMENT or PERMISSION_DENIED. If any entry failed, then the response status is the response status of one of the failed entries. The response will include error details in WriteLogEntriesPartialErrors.log_entry_errors keyed by the entries' zero-based index in the entries. Failed requests for which no entries are written will not include per-entry errors. *)
     resource : Monitored_resource.t option;
         [@ocaml.doc

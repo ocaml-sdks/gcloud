@@ -11,8 +11,8 @@ module Expr = Schemas_2.Expr
 @canonical Gcloud_iam_v1.Permission_delta *)
 module Permission_delta : sig
   type t = {
-    added_permissions : string list option;  (** Added permissions. *)
-    removed_permissions : string list option;  (** Removed permissions. *)
+    added_permissions : string list;  (** Added permissions. *)
+    removed_permissions : string list;  (** Removed permissions. *)
   }
 
   val jsont : t Jsont.t
@@ -67,13 +67,13 @@ end
 @canonical Gcloud_iam_v1.Binding_delta *)
 module Binding_delta : sig
   type t = {
-    action : Binding_delta_action.t option;
+    action : Binding_delta_action.t;
         (** The action that was performed on a Binding. Required *)
     condition : Expr.t option;
         (** The condition that is associated with this binding. *)
-    member : string option;
+    member : string;
         (** A single identity requesting access for a Google Cloud resource. Follows the same format of Binding.members. Required *)
-    role : string option;
+    role : string;
         (** Role that is assigned to [members]. For example, [roles/viewer], [roles/editor], or [roles/owner]. Required *)
   }
 
@@ -95,7 +95,7 @@ end
 @canonical Gcloud_iam_v1.Policy_delta *)
 module Policy_delta : sig
   type t = {
-    binding_deltas : Binding_delta.t list option;
+    binding_deltas : Binding_delta.t list;
         (** The delta for Bindings between two policies. *)
   }
 

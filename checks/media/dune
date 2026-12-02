@@ -1,0 +1,32 @@
+; Live media checks on Cloud Storage with application default credentials
+; (opt-in, not run by dune test), with the Lwt and Eio runners: uploads
+; (simple, multipart, resumable: interrupted and resumed, unknown length),
+; downloads (whole, ranges, interrupted and resumed, transcoded), in a
+; bucket gcloud-ocaml-check-media-* of the project GCLOUD_CHECK_PROJECT,
+; deleted at the end. See media_scenarios_live.ml.
+
+(library
+ (name media_scenarios_live)
+ (modules media_scenarios_live)
+ (libraries
+  media_storage
+  gcloud.media
+  gcloud.runtime
+  cloudflare-api.runtime
+  gcloud-api.storage.v1))
+
+(executable
+ (name live_lwt)
+ (modules live_lwt)
+ (libraries
+  media_scenarios_live
+  gcloud.runtime
+  gcloud-lwt
+  cloudflare-api-lwt-curl
+  lwt
+  lwt.unix))
+
+(executable
+ (name live_eio)
+ (modules live_eio)
+ (libraries media_scenarios_live gcloud.runtime gcloud-eio eio eio_main))

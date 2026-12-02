@@ -3,7 +3,7 @@
 
 (test
  (name test_runtime)
- (package gcloud)
+ (package gcloud-api)
  (libraries
   gcloud.runtime
   cloudflare-api.runtime

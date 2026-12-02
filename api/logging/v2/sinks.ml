@@ -52,11 +52,9 @@ let list ~parent ?filter ?page_size ?page_token () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r ->
-              match r.Schemas_6.List_sinks_response.sinks with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_6.List_sinks_response.next_page_token)
+            ~items:(fun r -> r.Schemas_6.List_sinks_response.sinks)
+            ~next:(fun r ->
+              Stdlib.Option.Some r.Schemas_6.List_sinks_response.next_page_token)
             Schemas_6.List_sinks_response.jsont))
     ()
 

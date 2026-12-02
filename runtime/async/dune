@@ -3,11 +3,12 @@
 
 (library
  (name gcloud_async)
- (public_name gcloud.async)
+ (public_name gcloud-async)
  (optional)
  (libraries
   gcloud.runtime
   gcloud.auth
+  gcloud.media
   cloudflare-api.runtime
   cloudflare-api-async
   async_kernel

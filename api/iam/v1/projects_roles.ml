@@ -57,11 +57,9 @@ let list ~parent ?page_size ?page_token ?show_deleted ?view () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r ->
-              match r.Schemas_8.List_roles_response.roles with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_8.List_roles_response.next_page_token)
+            ~items:(fun r -> r.Schemas_8.List_roles_response.roles)
+            ~next:(fun r ->
+              Stdlib.Option.Some r.Schemas_8.List_roles_response.next_page_token)
             Schemas_8.List_roles_response.jsont))
     ()
 

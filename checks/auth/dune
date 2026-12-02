@@ -8,8 +8,8 @@
  (modules auth_check)
  (libraries
   gcloud.auth
-  gcloud.auth-service-account
-  gcloud.lwt
+  gcloud-auth-service-account
+  gcloud-lwt
   cloudflare-api-lwt-curl
   lwt
   lwt.unix
@@ -27,9 +27,9 @@
   live_scenarios
   gcloud.runtime
   gcloud.auth
-  gcloud.auth-service-account
-  gcloud.lwt
-  gcloud.eio
+  gcloud-auth-service-account
+  gcloud-lwt
+  gcloud-eio
   cloudflare-api-lwt-curl
   lwt
   lwt.unix

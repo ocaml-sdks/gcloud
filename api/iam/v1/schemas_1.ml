@@ -5,20 +5,22 @@
 module Expr = Schemas_2.Expr
 
 module Auditable_service = struct
-  type t = { name : string option }
+  type t = { name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Auditable_service" (fun name -> { name })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?name () = { name }
+  let make ?(name = "") () = { name }
 end
 
 module Lint_policy_request = struct
-  type t = { condition : Expr.t option; full_resource_name : string option }
+  type t = { condition : Expr.t option; full_resource_name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Lint_policy_request"
@@ -26,12 +28,15 @@ module Lint_policy_request = struct
     |> Jsont.Object.mem "condition" (Jsont.option Expr.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "fullResourceName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "fullResourceName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.full_resource_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?condition ?full_resource_name () = { condition; full_resource_name }
+  let make ?condition ?(full_resource_name = "") () =
+    { condition; full_resource_name }
 end
 
 module Lint_result_level = struct
@@ -87,12 +92,12 @@ end
 
 module Lint_result = struct
   type t = {
-    debug_message : string option;
-    field_name : string option;
-    level : Lint_result_level.t option;
-    location_offset : int option;
-    severity : Lint_result_severity.t option;
-    validation_unit_name : string option;
+    debug_message : string;
+    field_name : string;
+    level : Lint_result_level.t;
+    location_offset : int;
+    severity : Lint_result_severity.t;
+    validation_unit_name : string;
   }
 
   let jsont =
@@ -113,28 +118,44 @@ module Lint_result = struct
           severity;
           validation_unit_name;
         })
-    |> Jsont.Object.mem "debugMessage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "debugMessage"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.debug_message)
-    |> Jsont.Object.mem "fieldName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "fieldName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.field_name)
-    |> Jsont.Object.mem "level" (Jsont.option Lint_result_level.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "level"
+         (Gcloud_runtime.lenient Lint_result_level.LEVEL_UNSPECIFIED
+            Lint_result_level.jsont)
+         ~dec_absent:Lint_result_level.LEVEL_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Lint_result_level.LEVEL_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.level)
-    |> Jsont.Object.mem "locationOffset" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "locationOffset"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.location_offset)
-    |> Jsont.Object.mem "severity" (Jsont.option Lint_result_severity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "severity"
+         (Gcloud_runtime.lenient Lint_result_severity.SEVERITY_UNSPECIFIED
+            Lint_result_severity.jsont)
+         ~dec_absent:Lint_result_severity.SEVERITY_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Lint_result_severity.SEVERITY_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.severity)
-    |> Jsont.Object.mem "validationUnitName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "validationUnitName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.validation_unit_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?debug_message ?field_name ?level ?location_offset ?severity
-      ?validation_unit_name () =
+  let make ?(debug_message = "") ?(field_name = "")
+      ?(level = Lint_result_level.LEVEL_UNSPECIFIED) ?(location_offset = 0)
+      ?(severity = Lint_result_severity.SEVERITY_UNSPECIFIED)
+      ?(validation_unit_name = "") () =
     {
       debug_message;
       field_name;
@@ -146,45 +167,49 @@ module Lint_result = struct
 end
 
 module Lint_policy_response = struct
-  type t = { lint_results : Lint_result.t list option }
+  type t = { lint_results : Lint_result.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Lint_policy_response" (fun lint_results ->
         { lint_results })
     |> Jsont.Object.mem "lintResults"
-         (Jsont.option (Jsont.list Lint_result.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Lint_result.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.lint_results)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?lint_results () = { lint_results }
+  let make ?(lint_results = []) () = { lint_results }
 end
 
 module Query_auditable_services_request = struct
-  type t = { full_resource_name : string option }
+  type t = { full_resource_name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Query_auditable_services_request"
       (fun full_resource_name -> { full_resource_name })
-    |> Jsont.Object.mem "fullResourceName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "fullResourceName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.full_resource_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?full_resource_name () = { full_resource_name }
+  let make ?(full_resource_name = "") () = { full_resource_name }
 end
 
 module Query_auditable_services_response = struct
-  type t = { services : Auditable_service.t list option }
+  type t = { services : Auditable_service.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Query_auditable_services_response" (fun services ->
         { services })
     |> Jsont.Object.mem "services"
-         (Jsont.option (Jsont.list Auditable_service.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Auditable_service.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.services)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?services () = { services }
+  let make ?(services = []) () = { services }
 end

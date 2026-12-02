@@ -3,16 +3,22 @@
    Secret Manager (a secret, two versions, bytes read back, versions
    listed), Storage (two buckets listed by pages, a label patched, folders
    renamed and deleted through long-running operations), Logging (read
-   only: entries listed by pages, the token in the body), and errors (404,
-   409, 400, 403 from a disabled API). Every resource is named
-   gcloud-ocaml-check-RUNNER-RANDOM and deleted at the end, also on
-   failure; what could not be deleted is printed. *)
+   only: entries listed by pages, the token in the body; the _Default
+   bucket), Cloud Run (a service created, listed, patched and deleted
+   through typed long-running operations), and errors (404, 409, 400, 403
+   from a disabled API). Presence (PLAN 6.6): plain members holding their
+   zero value are absent from the raw responses and decode as zero, and no
+   response, decoded and encoded back, loses a member (a zero the server
+   sent would). Every resource is named gcloud-ocaml-check-RUNNER-RANDOM
+   and deleted at the end, also on failure; what could not be deleted is
+   printed. *)
 
 module P = Gcloud_pubsub_v1
 module Sm = Gcloud_secretmanager_v1
 module S = Gcloud_storage_v1
 module Crm = Gcloud_cloudresourcemanager_v3
 module Lg = Gcloud_logging_v2
+module Run = Gcloud_run_v2
 module G = Gcloud_runtime
 
 module type RUNNER = sig
@@ -63,6 +69,9 @@ module Make (R : RUNNER) = struct
   (* Deletions to run at the end, last created first. *)
   let cleanups = ref []
   let on_cleanup what f = cleanups := (what, f) :: !cleanups
+
+  (* Deleted already. *)
+  let cleaned what = cleanups := List.filter (fun (w, _) -> w <> what) !cleanups
   let failures = ref 0
 
   let attempt f =
@@ -139,6 +148,11 @@ module Make (R : RUNNER) = struct
     if not ok then incr failures;
     pr "%s: %s" what (if ok then "ok" else "MISMATCH")
 
+  let is_zero : Jsont.json -> bool = function
+    | String ("", _) | Bool (false, _) | Array ([], _) | Object ([], _) -> true
+    | Number (x, _) -> x = 0.
+    | _ -> false
+
   (* The generated types against real responses: the response as JSON,
      decoded with the operation's codec and encoded back; what differs
      (members the schema lacks, values written otherwise) is printed. *)
@@ -150,6 +164,10 @@ module Make (R : RUNNER) = struct
             let p = path ^ "." ^ n in
             match List.find_opt (fun ((n', _), _) -> n' = n) mb with
             | Some (_, vb) -> diff p va vb acc
+            | None when is_zero va ->
+                (* Plain members are not sent at zero: a server that sends
+                   one contradicts PLAN 6.6 (or the member is unknown). *)
+                (p ^ ": ZERO SENT by the server (or not in the schema)") :: acc
             | None -> (p ^ ": not in the schema") :: acc)
           acc ma
     | Array (la, _), Array (lb, _) when List.length la = List.length lb ->
@@ -188,9 +206,66 @@ module Make (R : RUNNER) = struct
         | Ok back -> (
             match List.sort_uniq compare (diff "" raw back []) with
             | [] -> pr "shape of %s: as generated" what
-            | l -> List.iter (fun d -> pr "shape of %s: %s" what d) l));
+            | l ->
+                List.iter
+                  (fun d ->
+                    if String.ends_with ~suffix:"(or not in the schema)" d then
+                      incr failures;
+                    pr "shape of %s: %s" what d)
+                  l));
         R.return ()
     | _ -> R.return ()
+
+  (* A response, as JSON and decoded. *)
+  let fetch (op : 'a G.op) =
+    match op.response with
+    | G.Json codec -> (
+        let* raw = R.run { op with response = G.Json Jsont.json } in
+        match Jsont.Json.decode codec raw with
+        | Ok v -> R.return (raw, v)
+        | Error e -> R.fail (Failure e))
+    | _ -> R.fail (Failure "not a JSON response")
+
+  let members_of (j : Jsont.json) =
+    match j with
+    | Object (ms, _) -> List.map (fun ((n, _), _) -> n) ms
+    | _ -> []
+
+  (* Presence: plain members at zero, by JSON name and whether their
+     decoded value is the zero, are absent from the response. *)
+  let zeros what raw (l : (string * bool) list) =
+    let present = members_of raw in
+    let bad =
+      List.filter_map
+        (fun (n, zero) ->
+          if List.mem n present then Some (n ^ " present")
+          else if not zero then Some (n ^ " not decoded as zero")
+          else None)
+        l
+    in
+    check
+      (Printf.sprintf "%s: plain members at zero absent, decoded as zero (%s)"
+         what
+         (String.concat ", " (List.map fst l)))
+      (bad = []);
+    if bad <> [] then pr "  %s" (String.concat "; " bad)
+
+  let enum_s codec v =
+    match Jsont_bytesrw.encode_string codec v with Ok j -> j | Error _ -> "?"
+
+  let type_of (j : Jsont.json option) =
+    match j with
+    | Some (Object (ms, _)) -> (
+        match List.find_opt (fun ((n, _), _) -> n = "@type") ms with
+        | Some (_, String (t, _)) -> t
+        | _ -> "no @type")
+    | _ -> "absent"
+
+  let response_of op =
+    match G.Operation.raw op with
+    | Object (ms, _) ->
+        Option.map snd (List.find_opt (fun ((n, _), _) -> n = "response") ms)
+    | _ -> None
 
   let has_prefix p s =
     String.length s >= String.length p && String.sub s 0 (String.length p) = p
@@ -212,7 +287,7 @@ module Make (R : RUNNER) = struct
           on_cleanup
             ("topic " ^ topic i)
             (fun () -> R.run (P.Projects.Topics.delete ~topic:(topic i) ()));
-          check ("pubsub: created " ^ topic i) (t.name = Some (topic i));
+          check ("pubsub: created " ^ topic i) (t.name = topic i);
           R.return ())
         [ 1; 2; 3 ]
     in
@@ -225,14 +300,9 @@ module Make (R : RUNNER) = struct
     in
     on_cleanup ("subscription " ^ sub) (fun () ->
         R.run (P.Projects.Subscriptions.delete ~subscription:sub ()));
-    pr "pubsub: subscription created, ack deadline %s s, state %s"
-      (Option.fold ~none:"-" ~some:string_of_int s.ack_deadline_seconds)
-      (match s.state with
-      | Some st -> (
-          match Jsont_bytesrw.encode_string P.Subscription_state.jsont st with
-          | Ok j -> j
-          | Error _ -> "?")
-      | None -> "-");
+    pr "pubsub: subscription created, ack deadline %d s, state %s"
+      s.ack_deadline_seconds
+      (enum_s P.Subscription_state.jsont s.state);
     (* Bytes, with what base64 must carry. *)
     let data i = Printf.sprintf "message %d \000\255\n\"" i in
     let* (r : P.Publish_response.t) =
@@ -247,8 +317,7 @@ module Make (R : RUNNER) = struct
                 ())
            ())
     in
-    check "pubsub: published 3 messages"
-      (List.length (Option.value ~default:[] r.message_ids) = 3);
+    check "pubsub: published 3 messages" (List.length r.message_ids = 3);
     let rec pull acc tries =
       if List.length acc >= 3 || tries = 0 then R.return acc
       else
@@ -258,7 +327,7 @@ module Make (R : RUNNER) = struct
                ~body:(P.Pull_request.make ~max_messages:10 ())
                ())
         in
-        let msgs = Option.value ~default:[] r.received_messages in
+        let msgs = r.received_messages in
         let* () =
           if msgs = [] then R.sleep 1.
           else
@@ -267,7 +336,7 @@ module Make (R : RUNNER) = struct
                  ~body:
                    (P.Acknowledge_request.make
                       ~ack_ids:
-                        (List.filter_map
+                        (List.map
                            (fun (m : P.Received_message.t) -> m.ack_id)
                            msgs)
                       ())
@@ -275,16 +344,57 @@ module Make (R : RUNNER) = struct
         in
         pull (acc @ msgs) (tries - 1)
     in
-    let* msgs = pull [] 10 in
+    (* A required plain member at zero (ackDeadlineSeconds 0: redeliver
+       now) is left out of the request: the server must read absence as 0. *)
+    let rec first tries =
+      let* (r : P.Pull_response.t) =
+        R.run
+          (P.Projects.Subscriptions.pull ~subscription:sub
+             ~body:(P.Pull_request.make ~max_messages:10 ())
+             ())
+      in
+      if r.received_messages = [] && tries > 0 then
+        let* () = R.sleep 1. in
+        first (tries - 1)
+      else R.return r.received_messages
+    in
+    let* nacked = first 10 in
+    let body =
+      P.Modify_ack_deadline_request.make ~ack_deadline_seconds:0
+        ~ack_ids:(List.map (fun (m : P.Received_message.t) -> m.ack_id) nacked)
+        ()
+    in
+    pr "pubsub: modifyAckDeadline body (deadline 0): %s"
+      (match
+         Jsont_bytesrw.encode_string P.Modify_ack_deadline_request.jsont
+           { body with ack_ids = [ "ID" ] }
+       with
+      | Ok j -> j
+      | Error e -> e);
+    let* r =
+      attempt (fun () ->
+          R.run
+            (P.Projects.Subscriptions.modify_ack_deadline ~subscription:sub
+               ~body ()))
+    in
+    check
+      (Printf.sprintf
+         "pubsub: modifyAckDeadline 0 without the member accepted (%d messages \
+          nacked)"
+         (List.length nacked))
+      (Result.is_ok r && nacked <> []);
+    let* msgs = pull [] 15 in
     let got =
       List.sort compare
         (List.filter_map
            (fun (m : P.Received_message.t) ->
-             Option.bind m.message (fun (m : P.Pubsub_message.t) -> m.data))
+             Option.map (fun (m : P.Pubsub_message.t) -> m.data) m.message)
            msgs)
     in
-    check "pubsub: pulled and acknowledged the 3 messages, bytes intact"
-      (got = List.map data [ 1; 2; 3 ]);
+    check
+      "pubsub: pulled (the nacked ones redelivered) and acknowledged the 3 \
+       messages, bytes intact"
+      (List.sort_uniq compare got = List.map data [ 1; 2; 3 ]);
     let list size = P.Projects.Topics.list ~project:parent ~page_size:size () in
     let* pages, n =
       R.fold_pages
@@ -297,9 +407,7 @@ module Make (R : RUNNER) = struct
     let mine =
       List.filter
         (fun (t : P.Topic.t) ->
-          has_prefix
-            (parent ^ "/topics/" ^ prefix)
-            (Option.value ~default:"" t.name))
+          has_prefix (parent ^ "/topics/" ^ prefix) t.name)
         all
     in
     check "pubsub: all ~page_size:2 has the 3 topics"
@@ -307,6 +415,35 @@ module Make (R : RUNNER) = struct
     let* first = R.first_items 2 (list 1) in
     check "pubsub: the iterator's first 2 items" (List.length first = 2);
     let* () = shape "a topic" (P.Projects.Topics.get ~topic:(topic 1) ()) in
+    let* raw, (t : P.Topic.t) =
+      fetch (P.Projects.Topics.get ~topic:(topic 1) ())
+    in
+    zeros "pubsub: a new topic" raw
+      [
+        ("kmsKeyName", t.kms_key_name = "");
+        ("labels", G.String_map.is_empty t.labels);
+        ("messageTransforms", t.message_transforms = []);
+        ("satisfiesPzs", not t.satisfies_pzs);
+        ("tags", G.String_map.is_empty t.tags);
+      ];
+    pr "pubsub: a new topic's members: %s" (String.concat ", " (members_of raw));
+    let* raw, (s : P.Subscription.t) =
+      fetch (P.Projects.Subscriptions.get ~subscription:sub ())
+    in
+    zeros "pubsub: a new subscription" raw
+      [
+        ("retainAckedMessages", not s.retain_acked_messages);
+        ("enableMessageOrdering", not s.enable_message_ordering);
+        ("filter", s.filter = "");
+        ("labels", G.String_map.is_empty s.labels);
+        ("detached", not s.detached);
+        ("enableExactlyOnceDelivery", not s.enable_exactly_once_delivery);
+        ("messageTransforms", s.message_transforms = []);
+      ];
+    check "pubsub: plain members set are read (ackDeadlineSeconds 10, topic)"
+      (s.ack_deadline_seconds = 10 && s.topic = topic 1);
+    pr "pubsub: a new subscription's members: %s"
+      (String.concat ", " (members_of raw));
     let* () =
       shape "a subscription" (P.Projects.Subscriptions.get ~subscription:sub ())
     in
@@ -363,7 +500,7 @@ module Make (R : RUNNER) = struct
                       ())
                  ())
           in
-          pr "secretmanager: added %s" (Option.value ~default:"?" v.name);
+          pr "secretmanager: added %s" v.name;
           R.return ())
         payloads
     in
@@ -380,9 +517,9 @@ module Make (R : RUNNER) = struct
           check
             (Printf.sprintf
                "secretmanager: version %d read back (%d bytes, crc32c %s)" i
-               (String.length (Option.value ~default:"" p.data))
+               (String.length p.data)
                (Option.fold ~none:"absent" ~some:Int64.to_string p.data_crc32c))
-            (p.data = Some (List.nth payloads (i - 1)));
+            (p.data = List.nth payloads (i - 1));
           R.return ())
         [ 1; 2 ]
     in
@@ -393,20 +530,35 @@ module Make (R : RUNNER) = struct
       (String.concat ", "
          (List.map
             (fun (v : Sm.Secret_version.t) ->
-              Printf.sprintf "%s %s"
-                (Option.value ~default:"?" v.name |> Filename.basename)
-                (match v.state with
-                | Some st -> (
-                    match
-                      Jsont_bytesrw.encode_string Sm.Secret_version_state.jsont
-                        st
-                    with
-                    | Ok j -> j
-                    | Error _ -> "?")
-                | None -> "-"))
+              Printf.sprintf "%s %s" (Filename.basename v.name)
+                (enum_s Sm.Secret_version_state.jsont v.state))
             vs));
     check "secretmanager: 2 versions" (List.length vs = 2);
     let* () = shape "a secret" (Sm.Projects.Secrets.get ~name:secret ()) in
+    let* raw, (s : Sm.Secret.t) =
+      fetch (Sm.Projects.Secrets.get ~name:secret ())
+    in
+    zeros "secretmanager: a secret" raw
+      [
+        ("annotations", G.String_map.is_empty s.annotations);
+        ("topics", s.topics = []);
+        ("versionAliases", G.String_map.is_empty s.version_aliases);
+        ("tags", G.String_map.is_empty s.tags);
+      ];
+    check "secretmanager: plain members set are read (labels, etag)"
+      (G.String_map.find_opt "check" s.labels = Some "phase3" && s.etag <> "");
+    pr "secretmanager: a secret's members: %s"
+      (String.concat ", " (members_of raw));
+    let* raw, (v : Sm.Secret_version.t) =
+      fetch (Sm.Projects.Secrets.Versions.get ~name:(secret ^ "/versions/1") ())
+    in
+    zeros "secretmanager: a secret version" raw
+      [
+        ( "clientSpecifiedPayloadChecksum",
+          not v.client_specified_payload_checksum );
+      ];
+    pr "secretmanager: a secret version's members: %s"
+      (String.concat ", " (members_of raw));
     let* () =
       shape "a secret version"
         (Sm.Projects.Secrets.Versions.get ~name:(secret ^ "/versions/1") ())
@@ -579,11 +731,293 @@ module Make (R : RUNNER) = struct
     let* l = R.first_items 5 list in
     pr "logging: entries.list ~page_size:2, the iterator's first 5 items: %d"
       (List.length l);
-    shape "a page of log entries" list
+    let* () = shape "a page of log entries" list in
+    (* Presence, entry by entry: a plain member absent decodes as zero.
+       Pages can be empty: the first with entries, of at most 5. *)
+    let rec nonempty op n =
+      let* ((_, (page : _ G.Page.t)) as r) = fetch op in
+      match G.Page.next op page with
+      | Some op when page.items = [] && n > 1 -> nonempty op (n - 1)
+      | _ -> R.return r
+    in
+    let* raw, (page : _ G.Page.t) = nonempty list 5 in
+    let raws =
+      match raw with
+      | Object (ms, _) -> (
+          match List.find_opt (fun ((n, _), _) -> n = "entries") ms with
+          | Some (_, Array (l, _)) -> l
+          | _ -> [])
+      | _ -> []
+    in
+    let ok, absent =
+      List.fold_left2
+        (fun (ok, absent) r (e : Lg.Log_entry.t) ->
+          let present = members_of r in
+          let zero n z =
+            if List.mem n present then (true, []) else (z, [ n ])
+          in
+          let l =
+            [
+              zero "trace" (e.trace = "");
+              zero "spanId" (e.span_id = "");
+              zero "traceSampled" (not e.trace_sampled);
+              zero "labels" (G.String_map.is_empty e.labels);
+              zero "severity" (e.severity = Lg.Log_entry_severity.DEFAULT);
+            ]
+          in
+          (ok && List.for_all fst l, absent @ List.concat_map snd l))
+        (true, [])
+        (if List.length raws = List.length page.items then raws else [])
+        (if List.length raws = List.length page.items then page.items else [])
+    in
+    check
+      (Printf.sprintf
+         "logging: %d entries, plain members absent decode as zero (%s)"
+         (List.length raws)
+         (String.concat ", "
+            (List.map
+               (fun n ->
+                 Printf.sprintf "%s %d" n
+                   (List.length (List.filter (( = ) n) absent)))
+               [ "trace"; "spanId"; "traceSampled"; "labels"; "severity" ])))
+      (ok && List.length raws = List.length page.items);
+    let bucket =
+      Printf.sprintf "projects/%s/locations/global/buckets/_Default" project
+    in
+    let* () =
+      shape "the _Default log bucket"
+        (Lg.Projects.Locations.Buckets.get ~name:bucket ())
+    in
+    let* raw, (b : Lg.Log_bucket.t) =
+      fetch (Lg.Projects.Locations.Buckets.get ~name:bucket ())
+    in
+    zeros "logging: the _Default bucket" raw
+      [
+        ("locked", not b.locked);
+        ("restrictedFields", b.restricted_fields = []);
+        ("indexConfigs", b.index_configs = []);
+      ];
+    pr "logging: the _Default bucket's members: %s (retention %d days)"
+      (String.concat ", " (members_of raw))
+      b.retention_days;
+    R.return ()
+
+  (* Cloud Run: a service from Google's sample image, at most one instance,
+     no IAM change; its URL is never called. Its operations are typed by
+     gen/annotations (run.v2.json): Service. *)
+  let region = "europe-west1"
+
+  let run () =
+    let parent = Printf.sprintf "projects/%s/locations/%s" project region in
+    let name = parent ^ "/services/" ^ prefix in
+    let module Sv = Run.Projects.Locations.Services in
+    let show_op what op =
+      pr "run: %s: operation done %b, response %s, metadata %s" what
+        (G.Operation.is_done op)
+        (type_of (response_of op))
+        (type_of (G.Operation.metadata op))
+    in
+    let* op =
+      R.run
+        (Sv.create ~parent ~service_id:prefix
+           ~body:
+             (Run.Service.make ~description:"gcloud-ocaml check"
+                ~template:
+                  (Run.Revision_template.make
+                     ~containers:
+                       [
+                         Run.Container.make
+                           ~image:"us-docker.pkg.dev/cloudrun/container/hello"
+                           ();
+                       ]
+                     ~scaling:
+                       (Run.Revision_scaling.make ~max_instance_count:1 ())
+                     ())
+                ())
+           ())
+    in
+    let what = "run service " ^ name in
+    on_cleanup what (fun () ->
+        let* op = R.run (Sv.delete ~name ()) in
+        let* (_ : Run.Service.t) = R.wait op in
+        R.return ());
+    show_op "create started" op;
+    let* (s : Run.Service.t) = R.wait op in
+    let* op = R.run (G.Operation.get op) in
+    show_op "create waited" op;
+    check
+      (Printf.sprintf "run: created, typed result %s (generation %Ld, %s)"
+         (Filename.basename s.name) s.generation
+         (match s.terminal_condition with
+         | Some c -> enum_s Run.Condition_state.jsont c.state
+         | None -> "no terminal condition"))
+      (s.name = name
+      && type_of (response_of op)
+         = "type.googleapis.com/google.cloud.run.v2.Service");
+    let* () = shape "a Run service" (Sv.get ~name ()) in
+    let* raw, (s : Run.Service.t) = fetch (Sv.get ~name ()) in
+    zeros "run: a new service" raw
+      [
+        ("labels", G.String_map.is_empty s.labels);
+        ("annotations", G.String_map.is_empty s.annotations);
+        ("client", s.client = "");
+        ("clientVersion", s.client_version = "");
+        ("customAudiences", s.custom_audiences = []);
+        ("defaultUriDisabled", not s.default_uri_disabled);
+        ("iapEnabled", not s.iap_enabled);
+        ("invokerIamDisabled", not s.invoker_iam_disabled);
+        ("reconciling", not s.reconciling);
+        ("satisfiesPzs", not s.satisfies_pzs);
+      ];
+    pr "run: a new service's members: %s" (String.concat ", " (members_of raw));
+    let t = Option.get s.template in
+    check
+      (Printf.sprintf
+         "run: plain members set are read (description, max instances %d, \
+          ingress %s, launch stage %s)"
+         (match t.scaling with Some sc -> sc.max_instance_count | None -> -1)
+         (enum_s Run.Service_ingress.jsont s.ingress)
+         (enum_s Run.Service_launch_stage.jsont s.launch_stage))
+      (s.description = "gcloud-ocaml check"
+      && (match t.scaling with
+        | Some sc -> sc.max_instance_count = 1
+        | None -> false)
+      && s.uri <> "");
+    let* pages, mine =
+      R.fold_pages
+        (fun (pages, mine) (p : _ G.Page.t) ->
+          R.return
+            ( pages + 1,
+              mine
+              + List.length
+                  (List.filter
+                     (fun (x : Run.Service.t) -> x.name = name)
+                     p.items) ))
+        (0, 0)
+        (Sv.list ~parent ~page_size:1 ())
+    in
+    check
+      (Printf.sprintf "run: services.list ~page_size:1: %d pages, ours listed"
+         pages)
+      (mine = 1);
+    (* Without updateMask: the service as read, one member changed. *)
+    let* op =
+      R.run (Sv.patch ~name ~body:{ s with description = "patched" } ())
+    in
+    let* (s : Run.Service.t) = R.wait op in
+    check "run: patched without updateMask (the whole service sent back)"
+      (s.description = "patched" && s.template <> None);
+    (* Without updateMask, a plain member set to its zero: not sent. *)
+    let* r =
+      attempt (fun () ->
+          let* op =
+            R.run (Sv.patch ~name ~body:{ s with description = "" } ())
+          in
+          R.wait op)
+    in
+    pr "run: patch without updateMask, description \"\" (not sent): %s"
+      (match r with
+      | Ok (s : Run.Service.t) ->
+          if s.description = "" then "cleared" else "kept: " ^ s.description
+      | Error e -> Format.asprintf "%a" G.pp_error e);
+    let* (s : Run.Service.t) = R.run (Sv.get ~name ()) in
+    let* op =
+      R.run (Sv.patch ~name ~body:{ s with description = "patched again" } ())
+    in
+    let* (_ : Run.Service.t) = R.wait op in
+    (* With updateMask: a plain member set to its zero, which is not sent. *)
+    let body = Run.Service.make () in
+    pr "run: patch body with description = \"\": %s"
+      (match Jsont_bytesrw.encode_string Run.Service.jsont body with
+      | Ok j -> j
+      | Error e -> e);
+    let* r =
+      attempt (fun () ->
+          let* op =
+            R.run (Sv.patch ~name ~update_mask:"description" ~body ())
+          in
+          R.wait op)
+    in
+    (match r with
+    | Ok _ -> ()
+    | Error e ->
+        incr failures;
+        Format.printf "run: patch with updateMask=description FAILED: %a@."
+          G.pp_error e);
+    let* raw, (s : Run.Service.t) = fetch (Sv.get ~name ()) in
+    check "run: description cleared with updateMask, absent, read as \"\""
+      (s.description = "" && not (List.mem "description" (members_of raw)));
+    check "run: the rest is unchanged (template, max instances)"
+      (match s.template with
+      | Some { scaling = Some sc; _ } -> sc.max_instance_count = 1
+      | _ -> false);
+    let* op = R.run (Sv.delete ~name ()) in
+    show_op "delete started" op;
+    let* (d : Run.Service.t) = R.wait op in
+    cleaned what;
+    check
+      (Printf.sprintf "run: deleted, typed result %s" (Filename.basename d.name))
+      (d.name = name);
+    let* left = R.all (Sv.list ~parent ()) in
+    let left =
+      List.filter
+        (fun (x : Run.Service.t) ->
+          has_prefix (parent ^ "/services/gcloud-ocaml-check-") x.name)
+        left
+    in
+    check
+      (Printf.sprintf "run: no gcloud-ocaml-check- service left in %s (%d)"
+         region (List.length left))
+      (left = []);
+    R.return ()
 
   let disabled_api () =
     expect_error "cloudresourcemanager (disabled): 403" (fun () ->
         R.run (Crm.Projects.get ~name:("projects/" ^ project) ()))
+
+  (* After the cleanup: what is named gcloud-ocaml-check-*, this run's
+     (a failure) and others' (printed: another run, the media checks). *)
+  let leftovers () =
+    let parent = "projects/" ^ project in
+    let ours n = has_prefix prefix (Filename.basename n) in
+    let any n = has_prefix "gcloud-ocaml-check-" (Filename.basename n) in
+    let count l =
+      (List.length (List.filter ours l), List.length (List.filter any l))
+    in
+    let* topics = R.all (P.Projects.Topics.list ~project:parent ()) in
+    let* subs = R.all (P.Projects.Subscriptions.list ~project:parent ()) in
+    let* secrets = R.all (Sm.Projects.Secrets.list ~parent ()) in
+    let* buckets =
+      R.all (S.Buckets.list ~project ~prefix:"gcloud-ocaml-check-" ())
+    in
+    let* services =
+      R.all
+        (Run.Projects.Locations.Services.list
+           ~parent:(Printf.sprintf "%s/locations/%s" parent region)
+           ())
+    in
+    let n =
+      [
+        ("topics", count (List.map (fun (t : P.Topic.t) -> t.name) topics));
+        ( "subscriptions",
+          count (List.map (fun (t : P.Subscription.t) -> t.name) subs) );
+        ("secrets", count (List.map (fun (t : Sm.Secret.t) -> t.name) secrets));
+        ( "buckets",
+          count
+            (List.map
+               (fun (b : S.Bucket.t) -> Option.value ~default:"" b.name)
+               buckets) );
+        ( "run services",
+          count (List.map (fun (t : Run.Service.t) -> t.name) services) );
+      ]
+    in
+    check
+      (Printf.sprintf "leftovers named %s-* (gcloud-ocaml-check-* in all): %s"
+         prefix
+         (String.concat ", "
+            (List.map (fun (k, (o, a)) -> Printf.sprintf "%s %d (%d)" k o a) n)))
+      (List.for_all (fun (_, (o, _)) -> o = 0) n);
+    R.return ()
 
   (* Each part, with the cleanup at the end whatever happens. *)
   let main () =
@@ -604,6 +1038,7 @@ module Make (R : RUNNER) = struct
           let* () = part "secretmanager" secretmanager in
           let* () = part "storage" storage in
           let* () = part "logging" logging in
+          let* () = part "run" run in
           part "disabled API" disabled_api)
         (fun e ->
           incr failures;
@@ -611,6 +1046,7 @@ module Make (R : RUNNER) = struct
           R.return ())
     in
     let* () = cleanup () in
+    let* () = part "leftovers" leftovers in
     pr "== %s: %d failures" R.name !failures;
     R.return !failures
 end

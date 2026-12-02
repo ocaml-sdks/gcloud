@@ -3,17 +3,19 @@
 [@@@warning "-30"]
 
 module Get_policy_options = struct
-  type t = { requested_policy_version : int option }
+  type t = { requested_policy_version : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_policy_options" (fun requested_policy_version ->
         { requested_policy_version })
-    |> Jsont.Object.mem "requestedPolicyVersion" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "requestedPolicyVersion"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.requested_policy_version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?requested_policy_version () = { requested_policy_version }
+  let make ?(requested_policy_version = 0) () = { requested_policy_version }
 end
 
 module Get_iam_policy_request = struct

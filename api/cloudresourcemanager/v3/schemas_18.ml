@@ -27,10 +27,10 @@ module Organization = struct
     create_time : string option;
     delete_time : string option;
     directory_customer_id : string option;
-    display_name : string option;
-    etag : string option;
-    name : string option;
-    state : Organization_state.t option;
+    display_name : string;
+    etag : string;
+    name : string;
+    state : Organization_state.t;
     update_time : string option;
   }
 
@@ -65,25 +65,35 @@ module Organization = struct
     |> Jsont.Object.mem "directoryCustomerId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.directory_customer_id)
-    |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "displayName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "etag"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "state" (Jsont.option Organization_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "state"
+         (Gcloud_runtime.lenient Organization_state.STATE_UNSPECIFIED
+            Organization_state.jsont)
+         ~dec_absent:Organization_state.STATE_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Organization_state.STATE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?create_time ?delete_time ?directory_customer_id ?display_name ?etag
-      ?name ?state ?update_time () =
+  let make ?create_time ?delete_time ?directory_customer_id ?(display_name = "")
+      ?(etag = "") ?(name = "") ?(state = Organization_state.STATE_UNSPECIFIED)
+      ?update_time () =
     {
       create_time;
       delete_time;
@@ -97,23 +107,23 @@ module Organization = struct
 end
 
 module Search_organizations_response = struct
-  type t = {
-    next_page_token : string option;
-    organizations : Organization.t list option;
-  }
+  type t = { next_page_token : string; organizations : Organization.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Search_organizations_response"
       (fun next_page_token organizations -> { next_page_token; organizations })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "organizations"
-         (Jsont.option (Jsont.list Organization.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Organization.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.organizations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?organizations () =
+  let make ?(next_page_token = "") ?(organizations = []) () =
     { next_page_token; organizations }
 end

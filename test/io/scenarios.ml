@@ -163,8 +163,7 @@ module Make (R : RUNNER) = struct
         F.json (topics_page (List.assoc_opt "pageToken" (query_of r.target))));
     let list = P.Projects.Topics.list ~project:"projects/p" ~page_size:2 () in
     let topic_names =
-      List.map (fun (t : P.Topic.t) ->
-          Filename.basename (Option.value ~default:"?" t.name))
+      List.map (fun (t : P.Topic.t) -> Filename.basename t.name)
     in
     let* () =
       show "all" (fun l -> names (topic_names l)) (fun () -> R.all client list)
@@ -215,12 +214,7 @@ module Make (R : RUNNER) = struct
     in
     let* () =
       show "all"
-        (fun l ->
-          names
-            (List.map
-               (fun (e : L.Log_entry.t) ->
-                 Option.value ~default:"?" e.insert_id)
-               l))
+        (fun l -> names (List.map (fun (e : L.Log_entry.t) -> e.insert_id) l))
         (fun () -> R.all client list)
     in
     show_requests server;
@@ -361,10 +355,7 @@ module Make (R : RUNNER) = struct
     let delete = Run.Projects.Locations.Services.delete ~name:service_name () in
     let* () =
       show "wait"
-        (fun (s : Run.Service.t) ->
-          Printf.sprintf "%s (uid %s)"
-            (Option.value ~default:"?" s.name)
-            (Option.value ~default:"?" s.uid))
+        (fun (s : Run.Service.t) -> Printf.sprintf "%s (uid %s)" s.name s.uid)
         (fun () ->
           let* op = R.run client delete in
           pr "  started: %s, done %b" (G.Operation.name op)
@@ -465,9 +456,7 @@ module Make (R : RUNNER) = struct
     let* () =
       show "with_result"
         (fun (b : L.Log_bucket.t) ->
-          Printf.sprintf "%s, %s days"
-            (Option.value ~default:"?" b.name)
-            (Option.fold ~none:"?" ~some:string_of_int b.retention_days))
+          Printf.sprintf "%s, %d days" b.name b.retention_days)
         (fun () ->
           let* op = R.run client create in
           R.wait client

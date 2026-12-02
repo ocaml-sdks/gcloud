@@ -74,11 +74,11 @@ end
 @canonical Gcloud_run_v2.Task_template *)
 module Task_template : sig
   type t = {
-    containers : Container.t list option;
+    containers : Container.t list;
         (** Holds the single container that defines the unit of execution for this task. *)
-    encryption_key : string option;
+    encryption_key : string;
         (** A reference to a customer managed encryption key (CMEK) to use to encrypt this container image. For more information, go to https://cloud.google.com/run/docs/securing/using-cmek *)
-    execution_environment : Task_template_execution_environment.t option;
+    execution_environment : Task_template_execution_environment.t;
         (** Optional. The execution environment being used to host this Task. *)
     gpu_zonal_redundancy_disabled : bool option;
         (** Optional. True if GPU zonal redundancy is disabled on this task template. *)
@@ -88,11 +88,11 @@ module Task_template : sig
         (** Optional. The node selector for the task template. *)
     sandboxes : Sandbox_configuration.t option;
         (** Optional. Configuration for sandboxes. *)
-    service_account : string option;
+    service_account : string;
         (** Optional. Email address of the IAM service account associated with the Task of a Job. The service account represents the identity of the running task, and determines what permissions the task has. If not provided, the task will use the project's default service account. *)
     timeout : string option;
         (** Optional. Max allowed time duration the Task may be active before the system will actively try to mark it failed and kill associated containers. This applies per attempt of a task, meaning each retry can run for the full timeout. Defaults to 600 seconds. *)
-    volumes : Volume.t list option;
+    volumes : Volume.t list;
         (** Optional. A list of Volumes to make available to containers. *)
     vpc_access : Vpc_access.t option;
         (** Optional. VPC Access configuration to use for this Task. For more information, visit https://cloud.google.com/run/docs/configuring/connecting-vpc. *)
@@ -126,61 +126,60 @@ end
 @canonical Gcloud_run_v2.Execution *)
 module Execution : sig
   type t = {
-    annotations : string Gcloud_runtime.String_map.t option;
+    annotations : string Gcloud_runtime.String_map.t;
         (** Output only. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects. *)
-    cancelled_count : int option;
+    cancelled_count : int;
         (** Output only. The number of tasks which reached phase Cancelled. *)
-    client : string option;
+    client : string;
         (** Output only. Arbitrary identifier for the API client. *)
-    client_version : string option;
+    client_version : string;
         (** Output only. Arbitrary version identifier for the API client. *)
     completion_time : string option;
         (** Output only. Represents time when the execution was completed. It is not guaranteed to be set in happens-before order across separate operations. *)
-    conditions : Condition.t list option;
+    conditions : Condition.t list;
         (** Output only. The Condition of this Execution, containing its readiness status, and detailed error information in case it did not reach the desired state. *)
     create_time : string option;
         (** Output only. Represents time when the execution was acknowledged by the execution controller. It is not guaranteed to be set in happens-before order across separate operations. *)
-    creator : string option;
+    creator : string;
         (** Output only. Email address of the authenticated creator. *)
     delete_time : string option;
         (** Output only. For a deleted resource, the deletion time. It is only populated as a response to a Delete request. *)
-    etag : string option;
+    etag : string;
         (** Output only. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. *)
     expire_time : string option;
         (** Output only. For a deleted resource, the time after which it will be permamently deleted. It is only populated as a response to a Delete request. *)
-    failed_count : int option;
+    failed_count : int;
         (** Output only. The number of tasks which reached phase Failed. *)
-    generation : int64 option;
+    generation : int64;
         (** Output only. A number that monotonically increases every time the user modifies the desired state. *)
-    job : string option;  (** Output only. The name of the parent Job. *)
-    labels : string Gcloud_runtime.String_map.t option;
+    job : string;  (** Output only. The name of the parent Job. *)
+    labels : string Gcloud_runtime.String_map.t;
         (** Output only. Unstructured key value map that can be used to organize and categorize objects. User-provided labels are shared with Google's billing system, so they can be used to filter, or break down billing charges by team, component, environment, state, etc. For more information, visit https://cloud.google.com/resource-manager/docs/creating-managing-labels or https://cloud.google.com/run/docs/configuring/labels *)
-    launch_stage : Execution_launch_stage.t option;
+    launch_stage : Execution_launch_stage.t;
         (** The least stable launch stage needed to create this resource, as defined by {{:https://cloud.google.com/terms/launch-stages} Google Cloud Platform Launch Stages}. Cloud Run supports [ALPHA], [BETA], and [GA]. Note that this value might not be what was used as input. For example, if ALPHA was provided as input in the parent resource, but only BETA and GA-level features are used, this field will be BETA. *)
-    log_uri : string option;
+    log_uri : string;
         (** Output only. URI where logs for this execution can be found in Cloud Console. *)
-    name : string option;
-        (** Output only. The unique name of this Execution. *)
-    observed_generation : int64 option;
+    name : string;  (** Output only. The unique name of this Execution. *)
+    observed_generation : int64;
         (** Output only. The generation of this Execution. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
-    parallelism : int option;
+    parallelism : int;
         (** Output only. Specifies the maximum desired number of tasks the execution should run at any given time. Must be <= task_count. The actual number of tasks running in steady state will be less than this number when ((.spec.task_count - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. *)
-    reconciling : bool option;
+    reconciling : bool;
         (** Output only. Indicates whether the resource's reconciliation is still in progress. See comments in [Job.reconciling] for additional information on reconciliation process in Cloud Run. *)
-    retried_count : int option;
+    retried_count : int;
         (** Output only. The number of tasks which have retried at least once. *)
-    running_count : int option;
+    running_count : int;
         (** Output only. The number of actively running tasks. *)
-    satisfies_pzs : bool option;  (** Output only. Reserved for future use. *)
+    satisfies_pzs : bool;  (** Output only. Reserved for future use. *)
     start_time : string option;
         (** Output only. Represents time when the execution started to run. It is not guaranteed to be set in happens-before order across separate operations. *)
-    succeeded_count : int option;
+    succeeded_count : int;
         (** Output only. The number of tasks which reached phase Succeeded. *)
-    task_count : int option;
+    task_count : int;
         (** Output only. Specifies the desired number of tasks the execution should run. Setting to 1 means that parallelism is limited to 1 and the success of that task signals the success of the execution. *)
     template : Task_template.t option;
         (** Output only. The template used to create tasks for this execution. *)
-    uid : string option;
+    uid : string;
         (** Output only. Server assigned unique identifier for the Execution. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. *)
     update_time : string option;  (** Output only. The last-modified time. *)
   }

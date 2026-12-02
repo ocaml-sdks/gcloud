@@ -4,30 +4,39 @@
 
 module Cmek_settings = struct
   type t = {
-    kms_key_name : string option;
-    kms_key_version_name : string option;
-    name : string option;
-    service_account_id : string option;
+    kms_key_name : string;
+    kms_key_version_name : string;
+    name : string;
+    service_account_id : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Cmek_settings"
       (fun kms_key_name kms_key_version_name name service_account_id ->
         { kms_key_name; kms_key_version_name; name; service_account_id })
-    |> Jsont.Object.mem "kmsKeyName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "kmsKeyName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.kms_key_name)
-    |> Jsont.Object.mem "kmsKeyVersionName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "kmsKeyVersionName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.kms_key_version_name)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "serviceAccountId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "serviceAccountId"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.service_account_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?kms_key_name ?kms_key_version_name ?name ?service_account_id () =
+  let make ?(kms_key_name = "") ?(kms_key_version_name = "") ?(name = "")
+      ?(service_account_id = "") () =
     { kms_key_name; kms_key_version_name; name; service_account_id }
 end

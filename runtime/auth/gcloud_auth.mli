@@ -10,7 +10,7 @@
 
     What is pure (credential files, where ADC looks, JWTs, dates) is here,
     outside the functor. RS256 signing is not: service-account keys need
-    [gcloud.auth-service-account] ({!Jwt.signer}). *)
+    [gcloud-auth-service-account] ({!Jwt.signer}). *)
 
 (** {1 Tokens and errors} *)
 

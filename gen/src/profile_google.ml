@@ -181,6 +181,9 @@ let google =
         | _ -> None);
     reserved_paths = true;
     formats;
+    (* int32 and integers without format: Discovery documents give int64
+       and uint64 as strings (formats). *)
+    integer = `Int;
   }
 
 (* For one API: its name in the headers of generated files, and its

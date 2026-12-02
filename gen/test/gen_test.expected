@@ -272,7 +272,7 @@ size: 9007199254740993, state: ARCHIVED, parent's size (a number): 42
 {"name":"projects/p/items/i","size":"9007199254740993","count":3,"ratio":0.5,"createTime":"2026-12-01T00:00:00Z","labels":{"env":"prod"},"payload":{"any":[1,"x",null]},"tags":["a"],"parent":{"name":"projects/p/items/h","size":"42","state":"ACTIVE"},"children":[{"name":"c"}],"state":"ARCHIVED","owner":{"email":"e@example.com"},"tree":{"branches":[{"tree":{},"size":"1"}]}}
 widget: {"name":"w","serial":"18446744073709551615","blob":"+/8=","kind":"SQUARE","thing":{"other":{"name":"o"}},"spec":{"level":"HIGH"}}
 serial: -1 (18446744073709551615), blob: "\251\255", kind: Other OVAL
-bad uint64: decode error: Invalid uint64: "18446744073709551616" (at .serial)
+bad uint64: decode error: "18446744073709551616" is not uint64 (at .serial)
 == operations
 archive: projects/p/operations/o1, done false: running
 GET https://example.googleapis.com/v1/projects/p/operations/o1

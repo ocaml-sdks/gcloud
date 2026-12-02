@@ -1,8 +1,7 @@
 (** Run Google API operations with Async: a thin layer over
     [Openapi_async.Make (Gcloud_runtime.Api)] (libcurl), with {!Gcloud_auth}
-    over Async. Compiled,
-    not tested (the tests run Lwt and Eio). Failures raise
-    [Gcloud_runtime.Error] to the current monitor. *)
+    over Async, as [Gcloud_lwt]. Failures raise [Gcloud_runtime.Error] to
+    the current monitor; pipes carry them as their last element. *)
 
 module Io : Gcloud_auth.IO with type 'a t = 'a Async_kernel.Deferred.t
 module Auth : Gcloud_auth.S with type 'a io = 'a Async_kernel.Deferred.t
@@ -25,8 +24,10 @@ module Client : sig
     ?retry:Openapi_runtime.Retry.t ->
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
+    ?quota_project:string ->
     Gcloud_runtime.auth ->
     t
+  (** As [Gcloud_lwt.Client.make]. *)
 
   val of_credentials :
     ?base_url:string ->
@@ -37,6 +38,22 @@ module Client : sig
     Auth.credentials ->
     t
   (** As [Gcloud_lwt.Client.of_credentials]. *)
+
+  val default :
+    ?base_url:string ->
+    ?timeout:float ->
+    ?retry:Openapi_runtime.Retry.t ->
+    ?log:(Openapi_runtime.Log.event -> unit) ->
+    ?user_agent:string ->
+    ?scopes:string list ->
+    ?quota_project:string ->
+    ?signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->
+    unit ->
+    t Async_kernel.Deferred.t
+  (** As [Gcloud_lwt.Client.default]. *)
+
+  val credentials : t -> Auth.credentials option
+  (** The credentials of {!of_credentials} and {!default}. *)
 end
 
 val run :
@@ -63,9 +80,10 @@ val all :
 val items :
   Client.t ->
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
-  'i Async_kernel.Pipe.Reader.t
-(** The items, fetching pages as the pipe is read. A failure is raised to
-    the current monitor. *)
+  ('i, exn) result Async_kernel.Pipe.Reader.t
+(** The items, fetching pages as the pipe is read: [Ok] items, then, if a
+    page cannot be fetched, [Error e] ([e] as {!run} raises it) as the last
+    element. Closing the pipe stops the fetching. *)
 
 module Operation : sig
   val wait :

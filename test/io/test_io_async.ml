@@ -1,0 +1,76 @@
+(* Scenarios with Gcloud_async, and the iterator's pipe when a page
+   fails. *)
+
+open Async_kernel
+
+let retry =
+  { Openapi_runtime.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
+
+module S = Scenarios.Make (struct
+  type 'a io = 'a Deferred.t
+  type client = Gcloud_async.Client.t
+
+  let client ~base_url =
+    Gcloud_async.Client.make ~base_url ~timeout:10. ~retry
+      Gcloud_runtime.Anonymous
+
+  let return = Deferred.return
+  let bind x f = Deferred.bind x ~f
+  let catch = Gcloud_async.Io.catch
+  let run ?idempotent c op = Gcloud_async.run ?idempotent c op
+  let fold_pages = Gcloud_async.fold_pages
+  let all = Gcloud_async.all
+
+  let first_items client n op =
+    let p = Gcloud_async.items client op in
+    let rec take n acc =
+      if n = 0 then (
+        Pipe.close_read p;
+        return (List.rev acc))
+      else
+        Deferred.bind (Pipe.read p) ~f:(function
+          | `Eof -> return (List.rev acc)
+          | `Ok (Ok x) -> take (n - 1) (x :: acc)
+          | `Ok (Error e) -> raise e)
+    in
+    take n []
+
+  let wait = Gcloud_async.Operation.wait
+  let cancel = Gcloud_async.Operation.cancel
+end)
+
+(* A page failing: the reader sees the items before it, then the end. *)
+let failing_page server =
+  print_endline "== Async: the iterator, a page failing (review-auth 3)";
+  Fake_api.set_handler server (fun r ->
+      if String.ends_with ~suffix:"pageToken=A" r.target then
+        Fake_api.json ~status:403
+          {|{"error":{"code":403,"message":"no","status":"PERMISSION_DENIED"}}|}
+      else Fake_api.json {|{"topics":[{"name":"t1"}],"nextPageToken":"A"}|});
+  let client =
+    Gcloud_async.Client.make ~base_url:(Fake_api.base_url server) ~retry
+      Gcloud_runtime.Anonymous
+  in
+  let p =
+    Gcloud_async.items client
+      (Gcloud_pubsub_v1.Projects.Topics.list ~project:"projects/p" ())
+  in
+  Deferred.map
+    (Async_unix.Clock.with_timeout
+       (Core.Time_float.Span.of_sec 3.)
+       (Pipe.to_list p))
+    ~f:(function
+      | `Result l ->
+          List.iter
+            (function
+              | Ok (t : Gcloud_pubsub_v1.Topic.t) ->
+                  Printf.printf "  Ok %s\n" t.name
+              | Error e -> Printf.printf "  Error %s\n" (Printexc.to_string e))
+            l
+      | `Timeout -> print_endline "the reader still waits after 3 s")
+
+let () =
+  let server = Fake_api.start () in
+  Async_unix.Thread_safe.block_on_async_exn (fun () ->
+      Deferred.bind (S.main server) ~f:(fun () -> failing_page server));
+  Fake_api.stop server

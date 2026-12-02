@@ -34,14 +34,19 @@ module Client = struct
     | Static of Gcloud_runtime.auth
     | Provider of Auth.credentials
 
-  type t = { runner : R.Client.t; credentials : credentials }
+  type t = {
+    runner : R.Client.t;
+    credentials : credentials;
+    quota_project : string option;
+  }
 
-  let make ?base_url ?timeout ?retry ?log ?user_agent auth =
+  let make ?base_url ?timeout ?retry ?log ?user_agent ?quota_project auth =
     {
       runner =
         R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
           (Gcloud_runtime.runner_auth auth);
       credentials = Static auth;
+      quota_project;
     }
 
   let of_credentials ?base_url ?timeout ?retry ?log ?user_agent c =
@@ -50,8 +55,28 @@ module Client = struct
         R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
           (Openapi_runtime.Headers []);
       credentials = Provider c;
+      quota_project = None;
     }
+
+  let default ?base_url ?timeout ?retry ?log ?user_agent ?scopes ?quota_project
+      ?signer_of_pem () =
+    Deferred.map
+      (Auth.default (http ?log ?user_agent ()) ?scopes ?quota_project
+         ?signer_of_pem ())
+      ~f:(function
+        | Ok c -> of_credentials ?base_url ?timeout ?retry ?log ?user_agent c
+        | Error e -> raise (Gcloud_runtime.Error (Gcloud_runtime.Auth e)))
+
+  let credentials c =
+    match c.credentials with Provider p -> Some p | Static _ -> None
 end
+
+(* An operation with static credentials: the API key, the quota project. *)
+let static (client : Client.t) auth op =
+  let op = Gcloud_runtime.authorize auth op in
+  match client.quota_project with
+  | Some p -> Gcloud_runtime.with_headers [ ("x-goog-user-project", p) ] op
+  | None -> op
 
 let run ?timeout ?retry ?idempotent (client : Client.t) op =
   let send op =
@@ -64,7 +89,7 @@ let run ?timeout ?retry ?idempotent (client : Client.t) op =
   match client.credentials with
   | Static auth ->
       Deferred.map
-        (send (Gcloud_runtime.authorize auth op))
+        (send (static client auth op))
         ~f:(fun r -> finish (Result.map_error Gcloud_runtime.of_runner_error r))
   | Provider c ->
       Deferred.map
@@ -88,12 +113,23 @@ end)
 let fold_pages = H.fold_pages
 let all = H.all
 
+exception Closed
+
+(* Results, so that the reader sees a failure; no more pages once the
+   reader is closed. *)
 let items client op =
   Pipe.create_reader ~close_on_exception:false (fun w ->
-      H.fold_pages client
-        (fun () (p : _ Gcloud_runtime.Page.t) ->
-          Pipe.transfer_in w ~from:(Core.Queue.of_list p.items))
-        () op)
+      Deferred.bind
+        (Monitor.try_with ~extract_exn:true (fun () ->
+             H.fold_pages client
+               (fun () (p : _ Gcloud_runtime.Page.t) ->
+                 if Pipe.is_closed w then raise Closed;
+                 Pipe.transfer_in w
+                   ~from:(Core.Queue.of_list (List.map Result.ok p.items)))
+               () op))
+        ~f:(function
+          | Ok () | Error Closed -> return ()
+          | Error e -> Pipe.write_if_open w (Error e)))
 
 module Operation = struct
   let poll = H.poll
@@ -115,8 +151,7 @@ let runner_errors f =
 (* [send op] with the client's credentials, as [run] sends requests. *)
 let authorised (client : Client.t) send op =
   match client.credentials with
-  | Static auth ->
-      runner_errors (fun () -> send (Gcloud_runtime.authorize auth op))
+  | Static auth -> runner_errors (fun () -> send (static client auth op))
   | Provider c ->
       Deferred.map
         (Auth.authorize c (fun headers ->
@@ -164,6 +199,14 @@ module Media = struct
       in
       match client.credentials with
       | Provider _ when credentials -> authorised client send op
+      | Static _ when credentials ->
+          let op =
+            match client.quota_project with
+            | Some p ->
+                Gcloud_runtime.with_headers [ ("x-goog-user-project", p) ] op
+            | None -> op
+          in
+          runner_errors (fun () -> send op)
       | Static _ | Provider _ -> runner_errors (fun () -> send op)
 
     let with_body ?timeout (client : Client.t) op f =

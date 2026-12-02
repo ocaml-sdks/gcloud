@@ -20,6 +20,20 @@ module S = Auth_scenarios.Make (struct
               ~response:Gcloud_runtime.Text ()))
     with Gcloud_runtime.Error e -> Error e
 
+  let post c ~base body =
+    let client =
+      Gcloud_eio.Client.of_credentials ~retry:Openapi_runtime.Retry.none c
+        (Option.get !conn)
+    in
+    try
+      Ok
+        (Gcloud_eio.run client
+           (Gcloud_runtime.make ~meth:`POST ~base_url:base ~path:"/api"
+              ~body:
+                (Raw_body { content_type = "application/json"; data = body })
+              ~response:Gcloud_runtime.Text ()))
+    with Gcloud_runtime.Error e -> Error e
+
   let all l = Eio.Fiber.List.map (fun f -> f ()) l
 end)
 

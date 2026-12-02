@@ -55,7 +55,7 @@ val url_origin : url -> string
 (** [scheme://host[:port]]. *)
 
 val is_loopback : string -> bool
-(** Whether a host ({!url}[.host]) is this machine's: [localhost],
+(** Whether a host ({!type-url}[.host]) is this machine's: [localhost],
     [*.localhost], [127.x.y.z], [[::1]]. *)
 
 val plain_http_host : ?base_url:string -> 'a op -> string option

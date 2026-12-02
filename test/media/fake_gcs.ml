@@ -262,9 +262,10 @@ let json_map m =
 
 let object_json ?(wrong_crc = false) ~bucket ~name o =
   Printf.sprintf
-    {|{"kind":"storage#object","bucket":%s,"name":%s,"size":"%d","generation":"%d","contentType":%s,"crc32c":%s%s%s,"metageneration":"%d","timeCreated":%s,"updated":%s%s%s%s%s}|}
+    {|{"kind":"storage#object","bucket":%s,"name":%s,"size":"%d","generation":"%d"%s,"crc32c":%s%s%s,"metageneration":"%d","timeCreated":%s,"updated":%s%s%s%s%s}|}
     (json_string bucket) (json_string name) (String.length o.data) o.generation
-    (json_string o.content_type)
+    (if o.content_type = "" then ""
+     else ",\"contentType\":" ^ json_string o.content_type)
     (json_string (if wrong_crc then "AAAAAA==" else crc o.data))
     (match o.components with
     | None -> ",\"md5Hash\":" ^ json_string (md5 o.data)
@@ -1047,7 +1048,14 @@ let copy t req query ~rewrite ~src_bucket ~src_name ~bucket ~name =
                {|{"kind":"storage#rewriteResponse","totalBytesRewritten":"%d","objectSize":"%d","done":false,"rewriteToken":"rw:%d"}|}
                n size n)
       | Ok _ ->
-          let o' = patch_object o (json_parse req.body) in
+          (* Metadata in the body replaces all of the source's. *)
+          let o' =
+            if json_members req.body = [] then o
+            else
+              patch_object
+                { o with content_type = ""; metadata = []; fields = [] }
+                (json_parse req.body)
+          in
           let stored =
             store t ~bucket ~name ~content_type:o'.content_type
               ~metadata:o'.metadata ~fields:o'.fields ?components:o.components

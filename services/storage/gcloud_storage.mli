@@ -546,11 +546,16 @@ module type S = sig
         requests as Storage needs (across locations or storage classes,
         large objects): each answers the bytes done so far and a token for
         the next, until done. [storage_class], [kms_key_name],
-        [content_type] and [metadata] set the destination's (default: the
-        source's). [max_bytes_per_call] (a multiple of 1 MiB) bounds each
-        request. [progress] after each request that is not the last.
-        [token] continues an interrupted rewrite (with the same
-        arguments). Each request is retried only with
+        [content_type] and [metadata] (all of it) set the destination's
+        (default: the source's; the storage class otherwise is the
+        bucket's default). With [storage_class], [content_type] or
+        [metadata], the source's metadata is read first (one more request)
+        and sent with the changes, since metadata in a rewrite request
+        replaces all of the source's (checked live), and the generation
+        read is the one rewritten. [max_bytes_per_call] (a multiple of
+        1 MiB) bounds each request. [progress] after each request that is
+        not the last. [token] continues an interrupted rewrite, with the
+        same arguments. Each request is retried only with
         [if_generation_match]. *)
 
     val compose :

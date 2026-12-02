@@ -1,0 +1,170 @@
+== Rows of jobs.query responses (every type)
+schema: b BOOL,
+b_null BOOL,
+i INT64,
+i_min INT64,
+f FLOAT64,
+f_nan FLOAT64,
+f_inf FLOAT64,
+f_ninf FLOAT64,
+f_big FLOAT64,
+f_tenth FLOAT64,
+n NUMERIC,
+bn BIGNUMERIC,
+s STRING,
+byt BYTES,
+ts TIMESTAMP,
+ts_neg TIMESTAMP,
+d DATE,
+t TIME,
+dt DATETIME,
+g GEOGRAPHY,
+j JSON,
+iv INTERVAL,
+iv_neg INTERVAL,
+r_date RANGE<DATE>,
+r_ts RANGE<TIMESTAMP>,
+r_dt RANGE<DATETIME>,
+arr ARRAY<INT64>,
+arr_empty ARRAY<STRING>,
+st STRUCT<x INT64, y STRING>,
+arr_st ARRAY<STRUCT<x INT64, ys ARRAY<FLOAT64>>>,
+st_nullx STRUCT<x INT64>,
+st_null STRUCT<a INT64>,
+st_nested STRUCT<b STRUCT<c INT64>>
+  b          true
+  b_null     NULL
+  i          42
+  i_min      -9223372036854775808
+  f          1.5
+  f_nan      NaN
+  f_inf      Infinity
+  f_ninf     -Infinity
+  f_big      1.0000000000000001e+300
+  f_tenth    0.10000000000000001
+  n          123.456
+  bn         -1.23456789012345678901234567890123456789
+  s          "h\195\169llo \"q\""
+  byt        b"\000\255"
+  ts         2024-01-02T03:04:05.123456Z
+  ts_neg     1969-12-31T23:59:59.999999Z
+  d          2024-01-02
+  t          03:04:05.123456
+  dt         2024-01-02T03:04:05.123456
+  g          "POINT(1.5 2.5)"
+  j          "{\"a\":[1,2,{\"b\":null}],\"big\":12345678901234567890}"
+  iv         1-2 3 4:5:6.789
+  iv_neg     0-0 -5 0:0:0
+  r_date     [2024-01-01, UNBOUNDED)
+  r_ts       [2024-01-01T00:00:00.000000Z, 2024-02-01T00:00:00.000000Z)
+  r_dt       [UNBOUNDED, 2024-02-01T00:00:00)
+  arr        [1, 2, 3]
+  arr_empty  []
+  st         {x: 1, y: "a"}
+  arr_st     [{x: 1, ys: [1.5, 2.5]}]
+  st_nullx   {x: NULL}
+  st_null    NULL
+  st_nested  {b: {c: 1}}
+default form (seconds as floats): the same values: true
+  ISO 8601: ts   2024-01-02T03:04:05.123456Z
+  ISO 8601: tss  [1970-01-01T00:00:00.000000Z]
+dry run: jobComplete true, job reference without job id: true, bytes 0
+failed job: state DONE, errorResult invalidQuery/boom, 1 errors
+== Parsers
+  TIMESTAMP 1704164645123456         2024-01-02T03:04:05.123456Z
+  TIMESTAMP -1                       1969-12-31T23:59:59.999999Z
+  TIMESTAMP 0                        1970-01-01T00:00:00.000000Z
+  TIMESTAMP 1.704164645123456E9      2024-01-02T03:04:05.123456Z
+  TIMESTAMP -1.0E-6                  1969-12-31T23:59:59.999999Z
+  TIMESTAMP 1704164645.5             2024-01-02T03:04:05.500000Z
+  TIMESTAMP 1.5e-7                   1970-01-01T00:00:00.000000Z
+  TIMESTAMP 253402300799999999       9999-12-31T23:59:59.999999Z
+  TIMESTAMP 2.534023008E11           Error: invalid TIMESTAMP "2.534023008E11"
+  TIMESTAMP 2024-01-02T03:04:05.123456789012Z 2024-01-02T03:04:05.123456Z
+  TIMESTAMP 2024-01-02 03:04:05+02:00 2024-01-02T01:04:05.000000Z
+  TIMESTAMP abc                      Error: invalid TIMESTAMP "abc"
+  TIMESTAMP 1e                       Error: invalid TIMESTAMP "1e"
+  INT64            "-9223372036854775808"       -9223372036854775808
+  INT64            "9223372036854775808"        Error: invalid INT64 "9223372036854775808"
+  INT64            "1e3"                        Error: invalid INT64 "1e3"
+  FLOAT64          "NaN"                        NaN
+  FLOAT64          "-Infinity"                  -Infinity
+  FLOAT64          "1.0E300"                    1.0000000000000001e+300
+  FLOAT64          "x"                          Error: invalid FLOAT64 "x"
+  BOOL             "true"                       true
+  BOOL             "TRUE"                       Error: invalid BOOL "TRUE"
+  BYTES            "AP8="                       b"\000\255"
+  BYTES            "AP8"                        b"\000\255"
+  BYTES            "*"                          Error: invalid BYTES (base64) "*"
+  DATE             "2024-02-29"                 2024-02-29
+  DATE             "2023-02-29"                 Error: invalid DATE "2023-02-29"
+  TIME             "03:04:05"                   03:04:05
+  TIME             "03:04:05.1"                 03:04:05.100000
+  TIME             "23:59:59.999999999"         23:59:59.999999999
+  TIME             "24:00:00"                   Error: invalid TIME "24:00:00"
+  DATETIME         "2024-01-02T03:04:05.123456" 2024-01-02T03:04:05.123456
+  DATETIME         "2024-01-02 03:04:05"        2024-01-02T03:04:05
+  INTERVAL         "1-2 3 4:5:6.789"            1-2 3 4:5:6.789
+  INTERVAL         "0-0 -5 0:0:0"               0-0 -5 0:0:0
+  INTERVAL         "-1-6 0 -0:0:1.5"            -1-6 0 -0:0:1.5
+  INTERVAL         "-10000-0 -3660000 -87840000:0:0" -10000-0 -3660000 -87840000:0:0
+  INTERVAL         "1-2 3"                      Error: invalid INTERVAL "1-2 3"
+  RANGE<DATE>      "[2024-01-01, UNBOUNDED)"    [2024-01-01, UNBOUNDED)
+  RANGE<TIMESTAMP> "[1704067200000000, 1706745600000000)" [2024-01-01T00:00:00.000000Z, 2024-02-01T00:00:00.000000Z)
+  RANGE<DATETIME>  "[UNBOUNDED, UNBOUNDED)"     [UNBOUNDED, UNBOUNDED)
+  RANGE<DATE>      "(2024-01-01, 2024-01-02)"   Error: invalid RANGE "(2024-01-01, 2024-01-02)"
+  NUMERIC          "-1.5"                       -1.5
+  FUTURE           "x"                          "x"
+  STRUCT<a INT64>  {"f":[{"v":"1"},{"v":"2"}]}  Error: 2 values for 1 fields
+  ARRAY<INT64>     [{"v":"1"},{"v":null}]       [1, NULL]
+  ARRAY<INT64>     "1"                          Error: expected ARRAY<INT64>, got "1"
+  STRUCT<a INT64>  []                           Error: expected STRUCT<a INT64>, got []
+  interval round trip 1-2 3 4:5:6.789
+  interval round trip -1-6 0 -0:0:1.5
+  interval round trip 0-0 0 0:0:0.000000001
+== Values as insertAll's JSON
+{"null":null,"b":true,"i":"9223372036854775807","f":0.10000000000000001,"nan":"NaN","n":"1.5","by":"AP8=","ts":"2024-01-02T03:04:05.123456Z","d":"2024-01-02","t":"01:02:03.000004","dt":"2024-01-02T01:02:03","iv":"0-1 2 0:0:3","r":{"start":"2024-01-01","end":null},"a":["x"],"s":{"x":"1"}}
+== Decoders
+  i=42 f=1.5 s="h\195\169llo \"q\"" arr=[1;2;3] st=(1,a) c=1 b_null=None st_null=None r=(2024-1-1,None) ys=1.5;2.5
+  missing column  column "nope": no such column (columns: b, b_null, i, i_min, f, f_nan, f_inf, f_ninf, f_big, f_tenth, n, bn, s, byt, ts, ts_neg, d, t, dt, g, j, iv, iv_neg, r_date, r_ts, r_dt, arr, arr_empty, st, arr_st, st_nullx, st_null, st_nested)
+  wrong type      column "i": expected STRING, got INT64 42
+  null            column "b_null": expected BOOL, got NULL
+  int range       column "i_min": expected INT64 within int's range, got INT64 -9223372036854775808
+  nested          column "arr_st[0].ys[0]": expected STRING, got FLOAT64 1.5
+  struct field    column "st_nested.b.c": expected STRING, got INT64 1
+  position        column "#99": no such column (33 columns)
+  custom          column "s": expected a short string, got STRING "h\195\169llo \"q\""
+== Parameters as sent
+  {"name":"bool","parameterType":{"type":"BOOL"},"parameterValue":{"value":"false"}}
+  {"name":"int","parameterType":{"type":"INT64"},"parameterValue":{"value":"-5"}}
+  {"name":"float","parameterType":{"type":"FLOAT64"},"parameterValue":{"value":"0.10000000000000001"}}
+  {"name":"nan","parameterType":{"type":"FLOAT64"},"parameterValue":{"value":"NaN"}}
+  {"name":"inf","parameterType":{"type":"FLOAT64"},"parameterValue":{"value":"Infinity"}}
+  {"name":"numeric","parameterType":{"type":"NUMERIC"},"parameterValue":{"value":"1.25"}}
+  {"name":"bignumeric","parameterType":{"type":"BIGNUMERIC"},"parameterValue":{"value":"1e38"}}
+  {"name":"string","parameterType":{"type":"STRING"},"parameterValue":{"value":"a\"b"}}
+  {"name":"bytes","parameterType":{"type":"BYTES"},"parameterValue":{"value":"AP8="}}
+  {"name":"timestamp","parameterType":{"type":"TIMESTAMP"},"parameterValue":{"value":"2024-01-02 03:04:05.123456+00:00"}}
+  {"name":"date","parameterType":{"type":"DATE"},"parameterValue":{"value":"2024-02-29"}}
+  {"name":"time","parameterType":{"type":"TIME"},"parameterValue":{"value":"01:02:03.400000"}}
+  {"name":"datetime","parameterType":{"type":"DATETIME"},"parameterValue":{"value":"2024-01-02 01:02:03"}}
+  {"name":"geography","parameterType":{"type":"GEOGRAPHY"},"parameterValue":{"value":"POINT(1 2)"}}
+  {"name":"json","parameterType":{"type":"JSON"},"parameterValue":{"value":"{\"a\":1}"}}
+  {"name":"interval","parameterType":{"type":"INTERVAL"},"parameterValue":{"value":"-1-6 3 0:0:1.5"}}
+  {"name":"range","parameterType":{"rangeElementType":{"type":"DATE"},"type":"RANGE"},"parameterValue":{"rangeValue":{"start":{"value":"2024-01-01"}}}}
+  {"name":"array","parameterType":{"arrayType":{"type":"INT64"},"type":"ARRAY"},"parameterValue":{"arrayValues":[{"value":"1"},{"value":"2"}]}}
+  {"name":"empty","parameterType":{"arrayType":{"type":"STRING"},"type":"ARRAY"},"parameterValue":{"arrayValues":[]}}
+  {"name":"struct","parameterType":{"structTypes":[{"name":"x","type":{"type":"INT64"}},{"name":"y","type":{"arrayType":{"type":"STRING"},"type":"ARRAY"}}],"type":"STRUCT"},"parameterValue":{"structValues":{"x":{"value":"1"},"y":{"arrayValues":[{"value":"s"}]}}}}
+  {"name":"array_struct","parameterType":{"arrayType":{"structTypes":[{"name":"x","type":{"type":"INT64"}},{"name":"y","type":{"arrayType":{"type":"STRING"},"type":"ARRAY"}}],"type":"STRUCT"},"type":"ARRAY"},"parameterValue":{"arrayValues":[{"structValues":{"x":{"value":"1"},"y":{"arrayValues":[]}}}]}}
+  {"name":"null","parameterType":{"type":"INT64"},"parameterValue":{}}
+  {"name":"null_struct","parameterType":{"structTypes":[{"name":"x","type":{"type":"INT64"}},{"name":"y","type":{"arrayType":{"type":"STRING"},"type":"ARRAY"}}],"type":"STRUCT"},"parameterValue":{}}
+  positional: {"parameterType":{"type":"INT64"},"parameterValue":{"value":"3"}}
+  v mismatch: Gcloud_bigquery.Param.v: "x" is not a INT64
+  array of mixed: Gcloud_bigquery.Param.array: an element of type STRING ("x") in an ARRAY<INT64>
+  array with NULL: Gcloud_bigquery.Param.array: an element of type INT64 (NULL) in an ARRAY<INT64>
+  range of INT64: Gcloud_bigquery.Param.v: [1, UNBOUNDED) is not a RANGE<INT64>
+== Schemas
+  {"fields":[{"description":"the key","mode":"REQUIRED","name":"id","type":"INT64"},{"mode":"REPEATED","name":"tags","type":"STRING"},{"fields":[{"mode":"NULLABLE","name":"x","type":"FLOAT64"},{"mode":"REPEATED","name":"ys","type":"INT64"}],"mode":"NULLABLE","name":"point","type":"STRUCT"},{"mode":"NULLABLE","name":"during","rangeElementType":{"type":"TIMESTAMP"},"type":"RANGE"}]}
+  read back equal: true
+  Gcloud_bigquery.Schema.to_raw: an array of arrays (aa)
+  legacy names: INT64, FLOAT64, BOOL, STRUCT<>, BIGNUMERIC, NUMERIC, GEOGRAPHY, STRANGE

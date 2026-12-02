@@ -151,13 +151,21 @@ struct
         Json "{\"a\":[1,2,{\"b\":null}],\"big\":12345678901234567890}" );
       ( "iv",
         "INTERVAL '1-2 3 4:5:6.789' YEAR TO SECOND",
-        Interval { months = 14; days = 3; nanoseconds = 14_706_789_000_000L } );
+        Interval
+          {
+            months = 14;
+            days = 3;
+            seconds = 14_706L;
+            nanoseconds = 789_000_000;
+          } );
       ( "iv_neg",
         "INTERVAL -5 DAY",
-        Interval { months = 0; days = -5; nanoseconds = 0L } );
+        Interval { months = 0; days = -5; seconds = 0L; nanoseconds = 0 } );
       ( "iv_negym",
         "INTERVAL '-1-6 0 -0:0:1.5' YEAR TO SECOND",
-        Interval { months = -18; days = 0; nanoseconds = -1_500_000_000L } );
+        Interval
+          { months = -18; days = 0; seconds = -1L; nanoseconds = -500_000_000 }
+      );
       ( "r_date",
         "RANGE(DATE '2024-01-01', NULL)",
         Range { start = Date (2024, 1, 1); end_ = Null } );
@@ -320,7 +328,8 @@ struct
         ("j", Param.json "{\"a\":[1,2,{\"b\":null}]}");
         ( "iv",
           Param.interval
-            { months = -18; days = 3; nanoseconds = 1_500_000_000L } );
+            { months = -18; days = 3; seconds = 1L; nanoseconds = 500_000_000 }
+        );
         ("r", Param.range Date (Date (2024, 1, 1)) Null);
         ("r_ts", Param.range Timestamp Null (Timestamp ts));
         ("arr", Param.array Int64 [ Param.int64 1L; Param.int64 2L ]);

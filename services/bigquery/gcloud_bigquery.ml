@@ -178,7 +178,13 @@ end
 module Value = struct
   type time = { hour : int; minute : int; second : int; nanosecond : int }
   type datetime = { date : Ptime.date; time : time }
-  type interval = { months : int; days : int; nanoseconds : int64 }
+
+  type interval = {
+    months : int;
+    days : int;
+    seconds : int64;
+    nanoseconds : int;
+  }
 
   type t =
     | Null
@@ -279,7 +285,6 @@ module Value = struct
       | _ -> errorf "invalid DATETIME %S" s
 
   let datetime_to_string d = date_to_string d.date ^ "T" ^ time_to_string d.time
-  let ns_per_s = 1_000_000_000L
 
   let interval_of_string s =
     let fail () = errorf "invalid INTERVAL %S" s in
@@ -305,17 +310,15 @@ module Value = struct
             in
             match (int y, int m, int h, int mi, int sec, frac) with
             | Some y, Some m, Some h, Some mi, Some sec, Some frac ->
-                let total =
-                  Int64.(
-                    add
-                      (mul (of_int ((h * 3600) + (mi * 60) + sec)) ns_per_s)
-                      (of_int frac))
+                let seconds =
+                  Int64.(add (mul (of_int h) 3600L) (of_int ((mi * 60) + sec)))
                 in
                 Ok
                   {
                     months = sy * ((y * 12) + m);
                     days = sd * days;
-                    nanoseconds = (if st < 0 then Int64.neg total else total);
+                    seconds = (if st < 0 then Int64.neg seconds else seconds);
+                    nanoseconds = st * frac;
                   }
             | _ -> fail ())
         | _ -> fail ())
@@ -324,12 +327,11 @@ module Value = struct
   let interval_to_string i =
     let sign n = if n < 0 then "-" else "" in
     let m = abs i.months in
-    let ns = Int64.abs i.nanoseconds in
-    let secs = Int64.div ns ns_per_s and frac = Int64.rem ns ns_per_s in
+    let secs = Int64.abs i.seconds and ns = abs i.nanoseconds in
     let frac =
-      if frac = 0L then ""
+      if ns = 0 then ""
       else
-        let f = Printf.sprintf "%09Ld" frac in
+        let f = Printf.sprintf "%09d" ns in
         let n = ref 9 in
         while f.[!n - 1] = '0' do
           decr n
@@ -338,7 +340,7 @@ module Value = struct
     in
     Printf.sprintf "%s%d-%d %d %s%Ld:%Ld:%Ld%s" (sign i.months) (m / 12)
       (m mod 12) i.days
-      (if i.nanoseconds < 0L then "-" else "")
+      (if i.seconds < 0L || i.nanoseconds < 0 then "-" else "")
       (Int64.div secs 3600L)
       (Int64.rem (Int64.div secs 60L) 60L)
       (Int64.rem secs 60L) frac

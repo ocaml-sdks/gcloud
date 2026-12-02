@@ -15,6 +15,13 @@ module type RUNNER = sig
     (string, Gcloud_runtime.error) result Io.t
   (** [GET base/api] through a client with these credentials. *)
 
+  val post :
+    Auth.credentials ->
+    base:string ->
+    string ->
+    (string, Gcloud_runtime.error) result Io.t
+  (** [POST base/api] with this body. *)
+
   val all : (unit -> 'a Io.t) list -> 'a list Io.t
 end
 
@@ -344,6 +351,16 @@ module Make (R : RUNNER) = struct
     in
     show_call "no token" r;
     Printf.printf "  requests: %d\n" (count ());
+    print_endline "-- a POST refused with 401: sent again, with its body";
+    handle (api_handler ~bad:[ "Bearer user-1" ] (counter ()));
+    let* r =
+      post
+        (creds (Auth.authorized_user (http ()) user))
+        ~base:("http://" ^ fake ())
+        {|{"x":1}|}
+    in
+    show_call "post" r;
+    requests ();
     return ()
 
   (* N concurrent requests, one refresh. *)

@@ -19,6 +19,21 @@ module S = Auth_scenarios.Make (struct
       (function
         | Gcloud_runtime.Error e -> Lwt.return (Error e) | e -> Lwt.fail e)
 
+  let post c ~base body =
+    let client =
+      Gcloud_lwt.Client.of_credentials ~retry:Openapi_runtime.Retry.none c
+    in
+    Lwt.catch
+      (fun () ->
+        Lwt.map Result.ok
+          (Gcloud_lwt.run client
+             (Gcloud_runtime.make ~meth:`POST ~base_url:base ~path:"/api"
+                ~body:
+                  (Raw_body { content_type = "application/json"; data = body })
+                ~response:Gcloud_runtime.Text ())))
+      (function
+        | Gcloud_runtime.Error e -> Lwt.return (Error e) | e -> Lwt.fail e)
+
   let all l = Lwt.all (List.map (fun f -> f ()) l)
 end)
 

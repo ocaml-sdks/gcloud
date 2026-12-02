@@ -11,9 +11,10 @@ module S = Scenarios.Make (struct
     Gcloud_lwt.Client.make ~base_url ~timeout:10. ~retry
       Gcloud_runtime.Anonymous
 
-  let client_with ?allow_http ~base_url auth =
-    Gcloud_lwt.Client.make ?allow_http ~base_url ~timeout:10.
-      ~retry:Openapi_runtime.Retry.none auth
+  let client_with ?allow_http ?log ?(retries = false) ~base_url auth =
+    Gcloud_lwt.Client.make ?allow_http ?log ~base_url ~timeout:10.
+      ~retry:(if retries then retry else Openapi_runtime.Retry.none)
+      auth
 
   let return = Lwt.return
   let bind = Lwt.bind

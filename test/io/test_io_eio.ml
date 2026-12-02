@@ -20,9 +20,10 @@ let () =
 
         let client = client
 
-        let client_with ?allow_http ~base_url auth =
-          Gcloud_eio.Client.make ?allow_http ~base_url ~timeout:10.
-            ~retry:Openapi_runtime.Retry.none auth conn
+        let client_with ?allow_http ?log ?(retries = false) ~base_url auth =
+          Gcloud_eio.Client.make ?allow_http ?log ~base_url ~timeout:10.
+            ~retry:(if retries then retry else Openapi_runtime.Retry.none)
+            auth conn
 
         let return x = x
         let bind x f = f x

@@ -12,8 +12,13 @@ module type RUNNER = sig
   (** Anonymous, retrying after 10 ms. *)
 
   val client_with :
-    ?allow_http:bool -> base_url:string -> Gcloud_runtime.auth -> client
-  (** With these credentials, no retry. *)
+    ?allow_http:bool ->
+    ?log:(Openapi_runtime.Log.event -> unit) ->
+    ?retries:bool ->
+    base_url:string ->
+    Gcloud_runtime.auth ->
+    client
+  (** With these credentials, no retry (with [retries], after 10 ms). *)
 
   val return : 'a -> 'a io
   val bind : 'a io -> ('a -> 'b io) -> 'b io
@@ -356,8 +361,35 @@ module Make (R : RUNNER) = struct
         ~headers:[ ("Retry-After", "0.5") ]
         503 (retry_info "0.1s") ~at_least:0.5
     in
-    timed "429 with RetryInfo 120s (beyond max_retry_after)" 429
-      (retry_info "120s") ~at_least:0.
+    let* () =
+      timed "429 with RetryInfo 120s (beyond max_retry_after)" 429
+        (retry_info "120s") ~at_least:0.
+    in
+    (* An HTTP date 2 s ahead: at least 1 s once rounded down. *)
+    let http_date t =
+      let tm = Unix.gmtime t in
+      Printf.sprintf "%s, %02d %s %d %02d:%02d:%02d GMT"
+        [| "Sun"; "Mon"; "Tue"; "Wed"; "Thu"; "Fri"; "Sat" |].(tm.tm_wday)
+        tm.tm_mday
+        [|
+          "Jan";
+          "Feb";
+          "Mar";
+          "Apr";
+          "May";
+          "Jun";
+          "Jul";
+          "Aug";
+          "Sep";
+          "Oct";
+          "Nov";
+          "Dec";
+        |].(tm.tm_mon)
+        (tm.tm_year + 1900) tm.tm_hour tm.tm_min tm.tm_sec
+    in
+    timed "503 with Retry-After as an HTTP date (2 s ahead)"
+      ~headers:[ ("Retry-After", http_date (Unix.gettimeofday () +. 2.)) ]
+      503 unavailable ~at_least:1.
 
   (* Operations *)
 
@@ -676,8 +708,69 @@ module Make (R : RUNNER) = struct
     show_requests server;
     R.return ()
 
+  (* What logs and errors show of credentials. *)
+  let secrets server =
+    pr "== credentials in logs and errors";
+    let get = P.Projects.Topics.get ~topic:"projects/p/topics/t" () in
+    let contains ~sub s =
+      let n = String.length sub in
+      let rec go i =
+        i + n <= String.length s && (String.sub s i n = sub || go (i + 1))
+      in
+      go 0
+    in
+    let case what ?(base_url = F.base_url server) auth secret handler =
+      F.set_handler server handler;
+      let events = ref [] in
+      let client =
+        R.client_with ~retries:true ~base_url
+          ~log:(fun e ->
+            events := Format.asprintf "%a" Openapi_runtime.Log.pp e :: !events)
+          auth
+      in
+      let* r =
+        R.catch
+          (fun () -> R.bind (R.run client get) (fun _ -> R.return "ok"))
+          (function
+            | G.Error e -> R.return (Format.asprintf "%a" G.pp_error e)
+            | e -> R.return (Printexc.to_string e))
+      in
+      pr "%s: %d events, the secret in: logs %b, the error %b" what
+        (List.length !events)
+        (List.exists (contains ~sub:secret) !events)
+        (r <> "ok" && contains ~sub:secret r);
+      F.clear server;
+      R.return ()
+    in
+    let token = G.Bearer "ya29.secret-token" and key = G.Api_key "secret-key" in
+    let ok _ = F.json {|{"name":"t"}|} in
+    let unauthenticated _ =
+      F.json ~status:401
+        {|{"error":{"code":401,"message":"Request had invalid authentication credentials.","status":"UNAUTHENTICATED"}}|}
+    in
+    let n = counter () in
+    let flaky _ =
+      if next n = 0 then
+        F.json ~status:503 {|{"error":{"code":503,"message":"later"}}|}
+      else ok ()
+    in
+    let* () = case "a token, 200" token "secret-token" ok in
+    let* () = case "a token, 401" token "secret-token" unauthenticated in
+    let* () = case "a token, 503 then 200" token "secret-token" flaky in
+    let* () =
+      case "a token, no server" ~base_url:"http://127.0.0.1:9" token
+        "secret-token" ok
+    in
+    let* () =
+      case "an API key, 401 (pending: Log.redact upstream)" key "secret-key"
+        unauthenticated
+    in
+    case "an API key, no server (pending)" ~base_url:"http://127.0.0.1:9" key
+      "secret-key" ok
+
   let main server =
     let client = R.client ~base_url:(F.base_url server) in
+    let* () = secrets server in
     let* () = plain_http server in
     let* () = pages server client in
     let* () = retries server client in

@@ -119,6 +119,22 @@ module Copy_log_entries_request : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Response type for CopyLogEntries long running operations.
+
+@canonical Gcloud_logging_v2.Copy_log_entries_response *)
+module Copy_log_entries_response : sig
+  type t = {
+    log_entries_copied_count : int64 option;
+        (** Number of log entries copied. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?log_entries_copied_count:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** A common proto for logging HTTP requests. Only contains semantics defined by the HTTP specification. Product-specific logging information MUST be defined in a separate message.
 
 @canonical Gcloud_logging_v2.Http_request *)

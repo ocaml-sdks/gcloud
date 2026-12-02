@@ -13,7 +13,7 @@ val create :
   ?link_id:string ->
   body:Schemas_15.Link.t ->
   unit ->
-  Schemas_12.Operation.t Gcloud_runtime.op
+  Schemas_15.Link.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Asynchronously creates a linked dataset in BigQuery which makes it possible \
    to use BigQuery to read the logs stored in the log bucket. A log bucket may \
@@ -23,6 +23,8 @@ val create :
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/logging.admin].\n\n\
+   {b Long-running operation:} its result is a {!Gcloud_logging_v2.Link.t} \
+   (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].\n\n\
    @param parent Required. The full resource name of the bucket to create a \
    link for. \
    \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
@@ -31,7 +33,8 @@ val create :
    up to 100 characters. A valid link_id must only have alphanumeric \
    characters and underscores within it."]
 
-val delete : name:string -> unit -> Schemas_12.Operation.t Gcloud_runtime.op
+val delete :
+  name:string -> unit -> unit Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Deletes a link. This will also delete the corresponding BigQuery linked \
    dataset.\n\n\
@@ -40,6 +43,8 @@ val delete : name:string -> unit -> Schemas_12.Operation.t Gcloud_runtime.op
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/logging.admin].\n\n\
+   {b Long-running operation} without result ([google.protobuf.Empty]): wait \
+   for it with [Gcloud_lwt.Operation.wait].\n\n\
    @param name Required. The full resource name of the link to delete. \
    \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
    \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
@@ -69,7 +74,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_15.List_links_response.t Gcloud_runtime.op
+  (Schemas_15.List_links_response.t, Schemas_15.Link.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists links.\n\n\
    {b Request:} [GET /v2/{parent}/links]\n\n\
@@ -80,7 +86,7 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [links]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param parent Required. The parent resource whose links are to be listed: \
    \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
    \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \

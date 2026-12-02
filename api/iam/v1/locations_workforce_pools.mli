@@ -13,7 +13,7 @@ val create :
   ?workforce_pool_id:string ->
   body:Schemas_3.Workforce_pool.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new WorkforcePool. You cannot reuse the name of a deleted pool until 30 days after deletion.
 
 {b Request:} [POST /v1/{location}/workforcePools]
@@ -22,11 +22,14 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param location Optional. The location of the pool to create. Format: [locations/{location}]. Pattern: [^locations/[^/]+$].
 
 @param workforce_pool_id Optional. The ID to use for the pool, which becomes the final component of the resource name. The IDs must be a globally unique string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen. The prefix [gcp-] is reserved for use by Google, and may not be specified. *)
 
-val delete : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
+val delete :
+  name:string -> unit -> Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a WorkforcePool. You cannot use a deleted WorkforcePool to exchange external credentials for Google Cloud credentials. However, deletion does not revoke credentials that have already been issued. Credentials issued for a deleted pool do not grant access to resources. If the pool is undeleted, and the credentials are not expired, they grant access again. You can undelete a pool for 30 days. After 30 days, deletion is permanent. You cannot update deleted pools. However, you can view and list them.
 
 {b Request:} [DELETE /v1/{name}]
@@ -34,6 +37,8 @@ val delete : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
 {b Method:} [iam.locations.workforcePools.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the pool to delete. Format: [locations/{location}/workforcePools/{workforce_pool_id}] Pattern: [^locations/[^/]+/workforcePools/[^/]+$]. *)
 
@@ -70,7 +75,10 @@ val list :
   ?parent:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_3.List_workforce_pools_response.t Gcloud_runtime.op
+  ( Schemas_3.List_workforce_pools_response.t,
+    Schemas_3.Workforce_pool.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists all non-deleted WorkforcePools under the specified parent. If [show_deleted] is set to [true], then deleted pools are also listed.
 
 {b Request:} [GET /v1/{location}/workforcePools]
@@ -79,7 +87,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [workforcePools]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [workforcePools]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param location The location of the pool. Format: [locations/{location}]. Pattern: [^locations/[^/]+$].
 
@@ -96,7 +104,7 @@ val patch :
   ?update_mask:string ->
   body:Schemas_3.Workforce_pool.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an existing WorkforcePool.
 
 {b Request:} [PATCH /v1/{name}]
@@ -104,6 +112,8 @@ val patch :
 {b Method:} [iam.locations.workforcePools.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Identifier. The resource name of the pool. Format: [locations/{location}/workforcePools/{workforce_pool_id}] Pattern: [^locations/[^/]+/workforcePools/[^/]+$].
 
@@ -143,7 +153,7 @@ val undelete :
   name:string ->
   body:Schemas_3.Undelete_workforce_pool_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Undeletes a WorkforcePool, as long as it was deleted fewer than 30 days ago.
 
 {b Request:} [POST /v1/{name}:undelete]
@@ -151,6 +161,8 @@ val undelete :
 {b Method:} [iam.locations.workforcePools.undelete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the pool to undelete. Format: [locations/{location}/workforcePools/{workforce_pool_id}] Pattern: [^locations/[^/]+/workforcePools/[^/]+$]. *)
 

@@ -17,5 +17,15 @@ let list ~topic ?page_size ?page_token () =
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
+    ~paging:Gcloud_runtime.Page.query
     ~response:
-      (Gcloud_runtime.Json Schemas_7.List_topic_snapshots_response.jsont) ()
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_7.List_topic_snapshots_response.snapshots with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_7.List_topic_snapshots_response.next_page_token)
+            Schemas_7.List_topic_snapshots_response.jsont))
+    ()

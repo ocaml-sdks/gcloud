@@ -24,7 +24,7 @@ val patch :
   ?update_mask:string ->
   body:Schemas_13.Capability.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the Capability.
 
 {b Request:} [PATCH /v3/{name}]
@@ -32,6 +32,8 @@ val patch :
 {b Method:} [cloudresourcemanager.folders.capabilities.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Immutable. Identifier. The resource name of the capability. Must be in the following form: * [folders/{folder_id}/capabilities/{capability_name}] For example, [folders/123/capabilities/app-management] Following are the allowed \{capability_name\} values: * [app-management] Pattern: [^folders/[^/]+/capabilities/[^/]+$].
 

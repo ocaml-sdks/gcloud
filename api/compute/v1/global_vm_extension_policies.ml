@@ -50,7 +50,14 @@ let delete ~project ~global_vm_extension_policy ?request_id ~body () =
          ( Schemas_63.Global_vm_extension_policy_rollout_operation_rollout_input
            .jsont,
            body ))
-    ~response:(Gcloud_runtime.Json Schemas_7.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.self_link
+               ~base_url:"https://compute.googleapis.com/" ~status:"status"
+               ~done_value:"DONE" ~wait:true ())
+            Schemas_7.Operation.jsont))
+    ()
 
 let get ~project ~global_vm_extension_policy () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -81,7 +88,14 @@ let insert ~project ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_63.Global_vm_extension_policy.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_7.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.self_link
+               ~base_url:"https://compute.googleapis.com/" ~status:"status"
+               ~done_value:"DONE" ~wait:true ())
+            Schemas_7.Operation.jsont))
+    ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -101,8 +115,18 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
+    ~paging:Gcloud_runtime.Page.query
     ~response:
-      (Gcloud_runtime.Json Schemas_63.Global_vm_extension_policy_list.jsont) ()
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_63.Global_vm_extension_policy_list.items with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_63.Global_vm_extension_policy_list.next_page_token)
+            Schemas_63.Global_vm_extension_policy_list.jsont))
+    ()
 
 let update ~project ~global_vm_extension_policy ?request_id ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://compute.googleapis.com/"
@@ -121,4 +145,11 @@ let update ~project ~global_vm_extension_policy ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_63.Global_vm_extension_policy.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_7.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.self_link
+               ~base_url:"https://compute.googleapis.com/" ~status:"status"
+               ~done_value:"DONE" ~wait:true ())
+            Schemas_7.Operation.jsont))
+    ()

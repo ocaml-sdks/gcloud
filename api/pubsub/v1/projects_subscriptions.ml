@@ -80,7 +80,17 @@ let list ~project ?page_size ?page_token () =
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_4.List_subscriptions_response.jsont)
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_4.List_subscriptions_response.subscriptions with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_4.List_subscriptions_response.next_page_token)
+            Schemas_4.List_subscriptions_response.jsont))
     ()
 
 let modify_ack_deadline ~subscription ~body () =

@@ -14,7 +14,7 @@ val add_signed_url_key :
   ?request_id:string ->
   body:Schemas_105.Signed_url_key.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Adds a key for validating requests with signed URLs for this backend bucket.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendBuckets/{backendBucket}/addSignedUrlKey]
@@ -22,6 +22,8 @@ val add_signed_url_key :
 {b Method:} [compute.backendBuckets.addSignedUrlKey].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -134,7 +136,7 @@ val delete :
   backend_bucket:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified BackendBucket resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/backendBuckets/{backendBucket}]
@@ -142,6 +144,8 @@ val delete :
 {b Method:} [compute.backendBuckets.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -159,7 +163,7 @@ val delete_signed_url_key :
   key_name:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a key for validating requests with signed URLs for this backend bucket.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendBuckets/{backendBucket}/deleteSignedUrlKey]
@@ -167,6 +171,8 @@ val delete_signed_url_key :
 {b Method:} [compute.backendBuckets.deleteSignedUrlKey].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -222,7 +228,7 @@ val insert :
   ?request_id:string ->
   body:Schemas_110.Backend_bucket.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a BackendBucket resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendBuckets]
@@ -230,6 +236,8 @@ val insert :
 {b Method:} [compute.backendBuckets.insert].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -246,7 +254,10 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  Schemas_110.Backend_bucket_list.t Gcloud_runtime.op
+  ( Schemas_110.Backend_bucket_list.t,
+    Schemas_110.Backend_bucket.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of BackendBucket resources available to the specified \
    project.\n\n\
@@ -257,7 +268,7 @@ val list :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project Project ID for this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param filter A filter expression that filters resources listed in the \
@@ -330,7 +341,10 @@ val list_usable :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  Schemas_110.Backend_bucket_list_usable.t Gcloud_runtime.op
+  ( Schemas_110.Backend_bucket_list_usable.t,
+    Schemas_110.Backend_bucket.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of all usable backend buckets in the specified project.\n\n\
    {b Request:} [GET \
@@ -341,7 +355,7 @@ val list_usable :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project Project ID for this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param filter A filter expression that filters resources listed in the \
@@ -413,7 +427,7 @@ val patch :
   ?request_id:string ->
   body:Schemas_110.Backend_bucket.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified BackendBucket resource with the data included in the request. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/backendBuckets/{backendBucket}]
@@ -421,6 +435,8 @@ val patch :
 {b Method:} [compute.backendBuckets.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -438,7 +454,7 @@ val set_edge_security_policy :
   ?request_id:string ->
   body:Schemas_107.Security_policy_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the edge security policy for the specified backend bucket.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendBuckets/{backendBucket}/setEdgeSecurityPolicy]
@@ -446,6 +462,8 @@ val set_edge_security_policy :
 {b Method:} [compute.backendBuckets.setEdgeSecurityPolicy].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -499,7 +517,7 @@ val update :
   ?request_id:string ->
   body:Schemas_110.Backend_bucket.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified BackendBucket resource with the data included in the request.
 
 {b Request:} [PUT /compute/v1/projects/{project}/global/backendBuckets/{backendBucket}]
@@ -507,6 +525,8 @@ val update :
 {b Method:} [compute.backendBuckets.update].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 

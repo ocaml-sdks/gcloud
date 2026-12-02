@@ -168,7 +168,8 @@ val list :
   ?page_token:string ->
   ?view:List_view.t ->
   unit ->
-  Schemas_1.List_schemas_response.t Gcloud_runtime.op
+  (Schemas_1.List_schemas_response.t, Schemas_1.Schema.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists schemas in a project.
 
 {b Request:} [GET /v1/{parent}/schemas]
@@ -177,7 +178,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/pubsub].
 
-{b Pages:} the items are in [schemas]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [schemas]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. The name of the project in which to list schemas. Format is [projects/{project-id}]. Pattern: [^projects/[^/]+$].
 
@@ -193,7 +194,10 @@ val list_revisions :
   ?page_token:string ->
   ?view:List_revisions_view.t ->
   unit ->
-  Schemas_1.List_schema_revisions_response.t Gcloud_runtime.op
+  ( Schemas_1.List_schema_revisions_response.t,
+    Schemas_1.Schema.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists all schema revisions for the named schema.
 
 {b Request:} [GET /v1/{name}:listRevisions]
@@ -202,7 +206,7 @@ val list_revisions :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/pubsub].
 
-{b Pages:} the items are in [schemas]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [schemas]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param name Required. The name of the schema to list revisions for. Pattern: [^projects/[^/]+/schemas/[^/]+$].
 

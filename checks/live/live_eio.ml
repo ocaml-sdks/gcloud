@@ -37,7 +37,7 @@ let () =
   in
   Printf.printf
     "storage.objects.list gcp-public-data-landsat ~delimiter:/: prefixes %s\n"
-    (String.concat " " (Option.value ~default:[] p.prefixes));
+    (String.concat " " (Option.value ~default:[] p.response.prefixes));
   try
     ignore
       (Gcloud_eio.run client

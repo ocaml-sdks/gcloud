@@ -33,7 +33,7 @@ val add_peering :
   ?request_id:string ->
   body:Schemas_129.Networks_add_peering_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Adds a peering to the specified network.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/networks/{network}/addPeering]
@@ -41,6 +41,8 @@ val add_peering :
 {b Method:} [compute.networks.addPeering].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -58,7 +60,7 @@ val cancel_request_remove_peering :
   ?request_id:string ->
   body:Schemas_129.Networks_cancel_request_remove_peering_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Cancel requests to remove a peering from the specified network. Applicable only for PeeringConnection with update_strategy=CONSENSUS.  Cancels a request to remove a peering from the specified network.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/networks/{network}/cancelRequestRemovePeering]
@@ -66,6 +68,8 @@ val cancel_request_remove_peering :
 {b Method:} [compute.networks.cancelRequestRemovePeering].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -82,7 +86,7 @@ val delete :
   network:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified network.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/networks/{network}]
@@ -90,6 +94,8 @@ val delete :
 {b Method:} [compute.networks.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -140,7 +146,7 @@ val insert :
   ?request_id:string ->
   body:Schemas_129.Network.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a network in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/networks]
@@ -148,6 +154,8 @@ val insert :
 {b Method:} [compute.networks.insert].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -164,7 +172,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  Schemas_129.Network_list.t Gcloud_runtime.op
+  (Schemas_129.Network_list.t, Schemas_129.Network.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of networks available to the specified project.\n\n\
    {b Request:} [GET /compute/v1/projects/{project}/global/networks]\n\n\
@@ -174,7 +183,7 @@ val list :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project Project ID for this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param filter A filter expression that filters resources listed in the \
@@ -251,7 +260,10 @@ val list_peering_routes :
   ?peering_name:string ->
   ?region:string ->
   unit ->
-  Schemas_129.Exchanged_peering_routes_list.t Gcloud_runtime.op
+  ( Schemas_129.Exchanged_peering_routes_list.t,
+    Schemas_129.Exchanged_peering_route.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists the peering routes exchanged over peering connection.\n\n\
    {b Request:} [GET \
@@ -262,7 +274,7 @@ val list_peering_routes :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project Project ID for this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param network Name of the network for this request. Pattern: \
@@ -341,7 +353,7 @@ val patch :
   ?request_id:string ->
   body:Schemas_129.Network.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified network with the data included in the request. Only routingConfig can be modified.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/networks/{network}]
@@ -349,6 +361,8 @@ val patch :
 {b Method:} [compute.networks.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -366,7 +380,7 @@ val remove_peering :
   ?request_id:string ->
   body:Schemas_129.Networks_remove_peering_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Removes a peering from the specified network.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/networks/{network}/removePeering]
@@ -374,6 +388,8 @@ val remove_peering :
 {b Method:} [compute.networks.removePeering].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -391,7 +407,7 @@ val request_remove_peering :
   ?request_id:string ->
   body:Schemas_129.Networks_request_remove_peering_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Requests to remove a peering from the specified network. Applicable only for PeeringConnection with update_strategy=CONSENSUS.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/networks/{network}/requestRemovePeering]
@@ -399,6 +415,8 @@ val request_remove_peering :
 {b Method:} [compute.networks.requestRemovePeering].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -415,7 +433,7 @@ val switch_to_custom_mode :
   network:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Switches the network mode from auto subnet mode to custom subnet mode.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/networks/{network}/switchToCustomMode]
@@ -423,6 +441,8 @@ val switch_to_custom_mode :
 {b Method:} [compute.networks.switchToCustomMode].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -440,7 +460,7 @@ val update_peering :
   ?request_id:string ->
   body:Schemas_129.Networks_update_peering_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified network peering with the data included in the request. You can only modify the NetworkPeering.export_custom_routes field and the NetworkPeering.import_custom_routes field.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/networks/{network}/updatePeering]
@@ -448,6 +468,8 @@ val update_peering :
 {b Method:} [compute.networks.updatePeering].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 

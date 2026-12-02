@@ -121,7 +121,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_20.List_row_access_policies_response.t Gcloud_runtime.op
+  ( Schemas_20.List_row_access_policies_response.t,
+    Schemas_20.Row_access_policy.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists all row access policies on the specified table. # IAM Permissions Requires the [bigquery.rowAccessPolicies.list] permission on the table.
 
 {b Request:} [GET /bigquery/v2/projects/{projectId}/datasets/{datasetId}/tables/{tableId}/rowAccessPolicies]
@@ -130,7 +133,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [rowAccessPolicies]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [rowAccessPolicies]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param project_id Required. Project ID of the row access policies to list. Pattern: [^[^/]+$].
 

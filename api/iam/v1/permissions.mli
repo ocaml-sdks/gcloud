@@ -11,7 +11,10 @@
 val query_testable_permissions :
   body:Schemas_9.Query_testable_permissions_request.t ->
   unit ->
-  Schemas_9.Query_testable_permissions_response.t Gcloud_runtime.op
+  ( Schemas_9.Query_testable_permissions_response.t,
+    Schemas_9.Permission.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists every permission that you can test on a resource. A permission is testable if you can check whether a principal has that permission on the resource.
 
 {b Request:} [POST /v1/permissions:queryTestablePermissions]
@@ -20,4 +23,4 @@ val query_testable_permissions :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [permissions]; the next page is the [nextPageToken] as [pageToken] (a member of the request body). *)
+{b Pages:} the items are in [permissions]; the next page is the [nextPageToken] as [pageToken] (a member of the request body): see [Gcloud_lwt.all]. *)

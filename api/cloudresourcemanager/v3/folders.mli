@@ -9,16 +9,23 @@
     Each function describes a request; run it with a transport. *)
 
 val create :
-  body:Schemas_2.Folder.t -> unit -> Schemas_3.Operation.t Gcloud_runtime.op
+  body:Schemas_2.Folder.t ->
+  unit ->
+  Schemas_2.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a folder in the resource hierarchy. Returns an [Operation] which can be used to track the progress of the folder creation workflow. Upon success, the [Operation.response] field will be populated with the created Folder. In order to succeed, the addition of this new folder must not violate the folder naming, height, or fanout constraints. + The folder's [display_name] must be distinct from all other folders that share its parent. + The addition of the folder must not cause the active folder hierarchy to exceed a height of 10. Note, the full active + deleted folder hierarchy is allowed to reach a height of 20; this provides additional headroom when moving folders that contain deleted folders. + The addition of the folder must not cause the total number of folders under its parent to exceed 300. If the operation fails due to a folder constraint violation, some errors may be returned by the [CreateFolder] request, with status code [FAILED_PRECONDITION] and an error description. Other folder constraint violations will be communicated in the [Operation], with the specific [PreconditionFailure] returned in the details list in the [Operation.error] field. The caller must have [resourcemanager.folders.create] permission on the identified parent.
 
 {b Request:} [POST /v3/folders]
 
 {b Method:} [cloudresourcemanager.folders.create].
 
-{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform]. *)
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-val delete : name:string -> unit -> Schemas_3.Operation.t Gcloud_runtime.op
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Folder.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait]. *)
+
+val delete :
+  name:string ->
+  unit ->
+  Schemas_2.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Requests deletion of a folder. The folder is moved into the DELETE_REQUESTED state immediately, and is deleted approximately 30 days later. This method may only be called on an empty folder, where a folder is empty if it doesn't contain any folders or projects in the ACTIVE state. If called on a folder in DELETE_REQUESTED state the operation will result in a no-op success. The caller must have [resourcemanager.folders.delete] permission on the identified folder.
 
 {b Request:} [DELETE /v3/{name}]
@@ -26,6 +33,8 @@ val delete : name:string -> unit -> Schemas_3.Operation.t Gcloud_runtime.op
 {b Method:} [cloudresourcemanager.folders.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Folder.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The resource name of the folder to be deleted. Must be of the form [folders/{folder_id}]. Pattern: [^folders/[^/]+$]. *)
 
@@ -79,7 +88,8 @@ val list :
   ?parent:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_2.List_folders_response.t Gcloud_runtime.op
+  (Schemas_2.List_folders_response.t, Schemas_2.Folder.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists the folders that are direct descendants of supplied parent resource. [list()] provides a strongly consistent view of the folders underneath the specified parent resource. [list()] returns folders sorted based upon the (ascending) lexical ordering of their display_name. The caller must have [resourcemanager.folders.list] permission on the identified parent.
 
 {b Request:} [GET /v3/folders]
@@ -88,7 +98,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [folders]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [folders]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param page_size Optional. The maximum number of folders to return in the response. The server can return fewer folders than requested. If unspecified, server picks an appropriate default.
 
@@ -102,7 +112,7 @@ val move :
   name:string ->
   body:Schemas_2.Move_folder_request.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Schemas_2.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Moves a folder under a new resource parent. Returns an [Operation] which can be used to track the progress of the folder move workflow. Upon success, the [Operation.response] field will be populated with the moved folder. Upon failure, a [FolderOperationError] categorizing the failure cause will be returned - if the failure occurs synchronously then the [FolderOperationError] will be returned in the [Status.details] field. If it occurs asynchronously, then the FolderOperation will be returned in the [Operation.error] field. In addition, the [Operation.metadata] field will be populated with a [FolderOperation] message as an aid to stateless clients. Folder moves will be rejected if they violate either the naming, height, or fanout constraints described in the CreateFolder documentation. The caller must have [resourcemanager.folders.move] permission on the folder's current and proposed new parent.
 
 {b Request:} [POST /v3/{name}:move]
@@ -111,6 +121,8 @@ val move :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Folder.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param name Required. The resource name of the Folder to move. Must be of the form folders/\{folder_id\} Pattern: [^folders/[^/]+$]. *)
 
 val patch :
@@ -118,7 +130,7 @@ val patch :
   ?update_mask:string ->
   body:Schemas_2.Folder.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Schemas_2.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates a folder, changing its [display_name]. Changes to the folder \
    [display_name] will be rejected if they violate either the [display_name] \
@@ -135,6 +147,9 @@ val patch :
    {b Method:} [cloudresourcemanager.folders.patch].\n\n\
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform].\n\n\
+   {b Long-running operation:} its result is a \
+   {!Gcloud_cloudresourcemanager_v3.Folder.t} (from [gen/annotations]): wait \
+   for it with [Gcloud_lwt.Operation.wait].\n\n\
    @param name Identifier. The resource name of the folder. Its format is \
    [folders/{folder_id}], for example: \"folders/1234\". Pattern: \
    [^folders/[^/]+$].\n\n\
@@ -146,7 +161,10 @@ val search :
   ?page_token:string ->
   ?query:string ->
   unit ->
-  Schemas_2.Search_folders_response.t Gcloud_runtime.op
+  ( Schemas_2.Search_folders_response.t,
+    Schemas_2.Folder.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Searches for folders that match specific filter criteria. [search()] \
    provides an eventually consistent view of the folders a user has access to \
@@ -158,7 +176,7 @@ val search :
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
    {b Pages:} the items are in [folders]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param page_size Optional. The maximum number of folders to return in the \
    response. The server can return fewer folders than requested. If \
    unspecified, server picks an appropriate default.\n\n\
@@ -227,7 +245,7 @@ val undelete :
   name:string ->
   body:Schemas_2.Undelete_folder_request.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Schemas_2.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Cancels the deletion request for a folder. This method may be called on a folder in any state. If the folder is in the ACTIVE state the result will be a no-op success. In order to succeed, the folder's parent must be in the ACTIVE state. In addition, reintroducing the folder into the tree must not violate folder naming, height, and fanout constraints described in the CreateFolder documentation. The caller must have [resourcemanager.folders.undelete] permission on the identified folder.
 
 {b Request:} [POST /v3/{name}:undelete]
@@ -236,6 +254,8 @@ val undelete :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Folder.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param name Required. The resource name of the folder to undelete. Must be of the form [folders/{folder_id}]. Pattern: [^folders/[^/]+$]. *)
 
 val update_boundary_config :
@@ -243,7 +263,7 @@ val update_boundary_config :
   ?update_mask:string ->
   body:Schemas_4.Boundary_config.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the BoundaryConfig identified by the specified [name] (for example, [folders/123456789/boundaryConfig]).
 
 {b Request:} [PATCH /v3/{name}]
@@ -251,6 +271,8 @@ val update_boundary_config :
 {b Method:} [cloudresourcemanager.folders.updateBoundaryConfig].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Identifier. The unique resource name of the BoundaryConfig. Format: - [organizations/{organization}/boundaryConfig] - [folders/{folder}/boundaryConfig] Example: [folders/123456789/boundaryConfig] Pattern: [^folders/[^/]+/boundaryConfig$].
 

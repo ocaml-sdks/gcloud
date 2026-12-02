@@ -19,7 +19,13 @@ let create ~parent ?instance_id ?validate_only ~body () =
              validate_only;
          ])
     ~body:(Gcloud_runtime.Json_body (Schemas_6.Instance.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
+            Schemas_6.Instance.jsont))
+    ()
 
 let delete ~name ?etag ?validate_only () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://run.googleapis.com/"
@@ -33,7 +39,13 @@ let delete ~name ?etag ?validate_only () =
            Gcloud_runtime.Query.opt "validateOnly" Stdlib.string_of_bool
              validate_only;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
+            Schemas_6.Instance.jsont))
+    ()
 
 let get ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
@@ -76,7 +88,17 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
            Gcloud_runtime.Query.opt "showDeleted" Stdlib.string_of_bool
              show_deleted;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_6.List_instances_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_6.List_instances_response.instances with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_6.List_instances_response.next_page_token)
+            Schemas_6.List_instances_response.jsont))
+    ()
 
 let patch ~name ?allow_missing ?update_mask ?validate_only ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://run.googleapis.com/"
@@ -93,7 +115,13 @@ let patch ~name ?allow_missing ?update_mask ?validate_only ~body () =
              validate_only;
          ])
     ~body:(Gcloud_runtime.Json_body (Schemas_6.Instance.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
+            Schemas_6.Instance.jsont))
+    ()
 
 let set_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://run.googleapis.com/"
@@ -115,7 +143,13 @@ let start ~name ~body () =
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":start" ])
     ~body:
       (Gcloud_runtime.Json_body (Schemas_6.Start_instance_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
+            Schemas_6.Instance.jsont))
+    ()
 
 let stop ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://run.googleapis.com/"
@@ -124,7 +158,13 @@ let stop ~name ~body () =
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":stop" ])
     ~body:
       (Gcloud_runtime.Json_body (Schemas_6.Stop_instance_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
+            Schemas_6.Instance.jsont))
+    ()
 
 let test_iam_permissions ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://run.googleapis.com/"

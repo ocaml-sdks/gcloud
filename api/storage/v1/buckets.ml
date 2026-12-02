@@ -371,7 +371,17 @@ let list ~project ?max_results ?page_token ?prefix ?projection
              soft_deleted;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_8.Buckets_schema.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_8.Buckets_schema.items with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_8.Buckets_schema.next_page_token)
+            Schemas_8.Buckets_schema.jsont))
+    ()
 
 let lock_retention_policy ~bucket ~if_metageneration_match ?user_project () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
@@ -432,7 +442,17 @@ let relocate ~bucket ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body (Schemas_8.Relocate_bucket_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://storage.googleapis.com/"
+               ~name:"projects/_/buckets/{bucket}/operations/{operationId}"
+               ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
+               ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
+               ~cancel_body:false ())
+            Jsont.json))
+    ()
 
 let restore ~bucket ~generation ?projection ?user_project () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"

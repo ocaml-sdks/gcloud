@@ -87,13 +87,112 @@ type auth_error =
 
 val pp_auth_error : Format.formatter -> auth_error -> unit
 
+(** {2 Typed details}
+
+    The standard details of [google.rpc.Status] ([google/rpc/error_details.proto]),
+    decoded leniently from {!api_error.details}: absent members are empty
+    strings, [None] or [[]]. *)
+module Details : sig
+  type error_info = {
+    reason : string;  (** [API_KEY_INVALID], [SERVICE_DISABLED], ... *)
+    domain : string;  (** [googleapis.com], ... *)
+    metadata : (string * string) list;
+  }
+
+  type quota_violation = {
+    subject : string;
+    description : string;
+    api_service : string;
+    quota_metric : string;
+    quota_id : string;
+    quota_dimensions : (string * string) list;
+    quota_value : int64 option;
+    future_quota_value : int64 option;
+  }
+
+  type localized_message = { locale : string; message : string }
+
+  type field_violation = {
+    field : string;  (** A path to the field ([topic.labels]). *)
+    description : string;
+    reason : string;
+    localized_message : localized_message option;
+  }
+
+  type precondition_violation = {
+    type_ : string;
+    subject : string;
+    description : string;
+  }
+
+  type link = { description : string; url : string }
+
+  type resource_info = {
+    resource_type : string;
+    resource_name : string;
+    owner : string;
+    description : string;
+  }
+
+  type request_info = { request_id : string; serving_data : string }
+  type debug_info = { stack_entries : string list; detail : string }
+
+  type t =
+    | Error_info of error_info
+    | Retry_info of float  (** [retryDelay], in seconds. *)
+    | Quota_failure of quota_violation list
+    | Bad_request of field_violation list
+    | Precondition_failure of precondition_violation list
+    | Help of link list
+    | Localized_message of localized_message
+    | Resource_info of resource_info
+    | Request_info of request_info
+    | Debug_info of debug_info
+    | Other of Jsont.json  (** Any other detail, as it is. *)
+
+  val decode : Jsont.json -> t
+  (** A detail, by its [@type]. *)
+
+  val of_error : api_error -> t list
+  (** The details of an error, in order. *)
+
+  (** The first detail of a kind, or the items of all the details of a
+      kind: *)
+
+  val error_info : api_error -> error_info option
+  val retry_delay : api_error -> float option
+  val quota_failure : api_error -> quota_violation list
+  val bad_request : api_error -> field_violation list
+  val precondition_failure : api_error -> precondition_violation list
+  val help : api_error -> link list
+  val localized_message : api_error -> localized_message option
+  val resource_info : api_error -> resource_info option
+  val request_info : api_error -> request_info option
+  val debug_info : api_error -> debug_info option
+end
+
+val of_status : Jsont.json -> api_error
+(** A [google.rpc.Status] (the [error] of a long-running operation) as an
+    {!api_error}: its gRPC [code] (5) becomes the HTTP status Google maps
+    it to (404) and [status] its canonical name ([NOT_FOUND]); an unknown
+    code is [UNKNOWN] (500). *)
+
 type error =
   | Api of api_error  (** The API answered with an error. *)
   | Auth of auth_error  (** No access token could be obtained. *)
   | Other of Cloudflare_runtime.error
       (** Anything else the runner reports: a transport failure or timeout,
           an undecodable response, an error status whose body is not
-          Google's. *)
+          Google's; or a response this library cannot follow (a next page
+          token equal to the one just sent). *)
+  | Operation_failed of { name : string; error : api_error }
+      (** A long-running operation ended with an error: its
+          [google.rpc.Status] (see {!of_status}; [CANCELLED], 499, once
+          cancelled), or Compute's [error.errors] with its
+          [httpErrorStatusCode]. *)
+  | Operation_timeout of { name : string; waited : float }
+      (** A long-running operation was not done by the deadline of a wait
+          (seconds waited). *)
 
 exception Error of error
 (** How {!Gcloud_lwt} and {!Gcloud_eio} report failures. *)
@@ -101,14 +200,210 @@ exception Error of error
 val of_runner_error : Cloudflare_runtime.error -> error
 (** Google's error, from the body kept by the runner's error. *)
 
+val pp_api_error : Format.formatter -> api_error -> unit
 val pp_error : Format.formatter -> error -> unit
 
 (** {1 Runner settings} *)
 
 val retry : Cloudflare_runtime.Retry.t
-(** Retries on transport errors and on statuses 408, 429 and 5xx (not 409,
-    which Google uses for conflicts), 2 retries, honouring [Retry-After].
-    Whether a method is idempotent is not considered yet. *)
+(** For idempotent requests ({!retry_for}): retries on transport errors and
+    on statuses 408, 429 and 5xx (not 409, which Google uses for
+    conflicts), 2 retries, waiting what [Retry-After] asks, else what a
+    [RetryInfo] detail of the error asks (up to 60 s; beyond, no retry),
+    else exponential backoff with jitter. *)
+
+val idempotent : 'a op -> bool
+(** Whether a request may be sent twice with the effect of once, by its
+    HTTP method (RFC 9110): [GET], [PUT] and [DELETE] are; [POST] and
+    [PATCH] are not. Google's [POST] methods include reads
+    ([:batchGet], [:testIamPermissions]) and Storage's [PATCH] with
+    [ifMetagenerationMatch] is idempotent: such calls pass
+    [~idempotent:true] to the runner. *)
+
+val retry_for :
+  ?idempotent:bool ->
+  Cloudflare_runtime.Retry.t ->
+  'a op ->
+  Cloudflare_runtime.Retry.t
+(** The policy for one request: [policy] if it is idempotent ([idempotent],
+    default {!val-idempotent}), else no retry at all (the runners retry
+    transport errors and timeouts whatever the status policy, and a
+    request that timed out may have been executed). *)
 
 val user_agent : string
 (** ["gcloud-ocaml/VERSION (OCaml VERSION)"]. *)
+
+(** {1 Pages}
+
+    A paginated method (one taking a [pageToken], in its query or its
+    request body, and answering a [nextPageToken]) returns a {!Page.t}: its
+    whole response and its items. The runners' [fold_pages] and [all]
+    follow the next page tokens. *)
+module Page : sig
+  type ('r, 'i) t = {
+    response : 'r;  (** The whole response (e.g. Storage's [prefixes]). *)
+    items : 'i list;  (** Its items ([[]] if the member is absent). *)
+    next_page_token : string option;  (** [None] or [""] on the last page. *)
+  }
+
+  val jsont :
+    items:('r -> 'i list) ->
+    next:('r -> string option) ->
+    'r Jsont.t ->
+    ('r, 'i) t Jsont.t
+  (** A page, from the codec of the response and how to read its items and
+      next page token. *)
+
+  val query : paging
+  (** The page token is the [pageToken] query parameter. *)
+
+  val body : paging
+  (** The page token is the [pageToken] member of the JSON request body. *)
+
+  val next : ('r, 'i) t op -> ('r, 'i) t -> ('r, 'i) t op option
+  (** [next op p]: the request for the page after [p] ([op] returned [p]),
+      or [None] if [p] has no next page token or an empty one. Raises
+      {!Error} ([Other (Unexpected _)]) if the token is the one [op] sent,
+      rather than loop. *)
+end
+
+(** {1 Long-running operations}
+
+    A method starting a long-running operation returns an ['a Operation.t]:
+    ['a] is the type of its result, as Google's protos annotate it
+    ([gen/annotations]), [unit] for [google.protobuf.Empty], or
+    [Jsont.json] where nothing says. The runners' [Operation.wait] polls the
+    operation until it is done and returns its result. *)
+module Operation : sig
+  type poller
+  (** How an API's operations are polled and cancelled (generated code
+      gives it). *)
+
+  val standard :
+    base_url:string ->
+    ?name:string ->
+    get:string ->
+    ?cancel:string ->
+    ?cancel_body:bool ->
+    unit ->
+    poller
+  (** The standard [google.longrunning.Operation], polled with the API's
+      [operations.get] and cancelled with its [operations.cancel] if it has
+      one. [get] and [cancel] are path templates from [base_url]
+      ([/v2/{+name}], [/v2/{+name}:cancel]) whose variables are bound by
+      matching the operation's name with [name] (default [{+name}]: the
+      whole name). [{x}] is one path segment, [{+x}] the rest. The cancel
+      request has an empty JSON body, unless [cancel_body] is [false]. *)
+
+  val self_link :
+    base_url:string ->
+    ?status:string ->
+    ?done_value:string ->
+    wait:bool ->
+    unit ->
+    poller
+  (** An operation done when its member [status] (default [status]) is
+      [done_value] (default [DONE]), polled at its [selfLink], with its
+      [wait] method if [wait] (Compute's: [POST .../operations/NAME/wait],
+      which answers when the operation is done or after about 2 minutes);
+      its result is the operation itself. *)
+
+  val no_poll : string -> poller
+  (** For APIs without a way to poll (why): {!get} raises. *)
+
+  type 'a t
+  (** An operation, as last seen. *)
+
+  val jsont : poller -> 'a Jsont.t -> 'a t Jsont.t
+  (** An operation whose result is decoded with this codec. *)
+
+  val empty : unit Jsont.t
+  (** The result codec of operations answering [google.protobuf.Empty]. *)
+
+  val name : _ t -> string
+  val is_done : _ t -> bool
+
+  val result : 'a t -> ('a, error) result option
+  (** [None] while the operation runs; its result, or its error
+      ([Operation_failed]), once done. *)
+
+  val error : _ t -> error option
+  (** The error the operation reports, if any. *)
+
+  val metadata : _ t -> Jsont.json option
+  (** The [metadata] of a standard operation (with its [@type]). *)
+
+  val metadata_as : 'm Jsont.t -> _ t -> ('m, string) result option
+
+  val raw : _ t -> Jsont.json
+  (** The whole operation, as last received. *)
+
+  val with_result : 'b Jsont.t -> _ t -> 'b t
+  (** The same operation, its result decoded with another codec. *)
+
+  val untyped : _ t -> Jsont.json t
+  (** The same operation, its result as JSON. *)
+
+  val get : 'a t -> 'a t op
+  (** The request polling the operation. Raises [Invalid_argument] if its
+      API has no way to poll it, or its name does not match the poller's
+      pattern. *)
+
+  val cancel : _ t -> unit op option
+  (** The request cancelling the operation, if its API can. *)
+
+  type backoff = {
+    initial : float;  (** Seconds before the first poll. *)
+    multiplier : float;
+    max_delay : float;  (** Cap on the delay between polls. *)
+  }
+
+  val default_backoff : backoff
+  (** 1 s, times 1.5 at each poll, up to 20 s. *)
+
+  val delay : backoff -> attempt:int -> float
+  (** The delay before poll number [attempt] (from 1): exponential, with
+      jitter (75% to 100% of it). *)
+end
+
+(** {1 For runners}
+
+    Pages and operations written once, over a runner's [run]. *)
+
+module type RUNNER = sig
+  type 'a io
+  type client
+
+  val return : 'a -> 'a io
+  val bind : 'a io -> ('a -> 'b io) -> 'b io
+  val fail : exn -> 'a io
+  val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
+
+  val run : ?timeout:float -> ?idempotent:bool -> client -> 'a op -> 'a io
+  (** Fails with {!Error}. *)
+
+  val sleep : client -> float -> unit io
+  val now : client -> float
+end
+
+module Helpers (R : RUNNER) : sig
+  val fold_pages :
+    R.client ->
+    ('acc -> ('r, 'i) Page.t -> 'acc R.io) ->
+    'acc ->
+    ('r, 'i) Page.t op ->
+    'acc R.io
+  (** Pages are requested as idempotent (they are reads). *)
+
+  val all : R.client -> ('r, 'i) Page.t op -> 'i list R.io
+  val poll : R.client -> 'a Operation.t -> 'a Operation.t R.io
+  val cancel : R.client -> _ Operation.t -> unit R.io
+
+  val wait :
+    ?deadline:float ->
+    ?backoff:Operation.backoff ->
+    ?cancel_on_timeout:bool ->
+    R.client ->
+    'a Operation.t ->
+    'a R.io
+end

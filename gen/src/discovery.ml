@@ -47,10 +47,47 @@ type skipped = {
   variant : bool;  (** a media variant of a method that is generated *)
 }
 
-(* Where a paginated method's items and page token are. *)
+(* Where a paginated method's items and page tokens are: the member of the
+   response holding the items and the one holding the next page token
+   (nextPageToken, or BigQuery's pageToken), and where the request takes
+   the token (the pageToken query parameter or request member). *)
 type pages =
-  | Pages of { items : string; token : [ `Query | `Body ] }
+  | Pages of { items : string; next : string; token : [ `Query | `Body ] }
   | Unresolved of string  (** why the rule does not apply *)
+
+(* What a method returning a long-running operation gives once done. *)
+type result =
+  | Untyped  (** nothing says: JSON *)
+  | Empty_result  (** google.protobuf.Empty *)
+  | Typed of string  (** a schema, by its new name *)
+
+type operation =
+  | Standard of result  (** a google.longrunning.Operation *)
+  | Self_link of string
+      (** an operation with a status enum, polled at its selfLink (Compute):
+          its schema's new name, which is also its result *)
+
+(* How an API's standard operations are polled: path templates from the
+   root URL, and the pattern binding their variables to the operation's
+   name (None: {+name}, the whole name). *)
+type poller =
+  | Poll of {
+      get : string;
+      name : string option;
+      cancel : (string * bool) option;  (** with a request body *)
+    }
+  | No_poll of string  (** why *)
+
+(* A status-enum operation (PLAN 3.2): the API, its schema, the member
+   holding its status and the value saying it is done, and whether it has
+   a wait method. *)
+type status_operation = {
+  api : string;
+  schema : string;
+  status : string;
+  done_value : string;
+  wait : bool;
+}
 
 type group = {
   group : string;  (** projects.topics *)
@@ -59,6 +96,13 @@ type group = {
       (** OpenAPI paths objects, no request line twice in one *)
   locals : (string * json) list;  (** the schemas of its parameters' enums *)
   roots : string list;  (** the schemas its methods take or answer *)
+  extras : (string * extra) list;  (** by method name *)
+}
+
+(* What a method's response is besides its schema. *)
+and extra = {
+  page : pages option;  (** paginated, resolved or not *)
+  operation : operation option;  (** a long-running operation *)
 }
 
 type t = {
@@ -75,6 +119,10 @@ type t = {
   skipped : skipped list;
       (** methods, or media variants of methods, not generated *)
   pages : (string * pages) list;  (** by method id, paginated methods only *)
+  poller : poller option;  (** if the API has standard operations *)
+  status_operation : status_operation option;
+  unresolved_results : (string * string) list;
+      (** method id, annotated result type not found in the document *)
 }
 
 let number s =
@@ -503,7 +551,7 @@ let side =
     "failedLocation";
   ]
 
-let pages ~schema_of (m : json) =
+let pages ~schema_of ?override (m : json) =
   let params = assoc "parameters" m in
   let body =
     Option.bind (Option.bind (member "request" m) (str "$ref")) schema_of
@@ -511,40 +559,51 @@ let pages ~schema_of (m : json) =
   let response =
     Option.bind (Option.bind (member "response" m) (str "$ref")) schema_of
   in
+  let props =
+    match response with Some r -> assoc "properties" r | None -> []
+  in
   let in_query = List.mem_assoc "pageToken" params in
   let in_body =
     match body with
     | Some b -> List.mem_assoc "pageToken" (assoc "properties" b)
     | None -> false
   in
-  let next =
-    match response with
-    | Some r -> List.mem_assoc "nextPageToken" (assoc "properties" r)
-    | None -> false
+  let next_member =
+    match override with Some (_, Some n) -> n | _ -> "nextPageToken"
   in
-  if not (in_query || in_body || next) then None
+  let next = List.mem_assoc next_member props in
+  if override = None && not (in_query || in_body || next) then None
   else
     let arrays =
-      match response with
-      | Some r ->
-          List.filter_map
-            (fun (k, p) -> if str "type" p = Some "array" then Some k else None)
-            (assoc "properties" r)
-      | None -> []
+      List.filter_map
+        (fun (k, p) -> if str "type" p = Some "array" then Some k else None)
+        props
     in
     let token =
       if in_query then Some `Query else if in_body then Some `Body else None
     in
     Some
-      (match (token, next, arrays) with
-      | None, _, _ -> Unresolved "no pageToken parameter or request member"
-      | _, false, _ -> Unresolved "no nextPageToken in the response"
-      | Some token, true, [ items ] -> Pages { items; token }
-      | Some token, true, l
-        when List.length (List.filter (fun a -> not (List.mem a side)) l) = 1 ->
-          Pages { items = List.find (fun a -> not (List.mem a side)) l; token }
-      | _, true, [] -> Unresolved "no array in the response"
-      | _, true, l -> Unresolved ("arrays: " ^ String.concat ", " l))
+      (match (token, next) with
+      | None, _ -> Unresolved "no pageToken parameter or request member"
+      | _, false -> Unresolved ("no " ^ next_member ^ " in the response")
+      | _, true
+        when Option.bind (List.assoc_opt next_member props) (str "format")
+             = Some "byte" ->
+          (* Decoded from base64, it would have to be sent back as
+             received, not re-encoded. *)
+          Unresolved (next_member ^ " in bytes")
+      | Some token, true -> (
+          match override with
+          | Some (items, _) ->
+              if List.mem items arrays then
+                Pages { items; next = next_member; token }
+              else Unresolved ("pages.json: " ^ items ^ " is not an array")
+          | None -> (
+              match List.filter (fun a -> not (List.mem a side)) arrays with
+              | [ items ] -> Pages { items; next = next_member; token }
+              | [] when arrays = [] -> Unresolved "no array in the response"
+              | [] -> Unresolved ("arrays: " ^ String.concat ", " arrays)
+              | _ -> Unresolved ("arrays: " ^ String.concat ", " arrays))))
 
 (* Google's descriptions write some list items with their text on the
    next line ("- \n   To manage NEGs..."), which Markdown reads as an empty
@@ -574,7 +633,35 @@ let rec fix_docs (j : json) : json =
   | `List l -> `List (List.map fix_docs l)
   | j -> j
 
-let convert ?(pages_overrides = []) (doc : json) : t =
+(* A standard operation (google.longrunning.Operation), by its members. *)
+let is_standard_operation (s : json) =
+  let ps = assoc "properties" s in
+  List.for_all
+    (fun k -> List.mem_assoc k ps)
+    [ "name"; "done"; "error"; "response" ]
+
+(* A path template relative to the service path, from the root URL, with
+   its {+name} variables (Gcloud_runtime.Operation's templates). *)
+let template ~service_path p =
+  if String.length p > 0 && p.[0] = '/' then p else "/" ^ service_path ^ p
+
+(* An operations.get method's path, as a template from the root URL, and
+   the pattern of the names it takes: {+name} (None), or, for a path of
+   simple variables after the version (App Engine's
+   v1/apps/{appsId}/operations/{operationsId}), that path without the
+   version. *)
+let poll_path ~service_path ~version (m : json) =
+  let raw = Option.value ~default:"" (str "path" m) in
+  let p = template ~service_path raw in
+  match String.split_on_char '/' raw with
+  | _ when Str.string_match (Str.regexp "^[^{}]*{\\+name}$") raw 0 ->
+      Some (p, None)
+  | v :: (_ :: _ as rest) when v = version && not (String.contains raw '+') ->
+      Some (p, Some (String.concat "/" rest))
+  | _ -> None
+
+let convert ?(pages_overrides = []) ?(annotations = [])
+    ?(status_operations = []) ?(operation_names = []) (doc : json) : t =
   let doc = fix_docs doc in
   let get k = Option.value ~default:"" (str k doc) in
   let name = get "name" and version = get "version" in
@@ -616,7 +703,12 @@ let convert ?(pages_overrides = []) (doc : json) : t =
     | Some s -> module_name (rename r) = "Empty" && is_empty s
     | None -> false
   in
-  let skipped = ref [] and all_pages = ref [] in
+  let skipped = ref [] and all_pages = ref [] and unresolved = ref [] in
+  let status_operation =
+    List.find_opt
+      (fun (so : status_operation) -> so.api = name)
+      status_operations
+  in
   let groups = ref [] in
   let rec resource prefix r =
     let ms = assoc "methods" r in
@@ -695,7 +787,7 @@ let convert ?(pages_overrides = []) (doc : json) : t =
       in
       tables := go !tables
     in
-    let methods_here = ref [] and roots = ref [] in
+    let methods_here = ref [] and roots = ref [] and extras = ref [] in
     List.iter
       (fun (mname, m) ->
         let http = Option.value ~default:"" (str "httpMethod" m) in
@@ -729,21 +821,28 @@ let convert ?(pages_overrides = []) (doc : json) : t =
             | None -> []
           in
           let page =
-            match List.assoc_opt id pages_overrides with
-            | Some items -> (
-                match pages ~schema_of m with
-                | Some (Pages { token; _ }) -> Some (Pages { items; token })
-                | Some (Unresolved _) | None ->
-                    Some
-                      (Pages
-                         {
-                           items;
-                           token =
-                             (if List.mem_assoc "pageToken" params then `Query
-                              else `Body);
-                         }))
-            | None -> pages ~schema_of m
+            pages ~schema_of ?override:(List.assoc_opt id pages_overrides) m
           in
+          let response_ref = Option.bind (member "response" m) (str "$ref") in
+          let operation =
+            match (response_ref, status_operation) with
+            | Some r, Some so when r = so.schema -> Some (Self_link (rename r))
+            | Some r, _
+              when Option.fold ~none:false ~some:is_standard_operation
+                     (schema_of r) ->
+                Some
+                  (Standard
+                     (match List.assoc_opt id annotations with
+                     | Some "google.protobuf.Empty" -> Empty_result
+                     | Some t when List.mem_assoc t originals ->
+                         Typed (rename t)
+                     | Some t ->
+                         unresolved := (id, t) :: !unresolved;
+                         Untyped
+                     | None -> Untyped))
+            | _ -> None
+          in
+          extras := (mname, { page; operation }) :: !extras;
           Option.iter (fun pg -> all_pages := (id, pg) :: !all_pages) page;
           let response =
             match Option.bind (member "response" m) (str "$ref") with
@@ -820,14 +919,31 @@ let convert ?(pages_overrides = []) (doc : json) : t =
                 ]
               @ ext "scopes" @ ext "flatPath" @ ext "mediaUpload"
               @ ext "supportsMediaDownload"
+              @ (match operation with
+                | Some (Standard r) ->
+                    [
+                      ( "x-google-operation",
+                        `Assoc
+                          [
+                            ( "result",
+                              match r with
+                              | Untyped -> `Null
+                              | Empty_result -> `String "google.protobuf.Empty"
+                              | Typed t -> `String t );
+                          ] );
+                    ]
+                | Some (Self_link t) ->
+                    [ ("x-google-operation", `Assoc [ ("status", `String t) ]) ]
+                | None -> [])
               @
               match page with
-              | Some (Pages { items; token }) ->
+              | Some (Pages { items; next; token }) ->
                   [
                     ( "x-google-pages",
                       `Assoc
                         [
                           ("items", `String items);
+                          ("next", `String next);
                           ( "token",
                             `String
                               (match token with
@@ -845,6 +961,9 @@ let convert ?(pages_overrides = []) (doc : json) : t =
                 (fun r -> roots := rename r :: !roots)
                 (Option.bind (member k m) (str "$ref")))
             [ "request"; "response" ];
+          (match operation with
+          | Some (Standard (Typed t)) -> roots := t :: !roots
+          | _ -> ());
           (match member "mediaUpload" m with
           | Some u ->
               let protocols = assoc "protocols" u in
@@ -872,9 +991,87 @@ let convert ?(pages_overrides = []) (doc : json) : t =
       tables = !tables;
       locals = List.rev !locals;
       roots = List.sort_uniq compare !roots;
+      extras = List.rev !extras;
     }
   in
   resource [] doc;
+  (* The operations.get of the API (the shortest path when several
+     resources have one) and its operations.cancel. *)
+  let poller =
+    let rec all prefix r =
+      List.map (fun (n, m) -> (prefix @ [ n ], m)) (assoc "methods" r)
+      @ List.concat_map
+          (fun (n, r) -> all (prefix @ [ n ]) r)
+          (assoc "resources" r)
+    in
+    let ms = all [] doc in
+    let operation_method verb =
+      List.filter
+        (fun (p, _) ->
+          match List.rev p with
+          | v :: "operations" :: _ -> v = verb
+          | _ -> false)
+        ms
+    in
+    let standard m =
+      match Option.bind (member "response" m) (str "$ref") with
+      | Some r ->
+          Option.fold ~none:false ~some:is_standard_operation (schema_of r)
+      | None -> false
+    in
+    let has_standard = List.exists (fun (_, m) -> standard m) ms in
+    if not has_standard then None
+    else
+      let gets =
+        List.filter_map
+          (fun (p, m) ->
+            if standard m then
+              match poll_path ~service_path ~version m with
+              | Some (path, pattern) ->
+                  let pattern =
+                    match List.assoc_opt name operation_names with
+                    | Some n -> Some n
+                    | None -> pattern
+                  in
+                  Some (p, path, pattern)
+              | None -> (
+                  match List.assoc_opt name operation_names with
+                  | Some n ->
+                      Some
+                        ( p,
+                          template ~service_path
+                            (Option.value ~default:"" (str "path" m)),
+                          Some n )
+                  | None -> None)
+            else None)
+          (operation_method "get")
+      in
+      match
+        List.sort
+          (fun (_, a, _) (_, b, _) ->
+            compare (String.length a, a) (String.length b, b))
+          gets
+      with
+      | [] ->
+          Some
+            (No_poll
+               (Printf.sprintf
+                  "%s:%s has no operations.get method taking an operation's \
+                   name"
+                  name version))
+      | (p, get, pattern) :: _ ->
+          let resource = List.rev (List.tl (List.rev p)) in
+          let cancel =
+            List.find_map
+              (fun (p', m) ->
+                if List.rev (List.tl (List.rev p')) = resource then
+                  let raw = Option.value ~default:"" (str "path" m) in
+                  Some (template ~service_path raw, member "request" m <> None)
+                else None)
+              (operation_method "cancel")
+          in
+          Some (Poll { get; name = pattern; cancel })
+  in
   {
     name;
     version;
@@ -887,6 +1084,9 @@ let convert ?(pages_overrides = []) (doc : json) : t =
     groups = List.rev !groups;
     skipped = List.rev !skipped;
     pages = List.rev !all_pages;
+    poller;
+    status_operation;
+    unresolved_results = List.rev !unresolved;
   }
 
 (* The OpenAPI document of a path table of a group (or, without [group],

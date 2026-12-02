@@ -20,14 +20,26 @@ let create ~parent ?workload_identity_pool_namespace_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_16.Workload_identity_pool_namespace.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
+            Jsont.json))
+    ()
 
 let delete ~name () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://iam.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
+            Jsont.json))
+    ()
 
 let get ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://iam.googleapis.com/"
@@ -54,9 +66,23 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
            Gcloud_runtime.Query.opt "showDeleted" Stdlib.string_of_bool
              show_deleted;
          ])
+    ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
-         Schemas_16.List_workload_identity_pool_namespaces_response.jsont)
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match
+                r
+                  .Schemas_16.List_workload_identity_pool_namespaces_response
+                   .workload_identity_pool_namespaces
+              with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r
+                .Schemas_16.List_workload_identity_pool_namespaces_response
+                 .next_page_token)
+            Schemas_16.List_workload_identity_pool_namespaces_response.jsont))
     ()
 
 let patch ~name ?update_mask ~body () =
@@ -70,7 +96,13 @@ let patch ~name ?update_mask ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_16.Workload_identity_pool_namespace.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
+            Jsont.json))
+    ()
 
 let undelete ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -85,7 +117,13 @@ let undelete ~name ~body () =
       (Gcloud_runtime.Json_body
          ( Schemas_16.Undelete_workload_identity_pool_namespace_request.jsont,
            body ))
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
+            Jsont.json))
+    ()
 
 (** {1 Subresources} *)
 

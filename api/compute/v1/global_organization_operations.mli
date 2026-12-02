@@ -26,7 +26,7 @@ val get :
   operation:string ->
   ?parent_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Retrieves the specified Operations resource. Gets a list of operations by making a [list()] request.
 
 {b Request:} [GET /compute/v1/locations/global/operations/{operation}]
@@ -34,6 +34,8 @@ val get :
 {b Method:} [compute.globalOrganizationOperations.get].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param operation Name of the Operations resource to return. Parent is derived from this field. Pattern: [[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}].
 
@@ -46,7 +48,8 @@ val list :
   ?page_token:string ->
   ?parent_id:string ->
   unit ->
-  Schemas_59.Operation_list.t Gcloud_runtime.op
+  (Schemas_59.Operation_list.t, Schemas_7.Operation.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of Operation resources contained within the specified \
    organization.\n\n\
@@ -57,7 +60,7 @@ val list :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param filter A filter expression that filters resources listed in the \
    response. Most Compute resources support two types of filter expressions: \
    expressions that support regular expressions and expressions that follow \

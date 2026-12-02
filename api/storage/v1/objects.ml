@@ -306,7 +306,17 @@ let bulk_restore ~bucket ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_15.Bulk_restore_objects_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://storage.googleapis.com/"
+               ~name:"projects/_/buckets/{bucket}/operations/{operationId}"
+               ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
+               ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
+               ~cancel_body:false ())
+            Jsont.json))
+    ()
 
 let compose ~destination_bucket ~destination_object ?destination_predefined_acl
     ?drop_context_groups ?if_generation_match ?if_metageneration_match
@@ -544,7 +554,17 @@ let list ~bucket ?delimiter ?end_offset ?filter ?include_folders_as_prefixes
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
            Gcloud_runtime.Query.opt "versions" Stdlib.string_of_bool versions;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_15.Objects_schema.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_15.Objects_schema.items with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_15.Objects_schema.next_page_token)
+            Schemas_15.Objects_schema.jsont))
+    ()
 
 let move ~bucket ~source_object ~destination_object ?if_generation_match
     ?if_generation_not_match ?if_metageneration_match

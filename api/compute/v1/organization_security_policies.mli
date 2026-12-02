@@ -14,7 +14,7 @@ val add_association :
   ?request_id:string ->
   body:Schemas_136.Security_policy_association.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts an association for the specified security policy.
 
 This has billing implications.  Projects in the hierarchy with effective hierarchical security policies will be automatically enrolled into Cloud Armor Enterprise if not already enrolled.
@@ -26,6 +26,8 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 {b Method:} [compute.organizationSecurityPolicies.addAssociation].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -42,7 +44,7 @@ val add_rule :
   ?request_id:string ->
   body:Schemas_136.Security_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts a rule into a security policy.
 
 Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API were used to modify firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.addRule instead.
@@ -52,6 +54,8 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 {b Method:} [compute.organizationSecurityPolicies.addRule].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -66,7 +70,7 @@ val copy_rules :
   ?request_id:string ->
   ?source_security_policy:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Copies rules to the specified security policy.
 
 Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API were used to modify firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.cloneRules instead.
@@ -76,6 +80,8 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 {b Method:} [compute.organizationSecurityPolicies.copyRules].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -91,7 +97,7 @@ val delete :
   security_policy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified policy.
 
 Use this API to remove Cloud Armor policies. Previously, alpha and beta versions of this API were used to remove firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.delete instead.
@@ -101,6 +107,8 @@ Use this API to remove Cloud Armor policies. Previously, alpha and beta versions
 {b Method:} [compute.organizationSecurityPolicies.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param security_policy Name of the security policy to delete. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -169,7 +177,7 @@ val insert :
   ?request_id:string ->
   body:Schemas_136.Security_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a new policy in the specified organization using the data included \
    in the request.\n\n\
@@ -181,6 +189,8 @@ val insert :
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/compute].\n\n\
+   {b Long-running operation:} done when its [status] is [DONE]; wait for it \
+   with [Gcloud_lwt.Operation.wait], which returns it.\n\n\
    @param parent_id Parent ID for this request. The ID can be either be \
    \"folders/\\[FOLDER_ID\\]\" if the parent is a folder or \
    \"organizations/\\[ORGANIZATION_ID\\]\" if the parent is an organization.\n\n\
@@ -202,7 +212,10 @@ val list :
   ?page_token:string ->
   ?parent_id:string ->
   unit ->
-  Schemas_136.Security_policy_list.t Gcloud_runtime.op
+  ( Schemas_136.Security_policy_list.t,
+    Schemas_136.Security_policy.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "List all the policies that have been configured for the specified \
    organization.\n\n\
@@ -216,7 +229,7 @@ val list :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param filter A filter expression that filters resources listed in the \
    response. Most Compute resources support two types of filter expressions: \
    expressions that support regular expressions and expressions that follow \
@@ -387,7 +400,7 @@ val move :
   ?parent_id:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Moves the specified security policy.
 
 Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API were used to modify firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.move instead.
@@ -397,6 +410,8 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 {b Method:} [compute.organizationSecurityPolicies.move].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -413,7 +428,7 @@ val patch :
   ?request_id:string ->
   body:Schemas_136.Security_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified policy with the data included in the request.
 
 Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API were used to modify firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.patch instead.
@@ -423,6 +438,8 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 {b Method:} [compute.organizationSecurityPolicies.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -438,7 +455,7 @@ val patch_rule :
   ?request_id:string ->
   body:Schemas_136.Security_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches a rule at the specified priority.
 
 Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API were used to modify firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.patchRule instead.
@@ -448,6 +465,8 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 {b Method:} [compute.organizationSecurityPolicies.patchRule].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -464,7 +483,7 @@ val remove_association :
   ?name:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Removes an association for the specified security policy.
 
 Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API were used to modify firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.removeAssociation instead.
@@ -474,6 +493,8 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 {b Method:} [compute.organizationSecurityPolicies.removeAssociation].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 
@@ -490,7 +511,7 @@ val remove_rule :
   ?priority:int ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a rule at the specified priority.
 
 Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API were used to modify firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.removeRule instead.
@@ -500,6 +521,8 @@ Use this API to modify Cloud Armor policies. Previously, alpha and beta versions
 {b Method:} [compute.organizationSecurityPolicies.removeRule].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param security_policy Name of the security policy to update. Pattern: [(securityPolicies/)?[0-9]{0,20}].
 

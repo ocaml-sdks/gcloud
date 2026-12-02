@@ -40,6 +40,54 @@ end
 
 val run :
   ?timeout:float ->
+  ?idempotent:bool ->
   Client.t ->
   'a Gcloud_runtime.op ->
   'a Async_kernel.Deferred.t
+(** As {!Gcloud_lwt.run}. *)
+
+val fold_pages :
+  Client.t ->
+  ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc Async_kernel.Deferred.t) ->
+  'acc ->
+  ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+  'acc Async_kernel.Deferred.t
+
+val all :
+  Client.t ->
+  ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+  'i list Async_kernel.Deferred.t
+
+val items :
+  Client.t ->
+  ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+  'i Async_kernel.Pipe.Reader.t
+(** The items, fetching pages as the pipe is read. A failure is raised to
+    the current monitor. *)
+
+module Operation : sig
+  val wait :
+    ?deadline:float ->
+    ?backoff:Gcloud_runtime.Operation.backoff ->
+    ?cancel_on_timeout:bool ->
+    Client.t ->
+    'a Gcloud_runtime.Operation.t ->
+    'a Async_kernel.Deferred.t
+
+  val poll :
+    Client.t ->
+    'a Gcloud_runtime.Operation.t ->
+    'a Gcloud_runtime.Operation.t Async_kernel.Deferred.t
+
+  val cancel :
+    Client.t -> _ Gcloud_runtime.Operation.t -> unit Async_kernel.Deferred.t
+
+  val run_and_wait :
+    ?timeout:float ->
+    ?deadline:float ->
+    ?backoff:Gcloud_runtime.Operation.backoff ->
+    ?cancel_on_timeout:bool ->
+    Client.t ->
+    'a Gcloud_runtime.Operation.t Gcloud_runtime.op ->
+    'a Async_kernel.Deferred.t
+end

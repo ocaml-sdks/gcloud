@@ -402,6 +402,139 @@
           "type": "string"
         }
       }
+    },
+    "GoogleLongrunningOperation": {
+      "id": "GoogleLongrunningOperation",
+      "type": "object",
+      "description": "A long-running operation.",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "done": {
+          "type": "boolean"
+        },
+        "error": {
+          "$ref": "GoogleRpcStatus"
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "any"
+          }
+        },
+        "response": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "any"
+          }
+        }
+      }
+    },
+    "GoogleRpcStatus": {
+      "id": "GoogleRpcStatus",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "any"
+            }
+          }
+        }
+      }
+    },
+    "CancelOperationRequest": {
+      "id": "CancelOperationRequest",
+      "type": "object",
+      "properties": {}
+    },
+    "AggregatedItems": {
+      "id": "AggregatedItems",
+      "type": "object",
+      "description": "Items by scope (a map), and unreachable scopes.",
+      "properties": {
+        "items": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "ListItemsResponse"
+          }
+        },
+        "unreachables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "nextPageToken": {
+          "type": "string"
+        }
+      }
+    },
+    "RowsResponse": {
+      "id": "RowsResponse",
+      "type": "object",
+      "description": "Rows, with the next page token in pageToken (BigQuery's tabledata.list).",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pageToken": {
+          "type": "string"
+        },
+        "totalRows": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
+    "TableResponse": {
+      "id": "TableResponse",
+      "type": "object",
+      "description": "Rows of values (apigee's queryTabularStats).",
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "any"
+            }
+          }
+        },
+        "nextPageToken": {
+          "type": "string"
+        }
+      }
+    },
+    "KeywordsResponse": {
+      "id": "KeywordsResponse",
+      "type": "object",
+      "description": "A next page token in bytes (businessprofileperformance's).",
+      "properties": {
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "nextPageToken": {
+          "type": "string",
+          "format": "byte"
+        }
+      }
     }
   },
   "resources": {
@@ -589,6 +722,171 @@
               },
               "response": {
                 "$ref": "Policy"
+              }
+            },
+            "archive": {
+              "id": "example.projects.items.archive",
+              "path": "v1/{+name}:archive",
+              "httpMethod": "POST",
+              "parameters": {
+                "name": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                }
+              },
+              "parameterOrder": [
+                "name"
+              ],
+              "response": {
+                "$ref": "GoogleLongrunningOperation"
+              }
+            },
+            "purge": {
+              "id": "example.projects.items.purge",
+              "path": "v1/{+name}:purge",
+              "httpMethod": "POST",
+              "parameters": {
+                "name": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                }
+              },
+              "parameterOrder": [
+                "name"
+              ],
+              "response": {
+                "$ref": "GoogleLongrunningOperation"
+              }
+            },
+            "export": {
+              "id": "example.projects.items.export",
+              "path": "v1/{+name}:export",
+              "httpMethod": "POST",
+              "parameters": {
+                "name": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                }
+              },
+              "parameterOrder": [
+                "name"
+              ],
+              "response": {
+                "$ref": "GoogleLongrunningOperation"
+              }
+            },
+            "restore": {
+              "id": "example.projects.items.restore",
+              "path": "v1/{+name}:restore",
+              "httpMethod": "POST",
+              "parameters": {
+                "name": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                }
+              },
+              "parameterOrder": [
+                "name"
+              ],
+              "response": {
+                "$ref": "GoogleLongrunningOperation"
+              }
+            },
+            "aggregatedList": {
+              "id": "example.projects.items.aggregatedList",
+              "path": "v1/{+parent}/items:aggregated",
+              "httpMethod": "GET",
+              "parameters": {
+                "parent": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                },
+                "pageToken": {
+                  "type": "string",
+                  "location": "query"
+                }
+              },
+              "parameterOrder": [
+                "parent"
+              ],
+              "response": {
+                "$ref": "AggregatedItems"
+              }
+            },
+            "rows": {
+              "id": "example.projects.items.rows",
+              "path": "v1/{+name}/rows",
+              "httpMethod": "GET",
+              "parameters": {
+                "name": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                },
+                "pageToken": {
+                  "type": "string",
+                  "location": "query"
+                },
+                "maxResults": {
+                  "type": "integer",
+                  "format": "uint32",
+                  "location": "query"
+                }
+              },
+              "parameterOrder": [
+                "name"
+              ],
+              "response": {
+                "$ref": "RowsResponse"
+              }
+            },
+            "table": {
+              "id": "example.projects.items.table",
+              "path": "v1/{+name}/table",
+              "httpMethod": "GET",
+              "parameters": {
+                "name": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                },
+                "pageToken": {
+                  "type": "string",
+                  "location": "query"
+                }
+              },
+              "parameterOrder": [
+                "name"
+              ],
+              "response": {
+                "$ref": "TableResponse"
+              }
+            },
+            "keywords": {
+              "id": "example.projects.items.keywords",
+              "path": "v1/{+name}/keywords",
+              "httpMethod": "GET",
+              "parameters": {
+                "name": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                },
+                "pageToken": {
+                  "type": "string",
+                  "location": "query"
+                }
+              },
+              "parameterOrder": [
+                "name"
+              ],
+              "response": {
+                "$ref": "KeywordsResponse"
               }
             }
           },
@@ -801,6 +1099,49 @@
               ],
               "response": {
                 "$ref": "ListOddResponse"
+              }
+            }
+          }
+        },
+        "operations": {
+          "methods": {
+            "get": {
+              "id": "example.projects.operations.get",
+              "path": "v1/{+name}",
+              "httpMethod": "GET",
+              "parameters": {
+                "name": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                }
+              },
+              "parameterOrder": [
+                "name"
+              ],
+              "response": {
+                "$ref": "GoogleLongrunningOperation"
+              }
+            },
+            "cancel": {
+              "id": "example.projects.operations.cancel",
+              "path": "v1/{+name}:cancel",
+              "httpMethod": "POST",
+              "parameters": {
+                "name": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                }
+              },
+              "parameterOrder": [
+                "name"
+              ],
+              "request": {
+                "$ref": "CancelOperationRequest"
+              },
+              "response": {
+                "$ref": "GoogleProtobufEmpty"
               }
             }
           }

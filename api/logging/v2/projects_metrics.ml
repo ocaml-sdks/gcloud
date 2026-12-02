@@ -43,7 +43,17 @@ let list ~parent ?page_size ?page_token () =
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_17.List_log_metrics_response.jsont)
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_17.List_log_metrics_response.metrics with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_17.List_log_metrics_response.next_page_token)
+            Schemas_17.List_log_metrics_response.jsont))
     ()
 
 let update ~metric_name ~body () =

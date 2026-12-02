@@ -11,7 +11,13 @@ let cancel ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body (Schemas_14.Cancel_execution_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
+            Schemas_12.Execution.jsont))
+    ()
 
 let delete ~name ?etag ?validate_only () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://run.googleapis.com/"
@@ -25,7 +31,13 @@ let delete ~name ?etag ?validate_only () =
            Gcloud_runtime.Query.opt "validateOnly" Stdlib.string_of_bool
              validate_only;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
+            Schemas_12.Execution.jsont))
+    ()
 
 let export_status ~name ~operation_id () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
@@ -45,7 +57,7 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_14.Execution.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_12.Execution.jsont) ()
 
 let list ~parent ?page_size ?page_token ?show_deleted () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
@@ -64,7 +76,18 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
            Gcloud_runtime.Query.opt "showDeleted" Stdlib.string_of_bool
              show_deleted;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_14.List_executions_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_14.List_executions_response.executions with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_14.List_executions_response.next_page_token)
+            Schemas_14.List_executions_response.jsont))
+    ()
 
 (** {1 Subresources} *)
 

@@ -67,7 +67,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_3.List_snapshots_response.t Gcloud_runtime.op
+  ( Schemas_3.List_snapshots_response.t,
+    Schemas_3.Snapshot.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists the existing snapshots. Snapshots are used in {{:https://cloud.google.com/pubsub/docs/replay-overview} Seek} operations, which allow you to manage message acknowledgments in bulk. That is, you can set the acknowledgment state of messages in an existing subscription to the state captured by a snapshot.
 
 {b Request:} [GET /v1/{project}/snapshots]
@@ -76,7 +79,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/pubsub].
 
-{b Pages:} the items are in [snapshots]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [snapshots]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param project Required. The name of the project in which to list snapshots. Format is [projects/{project-id}]. Pattern: [^projects/[^/]+$].
 

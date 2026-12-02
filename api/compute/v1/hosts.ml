@@ -39,7 +39,14 @@ let get_version ~project ~zone ~association ~host ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_67.Hosts_get_version_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_7.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.self_link
+               ~base_url:"https://compute.googleapis.com/" ~status:"status"
+               ~done_value:"DONE" ~wait:true ())
+            Schemas_7.Operation.jsont))
+    ()
 
 let list ~project ~zone ~association ?filter ?max_results ?order_by ?page_token
     () =
@@ -64,4 +71,14 @@ let list ~project ~zone ~association ?filter ?max_results ?order_by ?page_token
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_67.Hosts_list_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_67.Hosts_list_response.items with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_67.Hosts_list_response.next_page_token)
+            Schemas_67.Hosts_list_response.jsont))
+    ()

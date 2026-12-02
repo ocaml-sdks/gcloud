@@ -29,7 +29,7 @@ val patch :
   ?update_mask:string ->
   body:Schemas_17.Tag_binding_collection.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates tag bindings directly attached to a GCP resource. Update_mask can \
    be kept empty or \"*\".\n\n\
@@ -37,6 +37,9 @@ val patch :
    {b Method:} [cloudresourcemanager.locations.tagBindingCollections.patch].\n\n\
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform].\n\n\
+   {b Long-running operation:} its result is JSON (no annotation gives its \
+   type; see [Gcloud_runtime.Operation.with_result]): wait for it with \
+   [Gcloud_lwt.Operation.wait].\n\n\
    @param name Identifier. The name of the TagBindingCollection, following the \
    convention: \
    [locations/{location}/tagBindingCollections/{encoded-full-resource-name}] \

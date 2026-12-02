@@ -19,7 +19,8 @@ val delete : name:string -> unit -> unit Gcloud_runtime.op
 
 @param name The name of the operation resource to be deleted. Pattern: [^projects/[^/]+/locations/[^/]+/operations/[^/]+$]. *)
 
-val get : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
+val get :
+  name:string -> unit -> Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
 
 {b Request:} [GET /v2/{name}]
@@ -27,6 +28,8 @@ val get : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
 {b Method:} [run.projects.locations.operations.get].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run], [https://www.googleapis.com/auth/run.readonly].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name The name of the operation resource. Pattern: [^projects/[^/]+/locations/[^/]+/operations/[^/]+$]. *)
 
@@ -37,7 +40,10 @@ val list :
   ?page_token:string ->
   ?return_partial_success:bool ->
   unit ->
-  Schemas_17.List_operations_response.t Gcloud_runtime.op
+  ( Schemas_17.List_operations_response.t,
+    Schemas_4.Operation.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists operations that match the specified filter in the request. If the \
    server doesn't support this method, it returns [UNIMPLEMENTED].\n\n\
@@ -48,7 +54,7 @@ val list :
    [https://www.googleapis.com/auth/run], \
    [https://www.googleapis.com/auth/run.readonly].\n\n\
    {b Pages:} the items are in [operations]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter).\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param name Required. To query for all of the operations for a project. \
    Pattern: [^projects/[^/]+/locations/[^/]+$].\n\n\
    @param filter Optional. A filter for matching the completed or in-progress \
@@ -74,7 +80,7 @@ val wait :
   name:string ->
   body:Schemas_17.Wait_operation_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Waits until the specified long-running operation is done or reaches at most a specified timeout, returning the latest state. If the operation is already done, the latest state is immediately returned. If the timeout specified is greater than the default HTTP/RPC timeout, the HTTP/RPC timeout is used. If the server does not support this method, it returns [google.rpc.Code.UNIMPLEMENTED]. Note that this method is on a best-effort basis. It may return the latest state before the specified timeout (including immediately), meaning even an immediate response is no guarantee that the operation is done.
 
 {b Request:} [POST /v2/{name}:wait]
@@ -82,5 +88,7 @@ val wait :
 {b Method:} [run.projects.locations.operations.wait].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run], [https://www.googleapis.com/auth/run.readonly].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name The name of the operation resource to wait on. Pattern: [^projects/[^/]+/locations/[^/]+/operations/[^/]+$]. *)

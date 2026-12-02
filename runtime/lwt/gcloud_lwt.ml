@@ -36,6 +36,7 @@ module Client = struct
     runner : Cloudflare_lwt.Client.t;
     credentials : credentials;
     quota_project : string option;
+    retry : Cloudflare_runtime.Retry.t;
   }
 
   let make ?base_url ?timeout ?(retry = Gcloud_runtime.retry) ?log ?user_agent
@@ -46,6 +47,7 @@ module Client = struct
           (Gcloud_runtime.runner_auth ?user_agent auth);
       credentials = Static auth;
       quota_project;
+      retry;
     }
 
   let of_credentials ?base_url ?timeout ?(retry = Gcloud_runtime.retry) ?log
@@ -56,6 +58,7 @@ module Client = struct
           (Gcloud_runtime.runner_auth ?user_agent Gcloud_runtime.Anonymous);
       credentials = Provider c;
       quota_project = None;
+      retry;
     }
 
   let default ?base_url ?timeout ?retry ?log ?user_agent ?scopes ?quota_project
@@ -73,8 +76,9 @@ module Client = struct
     match c.credentials with Provider p -> Some p | Static _ -> None
 end
 
-let run ?timeout (client : Client.t) op =
-  let send op = Cloudflare_lwt.Client.run ?timeout client.runner op in
+let run ?timeout ?idempotent (client : Client.t) op =
+  let retry = Gcloud_runtime.retry_for ?idempotent client.retry op in
+  let send op = Cloudflare_lwt.Client.run ?timeout ~retry client.runner op in
   match client.credentials with
   | Static auth ->
       let op = Gcloud_runtime.authorize auth op in
@@ -96,3 +100,42 @@ let run ?timeout (client : Client.t) op =
              result (send (Gcloud_runtime.with_headers headers op))))
         (function
           | Ok v -> Lwt.return v | Error e -> Lwt.fail (Gcloud_runtime.Error e))
+
+module H = Gcloud_runtime.Helpers (struct
+  type 'a io = 'a Lwt.t
+  type client = Client.t
+
+  let return = Lwt.return
+  let bind = Lwt.bind
+  let fail = Lwt.fail
+  let catch = Lwt.catch
+  let run = run
+  let sleep _ d = Cloudflare_lwt.sleep d
+  let now _ = Cloudflare_lwt.now ()
+end)
+
+let fold_pages = H.fold_pages
+let all = H.all
+
+let items client op =
+  let rec from op () =
+    Lwt.bind (run ~idempotent:true client op)
+      (fun (p : _ Gcloud_runtime.Page.t) ->
+        let rest =
+          match Gcloud_runtime.Page.next op p with
+          | Some op -> from op
+          | None -> Lwt_seq.empty
+        in
+        Lwt_seq.append (Lwt_seq.of_list p.items) rest ())
+  in
+  from op
+
+module Operation = struct
+  let poll = H.poll
+  let cancel = H.cancel
+  let wait = H.wait
+
+  let run_and_wait ?timeout ?deadline ?backoff ?cancel_on_timeout client op =
+    Lwt.bind (run ?timeout client op)
+      (wait ?deadline ?backoff ?cancel_on_timeout client)
+end

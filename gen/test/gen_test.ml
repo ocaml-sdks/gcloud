@@ -51,12 +51,15 @@ let roundtrip name jsont s =
 let () =
   print_endline "== generator report";
   file "gen.log";
-  print_endline "== schemas_5.mli: Widget_kind";
-  section "schemas_5.mli" "module Widget_kind" "end";
-  print_endline "== schemas_6.mli: the beginning";
-  section "schemas_6.mli" "(** Schemas" "module Widget_spec";
+  print_endline "== schemas_6.mli: Widget_kind";
+  section "schemas_6.mli" "module Widget_kind" "end";
+  print_endline "== schemas_7.mli: the beginning";
+  section "schemas_7.mli" "(** Schemas" "module Widget_spec";
   print_endline "== files.mli: list (a list item quirk, the Files schema)";
-  section "files.mli" "(** Lists files." "  Schemas_8.Files_schema.t";
+  section "files.mli" "(** Lists files." "  ((Schemas_10.Files_schema.t";
+  print_endline "== projects_items.mli: operations and pages";
+  section "projects_items.mli" "(** {b Request:} [POST /v1/{name}:archive]"
+    "(** {1 Subresources}";
   print_endline "== projects_locations.mli";
   file "projects_locations.mli";
   print_endline "== requests";
@@ -136,3 +139,65 @@ let () =
         | None -> "-")
   | Error e -> print_endline e);
   roundtrip "bad uint64" Ex.Widget.jsont {|{"serial":"18446744073709551616"}|}
+
+(* A response, through an operation's codec. *)
+let decode (op : 'a Gcloud_runtime.op) s =
+  match op.response with
+  | Gcloud_runtime.Json c -> (
+      match Gcloud_runtime.decode_json c s with
+      | Ok v -> v
+      | Error e -> failwith e)
+  | _ -> failwith "not JSON"
+
+let () =
+  print_endline "== operations";
+  let module O = Gcloud_runtime.Operation in
+  let show name (o : _ O.t) pp =
+    Printf.printf "%s: %s, done %b: %s\n" name (O.name o) (O.is_done o)
+      (match O.result o with
+      | None -> "running"
+      | Some (Ok v) -> pp v
+      | Some (Error e) -> Format.asprintf "%a" Gcloud_runtime.pp_error e)
+  in
+  let archive = Items.archive ~name:"projects/p/items/i" () in
+  let o = decode archive {|{"name":"projects/p/operations/o1","done":false}|} in
+  show "archive" o (fun (i : Ex.Item.t) -> Option.get i.name);
+  request (O.get o);
+  request (Option.get (O.cancel o));
+  show "archive"
+    (decode archive
+       {|{"name":"projects/p/operations/o1","done":true,"response":{"@type":"type.googleapis.com/example.Item","name":"projects/p/items/i"}}|})
+    (fun (i : Ex.Item.t) -> Option.get i.name);
+  show "purge"
+    (decode
+       (Items.purge ~name:"projects/p/items/i" ())
+       {|{"name":"o2","done":true}|})
+    (fun () -> "()");
+  show "export"
+    (decode
+       (Items.export ~name:"projects/p/items/i" ())
+       {|{"name":"o3","done":true,"response":{"uri":"gs://b/x"}}|})
+    (fun j -> Result.get_ok (Jsont_bytesrw.encode_string Jsont.json j));
+  show "restore"
+    (decode
+       (Items.restore ~name:"projects/p/items/i" ())
+       {|{"name":"o4","done":true,"error":{"code":5,"message":"gone"}}|})
+    (fun _ -> "?");
+  print_endline "== pages";
+  let next op s =
+    match Gcloud_runtime.Page.next op (decode op s) with
+    | Some op -> request op
+    | None -> print_endline "no next page"
+  in
+  next
+    (Items.rows ~name:"projects/p/items/i" ())
+    {|{"rows":["a"],"pageToken":"P2"}|};
+  next (Items.rows ~name:"projects/p/items/i" ()) {|{"rows":["a"]}|};
+  next
+    (Items.table ~name:"projects/p/items/i" ())
+    {|{"values":[[1,"a"]],"nextPageToken":"T"}|};
+  next
+    (Locations.search_widgets ~parent:"projects/p/locations/l"
+       ~body:(Ex.Search_widgets_request.make ~page_token:"t" ())
+       ())
+    {|{"results":[{"name":"w"}],"nextPageToken":"t2"}|}

@@ -329,7 +329,7 @@ val bulk_restore :
   bucket:string ->
   body:Schemas_15.Bulk_restore_objects_request.t ->
   unit ->
-  Schemas_2.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Initiates a long-running bulk restore operation on the specified bucket.
 
 {b Request:} [POST /storage/v1/b/{bucket}/o/bulkRestore]
@@ -337,6 +337,8 @@ val bulk_restore :
 {b Method:} [storage.objects.bulkRestore].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param bucket Name of the bucket in which the object resides. *)
 
@@ -607,7 +609,8 @@ val list :
   ?user_project:string ->
   ?versions:bool ->
   unit ->
-  Schemas_15.Objects_schema.t Gcloud_runtime.op
+  (Schemas_15.Objects_schema.t, Schemas_15.Object.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Retrieves a list of objects matching the criteria.
 
 {b Request:} [GET /storage/v1/b/{bucket}/o]
@@ -615,6 +618,8 @@ val list :
 {b Method:} [storage.objects.list].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_only], [https://www.googleapis.com/auth/devstorage.read_write].
+
+{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param bucket Name of the bucket in which to look for objects.
 

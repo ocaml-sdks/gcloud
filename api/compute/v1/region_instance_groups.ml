@@ -36,7 +36,17 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_160.Region_instance_group_list.jsont)
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_160.Region_instance_group_list.items with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_160.Region_instance_group_list.next_page_token)
+            Schemas_160.Region_instance_group_list.jsont))
     ()
 
 let list_instances ~project ~region ~instance_group ?filter ?max_results
@@ -65,9 +75,21 @@ let list_instances ~project ~region ~instance_group ?filter ?max_results
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_160.Region_instance_groups_list_instances_request.jsont, body))
+    ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
-         Schemas_160.Region_instance_groups_list_instances.jsont)
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match
+                r.Schemas_160.Region_instance_groups_list_instances.items
+              with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r
+                .Schemas_160.Region_instance_groups_list_instances
+                 .next_page_token)
+            Schemas_160.Region_instance_groups_list_instances.jsont))
     ()
 
 let set_named_ports ~project ~region ~instance_group ?request_id ~body () =
@@ -89,7 +111,14 @@ let set_named_ports ~project ~region ~instance_group ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_160.Region_instance_groups_set_named_ports_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_7.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.self_link
+               ~base_url:"https://compute.googleapis.com/" ~status:"status"
+               ~done_value:"DONE" ~wait:true ())
+            Schemas_7.Operation.jsont))
+    ()
 
 let test_iam_permissions ~project ~region ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"

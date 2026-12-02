@@ -13,7 +13,7 @@ val create :
   ?workload_identity_pool_provider_key_id:string ->
   body:Schemas_19.Workload_identity_pool_provider_key.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Create a new WorkloadIdentityPoolProviderKey in a WorkloadIdentityPoolProvider.
 
 {b Request:} [POST /v1/{parent}/keys]
@@ -22,11 +22,14 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param parent Required. The parent provider resource to create the key in. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/providers/[^/]+$].
 
 @param workload_identity_pool_provider_key_id Required. The ID to use for the key, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters \[a-z0-9-\]. *)
 
-val delete : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
+val delete :
+  name:string -> unit -> Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes an WorkloadIdentityPoolProviderKey. You can undelete a key for 30 days. After 30 days, deletion is permanent.
 
 {b Request:} [DELETE /v1/{name}]
@@ -34,6 +37,8 @@ val delete : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
 {b Method:} [iam.projects.locations.workloadIdentityPools.providers.keys.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the encryption key to delete. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/providers/[^/]+/keys/[^/]+$]. *)
 
@@ -57,7 +62,9 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_19.List_workload_identity_pool_provider_keys_response.t
+  ( Schemas_19.List_workload_identity_pool_provider_keys_response.t,
+    Schemas_19.Workload_identity_pool_provider_key.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all non-deleted WorkloadIdentityPoolProviderKeys in a project. If show_deleted is set to [true], then deleted pools are also listed.
 
@@ -67,7 +74,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [workloadIdentityPoolProviderKeys]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [workloadIdentityPoolProviderKeys]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. The parent provider resource to list encryption keys for. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/providers/[^/]+$].
 
@@ -81,7 +88,7 @@ val undelete :
   name:string ->
   body:Schemas_19.Undelete_workload_identity_pool_provider_key_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Undeletes an WorkloadIdentityPoolProviderKey, as long as it was deleted fewer than 30 days ago.
 
 {b Request:} [POST /v1/{name}:undelete]
@@ -89,6 +96,8 @@ val undelete :
 {b Method:} [iam.projects.locations.workloadIdentityPools.providers.keys.undelete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the encryption key to undelete. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/providers/[^/]+/keys/[^/]+$]. *)
 

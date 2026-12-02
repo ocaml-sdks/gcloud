@@ -15,7 +15,7 @@ val add_resource_policies :
   ?request_id:string ->
   body:Schemas_154.Region_disks_add_resource_policies_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Adds existing resource policies to a regional disk. You can only add one policy which will be applied to this disk for scheduling snapshot creation.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/disks/{disk}/addResourcePolicies]
@@ -23,6 +23,8 @@ val add_resource_policies :
 {b Method:} [compute.regionDisks.addResourcePolicies].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -42,7 +44,7 @@ val bulk_insert :
   ?request_id:string ->
   body:Schemas_165.Bulk_insert_disk_resource.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Bulk create a set of disks.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/disks/bulkInsert]
@@ -50,6 +52,8 @@ val bulk_insert :
 {b Method:} [compute.regionDisks.bulkInsert].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -68,7 +72,7 @@ val create_snapshot :
   ?request_id:string ->
   body:Schemas_166.Snapshot.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a snapshot of a specified persistent disk. For regular snapshot creation, consider using snapshots.insert instead, as that method supports more features, such as creating snapshots in a project different from the source disk project.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/disks/{disk}/createSnapshot]
@@ -76,6 +80,8 @@ val create_snapshot :
 {b Method:} [compute.regionDisks.createSnapshot].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -95,7 +101,7 @@ val delete :
   disk:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified regional persistent disk. Deleting a regional disk removes all the replicas of its data permanently and is irreversible. However, deleting a disk does not delete anysnapshots previously made from the disk. You must separatelydelete snapshots.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/disks/{disk}]
@@ -103,6 +109,8 @@ val delete :
 {b Method:} [compute.regionDisks.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -166,7 +174,7 @@ val insert :
   ?source_image:string ->
   body:Schemas_165.Disk.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a persistent regional disk in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/disks]
@@ -174,6 +182,8 @@ val insert :
 {b Method:} [compute.regionDisks.insert].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -195,7 +205,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  Schemas_165.Disk_list.t Gcloud_runtime.op
+  (Schemas_165.Disk_list.t, Schemas_165.Disk.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of persistent disks contained within the specified \
    region.\n\n\
@@ -206,7 +217,7 @@ val list :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project Project ID for this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param region Name of the region for this request. Pattern: \
@@ -281,7 +292,7 @@ val remove_resource_policies :
   ?request_id:string ->
   body:Schemas_154.Region_disks_remove_resource_policies_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Removes resource policies from a regional disk.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/disks/{disk}/removeResourcePolicies]
@@ -289,6 +300,8 @@ val remove_resource_policies :
 {b Method:} [compute.regionDisks.removeResourcePolicies].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -309,7 +322,7 @@ val resize :
   ?request_id:string ->
   body:Schemas_154.Region_disks_resize_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Resizes the specified regional persistent disk.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/disks/{disk}/resize]
@@ -317,6 +330,8 @@ val resize :
 {b Method:} [compute.regionDisks.resize].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project The project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -358,7 +373,7 @@ val set_labels :
   ?request_id:string ->
   body:Schemas_5.Region_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on the target regional disk.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/disks/{resource}/setLabels]
@@ -366,6 +381,8 @@ val set_labels :
 {b Method:} [compute.regionDisks.setLabels].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -386,7 +403,7 @@ val start_async_replication :
   ?request_id:string ->
   body:Schemas_154.Region_disks_start_async_replication_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Starts asynchronous replication. Must be invoked on the primary disk.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/disks/{disk}/startAsyncReplication]
@@ -394,6 +411,8 @@ val start_async_replication :
 {b Method:} [compute.regionDisks.startAsyncReplication].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -413,7 +432,7 @@ val stop_async_replication :
   disk:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Stops asynchronous replication. Can be invoked either on the primary or on the secondary disk.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/disks/{disk}/stopAsyncReplication]
@@ -421,6 +440,8 @@ val stop_async_replication :
 {b Method:} [compute.regionDisks.stopAsyncReplication].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -440,7 +461,7 @@ val stop_group_async_replication :
   ?request_id:string ->
   body:Schemas_165.Disks_stop_group_async_replication_resource.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Stops asynchronous replication for a consistency group of disks. Can be invoked either in the primary or secondary scope.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/disks/stopGroupAsyncReplication]
@@ -448,6 +469,8 @@ val stop_group_async_replication :
 {b Method:} [compute.regionDisks.stopGroupAsyncReplication].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -489,7 +512,7 @@ val update :
   ?update_mask:string ->
   body:Schemas_165.Disk.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Update the specified disk with the data included in the request. Update is performed only on selected fields included as part of update-mask.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/disks/{disk}]
@@ -497,6 +520,8 @@ val update :
 {b Method:} [compute.regionDisks.update].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -519,7 +544,7 @@ val update_kms_key :
   ?request_id:string ->
   body:Schemas_154.Region_disk_update_kms_key_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Rotates the customer-managed encryption key to the latest version for the specified persistent disk.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/disks/{disk}/updateKmsKey]
@@ -527,6 +552,8 @@ val update_kms_key :
 {b Method:} [compute.regionDisks.updateKmsKey].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 

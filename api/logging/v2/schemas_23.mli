@@ -201,22 +201,6 @@ module Copy_log_entries_metadata : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response type for CopyLogEntries long running operations.
-
-@canonical Gcloud_logging_v2.Copy_log_entries_response *)
-module Copy_log_entries_response : sig
-  type t = {
-    log_entries_copied_count : int64 option;
-        (** Number of log entries copied. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?log_entries_copied_count:int64 -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** The parameters to CreateLink.
 
 @canonical Gcloud_logging_v2.Create_link_request *)

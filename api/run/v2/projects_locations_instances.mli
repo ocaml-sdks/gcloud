@@ -14,7 +14,7 @@ val create :
   ?validate_only:bool ->
   body:Schemas_6.Instance.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Schemas_6.Instance.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates an Instance.
 
 {b Request:} [POST /v2/{parent}/instances]
@@ -22,6 +22,8 @@ val create :
 {b Method:} [run.projects.locations.instances.create].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
+
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Instance.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param parent Required. The location and project in which this Instance should be created. Pattern: [^projects/[^/]+/locations/[^/]+$].
 
@@ -34,7 +36,7 @@ val delete :
   ?etag:string ->
   ?validate_only:bool ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Schemas_6.Instance.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes an Instance
 
 {b Request:} [DELETE /v2/{name}]
@@ -42,6 +44,8 @@ val delete :
 {b Method:} [run.projects.locations.instances.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
+
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Instance.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the Instance to delete. Pattern: [^projects/[^/]+/locations/[^/]+/instances/[^/]+$].
 
@@ -83,7 +87,10 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_6.List_instances_response.t Gcloud_runtime.op
+  ( Schemas_6.List_instances_response.t,
+    Schemas_6.Instance.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists Instances. Results are sorted by creation time, descending.
 
 {b Request:} [GET /v2/{parent}/instances]
@@ -92,7 +99,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run], [https://www.googleapis.com/auth/run.readonly].
 
-{b Pages:} the items are in [instances]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [instances]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. The location and project to list resources on. Pattern: [^projects/[^/]+/locations/[^/]+$].
 
@@ -109,7 +116,7 @@ val patch :
   ?validate_only:bool ->
   body:Schemas_6.Instance.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Schemas_6.Instance.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an Instance.
 
 {b Request:} [PATCH /v2/{name}]
@@ -117,6 +124,8 @@ val patch :
 {b Method:} [run.projects.locations.instances.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
+
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Instance.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name The fully qualified name of this Instance. In [CreateInstanceRequest], this field is ignored, and instead composed from [CreateInstanceRequest.parent] and [CreateInstanceRequest.instance_id]. Pattern: [^projects/[^/]+/locations/[^/]+/instances/[^/]+$].
 
@@ -145,7 +154,7 @@ val start :
   name:string ->
   body:Schemas_6.Start_instance_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Schemas_6.Instance.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Starts an Instance.
 
 {b Request:} [POST /v2/{name}:start]
@@ -154,13 +163,15 @@ val start :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
 
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Instance.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param name Required. The name of the Instance to start. Pattern: [^projects/[^/]+/locations/[^/]+/instances/[^/]+$]. *)
 
 val stop :
   name:string ->
   body:Schemas_6.Stop_instance_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Schemas_6.Instance.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Stops an Instance.
 
 {b Request:} [POST /v2/{name}:stop]
@@ -168,6 +179,8 @@ val stop :
 {b Method:} [run.projects.locations.instances.stop].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
+
+{b Long-running operation:} its result is a {!Gcloud_run_v2.Instance.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the Instance to stop. Pattern: [^projects/[^/]+/locations/[^/]+/instances/[^/]+$]. *)
 

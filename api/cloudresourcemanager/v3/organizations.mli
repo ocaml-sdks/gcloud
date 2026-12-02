@@ -60,7 +60,10 @@ val search :
   ?page_token:string ->
   ?query:string ->
   unit ->
-  Schemas_18.Search_organizations_response.t Gcloud_runtime.op
+  ( Schemas_18.Search_organizations_response.t,
+    Schemas_18.Organization.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Searches organization resources that are visible to the user and satisfy the specified filter. This method returns organizations in an unspecified order. New organizations do not necessarily appear at the end of the results, and may take a small amount of time to appear. Search will only return organizations on which the user has the permission [resourcemanager.organizations.get] or has super admin privileges.
 
 {b Request:} [GET /v3/organizations:search]
@@ -69,7 +72,7 @@ val search :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [organizations]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [organizations]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param page_size Optional. The maximum number of organizations to return in the response. The server can return fewer organizations than requested. If unspecified, server picks an appropriate default.
 
@@ -122,7 +125,7 @@ val update_boundary_config :
   ?update_mask:string ->
   body:Schemas_4.Boundary_config.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the BoundaryConfig identified by the specified [name] (for example, [folders/123456789/boundaryConfig]).
 
 {b Request:} [PATCH /v3/{name}]
@@ -130,6 +133,8 @@ val update_boundary_config :
 {b Method:} [cloudresourcemanager.organizations.updateBoundaryConfig].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Identifier. The unique resource name of the BoundaryConfig. Format: - [organizations/{organization}/boundaryConfig] - [folders/{folder}/boundaryConfig] Example: [folders/123456789/boundaryConfig] Pattern: [^organizations/[^/]+/boundaryConfig$].
 

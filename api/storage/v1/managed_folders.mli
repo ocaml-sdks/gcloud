@@ -101,7 +101,10 @@ val list :
   ?page_token:string ->
   ?prefix:string ->
   unit ->
-  Schemas_13.Managed_folders_schema.t Gcloud_runtime.op
+  ( Schemas_13.Managed_folders_schema.t,
+    Schemas_13.Managed_folder.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists managed folders in the given bucket.
 
 {b Request:} [GET /storage/v1/b/{bucket}/managedFolders]
@@ -110,7 +113,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_only], [https://www.googleapis.com/auth/devstorage.read_write].
 
-{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param bucket Name of the bucket containing the managed folder.
 

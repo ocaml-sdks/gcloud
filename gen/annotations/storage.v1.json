@@ -1,0 +1,55 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of storage:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "storage.anywhereCaches.insert": {
+      "response": "AnywhereCache",
+      "metadata": null,
+      "rpc": "google.storage.control.v2.StorageControl/CreateAnywhereCache",
+      "match": "name, other version"
+    },
+    "storage.anywhereCaches.update": {
+      "response": "AnywhereCache",
+      "metadata": null,
+      "rpc": "google.storage.control.v2.StorageControl/UpdateAnywhereCache",
+      "match": "name, other version"
+    },
+    "storage.buckets.relocate": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "storage.folders.deleteRecursive": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.storage.control.v2.StorageControl/DeleteFolderRecursive",
+      "match": "table"
+    },
+    "storage.folders.rename": {
+      "response": "Folder",
+      "metadata": null,
+      "rpc": "google.storage.control.v2.StorageControl/RenameFolder",
+      "match": "name, other version"
+    },
+    "storage.objects.bulkRestore": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "storage.rapidCaches.disable": {
+      "response": "RapidCache",
+      "metadata": null,
+      "rpc": "google.storage.control.v2.StorageControl/DisableRapidCache",
+      "match": "name, other version"
+    },
+    "storage.rapidCaches.insert": {
+      "response": "RapidCache",
+      "metadata": null,
+      "rpc": "google.storage.control.v2.StorageControl/CreateRapidCache",
+      "match": "name, other version"
+    },
+    "storage.rapidCaches.update": {
+      "response": "RapidCache",
+      "metadata": null,
+      "rpc": "google.storage.control.v2.StorageControl/UpdateRapidCache",
+      "match": "name, other version"
+    }
+  }
+}

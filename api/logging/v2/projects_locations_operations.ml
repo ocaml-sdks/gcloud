@@ -18,7 +18,14 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_12.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://logging.googleapis.com/" ~get:"/v2/{+name}"
+               ~cancel:"/v2/{+name}:cancel" ())
+            Jsont.json))
+    ()
 
 let list ~name ?filter ?page_size ?page_token ?return_partial_success () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://logging.googleapis.com/"
@@ -38,4 +45,15 @@ let list ~name ?filter ?page_size ?page_token ?return_partial_success () =
            Gcloud_runtime.Query.opt "returnPartialSuccess" Stdlib.string_of_bool
              return_partial_success;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_19.List_operations_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_19.List_operations_response.operations with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_19.List_operations_response.next_page_token)
+            Schemas_19.List_operations_response.jsont))
+    ()

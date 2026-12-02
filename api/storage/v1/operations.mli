@@ -44,7 +44,7 @@ val get :
   bucket:string ->
   operation_id:string ->
   unit ->
-  Schemas_2.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Gets the latest state of a long-running operation.
 
 {b Request:} [GET /storage/v1/b/{bucket}/operations/{operationId}]
@@ -52,6 +52,8 @@ val get :
 {b Method:} [storage.buckets.operations.get].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_only], [https://www.googleapis.com/auth/devstorage.read_write].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param bucket The parent bucket of the operation resource.
 
@@ -63,7 +65,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_16.List_operations_response.t Gcloud_runtime.op
+  ( Schemas_16.List_operations_response.t,
+    Schemas_2.Operation.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists operations that match the specified filter in the request.
 
 {b Request:} [GET /storage/v1/b/{bucket}/operations]
@@ -72,7 +77,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_only], [https://www.googleapis.com/auth/devstorage.read_write].
 
-{b Pages:} the items are in [operations]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [operations]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param bucket Name of the bucket in which to look for operations.
 

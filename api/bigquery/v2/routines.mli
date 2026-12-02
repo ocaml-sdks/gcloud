@@ -92,7 +92,10 @@ val list :
   ?page_token:string ->
   ?read_mask:string ->
   unit ->
-  Schemas_17.List_routines_response.t Gcloud_runtime.op
+  ( Schemas_17.List_routines_response.t,
+    Schemas_17.Routine.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists all routines in the specified dataset. Requires the READER dataset role. # IAM Permissions Requires the [bigquery.routines.list] permission on the dataset.
 
 {b Request:} [GET /bigquery/v2/projects/{projectId}/datasets/{datasetId}/routines]
@@ -101,7 +104,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [routines]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [routines]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param project_id Required. Project ID of the routines to list Pattern: [^[^/]+$].
 

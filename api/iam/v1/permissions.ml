@@ -9,6 +9,17 @@ let query_testable_permissions ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_9.Query_testable_permissions_request.jsont, body))
+    ~paging:Gcloud_runtime.Page.body
     ~response:
-      (Gcloud_runtime.Json Schemas_9.Query_testable_permissions_response.jsont)
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match
+                r.Schemas_9.Query_testable_permissions_response.permissions
+              with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_9.Query_testable_permissions_response.next_page_token)
+            Schemas_9.Query_testable_permissions_response.jsont))
     ()

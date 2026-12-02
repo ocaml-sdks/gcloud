@@ -13,7 +13,7 @@ val create :
   ?validate_only:bool ->
   body:Schemas_10.Tag_hold.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Schemas_10.Tag_hold.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a TagHold. Returns ALREADY_EXISTS if a TagHold with the same resource and origin exists under the same TagValue.
 
 {b Request:} [POST /v3/{parent}/tagHolds]
@@ -21,6 +21,8 @@ val create :
 {b Method:} [cloudresourcemanager.tagValues.tagHolds.create].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Tag_hold.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param parent Required. The resource name of the TagHold's parent TagValue. Must be of the form: [tagValues/{tag-value-id}]. Pattern: [^tagValues/[^/]+$].
 
@@ -30,7 +32,7 @@ val delete :
   name:string ->
   ?validate_only:bool ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  unit Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a TagHold.
 
 {b Request:} [DELETE /v3/{name}]
@@ -38,6 +40,8 @@ val delete :
 {b Method:} [cloudresourcemanager.tagValues.tagHolds.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation} without result ([google.protobuf.Empty]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The resource name of the TagHold to delete. Must be of the form: [tagValues/{tag-value-id}/tagHolds/{tag-hold-id}]. Pattern: [^tagValues/[^/]+/tagHolds/[^/]+$].
 
@@ -49,7 +53,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_10.List_tag_holds_response.t Gcloud_runtime.op
+  ( Schemas_10.List_tag_holds_response.t,
+    Schemas_10.Tag_hold.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists TagHolds under a TagValue.
 
 {b Request:} [GET /v3/{parent}/tagHolds]
@@ -58,7 +65,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [tagHolds]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [tagHolds]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. The resource name of the parent TagValue. Must be of the form: [tagValues/{tag-value-id}]. Pattern: [^tagValues/[^/]+$].
 

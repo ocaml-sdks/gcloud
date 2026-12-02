@@ -1,0 +1,71 @@
+== pages, token in the query (pubsub topics.list)
+all: t1 t2 t3 t4 t5
+  > GET /v1/projects/p/topics?pageSize=2
+  > GET /v1/projects/p/topics?pageSize=2&pageToken=A
+  > GET /v1/projects/p/topics?pageSize=2&pageToken=B
+fold_pages: 3
+the iterator's first 3 items: t1 t2 t3
+  > GET /v1/projects/p/topics?pageSize=2
+  > GET /v1/projects/p/topics?pageSize=2&pageToken=A
+one page (run): t1 t2, next A
+== pages, token in the body (logging entries.list)
+all: e1 e2 e3
+  > POST /v2/entries:list {"pageSize":2,"resourceNames":["projects/p"]}
+  > POST /v2/entries:list {"pageSize":2,"resourceNames":["projects/p"],"pageToken":"X"}
+== pages, a token repeated
+all: error: HTTP 200, unexpected response: the next page token is the one just sent
+  > GET /v1/projects/p/topics?pageToken=same
+all, in the body: error: HTTP 200, unexpected response: the next page token is the one just sent
+  > POST /v2/entries:list {"pageSize":2,"resourceNames":["projects/p"]}
+  > POST /v2/entries:list {"pageSize":2,"resourceNames":["projects/p"],"pageToken":"same"}
+== pages, no nextPageToken
+all: 1
+  > GET /v1/projects/p/topics
+== retries
+GET, 503 once: ok, attempts 2
+POST, 503 once: error: HTTP 503 UNAVAILABLE: try again
+  attempts 1
+POST ~idempotent:true, 503 once: ok, attempts 2
+429 with RetryInfo 0.3s: ok, attempts 2, waited at least 0.3s: true
+503 with Retry-After 0.5 and RetryInfo 0.1s: ok, attempts 2, waited at least 0.5s: true
+429 with RetryInfo 120s (beyond max_retry_after): error: HTTP 429 RESOURCE_EXHAUSTED: slow down (attempts 1)
+== operations (run services.delete: a Service)
+  started: projects/p/locations/l/operations/op1, done false
+wait: projects/p/locations/l/services/s (uid u1)
+  > DELETE /v2/projects/p/locations/l/services/s
+  > GET /v2/projects/p/locations/l/operations/op1
+  > GET /v2/projects/p/locations/l/operations/op1
+  > GET /v2/projects/p/locations/l/operations/op1
+== operations, ending with an error
+wait: error: operation projects/p/locations/l/operations/op1 failed: HTTP 400 FAILED_PRECONDITION: not now (BUSY)
+== operations, timeout (no operations.cancel in Run)
+wait ~deadline:0.3 ~cancel_on_timeout:true: error: operation projects/p/locations/l/operations/op1 not done by the deadline
+  polled: true, cancel requests: 0
+== operations, timeout and cancel (logging buckets.createAsync)
+wait ~deadline:0.3 ~cancel_on_timeout:true: error: operation projects/p/locations/global/operations/op2 not done by the deadline
+  > POST /v2/projects/p/locations/global/buckets:createAsync?bucketId=b {}
+  > POST /v2/projects/p/locations/global/operations/op2:cancel {}
+cancel, then wait: error: operation projects/p/locations/global/operations/op2 failed: HTTP 499 CANCELLED: Operation was cancelled.
+  > POST /v2/projects/p/locations/global/buckets:createAsync?bucketId=b {}
+  > POST /v2/projects/p/locations/global/operations/op2:cancel {}
+  > GET /v2/projects/p/locations/global/operations/op2
+  > GET /v2/projects/p/locations/global/operations/op2
+== operations without result (logging links.delete: google.protobuf.Empty)
+wait: ()
+== operations, untyped then typed by the caller
+with_result: x, 7 days
+== operations, Storage's (named projects/_/buckets/B/operations/ID)
+rename, cancel then wait: projects/_/buckets/b1/folders/two/
+  > POST /storage/v1/b/b1/folders/one//renameTo/folders/two/
+  > POST /storage/v1/b/b1/operations/xyz/cancel
+  > GET /storage/v1/b/b1/operations/xyz
+== operations, Compute's (status, selfLink, wait)
+insert, wait: op-3, target i
+  > POST /compute/v1/projects/p/zones/z/instances {"name":"i"}
+  > POST /compute/v1/projects/p/zones/z/operations/op-3/wait
+  > POST /compute/v1/projects/p/zones/z/operations/op-3/wait
+insert, failed: error: operation op-3 failed: HTTP 403: Quota 'CPUS' exceeded. (QUOTA_EXCEEDED)
+== operations, not a match of the pattern
+rename, wait: error: Invalid_argument: Gcloud_runtime.Operation: the name "elsewhere/op" does not match "projects/_/buckets/{bucket}/operations/{operationId}"
+== Lwt: a wait cancelled
+cancelled: true, polled before: true, after: 0

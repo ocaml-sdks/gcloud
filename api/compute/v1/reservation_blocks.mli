@@ -91,7 +91,10 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  Schemas_187.Reservation_blocks_list_response.t Gcloud_runtime.op
+  ( Schemas_187.Reservation_blocks_list_response.t,
+    Schemas_187.Reservation_block.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of reservation blocks under a single reservation.\n\n\
    {b Request:} [GET \
@@ -102,7 +105,7 @@ val list :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project Project ID for this request.\n\n\
    @param zone Name of the zone for this request. Zone name should conform to \
    RFC1035.\n\n\
@@ -179,7 +182,7 @@ val perform_maintenance :
   ?request_id:string ->
   body:Schemas_187.Reservations_blocks_perform_maintenance_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Allows customers to perform maintenance on a reservation block
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/reservations/{reservation}/reservationBlocks/{reservationBlock}/performMaintenance]
@@ -187,6 +190,8 @@ val perform_maintenance :
 {b Method:} [compute.reservationBlocks.performMaintenance].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request.
 

@@ -149,7 +149,17 @@ let list ~parent ?page_size ?page_token ?view () =
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "view" List_view.to_string view;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_1.List_schemas_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_1.List_schemas_response.schemas with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_1.List_schemas_response.next_page_token)
+            Schemas_1.List_schemas_response.jsont))
+    ()
 
 let list_revisions ~name ?page_size ?page_token ?view () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
@@ -167,8 +177,18 @@ let list_revisions ~name ?page_size ?page_token ?view () =
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "view" List_revisions_view.to_string view;
          ])
+    ~paging:Gcloud_runtime.Page.query
     ~response:
-      (Gcloud_runtime.Json Schemas_1.List_schema_revisions_response.jsont) ()
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_1.List_schema_revisions_response.schemas with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_1.List_schema_revisions_response.next_page_token)
+            Schemas_1.List_schema_revisions_response.jsont))
+    ()
 
 let rollback ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"

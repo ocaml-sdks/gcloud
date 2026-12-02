@@ -17,4 +17,14 @@ let list ~parent ?page_size ?page_token ?resource_names () =
            Gcloud_runtime.Query.opt_list "resourceNames" Stdlib.Fun.id
              resource_names;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_18.List_logs_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_18.List_logs_response.log_names with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_18.List_logs_response.next_page_token)
+            Schemas_18.List_logs_response.jsont))
+    ()

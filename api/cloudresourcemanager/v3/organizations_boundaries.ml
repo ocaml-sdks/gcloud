@@ -16,7 +16,14 @@ let create ~parent ?boundary_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "boundaryId" Stdlib.Fun.id boundary_id ])
     ~body:(Gcloud_runtime.Json_body (Schemas_12.Boundary.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_3.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://cloudresourcemanager.googleapis.com/"
+               ~get:"/v3/{+name}" ())
+            Jsont.json))
+    ()
 
 let delete ~name () =
   Gcloud_runtime.make ~meth:`DELETE
@@ -24,7 +31,14 @@ let delete ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v3/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_3.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://cloudresourcemanager.googleapis.com/"
+               ~get:"/v3/{+name}" ())
+            Jsont.json))
+    ()
 
 let get ~name () =
   Gcloud_runtime.make ~meth:`GET
@@ -50,7 +64,18 @@ let list ~parent ?page_size ?page_token () =
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_12.List_boundaries_response.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_12.List_boundaries_response.boundaries with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_12.List_boundaries_response.next_page_token)
+            Schemas_12.List_boundaries_response.jsont))
+    ()
 
 let patch ~name ?update_mask ~body () =
   Gcloud_runtime.make ~meth:`PATCH
@@ -62,4 +87,11 @@ let patch ~name ?update_mask ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
     ~body:(Gcloud_runtime.Json_body (Schemas_12.Boundary.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_3.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://cloudresourcemanager.googleapis.com/"
+               ~get:"/v3/{+name}" ())
+            Jsont.json))
+    ()

@@ -12,7 +12,7 @@ val disable_xpn_host :
   project:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Disable this project as a shared VPC host project.
 
 {b Request:} [POST /compute/v1/projects/{project}/disableXpnHost]
@@ -20,6 +20,8 @@ val disable_xpn_host :
 {b Method:} [compute.projects.disableXpnHost].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -34,7 +36,7 @@ val disable_xpn_resource :
   ?request_id:string ->
   body:Schemas_143.Projects_disable_xpn_resource_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Disable a service resource (also known as service project) associated with this host project.
 
 {b Request:} [POST /compute/v1/projects/{project}/disableXpnResource]
@@ -42,6 +44,8 @@ val disable_xpn_resource :
 {b Method:} [compute.projects.disableXpnResource].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -55,7 +59,7 @@ val enable_xpn_host :
   project:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Enable this project as a shared VPC host project.
 
 {b Request:} [POST /compute/v1/projects/{project}/enableXpnHost]
@@ -63,6 +67,8 @@ val enable_xpn_host :
 {b Method:} [compute.projects.enableXpnHost].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -77,7 +83,7 @@ val enable_xpn_resource :
   ?request_id:string ->
   body:Schemas_143.Projects_enable_xpn_resource_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Enable service resource (a.k.a service project) for a host project, so that subnets in the host project can be used by instances in the service project.
 
 {b Request:} [POST /compute/v1/projects/{project}/enableXpnResource]
@@ -85,6 +91,8 @@ val enable_xpn_resource :
 {b Method:} [compute.projects.enableXpnResource].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -126,7 +134,10 @@ val get_xpn_resources :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  Schemas_143.Projects_get_xpn_resources.t Gcloud_runtime.op
+  ( Schemas_143.Projects_get_xpn_resources.t,
+    Schemas_143.Xpn_resource_id.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Gets service resources (a.k.a service project) associated with this host \
    project.\n\n\
@@ -136,7 +147,7 @@ val get_xpn_resources :
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/compute].\n\n\
    {b Pages:} the items are in [resources]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter).\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project Project ID for this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param filter A filter expression that filters resources listed in the \
@@ -210,7 +221,8 @@ val list_xpn_hosts :
   ?page_token:string ->
   body:Schemas_143.Projects_list_xpn_hosts_request.t ->
   unit ->
-  Schemas_143.Xpn_host_list.t Gcloud_runtime.op
+  (Schemas_143.Xpn_host_list.t, Schemas_141.Project.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists all shared VPC host projects visible to the user in an organization.\n\n\
    {b Request:} [POST /compute/v1/projects/{project}/listXpnHosts]\n\n\
@@ -219,7 +231,7 @@ val list_xpn_hosts :
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/compute].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param project Project ID for this request. Pattern: \
    [(?:(?:[-a-z0-9]{1,63}\\\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].\n\n\
    @param filter A filter expression that filters resources listed in the \
@@ -290,7 +302,7 @@ val move_disk :
   ?request_id:string ->
   body:Schemas_143.Disk_move_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Moves a persistent disk from one zone to another. {e Note}: The moveDisk API will be deprecated on September 29, 2026.
 
 Starting September 29, 2025, you can't use the moveDisk API on new projects. To move a disk to a different region or zone, follow the steps in {{:https://cloud.google.com/compute/docs/disks/migrate-to-hyperdisk#migrate-to-hd} Change the location of a disk}.
@@ -304,6 +316,8 @@ Starting November 1, 2025, API responses will include a warning message in the r
 {b Method:} [compute.projects.moveDisk].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @deprecated
 
@@ -320,7 +334,7 @@ val move_instance :
   ?request_id:string ->
   body:Schemas_143.Instance_move_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Moves an instance and its attached persistent disks from one zone to another. {e Note}: Moving VMs or disks by using this method might cause unexpected behavior. For more information, see the {{:/compute/docs/troubleshooting/known-issues#moving_vms_or_disks_using_the_moveinstance_api_or_the_causes_unexpected_behavior} known issue}. \[Deprecated\] This method is deprecated. See {{:/compute/docs/instances/moving-instance-across-zones} moving instance across zones} instead.
 
 {b Request:} [POST /compute/v1/projects/{project}/moveInstance]
@@ -328,6 +342,8 @@ val move_instance :
 {b Method:} [compute.projects.moveInstance].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @deprecated
 
@@ -344,7 +360,7 @@ val set_cloud_armor_tier :
   ?request_id:string ->
   body:Schemas_143.Projects_set_cloud_armor_tier_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the Cloud Armor tier of the project. To set ENTERPRISE or above the billing account of the project must be subscribed to Cloud Armor Enterprise. See Subscribing to Cloud Armor Enterprise for more information.
 
 {b Request:} [POST /compute/v1/projects/{project}/setCloudArmorTier]
@@ -352,6 +368,8 @@ val set_cloud_armor_tier :
 {b Method:} [compute.projects.setCloudArmorTier].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -366,7 +384,7 @@ val set_common_instance_metadata :
   ?request_id:string ->
   body:Schemas_90.Metadata.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets metadata common to all instances within the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/setCommonInstanceMetadata]
@@ -374,6 +392,8 @@ val set_common_instance_metadata :
 {b Method:} [compute.projects.setCommonInstanceMetadata].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -388,7 +408,7 @@ val set_default_network_tier :
   ?request_id:string ->
   body:Schemas_143.Projects_set_default_network_tier_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the default network tier of the project. The default network tier is used when an address/forwardingRule/instance is created without specifying the network tier field.
 
 {b Request:} [POST /compute/v1/projects/{project}/setDefaultNetworkTier]
@@ -396,6 +416,8 @@ val set_default_network_tier :
 {b Method:} [compute.projects.setDefaultNetworkTier].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -410,7 +432,7 @@ val set_usage_export_bucket :
   ?request_id:string ->
   body:Schemas_141.Usage_export_location.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Enables the usage export feature and sets theusage export bucket where reports are stored. If you provide an empty request body using this method, the usage export feature will be disabled.
 
 {b Request:} [POST /compute/v1/projects/{project}/setUsageExportBucket]
@@ -418,6 +440,8 @@ val set_usage_export_bucket :
 {b Method:} [compute.projects.setUsageExportBucket].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_only], [https://www.googleapis.com/auth/devstorage.read_write].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 

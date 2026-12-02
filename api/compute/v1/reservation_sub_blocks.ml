@@ -91,7 +91,14 @@ let get_version ~project ~zone ~parent_name ~reservation_sub_block ?request_id
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_12.Reservation_sub_blocks_get_version_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_7.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.self_link
+               ~base_url:"https://compute.googleapis.com/" ~status:"status"
+               ~done_value:"DONE" ~wait:true ())
+            Schemas_7.Operation.jsont))
+    ()
 
 let list ~project ~zone ~parent_name ?filter ?max_results ?order_by ?page_token
     () =
@@ -116,8 +123,17 @@ let list ~project ~zone ~parent_name ?filter ?max_results ?order_by ?page_token
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
+    ~paging:Gcloud_runtime.Page.query
     ~response:
-      (Gcloud_runtime.Json Schemas_12.Reservation_sub_blocks_list_response.jsont)
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_12.Reservation_sub_blocks_list_response.items with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_12.Reservation_sub_blocks_list_response.next_page_token)
+            Schemas_12.Reservation_sub_blocks_list_response.jsont))
     ()
 
 let perform_maintenance ~project ~zone ~parent_name ~reservation_sub_block
@@ -139,7 +155,14 @@ let perform_maintenance ~project ~zone ~parent_name ~reservation_sub_block
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~response:(Gcloud_runtime.Json Schemas_7.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.self_link
+               ~base_url:"https://compute.googleapis.com/" ~status:"status"
+               ~done_value:"DONE" ~wait:true ())
+            Schemas_7.Operation.jsont))
+    ()
 
 let report_faulty ~project ~zone ~parent_name ~reservation_sub_block ?request_id
     ~body () =
@@ -163,7 +186,14 @@ let report_faulty ~project ~zone ~parent_name ~reservation_sub_block ?request_id
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_12.Reservation_sub_blocks_report_faulty_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_7.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.self_link
+               ~base_url:"https://compute.googleapis.com/" ~status:"status"
+               ~done_value:"DONE" ~wait:true ())
+            Schemas_7.Operation.jsont))
+    ()
 
 let set_iam_policy ~project ~zone ~parent_resource ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"

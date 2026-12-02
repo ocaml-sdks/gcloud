@@ -25,7 +25,8 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_16.List_tasks_response.t Gcloud_runtime.op
+  (Schemas_16.List_tasks_response.t, Schemas_16.Task.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists Tasks from an Execution of a Job.\n\n\
    {b Request:} [GET /v2/{parent}/tasks]\n\n\
@@ -35,7 +36,7 @@ val list :
    [https://www.googleapis.com/auth/run], \
    [https://www.googleapis.com/auth/run.readonly].\n\n\
    {b Pages:} the items are in [tasks]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param parent Required. The Execution from which the Tasks should be \
    listed. To list all Tasks across Executions of a Job, use \"-\" instead of \
    Execution name. To list all Tasks across Jobs, use \"-\" instead of Job \

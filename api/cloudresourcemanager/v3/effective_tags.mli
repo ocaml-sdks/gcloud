@@ -13,7 +13,10 @@ val list :
   ?page_token:string ->
   ?parent:string ->
   unit ->
-  Schemas_1.List_effective_tags_response.t Gcloud_runtime.op
+  ( Schemas_1.List_effective_tags_response.t,
+    Schemas_1.Effective_tag.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Return a list of effective tags for the given Google Cloud resource, as \
    specified in [parent].\n\n\
@@ -23,7 +26,7 @@ val list :
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
    {b Pages:} the items are in [effectiveTags]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter).\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param page_size Optional. The maximum number of effective tags to return \
    in the response. The server allows a maximum of 300 effective tags to \
    return in a single page. If unspecified, the server will use 100 as the \

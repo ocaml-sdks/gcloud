@@ -95,7 +95,17 @@ let list ~bucket ?page_size ?page_token ?prefix () =
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "prefix" Stdlib.Fun.id prefix;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_13.Managed_folders_schema.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_13.Managed_folders_schema.items with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_13.Managed_folders_schema.next_page_token)
+            Schemas_13.Managed_folders_schema.jsont))
+    ()
 
 let set_iam_policy ~bucket ~managed_folder ?user_project ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://storage.googleapis.com/"

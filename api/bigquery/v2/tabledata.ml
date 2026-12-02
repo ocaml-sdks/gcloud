@@ -81,4 +81,14 @@ let list ~project_id ~dataset_id ~table_id
            Gcloud_runtime.Query.opt "startIndex" Gcloud_runtime.uint64_to_string
              start_index;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_21.Table_data_list.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_21.Table_data_list.rows with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_21.Table_data_list.page_token)
+            Schemas_21.Table_data_list.jsont))
+    ()

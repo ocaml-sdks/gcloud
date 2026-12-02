@@ -142,7 +142,16 @@ let get_query_results ~project_id ~job_id
              start_index;
            Gcloud_runtime.Query.opt "timeoutMs" Stdlib.string_of_int timeout_ms;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_7.Get_query_results_response.jsont)
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_7.Get_query_results_response.rows with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_7.Get_query_results_response.page_token)
+            Schemas_7.Get_query_results_response.jsont))
     ()
 
 let insert ~project_id ~body () =
@@ -183,7 +192,17 @@ let list ~project_id ?all_users ?max_creation_time ?max_results
            Gcloud_runtime.Query.opt_list "stateFilter" State_filter.to_string
              state_filter;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_8.Job_list.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_8.Job_list.jobs with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_8.Job_list.next_page_token)
+            Schemas_8.Job_list.jsont))
+    ()
 
 let query ~project_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://bigquery.googleapis.com/"

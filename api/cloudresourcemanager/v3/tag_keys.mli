@@ -12,7 +12,7 @@ val create :
   ?validate_only:bool ->
   body:Schemas_8.Tag_key.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Schemas_8.Tag_key.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new TagKey. If another request with the same parameters is sent while the original request is in process, the second request will receive an error. A maximum of 1000 TagKeys can exist under a parent at any given time.
 
 {b Request:} [POST /v3/tagKeys]
@@ -21,6 +21,8 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Tag_key.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param validate_only Optional. Set to true to perform validations necessary for creating the resource, but not actually perform the action. *)
 
 val delete :
@@ -28,7 +30,7 @@ val delete :
   ?etag:string ->
   ?validate_only:bool ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Schemas_8.Tag_key.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a TagKey. The TagKey cannot be deleted if it has any child TagValues.
 
 {b Request:} [DELETE /v3/{name}]
@@ -36,6 +38,8 @@ val delete :
 {b Method:} [cloudresourcemanager.tagKeys.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Tag_key.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The resource name of a TagKey to be deleted in the format [tagKeys/123]. The TagKey cannot be a parent of any existing TagValues or it will not be deleted successfully. Pattern: [^tagKeys/[^/]+$].
 
@@ -96,7 +100,10 @@ val list :
   ?page_token:string ->
   ?parent:string ->
   unit ->
-  Schemas_8.List_tag_keys_response.t Gcloud_runtime.op
+  ( Schemas_8.List_tag_keys_response.t,
+    Schemas_8.Tag_key.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists all TagKeys for a parent resource.
 
 {b Request:} [GET /v3/tagKeys]
@@ -105,7 +112,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [tagKeys]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [tagKeys]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param page_size Optional. The maximum number of TagKeys to return in the response. The server allows a maximum of 300 TagKeys to return. If unspecified, the server will use 100 as the default.
 
@@ -119,7 +126,7 @@ val patch :
   ?validate_only:bool ->
   body:Schemas_8.Tag_key.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Schemas_8.Tag_key.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the attributes of the TagKey resource.
 
 {b Request:} [PATCH /v3/{name}]
@@ -127,6 +134,8 @@ val patch :
 {b Method:} [cloudresourcemanager.tagKeys.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Tag_key.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Immutable. The resource name for a TagKey. Must be in the format [tagKeys/{tag_key_id}], where [tag_key_id] is the generated numeric id for the TagKey. Pattern: [^tagKeys/[^/]+$].
 

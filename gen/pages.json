@@ -1,8 +1,8 @@
 {
-  "_comment": "gen/pages.json: the member holding the items of the paginated methods the rule of gen/src/discovery.ml (pages) does not resolve, by API and method id. Skeleton (2026-12-01): the methods of the 311 preferred versions left unresolved, with why, from the documents of the Discovery directory fetched that day (not the pinned gen/spec, which has only the generated APIs). Fill items (a member name) to resolve one.",
+  "_comment": "gen/pages.json: the paginated methods of the 311 preferred versions that the rule of gen/src/discovery.ml (pages) does not resolve, by API and method id, with why, from the documents of the Discovery directory fetched 2026-12-01 (not the pinned gen/spec, which has only the generated APIs). items: the member holding the items, where the document decides it (2026-12-01, Phase 3); next: the member holding the next page token, if not nextPageToken. Methods left with items null offer no paging helper: no token to send or none answered (watch methods, single-page lists), items in a map (Compute's aggregatedList), or several lists of equal standing.",
   "admin:reports_v1": {
     "reports.customerUsageReports.get": {
-      "items": null,
+      "items": "usageReports",
       "why": "arrays: usageReports, warnings"
     },
     "reports.activities.watch": {
@@ -10,23 +10,23 @@
       "why": "no nextPageToken in the response"
     },
     "reports.entityUsageReports.get": {
-      "items": null,
+      "items": "usageReports",
       "why": "arrays: usageReports, warnings"
     },
     "reports.userUsageReport.get": {
-      "items": null,
+      "items": "usageReports",
       "why": "arrays: usageReports, warnings"
     }
   },
   "agenciesandbrands:v1": {
     "agenciesandbrands.agencies.reports.results.fetchRows": {
-      "items": null,
+      "items": "rows",
       "why": "arrays: rows, dateRanges"
     }
   },
   "aiplatform:v1": {
     "aiplatform.projects.locations.deploymentResourcePools.queryDeployedModels": {
-      "items": null,
+      "items": "deployedModelRefs",
       "why": "arrays: deployedModelRefs, deployedModels"
     },
     "aiplatform.projects.locations.memoryBanks.memories.retrieve": {
@@ -40,11 +40,11 @@
   },
   "apigee:v1": {
     "apigee.organizations.environments.securityStats.queryTabularStats": {
-      "items": null,
+      "items": "values",
       "why": "arrays: values, columns"
     },
     "apigee.organizations.environments.securityStats.queryTimeSeriesStats": {
-      "items": null,
+      "items": "values",
       "why": "arrays: columns, values"
     }
   },
@@ -56,12 +56,14 @@
   },
   "bigquery:v2": {
     "bigquery.tabledata.list": {
-      "items": null,
-      "why": "no nextPageToken in the response"
+      "items": "rows",
+      "why": "no nextPageToken in the response",
+      "next": "pageToken"
     },
     "bigquery.jobs.getQueryResults": {
-      "items": null,
-      "why": "no nextPageToken in the response"
+      "items": "rows",
+      "why": "no nextPageToken in the response",
+      "next": "pageToken"
     }
   },
   "blogger:v3": {
@@ -82,7 +84,7 @@
   },
   "calendar:v3": {
     "calendar.events.list": {
-      "items": null,
+      "items": "items",
       "why": "arrays: items, defaultReminders"
     },
     "calendar.events.watch": {
@@ -90,7 +92,7 @@
       "why": "no nextPageToken in the response"
     },
     "calendar.events.instances": {
-      "items": null,
+      "items": "items",
       "why": "arrays: items, defaultReminders"
     },
     "calendar.settings.watch": {
@@ -108,7 +110,7 @@
   },
   "chat:v1": {
     "chat.spaces.search": {
-      "items": null,
+      "items": "results",
       "why": "arrays: spaces, results"
     }
   },
@@ -120,7 +122,7 @@
   },
   "cloudnumberregistry:v1alpha": {
     "cloudnumberregistry.projects.locations.registryBooks.searchIpResources": {
-      "items": null,
+      "items": "results",
       "why": "arrays: ranges, unreachable, results"
     }
   },
@@ -154,21 +156,217 @@
       "why": "no nextPageToken in the response"
     },
     "compute.subnetworks.listUsable": {
-      "items": null,
+      "items": "items",
       "why": "arrays: unreachables, scopedWarnings, items"
     },
     "compute.securityPolicies.listPreconfiguredExpressionSets": {
       "items": null,
       "why": "no nextPageToken in the response"
+    },
+    "compute.instanceGroups.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.nodeTypes.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.forwardingRules.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.routers.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.regionCommitments.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.targetVpnGateways.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.vpnTunnels.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.machineTypes.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.publicDelegatedPrefixes.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.backendServices.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.nodeTemplates.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.regionHealthAggregationPolicies.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.nodeGroups.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.networkFirewallPolicies.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.networkEndpointGroups.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.diskTypes.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.serviceAttachments.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.instantSnapshots.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.targetHttpProxies.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.targetInstances.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.vpnGateways.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.globalVmExtensionPolicies.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.instanceGroupManagers.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.regionHealthCheckServices.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.targetHttpsProxies.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.instances.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.regionNotificationEndpoints.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.urlMaps.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.acceleratorTypes.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.healthChecks.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.interconnectAttachments.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.targetPools.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.resourcePolicies.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.targetTcpProxies.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.globalOperations.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.addresses.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.reservations.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.networkEdgeSecurityServices.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.sslPolicies.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.packetMirrorings.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.autoscalers.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.subnetworks.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.regionCompositeHealthChecks.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.storagePools.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.regionHealthSources.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.securityPolicies.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.sslCertificates.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.disks.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
+    },
+    "compute.futureReservations.aggregatedList": {
+      "items": null,
+      "why": "arrays: unreachables (the items are a map, by scope)"
     }
   },
   "connectors:v2": {
     "connectors.projects.locations.connections.entityTypes.list": {
-      "items": null,
+      "items": "types",
       "why": "arrays: unsupportedTypeNames, types"
     },
     "connectors.projects.locations.connections.actions.list": {
-      "items": null,
+      "items": "actions",
       "why": "arrays: unsupportedActionNames, actions"
     }
   },
@@ -180,23 +378,23 @@
   },
   "curationpartners:v1": {
     "curationpartners.curators.reports.results.fetchRows": {
-      "items": null,
+      "items": "rows",
       "why": "arrays: dateRanges, rows"
     }
   },
   "dataflow:v1b3": {
     "dataflow.projects.jobs.messages.list": {
-      "items": null,
+      "items": "jobMessages",
       "why": "arrays: autoscalingEvents, jobMessages"
     },
     "dataflow.projects.locations.jobs.messages.list": {
-      "items": null,
+      "items": "jobMessages",
       "why": "arrays: autoscalingEvents, jobMessages"
     }
   },
   "datafusion:v1": {
     "datafusion.projects.locations.versions.list": {
-      "items": null,
+      "items": "versions",
       "why": "arrays: versions, availableVersions"
     }
   },
@@ -206,33 +404,33 @@
       "why": "no pageToken parameter or request member"
     },
     "dfareporting.reportData.query": {
-      "items": null,
+      "items": "rows",
       "why": "arrays: rows, columnHeaders"
     }
   },
   "discoveryengine:v1": {
     "discoveryengine.projects.locations.dataStores.servingConfigs.searchLite": {
-      "items": null,
+      "items": "results",
       "why": "arrays: appliedControls, results, facets, searchLinkPromotions"
     },
     "discoveryengine.projects.locations.dataStores.servingConfigs.search": {
-      "items": null,
+      "items": "results",
       "why": "arrays: appliedControls, results, facets, searchLinkPromotions"
     },
     "discoveryengine.projects.locations.collections.engines.servingConfigs.search": {
-      "items": null,
+      "items": "results",
       "why": "arrays: appliedControls, results, facets, searchLinkPromotions"
     },
     "discoveryengine.projects.locations.collections.engines.servingConfigs.searchLite": {
-      "items": null,
+      "items": "results",
       "why": "arrays: appliedControls, results, facets, searchLinkPromotions"
     },
     "discoveryengine.projects.locations.collections.dataStores.servingConfigs.searchLite": {
-      "items": null,
+      "items": "results",
       "why": "arrays: appliedControls, results, facets, searchLinkPromotions"
     },
     "discoveryengine.projects.locations.collections.dataStores.servingConfigs.search": {
-      "items": null,
+      "items": "results",
       "why": "arrays: appliedControls, results, facets, searchLinkPromotions"
     }
   },
@@ -244,7 +442,7 @@
   },
   "fitness:v1": {
     "fitness.users.sessions.list": {
-      "items": null,
+      "items": "session",
       "why": "arrays: session, deletedSession"
     },
     "fitness.users.dataSources.dataPointChanges.list": {
@@ -264,41 +462,41 @@
   },
   "jobs:v4": {
     "jobs.projects.tenants.jobs.search": {
-      "items": null,
+      "items": "matchingJobs",
       "why": "arrays: histogramQueryResults, matchingJobs, locationFilters"
     },
     "jobs.projects.tenants.jobs.searchForAlert": {
-      "items": null,
+      "items": "matchingJobs",
       "why": "arrays: histogramQueryResults, matchingJobs, locationFilters"
     }
   },
   "monitoring:v3": {
     "monitoring.projects.timeSeries.query": {
-      "items": null,
+      "items": "timeSeriesData",
       "why": "arrays: timeSeriesData, partialErrors"
     },
     "monitoring.projects.timeSeries.list": {
-      "items": null,
+      "items": "timeSeries",
       "why": "arrays: timeSeries, executionErrors, unreachable"
     },
     "monitoring.folders.timeSeries.list": {
-      "items": null,
+      "items": "timeSeries",
       "why": "arrays: timeSeries, executionErrors, unreachable"
     },
     "monitoring.organizations.timeSeries.list": {
-      "items": null,
+      "items": "timeSeries",
       "why": "arrays: timeSeries, executionErrors, unreachable"
     }
   },
   "places:v1": {
     "places.places.searchText": {
-      "items": null,
+      "items": "places",
       "why": "arrays: routingSummaries, places, contextualContents"
     }
   },
   "recommendationengine:v1beta1": {
     "recommendationengine.projects.locations.catalogs.eventStores.placements.predict": {
-      "items": null,
+      "items": "results",
       "why": "arrays: itemsMissingInCatalog, results"
     }
   },
@@ -308,7 +506,7 @@
       "why": "no nextPageToken in the response"
     },
     "retail.projects.locations.catalogs.servingConfigs.search": {
-      "items": null,
+      "items": "results",
       "why": "arrays: facets, appliedControls, experimentInfo, results, invalidConditionBoostSpecs"
     },
     "retail.projects.locations.catalogs.placements.predict": {
@@ -316,29 +514,29 @@
       "why": "no nextPageToken in the response"
     },
     "retail.projects.locations.catalogs.placements.search": {
-      "items": null,
+      "items": "results",
       "why": "arrays: facets, appliedControls, experimentInfo, results, invalidConditionBoostSpecs"
     }
   },
   "searchads360:v23": {
     "searchads360.customers.searchAds360.search": {
-      "items": null,
+      "items": "results",
       "why": "arrays: conversionCustomMetricHeaders, results, customColumnHeaders, metricAttributes, rawEventConversionMetricHeaders, rawEventConversionDimensionHeaders, conversionCustomDimensionHeaders"
     }
   },
   "spanner:v1": {
     "spanner.projects.instances.instancePartitionOperations.list": {
-      "items": null,
+      "items": "operations",
       "why": "arrays: operations, unreachableInstancePartitions"
     }
   },
   "sqladmin:v1": {
     "sql.instances.list": {
-      "items": null,
+      "items": "items",
       "why": "arrays: warnings, items"
     },
     "sql.Backups.ListBackups": {
-      "items": null,
+      "items": "backups",
       "why": "arrays: backups, warnings"
     },
     "sql.users.list": {
@@ -348,7 +546,7 @@
   },
   "storage:v1": {
     "storage.objects.list": {
-      "items": null,
+      "items": "items",
       "why": "arrays: items, prefixes"
     }
   },
@@ -378,6 +576,12 @@
     "youtube.videoCategories.list": {
       "items": null,
       "why": "no pageToken parameter or request member"
+    }
+  },
+  "businessprofileperformance:v1": {
+    "businessprofileperformance.locations.searchkeywords.impressions.monthly.list": {
+      "items": null,
+      "why": "nextPageToken in bytes (format byte: decoded, it could not be sent back as received)"
     }
   }
 }

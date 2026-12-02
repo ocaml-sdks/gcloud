@@ -36,7 +36,7 @@ val create_async :
   ?bucket_id:string ->
   body:Schemas_11.Log_bucket.t ->
   unit ->
-  Schemas_12.Operation.t Gcloud_runtime.op
+  Schemas_11.Log_bucket.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a log bucket asynchronously that can be used to store log \
    entries.After a bucket has been created, the bucket's location cannot be \
@@ -46,6 +46,9 @@ val create_async :
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/logging.admin].\n\n\
+   {b Long-running operation:} its result is a \
+   {!Gcloud_logging_v2.Log_bucket.t} (from [gen/annotations]): wait for it \
+   with [Gcloud_lwt.Operation.wait].\n\n\
    @param parent Required. The resource in which to create the log bucket: \
    \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" For \
    example:\"projects/my-project/locations/global\" Pattern: \
@@ -96,7 +99,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_11.List_buckets_response.t Gcloud_runtime.op
+  ( Schemas_11.List_buckets_response.t,
+    Schemas_11.Log_bucket.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists log buckets.\n\n\
    {b Request:} [GET /v2/{parent}/buckets]\n\n\
@@ -107,7 +113,7 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [buckets]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param parent Required. The parent resource whose buckets are to be listed: \
    \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" \
    \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]\" \
@@ -180,7 +186,7 @@ val update_async :
   ?update_mask:string ->
   body:Schemas_11.Log_bucket.t ->
   unit ->
-  Schemas_12.Operation.t Gcloud_runtime.op
+  Schemas_11.Log_bucket.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates a log bucket asynchronously.If the bucket has a lifecycle_state of \
    DELETE_REQUESTED, then FAILED_PRECONDITION will be returned.After a bucket \
@@ -190,6 +196,9 @@ val update_async :
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/logging.admin].\n\n\
+   {b Long-running operation:} its result is a \
+   {!Gcloud_logging_v2.Log_bucket.t} (from [gen/annotations]): wait for it \
+   with [Gcloud_lwt.Operation.wait].\n\n\
    @param name Required. The full resource name of the bucket to update. \
    \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
    \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \

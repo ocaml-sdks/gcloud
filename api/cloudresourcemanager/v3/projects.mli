@@ -9,16 +9,23 @@
     Each function describes a request; run it with a transport. *)
 
 val create :
-  body:Schemas_6.Project.t -> unit -> Schemas_3.Operation.t Gcloud_runtime.op
+  body:Schemas_6.Project.t ->
+  unit ->
+  Schemas_6.Project.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Requests that a new project be created. The result is an [Operation] which can be used to track the creation process. This process usually takes a few seconds, but can sometimes take much longer. The tracking [Operation] is automatically deleted after a few hours, so there is no need to call [DeleteOperation].
 
 {b Request:} [POST /v3/projects]
 
 {b Method:} [cloudresourcemanager.projects.create].
 
-{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform]. *)
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-val delete : name:string -> unit -> Schemas_3.Operation.t Gcloud_runtime.op
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Project.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait]. *)
+
+val delete :
+  name:string ->
+  unit ->
+  Schemas_6.Project.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Marks the project identified by the specified [name] (for example, [projects/415104041262]) for deletion. This method will only affect the project if it has a lifecycle state of ACTIVE. This method changes the Project's lifecycle state from ACTIVE to DELETE_REQUESTED. The deletion starts at an unspecified time, at which point the Project is no longer accessible. Until the deletion completes, you can check the lifecycle state checked by retrieving the project with GetProject, and the project remains visible to ListProjects. However, you cannot update the project. After the deletion completes, the project is not retrievable by the GetProject, ListProjects, and SearchProjects methods. The caller must have [resourcemanager.projects.delete] permissions for this project.
 
 {b Request:} [DELETE /v3/{name}]
@@ -26,6 +33,8 @@ val delete : name:string -> unit -> Schemas_3.Operation.t Gcloud_runtime.op
 {b Method:} [cloudresourcemanager.projects.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Project.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the Project (for example, [projects/415104041262]). Pattern: [^projects/[^/]+$]. *)
 
@@ -61,7 +70,10 @@ val list :
   ?parent:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_6.List_projects_response.t Gcloud_runtime.op
+  ( Schemas_6.List_projects_response.t,
+    Schemas_6.Project.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists projects that are direct children of the specified folder or organization resource. [list()] provides a strongly consistent view of the projects underneath the specified parent resource. [list()] returns projects sorted based upon the (ascending) lexical ordering of their [display_name]. The caller must have [resourcemanager.projects.list] permission on the identified parent.
 
 {b Request:} [GET /v3/projects]
@@ -70,7 +82,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [projects]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [projects]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param page_size Optional. The maximum number of projects to return in the response. The server can return fewer projects than requested. If unspecified, server picks an appropriate default.
 
@@ -84,7 +96,7 @@ val move :
   name:string ->
   body:Schemas_6.Move_project_request.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Schemas_6.Project.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Moves a project to another place in your resource hierarchy, under a new resource parent. Returns an operation which can be used to track the process of the project move workflow. Upon success, the [Operation.response] field will be populated with the moved project. The caller must have [resourcemanager.projects.move] permission on the project, on the project's current and proposed new parent. If project has no current parent, or it currently does not have an associated organization resource, you will also need the [resourcemanager.projects.setIamPolicy] permission in the project.
 
 {b Request:} [POST /v3/{name}:move]
@@ -93,6 +105,8 @@ val move :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Project.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param name Required. The name of the project to move. Pattern: [^projects/[^/]+$]. *)
 
 val patch :
@@ -100,7 +114,7 @@ val patch :
   ?update_mask:string ->
   body:Schemas_6.Project.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Schemas_6.Project.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates the [display_name] and labels of the project identified by the \
    specified [name] (for example, [projects/415104041262]). Deleting all \
@@ -110,6 +124,9 @@ val patch :
    {b Method:} [cloudresourcemanager.projects.patch].\n\n\
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform].\n\n\
+   {b Long-running operation:} its result is a \
+   {!Gcloud_cloudresourcemanager_v3.Project.t} (from [gen/annotations]): wait \
+   for it with [Gcloud_lwt.Operation.wait].\n\n\
    @param name Output only. The unique resource name of the project. It is an \
    int64 generated number prefixed by \"projects/\". Example: \
    [projects/415104041262] Pattern: [^projects/[^/]+$].\n\n\
@@ -120,7 +137,10 @@ val search :
   ?page_token:string ->
   ?query:string ->
   unit ->
-  Schemas_6.Search_projects_response.t Gcloud_runtime.op
+  ( Schemas_6.Search_projects_response.t,
+    Schemas_6.Project.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Searches for projects on which the caller has the \
    [resourcemanager.projects.get] permission and that match the specified \
@@ -135,7 +155,7 @@ val search :
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
    {b Pages:} the items are in [projects]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter).\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param page_size Optional. The maximum number of projects to return in the \
    response. The server can return fewer projects than requested. If \
    unspecified, server picks an appropriate default.\n\n\
@@ -199,7 +219,7 @@ val undelete :
   name:string ->
   body:Schemas_6.Undelete_project_request.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Schemas_6.Project.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Restores the project identified by the specified [name] (for example, [projects/415104041262]). You can only use this method for a project that has a lifecycle state of DELETE_REQUESTED. After deletion starts, the project cannot be restored. The caller must have [resourcemanager.projects.undelete] permission for this project.
 
 {b Request:} [POST /v3/{name}:undelete]
@@ -207,6 +227,8 @@ val undelete :
 {b Method:} [cloudresourcemanager.projects.undelete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Project.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the project (for example, [projects/415104041262]). Required. Pattern: [^projects/[^/]+$]. *)
 

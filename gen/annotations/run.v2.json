@@ -1,0 +1,119 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of run:v2, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "run.projects.locations.instances.create": {
+      "response": "GoogleCloudRunV2Instance",
+      "metadata": "GoogleCloudRunV2Instance",
+      "rpc": "google.cloud.run.v2.Instances/CreateInstance",
+      "match": "path"
+    },
+    "run.projects.locations.instances.delete": {
+      "response": "GoogleCloudRunV2Instance",
+      "metadata": "GoogleCloudRunV2Instance",
+      "rpc": "google.cloud.run.v2.Instances/DeleteInstance",
+      "match": "path"
+    },
+    "run.projects.locations.instances.patch": {
+      "response": "GoogleCloudRunV2Instance",
+      "metadata": "GoogleCloudRunV2Instance",
+      "rpc": "google.cloud.run.v2.Instances/UpdateInstance",
+      "match": "path"
+    },
+    "run.projects.locations.instances.start": {
+      "response": "GoogleCloudRunV2Instance",
+      "metadata": "GoogleCloudRunV2Instance",
+      "rpc": "google.cloud.run.v2.Instances/StartInstance",
+      "match": "path"
+    },
+    "run.projects.locations.instances.stop": {
+      "response": "GoogleCloudRunV2Instance",
+      "metadata": "GoogleCloudRunV2Instance",
+      "rpc": "google.cloud.run.v2.Instances/StopInstance",
+      "match": "path"
+    },
+    "run.projects.locations.jobs.create": {
+      "response": "GoogleCloudRunV2Job",
+      "metadata": "GoogleCloudRunV2Job",
+      "rpc": "google.cloud.run.v2.Jobs/CreateJob",
+      "match": "path"
+    },
+    "run.projects.locations.jobs.delete": {
+      "response": "GoogleCloudRunV2Job",
+      "metadata": "GoogleCloudRunV2Job",
+      "rpc": "google.cloud.run.v2.Jobs/DeleteJob",
+      "match": "path"
+    },
+    "run.projects.locations.jobs.executions.cancel": {
+      "response": "GoogleCloudRunV2Execution",
+      "metadata": "GoogleCloudRunV2Execution",
+      "rpc": "google.cloud.run.v2.Executions/CancelExecution",
+      "match": "path"
+    },
+    "run.projects.locations.jobs.executions.delete": {
+      "response": "GoogleCloudRunV2Execution",
+      "metadata": "GoogleCloudRunV2Execution",
+      "rpc": "google.cloud.run.v2.Executions/DeleteExecution",
+      "match": "path"
+    },
+    "run.projects.locations.jobs.patch": {
+      "response": "GoogleCloudRunV2Job",
+      "metadata": "GoogleCloudRunV2Job",
+      "rpc": "google.cloud.run.v2.Jobs/UpdateJob",
+      "match": "path"
+    },
+    "run.projects.locations.jobs.run": {
+      "response": "GoogleCloudRunV2Execution",
+      "metadata": "GoogleCloudRunV2Execution",
+      "rpc": "google.cloud.run.v2.Jobs/RunJob",
+      "match": "path"
+    },
+    "run.projects.locations.services.create": {
+      "response": "GoogleCloudRunV2Service",
+      "metadata": "GoogleCloudRunV2Service",
+      "rpc": "google.cloud.run.v2.Services/CreateService",
+      "match": "path"
+    },
+    "run.projects.locations.services.delete": {
+      "response": "GoogleCloudRunV2Service",
+      "metadata": "GoogleCloudRunV2Service",
+      "rpc": "google.cloud.run.v2.Services/DeleteService",
+      "match": "path"
+    },
+    "run.projects.locations.services.patch": {
+      "response": "GoogleCloudRunV2Service",
+      "metadata": "GoogleCloudRunV2Service",
+      "rpc": "google.cloud.run.v2.Services/UpdateService",
+      "match": "path"
+    },
+    "run.projects.locations.services.revisions.delete": {
+      "response": "GoogleCloudRunV2Revision",
+      "metadata": "GoogleCloudRunV2Revision",
+      "rpc": "google.cloud.run.v2.Revisions/DeleteRevision",
+      "match": "path"
+    },
+    "run.projects.locations.workerPools.create": {
+      "response": "GoogleCloudRunV2WorkerPool",
+      "metadata": "GoogleCloudRunV2WorkerPool",
+      "rpc": "google.cloud.run.v2.WorkerPools/CreateWorkerPool",
+      "match": "path"
+    },
+    "run.projects.locations.workerPools.delete": {
+      "response": "GoogleCloudRunV2WorkerPool",
+      "metadata": "GoogleCloudRunV2WorkerPool",
+      "rpc": "google.cloud.run.v2.WorkerPools/DeleteWorkerPool",
+      "match": "path"
+    },
+    "run.projects.locations.workerPools.patch": {
+      "response": "GoogleCloudRunV2WorkerPool",
+      "metadata": "GoogleCloudRunV2WorkerPool",
+      "rpc": "google.cloud.run.v2.WorkerPools/UpdateWorkerPool",
+      "match": "path"
+    },
+    "run.projects.locations.workerPools.revisions.delete": {
+      "response": "GoogleCloudRunV2Revision",
+      "metadata": "GoogleCloudRunV2Revision",
+      "rpc": "google.cloud.run.v2.Revisions/DeleteRevision",
+      "match": "path"
+    }
+  }
+}

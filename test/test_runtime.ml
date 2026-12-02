@@ -60,3 +60,113 @@ let () =
     (P.Projects.Topics.get ~topic:"projects/p/topics/t" ());
   request ~auth:(Gcloud_runtime.Api_key "AIza")
     (P.Projects.Topics.list ~project:"projects/p" ~page_size:10 ())
+
+(* Typed details, as live (dev/notes/phase3.md) and from
+   google/rpc/error_details.proto. *)
+let details body =
+  match Gcloud_runtime.decode_json Gcloud_runtime.api_error_jsont body with
+  | Error e -> print_endline e
+  | Ok e ->
+      let module D = Gcloud_runtime.Details in
+      List.iter
+        (function
+          | D.Error_info i ->
+              Printf.printf "  ErrorInfo %s %s [%s]\n" i.reason i.domain
+                (String.concat "; "
+                   (List.map (fun (k, v) -> k ^ "=" ^ v) i.metadata))
+          | Retry_info d -> Printf.printf "  RetryInfo %gs\n" d
+          | Quota_failure l ->
+              List.iter
+                (fun (v : D.quota_violation) ->
+                  Printf.printf "  QuotaFailure %s %s %s %s\n" v.subject
+                    v.quota_metric v.quota_id
+                    (Option.fold ~none:"-" ~some:Int64.to_string v.quota_value))
+                l
+          | Bad_request l ->
+              List.iter
+                (fun (v : D.field_violation) ->
+                  Printf.printf "  BadRequest %s: %s%s\n" v.field v.description
+                    (match v.localized_message with
+                    | Some m -> " (" ^ m.locale ^ ": " ^ m.message ^ ")"
+                    | None -> ""))
+                l
+          | Precondition_failure l ->
+              List.iter
+                (fun (v : D.precondition_violation) ->
+                  Printf.printf "  PreconditionFailure %s %s\n" v.type_
+                    v.subject)
+                l
+          | Help l ->
+              List.iter
+                (fun (l : D.link) ->
+                  Printf.printf "  Help %s %s\n" l.description l.url)
+                l
+          | Localized_message m ->
+              Printf.printf "  LocalizedMessage %s %s\n" m.locale m.message
+          | Resource_info r ->
+              Printf.printf "  ResourceInfo %s %s\n" r.resource_type
+                r.resource_name
+          | Request_info r -> Printf.printf "  RequestInfo %s\n" r.request_id
+          | Debug_info d ->
+              Printf.printf "  DebugInfo %d %s\n"
+                (List.length d.stack_entries)
+                d.detail
+          | Other _ -> print_endline "  other")
+        (D.of_error e);
+      Printf.printf "  retry_delay %s, error_info %s, %d field violations\n"
+        (Option.fold ~none:"-" ~some:string_of_float (D.retry_delay e))
+        (Option.fold ~none:"-"
+           ~some:(fun (i : D.error_info) -> i.reason)
+           (D.error_info e))
+        (List.length (D.bad_request e))
+
+let () =
+  print_endline "== details";
+  details
+    {|{"error":{"code":400,"message":"m","status":"INVALID_ARGUMENT","details":[
+      {"@type":"type.googleapis.com/google.rpc.BadRequest","fieldViolations":[{"field":"secret.ttl","description":"Invalid value","localizedMessage":{"locale":"en","message":"invalide"}}]},
+      {"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"SERVICE_DISABLED","domain":"googleapis.com","metadata":{"service":"x.googleapis.com"}},
+      {"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"1.500s"},
+      {"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"subject":"project:p","quotaMetric":"m","quotaId":"q","quotaValue":"100"}]},
+      {"@type":"type.googleapis.com/google.rpc.PreconditionFailure","violations":[{"type":"googleapis.com","subject":"?error_code=220002"}]},
+      {"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"console","url":"https://console.cloud.google.com"}]},
+      {"@type":"type.googleapis.com/google.rpc.LocalizedMessage","locale":"en-US","message":"lm"},
+      {"@type":"type.googleapis.com/google.rpc.ResourceInfo","resourceType":"topic","resourceName":"t"},
+      {"@type":"type.googleapis.com/google.rpc.RequestInfo","requestId":"r1"},
+      {"@type":"type.googleapis.com/google.rpc.DebugInfo","stackEntries":["a","b"],"detail":"d"},
+      {"@type":"type.googleapis.com/google.example.Unknown"}]}}|};
+  print_endline "== google.rpc.Status of operations";
+  List.iter
+    (fun code ->
+      let e =
+        Gcloud_runtime.of_status
+          (match
+             Gcloud_runtime.decode_json Jsont.json
+               (Printf.sprintf {|{"code":%d,"message":"m"}|} code)
+           with
+          | Ok j -> j
+          | Error e -> failwith e)
+      in
+      Printf.printf "  %d: %d %s\n" code e.code (Option.get e.status))
+    [ 1; 3; 5; 6; 7; 8; 9; 14; 16; 99 ];
+  print_endline "== idempotent methods";
+  List.iter
+    (fun (what, op) ->
+      let r = Gcloud_runtime.retry_for Gcloud_runtime.retry op in
+      Printf.printf "  %s: idempotent %b, retries %d; forced: %d\n" what
+        (Gcloud_runtime.idempotent op)
+        r.max_retries
+        (Gcloud_runtime.retry_for ~idempotent:true Gcloud_runtime.retry op)
+          .max_retries)
+    [
+      ("GET", Gcloud_runtime.make ~meth:`GET ~path:"/" ~response:Empty ());
+      ("PUT", Gcloud_runtime.make ~meth:`PUT ~path:"/" ~response:Empty ());
+      ("DELETE", Gcloud_runtime.make ~meth:`DELETE ~path:"/" ~response:Empty ());
+      ("POST", Gcloud_runtime.make ~meth:`POST ~path:"/" ~response:Empty ());
+      ("PATCH", Gcloud_runtime.make ~meth:`PATCH ~path:"/" ~response:Empty ());
+    ];
+  print_endline "== RetryInfo as the runners' body delay";
+  Printf.printf "  %s\n"
+    (Option.fold ~none:"-" ~some:string_of_float
+       (Gcloud_runtime.retry.body_delay ~status:429
+          {|{"error":{"code":429,"details":[{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"2s"}]}}|}))

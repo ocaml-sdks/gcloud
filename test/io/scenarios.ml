@@ -1,0 +1,560 @@
+(* Pages, long-running operations and retries against a local fake of
+   Google's APIs (Fake_api), written once for every runner, through
+   generated operations where the committed APIs have them (Pub/Sub and
+   Logging pages, Run, Logging, Storage and Compute operations). The output
+   is the same for every runner. *)
+
+module type RUNNER = sig
+  type 'a io
+  type client
+
+  val client : base_url:string -> client
+  (** Anonymous, retrying after 10 ms. *)
+
+  val return : 'a -> 'a io
+  val bind : 'a io -> ('a -> 'b io) -> 'b io
+  val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
+  val run : ?idempotent:bool -> client -> 'a Gcloud_runtime.op -> 'a io
+
+  val fold_pages :
+    client ->
+    ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc io) ->
+    'acc ->
+    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+    'acc io
+
+  val all :
+    client -> ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op -> 'i list io
+
+  val first_items :
+    client ->
+    int ->
+    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+    'i list io
+  (** Through the runner's iterator. *)
+
+  val wait :
+    ?deadline:float ->
+    ?backoff:Gcloud_runtime.Operation.backoff ->
+    ?cancel_on_timeout:bool ->
+    client ->
+    'a Gcloud_runtime.Operation.t ->
+    'a io
+
+  val cancel : client -> _ Gcloud_runtime.Operation.t -> unit io
+end
+
+module F = Fake_api
+module G = Gcloud_runtime
+module P = Gcloud_pubsub_v1
+module L = Gcloud_logging_v2
+module Run = Gcloud_run_v2
+module S = Gcloud_storage_v1
+module C = Gcloud_compute_v1
+
+let pr fmt = Printf.printf (fmt ^^ "\n%!")
+
+let pct_decode s =
+  let b = Buffer.create (String.length s) in
+  let rec go i =
+    if i < String.length s then
+      match s.[i] with
+      | '%' when i + 2 < String.length s ->
+          Buffer.add_char b
+            (Char.chr (int_of_string ("0x" ^ String.sub s (i + 1) 2)));
+          go (i + 3)
+      | c ->
+          Buffer.add_char b c;
+          go (i + 1)
+  in
+  go 0;
+  Buffer.contents b
+
+let path_of target =
+  match String.index_opt target '?' with
+  | Some i -> String.sub target 0 i
+  | None -> target
+
+let query_of target =
+  match String.index_opt target '?' with
+  | None -> []
+  | Some i ->
+      List.filter_map
+        (fun kv ->
+          match String.index_opt kv '=' with
+          | Some j ->
+              Some
+                ( pct_decode (String.sub kv 0 j),
+                  pct_decode (String.sub kv (j + 1) (String.length kv - j - 1))
+                )
+          | None -> None)
+        (String.split_on_char '&'
+           (String.sub target (i + 1) (String.length target - i - 1)))
+
+(* Requests, with their query sorted (runners order it differently). *)
+let show_requests server =
+  List.iter
+    (fun (r : F.request) ->
+      let q = List.sort compare (query_of r.target) in
+      pr "  > %s %s%s%s" r.meth
+        (pct_decode (path_of r.target))
+        (if q = [] then ""
+         else "?" ^ String.concat "&" (List.map (fun (k, v) -> k ^ "=" ^ v) q))
+        (if r.body = "" then "" else " " ^ r.body))
+    (F.requests server);
+  F.clear server
+
+(* A JSON member of a request body. *)
+let body_member k (r : F.request) =
+  match Jsont_bytesrw.decode_string Jsont.json r.body with
+  | Ok (Jsont.Object (ms, _)) -> (
+      match List.find_opt (fun ((n, _), _) -> n = k) ms with
+      | Some (_, Jsont.String (s, _)) -> Some s
+      | _ -> None)
+  | _ -> None
+
+let counter () = Atomic.make 0
+let next c = Atomic.fetch_and_add c 1
+let fast = { G.Operation.initial = 0.01; multiplier = 1.; max_delay = 0.01 }
+
+module Make (R : RUNNER) = struct
+  let ( let* ) = R.bind
+
+  let result f =
+    R.catch
+      (fun () -> R.bind (f ()) (fun v -> R.return (Ok v)))
+      (function
+        | G.Error (G.Operation_timeout { name; _ }) ->
+            (* Not the time waited, which varies. *)
+            R.return (Error ("operation " ^ name ^ " not done by the deadline"))
+        | G.Error e -> R.return (Error (Format.asprintf "%a" G.pp_error e))
+        | Invalid_argument m -> R.return (Error ("Invalid_argument: " ^ m))
+        | e -> R.return (Error (Printexc.to_string e)))
+
+  let show what pp f =
+    let* r = result f in
+    (match r with
+    | Ok v -> pr "%s: %s" what (pp v)
+    | Error e -> pr "%s: error: %s" what e);
+    R.return ()
+
+  let names l = String.concat " " l
+
+  (* Pages *)
+
+  let topics_page token =
+    let names = function
+      | None -> ([ "t1"; "t2" ], Some "A")
+      | Some "A" -> ([ "t3"; "t4" ], Some "B")
+      | Some "B" -> ([ "t5" ], Some "")
+      | Some _ -> ([], None)
+    in
+    let items, next = names token in
+    Printf.sprintf {|{"topics":[%s]%s}|}
+      (String.concat ","
+         (List.map (Printf.sprintf {|{"name":"projects/p/topics/%s"}|}) items))
+      (match next with
+      | Some n -> Printf.sprintf {|,"nextPageToken":"%s"|} n
+      | None -> "")
+
+  let pages server client =
+    pr "== pages, token in the query (pubsub topics.list)";
+    F.set_handler server (fun r ->
+        F.json (topics_page (List.assoc_opt "pageToken" (query_of r.target))));
+    let list = P.Projects.Topics.list ~project:"projects/p" ~page_size:2 () in
+    let topic_names =
+      List.map (fun (t : P.Topic.t) ->
+          Filename.basename (Option.value ~default:"?" t.name))
+    in
+    let* () =
+      show "all" (fun l -> names (topic_names l)) (fun () -> R.all client list)
+    in
+    show_requests server;
+    let* () =
+      show "fold_pages" string_of_int (fun () ->
+          R.fold_pages client
+            (fun n (_ : _ G.Page.t) -> R.return (n + 1))
+            0 list)
+    in
+    F.clear server;
+    let* () =
+      show "the iterator's first 3 items"
+        (fun l -> names (topic_names l))
+        (fun () -> R.first_items client 3 list)
+    in
+    show_requests server;
+    let* () =
+      show "one page (run)"
+        (fun (p : _ G.Page.t) ->
+          Printf.sprintf "%s, next %s"
+            (names (topic_names p.items))
+            (Option.value ~default:"-" p.next_page_token))
+        (fun () -> R.run client list)
+    in
+    F.clear server;
+    pr "== pages, token in the body (logging entries.list)";
+    F.set_handler server (fun r ->
+        let token = body_member "pageToken" r in
+        let ids, next =
+          match token with
+          | None -> ([ "e1"; "e2" ], {|,"nextPageToken":"X"|})
+          | Some "X" -> ([ "e3" ], "")
+          | Some _ -> ([], "")
+        in
+        F.json
+          (Printf.sprintf {|{"entries":[%s]%s}|}
+             (String.concat ","
+                (List.map (Printf.sprintf {|{"insertId":"%s"}|}) ids))
+             next));
+    let list =
+      L.Entries.list
+        ~body:
+          (L.List_log_entries_request.make ~resource_names:[ "projects/p" ]
+             ~page_size:2 ())
+        ()
+    in
+    let* () =
+      show "all"
+        (fun l ->
+          names
+            (List.map
+               (fun (e : L.Log_entry.t) ->
+                 Option.value ~default:"?" e.insert_id)
+               l))
+        (fun () -> R.all client list)
+    in
+    show_requests server;
+    pr "== pages, a token repeated";
+    F.set_handler server (fun _ ->
+        F.json {|{"topics":[{"name":"t"}],"nextPageToken":"same"}|});
+    let* () =
+      show "all"
+        (fun l -> string_of_int (List.length l))
+        (fun () ->
+          R.all client
+            (P.Projects.Topics.list ~project:"projects/p" ~page_token:"same" ()))
+    in
+    show_requests server;
+    F.set_handler server (fun r ->
+        match body_member "pageToken" r with
+        | None -> F.json {|{"entries":[{}],"nextPageToken":"same"}|}
+        | Some _ -> F.json {|{"entries":[{}],"nextPageToken":"same"}|});
+    let* () =
+      show "all, in the body"
+        (fun l -> string_of_int (List.length l))
+        (fun () -> R.all client list)
+    in
+    show_requests server;
+    pr "== pages, no nextPageToken";
+    F.set_handler server (fun _ -> F.json {|{"topics":[{"name":"t"}]}|});
+    let* () =
+      show "all"
+        (fun l -> string_of_int (List.length l))
+        (fun () ->
+          R.all client (P.Projects.Topics.list ~project:"projects/p" ()))
+    in
+    show_requests server;
+    R.return ()
+
+  (* Retries *)
+
+  let retries server client =
+    let get = P.Projects.Topics.get ~topic:"projects/p/topics/t" () in
+    let publish =
+      P.Projects.Topics.publish ~topic:"projects/p/topics/t"
+        ~body:(P.Publish_request.make ())
+        ()
+    in
+    let fail_first ?(headers = []) status body =
+      let n = counter () in
+      F.set_handler server (fun _ ->
+          if next n = 0 then F.json ~status ~headers body
+          else F.json {|{"name":"t","messageIds":["1"]}|})
+    in
+    let unavailable =
+      {|{"error":{"code":503,"message":"try again","status":"UNAVAILABLE"}}|}
+    in
+    let attempts () =
+      let n = List.length (F.requests server) in
+      F.clear server;
+      string_of_int n
+    in
+    pr "== retries";
+    fail_first 503 unavailable;
+    let* () =
+      show "GET, 503 once"
+        (fun _ -> "ok, attempts " ^ attempts ())
+        (fun () -> R.run client get)
+    in
+    fail_first 503 unavailable;
+    let* () =
+      show "POST, 503 once" (fun _ -> "ok?!") (fun () -> R.run client publish)
+    in
+    pr "  attempts %s" (attempts ());
+    fail_first 503 unavailable;
+    let* () =
+      show "POST ~idempotent:true, 503 once"
+        (fun _ -> "ok, attempts " ^ attempts ())
+        (fun () -> R.run ~idempotent:true client publish)
+    in
+    let retry_info d =
+      Printf.sprintf
+        {|{"error":{"code":429,"message":"slow down","status":"RESOURCE_EXHAUSTED","details":[{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"%s"}]}}|}
+        d
+    in
+    let timed what ?headers status body ~at_least =
+      fail_first ?headers status body;
+      let t0 = Unix.gettimeofday () in
+      let* r = result (fun () -> R.run client get) in
+      let dt = Unix.gettimeofday () -. t0 in
+      (match r with
+      | Ok _ ->
+          pr "%s: ok, attempts %s, waited at least %gs: %b" what (attempts ())
+            at_least (dt >= at_least)
+      | Error e -> pr "%s: error: %s (attempts %s)" what e (attempts ()));
+      R.return ()
+    in
+    let* () =
+      timed "429 with RetryInfo 0.3s" 429 (retry_info "0.3s") ~at_least:0.3
+    in
+    let* () =
+      timed "503 with Retry-After 0.5 and RetryInfo 0.1s"
+        ~headers:[ ("Retry-After", "0.5") ]
+        503 (retry_info "0.1s") ~at_least:0.5
+    in
+    timed "429 with RetryInfo 120s (beyond max_retry_after)" 429
+      (retry_info "120s") ~at_least:0.
+
+  (* Operations *)
+
+  let op_json ?(extra = "") name done_ =
+    Printf.sprintf {|{"name":"%s","done":%b%s}|} name done_ extra
+
+  (* The operation starts, then is polled: [states] are the answers to
+     the polls (the last one repeated). *)
+  let serve_operation server ~name states =
+    let n = counter () in
+    F.set_handler server (fun r ->
+        if
+          r.meth = "POST"
+          && String.ends_with ~suffix:":cancel" (path_of r.target)
+        then F.json "{}"
+        else
+          let i = next n in
+          if i = 0 then F.json (op_json name false)
+          else F.json (List.nth states (min (i - 1) (List.length states - 1))))
+
+  let service_name = "projects/p/locations/l/services/s"
+  let run_op = "projects/p/locations/l/operations/op1"
+
+  let operations server client =
+    pr "== operations (run services.delete: a Service)";
+    let done_service =
+      op_json run_op true
+        ~extra:
+          (Printf.sprintf
+             {|,"response":{"@type":"type.googleapis.com/google.cloud.run.v2.Service","name":"%s","uid":"u1"}|}
+             service_name)
+    in
+    serve_operation server ~name:run_op
+      [ op_json run_op false; op_json run_op false; done_service ];
+    let delete = Run.Projects.Locations.Services.delete ~name:service_name () in
+    let* () =
+      show "wait"
+        (fun (s : Run.Service.t) ->
+          Printf.sprintf "%s (uid %s)"
+            (Option.value ~default:"?" s.name)
+            (Option.value ~default:"?" s.uid))
+        (fun () ->
+          let* op = R.run client delete in
+          pr "  started: %s, done %b" (G.Operation.name op)
+            (G.Operation.is_done op);
+          R.wait ~backoff:fast client op)
+    in
+    show_requests server;
+    pr "== operations, ending with an error";
+    serve_operation server ~name:run_op
+      [
+        op_json run_op true
+          ~extra:
+            {|,"error":{"code":9,"message":"not now","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"BUSY","domain":"run.googleapis.com"}]}|};
+      ];
+    let* () =
+      show "wait"
+        (fun _ -> "ok?!")
+        (fun () ->
+          let* op = R.run client delete in
+          R.wait ~backoff:fast client op)
+    in
+    F.clear server;
+    pr "== operations, timeout (no operations.cancel in Run)";
+    serve_operation server ~name:run_op [ op_json run_op false ];
+    let* () =
+      show "wait ~deadline:0.3 ~cancel_on_timeout:true"
+        (fun _ -> "ok?!")
+        (fun () ->
+          let* op = R.run client delete in
+          R.wait ~deadline:0.3 ~backoff:fast ~cancel_on_timeout:true client op)
+    in
+    let polls = List.length (F.requests server) - 1 in
+    let cancels =
+      List.filter (fun (r : F.request) -> r.meth = "POST") (F.requests server)
+    in
+    pr "  polled: %b, cancel requests: %d" (polls >= 2) (List.length cancels);
+    F.clear server;
+    pr "== operations, timeout and cancel (logging buckets.createAsync)";
+    let log_op = "projects/p/locations/global/operations/op2" in
+    let create =
+      L.Projects.Locations.Buckets.create_async
+        ~parent:"projects/p/locations/global" ~bucket_id:"b"
+        ~body:(L.Log_bucket.make ()) ()
+    in
+    serve_operation server ~name:log_op [ op_json log_op false ];
+    let* () =
+      show "wait ~deadline:0.3 ~cancel_on_timeout:true"
+        (fun _ -> "ok?!")
+        (fun () ->
+          let* op = R.run client create in
+          R.wait ~deadline:0.3 ~backoff:fast ~cancel_on_timeout:true client op)
+    in
+    List.iter
+      (fun (r : F.request) ->
+        if r.meth = "POST" && r.body = "{}" then
+          pr "  > %s %s %s" r.meth (pct_decode r.target) r.body)
+      (F.requests server);
+    F.clear server;
+    let cancelled =
+      op_json log_op true
+        ~extra:{|,"error":{"code":1,"message":"Operation was cancelled."}|}
+    in
+    serve_operation server ~name:log_op [ op_json log_op false; cancelled ];
+    let* () =
+      show "cancel, then wait"
+        (fun _ -> "ok?!")
+        (fun () ->
+          let* op = R.run client create in
+          let* () = R.cancel client op in
+          R.wait ~backoff:fast client op)
+    in
+    show_requests server;
+    pr
+      "== operations without result (logging links.delete: \
+       google.protobuf.Empty)";
+    F.set_handler server (fun _ ->
+        F.json
+          (op_json log_op true
+             ~extra:
+               {|,"response":{"@type":"type.googleapis.com/google.protobuf.Empty"}|}));
+    let* () =
+      show "wait"
+        (fun () -> "()")
+        (fun () ->
+          let* op =
+            R.run client
+              (L.Projects.Locations.Buckets.Links.delete
+                 ~name:"projects/p/locations/global/buckets/b/links/l" ())
+          in
+          R.wait client op)
+    in
+    F.clear server;
+    pr "== operations, untyped then typed by the caller";
+    F.set_handler server (fun _ ->
+        F.json
+          (op_json log_op true
+             ~extra:{|,"response":{"name":"x","retentionDays":7}|}));
+    let* () =
+      show "with_result"
+        (fun (b : L.Log_bucket.t) ->
+          Printf.sprintf "%s, %s days"
+            (Option.value ~default:"?" b.name)
+            (Option.fold ~none:"?" ~some:string_of_int b.retention_days))
+        (fun () ->
+          let* op = R.run client create in
+          R.wait client
+            (G.Operation.with_result L.Log_bucket.jsont (G.Operation.untyped op)))
+    in
+    F.clear server;
+    pr "== operations, Storage's (named projects/_/buckets/B/operations/ID)";
+    let st_op = "projects/_/buckets/b1/operations/xyz" in
+    serve_operation server ~name:st_op
+      [
+        op_json st_op false;
+        op_json st_op true
+          ~extra:{|,"response":{"name":"projects/_/buckets/b1/folders/two/"}|};
+      ];
+    let* () =
+      show "rename, cancel then wait"
+        (fun (f : S.Folder.t) -> Option.value ~default:"?" f.name)
+        (fun () ->
+          let* op =
+            R.run client
+              (S.Folders.rename ~bucket:"b1" ~source_folder:"one/"
+                 ~destination_folder:"two/" ())
+          in
+          let* () = R.cancel client op in
+          R.wait ~backoff:fast client op)
+    in
+    show_requests server;
+    pr "== operations, Compute's (status, selfLink, wait)";
+    let self =
+      "https://www.googleapis.com/compute/v1/projects/p/zones/z/operations/op-3"
+    in
+    let compute_op status extra =
+      Printf.sprintf
+        {|{"kind":"compute#operation","name":"op-3","status":"%s","selfLink":"%s","targetLink":"https://www.googleapis.com/compute/v1/projects/p/zones/z/instances/i"%s}|}
+        status self extra
+    in
+    let n = counter () in
+    F.set_handler server (fun _ ->
+        match next n with
+        | 0 -> F.json (compute_op "PENDING" "")
+        | 1 -> F.json (compute_op "RUNNING" "")
+        | _ -> F.json (compute_op "DONE" {|,"progress":100|}));
+    let insert =
+      C.Instances.insert ~project:"p" ~zone:"z"
+        ~body:(C.Instance.make ~name:"i" ())
+        ()
+    in
+    let* () =
+      show "insert, wait"
+        (fun (o : C.Operation.t) ->
+          Printf.sprintf "%s, target %s"
+            (Option.value ~default:"?" o.name)
+            (Option.fold ~none:"?" ~some:Filename.basename o.target_link))
+        (fun () ->
+          let* op = R.run client insert in
+          R.wait ~backoff:fast client op)
+    in
+    show_requests server;
+    F.set_handler server (fun _ ->
+        F.json
+          (compute_op "DONE"
+             {|,"httpErrorStatusCode":403,"httpErrorMessage":"FORBIDDEN","error":{"errors":[{"code":"QUOTA_EXCEEDED","message":"Quota 'CPUS' exceeded."}]}|}));
+    let* () =
+      show "insert, failed"
+        (fun _ -> "ok?!")
+        (fun () ->
+          let* op = R.run client insert in
+          R.wait client op)
+    in
+    F.clear server;
+    pr "== operations, not a match of the pattern";
+    F.set_handler server (fun _ -> F.json (op_json "elsewhere/op" false));
+    show "rename, wait"
+      (fun _ -> "ok?!")
+      (fun () ->
+        let* op =
+          R.run client
+            (S.Folders.rename ~bucket:"b1" ~source_folder:"a/"
+               ~destination_folder:"b/" ())
+        in
+        R.wait ~backoff:fast client op)
+
+  let main server =
+    let client = R.client ~base_url:(F.base_url server) in
+    let* () = pages server client in
+    let* () = retries server client in
+    let* () = operations server client in
+    F.clear server;
+    R.return ()
+end

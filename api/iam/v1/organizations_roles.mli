@@ -149,7 +149,8 @@ val list :
   ?show_deleted:bool ->
   ?view:View.t ->
   unit ->
-  Schemas_8.List_roles_response.t Gcloud_runtime.op
+  (Schemas_8.List_roles_response.t, Schemas_8.Role.t) Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists every predefined Role that IAM supports, or every custom role that is \
    defined for an organization or project.\n\n\
@@ -158,7 +159,7 @@ val list :
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform].\n\n\
    {b Pages:} the items are in [roles]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param parent The [parent] parameter's value depends on the target resource \
    for the request, namely \
    {{:https://cloud.google.com/iam/docs/reference/rest/v1/roles} roles}, \

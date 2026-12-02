@@ -13,7 +13,7 @@ val create :
   ?boundary_id:string ->
   body:Schemas_12.Boundary.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a Boundary under a parent Folder or Organization. Creating a Boundary triggers the creation of a Management Project if one is not supplied.
 
 {b Request:} [POST /v3/{parent}/boundaries]
@@ -22,11 +22,14 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param parent Required. The parent resource under which the Boundary will be created. Format: [organizations/{organization_id}] or [folders/{folder_id}] Pattern: [^organizations/[^/]+$].
 
 @param boundary_id Required. The user-assigned ID for the Boundary, which will become the final component of the Boundary's resource name. Must be unique within the parent resource. It must be 6 to 30 lowercase ASCII letters, digits, or hyphens. It must start with a letter. Trailing hyphens are prohibited. Example: [my-boundary-123] *)
 
-val delete : name:string -> unit -> Schemas_3.Operation.t Gcloud_runtime.op
+val delete :
+  name:string -> unit -> Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the Boundary identified by the specified [name] (for example, [folders/123456789/boundaries/my-boundary]).
 
 {b Request:} [DELETE /v3/{name}]
@@ -34,6 +37,8 @@ val delete : name:string -> unit -> Schemas_3.Operation.t Gcloud_runtime.op
 {b Method:} [cloudresourcemanager.organizations.boundaries.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the Boundary to delete. Format: [organizations/{organization_id}/boundaries/{boundary_id}] or [folders/{folder_id}/boundaries/{boundary_id}] Pattern: [^organizations/[^/]+/boundaries/[^/]+$]. *)
 
@@ -53,7 +58,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_12.List_boundaries_response.t Gcloud_runtime.op
+  ( Schemas_12.List_boundaries_response.t,
+    Schemas_12.Boundary.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists Boundaries that are direct children of the specified organization or folder resource.
 
 {b Request:} [GET /v3/{parent}/boundaries]
@@ -62,7 +70,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
-{b Pages:} the items are in [boundaries]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [boundaries]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. The name of the parent resource whose Boundaries are being listed. Format: [organizations/{organization_id}] or [folders/{folder_id}] Pattern: [^organizations/[^/]+$].
 
@@ -75,7 +83,7 @@ val patch :
   ?update_mask:string ->
   body:Schemas_12.Boundary.t ->
   unit ->
-  Schemas_3.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the [display_name] and [resource_filter.tag_filter.tag_value] of the Boundary identified by the specified [name] (for example, [folders/123456789/boundaries/my-boundary]).
 
 {b Request:} [PATCH /v3/{name}]
@@ -83,6 +91,8 @@ val patch :
 {b Method:} [cloudresourcemanager.organizations.boundaries.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Identifier. The unique resource name of the Boundary. Format: - [organizations/{organization_id}/boundaries/{boundary_id}] - [folders/{folder_id}/boundaries/{boundary_id}] Example: [folders/123456789/boundaries/my-boundary] Pattern: [^organizations/[^/]+/boundaries/[^/]+$].
 

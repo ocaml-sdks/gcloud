@@ -58,7 +58,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_17.List_log_metrics_response.t Gcloud_runtime.op
+  ( Schemas_17.List_log_metrics_response.t,
+    Schemas_17.Log_metric.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists logs-based metrics.\n\n\
    {b Request:} [GET /v2/{parent}/metrics]\n\n\
@@ -69,7 +72,7 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [metrics]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param parent Required. The name of the project containing the metrics: \
    \"projects/\\[PROJECT_ID\\]\" Pattern: [^projects/[^/]+$].\n\n\
    @param page_size Optional. The maximum number of results to return from \

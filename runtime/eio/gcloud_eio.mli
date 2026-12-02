@@ -80,6 +80,54 @@ module Client : sig
   val credentials : t -> Auth.credentials option
 end
 
-val run : ?timeout:float -> Client.t -> 'a Gcloud_runtime.op -> 'a
+val run :
+  ?timeout:float -> ?idempotent:bool -> Client.t -> 'a Gcloud_runtime.op -> 'a
 (** Send the request and decode the response; raises
-    {!Gcloud_runtime.Error}. *)
+    {!Gcloud_runtime.Error}. Retries as {!Gcloud_lwt.run}. *)
+
+(** {1 Pages} *)
+
+val fold_pages :
+  Client.t ->
+  ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc) ->
+  'acc ->
+  ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+  'acc
+(** As {!Gcloud_lwt.fold_pages}. *)
+
+val all :
+  Client.t -> ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op -> 'i list
+(** All the items of a paginated list. *)
+
+val items :
+  Client.t -> ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op -> 'i Seq.t
+(** The items, fetching each page when the previous one is consumed (in
+    the fiber consuming them, which gets the exceptions). *)
+
+(** {1 Long-running operations} *)
+
+module Operation : sig
+  val wait :
+    ?deadline:float ->
+    ?backoff:Gcloud_runtime.Operation.backoff ->
+    ?cancel_on_timeout:bool ->
+    Client.t ->
+    'a Gcloud_runtime.Operation.t ->
+    'a
+  (** As {!Gcloud_lwt.Operation.wait}; cancelling the fiber stops the
+      polling, not the operation. *)
+
+  val poll :
+    Client.t -> 'a Gcloud_runtime.Operation.t -> 'a Gcloud_runtime.Operation.t
+
+  val cancel : Client.t -> _ Gcloud_runtime.Operation.t -> unit
+
+  val run_and_wait :
+    ?timeout:float ->
+    ?deadline:float ->
+    ?backoff:Gcloud_runtime.Operation.backoff ->
+    ?cancel_on_timeout:bool ->
+    Client.t ->
+    'a Gcloud_runtime.Operation.t Gcloud_runtime.op ->
+    'a
+end

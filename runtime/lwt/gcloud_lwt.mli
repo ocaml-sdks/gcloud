@@ -78,6 +78,78 @@ module Client : sig
   (** The credentials of {!of_credentials} and {!default}. *)
 end
 
-val run : ?timeout:float -> Client.t -> 'a Gcloud_runtime.op -> 'a Lwt.t
+val run :
+  ?timeout:float ->
+  ?idempotent:bool ->
+  Client.t ->
+  'a Gcloud_runtime.op ->
+  'a Lwt.t
 (** Send the request and decode the response; fails with
-    {!Gcloud_runtime.Error}. *)
+    {!Gcloud_runtime.Error}. [timeout]: per attempt (default: the
+    client's). Requests are retried with the client's policy if they are
+    idempotent ([idempotent], default {!Gcloud_runtime.idempotent}), else
+    not at all ({!Gcloud_runtime.retry_for}). *)
+
+(** {1 Pages} *)
+
+val fold_pages :
+  Client.t ->
+  ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc Lwt.t) ->
+  'acc ->
+  ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+  'acc Lwt.t
+(** Fetch the pages of a paginated list one after the other, from the one
+    the operation asks for, following [nextPageToken]: until a page has
+    none or an empty one; fails if a page gives back the token just sent.
+    Page requests are retried as idempotent. *)
+
+val all :
+  Client.t -> ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op -> 'i list Lwt.t
+(** All the items of a paginated list, e.g. [all client
+    (Gcloud_pubsub_v1.Projects.Topics.list ~project ())]. *)
+
+val items :
+  Client.t -> ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op -> 'i Lwt_seq.t
+(** The items, fetching each page when the previous one is consumed. *)
+
+(** {1 Long-running operations} *)
+
+module Operation : sig
+  val wait :
+    ?deadline:float ->
+    ?backoff:Gcloud_runtime.Operation.backoff ->
+    ?cancel_on_timeout:bool ->
+    Client.t ->
+    'a Gcloud_runtime.Operation.t ->
+    'a Lwt.t
+  (** The result of an operation, once done: polled (with
+      {!Gcloud_runtime.Operation.get}) after [backoff]'s delays
+      (default {!Gcloud_runtime.Operation.default_backoff}), until done or
+      [deadline] seconds have passed (default 3600), then fails with
+      [Operation_timeout], after cancelling the operation if
+      [cancel_on_timeout] (default [false]) and its API can. Fails with
+      [Operation_failed] if it ends with an error. Cancelling the promise
+      stops the polling, not the operation. *)
+
+  val poll :
+    Client.t ->
+    'a Gcloud_runtime.Operation.t ->
+    'a Gcloud_runtime.Operation.t Lwt.t
+  (** The operation as it is now. *)
+
+  val cancel : Client.t -> _ Gcloud_runtime.Operation.t -> unit Lwt.t
+  (** Ask the API to cancel the operation (its [operations.cancel]); a
+      wait then ends with [Operation_failed] ([CANCELLED]), or with the
+      result if the operation finished first. Fails with [Invalid_argument]
+      if the API cannot cancel it. *)
+
+  val run_and_wait :
+    ?timeout:float ->
+    ?deadline:float ->
+    ?backoff:Gcloud_runtime.Operation.backoff ->
+    ?cancel_on_timeout:bool ->
+    Client.t ->
+    'a Gcloud_runtime.Operation.t Gcloud_runtime.op ->
+    'a Lwt.t
+  (** {!run}, then {!wait}. *)
+end

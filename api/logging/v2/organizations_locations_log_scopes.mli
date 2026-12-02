@@ -69,7 +69,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  Schemas_10.List_log_scopes_response.t Gcloud_runtime.op
+  ( Schemas_10.List_log_scopes_response.t,
+    Schemas_10.Log_scope.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists log scopes.\n\n\
    {b Request:} [GET /v2/{parent}/logScopes]\n\n\
@@ -80,7 +83,7 @@ val list :
    [https://www.googleapis.com/auth/logging.admin], \
    [https://www.googleapis.com/auth/logging.read].\n\n\
    {b Pages:} the items are in [logScopes]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter).\n\n\
+   [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param parent Required. The parent resource whose log scopes are to be \
    listed: \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" Pattern: \
    [^organizations/[^/]+/locations/[^/]+$].\n\n\

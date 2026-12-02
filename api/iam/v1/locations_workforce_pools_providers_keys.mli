@@ -13,7 +13,7 @@ val create :
   ?workforce_pool_provider_key_id:string ->
   body:Schemas_24.Workforce_pool_provider_key.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new WorkforcePoolProviderKey in a WorkforcePoolProvider.
 
 {b Request:} [POST /v1/{parent}/keys]
@@ -22,11 +22,14 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
+
 @param parent Required. The provider to create this key in. Pattern: [^locations/[^/]+/workforcePools/[^/]+/providers/[^/]+$].
 
 @param workforce_pool_provider_key_id Required. The ID to use for the key, which becomes the final component of the resource name. This value must be 4-32 characters, and may contain the characters [[a-z0-9-]]. *)
 
-val delete : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
+val delete :
+  name:string -> unit -> Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a WorkforcePoolProviderKey. You can undelete a key for 30 days. After 30 days, deletion is permanent.
 
 {b Request:} [DELETE /v1/{name}]
@@ -34,6 +37,8 @@ val delete : name:string -> unit -> Schemas_4.Operation.t Gcloud_runtime.op
 {b Method:} [iam.locations.workforcePools.providers.keys.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the key to delete. Pattern: [^locations/[^/]+/workforcePools/[^/]+/providers/[^/]+/keys/[^/]+$]. *)
 
@@ -57,7 +62,10 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  Schemas_24.List_workforce_pool_provider_keys_response.t Gcloud_runtime.op
+  ( Schemas_24.List_workforce_pool_provider_keys_response.t,
+    Schemas_24.Workforce_pool_provider_key.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 (** Lists all non-deleted WorkforcePoolProviderKeys in a WorkforcePoolProvider. If [show_deleted] is set to [true], then deleted keys are also listed.
 
 {b Request:} [GET /v1/{parent}/keys]
@@ -66,7 +74,7 @@ val list :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Pages:} the items are in [workforcePoolProviderKeys]; the next page is the [nextPageToken] as [pageToken] (a query parameter).
+{b Pages:} the items are in [workforcePoolProviderKeys]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see [Gcloud_lwt.all].
 
 @param parent Required. The provider resource to list encryption keys for. Format: [locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}] Pattern: [^locations/[^/]+/workforcePools/[^/]+/providers/[^/]+$].
 
@@ -80,7 +88,7 @@ val undelete :
   name:string ->
   body:Schemas_24.Undelete_workforce_pool_provider_key_request.t ->
   unit ->
-  Schemas_4.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Undeletes a WorkforcePoolProviderKey, as long as it was deleted fewer than 30 days ago.
 
 {b Request:} [POST /v1/{name}:undelete]
@@ -88,6 +96,8 @@ val undelete :
 {b Method:} [iam.locations.workforcePools.providers.keys.undelete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the key to undelete. Pattern: [^locations/[^/]+/workforcePools/[^/]+/providers/[^/]+/keys/[^/]+$]. *)
 

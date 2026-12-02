@@ -18,14 +18,26 @@ let create ~location ?workforce_pool_id ~body () =
              workforce_pool_id;
          ])
     ~body:(Gcloud_runtime.Json_body (Schemas_3.Workforce_pool.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
+            Jsont.json))
+    ()
 
 let delete ~name () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://iam.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
+            Jsont.json))
+    ()
 
 let get ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://iam.googleapis.com/"
@@ -65,8 +77,20 @@ let list ~location ?page_size ?page_token ?parent ?show_deleted () =
            Gcloud_runtime.Query.opt "showDeleted" Stdlib.string_of_bool
              show_deleted;
          ])
+    ~paging:Gcloud_runtime.Page.query
     ~response:
-      (Gcloud_runtime.Json Schemas_3.List_workforce_pools_response.jsont) ()
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match
+                r.Schemas_3.List_workforce_pools_response.workforce_pools
+              with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r ->
+              r.Schemas_3.List_workforce_pools_response.next_page_token)
+            Schemas_3.List_workforce_pools_response.jsont))
+    ()
 
 let patch ~name ?update_mask ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://iam.googleapis.com/"
@@ -77,7 +101,13 @@ let patch ~name ?update_mask ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
     ~body:(Gcloud_runtime.Json_body (Schemas_3.Workforce_pool.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
+            Jsont.json))
+    ()
 
 let set_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -119,7 +149,13 @@ let undelete ~name ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_3.Undelete_workforce_pool_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_4.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
+            Jsont.json))
+    ()
 
 (** {1 Subresources} *)
 

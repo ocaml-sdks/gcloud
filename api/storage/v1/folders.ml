@@ -43,7 +43,17 @@ let delete_recursive ~bucket ~folder ?if_metageneration_match
            Gcloud_runtime.Query.opt "ifMetagenerationNotMatch"
              Stdlib.Int64.to_string if_metageneration_not_match;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_2.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://storage.googleapis.com/"
+               ~name:"projects/_/buckets/{bucket}/operations/{operationId}"
+               ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
+               ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
+               ~cancel_body:false ())
+            Gcloud_runtime.Operation.empty))
+    ()
 
 let get ~bucket ~folder ?if_metageneration_match ?if_metageneration_not_match ()
     =
@@ -103,7 +113,17 @@ let list ~bucket ?delimiter ?end_offset ?page_size ?page_token ?prefix
            Gcloud_runtime.Query.opt "prefix" Stdlib.Fun.id prefix;
            Gcloud_runtime.Query.opt "startOffset" Stdlib.Fun.id start_offset;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_12.Folders_schema.jsont) ()
+    ~paging:Gcloud_runtime.Page.query
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Page.jsont
+            ~items:(fun r ->
+              match r.Schemas_12.Folders_schema.items with
+              | Stdlib.Option.Some l -> l
+              | Stdlib.Option.None -> [])
+            ~next:(fun r -> r.Schemas_12.Folders_schema.next_page_token)
+            Schemas_12.Folders_schema.jsont))
+    ()
 
 let rename ~bucket ~source_folder ~destination_folder
     ?if_source_metageneration_match ?if_source_metageneration_not_match () =
@@ -126,4 +146,14 @@ let rename ~bucket ~source_folder ~destination_folder
            Gcloud_runtime.Query.opt "ifSourceMetagenerationNotMatch"
              Stdlib.Int64.to_string if_source_metageneration_not_match;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_2.Operation.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         (Gcloud_runtime.Operation.jsont
+            (Gcloud_runtime.Operation.standard
+               ~base_url:"https://storage.googleapis.com/"
+               ~name:"projects/_/buckets/{bucket}/operations/{operationId}"
+               ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
+               ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
+               ~cancel_body:false ())
+            Schemas_12.Folder.jsont))
+    ()

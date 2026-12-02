@@ -14,7 +14,7 @@ val add_association :
   ?request_id:string ->
   body:Schemas_11.Firewall_policy_association.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts an association for the specified firewall policy.
 
 {b Request:} [POST /compute/v1/locations/global/firewallPolicies/{firewallPolicy}/addAssociation]
@@ -22,6 +22,8 @@ val add_association :
 {b Method:} [compute.firewallPolicies.addAssociation].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param firewall_policy Name of the firewall policy to update. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
 
@@ -38,7 +40,7 @@ val add_rule :
   ?request_id:string ->
   body:Schemas_10.Firewall_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts a rule into a firewall policy.
 
 {b Request:} [POST /compute/v1/locations/global/firewallPolicies/{firewallPolicy}/addRule]
@@ -46,6 +48,8 @@ val add_rule :
 {b Method:} [compute.firewallPolicies.addRule].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param firewall_policy Name of the firewall policy to update. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
 
@@ -60,7 +64,7 @@ val clone_rules :
   ?request_id:string ->
   ?source_firewall_policy:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Copies rules to the specified firewall policy.
 
 {b Request:} [POST /compute/v1/locations/global/firewallPolicies/{firewallPolicy}/cloneRules]
@@ -68,6 +72,8 @@ val clone_rules :
 {b Method:} [compute.firewallPolicies.cloneRules].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param firewall_policy Name of the firewall policy to update. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
 
@@ -83,7 +89,7 @@ val delete :
   firewall_policy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified policy.
 
 {b Request:} [DELETE /compute/v1/locations/global/firewallPolicies/{firewallPolicy}]
@@ -91,6 +97,8 @@ val delete :
 {b Method:} [compute.firewallPolicies.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param firewall_policy Name of the firewall policy to delete. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
 
@@ -170,7 +178,7 @@ val insert :
   ?request_id:string ->
   body:Schemas_11.Firewall_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a new policy in the specified project using the data included in \
    the request.\n\n\
@@ -179,6 +187,8 @@ val insert :
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/compute].\n\n\
+   {b Long-running operation:} done when its [status] is [DONE]; wait for it \
+   with [Gcloud_lwt.Operation.wait], which returns it.\n\n\
    @param parent_id Parent ID for this request. The ID can be either be \
    \"folders/\\[FOLDER_ID\\]\" if the parent is a folder or \
    \"organizations/\\[ORGANIZATION_ID\\]\" if the parent is an organization.\n\n\
@@ -200,7 +210,10 @@ val list :
   ?page_token:string ->
   ?parent_id:string ->
   unit ->
-  Schemas_11.Firewall_policy_list.t Gcloud_runtime.op
+  ( Schemas_11.Firewall_policy_list.t,
+    Schemas_11.Firewall_policy.t )
+  Gcloud_runtime.Page.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists all the policies that have been configured for the specified folder \
    or organization.\n\n\
@@ -211,7 +224,7 @@ val list :
    [https://www.googleapis.com/auth/compute], \
    [https://www.googleapis.com/auth/compute.readonly].\n\n\
    {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter).\n\n\
+   as [pageToken] (a query parameter): see [Gcloud_lwt.all].\n\n\
    @param filter A filter expression that filters resources listed in the \
    response. Most Compute resources support two types of filter expressions: \
    expressions that support regular expressions and expressions that follow \
@@ -304,7 +317,7 @@ val move :
   ?parent_id:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Moves the specified firewall policy.\n\n\
    {b Request:} [POST \
@@ -313,6 +326,8 @@ val move :
    {b OAuth scopes} (any of){b :} \
    [https://www.googleapis.com/auth/cloud-platform], \
    [https://www.googleapis.com/auth/compute].\n\n\
+   {b Long-running operation:} done when its [status] is [DONE]; wait for it \
+   with [Gcloud_lwt.Operation.wait], which returns it.\n\n\
    @param firewall_policy Name of the firewall policy to update. Pattern: \
    [(firewallPolicies/)?[0-9]{0,20}].\n\n\
    @param parent_id The new parent of the firewall policy. The ID can be \
@@ -334,7 +349,7 @@ val patch :
   ?request_id:string ->
   body:Schemas_11.Firewall_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified policy with the data included in the request.
 
 {b Request:} [PATCH /compute/v1/locations/global/firewallPolicies/{firewallPolicy}]
@@ -342,6 +357,8 @@ val patch :
 {b Method:} [compute.firewallPolicies.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param firewall_policy Name of the firewall policy to update. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
 
@@ -357,7 +374,7 @@ val patch_rule :
   ?request_id:string ->
   body:Schemas_10.Firewall_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches a rule of the specified priority.
 
 {b Request:} [POST /compute/v1/locations/global/firewallPolicies/{firewallPolicy}/patchRule]
@@ -365,6 +382,8 @@ val patch_rule :
 {b Method:} [compute.firewallPolicies.patchRule].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param firewall_policy Name of the firewall policy to update. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
 
@@ -381,7 +400,7 @@ val remove_association :
   ?name:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Removes an association for the specified firewall policy.
 
 {b Request:} [POST /compute/v1/locations/global/firewallPolicies/{firewallPolicy}/removeAssociation]
@@ -389,6 +408,8 @@ val remove_association :
 {b Method:} [compute.firewallPolicies.removeAssociation].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param firewall_policy Name of the firewall policy to update. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
 
@@ -405,7 +426,7 @@ val remove_rule :
   ?priority:int ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.op
+  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a rule of the specified priority.
 
 {b Request:} [POST /compute/v1/locations/global/firewallPolicies/{firewallPolicy}/removeRule]
@@ -413,6 +434,8 @@ val remove_rule :
 {b Method:} [compute.firewallPolicies.removeRule].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with [Gcloud_lwt.Operation.wait], which returns it.
 
 @param firewall_policy Name of the firewall policy to update. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
 

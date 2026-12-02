@@ -37,6 +37,8 @@ module Client = struct
     runner : Cloudflare_eio.Client.t;
     credentials : credentials;
     quota_project : string option;
+    retry : Cloudflare_runtime.Retry.t;
+    conn : conn;
   }
 
   let make ?base_url ?timeout ?(retry = Gcloud_runtime.retry) ?log ?user_agent
@@ -48,6 +50,8 @@ module Client = struct
           conn;
       credentials = Static auth;
       quota_project;
+      retry;
+      conn;
     }
 
   let of_credentials ?base_url ?timeout ?(retry = Gcloud_runtime.retry) ?log
@@ -59,6 +63,8 @@ module Client = struct
           conn;
       credentials = Provider c;
       quota_project = None;
+      retry;
+      conn;
     }
 
   let default ?base_url ?timeout ?retry ?log ?user_agent ?scopes ?quota_project
@@ -75,8 +81,9 @@ module Client = struct
     match c.credentials with Provider p -> Some p | Static _ -> None
 end
 
-let run ?timeout (client : Client.t) op =
-  let send op = Cloudflare_eio.Client.run ?timeout client.runner op in
+let run ?timeout ?idempotent (client : Client.t) op =
+  let retry = Gcloud_runtime.retry_for ?idempotent client.retry op in
+  let send op = Cloudflare_eio.Client.run ?timeout ~retry client.runner op in
   match client.credentials with
   | Static auth -> (
       let op = Gcloud_runtime.authorize auth op in
@@ -96,3 +103,40 @@ let run ?timeout (client : Client.t) op =
       with
       | Ok v -> v
       | Error e -> raise (Gcloud_runtime.Error e))
+
+module H = Gcloud_runtime.Helpers (struct
+  type 'a io = 'a
+  type client = Client.t
+
+  let return x = x
+  let bind x f = f x
+  let fail = raise
+  let catch = Io.catch
+  let run = run
+  let sleep (c : client) d = Cloudflare_eio.sleep c.conn d
+  let now (c : client) = Cloudflare_eio.now c.conn
+end)
+
+let fold_pages = H.fold_pages
+let all = H.all
+
+let items client op =
+  let rec from op () =
+    let (p : _ Gcloud_runtime.Page.t) = run ~idempotent:true client op in
+    let rest =
+      match Gcloud_runtime.Page.next op p with
+      | Some op -> from op
+      | None -> Seq.empty
+    in
+    Seq.append (List.to_seq p.items) rest ()
+  in
+  from op
+
+module Operation = struct
+  let poll = H.poll
+  let cancel = H.cancel
+  let wait = H.wait
+
+  let run_and_wait ?timeout ?deadline ?backoff ?cancel_on_timeout client op =
+    wait ?deadline ?backoff ?cancel_on_timeout client (run ?timeout client op)
+end

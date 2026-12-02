@@ -8,7 +8,8 @@
 
     Each function describes a request; run it with a transport. *)
 
-val get : name:string -> unit -> Schemas_3.Operation.t Gcloud_runtime.op
+val get :
+  name:string -> unit -> Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
 
 {b Request:} [GET /v3/{name}]
@@ -16,5 +17,7 @@ val get : name:string -> unit -> Schemas_3.Operation.t Gcloud_runtime.op
 {b Method:} [cloudresourcemanager.operations.get].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name The name of the operation resource. Pattern: [^operations/.*$]. *)

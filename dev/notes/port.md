@@ -395,7 +395,8 @@ retries, redirects, pacing, dates, and ptime), `Firewalls.list` 5.15 MB
   is affected (main modules unchanged); the 511 others not checked.
 - Upstream's `Retry.classify` also takes some 403s for rate limits (with
   `Retry-After`, `x-ratelimit-remaining: 0`, or GitHub's secondary-limit
-  message): new for Google, harmless.
+  message): called harmless here at first; a PERMISSION_DENIED with such
+  a header would have been retried. Replaced for Google in `cac014a`.
 - `checks/js` is part of `dune build` (optional: skipped without
   js_of_ocaml's libraries).
 - No robust check covers a client without base URL on an API with one

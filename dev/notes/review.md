@@ -87,7 +87,8 @@ give `(_, exn) result` pipes.
 | 5 | Async streaming download failures invisible | fixed, `5e49008` (a pipe of results) | `test/media/test_media_async` (the corrupt download's error) |
 | 6 | A 206 shorter than the range accepted | fixed, `03c9cac` (the rest asked for) | `test/media` "a 206 shorter" |
 | 7 | CR/LF in a multipart content type | fixed, `03c9cac` | `test/media` "header values" |
-| 8 | Session URIs in logs and in an `Invalid_argument` | the message: fixed, `03c9cac`; logs: fixed, `59e5222` (`Api.log_redact` = `Gcloud_runtime.log_redact`: upstream's `Log.default_redact` and Discovery's `oauth_token`; token endpoint URLs redacted in `pp_auth_error` and `check_urls`' messages) | `test/media` "session URIs in logs": the session id in 0 of 4 events, `upload_id=REDACTED` in 2 (was the id in 2; the pending test looked for `upload_id=`, which redaction keeps); "a relative session URI"; `test/io`: the API key in no log event (was in all); `test_runtime`: `redact_url`, `pp_auth_error` |
+| 8 | Session URIs in logs and in an `Invalid_argument` | the message: fixed, `03c9cac`; logs: fixed, `59e5222` (`Api.log_redact` = `Gcloud_runtime.log_redact`: upstream's `Log.default_redact` and Discovery's `oauth_token`; URLs redacted in `pp_auth_error`, `check_urls`' messages and the
+other `Invalid_credentials` naming a URL, `5a4d51c` and after) | `test/media` "session URIs in logs": the session id in 0 of 4 events, `upload_id=REDACTED` in 2 (was the id in 2; the pending test looked for `upload_id=`, which redaction keeps); "a relative session URI"; `test/io`: the API key in no log event (was in all); `test_runtime`: `redact_url`, `pp_auth_error`; `test/auth`: a subject token URL's key redacted in an error |
 | 9 | `uint32` as `int` | fixed, `f8183e7`: `Gcloud_runtime.Uint32.t` (openapi-runtime's, range-checked) through `Profile_google.formats` | `gen/test`: a member at 2^32-1 and 3,000,000,000, a list, a plain (`x-zero-default`) member, out of range, negative and malformed values refused, a query parameter at 2^32-1 |
 | 10 | Operation results typed from another API | fixed, `fd4a5d6`: untyped unless `Empty` or checked live | `test/io` (rename untyped); `checks/live_api` |
 | 11 | API design | docs runner-neutral and `aggregatedList` paginated, `bb5d740`; `?projection` kept on `*_media`; unit names: see below | `gen/test` (an aggregated page and its next) |
@@ -306,12 +307,18 @@ Eio.) So keeping only `/` is not safer for Google: it names another
 resource. `Gcloud_runtime.path_reserved` shadows upstream's for the
 generated code: RFC 3986 pchar (unreserved, sub-delims, `:`, `@`) and `/`
 kept, everything else encoded (`%`, `?`, `#`, `[`, `]`). A service
-account's `@` is kept, as Google's libraries keep it.
+account's `@` is kept, as Google's libraries keep it. Known limit: `[`
+and `]` are encoded where Go sends them raw; if a server keeps `%5B`
+as it keeps `%2B`, such a name would be another; no Pub/Sub, Storage or
+IAM name allows them (not checked elsewhere).
 
 ## Problems for upstream (openapi-gen)
 
-1. `path_reserved` encodes sub-delimiters, `:` and `@`: Google's servers
-   take `%2B` in a `{+name}` path literally (above). Proposed: keep RFC
+1. `path_reserved` encodes sub-delimiters, `:` and `@`: Pub/Sub takes
+   `%2B` in a `{+name}` path literally (above; one API, one character,
+   with curl; other escapes of reserved characters may be kept as well,
+   which is why keeping them literal, as Google's Go client does, is the
+   safe side). Proposed: keep RFC
    3986's pchar and `/` (`A-Za-z0-9-._~!$&'()*+,;=:@/`), encode the rest,
    `%` included (Gcloud_runtime.path_reserved, `runtime/gcloud_runtime.ml`);
    its doc's "[?] and [#] would change the URL" stays true. RFC 6570's
@@ -343,7 +350,7 @@ account's `@` is kept, as Google's libraries keep it.
    events is printed as is (no upstream error carries a URL today:
    checked by grep).
 
-## Checks (2026-12-02, at 842348e, openapi-gen 92e35c2)
+## Checks (2026-12-02, code of 842348e, openapi-gen 92e35c2)
 
 `dune build`; `dune test --force` (Lwt, Eio, Async suites, cohttp media);
 `dune build @doc` (0 warnings); `gen/gen-api.sh` twice (identical, and as

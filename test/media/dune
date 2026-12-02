@@ -1,7 +1,6 @@
 ; Media uploads and downloads against a local fake of Cloud Storage's
-; media endpoints (faults injected), with Lwt (curl and cohttp backends)
-; and Eio (the same scenarios);
-; with Async, compiled only.
+; media endpoints (faults injected), with Lwt (curl and cohttp backends),
+; Eio and Async (the same scenarios).
 
 (library
  (name fake_gcs)
@@ -37,8 +36,14 @@
  (package gcloud-api)
  (libraries media_scenarios fake_gcs gcloud.runtime gcloud-eio eio eio_main))
 
-(executable
- (name compile_async)
- (modules compile_async)
- (optional)
- (libraries media_scenarios gcloud.runtime gcloud-async async_kernel))
+(test
+ (name test_media_async)
+ (modules test_media_async)
+ (package gcloud-api)
+ (libraries
+  media_scenarios
+  fake_gcs
+  gcloud.runtime
+  gcloud-async
+  async_kernel
+  async_unix))

@@ -138,13 +138,13 @@ module Media : sig
     ?timeout:float ->
     Client.t ->
     Gcloud_media.download ->
-    (Gcloud_media.media * string Async_kernel.Pipe.Reader.t)
+    (Gcloud_media.media * (string, exn) result Async_kernel.Pipe.Reader.t)
     Async_kernel.Deferred.t
-  (** The first response's {!Gcloud_media.media} and the body as a pipe,
-      resumed after failures as {!download_to} does. An error after the
-      first response (including a CRC32C mismatch, at the end) closes the
-      pipe and is raised to the monitor current at the call: use
-      {!download_to} to handle it in place. *)
+  (** The first response's {!Gcloud_media.media} and the body as a pipe of
+      [Ok] pieces, resumed after failures as {!download_to} does. An error
+      after the first response (including a CRC32C mismatch, at the end)
+      is the pipe's last element, [Error e]; one before it fails the
+      deferred. *)
 
   val download_string :
     ?range:int64 * int64 option ->

@@ -10,9 +10,9 @@
 
 val add_version :
   parent:string ->
-  body:Schemas_3.Add_secret_version_request.t ->
+  body:Schemas_65dc254b.Add_secret_version_request.t ->
   unit ->
-  Schemas_2.Secret_version.t Gcloud_runtime.op
+  Schemas_f04a4414.Secret_version.t Gcloud_runtime.op
 (** Creates a new SecretVersion containing secret data and attaches it to an existing Secret.
 
 {b Request:} [POST /v1/{parent}:addVersion]
@@ -26,9 +26,9 @@ val add_version :
 val create :
   parent:string ->
   ?secret_id:string ->
-  body:Schemas_3.Secret.t ->
+  body:Schemas_65dc254b.Secret.t ->
   unit ->
-  Schemas_3.Secret.t Gcloud_runtime.op
+  Schemas_65dc254b.Secret.t Gcloud_runtime.op
 (** Creates a new Secret containing no SecretVersions.
 
 {b Request:} [POST /v1/{parent}/secrets]
@@ -56,9 +56,9 @@ val delete : name:string -> ?etag:string -> unit -> unit Gcloud_runtime.op
 
 val enable_managed_rotation :
   parent:string ->
-  body:Schemas_3.Enable_managed_rotation_request.t ->
+  body:Schemas_65dc254b.Enable_managed_rotation_request.t ->
   unit ->
-  Schemas_2.Secret_version.t Gcloud_runtime.op
+  Schemas_f04a4414.Secret_version.t Gcloud_runtime.op
 (** Enables the managed rotation feature for a Secret. This method can only be triggered once for a secret. In order to do further rotations, RotateSecret should be used. This method will add a secret version and update the password in Cloud SQL.
 
 {b Request:} [POST /v1/{parent}:enableManagedRotation]
@@ -69,7 +69,7 @@ val enable_managed_rotation :
 
 @param parent Required. The resource name of the Secret to associate with the SecretVersion in the format [projects/*/secrets/*] or [projects/*/locations/*/secrets/*]. Pattern: [^projects/[^/]+/secrets/[^/]+$]. *)
 
-val get : name:string -> unit -> Schemas_3.Secret.t Gcloud_runtime.op
+val get : name:string -> unit -> Schemas_65dc254b.Secret.t Gcloud_runtime.op
 (** Gets metadata for a given Secret.
 
 {b Request:} [GET /v1/{name}]
@@ -84,7 +84,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_3.Policy.t Gcloud_runtime.op
+  Schemas_65dc254b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a secret. Returns empty policy if the secret exists and does not have a policy set.
 
 {b Request:} [GET /v1/{resource}:getIamPolicy]
@@ -103,7 +103,9 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  (Schemas_3.List_secrets_response.t, Schemas_3.Secret.t) Gcloud_runtime.Page.t
+  ( Schemas_65dc254b.List_secrets_response.t,
+    Schemas_65dc254b.Secret.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists Secrets.
 
@@ -126,9 +128,9 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_3.Secret.t ->
+  body:Schemas_65dc254b.Secret.t ->
   unit ->
-  Schemas_3.Secret.t Gcloud_runtime.op
+  Schemas_65dc254b.Secret.t Gcloud_runtime.op
 (** Updates metadata of an existing Secret.
 
 {b Request:} [PATCH /v1/{name}]
@@ -143,9 +145,9 @@ val patch :
 
 val rotate_secret :
   parent:string ->
-  body:Schemas_3.Rotate_secret_request.t ->
+  body:Schemas_65dc254b.Rotate_secret_request.t ->
   unit ->
-  Schemas_2.Secret_version.t Gcloud_runtime.op
+  Schemas_f04a4414.Secret_version.t Gcloud_runtime.op
 (** Do a managed rotation for a Secret. This can only be triggered after Managed rotation has been enabled. This method will add a secret version and update the password in Cloud SQL.
 
 {b Request:} [POST /v1/{parent}:rotateSecret]
@@ -158,9 +160,9 @@ val rotate_secret :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_3.Set_iam_policy_request.t ->
+  body:Schemas_65dc254b.Set_iam_policy_request.t ->
   unit ->
-  Schemas_3.Policy.t Gcloud_runtime.op
+  Schemas_65dc254b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified secret. Replaces any existing policy. Permissions on SecretVersions are enforced according to the policy set on the associated Secret.
 
 {b Request:} [POST /v1/{resource}:setIamPolicy]
@@ -173,9 +175,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_3.Test_iam_permissions_request.t ->
+  body:Schemas_65dc254b.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_3.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_65dc254b.Test_iam_permissions_response.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns permissions that a caller has for the specified secret. If the \
    secret does not exist, this call returns an empty set of permissions, not a \

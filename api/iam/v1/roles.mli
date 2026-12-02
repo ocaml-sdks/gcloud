@@ -28,7 +28,7 @@ end
 
     Each function describes a request; run it with a transport. *)
 
-val get : name:string -> unit -> Schemas_8.Role.t Gcloud_runtime.op
+val get : name:string -> unit -> Schemas_2d7dc339.Role.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets the definition of a Role.\n\n\
    {b Request:} [GET /v1/{name}]\n\n\
@@ -72,7 +72,9 @@ val list :
   ?show_deleted:bool ->
   ?view:View.t ->
   unit ->
-  (Schemas_8.List_roles_response.t, Schemas_8.Role.t) Gcloud_runtime.Page.t
+  ( Schemas_2d7dc339.List_roles_response.t,
+    Schemas_2d7dc339.Role.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Lists every predefined Role that IAM supports, or every custom role that is \
@@ -121,10 +123,10 @@ val list :
    does not return the [includedPermissions] field."]
 
 val query_grantable_roles :
-  body:Schemas_22.Query_grantable_roles_request.t ->
+  body:Schemas_roles.Query_grantable_roles_request.t ->
   unit ->
-  ( Schemas_22.Query_grantable_roles_response.t,
-    Schemas_8.Role.t )
+  ( Schemas_roles.Query_grantable_roles_response.t,
+    Schemas_2d7dc339.Role.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists roles that can be granted on a Google Cloud resource. A role is grantable if the IAM policy for the resource can contain bindings to the role.

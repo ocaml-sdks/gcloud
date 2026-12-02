@@ -13,7 +13,7 @@ val delete :
   license:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified license. {e Caution} This resource is intended for use only by third-party partners who are creatingCloud Marketplace images.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/licenses/{license}]
@@ -38,7 +38,7 @@ val get :
   project:string ->
   license:string ->
   unit ->
-  Schemas_115.License.t Gcloud_runtime.op
+  Schemas_licenses.License.t Gcloud_runtime.op
 (** Returns the specified License resource. {e Caution} This resource is intended for use only by third-party partners who are creatingCloud Marketplace images.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/licenses/{license}]
@@ -56,7 +56,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists. {e Caution} This resource is intended for use only by third-party partners who are creatingCloud Marketplace images.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/licenses/{resource}/getIamPolicy]
@@ -74,9 +74,9 @@ val get_iam_policy :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_115.License.t ->
+  body:Schemas_licenses.License.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Create a License resource in the specified project. {e Caution} This resource is intended for use only by third-party partners who are creatingCloud Marketplace images.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/licenses]
@@ -102,8 +102,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_115.Licenses_list_response.t,
-    Schemas_115.License.t )
+  ( Schemas_licenses.Licenses_list_response.t,
+    Schemas_licenses.License.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -190,9 +190,9 @@ val list :
 val set_iam_policy :
   project:string ->
   resource:string ->
-  body:Schemas_106.Global_set_policy_request.t ->
+  body:Schemas_b58fae60.Global_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy. {e Caution} This resource is intended for use only by third-party partners who are creatingCloud Marketplace images.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/licenses/{resource}/setIamPolicy]
@@ -208,9 +208,9 @@ val set_iam_policy :
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource. {e Caution} This resource is intended for use only by third-party partners who are creatingCloud Marketplace images.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/licenses/{resource}/testIamPermissions]
@@ -228,9 +228,9 @@ val update :
   license:string ->
   ?request_id:string ->
   ?update_mask:string ->
-  body:Schemas_115.License.t ->
+  body:Schemas_licenses.License.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates a License resource in the specified project. {e Caution} This resource is intended for use only by third-party partners who are creatingCloud Marketplace images.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/licenses/{license}]

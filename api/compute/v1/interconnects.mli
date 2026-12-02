@@ -13,7 +13,7 @@ val delete :
   interconnect:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified Interconnect.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/interconnects/{interconnect}]
@@ -38,7 +38,7 @@ val get :
   project:string ->
   interconnect:string ->
   unit ->
-  Schemas_113.Interconnect.t Gcloud_runtime.op
+  Schemas_interconnects.Interconnect.t Gcloud_runtime.op
 (** Returns the specified Interconnect. Get a list of available Interconnects by making a list() request.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/interconnects/{interconnect}]
@@ -55,7 +55,8 @@ val get_diagnostics :
   project:string ->
   interconnect:string ->
   unit ->
-  Schemas_113.Interconnects_get_diagnostics_response.t Gcloud_runtime.op
+  Schemas_interconnects.Interconnects_get_diagnostics_response.t
+  Gcloud_runtime.op
 (** Returns the interconnectDiagnostics for the specified Interconnect.
 
 In the event of a global outage, do not use this API to make decisions about where to redirect your network traffic.
@@ -76,7 +77,8 @@ val get_macsec_config :
   project:string ->
   interconnect:string ->
   unit ->
-  Schemas_113.Interconnects_get_macsec_config_response.t Gcloud_runtime.op
+  Schemas_interconnects.Interconnects_get_macsec_config_response.t
+  Gcloud_runtime.op
 (** Returns the interconnectMacsecConfig for the specified Interconnect.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/interconnects/{interconnect}/getMacsecConfig]
@@ -92,9 +94,9 @@ val get_macsec_config :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_113.Interconnect.t ->
+  body:Schemas_interconnects.Interconnect.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates an Interconnect in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/interconnects]
@@ -120,8 +122,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_113.Interconnect_list.t,
-    Schemas_113.Interconnect.t )
+  ( Schemas_interconnects.Interconnect_list.t,
+    Schemas_interconnects.Interconnect.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -203,9 +205,9 @@ val patch :
   project:string ->
   interconnect:string ->
   ?request_id:string ->
-  body:Schemas_113.Interconnect.t ->
+  body:Schemas_interconnects.Interconnect.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified Interconnect with the data included in the request. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/interconnects/{interconnect}]
@@ -229,9 +231,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val set_labels :
   project:string ->
   resource:string ->
-  body:Schemas_175.Global_set_labels_request.t ->
+  body:Schemas_d35cdfb4.Global_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on an Interconnect. To learn more about labels, read the Labeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/interconnects/{resource}/setLabels]
@@ -250,9 +252,9 @@ val set_name :
   project:string ->
   interconnect:string ->
   ?request_id:string ->
-  body:Schemas_113.Interconnects_set_name_request.t ->
+  body:Schemas_interconnects.Interconnects_set_name_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets name of an interconnect.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/interconnects/{interconnect}/setName]

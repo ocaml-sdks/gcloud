@@ -11,7 +11,8 @@
 val get :
   project:string ->
   unit ->
-  Schemas_54.Global_frontend_settings_schema.t Gcloud_runtime.op
+  Schemas_global_frontend_settings.Global_frontend_settings_schema.t
+  Gcloud_runtime.op
 (** Gets the Global Frontend Billing Bundle Settings for a project.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/globalFrontendSettings]
@@ -26,9 +27,10 @@ val patch :
   project:string ->
   ?request_id:string ->
   ?update_mask:string ->
-  body:Schemas_54.Global_frontend_settings_schema.t ->
+  body:Schemas_global_frontend_settings.Global_frontend_settings_schema.t ->
   unit ->
-  Schemas_54.Global_frontend_settings_patch_response.t Gcloud_runtime.op
+  Schemas_global_frontend_settings.Global_frontend_settings_patch_response.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Updates the Global Frontend Billing Bundle Settings for a project.\n\n\
    {b Request:} [PATCH \

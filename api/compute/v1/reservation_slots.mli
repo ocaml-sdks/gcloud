@@ -14,7 +14,7 @@ val get :
   parent_name:string ->
   reservation_slot:string ->
   unit ->
-  Schemas_189.Reservation_slots_get_response.t Gcloud_runtime.op
+  Schemas_reservation_slots.Reservation_slots_get_response.t Gcloud_runtime.op
 (** Retrieves information about the specified reservation slot.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/{parentName}/reservationSlots/{reservationSlot}]
@@ -38,7 +38,7 @@ val get_health :
   reservation_slot:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Get health info on a reservation slot.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/{parentName}/reservationSlots/{reservationSlot}/getHealth]
@@ -65,9 +65,9 @@ val get_version :
   parent_name:string ->
   reservation_slot:string ->
   ?request_id:string ->
-  body:Schemas_189.Reservation_slots_get_version_request.t ->
+  body:Schemas_reservation_slots.Reservation_slots_get_version_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Allows customers to get SBOM versions of a reservation slot.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/{parentName}/reservationSlots/{reservationSlot}/getVersion]
@@ -101,8 +101,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_189.Reservation_slots_list_response.t,
-    Schemas_189.Reservation_slot.t )
+  ( Schemas_reservation_slots.Reservation_slots_list_response.t,
+    Schemas_reservation_slots.Reservation_slot.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -192,9 +192,9 @@ val update :
   parent_name:string ->
   reservation_slot:string ->
   ?update_mask:string ->
-  body:Schemas_189.Reservation_slot.t ->
+  body:Schemas_reservation_slots.Reservation_slot.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Update a reservation slot in the specified sub-block.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/{parentName}/reservationSlots/{reservationSlot}]

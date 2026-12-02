@@ -33,7 +33,7 @@ val get :
   entity:string ->
   ?user_project:string ->
   unit ->
-  Schemas_9.Object_access_control.t Gcloud_runtime.op
+  Schemas_84ff86a7.Object_access_control.t Gcloud_runtime.op
 (** Returns the default object ACL entry for the specified entity on the specified bucket.
 
 {b Request:} [GET /storage/v1/b/{bucket}/defaultObjectAcl/{entity}]
@@ -51,9 +51,9 @@ val get :
 val insert :
   bucket:string ->
   ?user_project:string ->
-  body:Schemas_9.Object_access_control.t ->
+  body:Schemas_84ff86a7.Object_access_control.t ->
   unit ->
-  Schemas_9.Object_access_control.t Gcloud_runtime.op
+  Schemas_84ff86a7.Object_access_control.t Gcloud_runtime.op
 (** Creates a new default object ACL entry on the specified bucket.
 
 {b Request:} [POST /storage/v1/b/{bucket}/defaultObjectAcl]
@@ -72,7 +72,7 @@ val list :
   ?if_metageneration_not_match:int64 ->
   ?user_project:string ->
   unit ->
-  Schemas_11.Object_access_controls_schema.t Gcloud_runtime.op
+  Schemas_a4a2ee7d.Object_access_controls_schema.t Gcloud_runtime.op
 (** Retrieves default object ACL entries on the specified bucket.
 
 {b Request:} [GET /storage/v1/b/{bucket}/defaultObjectAcl]
@@ -93,9 +93,9 @@ val patch :
   bucket:string ->
   entity:string ->
   ?user_project:string ->
-  body:Schemas_9.Object_access_control.t ->
+  body:Schemas_84ff86a7.Object_access_control.t ->
   unit ->
-  Schemas_9.Object_access_control.t Gcloud_runtime.op
+  Schemas_84ff86a7.Object_access_control.t Gcloud_runtime.op
 (** Patches a default object ACL entry on the specified bucket.
 
 {b Request:} [PATCH /storage/v1/b/{bucket}/defaultObjectAcl/{entity}]
@@ -114,9 +114,9 @@ val update :
   bucket:string ->
   entity:string ->
   ?user_project:string ->
-  body:Schemas_9.Object_access_control.t ->
+  body:Schemas_84ff86a7.Object_access_control.t ->
   unit ->
-  Schemas_9.Object_access_control.t Gcloud_runtime.op
+  Schemas_84ff86a7.Object_access_control.t Gcloud_runtime.op
 (** Updates a default object ACL entry on the specified bucket.
 
 {b Request:} [PUT /storage/v1/b/{bucket}/defaultObjectAcl/{entity}]

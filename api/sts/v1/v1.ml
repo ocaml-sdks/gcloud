@@ -6,5 +6,5 @@ let token ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://sts.googleapis.com/"
     ~path:(Stdlib.String.concat "" [ "/v1/token" ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_3.Exchange_token_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_3.Exchange_token_response.jsont) ()
+      (Gcloud_runtime.Json_body (Schemas_v1.Exchange_token_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_v1.Exchange_token_response.jsont) ()

@@ -25,8 +25,9 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
            Gcloud_runtime.Query.opt "serviceProjectNumber"
              Stdlib.Int64.to_string service_project_number;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_13.Reservation_aggregated_list.jsont)
-    ()
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_reservations.Reservation_aggregated_list.jsont) ()
 
 let delete ~project ~zone ~reservation ?request_id () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://compute.googleapis.com/"
@@ -49,7 +50,7 @@ let delete ~project ~zone ~reservation ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~zone ~reservation () =
@@ -64,7 +65,7 @@ let get ~project ~zone ~reservation () =
            "/reservations/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id reservation);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_148.Reservation.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_c7e463f5.Reservation.jsont) ()
 
 let get_iam_policy ~project ~zone ~resource ?options_requested_policy_version ()
     =
@@ -86,7 +87,7 @@ let get_iam_policy ~project ~zone ~resource ?options_requested_policy_version ()
            Gcloud_runtime.Query.opt "optionsRequestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let insert ~project ~zone ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -102,14 +103,14 @@ let insert ~project ~zone ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_148.Reservation.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_c7e463f5.Reservation.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
@@ -137,11 +138,12 @@ let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_13.Reservation_list.items with
+              match r.Schemas_reservations.Reservation_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_13.Reservation_list.next_page_token)
-            Schemas_13.Reservation_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_reservations.Reservation_list.next_page_token)
+            Schemas_reservations.Reservation_list.jsont))
     ()
 
 let perform_maintenance ~project ~zone ~reservation ?request_id ~body () =
@@ -162,14 +164,15 @@ let perform_maintenance ~project ~zone ~reservation ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_13.Reservations_perform_maintenance_request.jsont, body))
+         ( Schemas_reservations.Reservations_perform_maintenance_request.jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let resize ~project ~zone ~reservation ?request_id ~body () =
@@ -190,14 +193,14 @@ let resize ~project ~zone ~reservation ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_13.Reservations_resize_request.jsont, body))
+         (Schemas_reservations.Reservations_resize_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_iam_policy ~project ~zone ~resource ~body () =
@@ -214,8 +217,9 @@ let set_iam_policy ~project ~zone ~resource ~body () =
            "/setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_163.Zone_set_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_2206b2a1.Zone_set_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let test_iam_permissions ~project ~zone ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -231,8 +235,10 @@ let test_iam_permissions ~project ~zone ~resource ~body () =
            "/testIamPermissions";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_8.Test_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Test_permissions_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()
 
 let update ~project ~zone ~reservation ?paths ?request_id ?update_mask ~body ()
     =
@@ -254,12 +260,12 @@ let update ~project ~zone ~reservation ?paths ?request_id ?update_mask ~body ()
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
            Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_148.Reservation.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_c7e463f5.Reservation.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

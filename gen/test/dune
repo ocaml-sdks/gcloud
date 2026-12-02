@@ -6,7 +6,7 @@
 ; collisions), inline enums and objects, parameter enums (shared and not),
 ; enum and member docs, deprecation, Empty responses, pagination (rule and
 ; pages.json), a schema named like a resource, a list item quirk of
-; descriptions, schemas in units by the resources using them, at most 4
+; descriptions, schemas in units by the resources using them (openapi-gen's Shared), at most 4
 ; schemas each (--chunk); long-running operations (typed by
 ; annotations/, Empty, untyped, an annotation naming no schema; get and
 ; cancel), items in a map (not paginated), a next page token named
@@ -23,33 +23,9 @@
 
 (rule
  (targets
-  gcloud_example_v1.ml
-  schemas_1.ml
-  schemas_1.mli
-  schemas_2.ml
-  schemas_2.mli
-  schemas_3.ml
-  schemas_3.mli
-  schemas_4.ml
-  schemas_4.mli
-  schemas_5.ml
-  schemas_5.mli
-  schemas_6.ml
-  schemas_6.mli
-  schemas_7.ml
-  schemas_7.mli
-  schemas_8.ml
-  schemas_8.mli
-  schemas_9.ml
-  schemas_9.mli
-  schemas_10.ml
-  schemas_10.mli
-  schemas_11.ml
-  schemas_11.mli
-  schemas_12.ml
-  schemas_12.mli
   files.ml
   files.mli
+  gcloud_example_v1.ml
   projects_items.ml
   projects_items.mli
   projects_items_notes.ml
@@ -59,7 +35,31 @@
   projects_operations.ml
   projects_operations.mli
   projects_others.ml
-  projects_others.mli)
+  projects_others.mli
+  schemas_7f34caad.ml
+  schemas_7f34caad.mli
+  schemas_88e97f02.ml
+  schemas_88e97f02.mli
+  schemas_88e97f02_2.ml
+  schemas_88e97f02_2.mli
+  schemas_a69e6d27.ml
+  schemas_a69e6d27.mli
+  schemas_files.ml
+  schemas_files.mli
+  schemas_projects_items.ml
+  schemas_projects_items.mli
+  schemas_projects_locations.ml
+  schemas_projects_locations.mli
+  schemas_projects_locations_2.ml
+  schemas_projects_locations_2.mli
+  schemas_projects_locations_3.ml
+  schemas_projects_locations_3.mli
+  schemas_projects_operations.ml
+  schemas_projects_operations.mli
+  schemas_unused.ml
+  schemas_unused.mli
+  schemas_unused_2.ml
+  schemas_unused_2.mli)
  (deps discovery.json pages.json annotations/example.v1.json)
  (action
   (with-stdout-to
@@ -91,9 +91,9 @@
  (package gcloud-gen)
  (deps
   gen.log
-  schemas_6.mli
-  schemas_7.mli
-  schemas_12.mli
+  schemas_projects_locations.mli
+  schemas_projects_locations_2.mli
+  schemas_unused_2.mli
   files.mli
   files.ml
   projects_items.mli

@@ -26,7 +26,9 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
              Stdlib.Int64.to_string service_project_number;
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_157.Health_source_aggregated_list.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_region_health_sources.Health_source_aggregated_list.jsont)
+    ()
 
 let delete ~project ~region ~health_source ?request_id () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://compute.googleapis.com/"
@@ -49,7 +51,7 @@ let delete ~project ~region ~health_source ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~region ~health_source () =
@@ -64,7 +66,8 @@ let get ~project ~region ~health_source () =
            "/healthSources/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id health_source);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_157.Health_source.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_region_health_sources.Health_source.jsont) ()
 
 let get_health ~project ~region ~health_source () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -79,7 +82,10 @@ let get_health ~project ~region ~health_source () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id health_source);
            "/getHealth";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_157.Health_source_health.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_region_health_sources.Health_source_health.jsont)
+    ()
 
 let insert ~project ~region ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -95,14 +101,16 @@ let insert ~project ~region ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_157.Health_source.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_region_health_sources.Health_source.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
@@ -130,11 +138,14 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_157.Health_source_list.items with
+              match
+                r.Schemas_region_health_sources.Health_source_list.items
+              with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_157.Health_source_list.next_page_token)
-            Schemas_157.Health_source_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_region_health_sources.Health_source_list.next_page_token)
+            Schemas_region_health_sources.Health_source_list.jsont))
     ()
 
 let patch ~project ~region ~health_source ?request_id ~body () =
@@ -152,14 +163,16 @@ let patch ~project ~region ~health_source ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_157.Health_source.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_region_health_sources.Health_source.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let test_iam_permissions ~project ~region ~resource ~body () =
@@ -176,5 +189,7 @@ let test_iam_permissions ~project ~region ~resource ~body () =
            "/testIamPermissions";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_8.Test_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Test_permissions_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()

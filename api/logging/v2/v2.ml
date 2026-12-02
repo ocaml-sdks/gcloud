@@ -11,7 +11,7 @@ let get_cmek_settings ~name () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
            "/cmekSettings";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_3.Cmek_settings.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_8b329916.Cmek_settings.jsont) ()
 
 let get_settings ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://logging.googleapis.com/"
@@ -22,7 +22,7 @@ let get_settings ~name () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
            "/settings";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_2.Settings.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_e5644a69.Settings.jsont) ()
 
 let update_cmek_settings ~name ?update_mask ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://logging.googleapis.com/"
@@ -36,8 +36,9 @@ let update_cmek_settings ~name ?update_mask ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_3.Cmek_settings.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_3.Cmek_settings.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_8b329916.Cmek_settings.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_8b329916.Cmek_settings.jsont) ()
 
 let update_settings ~name ?update_mask ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://logging.googleapis.com/"
@@ -51,5 +52,5 @@ let update_settings ~name ?update_mask ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_2.Settings.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Settings.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_e5644a69.Settings.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_e5644a69.Settings.jsont) ()

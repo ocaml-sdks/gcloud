@@ -75,7 +75,7 @@ val cancel :
   job_id:string ->
   ?location:string ->
   unit ->
-  Schemas_8.Job_cancel_response.t Gcloud_runtime.op
+  Schemas_jobs_2.Job_cancel_response.t Gcloud_runtime.op
 (** Requests that a job be cancelled. This call will return immediately, and the client will need to poll for the job status to see if the cancel completed successfully. Cancelled jobs may still incur costs. # IAM Permissions Requires the [bigquery.jobs.update] permission on the job resource. If the user matches the creator of the job, the [bigquery.jobs.create] permission on the project is required instead.
 
 {b Request:} [POST /bigquery/v2/projects/{projectId}/jobs/{jobId}/cancel]
@@ -115,7 +115,7 @@ val get :
   job_id:string ->
   ?location:string ->
   unit ->
-  Schemas_8.Job.t Gcloud_runtime.op
+  Schemas_jobs_2.Job.t Gcloud_runtime.op
 (** Returns information about a specific job. Job information is available for a six month period after creation. Requires that you're the person who ran the job, or have the Is Owner project role. # IAM Permissions Requires the [bigquery.jobs.get] permission on the job resource. If the user matches the creator of the job, the [bigquery.jobs.create] permission on the project is required instead.
 
 {b Request:} [GET /bigquery/v2/projects/{projectId}/jobs/{jobId}]
@@ -142,8 +142,8 @@ val get_query_results :
   ?start_index:int64 ->
   ?timeout_ms:int ->
   unit ->
-  ( Schemas_7.Get_query_results_response.t,
-    Schemas_13.Table_row.t )
+  ( Schemas_jobs.Get_query_results_response.t,
+    Schemas_fa9806f4.Table_row.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** RPC to get the results of a query job. # IAM Permissions Requires the following IAM permission(s) to use this method: - [bigquery.jobs.get] on the job. - [bigquery.tables.getData] on the destination table. If the user matches the creator of the job, the following IAM permission(s) are required instead: - [bigquery.jobs.create] on the project. - [bigquery.tables.getData] on the destination table.
@@ -176,9 +176,9 @@ val get_query_results :
 
 val insert :
   project_id:string ->
-  body:Schemas_8.Job.t ->
+  body:Schemas_jobs_2.Job.t ->
   unit ->
-  Schemas_8.Job.t Gcloud_runtime.op
+  Schemas_jobs_2.Job.t Gcloud_runtime.op
 (** Starts a new asynchronous job. This API has two different kinds of endpoint URIs, as this method supports a variety of use cases. * The {e Metadata} URI is used for most interactions, as it accepts the job configuration directly. * The {e Upload} URI is ONLY for the case when you're sending both a load job configuration and a data stream together. In this case, the Upload URI accepts the job configuration and the data as two distinct multipart MIME parts. # IAM Permissions Requires the [bigquery.jobs.create] permission on the project resource. Additional permissions are required depending on the job type: - {b Load, Export, and Copy jobs}: Generally require data-level permissions such as [bigquery.tables.export] or access to external storage. - {b Query jobs}: Permissions are dependent on the SQL statement. Complex queries (DDL, DCL) may require additional permissions to create reservations, modify IAM policies, or update project settings.
 
 {b Request:} [POST /bigquery/v2/projects/{projectId}/jobs]
@@ -200,7 +200,9 @@ val list :
   ?projection:Projection.t ->
   ?state_filter:State_filter.t list ->
   unit ->
-  (Schemas_8.Job_list.t, Schemas_8.Job_list_jobs_item.t) Gcloud_runtime.Page.t
+  ( Schemas_jobs_2.Job_list.t,
+    Schemas_jobs_2.Job_list_jobs_item.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all jobs that you started in the specified project. Job information is available for a six month period after creation. The job list is sorted in reverse chronological order, by job creation time. Requires the Can View project role, or the Is Owner project role if you set the allUsers property. # IAM Permissions Requires no specific IAM permission(s) to use this method. Users are able to list the jobs they created. Additional access is granted based on the following permissions: - Users with the [bigquery.jobs.listAll] permission can list all jobs with all metadata. - Users with the [bigquery.jobs.list] permission can list all jobs, but with redacted information for jobs they did not create.
 
@@ -232,9 +234,9 @@ val list :
 
 val query :
   project_id:string ->
-  body:Schemas_8.Query_request.t ->
+  body:Schemas_jobs_2.Query_request.t ->
   unit ->
-  Schemas_8.Query_response.t Gcloud_runtime.op
+  Schemas_jobs_2.Query_response.t Gcloud_runtime.op
 (** Runs a BigQuery SQL query synchronously and returns query results if the query completes within a specified timeout. # IAM Permissions Requires the [bigquery.jobs.create] permission on the project resource. Data-level permissions are highly dependent on the SQL statement being executed. While standard queries require data access (such as [bigquery.tables.getData]), complex operations like DDL or DCL may require permissions to manage reservations, IAM policies, or project settings.
 
 {b Request:} [POST /bigquery/v2/projects/{projectId}/queries]
@@ -251,9 +253,9 @@ val query :
 
 val insert_media :
   project_id:string ->
-  ?body:Schemas_8.Job.t ->
+  ?body:Schemas_jobs_2.Job.t ->
   unit ->
-  Schemas_8.Job.t Gcloud_media.upload
+  Schemas_jobs_2.Job.t Gcloud_media.upload
 (** Upload variant of {!val-insert}: the data, and the metadata if [body] is given. Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
 
 {b Media upload:} simple and multipart ([POST /upload/bigquery/v2/projects/{projectId}/jobs]); resumable ([POST /resumable/upload/bigquery/v2/projects/{projectId}/jobs]).

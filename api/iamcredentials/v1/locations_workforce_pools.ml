@@ -13,4 +13,7 @@ let get_allowed_locations ~name () =
            "/allowedLocations";
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_1.Workforce_pool_allowed_locations.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_locations_workforce_pools.Workforce_pool_allowed_locations
+         .jsont)
+    ()

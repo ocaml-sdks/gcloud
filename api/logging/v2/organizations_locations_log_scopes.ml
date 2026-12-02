@@ -14,8 +14,8 @@ let create ~parent ?log_scope_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "logScopeId" Stdlib.Fun.id log_scope_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_10.Log_scope.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_10.Log_scope.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_b8b78ab6.Log_scope.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_b8b78ab6.Log_scope.jsont) ()
 
 let delete ~name () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://logging.googleapis.com/"
@@ -29,7 +29,7 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_10.Log_scope.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_b8b78ab6.Log_scope.jsont) ()
 
 let list ~parent ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://logging.googleapis.com/"
@@ -51,12 +51,12 @@ let list ~parent ?page_size ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_10.List_log_scopes_response.log_scopes with
+              match r.Schemas_b8b78ab6.List_log_scopes_response.log_scopes with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_10.List_log_scopes_response.next_page_token)
-            Schemas_10.List_log_scopes_response.jsont))
+              r.Schemas_b8b78ab6.List_log_scopes_response.next_page_token)
+            Schemas_b8b78ab6.List_log_scopes_response.jsont))
     ()
 
 let patch ~name ?update_mask ~body () =
@@ -67,5 +67,5 @@ let patch ~name ?update_mask ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_10.Log_scope.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_10.Log_scope.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_b8b78ab6.Log_scope.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_b8b78ab6.Log_scope.jsont) ()

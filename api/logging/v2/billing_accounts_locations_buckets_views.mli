@@ -11,9 +11,9 @@
 val create :
   parent:string ->
   ?view_id:string ->
-  body:Schemas_16.Log_view.t ->
+  body:Schemas_8aa893e0.Log_view.t ->
   unit ->
-  Schemas_16.Log_view.t Gcloud_runtime.op
+  Schemas_8aa893e0.Log_view.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a view over log entries in a log bucket. A bucket may contain a \
    maximum of 30 views.\n\n\
@@ -47,7 +47,7 @@ val delete : name:string -> unit -> unit Gcloud_runtime.op
    Pattern: \
    [^billingAccounts/[^/]+/locations/[^/]+/buckets/[^/]+/views/[^/]+$]."]
 
-val get : name:string -> unit -> Schemas_16.Log_view.t Gcloud_runtime.op
+val get : name:string -> unit -> Schemas_8aa893e0.Log_view.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets a view on a log bucket.\n\n\
    {b Request:} [GET /v2/{name}]\n\n\
@@ -69,8 +69,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_16.List_views_response.t,
-    Schemas_16.Log_view.t )
+  ( Schemas_8aa893e0.List_views_response.t,
+    Schemas_8aa893e0.Log_view.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -98,9 +98,9 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_16.Log_view.t ->
+  body:Schemas_8aa893e0.Log_view.t ->
   unit ->
-  Schemas_16.Log_view.t Gcloud_runtime.op
+  Schemas_8aa893e0.Log_view.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates a view on a log bucket. This method replaces the value of the \
    filter field from the existing view with the corresponding value from the \

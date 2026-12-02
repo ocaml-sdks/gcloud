@@ -22,14 +22,15 @@ let add_rule ~project ~region ~security_policy ?validate_only ~body () =
              validate_only;
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_136.Security_policy_rule.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_9b19cb33.Security_policy_rule.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete ~project ~region ~security_policy ?request_id () =
@@ -53,7 +54,7 @@ let delete ~project ~region ~security_policy ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~region ~security_policy () =
@@ -68,7 +69,7 @@ let get ~project ~region ~security_policy () =
            "/securityPolicies/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id security_policy);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_136.Security_policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_9b19cb33.Security_policy.jsont) ()
 
 let get_rule ~project ~region ~security_policy ?priority () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -86,7 +87,8 @@ let get_rule ~project ~region ~security_policy ?priority () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "priority" Stdlib.string_of_int priority ])
-    ~response:(Gcloud_runtime.Json Schemas_136.Security_policy_rule.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_9b19cb33.Security_policy_rule.jsont)
+    ()
 
 let insert ~project ~region ?request_id ?validate_only ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -106,14 +108,15 @@ let insert ~project ~region ?request_id ?validate_only ~body () =
            Gcloud_runtime.Query.opt "validateOnly" Stdlib.string_of_bool
              validate_only;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_136.Security_policy.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_9b19cb33.Security_policy.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
@@ -141,11 +144,12 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_136.Security_policy_list.items with
+              match r.Schemas_9b19cb33.Security_policy_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_136.Security_policy_list.next_page_token)
-            Schemas_136.Security_policy_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_9b19cb33.Security_policy_list.next_page_token)
+            Schemas_9b19cb33.Security_policy_list.jsont))
     ()
 
 let patch ~project ~region ~security_policy ?request_id ?update_mask ~body () =
@@ -166,14 +170,15 @@ let patch ~project ~region ~security_policy ?request_id ?update_mask ~body () =
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
            Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_136.Security_policy.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_9b19cb33.Security_policy.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let patch_rule ~project ~region ~security_policy ?priority ?update_mask
@@ -199,14 +204,15 @@ let patch_rule ~project ~region ~security_policy ?priority ?update_mask
              validate_only;
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_136.Security_policy_rule.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_9b19cb33.Security_policy_rule.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let remove_rule ~project ~region ~security_policy ?priority () =
@@ -231,7 +237,7 @@ let remove_rule ~project ~region ~security_policy ?priority () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_labels ~project ~region ~resource ?request_id ~body () =
@@ -251,12 +257,13 @@ let set_labels ~project ~region ~resource ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_5.Region_set_labels_request.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_d9371647.Region_set_labels_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

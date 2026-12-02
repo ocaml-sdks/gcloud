@@ -45,340 +45,435 @@ module Roles = Roles
 
 (** {1 Schemas} *)
 
-module Service_config = Schemas_3.Service_config
-module Access_restrictions = Schemas_3.Access_restrictions
-module Attestation_rule = Schemas_14.Attestation_rule
-module Add_attestation_rule_request = Schemas_14.Add_attestation_rule_request
-module Permission_delta = Schemas_29.Permission_delta
-module Admin_audit_data = Schemas_29.Admin_audit_data
-module Audit_log_config_log_type = Schemas_6.Audit_log_config_log_type
-module Audit_log_config = Schemas_6.Audit_log_config
-module Audit_config = Schemas_6.Audit_config
-module Binding_delta_action = Schemas_29.Binding_delta_action
-module Expr = Schemas_2.Expr
-module Binding_delta = Schemas_29.Binding_delta
-module Policy_delta = Schemas_29.Policy_delta
-module Audit_data = Schemas_29.Audit_data
-module Auditable_service = Schemas_1.Auditable_service
-module Aws = Schemas_18.Aws
-module Binding = Schemas_6.Binding
-module Role_stage = Schemas_8.Role_stage
-module Role = Schemas_8.Role
-module Create_role_request = Schemas_7.Create_role_request
+module Service_config = Schemas_locations_workforce_pools.Service_config
+
+module Access_restrictions =
+  Schemas_locations_workforce_pools.Access_restrictions
+
+module Attestation_rule = Schemas_f7b23e0d.Attestation_rule
+
+module Add_attestation_rule_request =
+  Schemas_f7b23e0d.Add_attestation_rule_request
+
+module Permission_delta = Schemas_unused.Permission_delta
+module Admin_audit_data = Schemas_unused.Admin_audit_data
+module Audit_log_config_log_type = Schemas_cd13015b.Audit_log_config_log_type
+module Audit_log_config = Schemas_cd13015b.Audit_log_config
+module Audit_config = Schemas_cd13015b.Audit_config
+module Binding_delta_action = Schemas_unused.Binding_delta_action
+module Expr = Schemas_394ec318.Expr
+module Binding_delta = Schemas_unused.Binding_delta
+module Policy_delta = Schemas_unused.Policy_delta
+module Audit_data = Schemas_unused.Audit_data
+module Auditable_service = Schemas_iam_policies.Auditable_service
+module Aws = Schemas_projects_locations_workload_identity_pools_providers.Aws
+module Binding = Schemas_cd13015b.Binding
+module Role_stage = Schemas_2d7dc339.Role_stage
+module Role = Schemas_2d7dc339.Role
+module Create_role_request = Schemas_f13966a9.Create_role_request
 
 module Create_service_account_key_request_key_algorithm =
-  Schemas_21.Create_service_account_key_request_key_algorithm
+  Schemas_projects_service_accounts_keys
+  .Create_service_account_key_request_key_algorithm
 
 module Create_service_account_key_request_private_key_type =
-  Schemas_21.Create_service_account_key_request_private_key_type
+  Schemas_projects_service_accounts_keys
+  .Create_service_account_key_request_private_key_type
 
 module Create_service_account_key_request =
-  Schemas_21.Create_service_account_key_request
+  Schemas_projects_service_accounts_keys.Create_service_account_key_request
 
-module Service_account = Schemas_20.Service_account
+module Service_account = Schemas_projects_service_accounts.Service_account
 
 module Create_service_account_request =
-  Schemas_20.Create_service_account_request
+  Schemas_projects_service_accounts.Create_service_account_request
 
 module Disable_service_account_key_request =
-  Schemas_21.Disable_service_account_key_request
+  Schemas_projects_service_accounts_keys.Disable_service_account_key_request
 
 module Disable_service_account_request =
-  Schemas_20.Disable_service_account_request
+  Schemas_projects_service_accounts.Disable_service_account_request
 
-module Empty = Schemas_12.Empty
+module Empty = Schemas_14887c09.Empty
 
 module Enable_service_account_key_request =
-  Schemas_21.Enable_service_account_key_request
+  Schemas_projects_service_accounts_keys.Enable_service_account_key_request
 
 module Enable_service_account_request =
-  Schemas_20.Enable_service_account_request
+  Schemas_projects_service_accounts.Enable_service_account_request
 
-module Extended_status_key = Schemas_21.Extended_status_key
-module Extended_status = Schemas_21.Extended_status
-module Get_policy_options = Schemas_5.Get_policy_options
-module Get_iam_policy_request = Schemas_5.Get_iam_policy_request
+module Extended_status_key =
+  Schemas_projects_service_accounts_keys.Extended_status_key
+
+module Extended_status = Schemas_projects_service_accounts_keys.Extended_status
+module Get_policy_options = Schemas_5474efd8.Get_policy_options
+module Get_iam_policy_request = Schemas_5474efd8.Get_iam_policy_request
 
 module Workforce_pool_provider_extra_attributes_o_auth2_client_attributes_type =
-  Schemas_23
+  Schemas_locations_workforce_pools_providers
   .Workforce_pool_provider_extra_attributes_o_auth2_client_attributes_type
 
 module Workforce_pool_provider_oidc_client_secret_value =
-  Schemas_23.Workforce_pool_provider_oidc_client_secret_value
+  Schemas_locations_workforce_pools_providers
+  .Workforce_pool_provider_oidc_client_secret_value
 
 module Workforce_pool_provider_oidc_client_secret =
-  Schemas_23.Workforce_pool_provider_oidc_client_secret
+  Schemas_locations_workforce_pools_providers
+  .Workforce_pool_provider_oidc_client_secret
 
 module Workforce_pool_provider_extra_attributes_o_auth2_client_query_parameters =
-  Schemas_23
+  Schemas_locations_workforce_pools_providers
   .Workforce_pool_provider_extra_attributes_o_auth2_client_query_parameters
 
 module Workforce_pool_provider_extra_attributes_o_auth2_client =
-  Schemas_23.Workforce_pool_provider_extra_attributes_o_auth2_client
+  Schemas_locations_workforce_pools_providers
+  .Workforce_pool_provider_extra_attributes_o_auth2_client
 
 module Workforce_pool_provider_oidc_web_sso_config_assertion_claims_behavior =
-  Schemas_23
+  Schemas_locations_workforce_pools_providers
   .Workforce_pool_provider_oidc_web_sso_config_assertion_claims_behavior
 
 module Workforce_pool_provider_oidc_web_sso_config_response_type =
-  Schemas_23.Workforce_pool_provider_oidc_web_sso_config_response_type
+  Schemas_locations_workforce_pools_providers
+  .Workforce_pool_provider_oidc_web_sso_config_response_type
 
 module Workforce_pool_provider_oidc_web_sso_config =
-  Schemas_23.Workforce_pool_provider_oidc_web_sso_config
+  Schemas_locations_workforce_pools_providers
+  .Workforce_pool_provider_oidc_web_sso_config
 
-module Workforce_pool_provider_oidc = Schemas_23.Workforce_pool_provider_oidc
-module Workforce_pool_provider_saml = Schemas_23.Workforce_pool_provider_saml
+module Workforce_pool_provider_oidc =
+  Schemas_locations_workforce_pools_providers.Workforce_pool_provider_oidc
+
+module Workforce_pool_provider_saml =
+  Schemas_locations_workforce_pools_providers.Workforce_pool_provider_saml
 
 module Inline_certificate_issuance_config_key_algorithm =
-  Schemas_13.Inline_certificate_issuance_config_key_algorithm
+  Schemas_projects_locations_workload_identity_pools
+  .Inline_certificate_issuance_config_key_algorithm
 
 module Inline_certificate_issuance_config =
-  Schemas_13.Inline_certificate_issuance_config
+  Schemas_projects_locations_workload_identity_pools
+  .Inline_certificate_issuance_config
 
-module Intermediate_ca = Schemas_15.Intermediate_ca
-module Trust_anchor = Schemas_15.Trust_anchor
-module Trust_store = Schemas_15.Trust_store
-module Inline_trust_config = Schemas_13.Inline_trust_config
-module Key_data_format = Schemas_25.Key_data_format
-module Key_data_key_spec = Schemas_25.Key_data_key_spec
-module Key_data = Schemas_25.Key_data
-module Lint_policy_request = Schemas_1.Lint_policy_request
-module Lint_result_level = Schemas_1.Lint_result_level
-module Lint_result_severity = Schemas_1.Lint_result_severity
-module Lint_result = Schemas_1.Lint_result
-module Lint_policy_response = Schemas_1.Lint_policy_response
+module Intermediate_ca = Schemas_5c5ccdc0.Intermediate_ca
+module Trust_anchor = Schemas_5c5ccdc0.Trust_anchor
+module Trust_store = Schemas_5c5ccdc0.Trust_store
+
+module Inline_trust_config =
+  Schemas_projects_locations_workload_identity_pools.Inline_trust_config
+
+module Key_data_format = Schemas_77cd3ead.Key_data_format
+module Key_data_key_spec = Schemas_77cd3ead.Key_data_key_spec
+module Key_data = Schemas_77cd3ead.Key_data
+module Lint_policy_request = Schemas_iam_policies.Lint_policy_request
+module Lint_result_level = Schemas_iam_policies.Lint_result_level
+module Lint_result_severity = Schemas_iam_policies.Lint_result_severity
+module Lint_result = Schemas_iam_policies.Lint_result
+module Lint_policy_response = Schemas_iam_policies.Lint_policy_response
 
 module List_attestation_rules_response =
-  Schemas_14.List_attestation_rules_response
+  Schemas_f7b23e0d.List_attestation_rules_response
 
-module Oauth_client_credential = Schemas_11.Oauth_client_credential
+module Oauth_client_credential =
+  Schemas_projects_locations_oauth_clients_credentials.Oauth_client_credential
 
 module List_oauth_client_credentials_response =
-  Schemas_11.List_oauth_client_credentials_response
+  Schemas_projects_locations_oauth_clients_credentials
+  .List_oauth_client_credentials_response
 
 module Oauth_client_allowed_grant_types_item =
-  Schemas_10.Oauth_client_allowed_grant_types_item
+  Schemas_projects_locations_oauth_clients.Oauth_client_allowed_grant_types_item
 
-module Oauth_client_client_type = Schemas_10.Oauth_client_client_type
-module Oauth_client_state = Schemas_10.Oauth_client_state
-module Oauth_client = Schemas_10.Oauth_client
-module List_oauth_clients_response = Schemas_10.List_oauth_clients_response
-module List_roles_response = Schemas_8.List_roles_response
+module Oauth_client_client_type =
+  Schemas_projects_locations_oauth_clients.Oauth_client_client_type
+
+module Oauth_client_state =
+  Schemas_projects_locations_oauth_clients.Oauth_client_state
+
+module Oauth_client = Schemas_projects_locations_oauth_clients.Oauth_client
+
+module List_oauth_clients_response =
+  Schemas_projects_locations_oauth_clients.List_oauth_clients_response
+
+module List_roles_response = Schemas_2d7dc339.List_roles_response
 
 module Service_account_key_disable_reason =
-  Schemas_21.Service_account_key_disable_reason
+  Schemas_projects_service_accounts_keys.Service_account_key_disable_reason
 
 module Service_account_key_key_algorithm =
-  Schemas_21.Service_account_key_key_algorithm
+  Schemas_projects_service_accounts_keys.Service_account_key_key_algorithm
 
 module Service_account_key_key_origin =
-  Schemas_21.Service_account_key_key_origin
+  Schemas_projects_service_accounts_keys.Service_account_key_key_origin
 
-module Service_account_key_key_type = Schemas_21.Service_account_key_key_type
+module Service_account_key_key_type =
+  Schemas_projects_service_accounts_keys.Service_account_key_key_type
 
 module Service_account_key_private_key_type =
-  Schemas_21.Service_account_key_private_key_type
+  Schemas_projects_service_accounts_keys.Service_account_key_private_key_type
 
-module Service_account_key = Schemas_21.Service_account_key
+module Service_account_key =
+  Schemas_projects_service_accounts_keys.Service_account_key
 
 module List_service_account_keys_response =
-  Schemas_21.List_service_account_keys_response
+  Schemas_projects_service_accounts_keys.List_service_account_keys_response
 
 module List_service_accounts_response =
-  Schemas_20.List_service_accounts_response
+  Schemas_projects_service_accounts.List_service_accounts_response
 
 module Workforce_pool_provider_key_state =
-  Schemas_24.Workforce_pool_provider_key_state
+  Schemas_locations_workforce_pools_providers_keys
+  .Workforce_pool_provider_key_state
 
 module Workforce_pool_provider_key_use =
-  Schemas_24.Workforce_pool_provider_key_use
+  Schemas_locations_workforce_pools_providers_keys
+  .Workforce_pool_provider_key_use
 
-module Workforce_pool_provider_key = Schemas_24.Workforce_pool_provider_key
+module Workforce_pool_provider_key =
+  Schemas_locations_workforce_pools_providers_keys.Workforce_pool_provider_key
 
 module List_workforce_pool_provider_keys_response =
-  Schemas_24.List_workforce_pool_provider_keys_response
+  Schemas_locations_workforce_pools_providers_keys
+  .List_workforce_pool_provider_keys_response
 
 module Workforce_pool_provider_scim_tenant_state =
-  Schemas_26.Workforce_pool_provider_scim_tenant_state
+  Schemas_locations_workforce_pools_providers_scim_tenants
+  .Workforce_pool_provider_scim_tenant_state
 
 module Workforce_pool_provider_scim_tenant =
-  Schemas_26.Workforce_pool_provider_scim_tenant
+  Schemas_locations_workforce_pools_providers_scim_tenants
+  .Workforce_pool_provider_scim_tenant
 
 module List_workforce_pool_provider_scim_tenants_response =
-  Schemas_26.List_workforce_pool_provider_scim_tenants_response
+  Schemas_locations_workforce_pools_providers_scim_tenants
+  .List_workforce_pool_provider_scim_tenants_response
 
 module Workforce_pool_provider_scim_token_state =
-  Schemas_27.Workforce_pool_provider_scim_token_state
+  Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+  .Workforce_pool_provider_scim_token_state
 
 module Workforce_pool_provider_scim_token =
-  Schemas_27.Workforce_pool_provider_scim_token
+  Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+  .Workforce_pool_provider_scim_token
 
 module List_workforce_pool_provider_scim_tokens_response =
-  Schemas_27.List_workforce_pool_provider_scim_tokens_response
+  Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+  .List_workforce_pool_provider_scim_tokens_response
 
 module Workforce_pool_provider_scim_usage =
-  Schemas_23.Workforce_pool_provider_scim_usage
+  Schemas_locations_workforce_pools_providers.Workforce_pool_provider_scim_usage
 
-module Workforce_pool_provider_state = Schemas_23.Workforce_pool_provider_state
+module Workforce_pool_provider_state =
+  Schemas_locations_workforce_pools_providers.Workforce_pool_provider_state
 
 module Workforce_pool_provider_vendor_type =
-  Schemas_23.Workforce_pool_provider_vendor_type
+  Schemas_locations_workforce_pools_providers
+  .Workforce_pool_provider_vendor_type
 
-module Workforce_pool_provider = Schemas_23.Workforce_pool_provider
+module Workforce_pool_provider =
+  Schemas_locations_workforce_pools_providers.Workforce_pool_provider
 
 module List_workforce_pool_providers_response =
-  Schemas_23.List_workforce_pool_providers_response
+  Schemas_locations_workforce_pools_providers
+  .List_workforce_pool_providers_response
 
-module Workforce_pool_state = Schemas_3.Workforce_pool_state
-module Workforce_pool = Schemas_3.Workforce_pool
-module List_workforce_pools_response = Schemas_3.List_workforce_pools_response
+module Workforce_pool_state =
+  Schemas_locations_workforce_pools.Workforce_pool_state
+
+module Workforce_pool = Schemas_locations_workforce_pools.Workforce_pool
+
+module List_workforce_pools_response =
+  Schemas_locations_workforce_pools.List_workforce_pools_response
 
 module Workload_identity_pool_managed_identity_state =
-  Schemas_17.Workload_identity_pool_managed_identity_state
+  Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
+  .Workload_identity_pool_managed_identity_state
 
 module Workload_identity_pool_managed_identity =
-  Schemas_17.Workload_identity_pool_managed_identity
+  Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
+  .Workload_identity_pool_managed_identity
 
 module List_workload_identity_pool_managed_identities_response =
-  Schemas_17.List_workload_identity_pool_managed_identities_response
+  Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
+  .List_workload_identity_pool_managed_identities_response
 
-module Owner_service = Schemas_16.Owner_service
+module Owner_service =
+  Schemas_projects_locations_workload_identity_pools_namespaces.Owner_service
 
 module Workload_identity_pool_namespace_state =
-  Schemas_16.Workload_identity_pool_namespace_state
+  Schemas_projects_locations_workload_identity_pools_namespaces
+  .Workload_identity_pool_namespace_state
 
 module Workload_identity_pool_namespace =
-  Schemas_16.Workload_identity_pool_namespace
+  Schemas_projects_locations_workload_identity_pools_namespaces
+  .Workload_identity_pool_namespace
 
 module List_workload_identity_pool_namespaces_response =
-  Schemas_16.List_workload_identity_pool_namespaces_response
+  Schemas_projects_locations_workload_identity_pools_namespaces
+  .List_workload_identity_pool_namespaces_response
 
 module Workload_identity_pool_provider_key_state =
-  Schemas_19.Workload_identity_pool_provider_key_state
+  Schemas_projects_locations_workload_identity_pools_providers_keys
+  .Workload_identity_pool_provider_key_state
 
 module Workload_identity_pool_provider_key_use =
-  Schemas_19.Workload_identity_pool_provider_key_use
+  Schemas_projects_locations_workload_identity_pools_providers_keys
+  .Workload_identity_pool_provider_key_use
 
 module Workload_identity_pool_provider_key =
-  Schemas_19.Workload_identity_pool_provider_key
+  Schemas_projects_locations_workload_identity_pools_providers_keys
+  .Workload_identity_pool_provider_key
 
 module List_workload_identity_pool_provider_keys_response =
-  Schemas_19.List_workload_identity_pool_provider_keys_response
+  Schemas_projects_locations_workload_identity_pools_providers_keys
+  .List_workload_identity_pool_provider_keys_response
 
-module Oidc = Schemas_18.Oidc
-module Saml = Schemas_18.Saml
+module Oidc = Schemas_projects_locations_workload_identity_pools_providers.Oidc
+module Saml = Schemas_projects_locations_workload_identity_pools_providers.Saml
 
 module Workload_identity_pool_provider_state =
-  Schemas_18.Workload_identity_pool_provider_state
+  Schemas_projects_locations_workload_identity_pools_providers
+  .Workload_identity_pool_provider_state
 
-module X509 = Schemas_18.X509
+module X509 = Schemas_projects_locations_workload_identity_pools_providers.X509
 
 module Workload_identity_pool_provider =
-  Schemas_18.Workload_identity_pool_provider
+  Schemas_projects_locations_workload_identity_pools_providers
+  .Workload_identity_pool_provider
 
 module List_workload_identity_pool_providers_response =
-  Schemas_18.List_workload_identity_pool_providers_response
+  Schemas_projects_locations_workload_identity_pools_providers
+  .List_workload_identity_pool_providers_response
 
-module Workload_identity_pool_mode = Schemas_13.Workload_identity_pool_mode
-module Workload_identity_pool_state = Schemas_13.Workload_identity_pool_state
-module Workload_identity_pool = Schemas_13.Workload_identity_pool
+module Workload_identity_pool_mode =
+  Schemas_projects_locations_workload_identity_pools.Workload_identity_pool_mode
+
+module Workload_identity_pool_state =
+  Schemas_projects_locations_workload_identity_pools
+  .Workload_identity_pool_state
+
+module Workload_identity_pool =
+  Schemas_projects_locations_workload_identity_pools.Workload_identity_pool
 
 module List_workload_identity_pools_response =
-  Schemas_13.List_workload_identity_pools_response
+  Schemas_projects_locations_workload_identity_pools
+  .List_workload_identity_pools_response
 
-module Status = Schemas_4.Status
-module Operation = Schemas_4.Operation
-module Operation_metadata = Schemas_29.Operation_metadata
-module Patch_service_account_request = Schemas_20.Patch_service_account_request
+module Status = Schemas_6cd3df5f.Status
+module Operation = Schemas_6cd3df5f.Operation
+module Operation_metadata = Schemas_unused.Operation_metadata
+
+module Patch_service_account_request =
+  Schemas_projects_service_accounts.Patch_service_account_request
 
 module Permission_custom_roles_support_level =
-  Schemas_9.Permission_custom_roles_support_level
+  Schemas_permissions.Permission_custom_roles_support_level
 
-module Permission_stage = Schemas_9.Permission_stage
-module Permission = Schemas_9.Permission
-module Policy = Schemas_6.Policy
+module Permission_stage = Schemas_permissions.Permission_stage
+module Permission = Schemas_permissions.Permission
+module Policy = Schemas_cd13015b.Policy
 
 module Query_auditable_services_request =
-  Schemas_1.Query_auditable_services_request
+  Schemas_iam_policies.Query_auditable_services_request
 
 module Query_auditable_services_response =
-  Schemas_1.Query_auditable_services_response
+  Schemas_iam_policies.Query_auditable_services_response
 
 module Query_grantable_roles_request_view =
-  Schemas_22.Query_grantable_roles_request_view
+  Schemas_roles.Query_grantable_roles_request_view
 
-module Query_grantable_roles_request = Schemas_22.Query_grantable_roles_request
+module Query_grantable_roles_request =
+  Schemas_roles.Query_grantable_roles_request
 
 module Query_grantable_roles_response =
-  Schemas_22.Query_grantable_roles_response
+  Schemas_roles.Query_grantable_roles_response
 
 module Query_testable_permissions_request =
-  Schemas_9.Query_testable_permissions_request
+  Schemas_permissions.Query_testable_permissions_request
 
 module Query_testable_permissions_response =
-  Schemas_9.Query_testable_permissions_response
+  Schemas_permissions.Query_testable_permissions_response
 
 module Reconciliation_operation_metadata_exclusive_action =
-  Schemas_29.Reconciliation_operation_metadata_exclusive_action
+  Schemas_unused.Reconciliation_operation_metadata_exclusive_action
 
 module Reconciliation_operation_metadata =
-  Schemas_29.Reconciliation_operation_metadata
+  Schemas_unused.Reconciliation_operation_metadata
 
 module Remove_attestation_rule_request =
-  Schemas_14.Remove_attestation_rule_request
+  Schemas_f7b23e0d.Remove_attestation_rule_request
 
 module Revoke_workforce_pool_subject_sessions_request =
-  Schemas_28.Revoke_workforce_pool_subject_sessions_request
+  Schemas_locations_workforce_pools_subjects
+  .Revoke_workforce_pool_subject_sessions_request
 
-module Set_attestation_rules_request = Schemas_14.Set_attestation_rules_request
-module Set_iam_policy_request = Schemas_6.Set_iam_policy_request
-module Sign_blob_request = Schemas_20.Sign_blob_request
-module Sign_blob_response = Schemas_20.Sign_blob_response
-module Sign_jwt_request = Schemas_20.Sign_jwt_request
-module Sign_jwt_response = Schemas_20.Sign_jwt_response
-module Test_iam_permissions_request = Schemas_6.Test_iam_permissions_request
-module Test_iam_permissions_response = Schemas_6.Test_iam_permissions_response
-module Undelete_oauth_client_request = Schemas_10.Undelete_oauth_client_request
-module Undelete_role_request = Schemas_7.Undelete_role_request
+module Set_attestation_rules_request =
+  Schemas_f7b23e0d.Set_attestation_rules_request
+
+module Set_iam_policy_request = Schemas_cd13015b.Set_iam_policy_request
+module Sign_blob_request = Schemas_projects_service_accounts.Sign_blob_request
+module Sign_blob_response = Schemas_projects_service_accounts.Sign_blob_response
+module Sign_jwt_request = Schemas_projects_service_accounts.Sign_jwt_request
+module Sign_jwt_response = Schemas_projects_service_accounts.Sign_jwt_response
+
+module Test_iam_permissions_request =
+  Schemas_cd13015b.Test_iam_permissions_request
+
+module Test_iam_permissions_response =
+  Schemas_cd13015b.Test_iam_permissions_response
+
+module Undelete_oauth_client_request =
+  Schemas_projects_locations_oauth_clients.Undelete_oauth_client_request
+
+module Undelete_role_request = Schemas_f13966a9.Undelete_role_request
 
 module Undelete_service_account_request =
-  Schemas_20.Undelete_service_account_request
+  Schemas_projects_service_accounts.Undelete_service_account_request
 
 module Undelete_service_account_response =
-  Schemas_20.Undelete_service_account_response
+  Schemas_projects_service_accounts.Undelete_service_account_response
 
 module Undelete_workforce_pool_provider_key_request =
-  Schemas_24.Undelete_workforce_pool_provider_key_request
+  Schemas_locations_workforce_pools_providers_keys
+  .Undelete_workforce_pool_provider_key_request
 
 module Undelete_workforce_pool_provider_request =
-  Schemas_23.Undelete_workforce_pool_provider_request
+  Schemas_locations_workforce_pools_providers
+  .Undelete_workforce_pool_provider_request
 
 module Undelete_workforce_pool_provider_scim_tenant_request =
-  Schemas_26.Undelete_workforce_pool_provider_scim_tenant_request
+  Schemas_locations_workforce_pools_providers_scim_tenants
+  .Undelete_workforce_pool_provider_scim_tenant_request
 
 module Undelete_workforce_pool_request =
-  Schemas_3.Undelete_workforce_pool_request
+  Schemas_locations_workforce_pools.Undelete_workforce_pool_request
 
 module Undelete_workforce_pool_subject_request =
-  Schemas_28.Undelete_workforce_pool_subject_request
+  Schemas_locations_workforce_pools_subjects
+  .Undelete_workforce_pool_subject_request
 
 module Undelete_workload_identity_pool_managed_identity_request =
-  Schemas_17.Undelete_workload_identity_pool_managed_identity_request
+  Schemas_projects_locations_workload_identity_pools_namespaces_managed_identities
+  .Undelete_workload_identity_pool_managed_identity_request
 
 module Undelete_workload_identity_pool_namespace_request =
-  Schemas_16.Undelete_workload_identity_pool_namespace_request
+  Schemas_projects_locations_workload_identity_pools_namespaces
+  .Undelete_workload_identity_pool_namespace_request
 
 module Undelete_workload_identity_pool_provider_key_request =
-  Schemas_19.Undelete_workload_identity_pool_provider_key_request
+  Schemas_projects_locations_workload_identity_pools_providers_keys
+  .Undelete_workload_identity_pool_provider_key_request
 
 module Undelete_workload_identity_pool_provider_request =
-  Schemas_18.Undelete_workload_identity_pool_provider_request
+  Schemas_projects_locations_workload_identity_pools_providers
+  .Undelete_workload_identity_pool_provider_request
 
 module Undelete_workload_identity_pool_request =
-  Schemas_13.Undelete_workload_identity_pool_request
+  Schemas_projects_locations_workload_identity_pools
+  .Undelete_workload_identity_pool_request
 
 module Upload_service_account_key_request =
-  Schemas_21.Upload_service_account_key_request
+  Schemas_projects_service_accounts_keys.Upload_service_account_key_request
 
 module Workload_identity_pool_operation_metadata =
-  Schemas_29.Workload_identity_pool_operation_metadata
+  Schemas_unused.Workload_identity_pool_operation_metadata

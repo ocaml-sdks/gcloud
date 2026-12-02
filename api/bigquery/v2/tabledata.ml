@@ -46,9 +46,10 @@ let insert_all ~project_id ~dataset_id ~table_id ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_21.Table_data_insert_all_request.jsont, body))
+         (Schemas_tabledata.Table_data_insert_all_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_21.Table_data_insert_all_response.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_tabledata.Table_data_insert_all_response.jsont) ()
 
 let list ~project_id ~dataset_id ~table_id
     ?format_options_timestamp_output_format ?format_options_use_int64_timestamp
@@ -86,9 +87,9 @@ let list ~project_id ~dataset_id ~table_id
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_21.Table_data_list.rows with
+              match r.Schemas_tabledata.Table_data_list.rows with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_21.Table_data_list.page_token)
-            Schemas_21.Table_data_list.jsont))
+            ~next:(fun r -> r.Schemas_tabledata.Table_data_list.page_token)
+            Schemas_tabledata.Table_data_list.jsont))
     ()

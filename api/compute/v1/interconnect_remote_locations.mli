@@ -12,7 +12,8 @@ val get :
   project:string ->
   interconnect_remote_location:string ->
   unit ->
-  Schemas_112.Interconnect_remote_location.t Gcloud_runtime.op
+  Schemas_interconnect_remote_locations.Interconnect_remote_location.t
+  Gcloud_runtime.op
 (** Returns the details for the specified interconnect remote location. Gets a list of available interconnect remote locations by making alist() request.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/interconnectRemoteLocations/{interconnectRemoteLocation}]
@@ -32,8 +33,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_112.Interconnect_remote_location_list.t,
-    Schemas_112.Interconnect_remote_location.t )
+  ( Schemas_interconnect_remote_locations.Interconnect_remote_location_list.t,
+    Schemas_interconnect_remote_locations.Interconnect_remote_location.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

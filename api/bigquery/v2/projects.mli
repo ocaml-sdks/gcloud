@@ -11,7 +11,7 @@
 val get_service_account :
   project_id:string ->
   unit ->
-  Schemas_16.Get_service_account_response.t Gcloud_runtime.op
+  Schemas_projects.Get_service_account_response.t Gcloud_runtime.op
 (** RPC to get the service account for a project used for interactions with Google Cloud KMS. Requires the [bigquery.jobs.create] permission on the project resource. This permission is required to authorize the retrieval of the project's service identity for technical management tasks like encryption configuration.
 
 {b Request:} [GET /bigquery/v2/projects/{projectId}/serviceAccount]
@@ -26,8 +26,8 @@ val list :
   ?max_results:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_16.Project_list.t,
-    Schemas_16.Project_list_projects_item.t )
+  ( Schemas_projects.Project_list.t,
+    Schemas_projects.Project_list_projects_item.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** RPC to list projects to which the user has been granted any project role. Users of this method are encouraged to consider the {{:https://cloud.google.com/resource-manager/docs/} Resource Manager} API, which provides the underlying data for this method and has more capabilities. # IAM Permissions Requires no specific IAM permission(s) to use this method. The results are filtered to only include projects on which the caller has been granted a project-level role such as a BigQuery predefined IAM role or a basic role such as Viewer or Owner.

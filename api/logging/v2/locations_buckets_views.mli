@@ -11,9 +11,9 @@
 val create :
   parent:string ->
   ?view_id:string ->
-  body:Schemas_16.Log_view.t ->
+  body:Schemas_8aa893e0.Log_view.t ->
   unit ->
-  Schemas_16.Log_view.t Gcloud_runtime.op
+  Schemas_8aa893e0.Log_view.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a view over log entries in a log bucket. A bucket may contain a \
    maximum of 30 views.\n\n\
@@ -46,7 +46,7 @@ val delete : name:string -> unit -> unit Gcloud_runtime.op
    example:\"projects/my-project/locations/global/buckets/my-bucket/views/my-view\" \
    Pattern: [^[^/]+/[^/]+/locations/[^/]+/buckets/[^/]+/views/[^/]+$]."]
 
-val get : name:string -> unit -> Schemas_16.Log_view.t Gcloud_runtime.op
+val get : name:string -> unit -> Schemas_8aa893e0.Log_view.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets a view on a log bucket.\n\n\
    {b Request:} [GET /v2/{name}]\n\n\
@@ -64,9 +64,9 @@ val get : name:string -> unit -> Schemas_16.Log_view.t Gcloud_runtime.op
 
 val get_iam_policy :
   resource:string ->
-  body:Schemas_8.Get_iam_policy_request.t ->
+  body:Schemas_6aea0e07.Get_iam_policy_request.t ->
   unit ->
-  Schemas_8.Policy.t Gcloud_runtime.op
+  Schemas_6aea0e07.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 
 {b Request:} [POST /v2/{resource}:getIamPolicy]
@@ -82,8 +82,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_16.List_views_response.t,
-    Schemas_16.Log_view.t )
+  ( Schemas_8aa893e0.List_views_response.t,
+    Schemas_8aa893e0.Log_view.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -111,9 +111,9 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_16.Log_view.t ->
+  body:Schemas_8aa893e0.Log_view.t ->
   unit ->
-  Schemas_16.Log_view.t Gcloud_runtime.op
+  Schemas_8aa893e0.Log_view.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates a view on a log bucket. This method replaces the value of the \
    filter field from the existing view with the corresponding value from the \
@@ -139,9 +139,9 @@ val patch :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_8.Set_iam_policy_request.t ->
+  body:Schemas_6aea0e07.Set_iam_policy_request.t ->
   unit ->
-  Schemas_8.Policy.t Gcloud_runtime.op
+  Schemas_6aea0e07.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.Can return NOT_FOUND, INVALID_ARGUMENT, and PERMISSION_DENIED errors.
 
 {b Request:} [POST /v2/{resource}:setIamPolicy]
@@ -154,9 +154,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_8.Test_iam_permissions_request.t ->
+  body:Schemas_6aea0e07.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_8.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_6aea0e07.Test_iam_permissions_response.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns permissions that a caller has on the specified resource. If the \
    resource does not exist, this will return an empty set of permissions, not \

@@ -12,9 +12,10 @@ val create :
   parent:string ->
   ?job_id:string ->
   ?validate_only:bool ->
-  body:Schemas_11.Job.t ->
+  body:Schemas_projects_locations_jobs.Job.t ->
   unit ->
-  Schemas_11.Job.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_projects_locations_jobs.Job.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Creates a Job.
 
 {b Request:} [POST /v2/{parent}/jobs]
@@ -36,7 +37,8 @@ val delete :
   ?etag:string ->
   ?validate_only:bool ->
   unit ->
-  Schemas_11.Job.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_projects_locations_jobs.Job.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Deletes a Job.
 
 {b Request:} [DELETE /v2/{name}]
@@ -53,7 +55,8 @@ val delete :
 
 @param validate_only Indicates that the request should be validated without actually deleting any resources. *)
 
-val get : name:string -> unit -> Schemas_11.Job.t Gcloud_runtime.op
+val get :
+  name:string -> unit -> Schemas_projects_locations_jobs.Job.t Gcloud_runtime.op
 (** Gets information about a Job.
 
 {b Request:} [GET /v2/{name}]
@@ -68,7 +71,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_9.Policy.t Gcloud_runtime.op
+  Schemas_409d9a5d.Policy.t Gcloud_runtime.op
 (** Gets the IAM Access Control policy currently in effect for the given Job. This result does not include any inherited policies.
 
 {b Request:} [GET /v2/{resource}:getIamPolicy]
@@ -87,7 +90,9 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  (Schemas_11.List_jobs_response.t, Schemas_11.Job.t) Gcloud_runtime.Page.t
+  ( Schemas_projects_locations_jobs.List_jobs_response.t,
+    Schemas_projects_locations_jobs.Job.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists Jobs. Results are sorted by creation time, descending.
 
@@ -111,9 +116,10 @@ val patch :
   name:string ->
   ?allow_missing:bool ->
   ?validate_only:bool ->
-  body:Schemas_11.Job.t ->
+  body:Schemas_projects_locations_jobs.Job.t ->
   unit ->
-  Schemas_11.Job.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_projects_locations_jobs.Job.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Updates a Job.
 
 {b Request:} [PATCH /v2/{name}]
@@ -132,9 +138,9 @@ val patch :
 
 val run :
   name:string ->
-  body:Schemas_11.Run_job_request.t ->
+  body:Schemas_projects_locations_jobs.Run_job_request.t ->
   unit ->
-  Schemas_12.Execution.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_83922caf.Execution.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Triggers creation of a new Execution of this Job.
 
 {b Request:} [POST /v2/{name}:run]
@@ -149,9 +155,9 @@ val run :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_9.Set_iam_policy_request.t ->
+  body:Schemas_409d9a5d.Set_iam_policy_request.t ->
   unit ->
-  Schemas_9.Policy.t Gcloud_runtime.op
+  Schemas_409d9a5d.Policy.t Gcloud_runtime.op
 (** Sets the IAM Access control policy for the specified Job. Overwrites any existing policy.
 
 {b Request:} [POST /v2/{resource}:setIamPolicy]
@@ -164,9 +170,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_9.Test_iam_permissions_request.t ->
+  body:Schemas_409d9a5d.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_9.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_409d9a5d.Test_iam_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified Project. There are no permissions required for making this API call.
 
 {b Request:} [POST /v2/{resource}:testIamPermissions]

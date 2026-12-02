@@ -26,7 +26,7 @@ let advance ~project ~rollout ?current_wave_number ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let cancel ~project ~rollout ?request_id ?rollback () =
@@ -51,7 +51,7 @@ let cancel ~project ~rollout ?request_id ?rollback () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete ~project ~rollout ?request_id () =
@@ -73,7 +73,7 @@ let delete ~project ~rollout ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~rollout () =
@@ -86,7 +86,7 @@ let get ~project ~rollout () =
            "/global/rollouts/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id rollout);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_16.Rollout.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_rollouts.Rollout.jsont) ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -111,11 +111,12 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_16.Rollouts_list_response.items with
+              match r.Schemas_rollouts.Rollouts_list_response.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_16.Rollouts_list_response.next_page_token)
-            Schemas_16.Rollouts_list_response.jsont))
+            ~next:(fun r ->
+              r.Schemas_rollouts.Rollouts_list_response.next_page_token)
+            Schemas_rollouts.Rollouts_list_response.jsont))
     ()
 
 let pause ~project ~rollout ?etag ?request_id () =
@@ -141,7 +142,7 @@ let pause ~project ~rollout ?etag ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let resume ~project ~rollout ?etag ?request_id () =
@@ -167,5 +168,5 @@ let resume ~project ~rollout ?etag ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

@@ -12,9 +12,9 @@ val add_association :
   firewall_policy:string ->
   ?replace_existing_association:bool ->
   ?request_id:string ->
-  body:Schemas_11.Firewall_policy_association.t ->
+  body:Schemas_082eca30.Firewall_policy_association.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts an association for the specified firewall policy.
 
 {b Request:} [POST /compute/v1/locations/global/firewallPolicies/{firewallPolicy}/addAssociation]
@@ -38,9 +38,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val add_rule :
   firewall_policy:string ->
   ?request_id:string ->
-  body:Schemas_10.Firewall_policy_rule.t ->
+  body:Schemas_30ca9752.Firewall_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts a rule into a firewall policy.
 
 {b Request:} [POST /compute/v1/locations/global/firewallPolicies/{firewallPolicy}/addRule]
@@ -64,7 +64,7 @@ val clone_rules :
   ?request_id:string ->
   ?source_firewall_policy:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Copies rules to the specified firewall policy.
 
 {b Request:} [POST /compute/v1/locations/global/firewallPolicies/{firewallPolicy}/cloneRules]
@@ -89,7 +89,7 @@ val delete :
   firewall_policy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified policy.
 
 {b Request:} [DELETE /compute/v1/locations/global/firewallPolicies/{firewallPolicy}]
@@ -111,7 +111,7 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val get :
   firewall_policy:string ->
   unit ->
-  Schemas_11.Firewall_policy.t Gcloud_runtime.op
+  Schemas_082eca30.Firewall_policy.t Gcloud_runtime.op
 (** Returns the specified firewall policy.
 
 {b Request:} [GET /compute/v1/locations/global/firewallPolicies/{firewallPolicy}]
@@ -126,7 +126,7 @@ val get_association :
   firewall_policy:string ->
   ?name:string ->
   unit ->
-  Schemas_11.Firewall_policy_association.t Gcloud_runtime.op
+  Schemas_082eca30.Firewall_policy_association.t Gcloud_runtime.op
 (** Gets an association with the specified name.
 
 {b Request:} [GET /compute/v1/locations/global/firewallPolicies/{firewallPolicy}/getAssociation]
@@ -143,7 +143,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/locations/global/firewallPolicies/{resource}/getIamPolicy]
@@ -160,7 +160,7 @@ val get_rule :
   firewall_policy:string ->
   ?priority:int ->
   unit ->
-  Schemas_10.Firewall_policy_rule.t Gcloud_runtime.op
+  Schemas_30ca9752.Firewall_policy_rule.t Gcloud_runtime.op
 (** Gets a rule of the specified priority.
 
 {b Request:} [GET /compute/v1/locations/global/firewallPolicies/{firewallPolicy}/getRule]
@@ -176,9 +176,9 @@ val get_rule :
 val insert :
   ?parent_id:string ->
   ?request_id:string ->
-  body:Schemas_11.Firewall_policy.t ->
+  body:Schemas_082eca30.Firewall_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a new policy in the specified project using the data included in \
    the request.\n\n\
@@ -210,8 +210,8 @@ val list :
   ?page_token:string ->
   ?parent_id:string ->
   unit ->
-  ( Schemas_11.Firewall_policy_list.t,
-    Schemas_11.Firewall_policy.t )
+  ( Schemas_082eca30.Firewall_policy_list.t,
+    Schemas_082eca30.Firewall_policy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -295,7 +295,8 @@ val list_associations :
   ?include_inherited_policies:bool ->
   ?target_resource:string ->
   unit ->
-  Schemas_9.Firewall_policies_list_associations_response.t Gcloud_runtime.op
+  Schemas_firewall_policies.Firewall_policies_list_associations_response.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists associations of a specified target, i.e., organization or folder.\n\n\
    {b Request:} [GET \
@@ -317,7 +318,7 @@ val move :
   ?parent_id:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Moves the specified firewall policy.\n\n\
    {b Request:} [POST \
@@ -347,9 +348,9 @@ val move :
 val patch :
   firewall_policy:string ->
   ?request_id:string ->
-  body:Schemas_11.Firewall_policy.t ->
+  body:Schemas_082eca30.Firewall_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified policy with the data included in the request.
 
 {b Request:} [PATCH /compute/v1/locations/global/firewallPolicies/{firewallPolicy}]
@@ -372,9 +373,9 @@ val patch_rule :
   firewall_policy:string ->
   ?priority:int ->
   ?request_id:string ->
-  body:Schemas_10.Firewall_policy_rule.t ->
+  body:Schemas_30ca9752.Firewall_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches a rule of the specified priority.
 
 {b Request:} [POST /compute/v1/locations/global/firewallPolicies/{firewallPolicy}/patchRule]
@@ -400,7 +401,7 @@ val remove_association :
   ?name:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Removes an association for the specified firewall policy.
 
 {b Request:} [POST /compute/v1/locations/global/firewallPolicies/{firewallPolicy}/removeAssociation]
@@ -426,7 +427,7 @@ val remove_rule :
   ?priority:int ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a rule of the specified priority.
 
 {b Request:} [POST /compute/v1/locations/global/firewallPolicies/{firewallPolicy}/removeRule]
@@ -449,9 +450,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_9.Global_organization_set_policy_request.t ->
+  body:Schemas_firewall_policies.Global_organization_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/locations/global/firewallPolicies/{resource}/setIamPolicy]
@@ -464,9 +465,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/locations/global/firewallPolicies/{resource}/testIamPermissions]

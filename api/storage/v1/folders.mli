@@ -62,7 +62,7 @@ val get :
   ?if_metageneration_match:int64 ->
   ?if_metageneration_not_match:int64 ->
   unit ->
-  Schemas_12.Folder.t Gcloud_runtime.op
+  Schemas_folders.Folder.t Gcloud_runtime.op
 (** Returns metadata for the specified folder. Only applicable to buckets with hierarchical namespace enabled.
 
 {b Request:} [GET /storage/v1/b/{bucket}/folders/{folder}]
@@ -82,9 +82,9 @@ val get :
 val insert :
   bucket:string ->
   ?recursive:bool ->
-  body:Schemas_12.Folder.t ->
+  body:Schemas_folders.Folder.t ->
   unit ->
-  Schemas_12.Folder.t Gcloud_runtime.op
+  Schemas_folders.Folder.t Gcloud_runtime.op
 (** Creates a new folder. Only applicable to buckets with hierarchical namespace enabled.
 
 {b Request:} [POST /storage/v1/b/{bucket}/folders]
@@ -106,7 +106,9 @@ val list :
   ?prefix:string ->
   ?start_offset:string ->
   unit ->
-  (Schemas_12.Folders_schema.t, Schemas_12.Folder.t) Gcloud_runtime.Page.t
+  ( Schemas_folders.Folders_schema.t,
+    Schemas_folders.Folder.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Retrieves a list of folders matching the criteria. Only applicable to buckets with hierarchical namespace enabled.
 
@@ -139,7 +141,7 @@ val rename :
   ?if_source_metageneration_match:int64 ->
   ?if_source_metageneration_not_match:int64 ->
   unit ->
-  Schemas_12.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_folders.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Renames a source folder to a destination folder. Only applicable to buckets with hierarchical namespace enabled.
 
 {b Request:} [POST /storage/v1/b/{bucket}/folders/{sourceFolder}/renameTo/folders/{destinationFolder}]

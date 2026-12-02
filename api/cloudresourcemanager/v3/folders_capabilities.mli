@@ -8,7 +8,10 @@
 
     Each function describes a request; run it with a transport. *)
 
-val get : name:string -> unit -> Schemas_13.Capability.t Gcloud_runtime.op
+val get :
+  name:string ->
+  unit ->
+  Schemas_folders_capabilities.Capability.t Gcloud_runtime.op
 (** Retrieves the Capability identified by the supplied resource name.
 
 {b Request:} [GET /v3/{name}]
@@ -22,7 +25,7 @@ val get : name:string -> unit -> Schemas_13.Capability.t Gcloud_runtime.op
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_13.Capability.t ->
+  body:Schemas_folders_capabilities.Capability.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the Capability.

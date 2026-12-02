@@ -12,7 +12,7 @@ val get :
   project:string ->
   reliability_risk:string ->
   unit ->
-  Schemas_186.Reliability_risk.t Gcloud_runtime.op
+  Schemas_reliability_risks.Reliability_risk.t Gcloud_runtime.op
 (** Returns the specified ReliabilityRisk resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/reliabilityRisks/{reliabilityRisk}]
@@ -32,8 +32,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_186.Reliability_risks_list_response.t,
-    Schemas_186.Reliability_risk.t )
+  ( Schemas_reliability_risks.Reliability_risks_list_response.t,
+    Schemas_reliability_risks.Reliability_risk.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

@@ -13,7 +13,10 @@ let get ~project ~zone () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id zone);
            "/instanceSettings";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_88.Instance_settings_schema.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_instance_settings.Instance_settings_schema.jsont)
+    ()
 
 let patch ~project ~zone ?request_id ?update_mask ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://compute.googleapis.com/"
@@ -33,12 +36,13 @@ let patch ~project ~zone ?request_id ?update_mask ~body () =
            Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_88.Instance_settings_schema.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_instance_settings.Instance_settings_schema.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

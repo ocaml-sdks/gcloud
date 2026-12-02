@@ -17,7 +17,8 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_43.Target_vpn_gateway_aggregated_list.t Gcloud_runtime.op
+  Schemas_target_vpn_gateways.Target_vpn_gateway_aggregated_list.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of target VPN gateways.\n\n\
    To prevent failure, Google recommends that you set the \
@@ -110,7 +111,7 @@ val delete :
   target_vpn_gateway:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified target VPN gateway.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/targetVpnGateways/{targetVpnGateway}]
@@ -138,7 +139,7 @@ val get :
   region:string ->
   target_vpn_gateway:string ->
   unit ->
-  Schemas_43.Target_vpn_gateway.t Gcloud_runtime.op
+  Schemas_target_vpn_gateways.Target_vpn_gateway.t Gcloud_runtime.op
 (** Returns the specified target VPN gateway.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/targetVpnGateways/{targetVpnGateway}]
@@ -157,9 +158,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_43.Target_vpn_gateway.t ->
+  body:Schemas_target_vpn_gateways.Target_vpn_gateway.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a target VPN gateway in the specified project and region using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetVpnGateways]
@@ -188,8 +189,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_43.Target_vpn_gateway_list.t,
-    Schemas_43.Target_vpn_gateway.t )
+  ( Schemas_target_vpn_gateways.Target_vpn_gateway_list.t,
+    Schemas_target_vpn_gateways.Target_vpn_gateway.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -276,9 +277,9 @@ val set_labels :
   region:string ->
   resource:string ->
   ?request_id:string ->
-  body:Schemas_5.Region_set_labels_request.t ->
+  body:Schemas_d9371647.Region_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on a TargetVpnGateway. To learn more about labels, read theLabeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetVpnGateways/{resource}/setLabels]

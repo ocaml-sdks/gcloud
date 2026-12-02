@@ -17,7 +17,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_58.Operation_aggregated_list.t Gcloud_runtime.op
+  Schemas_global_operations.Operation_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of all operations.\n\n\
    To prevent failure, Google recommends that you set the \
@@ -121,7 +121,7 @@ val get :
   project:string ->
   operation:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Retrieves the specified Operations resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/operations/{operation}]
@@ -143,7 +143,9 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_59.Operation_list.t, Schemas_7.Operation.t) Gcloud_runtime.Page.t
+  ( Schemas_fcfb6ddd.Operation_list.t,
+    Schemas_746e7134.Operation.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of Operation resources contained within the specified \
@@ -225,7 +227,7 @@ val wait :
   project:string ->
   operation:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Waits for the specified Operation resource to return as [DONE] or for the request to approach the 2 minute deadline, and retrieves the specified Operation resource. This method differs from the [GET] method in that it waits for no more than the default deadline (2 minutes) and then returns the current state of the operation, which might be [DONE] or still in progress.
 
 This method is called on a best-effort basis. Specifically:

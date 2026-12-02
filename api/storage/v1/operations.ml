@@ -15,7 +15,8 @@ let advance_relocate_bucket ~bucket ~operation_id ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_16.Advance_relocate_bucket_operation_request.jsont, body))
+         ( Schemas_operations.Advance_relocate_bucket_operation_request.jsont,
+           body ))
     ~response:Gcloud_runtime.Empty ()
 
 let cancel ~bucket ~operation_id () =
@@ -74,10 +75,12 @@ let list ~bucket ?filter ?page_size ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_16.List_operations_response.operations with
+              match
+                r.Schemas_operations.List_operations_response.operations
+              with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_16.List_operations_response.next_page_token)
-            Schemas_16.List_operations_response.jsont))
+              r.Schemas_operations.List_operations_response.next_page_token)
+            Schemas_operations.List_operations_response.jsont))
     ()

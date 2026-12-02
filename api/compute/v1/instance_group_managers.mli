@@ -13,9 +13,12 @@ val abandon_instances :
   zone:string ->
   instance_group_manager:string ->
   ?request_id:string ->
-  body:Schemas_81.Instance_group_managers_abandon_instances_request.t ->
+  body:
+    Schemas_instance_group_managers
+    .Instance_group_managers_abandon_instances_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Flags the specified instances to be removed from the managed instance group. Abandoning an instance does not delete the instance, but it does remove the instance from any target pools that are applied by the managed instance group. This method reduces thetargetSize of the managed instance group by the number of instances that you abandon. This operation is marked asDONE when the action is scheduled even if the instances have not yet been removed from the group. You must separately verify the status of the abandoning action with thelistmanagedinstances method.
 
 If the group is part of a backend service that has enabled connection draining, it can take up to 60 seconds after the connection draining duration has elapsed before the VM instance is removed or deleted.
@@ -51,7 +54,8 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_81.Instance_group_manager_aggregated_list.t Gcloud_runtime.op
+  Schemas_instance_group_managers.Instance_group_manager_aggregated_list.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of managed instance groups and groups them by zone.\n\n\
    To prevent failure, Google recommends that you set the \
@@ -142,9 +146,12 @@ val apply_updates_to_instances :
   project:string ->
   zone:string ->
   instance_group_manager:string ->
-  body:Schemas_81.Instance_group_managers_apply_updates_request.t ->
+  body:
+    Schemas_instance_group_managers
+    .Instance_group_managers_apply_updates_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Applies changes to selected instances on the managed instance group. This method can be used to apply new overrides and/or new versions.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instanceGroupManagers/{instanceGroupManager}/applyUpdatesToInstances]
@@ -166,9 +173,12 @@ val create_instances :
   zone:string ->
   instance_group_manager:string ->
   ?request_id:string ->
-  body:Schemas_81.Instance_group_managers_create_instances_request.t ->
+  body:
+    Schemas_instance_group_managers
+    .Instance_group_managers_create_instances_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates instances with per-instance configurations in this managed instance group. Instances are created using the current instance template. Thecreate instances operation is marked DONE if thecreateInstances request is successful. The underlying actions take additional time. You must separately verify the status of thecreating or actions with the listmanagedinstances method.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instanceGroupManagers/{instanceGroupManager}/createInstances]
@@ -198,7 +208,7 @@ val delete :
   ?no_graceful_shutdown:bool ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified managed instance group and all of the instances in that group. Note that the instance group must not belong to a backend service. Read Deleting an instance group for more information.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/zones/{zone}/instanceGroupManagers/{instanceGroupManager}]
@@ -229,9 +239,12 @@ val delete_instances :
   instance_group_manager:string ->
   ?no_graceful_shutdown:bool ->
   ?request_id:string ->
-  body:Schemas_81.Instance_group_managers_delete_instances_request.t ->
+  body:
+    Schemas_instance_group_managers
+    .Instance_group_managers_delete_instances_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Flags the specified instances in the managed instance group for immediate deletion. The instances are also removed from any target pools of which they were a member. This method reduces thetargetSize of the managed instance group by the number of instances that you delete. This operation is marked as DONE when the action is scheduled even if the instances are still being deleted. You must separately verify the status of the deleting action with thelistmanagedinstances method.
 
 If the group is part of a backend service that has enabled connection draining, it can take up to 60 seconds after the connection draining duration has elapsed before the VM instance is removed or deleted.
@@ -264,9 +277,12 @@ val delete_per_instance_configs :
   project:string ->
   zone:string ->
   instance_group_manager:string ->
-  body:Schemas_81.Instance_group_managers_delete_per_instance_configs_req.t ->
+  body:
+    Schemas_instance_group_managers
+    .Instance_group_managers_delete_per_instance_configs_req
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes selected per-instance configurations for the managed instance group.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instanceGroupManagers/{instanceGroupManager}/deletePerInstanceConfigs]
@@ -288,7 +304,7 @@ val get :
   zone:string ->
   instance_group_manager:string ->
   unit ->
-  Schemas_84.Instance_group_manager.t Gcloud_runtime.op
+  Schemas_e525e9be.Instance_group_manager.t Gcloud_runtime.op
 (** Returns all of the details about the specified managed instance group.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/instanceGroupManagers/{instanceGroupManager}]
@@ -307,9 +323,9 @@ val insert :
   project:string ->
   zone:string ->
   ?request_id:string ->
-  body:Schemas_84.Instance_group_manager.t ->
+  body:Schemas_e525e9be.Instance_group_manager.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a managed instance group using the information that you specify in the request. After the group is created, instances in the group are created using the specified instance template. This operation is marked as DONE when the group is created even if the instances in the group have not yet been created. You must separately verify the status of the individual instances with thelistmanagedinstances method.
 
 A managed instance group can have up to 1000 VM instances per group. Please contact Cloud Support if you need an increase in this limit.
@@ -340,8 +356,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_81.Instance_group_manager_list.t,
-    Schemas_84.Instance_group_manager.t )
+  ( Schemas_instance_group_managers.Instance_group_manager_list.t,
+    Schemas_e525e9be.Instance_group_manager.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -432,8 +448,9 @@ val list_errors :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_81.Instance_group_managers_list_errors_response.t,
-    Schemas_84.Instance_managed_by_igm_error.t )
+  ( Schemas_instance_group_managers.Instance_group_managers_list_errors_response
+    .t,
+    Schemas_e525e9be.Instance_managed_by_igm_error.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -527,8 +544,10 @@ val list_managed_instances :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_81.Instance_group_managers_list_managed_instances_response.t,
-    Schemas_84.Managed_instance.t )
+  ( Schemas_instance_group_managers
+    .Instance_group_managers_list_managed_instances_response
+    .t,
+    Schemas_e525e9be.Managed_instance.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -626,8 +645,10 @@ val list_per_instance_configs :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_81.Instance_group_managers_list_per_instance_configs_resp.t,
-    Schemas_76.Per_instance_config.t )
+  ( Schemas_instance_group_managers
+    .Instance_group_managers_list_per_instance_configs_resp
+    .t,
+    Schemas_dee43a09.Per_instance_config.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -716,9 +737,9 @@ val patch :
   zone:string ->
   instance_group_manager:string ->
   ?request_id:string ->
-  body:Schemas_84.Instance_group_manager.t ->
+  body:Schemas_e525e9be.Instance_group_manager.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates a managed instance group using the information that you specify in the request. This operation is marked as DONE when the group is patched even if the instances in the group are still in the process of being patched. You must separately verify the status of the individual instances with thelistManagedInstances method. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 If you update your group to specify a new template or instance configuration, it's possible that your intended specification for each VM in the group is different from the current state of that VM. To learn how to apply an updated configuration to the VMs in a MIG, seeUpdating instances in a MIG.
@@ -748,9 +769,12 @@ val patch_per_instance_configs :
   zone:string ->
   instance_group_manager:string ->
   ?request_id:string ->
-  body:Schemas_81.Instance_group_managers_patch_per_instance_configs_req.t ->
+  body:
+    Schemas_instance_group_managers
+    .Instance_group_managers_patch_per_instance_configs_req
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts or patches per-instance configurations for the managed instance group. perInstanceConfig.name serves as a key used to distinguish whether to perform insert or patch.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instanceGroupManagers/{instanceGroupManager}/patchPerInstanceConfigs]
@@ -779,9 +803,12 @@ val recreate_instances :
   instance_group_manager:string ->
   ?no_graceful_shutdown:bool ->
   ?request_id:string ->
-  body:Schemas_81.Instance_group_managers_recreate_instances_request.t ->
+  body:
+    Schemas_instance_group_managers
+    .Instance_group_managers_recreate_instances_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Flags the specified VM instances in the managed instance group to be immediately recreated. Each instance is recreated using the group's current configuration. This operation is marked as DONE when the flag is set even if the instances have not yet been recreated. You must separately verify the status of each instance by checking itscurrentAction field; for more information, see Checking the status of managed instances.
 
 If the group is part of a backend service that has enabled connection draining, it can take up to 60 seconds after the connection draining duration has elapsed before the VM instance is removed or deleted.
@@ -817,7 +844,7 @@ val resize :
   size:int ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Resizes the managed instance group. If you increase the size, the group creates new instances using the current instance template. If you decrease the size, the group deletes instances. The resize operation is markedDONE when the resize actions are scheduled even if the group has not yet added or deleted any instances. You must separately verify the status of the creating or deleting actions with thelistmanagedinstances method.
 
 When resizing down, the instance group arbitrarily chooses the order in which VMs are deleted. The group takes into account some VM attributes when making the selection including:
@@ -859,9 +886,12 @@ val resume_instances :
   zone:string ->
   instance_group_manager:string ->
   ?request_id:string ->
-  body:Schemas_81.Instance_group_managers_resume_instances_request.t ->
+  body:
+    Schemas_instance_group_managers
+    .Instance_group_managers_resume_instances_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Flags the specified instances in the managed instance group to be resumed. This method increases thetargetSize and decreases the targetSuspendedSize of the managed instance group by the number of instances that you resume. The resumeInstances operation is marked DONE if the resumeInstances request is successful. The underlying actions take additional time. You must separately verify the status of theRESUMING action with thelistmanagedinstances method.
 
 In this request, you can only specify instances that are suspended. For example, if an instance was previously suspended using the suspendInstances method, it can be resumed using the resumeInstances method.
@@ -895,9 +925,12 @@ val set_instance_template :
   zone:string ->
   instance_group_manager:string ->
   ?request_id:string ->
-  body:Schemas_81.Instance_group_managers_set_instance_template_request.t ->
+  body:
+    Schemas_instance_group_managers
+    .Instance_group_managers_set_instance_template_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Specifies the instance template to use when creating new instances in this group. The templates for existing instances in the group do not change unless you run recreateInstances, runapplyUpdatesToInstances, or set the group'supdatePolicy.type to PROACTIVE.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instanceGroupManagers/{instanceGroupManager}/setInstanceTemplate]
@@ -925,9 +958,12 @@ val set_target_pools :
   zone:string ->
   instance_group_manager:string ->
   ?request_id:string ->
-  body:Schemas_81.Instance_group_managers_set_target_pools_request.t ->
+  body:
+    Schemas_instance_group_managers
+    .Instance_group_managers_set_target_pools_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Modifies the target pools to which all instances in this managed instance group are assigned. The target pools automatically apply to all of the instances in the managed instance group. This operation is markedDONE when you make the request even if the instances have not yet been added to their target pools. The change might take some time to apply to all of the instances in the group depending on the size of the group.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instanceGroupManagers/{instanceGroupManager}/setTargetPools]
@@ -955,9 +991,12 @@ val start_instances :
   zone:string ->
   instance_group_manager:string ->
   ?request_id:string ->
-  body:Schemas_81.Instance_group_managers_start_instances_request.t ->
+  body:
+    Schemas_instance_group_managers
+    .Instance_group_managers_start_instances_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Flags the specified instances in the managed instance group to be started. This method increases thetargetSize and decreases the targetStoppedSize of the managed instance group by the number of instances that you start. The startInstances operation is marked DONE if the startInstances request is successful. The underlying actions take additional time. You must separately verify the status of theSTARTING action with thelistmanagedinstances method.
 
 In this request, you can only specify instances that are stopped. For example, if an instance was previously stopped using the stopInstances method, it can be started using the startInstances method.
@@ -992,9 +1031,12 @@ val stop_instances :
   instance_group_manager:string ->
   ?no_graceful_shutdown:bool ->
   ?request_id:string ->
-  body:Schemas_81.Instance_group_managers_stop_instances_request.t ->
+  body:
+    Schemas_instance_group_managers
+    .Instance_group_managers_stop_instances_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Flags the specified instances in the managed instance group to be immediately stopped. You can only specify instances that are running in this request. This method reduces thetargetSize and increases the targetStoppedSize of the managed instance group by the number of instances that you stop. The stopInstances operation is marked DONE if the stopInstances request is successful. The underlying actions take additional time. You must separately verify the status of theSTOPPING action with thelistmanagedinstances method.
 
 If the standbyPolicy.initialDelaySec field is set, the group delays stopping the instances until initialDelaySec have passed from instance.creationTimestamp (that is, when the instance was created). This delay gives your application time to set itself up and initialize on the instance. If more thaninitialDelaySec seconds have passed sinceinstance.creationTimestamp when this method is called, there will be zero delay.
@@ -1032,9 +1074,12 @@ val suspend_instances :
   zone:string ->
   instance_group_manager:string ->
   ?request_id:string ->
-  body:Schemas_81.Instance_group_managers_suspend_instances_request.t ->
+  body:
+    Schemas_instance_group_managers
+    .Instance_group_managers_suspend_instances_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Flags the specified instances in the managed instance group to be immediately suspended. You can only specify instances that are running in this request. This method reduces thetargetSize and increases the targetSuspendedSize of the managed instance group by the number of instances that you suspend. The suspendInstances operation is marked DONE if the suspendInstances request is successful. The underlying actions take additional time. You must separately verify the status of theSUSPENDING action with thelistmanagedinstances method.
 
 If the standbyPolicy.initialDelaySec field is set, the group delays suspension of the instances until initialDelaySec have passed from instance.creationTimestamp (that is, when the instance was created). This delay gives your application time to set itself up and initialize on the instance. If more thaninitialDelaySec seconds have passed sinceinstance.creationTimestamp when this method is called, there will be zero delay.
@@ -1070,9 +1115,12 @@ val update_per_instance_configs :
   zone:string ->
   instance_group_manager:string ->
   ?request_id:string ->
-  body:Schemas_81.Instance_group_managers_update_per_instance_configs_req.t ->
+  body:
+    Schemas_instance_group_managers
+    .Instance_group_managers_update_per_instance_configs_req
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts or updates per-instance configurations for the managed instance group. perInstanceConfig.name serves as a key used to distinguish whether to perform insert or patch.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instanceGroupManagers/{instanceGroupManager}/updatePerInstanceConfigs]

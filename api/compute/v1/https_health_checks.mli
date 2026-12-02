@@ -13,7 +13,7 @@ val delete :
   https_health_check:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified HttpsHealthCheck resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/httpsHealthChecks/{httpsHealthCheck}]
@@ -38,7 +38,7 @@ val get :
   project:string ->
   https_health_check:string ->
   unit ->
-  Schemas_69.Https_health_check2.t Gcloud_runtime.op
+  Schemas_https_health_checks.Https_health_check2.t Gcloud_runtime.op
 (** Returns the specified HttpsHealthCheck resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/httpsHealthChecks/{httpsHealthCheck}]
@@ -54,9 +54,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_69.Https_health_check2.t ->
+  body:Schemas_https_health_checks.Https_health_check2.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a HttpsHealthCheck resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/httpsHealthChecks]
@@ -82,8 +82,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_69.Https_health_check_list.t,
-    Schemas_69.Https_health_check2.t )
+  ( Schemas_https_health_checks.Https_health_check_list.t,
+    Schemas_https_health_checks.Https_health_check2.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -166,9 +166,9 @@ val patch :
   project:string ->
   https_health_check:string ->
   ?request_id:string ->
-  body:Schemas_69.Https_health_check2.t ->
+  body:Schemas_https_health_checks.Https_health_check2.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates a HttpsHealthCheck resource in the specified project using the data included in the request. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/httpsHealthChecks/{httpsHealthCheck}]
@@ -192,9 +192,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/httpsHealthChecks/{resource}/testIamPermissions]
@@ -211,9 +211,9 @@ val update :
   project:string ->
   https_health_check:string ->
   ?request_id:string ->
-  body:Schemas_69.Https_health_check2.t ->
+  body:Schemas_https_health_checks.Https_health_check2.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates a HttpsHealthCheck resource in the specified project using the data included in the request.
 
 {b Request:} [PUT /compute/v1/projects/{project}/global/httpsHealthChecks/{httpsHealthCheck}]

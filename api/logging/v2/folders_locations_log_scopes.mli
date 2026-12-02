@@ -11,9 +11,9 @@
 val create :
   parent:string ->
   ?log_scope_id:string ->
-  body:Schemas_10.Log_scope.t ->
+  body:Schemas_b8b78ab6.Log_scope.t ->
   unit ->
-  Schemas_10.Log_scope.t Gcloud_runtime.op
+  Schemas_b8b78ab6.Log_scope.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a log scope.\n\n\
    {b Request:} [POST /v2/{parent}/logScopes]\n\n\
@@ -47,7 +47,7 @@ val delete : name:string -> unit -> unit Gcloud_runtime.op
    example:\"projects/my-project/locations/global/logScopes/my-log-scope\" \
    Pattern: [^folders/[^/]+/locations/[^/]+/logScopes/[^/]+$]."]
 
-val get : name:string -> unit -> Schemas_10.Log_scope.t Gcloud_runtime.op
+val get : name:string -> unit -> Schemas_b8b78ab6.Log_scope.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets a log scope.\n\n\
    {b Request:} [GET /v2/{name}]\n\n\
@@ -69,8 +69,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_10.List_log_scopes_response.t,
-    Schemas_10.Log_scope.t )
+  ( Schemas_b8b78ab6.List_log_scopes_response.t,
+    Schemas_b8b78ab6.Log_scope.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -98,9 +98,9 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_10.Log_scope.t ->
+  body:Schemas_b8b78ab6.Log_scope.t ->
   unit ->
-  Schemas_10.Log_scope.t Gcloud_runtime.op
+  Schemas_b8b78ab6.Log_scope.t Gcloud_runtime.op
 (** Updates a log scope.
 
 {b Request:} [PATCH /v2/{name}]

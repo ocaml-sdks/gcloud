@@ -15,9 +15,10 @@ let calendar_mode ~project ~region ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_60.Calendar_mode_advice_request.jsont, body))
+         (Schemas_advice.Calendar_mode_advice_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_60.Calendar_mode_advice_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_advice.Calendar_mode_advice_response.jsont)
+    ()
 
 let capacity ~project ~region ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -31,8 +32,10 @@ let capacity ~project ~region ~body () =
            "/advice/capacity";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_60.Capacity_advice_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_60.Capacity_advice_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_advice.Capacity_advice_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_advice.Capacity_advice_response.jsont) ()
 
 let capacity_history ~project ~region ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -46,6 +49,7 @@ let capacity_history ~project ~region ~body () =
            "/advice/capacityHistory";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_60.Capacity_history_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_60.Capacity_history_response.jsont)
-    ()
+      (Gcloud_runtime.Json_body
+         (Schemas_advice.Capacity_history_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_advice.Capacity_history_response.jsont) ()

@@ -13,7 +13,7 @@ val delete :
   target_ssl_proxy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified TargetSslProxy resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/targetSslProxies/{targetSslProxy}]
@@ -38,7 +38,7 @@ val get :
   project:string ->
   target_ssl_proxy:string ->
   unit ->
-  Schemas_41.Target_ssl_proxy.t Gcloud_runtime.op
+  Schemas_target_ssl_proxies.Target_ssl_proxy.t Gcloud_runtime.op
 (** Returns the specified TargetSslProxy resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/targetSslProxies/{targetSslProxy}]
@@ -54,9 +54,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_41.Target_ssl_proxy.t ->
+  body:Schemas_target_ssl_proxies.Target_ssl_proxy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a TargetSslProxy resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetSslProxies]
@@ -82,8 +82,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_41.Target_ssl_proxy_list.t,
-    Schemas_41.Target_ssl_proxy.t )
+  ( Schemas_target_ssl_proxies.Target_ssl_proxy_list.t,
+    Schemas_target_ssl_proxies.Target_ssl_proxy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -166,9 +166,10 @@ val set_backend_service :
   project:string ->
   target_ssl_proxy:string ->
   ?request_id:string ->
-  body:Schemas_41.Target_ssl_proxies_set_backend_service_request.t ->
+  body:
+    Schemas_target_ssl_proxies.Target_ssl_proxies_set_backend_service_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes the BackendService for TargetSslProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetSslProxies/{targetSslProxy}/setBackendService]
@@ -193,9 +194,10 @@ val set_certificate_map :
   project:string ->
   target_ssl_proxy:string ->
   ?request_id:string ->
-  body:Schemas_41.Target_ssl_proxies_set_certificate_map_request.t ->
+  body:
+    Schemas_target_ssl_proxies.Target_ssl_proxies_set_certificate_map_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes the Certificate Map for TargetSslProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetSslProxies/{targetSslProxy}/setCertificateMap]
@@ -220,9 +222,9 @@ val set_proxy_header :
   project:string ->
   target_ssl_proxy:string ->
   ?request_id:string ->
-  body:Schemas_41.Target_ssl_proxies_set_proxy_header_request.t ->
+  body:Schemas_target_ssl_proxies.Target_ssl_proxies_set_proxy_header_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes the ProxyHeaderType for TargetSslProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetSslProxies/{targetSslProxy}/setProxyHeader]
@@ -247,9 +249,10 @@ val set_ssl_certificates :
   project:string ->
   target_ssl_proxy:string ->
   ?request_id:string ->
-  body:Schemas_41.Target_ssl_proxies_set_ssl_certificates_request.t ->
+  body:
+    Schemas_target_ssl_proxies.Target_ssl_proxies_set_ssl_certificates_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes SslCertificates for TargetSslProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetSslProxies/{targetSslProxy}/setSslCertificates]
@@ -274,9 +277,9 @@ val set_ssl_policy :
   project:string ->
   target_ssl_proxy:string ->
   ?request_id:string ->
-  body:Schemas_34.Ssl_policy_reference.t ->
+  body:Schemas_1cf032d7.Ssl_policy_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the SSL policy for TargetSslProxy. The SSL policy specifies the server-side support for SSL features. This affects connections between clients and the load balancer. They do not affect the connection between the load balancer and the backends.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetSslProxies/{targetSslProxy}/setSslPolicy]
@@ -300,9 +303,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetSslProxies/{resource}/testIamPermissions]

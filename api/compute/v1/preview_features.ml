@@ -12,7 +12,8 @@ let get ~project ~preview_feature () =
            "/global/previewFeatures/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id preview_feature);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_138.Preview_feature.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_preview_features.Preview_feature.jsont) ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -37,11 +38,12 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_138.Preview_feature_list.items with
+              match r.Schemas_preview_features.Preview_feature_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_138.Preview_feature_list.next_page_token)
-            Schemas_138.Preview_feature_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_preview_features.Preview_feature_list.next_page_token)
+            Schemas_preview_features.Preview_feature_list.jsont))
     ()
 
 let update ~project ~preview_feature ?request_id ~body () =
@@ -57,12 +59,14 @@ let update ~project ~preview_feature ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_138.Preview_feature.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_preview_features.Preview_feature.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

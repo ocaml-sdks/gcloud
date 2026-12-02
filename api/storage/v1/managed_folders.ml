@@ -44,7 +44,8 @@ let get ~bucket ~managed_folder ?if_metageneration_match
            Gcloud_runtime.Query.opt "ifMetagenerationNotMatch"
              Stdlib.Int64.to_string if_metageneration_not_match;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_13.Managed_folder.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_managed_folders.Managed_folder.jsont)
+    ()
 
 let get_iam_policy ~bucket ~managed_folder ?options_requested_policy_version
     ?user_project () =
@@ -65,7 +66,7 @@ let get_iam_policy ~bucket ~managed_folder ?options_requested_policy_version
              Stdlib.string_of_int options_requested_policy_version;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_10.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_d0b1f3f5.Policy.jsont) ()
 
 let insert ~bucket ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
@@ -76,8 +77,11 @@ let insert ~bucket ~body () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
            "/managedFolders";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_13.Managed_folder.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_13.Managed_folder.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_managed_folders.Managed_folder.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_managed_folders.Managed_folder.jsont)
+    ()
 
 let list ~bucket ?page_size ?page_token ?prefix () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
@@ -100,11 +104,12 @@ let list ~bucket ?page_size ?page_token ?prefix () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_13.Managed_folders_schema.items with
+              match r.Schemas_managed_folders.Managed_folders_schema.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_13.Managed_folders_schema.next_page_token)
-            Schemas_13.Managed_folders_schema.jsont))
+            ~next:(fun r ->
+              r.Schemas_managed_folders.Managed_folders_schema.next_page_token)
+            Schemas_managed_folders.Managed_folders_schema.jsont))
     ()
 
 let set_iam_policy ~bucket ~managed_folder ?user_project ~body () =
@@ -121,8 +126,8 @@ let set_iam_policy ~bucket ~managed_folder ?user_project ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_10.Policy.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_10.Policy.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_d0b1f3f5.Policy.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_d0b1f3f5.Policy.jsont) ()
 
 let test_iam_permissions ~bucket ~managed_folder ~permissions ?user_project () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
@@ -142,7 +147,8 @@ let test_iam_permissions ~bucket ~managed_folder ~permissions ?user_project () =
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_10.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_d0b1f3f5.Test_iam_permissions_response.jsont)
+    ()
 
 let update ~bucket ~managed_folder ?if_metageneration_match
     ?if_metageneration_not_match ~body () =
@@ -163,5 +169,8 @@ let update ~bucket ~managed_folder ?if_metageneration_match
            Gcloud_runtime.Query.opt "ifMetagenerationNotMatch"
              Stdlib.Int64.to_string if_metageneration_not_match;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_13.Managed_folder.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_13.Managed_folder.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_managed_folders.Managed_folder.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_managed_folders.Managed_folder.jsont)
+    ()

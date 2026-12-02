@@ -25,8 +25,9 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
            Gcloud_runtime.Query.opt "serviceProjectNumber"
              Stdlib.Int64.to_string service_project_number;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_45.Vpn_gateway_aggregated_list.jsont)
-    ()
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_vpn_gateways.Vpn_gateway_aggregated_list.jsont) ()
 
 let delete ~project ~region ~vpn_gateway ?request_id () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://compute.googleapis.com/"
@@ -49,7 +50,7 @@ let delete ~project ~region ~vpn_gateway ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~region ~vpn_gateway () =
@@ -64,7 +65,7 @@ let get ~project ~region ~vpn_gateway () =
            "/vpnGateways/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id vpn_gateway);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_45.Vpn_gateway.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_vpn_gateways.Vpn_gateway.jsont) ()
 
 let get_status ~project ~region ~vpn_gateway () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -80,7 +81,9 @@ let get_status ~project ~region ~vpn_gateway () =
            "/getStatus";
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_45.Vpn_gateways_get_status_response.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_vpn_gateways.Vpn_gateways_get_status_response.jsont)
+    ()
 
 let insert ~project ~region ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -96,14 +99,15 @@ let insert ~project ~region ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_45.Vpn_gateway.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_vpn_gateways.Vpn_gateway.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
@@ -131,11 +135,12 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_45.Vpn_gateway_list.items with
+              match r.Schemas_vpn_gateways.Vpn_gateway_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_45.Vpn_gateway_list.next_page_token)
-            Schemas_45.Vpn_gateway_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_vpn_gateways.Vpn_gateway_list.next_page_token)
+            Schemas_vpn_gateways.Vpn_gateway_list.jsont))
     ()
 
 let set_labels ~project ~region ~resource ?request_id ~body () =
@@ -155,14 +160,15 @@ let set_labels ~project ~region ~resource ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_5.Region_set_labels_request.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_d9371647.Region_set_labels_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let test_iam_permissions ~project ~region ~resource ~body () =
@@ -179,5 +185,7 @@ let test_iam_permissions ~project ~region ~resource ~body () =
            "/testIamPermissions";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_8.Test_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Test_permissions_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()

@@ -11,7 +11,7 @@
 val access :
   name:string ->
   unit ->
-  Schemas_4.Access_secret_version_response.t Gcloud_runtime.op
+  Schemas_eff0fbad.Access_secret_version_response.t Gcloud_runtime.op
 (** Accesses a SecretVersion. This call returns the secret data. [projects/*/secrets/*/versions/latest] is an alias to the most recently created SecretVersion.
 
 {b Request:} [GET /v1/{name}:access]
@@ -24,9 +24,9 @@ val access :
 
 val destroy :
   name:string ->
-  body:Schemas_4.Destroy_secret_version_request.t ->
+  body:Schemas_eff0fbad.Destroy_secret_version_request.t ->
   unit ->
-  Schemas_2.Secret_version.t Gcloud_runtime.op
+  Schemas_f04a4414.Secret_version.t Gcloud_runtime.op
 (** Destroys a SecretVersion. Sets the state of the SecretVersion to DESTROYED and irrevocably destroys the secret data.
 
 {b Request:} [POST /v1/{name}:destroy]
@@ -39,9 +39,9 @@ val destroy :
 
 val disable :
   name:string ->
-  body:Schemas_4.Disable_secret_version_request.t ->
+  body:Schemas_eff0fbad.Disable_secret_version_request.t ->
   unit ->
-  Schemas_2.Secret_version.t Gcloud_runtime.op
+  Schemas_f04a4414.Secret_version.t Gcloud_runtime.op
 (** Disables a SecretVersion. Sets the state of the SecretVersion to DISABLED.
 
 {b Request:} [POST /v1/{name}:disable]
@@ -54,9 +54,9 @@ val disable :
 
 val enable :
   name:string ->
-  body:Schemas_4.Enable_secret_version_request.t ->
+  body:Schemas_eff0fbad.Enable_secret_version_request.t ->
   unit ->
-  Schemas_2.Secret_version.t Gcloud_runtime.op
+  Schemas_f04a4414.Secret_version.t Gcloud_runtime.op
 (** Enables a SecretVersion. Sets the state of the SecretVersion to ENABLED.
 
 {b Request:} [POST /v1/{name}:enable]
@@ -67,7 +67,8 @@ val enable :
 
 @param name Required. The resource name of the SecretVersion to enable in the format [projects/*/secrets/*/versions/*] or [projects/*/locations/*/secrets/*/versions/*]. Pattern: [^projects/[^/]+/secrets/[^/]+/versions/[^/]+$]. *)
 
-val get : name:string -> unit -> Schemas_2.Secret_version.t Gcloud_runtime.op
+val get :
+  name:string -> unit -> Schemas_f04a4414.Secret_version.t Gcloud_runtime.op
 (** Gets metadata for a SecretVersion. [projects/*/secrets/*/versions/latest] is an alias to the most recently created SecretVersion.
 
 {b Request:} [GET /v1/{name}]
@@ -84,8 +85,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_4.List_secret_versions_response.t,
-    Schemas_2.Secret_version.t )
+  ( Schemas_eff0fbad.List_secret_versions_response.t,
+    Schemas_f04a4414.Secret_version.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists SecretVersions. This call does not return secret data.

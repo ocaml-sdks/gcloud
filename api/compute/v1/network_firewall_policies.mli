@@ -13,9 +13,9 @@ val add_association :
   firewall_policy:string ->
   ?replace_existing_association:bool ->
   ?request_id:string ->
-  body:Schemas_11.Firewall_policy_association.t ->
+  body:Schemas_082eca30.Firewall_policy_association.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts an association for the specified firewall policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/firewallPolicies/{firewallPolicy}/addAssociation]
@@ -44,9 +44,9 @@ val add_packet_mirroring_rule :
   ?max_priority:int ->
   ?min_priority:int ->
   ?request_id:string ->
-  body:Schemas_10.Firewall_policy_rule.t ->
+  body:Schemas_30ca9752.Firewall_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts a packet mirroring rule into a firewall policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/firewallPolicies/{firewallPolicy}/addPacketMirroringRule]
@@ -77,9 +77,9 @@ val add_rule :
   ?max_priority:int ->
   ?min_priority:int ->
   ?request_id:string ->
-  body:Schemas_10.Firewall_policy_rule.t ->
+  body:Schemas_30ca9752.Firewall_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts a rule into a firewall policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/firewallPolicies/{firewallPolicy}/addRule]
@@ -113,7 +113,8 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_127.Network_firewall_policy_aggregated_list.t Gcloud_runtime.op
+  Schemas_network_firewall_policies.Network_firewall_policy_aggregated_list.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of network firewall policies, listing network \
    firewall policies from all applicable scopes (global and regional) and \
@@ -208,7 +209,7 @@ val clone_rules :
   ?request_id:string ->
   ?source_firewall_policy:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Copies rules to the specified firewall policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/firewallPolicies/{firewallPolicy}/cloneRules]
@@ -236,7 +237,7 @@ val delete :
   firewall_policy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified policy.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/firewallPolicies/{firewallPolicy}]
@@ -261,7 +262,7 @@ val get :
   project:string ->
   firewall_policy:string ->
   unit ->
-  Schemas_11.Firewall_policy.t Gcloud_runtime.op
+  Schemas_082eca30.Firewall_policy.t Gcloud_runtime.op
 (** Returns the specified network firewall policy.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/firewallPolicies/{firewallPolicy}]
@@ -279,7 +280,7 @@ val get_association :
   firewall_policy:string ->
   ?name:string ->
   unit ->
-  Schemas_11.Firewall_policy_association.t Gcloud_runtime.op
+  Schemas_082eca30.Firewall_policy_association.t Gcloud_runtime.op
 (** Gets an association with the specified name.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/firewallPolicies/{firewallPolicy}/getAssociation]
@@ -299,7 +300,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/firewallPolicies/{resource}/getIamPolicy]
@@ -319,7 +320,7 @@ val get_packet_mirroring_rule :
   firewall_policy:string ->
   ?priority:int ->
   unit ->
-  Schemas_10.Firewall_policy_rule.t Gcloud_runtime.op
+  Schemas_30ca9752.Firewall_policy_rule.t Gcloud_runtime.op
 (** Gets a packet mirroring rule of the specified priority.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/firewallPolicies/{firewallPolicy}/getPacketMirroringRule]
@@ -339,7 +340,7 @@ val get_rule :
   firewall_policy:string ->
   ?priority:int ->
   unit ->
-  Schemas_10.Firewall_policy_rule.t Gcloud_runtime.op
+  Schemas_30ca9752.Firewall_policy_rule.t Gcloud_runtime.op
 (** Gets a rule of the specified priority.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/firewallPolicies/{firewallPolicy}/getRule]
@@ -357,9 +358,9 @@ val get_rule :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_11.Firewall_policy.t ->
+  body:Schemas_082eca30.Firewall_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new policy in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/firewallPolicies]
@@ -385,8 +386,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_11.Firewall_policy_list.t,
-    Schemas_11.Firewall_policy.t )
+  ( Schemas_082eca30.Firewall_policy_list.t,
+    Schemas_082eca30.Firewall_policy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -468,9 +469,9 @@ val patch :
   project:string ->
   firewall_policy:string ->
   ?request_id:string ->
-  body:Schemas_11.Firewall_policy.t ->
+  body:Schemas_082eca30.Firewall_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified policy with the data included in the request.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/firewallPolicies/{firewallPolicy}]
@@ -496,9 +497,9 @@ val patch_packet_mirroring_rule :
   firewall_policy:string ->
   ?priority:int ->
   ?request_id:string ->
-  body:Schemas_10.Firewall_policy_rule.t ->
+  body:Schemas_30ca9752.Firewall_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches a packet mirroring rule of the specified priority.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/firewallPolicies/{firewallPolicy}/patchPacketMirroringRule]
@@ -526,9 +527,9 @@ val patch_rule :
   firewall_policy:string ->
   ?priority:int ->
   ?request_id:string ->
-  body:Schemas_10.Firewall_policy_rule.t ->
+  body:Schemas_30ca9752.Firewall_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches a rule of the specified priority.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/firewallPolicies/{firewallPolicy}/patchRule]
@@ -557,7 +558,7 @@ val remove_association :
   ?name:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Removes an association for the specified firewall policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/firewallPolicies/{firewallPolicy}/removeAssociation]
@@ -586,7 +587,7 @@ val remove_packet_mirroring_rule :
   ?priority:int ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a packet mirroring rule of the specified priority.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/firewallPolicies/{firewallPolicy}/removePacketMirroringRule]
@@ -615,7 +616,7 @@ val remove_rule :
   ?priority:int ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a rule of the specified priority.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/firewallPolicies/{firewallPolicy}/removeRule]
@@ -641,9 +642,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val set_iam_policy :
   project:string ->
   resource:string ->
-  body:Schemas_106.Global_set_policy_request.t ->
+  body:Schemas_b58fae60.Global_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/firewallPolicies/{resource}/setIamPolicy]
@@ -659,9 +660,9 @@ val set_iam_policy :
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/firewallPolicies/{resource}/testIamPermissions]

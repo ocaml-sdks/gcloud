@@ -8,7 +8,7 @@
 
     Each function describes a request; run it with a transport. *)
 
-val get_jwks : name:string -> unit -> Schemas_1.Jwks.t Gcloud_runtime.op
+val get_jwks : name:string -> unit -> Schemas_3fadb492.Jwks.t Gcloud_runtime.op
 [@@ocaml.doc
   "Fetches the signing keys for an agentic or managed workload identity pool \
    and returns them in JWK Set format, defined in \

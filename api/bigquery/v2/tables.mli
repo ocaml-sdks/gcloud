@@ -60,7 +60,7 @@ val get :
   ?selected_fields:string ->
   ?view:View.t ->
   unit ->
-  Schemas_22.Table.t Gcloud_runtime.op
+  Schemas_tables.Table.t Gcloud_runtime.op
 (** Gets the specified table resource by table ID. This method does not return the data in the table, it only returns the table resource, which describes the structure of this table. # IAM Permissions Requires the [bigquery.tables.get] permission on the table.
 
 {b Request:} [GET /bigquery/v2/projects/{projectId}/datasets/{datasetId}/tables/{tableId}]
@@ -81,9 +81,9 @@ val get :
 
 val get_iam_policy :
   resource:string ->
-  body:Schemas_18.Get_iam_policy_request.t ->
+  body:Schemas_5188448d.Get_iam_policy_request.t ->
   unit ->
-  Schemas_18.Policy.t Gcloud_runtime.op
+  Schemas_5188448d.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 
 {b Request:} [POST /bigquery/v2/{resource}:getIamPolicy]
@@ -97,9 +97,9 @@ val get_iam_policy :
 val insert :
   project_id:string ->
   dataset_id:string ->
-  body:Schemas_22.Table.t ->
+  body:Schemas_tables.Table.t ->
   unit ->
-  Schemas_22.Table.t Gcloud_runtime.op
+  Schemas_tables.Table.t Gcloud_runtime.op
 (** Creates a new, empty table in the dataset. # IAM Permissions Requires the [bigquery.tables.create] permission on the dataset.
 
 {b Request:} [POST /bigquery/v2/projects/{projectId}/datasets/{datasetId}/tables]
@@ -118,8 +118,8 @@ val list :
   ?max_results:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_22.Table_list.t,
-    Schemas_22.Table_list_tables_item.t )
+  ( Schemas_tables.Table_list.t,
+    Schemas_tables.Table_list_tables_item.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all tables in the specified dataset. Requires the READER dataset role. # IAM Permissions Requires the [bigquery.tables.list] permission on the dataset.
@@ -145,9 +145,9 @@ val patch :
   dataset_id:string ->
   table_id:string ->
   ?autodetect_schema:bool ->
-  body:Schemas_22.Table.t ->
+  body:Schemas_tables.Table.t ->
   unit ->
-  Schemas_22.Table.t Gcloud_runtime.op
+  Schemas_tables.Table.t Gcloud_runtime.op
 (** Updates information in an existing table. The update method replaces the entire table resource, whereas the patch method only replaces fields that are provided in the submitted table resource. This method supports RFC5789 patch semantics. # IAM Permissions Requires the following IAM permission(s) on the table: - [bigquery.tables.update] - [bigquery.tables.get]
 
 {b Request:} [PATCH /bigquery/v2/projects/{projectId}/datasets/{datasetId}/tables/{tableId}]
@@ -166,9 +166,9 @@ val patch :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_19.Set_iam_policy_request.t ->
+  body:Schemas_01a72382.Set_iam_policy_request.t ->
   unit ->
-  Schemas_18.Policy.t Gcloud_runtime.op
+  Schemas_5188448d.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy. Can return [NOT_FOUND], [INVALID_ARGUMENT], and [PERMISSION_DENIED] errors.
 
 {b Request:} [POST /bigquery/v2/{resource}:setIamPolicy]
@@ -181,9 +181,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_18.Test_iam_permissions_request.t ->
+  body:Schemas_5188448d.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_18.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_5188448d.Test_iam_permissions_response.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns permissions that a caller has on the specified resource. If the \
    resource does not exist, this will return an empty set of permissions, not \
@@ -205,9 +205,9 @@ val update :
   dataset_id:string ->
   table_id:string ->
   ?autodetect_schema:bool ->
-  body:Schemas_22.Table.t ->
+  body:Schemas_tables.Table.t ->
   unit ->
-  Schemas_22.Table.t Gcloud_runtime.op
+  Schemas_tables.Table.t Gcloud_runtime.op
 (** Updates information in an existing table. The update method replaces the entire Table resource, whereas the patch method only replaces fields that are provided in the submitted Table resource. # IAM Permissions Requires the [bigquery.tables.update] permission on the table.
 
 {b Request:} [PUT /bigquery/v2/projects/{projectId}/datasets/{datasetId}/tables/{tableId}]

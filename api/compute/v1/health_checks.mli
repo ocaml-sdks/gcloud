@@ -17,7 +17,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_65.Health_checks_aggregated_list.t Gcloud_runtime.op
+  Schemas_health_checks.Health_checks_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all HealthCheck resources, regional and global, \
    available to the specified project.\n\n\
@@ -109,7 +109,7 @@ val delete :
   health_check:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified HealthCheck resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/healthChecks/{healthCheck}]
@@ -134,7 +134,7 @@ val get :
   project:string ->
   health_check:string ->
   unit ->
-  Schemas_66.Health_check.t Gcloud_runtime.op
+  Schemas_17ef7ce2.Health_check.t Gcloud_runtime.op
 (** Returns the specified HealthCheck resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/healthChecks/{healthCheck}]
@@ -150,9 +150,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_66.Health_check.t ->
+  body:Schemas_17ef7ce2.Health_check.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a HealthCheck resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/healthChecks]
@@ -178,8 +178,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_66.Health_check_list.t,
-    Schemas_66.Health_check.t )
+  ( Schemas_17ef7ce2.Health_check_list.t,
+    Schemas_17ef7ce2.Health_check.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -262,9 +262,9 @@ val patch :
   project:string ->
   health_check:string ->
   ?request_id:string ->
-  body:Schemas_66.Health_check.t ->
+  body:Schemas_17ef7ce2.Health_check.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates a HealthCheck resource in the specified project using the data included in the request. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/healthChecks/{healthCheck}]
@@ -288,9 +288,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/healthChecks/{resource}/testIamPermissions]
@@ -307,9 +307,9 @@ val update :
   project:string ->
   health_check:string ->
   ?request_id:string ->
-  body:Schemas_66.Health_check.t ->
+  body:Schemas_17ef7ce2.Health_check.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates a HealthCheck resource in the specified project using the data included in the request.
 
 {b Request:} [PUT /compute/v1/projects/{project}/global/healthChecks/{healthCheck}]

@@ -11,7 +11,7 @@
 val fetch_resource_semantics :
   ?full_resource_name:string ->
   unit ->
-  Schemas_11.Fetch_resource_semantics_response.t Gcloud_runtime.op
+  Schemas_v3.Fetch_resource_semantics_response.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns the semantics associated with the specified resource.\n\n\
    {b Request:} [GET /v3:fetchResourceSemantics]\n\n\

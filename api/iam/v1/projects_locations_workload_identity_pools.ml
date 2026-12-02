@@ -13,7 +13,7 @@ let add_attestation_rule ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_14.Add_attestation_rule_request.jsont, body))
+         (Schemas_f7b23e0d.Add_attestation_rule_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -38,13 +38,19 @@ let create ~parent ?workload_identity_pool_id ~body () =
              workload_identity_pool_id;
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_13.Workload_identity_pool.jsont, body))
+      (Gcloud_runtime.Json_body
+         ( Schemas_projects_locations_workload_identity_pools
+           .Workload_identity_pool
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
-            Schemas_13.Workload_identity_pool.jsont))
+            Schemas_projects_locations_workload_identity_pools
+            .Workload_identity_pool
+            .jsont))
     ()
 
 let delete ~name () =
@@ -57,7 +63,9 @@ let delete ~name () =
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
-            Schemas_13.Workload_identity_pool.jsont))
+            Schemas_projects_locations_workload_identity_pools
+            .Workload_identity_pool
+            .jsont))
     ()
 
 let get ~name () =
@@ -65,7 +73,12 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_13.Workload_identity_pool.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_locations_workload_identity_pools
+         .Workload_identity_pool
+         .jsont)
+    ()
 
 let get_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -77,8 +90,9 @@ let get_iam_policy ~resource ~body () =
            ":getIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_5.Get_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_6.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_5474efd8.Get_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_cd13015b.Policy.jsont) ()
 
 let list ~parent ?page_size ?page_token ?show_deleted () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://iam.googleapis.com/"
@@ -104,14 +118,20 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
             ~items:(fun r ->
               match
                 r
-                  .Schemas_13.List_workload_identity_pools_response
+                  .Schemas_projects_locations_workload_identity_pools
+                   .List_workload_identity_pools_response
                    .workload_identity_pools
               with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_13.List_workload_identity_pools_response.next_page_token)
-            Schemas_13.List_workload_identity_pools_response.jsont))
+              r
+                .Schemas_projects_locations_workload_identity_pools
+                 .List_workload_identity_pools_response
+                 .next_page_token)
+            Schemas_projects_locations_workload_identity_pools
+            .List_workload_identity_pools_response
+            .jsont))
     ()
 
 let list_attestation_rules ~resource ?filter ?page_size ?page_token () =
@@ -136,13 +156,15 @@ let list_attestation_rules ~resource ?filter ?page_size ?page_token () =
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
               match
-                r.Schemas_14.List_attestation_rules_response.attestation_rules
+                r
+                  .Schemas_f7b23e0d.List_attestation_rules_response
+                   .attestation_rules
               with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_14.List_attestation_rules_response.next_page_token)
-            Schemas_14.List_attestation_rules_response.jsont))
+              r.Schemas_f7b23e0d.List_attestation_rules_response.next_page_token)
+            Schemas_f7b23e0d.List_attestation_rules_response.jsont))
     ()
 
 let patch ~name ?update_mask ~body () =
@@ -154,13 +176,19 @@ let patch ~name ?update_mask ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_13.Workload_identity_pool.jsont, body))
+      (Gcloud_runtime.Json_body
+         ( Schemas_projects_locations_workload_identity_pools
+           .Workload_identity_pool
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
-            Schemas_13.Workload_identity_pool.jsont))
+            Schemas_projects_locations_workload_identity_pools
+            .Workload_identity_pool
+            .jsont))
     ()
 
 let remove_attestation_rule ~resource ~body () =
@@ -174,7 +202,7 @@ let remove_attestation_rule ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_14.Remove_attestation_rule_request.jsont, body))
+         (Schemas_f7b23e0d.Remove_attestation_rule_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -194,7 +222,7 @@ let set_attestation_rules ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_14.Set_attestation_rules_request.jsont, body))
+         (Schemas_f7b23e0d.Set_attestation_rules_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -213,8 +241,9 @@ let set_iam_policy ~resource ~body () =
            ":setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_6.Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_6.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_cd13015b.Set_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_cd13015b.Policy.jsont) ()
 
 let test_iam_permissions ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -227,9 +256,10 @@ let test_iam_permissions ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_6.Test_iam_permissions_request.jsont, body))
+         (Schemas_cd13015b.Test_iam_permissions_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_6.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_cd13015b.Test_iam_permissions_response.jsont)
+    ()
 
 let undelete ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -242,13 +272,18 @@ let undelete ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_13.Undelete_workload_identity_pool_request.jsont, body))
+         ( Schemas_projects_locations_workload_identity_pools
+           .Undelete_workload_identity_pool_request
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
-            Schemas_13.Workload_identity_pool.jsont))
+            Schemas_projects_locations_workload_identity_pools
+            .Workload_identity_pool
+            .jsont))
     ()
 
 (** {1 Subresources} *)

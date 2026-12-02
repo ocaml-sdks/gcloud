@@ -13,7 +13,9 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  (Schemas_7.List_topic_snapshots_response.t, string) Gcloud_runtime.Page.t
+  ( Schemas_projects_topics_snapshots.List_topic_snapshots_response.t,
+    string )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists the names of the snapshots on this topic. Snapshots are used in {{:https://cloud.google.com/pubsub/docs/replay-overview} Seek} operations, which allow you to manage message acknowledgments in bulk. That is, you can set the acknowledgment state of messages in an existing subscription to the state captured by a snapshot.
 

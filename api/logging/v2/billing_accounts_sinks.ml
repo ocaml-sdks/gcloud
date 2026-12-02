@@ -17,8 +17,8 @@ let create ~parent ?custom_writer_identity ?unique_writer_identity ~body () =
            Gcloud_runtime.Query.opt "uniqueWriterIdentity" Stdlib.string_of_bool
              unique_writer_identity;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_6.Log_sink.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_6.Log_sink.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_44d5ff57.Log_sink.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_44d5ff57.Log_sink.jsont) ()
 
 let delete ~sink_name () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://logging.googleapis.com/"
@@ -32,7 +32,7 @@ let get ~sink_name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id sink_name) ])
-    ~response:(Gcloud_runtime.Json Schemas_6.Log_sink.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_44d5ff57.Log_sink.jsont) ()
 
 let list ~parent ?filter ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://logging.googleapis.com/"
@@ -52,10 +52,11 @@ let list ~parent ?filter ?page_size ?page_token () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_6.List_sinks_response.sinks)
+            ~items:(fun r -> r.Schemas_44d5ff57.List_sinks_response.sinks)
             ~next:(fun r ->
-              Stdlib.Option.Some r.Schemas_6.List_sinks_response.next_page_token)
-            Schemas_6.List_sinks_response.jsont))
+              Stdlib.Option.Some
+                r.Schemas_44d5ff57.List_sinks_response.next_page_token)
+            Schemas_44d5ff57.List_sinks_response.jsont))
     ()
 
 let patch ~sink_name ?custom_writer_identity ?unique_writer_identity
@@ -73,8 +74,8 @@ let patch ~sink_name ?custom_writer_identity ?unique_writer_identity
              unique_writer_identity;
            Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_6.Log_sink.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_6.Log_sink.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_44d5ff57.Log_sink.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_44d5ff57.Log_sink.jsont) ()
 
 let update ~sink_name ?custom_writer_identity ?unique_writer_identity
     ?update_mask ~body () =
@@ -91,5 +92,5 @@ let update ~sink_name ?custom_writer_identity ?unique_writer_identity
              unique_writer_identity;
            Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_6.Log_sink.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_6.Log_sink.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_44d5ff57.Log_sink.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_44d5ff57.Log_sink.jsont) ()

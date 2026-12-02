@@ -34,7 +34,7 @@ let get ~project ~region ~operation () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
@@ -62,11 +62,11 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_59.Operation_list.items with
+              match r.Schemas_fcfb6ddd.Operation_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_59.Operation_list.next_page_token)
-            Schemas_59.Operation_list.jsont))
+            ~next:(fun r -> r.Schemas_fcfb6ddd.Operation_list.next_page_token)
+            Schemas_fcfb6ddd.Operation_list.jsont))
     ()
 
 let wait ~project ~region ~operation () =
@@ -88,5 +88,5 @@ let wait ~project ~region ~operation () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

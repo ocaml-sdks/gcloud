@@ -12,7 +12,7 @@ val get :
   project:string ->
   region:string ->
   unit ->
-  Schemas_170.Snapshot_settings_schema.t Gcloud_runtime.op
+  Schemas_3ab3fd8a.Snapshot_settings_schema.t Gcloud_runtime.op
 (** Get region snapshot settings.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/snapshotSettings]
@@ -30,9 +30,9 @@ val patch :
   region:string ->
   ?request_id:string ->
   ?update_mask:string ->
-  body:Schemas_170.Snapshot_settings_schema.t ->
+  body:Schemas_3ab3fd8a.Snapshot_settings_schema.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patch region snapshot settings.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/snapshotSettings]

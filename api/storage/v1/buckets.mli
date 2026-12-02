@@ -294,7 +294,7 @@ val get :
   ?soft_deleted:bool ->
   ?user_project:string ->
   unit ->
-  Schemas_8.Bucket.t Gcloud_runtime.op
+  Schemas_buckets.Bucket.t Gcloud_runtime.op
 (** Returns metadata for the specified bucket.
 
 {b Request:} [GET /storage/v1/b/{bucket}]
@@ -322,7 +322,7 @@ val get_iam_policy :
   ?options_requested_policy_version:int ->
   ?user_project:string ->
   unit ->
-  Schemas_10.Policy.t Gcloud_runtime.op
+  Schemas_d0b1f3f5.Policy.t Gcloud_runtime.op
 (** Returns an IAM policy for the specified bucket.
 
 {b Request:} [GET /storage/v1/b/{bucket}/iam]
@@ -341,7 +341,7 @@ val get_storage_layout :
   bucket:string ->
   ?prefix:string ->
   unit ->
-  Schemas_8.Bucket_storage_layout.t Gcloud_runtime.op
+  Schemas_buckets.Bucket_storage_layout.t Gcloud_runtime.op
 (** Returns the storage layout configuration for the specified bucket. Note that this operation requires storage.objects.list permission.
 
 {b Request:} [GET /storage/v1/b/{bucket}/storageLayout]
@@ -361,9 +361,9 @@ val insert :
   ?predefined_default_object_acl:Predefined_default_object_acl.t ->
   ?projection:Insert_projection.t ->
   ?user_project:string ->
-  body:Schemas_8.Bucket.t ->
+  body:Schemas_buckets.Bucket.t ->
   unit ->
-  Schemas_8.Bucket.t Gcloud_runtime.op
+  Schemas_buckets.Bucket.t Gcloud_runtime.op
 (** Creates a new bucket.
 
 {b Request:} [POST /storage/v1/b]
@@ -394,7 +394,9 @@ val list :
   ?soft_deleted:bool ->
   ?user_project:string ->
   unit ->
-  (Schemas_8.Buckets_schema.t, Schemas_8.Bucket.t) Gcloud_runtime.Page.t
+  ( Schemas_buckets.Buckets_schema.t,
+    Schemas_buckets.Bucket.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Retrieves a list of buckets for a given project.
 
@@ -427,7 +429,7 @@ val lock_retention_policy :
   if_metageneration_match:int64 ->
   ?user_project:string ->
   unit ->
-  Schemas_8.Bucket.t Gcloud_runtime.op
+  Schemas_buckets.Bucket.t Gcloud_runtime.op
 (** Locks retention policy on a bucket.
 
 {b Request:} [POST /storage/v1/b/{bucket}/lockRetentionPolicy]
@@ -450,9 +452,9 @@ val patch :
   ?predefined_default_object_acl:Patch_predefined_default_object_acl.t ->
   ?projection:Patch_projection.t ->
   ?user_project:string ->
-  body:Schemas_8.Bucket.t ->
+  body:Schemas_buckets.Bucket.t ->
   unit ->
-  Schemas_8.Bucket.t Gcloud_runtime.op
+  Schemas_buckets.Bucket.t Gcloud_runtime.op
 (** Patches a bucket. Changes to the bucket will be readable immediately after writing, but configuration changes may take time to propagate.
 
 {b Request:} [PATCH /storage/v1/b/{bucket}]
@@ -477,7 +479,7 @@ val patch :
 
 val relocate :
   bucket:string ->
-  body:Schemas_8.Relocate_bucket_request.t ->
+  body:Schemas_buckets.Relocate_bucket_request.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Initiates a long-running Relocate Bucket operation on the specified bucket.
@@ -498,7 +500,7 @@ val restore :
   ?projection:Restore_projection.t ->
   ?user_project:string ->
   unit ->
-  Schemas_8.Bucket.t Gcloud_runtime.op
+  Schemas_buckets.Bucket.t Gcloud_runtime.op
 (** Restores a soft-deleted bucket.
 
 {b Request:} [POST /storage/v1/b/{bucket}/restore]
@@ -518,9 +520,9 @@ val restore :
 val set_iam_policy :
   bucket:string ->
   ?user_project:string ->
-  body:Schemas_10.Policy.t ->
+  body:Schemas_d0b1f3f5.Policy.t ->
   unit ->
-  Schemas_10.Policy.t Gcloud_runtime.op
+  Schemas_d0b1f3f5.Policy.t Gcloud_runtime.op
 (** Updates an IAM policy for the specified bucket.
 
 {b Request:} [PUT /storage/v1/b/{bucket}/iam]
@@ -538,7 +540,7 @@ val test_iam_permissions :
   permissions:string list ->
   ?user_project:string ->
   unit ->
-  Schemas_10.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_d0b1f3f5.Test_iam_permissions_response.t Gcloud_runtime.op
 (** Tests a set of permissions on the given bucket to see which, if any, are held by the caller.
 
 {b Request:} [GET /storage/v1/b/{bucket}/iam/testPermissions]
@@ -561,9 +563,9 @@ val update :
   ?predefined_default_object_acl:Update_predefined_default_object_acl.t ->
   ?projection:Update_projection.t ->
   ?user_project:string ->
-  body:Schemas_8.Bucket.t ->
+  body:Schemas_buckets.Bucket.t ->
   unit ->
-  Schemas_8.Bucket.t Gcloud_runtime.op
+  Schemas_buckets.Bucket.t Gcloud_runtime.op
 (** Updates a bucket. Changes to the bucket will be readable immediately after writing, but configuration changes may take time to propagate.
 
 {b Request:} [PUT /storage/v1/b/{bucket}]

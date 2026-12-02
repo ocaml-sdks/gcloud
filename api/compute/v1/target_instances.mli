@@ -17,7 +17,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_35.Target_instance_aggregated_list.t Gcloud_runtime.op
+  Schemas_target_instances.Target_instance_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of target instances.\n\n\
    To prevent failure, Google recommends that you set the \
@@ -110,7 +110,7 @@ val delete :
   target_instance:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified TargetInstance resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/zones/{zone}/targetInstances/{targetInstance}]
@@ -138,7 +138,7 @@ val get :
   zone:string ->
   target_instance:string ->
   unit ->
-  Schemas_35.Target_instance.t Gcloud_runtime.op
+  Schemas_target_instances.Target_instance.t Gcloud_runtime.op
 (** Returns the specified TargetInstance resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/targetInstances/{targetInstance}]
@@ -157,9 +157,9 @@ val insert :
   project:string ->
   zone:string ->
   ?request_id:string ->
-  body:Schemas_35.Target_instance.t ->
+  body:Schemas_target_instances.Target_instance.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a TargetInstance resource in the specified project and zone using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/targetInstances]
@@ -188,8 +188,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_35.Target_instance_list.t,
-    Schemas_35.Target_instance.t )
+  ( Schemas_target_instances.Target_instance_list.t,
+    Schemas_target_instances.Target_instance.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -276,9 +276,9 @@ val set_security_policy :
   zone:string ->
   target_instance:string ->
   ?request_id:string ->
-  body:Schemas_107.Security_policy_reference.t ->
+  body:Schemas_600e511d.Security_policy_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the Google Cloud Armor security policy for the specified target instance. For more information, seeGoogle Cloud Armor Overview
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/targetInstances/{targetInstance}/setSecurityPolicy]
@@ -305,9 +305,9 @@ val test_iam_permissions :
   project:string ->
   zone:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/targetInstances/{resource}/testIamPermissions]

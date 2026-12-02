@@ -17,7 +17,7 @@ let create ~project_id ~service_account_email ?user_project () =
            [ ("serviceAccountEmail", Stdlib.Fun.id service_account_email) ];
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_5.Hmac_key.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_projects_hmac_keys.Hmac_key.jsont) ()
 
 let delete ~project_id ~access_id ?user_project () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://storage.googleapis.com/"
@@ -47,7 +47,9 @@ let get ~project_id ~access_id ?user_project () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
-    ~response:(Gcloud_runtime.Json Schemas_5.Hmac_key_metadata.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_projects_hmac_keys.Hmac_key_metadata.jsont)
+    ()
 
 let list ~project_id ?max_results ?page_token ?service_account_email
     ?show_deleted_keys ?user_project () =
@@ -76,11 +78,12 @@ let list ~project_id ?max_results ?page_token ?service_account_email
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_5.Hmac_keys_metadata.items with
+              match r.Schemas_projects_hmac_keys.Hmac_keys_metadata.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_5.Hmac_keys_metadata.next_page_token)
-            Schemas_5.Hmac_keys_metadata.jsont))
+            ~next:(fun r ->
+              r.Schemas_projects_hmac_keys.Hmac_keys_metadata.next_page_token)
+            Schemas_projects_hmac_keys.Hmac_keys_metadata.jsont))
     ()
 
 let update ~project_id ~access_id ?user_project ~body () =
@@ -96,5 +99,9 @@ let update ~project_id ~access_id ?user_project ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_5.Hmac_key_metadata.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_5.Hmac_key_metadata.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_hmac_keys.Hmac_key_metadata.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_projects_hmac_keys.Hmac_key_metadata.jsont)
+    ()

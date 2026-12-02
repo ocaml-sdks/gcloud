@@ -17,22 +17,33 @@ let create ~parent ?oauth_client_id ~body () =
            Gcloud_runtime.Query.opt "oauthClientId" Stdlib.Fun.id
              oauth_client_id;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_10.Oauth_client.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_10.Oauth_client.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_locations_oauth_clients.Oauth_client.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_locations_oauth_clients.Oauth_client.jsont)
+    ()
 
 let delete ~name () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://iam.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_10.Oauth_client.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_locations_oauth_clients.Oauth_client.jsont)
+    ()
 
 let get ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://iam.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_10.Oauth_client.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_locations_oauth_clients.Oauth_client.jsont)
+    ()
 
 let list ~parent ?page_size ?page_token ?show_deleted () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://iam.googleapis.com/"
@@ -56,12 +67,21 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_10.List_oauth_clients_response.oauth_clients with
+              match
+                r
+                  .Schemas_projects_locations_oauth_clients
+                   .List_oauth_clients_response
+                   .oauth_clients
+              with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_10.List_oauth_clients_response.next_page_token)
-            Schemas_10.List_oauth_clients_response.jsont))
+              r
+                .Schemas_projects_locations_oauth_clients
+                 .List_oauth_clients_response
+                 .next_page_token)
+            Schemas_projects_locations_oauth_clients.List_oauth_clients_response
+            .jsont))
     ()
 
 let patch ~name ?update_mask ~body () =
@@ -72,8 +92,13 @@ let patch ~name ?update_mask ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_10.Oauth_client.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_10.Oauth_client.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_locations_oauth_clients.Oauth_client.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_locations_oauth_clients.Oauth_client.jsont)
+    ()
 
 let undelete ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -86,8 +111,13 @@ let undelete ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_10.Undelete_oauth_client_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_10.Oauth_client.jsont) ()
+         ( Schemas_projects_locations_oauth_clients.Undelete_oauth_client_request
+           .jsont,
+           body ))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_locations_oauth_clients.Oauth_client.jsont)
+    ()
 
 (** {1 Subresources} *)
 

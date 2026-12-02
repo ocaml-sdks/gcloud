@@ -12,9 +12,12 @@ val attach_network_endpoints :
   project:string ->
   network_endpoint_group:string ->
   ?request_id:string ->
-  body:Schemas_55.Global_network_endpoint_groups_attach_endpoints_request.t ->
+  body:
+    Schemas_global_network_endpoint_groups
+    .Global_network_endpoint_groups_attach_endpoints_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Attach a network endpoint to the specified network endpoint group.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/networkEndpointGroups/{networkEndpointGroup}/attachNetworkEndpoints]
@@ -40,7 +43,7 @@ val delete :
   network_endpoint_group:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified network endpoint group.Note that the NEG cannot be deleted if there are backend services referencing it.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/networkEndpointGroups/{networkEndpointGroup}]
@@ -65,9 +68,12 @@ val detach_network_endpoints :
   project:string ->
   network_endpoint_group:string ->
   ?request_id:string ->
-  body:Schemas_55.Global_network_endpoint_groups_detach_endpoints_request.t ->
+  body:
+    Schemas_global_network_endpoint_groups
+    .Global_network_endpoint_groups_detach_endpoints_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Detach the network endpoint from the specified network endpoint group.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/networkEndpointGroups/{networkEndpointGroup}/detachNetworkEndpoints]
@@ -92,7 +98,7 @@ val get :
   project:string ->
   network_endpoint_group:string ->
   unit ->
-  Schemas_56.Network_endpoint_group.t Gcloud_runtime.op
+  Schemas_6415302b.Network_endpoint_group.t Gcloud_runtime.op
 (** Returns the specified network endpoint group.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/networkEndpointGroups/{networkEndpointGroup}]
@@ -108,9 +114,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_56.Network_endpoint_group.t ->
+  body:Schemas_6415302b.Network_endpoint_group.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a network endpoint group in the specified project using the parameters that are included in the request.
 
 Note: Use the following APIs to manage network endpoint groups:
@@ -143,8 +149,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_56.Network_endpoint_group_list.t,
-    Schemas_56.Network_endpoint_group.t )
+  ( Schemas_6415302b.Network_endpoint_group_list.t,
+    Schemas_6415302b.Network_endpoint_group.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -232,8 +238,8 @@ val list_network_endpoints :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_56.Network_endpoint_groups_list_network_endpoints.t,
-    Schemas_56.Network_endpoint_with_health_status.t )
+  ( Schemas_6415302b.Network_endpoint_groups_list_network_endpoints.t,
+    Schemas_6415302b.Network_endpoint_with_health_status.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

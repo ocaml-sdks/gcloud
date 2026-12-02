@@ -17,7 +17,8 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_156.Health_check_service_aggregated_list.t Gcloud_runtime.op
+  Schemas_region_health_check_services.Health_check_service_aggregated_list.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all HealthCheckService resources, regional and \
    global, available to the specified project.\n\n\
@@ -111,7 +112,7 @@ val delete :
   health_check_service:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified regional HealthCheckService.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/healthCheckServices/{healthCheckService}]
@@ -139,7 +140,7 @@ val get :
   region:string ->
   health_check_service:string ->
   unit ->
-  Schemas_156.Health_check_service.t Gcloud_runtime.op
+  Schemas_region_health_check_services.Health_check_service.t Gcloud_runtime.op
 (** Returns the specified regional HealthCheckService resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/healthCheckServices/{healthCheckService}]
@@ -158,9 +159,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_156.Health_check_service.t ->
+  body:Schemas_region_health_check_services.Health_check_service.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a regional HealthCheckService resource in the specified project and region using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/healthCheckServices]
@@ -189,8 +190,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_156.Health_check_services_list.t,
-    Schemas_156.Health_check_service.t )
+  ( Schemas_region_health_check_services.Health_check_services_list.t,
+    Schemas_region_health_check_services.Health_check_service.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -277,9 +278,9 @@ val patch :
   region:string ->
   health_check_service:string ->
   ?request_id:string ->
-  body:Schemas_156.Health_check_service.t ->
+  body:Schemas_region_health_check_services.Health_check_service.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified regional HealthCheckService resource with the data included in the request.  This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/healthCheckServices/{healthCheckService}]
@@ -306,9 +307,9 @@ val test_iam_permissions :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/healthCheckServices/{resource}/testIamPermissions]

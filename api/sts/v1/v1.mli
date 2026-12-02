@@ -9,9 +9,9 @@
     Each function describes a request; run it with a transport. *)
 
 val token :
-  body:Schemas_3.Exchange_token_request.t ->
+  body:Schemas_v1.Exchange_token_request.t ->
   unit ->
-  Schemas_3.Exchange_token_response.t Gcloud_runtime.op
+  Schemas_v1.Exchange_token_response.t Gcloud_runtime.op
 (** Exchanges a credential for a Google OAuth 2.0 access token. The token asserts an external identity within an identity pool, or it applies a Credential Access Boundary to a Google access token. Note that workforce pools do not support Credential Access Boundaries. When you call this method, do not send the [Authorization] HTTP header in the request. This method does not require the [Authorization] header, and using the header can cause the request to fail.
 
 {b Request:} [POST /v1/token]

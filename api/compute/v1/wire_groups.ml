@@ -23,7 +23,7 @@ let delete ~project ~cross_site_network ~wire_group ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~cross_site_network ~wire_group () =
@@ -38,7 +38,7 @@ let get ~project ~cross_site_network ~wire_group () =
            "/wireGroups/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id wire_group);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_47.Wire_group.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_wire_groups.Wire_group.jsont) ()
 
 let insert ~project ~cross_site_network ?request_id ?validate_only ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -58,14 +58,15 @@ let insert ~project ~cross_site_network ?request_id ?validate_only ~body () =
            Gcloud_runtime.Query.opt "validateOnly" Stdlib.string_of_bool
              validate_only;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_47.Wire_group.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_wire_groups.Wire_group.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~cross_site_network ?filter ?max_results ?order_by ?page_token
@@ -94,11 +95,12 @@ let list ~project ~cross_site_network ?filter ?max_results ?order_by ?page_token
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_47.Wire_group_list.items with
+              match r.Schemas_wire_groups.Wire_group_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_47.Wire_group_list.next_page_token)
-            Schemas_47.Wire_group_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_wire_groups.Wire_group_list.next_page_token)
+            Schemas_wire_groups.Wire_group_list.jsont))
     ()
 
 let patch ~project ~cross_site_network ~wire_group ?request_id ?update_mask
@@ -122,12 +124,13 @@ let patch ~project ~cross_site_network ~wire_group ?request_id ?update_mask
            Gcloud_runtime.Query.opt "validateOnly" Stdlib.string_of_bool
              validate_only;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_47.Wire_group.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_wire_groups.Wire_group.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

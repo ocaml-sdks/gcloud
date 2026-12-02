@@ -11,8 +11,9 @@ let create ~parent ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
            "/metrics";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_17.Log_metric.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_17.Log_metric.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_projects_metrics.Log_metric.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_projects_metrics.Log_metric.jsont) ()
 
 let delete ~metric_name () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://logging.googleapis.com/"
@@ -26,7 +27,7 @@ let get ~metric_name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id metric_name) ])
-    ~response:(Gcloud_runtime.Json Schemas_17.Log_metric.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_projects_metrics.Log_metric.jsont) ()
 
 let list ~parent ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://logging.googleapis.com/"
@@ -47,11 +48,14 @@ let list ~parent ?page_size ?page_token () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_17.List_log_metrics_response.metrics)
+            ~items:(fun r ->
+              r.Schemas_projects_metrics.List_log_metrics_response.metrics)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_17.List_log_metrics_response.next_page_token)
-            Schemas_17.List_log_metrics_response.jsont))
+                r
+                  .Schemas_projects_metrics.List_log_metrics_response
+                   .next_page_token)
+            Schemas_projects_metrics.List_log_metrics_response.jsont))
     ()
 
 let update ~metric_name ~body () =
@@ -59,5 +63,6 @@ let update ~metric_name ~body () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id metric_name) ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_17.Log_metric.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_17.Log_metric.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_projects_metrics.Log_metric.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_projects_metrics.Log_metric.jsont) ()

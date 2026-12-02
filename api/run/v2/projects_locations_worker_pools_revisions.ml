@@ -19,7 +19,7 @@ let delete ~name ?etag ?validate_only () =
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
-            Schemas_21.Revision.jsont))
+            Schemas_8c294ede.Revision.jsont))
     ()
 
 let get ~name () =
@@ -27,7 +27,7 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_21.Revision.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_8c294ede.Revision.jsont) ()
 
 let list ~parent ?page_size ?page_token ?show_deleted () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
@@ -50,9 +50,10 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_21.List_revisions_response.revisions)
+            ~items:(fun r ->
+              r.Schemas_8c294ede.List_revisions_response.revisions)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_21.List_revisions_response.next_page_token)
-            Schemas_21.List_revisions_response.jsont))
+                r.Schemas_8c294ede.List_revisions_response.next_page_token)
+            Schemas_8c294ede.List_revisions_response.jsont))
     ()

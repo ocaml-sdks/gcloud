@@ -11,9 +11,15 @@
 val create :
   parent:string ->
   ?workforce_pool_provider_scim_token_id:string ->
-  body:Schemas_27.Workforce_pool_provider_scim_token.t ->
+  body:
+    Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+    .Workforce_pool_provider_scim_token
+    .t ->
   unit ->
-  Schemas_27.Workforce_pool_provider_scim_token.t Gcloud_runtime.op
+  Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+  .Workforce_pool_provider_scim_token
+  .t
+  Gcloud_runtime.op
 (** Gemini Enterprise and Looker only. Creates a new WorkforcePoolProviderScimToken in a WorkforcePoolProviderScimTenant. You cannot reuse the name of a deleted SCIM token until 30 days after deletion.
 
 {b Request:} [POST /v1/{parent}/tokens]
@@ -29,7 +35,10 @@ val create :
 val delete :
   name:string ->
   unit ->
-  Schemas_27.Workforce_pool_provider_scim_token.t Gcloud_runtime.op
+  Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+  .Workforce_pool_provider_scim_token
+  .t
+  Gcloud_runtime.op
 (** Gemini Enterprise and Looker only. Deletes a WorkforcePoolProviderScimToken. You can undelete a SCIM token for 30 days. After 30 days, the SCIM token is permanently deleted. You cannot update deleted SCIM tokens, however, you can view and list them.
 
 {b Request:} [DELETE /v1/{name}]
@@ -43,7 +52,10 @@ val delete :
 val get :
   name:string ->
   unit ->
-  Schemas_27.Workforce_pool_provider_scim_token.t Gcloud_runtime.op
+  Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+  .Workforce_pool_provider_scim_token
+  .t
+  Gcloud_runtime.op
 (** Gemini Enterprise and Looker only. Gets an individual WorkforcePoolProviderScimToken.
 
 {b Request:} [GET /v1/{name}]
@@ -60,8 +72,12 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  ( Schemas_27.List_workforce_pool_provider_scim_tokens_response.t,
-    Schemas_27.Workforce_pool_provider_scim_token.t )
+  ( Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+    .List_workforce_pool_provider_scim_tokens_response
+    .t,
+    Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+    .Workforce_pool_provider_scim_token
+    .t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Gemini Enterprise and Looker only. Lists all non-deleted WorkforcePoolProviderScimTokenss in a WorkforcePoolProviderScimTenant. If [show_deleted] is set to [true], then deleted SCIM tokens are also listed.
@@ -85,9 +101,15 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_27.Workforce_pool_provider_scim_token.t ->
+  body:
+    Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+    .Workforce_pool_provider_scim_token
+    .t ->
   unit ->
-  Schemas_27.Workforce_pool_provider_scim_token.t Gcloud_runtime.op
+  Schemas_locations_workforce_pools_providers_scim_tenants_tokens
+  .Workforce_pool_provider_scim_token
+  .t
+  Gcloud_runtime.op
 (** Gemini Enterprise and Looker only. Updates an existing WorkforcePoolProviderScimToken.
 
 {b Request:} [PATCH /v1/{name}]

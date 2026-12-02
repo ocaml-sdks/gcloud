@@ -13,7 +13,7 @@ val delete :
   target_grpc_proxy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified TargetGrpcProxy in the given scope
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/targetGrpcProxies/{targetGrpcProxy}]
@@ -38,7 +38,7 @@ val get :
   project:string ->
   target_grpc_proxy:string ->
   unit ->
-  Schemas_31.Target_grpc_proxy.t Gcloud_runtime.op
+  Schemas_target_grpc_proxies.Target_grpc_proxy.t Gcloud_runtime.op
 (** Returns the specified TargetGrpcProxy resource in the given scope.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/targetGrpcProxies/{targetGrpcProxy}]
@@ -54,9 +54,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_31.Target_grpc_proxy.t ->
+  body:Schemas_target_grpc_proxies.Target_grpc_proxy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a TargetGrpcProxy in the specified project in the given scope using the parameters that are included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetGrpcProxies]
@@ -82,8 +82,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_31.Target_grpc_proxy_list.t,
-    Schemas_31.Target_grpc_proxy.t )
+  ( Schemas_target_grpc_proxies.Target_grpc_proxy_list.t,
+    Schemas_target_grpc_proxies.Target_grpc_proxy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -165,9 +165,9 @@ val patch :
   project:string ->
   target_grpc_proxy:string ->
   ?request_id:string ->
-  body:Schemas_31.Target_grpc_proxy.t ->
+  body:Schemas_target_grpc_proxies.Target_grpc_proxy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified TargetGrpcProxy resource with the data included in the request. This method supports PATCH semantics and usesJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/targetGrpcProxies/{targetGrpcProxy}]

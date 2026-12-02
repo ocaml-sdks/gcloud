@@ -13,4 +13,4 @@ let get ~project ~region () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id region);
            "/projectViews";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_140.Project_view.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_project_views.Project_view.jsont) ()

@@ -5,14 +5,19 @@
 let lint_policy ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
     ~path:(Stdlib.String.concat "" [ "/v1/iamPolicies:lintPolicy" ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_1.Lint_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_1.Lint_policy_response.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_iam_policies.Lint_policy_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_iam_policies.Lint_policy_response.jsont) ()
 
 let query_auditable_services ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
     ~path:(Stdlib.String.concat "" [ "/v1/iamPolicies:queryAuditableServices" ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_1.Query_auditable_services_request.jsont, body))
+         (Schemas_iam_policies.Query_auditable_services_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_1.Query_auditable_services_response.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_iam_policies.Query_auditable_services_response.jsont)
+    ()

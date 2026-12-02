@@ -12,7 +12,7 @@ val disable_xpn_host :
   project:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Disable this project as a shared VPC host project.
 
 {b Request:} [POST /compute/v1/projects/{project}/disableXpnHost]
@@ -34,9 +34,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val disable_xpn_resource :
   project:string ->
   ?request_id:string ->
-  body:Schemas_143.Projects_disable_xpn_resource_request.t ->
+  body:Schemas_projects.Projects_disable_xpn_resource_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Disable a service resource (also known as service project) associated with this host project.
 
 {b Request:} [POST /compute/v1/projects/{project}/disableXpnResource]
@@ -59,7 +59,7 @@ val enable_xpn_host :
   project:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Enable this project as a shared VPC host project.
 
 {b Request:} [POST /compute/v1/projects/{project}/enableXpnHost]
@@ -81,9 +81,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val enable_xpn_resource :
   project:string ->
   ?request_id:string ->
-  body:Schemas_143.Projects_enable_xpn_resource_request.t ->
+  body:Schemas_projects.Projects_enable_xpn_resource_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Enable service resource (a.k.a service project) for a host project, so that subnets in the host project can be used by instances in the service project.
 
 {b Request:} [POST /compute/v1/projects/{project}/enableXpnResource]
@@ -102,7 +102,7 @@ For example, consider a situation where you make an initial request and the requ
 
 The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). *)
 
-val get : project:string -> unit -> Schemas_141.Project.t Gcloud_runtime.op
+val get : project:string -> unit -> Schemas_ab5af1eb.Project.t Gcloud_runtime.op
 (** Returns the specified Project resource.
 
 To decrease latency for this method, you can optionally omit any unneeded information from the response by using a field mask. This practice is especially recommended for unused quota information (the [quotas] field). To exclude one or more fields, set your request's [fields] query parameter to only include the fields you need. For example, to only include the [id] and [selfLink] fields, add the query parameter [?fields=id,selfLink] to your request.
@@ -116,7 +116,7 @@ To decrease latency for this method, you can optionally omit any unneeded inform
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))]. *)
 
 val get_xpn_host :
-  project:string -> unit -> Schemas_141.Project.t Gcloud_runtime.op
+  project:string -> unit -> Schemas_ab5af1eb.Project.t Gcloud_runtime.op
 (** Gets the shared VPC host project that this project links to. May be empty if no link exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/getXpnHost]
@@ -134,8 +134,8 @@ val get_xpn_resources :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_143.Projects_get_xpn_resources.t,
-    Schemas_143.Xpn_resource_id.t )
+  ( Schemas_projects.Projects_get_xpn_resources.t,
+    Schemas_projects.Xpn_resource_id.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -219,9 +219,11 @@ val list_xpn_hosts :
   ?max_results:int ->
   ?order_by:string ->
   ?page_token:string ->
-  body:Schemas_143.Projects_list_xpn_hosts_request.t ->
+  body:Schemas_projects.Projects_list_xpn_hosts_request.t ->
   unit ->
-  (Schemas_143.Xpn_host_list.t, Schemas_141.Project.t) Gcloud_runtime.Page.t
+  ( Schemas_projects.Xpn_host_list.t,
+    Schemas_ab5af1eb.Project.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Lists all shared VPC host projects visible to the user in an organization.\n\n\
@@ -300,9 +302,9 @@ val list_xpn_hosts :
 val move_disk :
   project:string ->
   ?request_id:string ->
-  body:Schemas_143.Disk_move_request.t ->
+  body:Schemas_projects.Disk_move_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Moves a persistent disk from one zone to another. {e Note}: The moveDisk API will be deprecated on September 29, 2026.
 
 Starting September 29, 2025, you can't use the moveDisk API on new projects. To move a disk to a different region or zone, follow the steps in {{:https://cloud.google.com/compute/docs/disks/migrate-to-hyperdisk#migrate-to-hd} Change the location of a disk}.
@@ -332,9 +334,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val move_instance :
   project:string ->
   ?request_id:string ->
-  body:Schemas_143.Instance_move_request.t ->
+  body:Schemas_projects.Instance_move_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Moves an instance and its attached persistent disks from one zone to another. {e Note}: Moving VMs or disks by using this method might cause unexpected behavior. For more information, see the {{:/compute/docs/troubleshooting/known-issues#moving_vms_or_disks_using_the_moveinstance_api_or_the_causes_unexpected_behavior} known issue}. \[Deprecated\] This method is deprecated. See {{:/compute/docs/instances/moving-instance-across-zones} moving instance across zones} instead.
 
 {b Request:} [POST /compute/v1/projects/{project}/moveInstance]
@@ -358,9 +360,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val set_cloud_armor_tier :
   project:string ->
   ?request_id:string ->
-  body:Schemas_143.Projects_set_cloud_armor_tier_request.t ->
+  body:Schemas_projects.Projects_set_cloud_armor_tier_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the Cloud Armor tier of the project. To set ENTERPRISE or above the billing account of the project must be subscribed to Cloud Armor Enterprise. See Subscribing to Cloud Armor Enterprise for more information.
 
 {b Request:} [POST /compute/v1/projects/{project}/setCloudArmorTier]
@@ -382,9 +384,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val set_common_instance_metadata :
   project:string ->
   ?request_id:string ->
-  body:Schemas_90.Metadata.t ->
+  body:Schemas_32f3223e.Metadata.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets metadata common to all instances within the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/setCommonInstanceMetadata]
@@ -406,9 +408,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val set_default_network_tier :
   project:string ->
   ?request_id:string ->
-  body:Schemas_143.Projects_set_default_network_tier_request.t ->
+  body:Schemas_projects.Projects_set_default_network_tier_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the default network tier of the project. The default network tier is used when an address/forwardingRule/instance is created without specifying the network tier field.
 
 {b Request:} [POST /compute/v1/projects/{project}/setDefaultNetworkTier]
@@ -430,9 +432,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val set_usage_export_bucket :
   project:string ->
   ?request_id:string ->
-  body:Schemas_141.Usage_export_location.t ->
+  body:Schemas_ab5af1eb.Usage_export_location.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Enables the usage export feature and sets theusage export bucket where reports are stored. If you provide an empty request body using this method, the usage export feature will be disabled.
 
 {b Request:} [POST /compute/v1/projects/{project}/setUsageExportBucket]

@@ -11,9 +11,9 @@
 val create_members :
   project:string ->
   interconnect_group:string ->
-  body:Schemas_102.Interconnect_groups_create_members_request.t ->
+  body:Schemas_interconnect_groups.Interconnect_groups_create_members_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Create Interconnects with redundancy by creating them in a specified interconnect group.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/interconnectGroups/{interconnectGroup}/createMembers]
@@ -33,7 +33,7 @@ val delete :
   interconnect_group:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified InterconnectGroup in the given scope
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/interconnectGroups/{interconnectGroup}]
@@ -58,7 +58,7 @@ val get :
   project:string ->
   interconnect_group:string ->
   unit ->
-  Schemas_102.Interconnect_group.t Gcloud_runtime.op
+  Schemas_interconnect_groups.Interconnect_group.t Gcloud_runtime.op
 (** Returns the specified InterconnectGroup resource in the given scope.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/interconnectGroups/{interconnectGroup}]
@@ -76,7 +76,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/interconnectGroups/{resource}/getIamPolicy]
@@ -95,7 +95,9 @@ val get_operational_status :
   project:string ->
   interconnect_group:string ->
   unit ->
-  Schemas_102.Interconnect_groups_get_operational_status_response.t
+  Schemas_interconnect_groups
+  .Interconnect_groups_get_operational_status_response
+  .t
   Gcloud_runtime.op
 (** Returns the interconnectStatuses for the specified InterconnectGroup.
 
@@ -112,9 +114,9 @@ val get_operational_status :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_102.Interconnect_group.t ->
+  body:Schemas_interconnect_groups.Interconnect_group.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a InterconnectGroup in the specified project in the given scope using the parameters that are included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/interconnectGroups]
@@ -140,8 +142,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_102.Interconnect_groups_list_response.t,
-    Schemas_102.Interconnect_group.t )
+  ( Schemas_interconnect_groups.Interconnect_groups_list_response.t,
+    Schemas_interconnect_groups.Interconnect_group.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -224,9 +226,9 @@ val patch :
   interconnect_group:string ->
   ?request_id:string ->
   ?update_mask:string ->
-  body:Schemas_102.Interconnect_group.t ->
+  body:Schemas_interconnect_groups.Interconnect_group.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified InterconnectGroup resource with the data included in the request. This method supports PATCH semantics and usesJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/interconnectGroups/{interconnectGroup}]
@@ -252,9 +254,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val set_iam_policy :
   project:string ->
   resource:string ->
-  body:Schemas_106.Global_set_policy_request.t ->
+  body:Schemas_b58fae60.Global_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/interconnectGroups/{resource}/setIamPolicy]
@@ -270,9 +272,9 @@ val set_iam_policy :
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/interconnectGroups/{resource}/testIamPermissions]

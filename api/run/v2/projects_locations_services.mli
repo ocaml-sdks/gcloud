@@ -12,9 +12,10 @@ val create :
   parent:string ->
   ?service_id:string ->
   ?validate_only:bool ->
-  body:Schemas_18.Service.t ->
+  body:Schemas_projects_locations_services.Service.t ->
   unit ->
-  Schemas_18.Service.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_projects_locations_services.Service.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Creates a new Service in a given project and location.
 
 {b Request:} [POST /v2/{parent}/services]
@@ -36,7 +37,8 @@ val delete :
   ?etag:string ->
   ?validate_only:bool ->
   unit ->
-  Schemas_18.Service.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_projects_locations_services.Service.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Deletes a Service. This will cause the Service to stop serving traffic and will delete all revisions.
 
 {b Request:} [DELETE /v2/{name}]
@@ -53,7 +55,10 @@ val delete :
 
 @param validate_only Indicates that the request should be validated without actually deleting any resources. *)
 
-val get : name:string -> unit -> Schemas_18.Service.t Gcloud_runtime.op
+val get :
+  name:string ->
+  unit ->
+  Schemas_projects_locations_services.Service.t Gcloud_runtime.op
 (** Gets information about a Service.
 
 {b Request:} [GET /v2/{name}]
@@ -68,7 +73,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_9.Policy.t Gcloud_runtime.op
+  Schemas_409d9a5d.Policy.t Gcloud_runtime.op
 (** Gets the IAM Access Control policy currently in effect for the given Cloud Run Service. This result does not include any inherited policies.
 
 {b Request:} [GET /v2/{resource}:getIamPolicy]
@@ -87,8 +92,8 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  ( Schemas_18.List_services_response.t,
-    Schemas_18.Service.t )
+  ( Schemas_projects_locations_services.List_services_response.t,
+    Schemas_projects_locations_services.Service.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -118,9 +123,10 @@ val patch :
   ?force_new_revision:bool ->
   ?update_mask:string ->
   ?validate_only:bool ->
-  body:Schemas_18.Service.t ->
+  body:Schemas_projects_locations_services.Service.t ->
   unit ->
-  Schemas_18.Service.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_projects_locations_services.Service.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Updates a Service.
 
 {b Request:} [PATCH /v2/{name}]
@@ -143,9 +149,9 @@ val patch :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_9.Set_iam_policy_request.t ->
+  body:Schemas_409d9a5d.Set_iam_policy_request.t ->
   unit ->
-  Schemas_9.Policy.t Gcloud_runtime.op
+  Schemas_409d9a5d.Policy.t Gcloud_runtime.op
 (** Sets the IAM Access control policy for the specified Service. Overwrites any existing policy.
 
 {b Request:} [POST /v2/{resource}:setIamPolicy]
@@ -158,9 +164,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_9.Test_iam_permissions_request.t ->
+  body:Schemas_409d9a5d.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_9.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_409d9a5d.Test_iam_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified Project. There are no permissions required for making this API call.
 
 {b Request:} [POST /v2/{resource}:testIamPermissions]

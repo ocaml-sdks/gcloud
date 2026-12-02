@@ -12,8 +12,11 @@ let export_image ~name ~body () =
            ":exportImage";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_1.Export_image_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_1.Export_image_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_locations.Export_image_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_locations.Export_image_response.jsont) ()
 
 let export_image_metadata ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
@@ -24,7 +27,7 @@ let export_image_metadata ~name () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
            ":exportImageMetadata";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_1.Metadata.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_projects_locations.Metadata.jsont) ()
 
 let export_metadata ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
@@ -35,7 +38,7 @@ let export_metadata ~name () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
            ":exportMetadata";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_1.Metadata.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_projects_locations.Metadata.jsont) ()
 
 let export_project_metadata ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
@@ -46,7 +49,7 @@ let export_project_metadata ~name () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
            ":exportProjectMetadata";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_1.Metadata.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_projects_locations.Metadata.jsont) ()
 
 (** {1 Subresources} *)
 

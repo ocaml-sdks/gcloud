@@ -33,7 +33,7 @@ val get :
   zone:string ->
   operation:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Retrieves the specified zone-specific Operations resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/operations/{operation}]
@@ -58,7 +58,9 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_59.Operation_list.t, Schemas_7.Operation.t) Gcloud_runtime.Page.t
+  ( Schemas_fcfb6ddd.Operation_list.t,
+    Schemas_746e7134.Operation.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of Operation resources contained within the specified \
@@ -143,7 +145,7 @@ val wait :
   zone:string ->
   operation:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Waits for the specified Operation resource to return as [DONE] or for the request to approach the 2 minute deadline, and retrieves the specified Operation resource. This method waits for no more than the 2 minutes and then returns the current state of the operation, which might be [DONE] or still in progress.
 
 This method is called on a best-effort basis. Specifically:

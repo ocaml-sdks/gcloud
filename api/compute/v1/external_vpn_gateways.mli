@@ -13,7 +13,7 @@ val delete :
   external_vpn_gateway:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified externalVpnGateway.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/externalVpnGateways/{externalVpnGateway}]
@@ -38,7 +38,7 @@ val get :
   project:string ->
   external_vpn_gateway:string ->
   unit ->
-  Schemas_174.External_vpn_gateway.t Gcloud_runtime.op
+  Schemas_external_vpn_gateways.External_vpn_gateway.t Gcloud_runtime.op
 (** Returns the specified externalVpnGateway. Get a list of available externalVpnGateways by making a list() request.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/externalVpnGateways/{externalVpnGateway}]
@@ -54,9 +54,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_174.External_vpn_gateway.t ->
+  body:Schemas_external_vpn_gateways.External_vpn_gateway.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a ExternalVpnGateway in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/externalVpnGateways]
@@ -82,8 +82,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_174.External_vpn_gateway_list.t,
-    Schemas_174.External_vpn_gateway.t )
+  ( Schemas_external_vpn_gateways.External_vpn_gateway_list.t,
+    Schemas_external_vpn_gateways.External_vpn_gateway.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -166,9 +166,9 @@ val list :
 val set_labels :
   project:string ->
   resource:string ->
-  body:Schemas_175.Global_set_labels_request.t ->
+  body:Schemas_d35cdfb4.Global_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on an ExternalVpnGateway. To learn more about labels, read the Labeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/externalVpnGateways/{resource}/setLabels]
@@ -186,9 +186,9 @@ val set_labels :
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/externalVpnGateways/{resource}/testIamPermissions]

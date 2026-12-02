@@ -13,7 +13,7 @@ val create :
   service_account_email:string ->
   ?user_project:string ->
   unit ->
-  Schemas_5.Hmac_key.t Gcloud_runtime.op
+  Schemas_projects_hmac_keys.Hmac_key.t Gcloud_runtime.op
 (** Creates a new HMAC key for the specified service account.
 
 {b Request:} [POST /storage/v1/projects/{projectId}/hmacKeys]
@@ -53,7 +53,7 @@ val get :
   access_id:string ->
   ?user_project:string ->
   unit ->
-  Schemas_5.Hmac_key_metadata.t Gcloud_runtime.op
+  Schemas_projects_hmac_keys.Hmac_key_metadata.t Gcloud_runtime.op
 (** Retrieves an HMAC key's metadata
 
 {b Request:} [GET /storage/v1/projects/{projectId}/hmacKeys/{accessId}]
@@ -76,8 +76,8 @@ val list :
   ?show_deleted_keys:bool ->
   ?user_project:string ->
   unit ->
-  ( Schemas_5.Hmac_keys_metadata.t,
-    Schemas_5.Hmac_key_metadata.t )
+  ( Schemas_projects_hmac_keys.Hmac_keys_metadata.t,
+    Schemas_projects_hmac_keys.Hmac_key_metadata.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Retrieves a list of HMAC keys matching the criteria.
@@ -106,9 +106,9 @@ val update :
   project_id:string ->
   access_id:string ->
   ?user_project:string ->
-  body:Schemas_5.Hmac_key_metadata.t ->
+  body:Schemas_projects_hmac_keys.Hmac_key_metadata.t ->
   unit ->
-  Schemas_5.Hmac_key_metadata.t Gcloud_runtime.op
+  Schemas_projects_hmac_keys.Hmac_key_metadata.t Gcloud_runtime.op
 (** Updates the state of an HMAC key. See the {{:https://cloud.google.com/storage/docs/json_api/v1/projects/hmacKeys/update#request-body} HMAC Key resource descriptor} for valid states.
 
 {b Request:} [PUT /storage/v1/projects/{projectId}/hmacKeys/{accessId}]

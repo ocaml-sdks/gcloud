@@ -10,9 +10,9 @@
 
 val export_image :
   name:string ->
-  body:Schemas_1.Export_image_request.t ->
+  body:Schemas_projects_locations.Export_image_request.t ->
   unit ->
-  Schemas_1.Export_image_response.t Gcloud_runtime.op
+  Schemas_projects_locations.Export_image_response.t Gcloud_runtime.op
 (** Export image for a given resource.
 
 {b Request:} [POST /v2/{name}:exportImage]
@@ -24,7 +24,7 @@ val export_image :
 @param name Required. The name of the resource of which image metadata should be exported. Format: [projects/{project_id_or_number}/locations/{location}/services/{service}/revisions/{revision}] for Revision [projects/{project_id_or_number}/locations/{location}/jobs/{job}/executions/{execution}] for Execution Pattern: [^projects/[^/]+/locations/[^/]+/.*$]. *)
 
 val export_image_metadata :
-  name:string -> unit -> Schemas_1.Metadata.t Gcloud_runtime.op
+  name:string -> unit -> Schemas_projects_locations.Metadata.t Gcloud_runtime.op
 (** Export image metadata for a given resource.
 
 {b Request:} [GET /v2/{name}:exportImageMetadata]
@@ -36,7 +36,7 @@ val export_image_metadata :
 @param name Required. The name of the resource of which image metadata should be exported. Format: [projects/{project_id_or_number}/locations/{location}/services/{service}/revisions/{revision}] for Revision [projects/{project_id_or_number}/locations/{location}/jobs/{job}/executions/{execution}] for Execution Pattern: [^projects/[^/]+/locations/[^/]+/.*$]. *)
 
 val export_metadata :
-  name:string -> unit -> Schemas_1.Metadata.t Gcloud_runtime.op
+  name:string -> unit -> Schemas_projects_locations.Metadata.t Gcloud_runtime.op
 (** Export generated customer metadata for a given resource.
 
 {b Request:} [GET /v2/{name}:exportMetadata]
@@ -48,7 +48,7 @@ val export_metadata :
 @param name Required. The name of the resource of which metadata should be exported. Format: [projects/{project_id_or_number}/locations/{location}/services/{service}] for Service [projects/{project_id_or_number}/locations/{location}/services/{service}/revisions/{revision}] for Revision [projects/{project_id_or_number}/locations/{location}/jobs/{job}/executions/{execution}] for Execution \{project_id_or_number\} may contains domain-scoped project IDs Pattern: [^projects/[^/]+/locations/[^/]+/.*$]. *)
 
 val export_project_metadata :
-  name:string -> unit -> Schemas_1.Metadata.t Gcloud_runtime.op
+  name:string -> unit -> Schemas_projects_locations.Metadata.t Gcloud_runtime.op
 (** Export generated customer metadata for a given project.
 
 {b Request:} [GET /v2/{name}:exportProjectMetadata]

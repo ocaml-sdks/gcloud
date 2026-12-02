@@ -27,7 +27,7 @@ let cancel ~project ~zone ~instance_group_manager ~resize_request ?request_id ()
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete ~project ~zone ~instance_group_manager ~resize_request ?request_id ()
@@ -54,7 +54,7 @@ let delete ~project ~zone ~instance_group_manager ~resize_request ?request_id ()
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~zone ~instance_group_manager ~resize_request () =
@@ -73,7 +73,8 @@ let get ~project ~zone ~instance_group_manager ~resize_request () =
          ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_77.Instance_group_manager_resize_request.jsont) ()
+         Schemas_4a7329ef.Instance_group_manager_resize_request.jsont)
+    ()
 
 let insert ~project ~zone ~instance_group_manager ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -93,14 +94,14 @@ let insert ~project ~zone ~instance_group_manager ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_77.Instance_group_manager_resize_request.jsont, body))
+         (Schemas_4a7329ef.Instance_group_manager_resize_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~zone ~instance_group_manager ?filter ?max_results ?order_by
@@ -133,7 +134,7 @@ let list ~project ~zone ~instance_group_manager ?filter ?max_results ?order_by
             ~items:(fun r ->
               match
                 r
-                  .Schemas_75
+                  .Schemas_instance_group_manager_resize_requests
                    .Instance_group_manager_resize_requests_list_response
                    .items
               with
@@ -141,8 +142,10 @@ let list ~project ~zone ~instance_group_manager ?filter ?max_results ?order_by
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
               r
-                .Schemas_75.Instance_group_manager_resize_requests_list_response
+                .Schemas_instance_group_manager_resize_requests
+                 .Instance_group_manager_resize_requests_list_response
                  .next_page_token)
-            Schemas_75.Instance_group_manager_resize_requests_list_response
+            Schemas_instance_group_manager_resize_requests
+            .Instance_group_manager_resize_requests_list_response
             .jsont))
     ()

@@ -17,7 +17,8 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_49.Future_reservations_aggregated_list_response.t Gcloud_runtime.op
+  Schemas_future_reservations.Future_reservations_aggregated_list_response.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of future reservations.\n\n\
    To prevent failure, it is recommended that you set the \
@@ -110,7 +111,7 @@ val cancel :
   future_reservation:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Cancel the specified future reservation.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/futureReservations/{futureReservation}/cancel]
@@ -139,7 +140,7 @@ val delete :
   future_reservation:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified future reservation.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/zones/{zone}/futureReservations/{futureReservation}]
@@ -167,7 +168,7 @@ val get :
   zone:string ->
   future_reservation:string ->
   unit ->
-  Schemas_49.Future_reservation.t Gcloud_runtime.op
+  Schemas_future_reservations.Future_reservation.t Gcloud_runtime.op
 (** Retrieves information about the specified future reservation.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/futureReservations/{futureReservation}]
@@ -186,9 +187,9 @@ val insert :
   project:string ->
   zone:string ->
   ?request_id:string ->
-  body:Schemas_49.Future_reservation.t ->
+  body:Schemas_future_reservations.Future_reservation.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new Future Reservation.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/futureReservations]
@@ -217,8 +218,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_49.Future_reservations_list_response.t,
-    Schemas_49.Future_reservation.t )
+  ( Schemas_future_reservations.Future_reservations_list_response.t,
+    Schemas_future_reservations.Future_reservation.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -306,9 +307,9 @@ val update :
   future_reservation:string ->
   ?request_id:string ->
   ?update_mask:string ->
-  body:Schemas_49.Future_reservation.t ->
+  body:Schemas_future_reservations.Future_reservation.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified future reservation.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/zones/{zone}/futureReservations/{futureReservation}]

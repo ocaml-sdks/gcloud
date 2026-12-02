@@ -13,9 +13,9 @@ val add_rule :
   region:string ->
   security_policy:string ->
   ?validate_only:bool ->
-  body:Schemas_136.Security_policy_rule.t ->
+  body:Schemas_9b19cb33.Security_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Inserts a rule into a security policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/securityPolicies/{securityPolicy}/addRule]
@@ -40,7 +40,7 @@ val delete :
   security_policy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified policy.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/securityPolicies/{securityPolicy}]
@@ -68,7 +68,7 @@ val get :
   region:string ->
   security_policy:string ->
   unit ->
-  Schemas_136.Security_policy.t Gcloud_runtime.op
+  Schemas_9b19cb33.Security_policy.t Gcloud_runtime.op
 (** List all of the ordered rules present in a single specified policy.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/securityPolicies/{securityPolicy}]
@@ -89,7 +89,7 @@ val get_rule :
   security_policy:string ->
   ?priority:int ->
   unit ->
-  Schemas_136.Security_policy_rule.t Gcloud_runtime.op
+  Schemas_9b19cb33.Security_policy_rule.t Gcloud_runtime.op
 (** Gets a rule at the specified priority.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/securityPolicies/{securityPolicy}/getRule]
@@ -111,9 +111,9 @@ val insert :
   region:string ->
   ?request_id:string ->
   ?validate_only:bool ->
-  body:Schemas_136.Security_policy.t ->
+  body:Schemas_9b19cb33.Security_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new policy in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/securityPolicies]
@@ -144,8 +144,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_136.Security_policy_list.t,
-    Schemas_136.Security_policy.t )
+  ( Schemas_9b19cb33.Security_policy_list.t,
+    Schemas_9b19cb33.Security_policy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -233,9 +233,9 @@ val patch :
   security_policy:string ->
   ?request_id:string ->
   ?update_mask:string ->
-  body:Schemas_136.Security_policy.t ->
+  body:Schemas_9b19cb33.Security_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified policy with the data included in the request. To clear fields in the policy, leave the fields empty and specify them in the updateMask. This cannot be used to be update the rules in the policy. Please use the per rule methods like addRule, patchRule, and removeRule instead.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/securityPolicies/{securityPolicy}]
@@ -267,9 +267,9 @@ val patch_rule :
   ?priority:int ->
   ?update_mask:string ->
   ?validate_only:bool ->
-  body:Schemas_136.Security_policy_rule.t ->
+  body:Schemas_9b19cb33.Security_policy_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches a rule at the specified priority. To clear fields in the rule, leave the fields empty and specify them in the updateMask.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/securityPolicies/{securityPolicy}/patchRule]
@@ -298,7 +298,7 @@ val remove_rule :
   security_policy:string ->
   ?priority:int ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a rule at the specified priority.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/securityPolicies/{securityPolicy}/removeRule]
@@ -322,9 +322,9 @@ val set_labels :
   region:string ->
   resource:string ->
   ?request_id:string ->
-  body:Schemas_5.Region_set_labels_request.t ->
+  body:Schemas_d9371647.Region_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on a security policy. To learn more about labels, read the Labeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/securityPolicies/{resource}/setLabels]

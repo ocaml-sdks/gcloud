@@ -17,7 +17,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_27.Ssl_policies_aggregated_list.t Gcloud_runtime.op
+  Schemas_ssl_policies.Ssl_policies_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all SslPolicy resources, regional and global, \
    available to the specified project.\n\n\
@@ -109,7 +109,7 @@ val delete :
   ssl_policy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified SSL policy. The SSL policy resource can be deleted only if it is not in use by any TargetHttpsProxy or TargetSslProxy resources.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/sslPolicies/{sslPolicy}]
@@ -134,7 +134,7 @@ val get :
   project:string ->
   ssl_policy:string ->
   unit ->
-  Schemas_176.Ssl_policy.t Gcloud_runtime.op
+  Schemas_838de1b2.Ssl_policy.t Gcloud_runtime.op
 (** Lists all of the ordered rules present in a single specified policy.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/sslPolicies/{sslPolicy}]
@@ -152,7 +152,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/sslPolicies/{resource}/getIamPolicy]
@@ -170,9 +170,9 @@ val get_iam_policy :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_176.Ssl_policy.t ->
+  body:Schemas_838de1b2.Ssl_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Returns the specified SSL policy resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/sslPolicies]
@@ -198,8 +198,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_176.Ssl_policies_list.t,
-    Schemas_176.Ssl_policy.t )
+  ( Schemas_838de1b2.Ssl_policies_list.t,
+    Schemas_838de1b2.Ssl_policy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -285,7 +285,8 @@ val list_available_features :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  Schemas_176.Ssl_policies_list_available_features_response.t Gcloud_runtime.op
+  Schemas_838de1b2.Ssl_policies_list_available_features_response.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Lists all features that can be specified in the SSL policy when using \
    custom profile.\n\n\
@@ -365,9 +366,9 @@ val patch :
   project:string ->
   ssl_policy:string ->
   ?request_id:string ->
-  body:Schemas_176.Ssl_policy.t ->
+  body:Schemas_838de1b2.Ssl_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified SSL policy with the data included in the request.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/sslPolicies/{sslPolicy}]
@@ -391,9 +392,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val set_iam_policy :
   project:string ->
   resource:string ->
-  body:Schemas_106.Global_set_policy_request.t ->
+  body:Schemas_b58fae60.Global_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/sslPolicies/{resource}/setIamPolicy]
@@ -409,9 +410,9 @@ val set_iam_policy :
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/sslPolicies/{resource}/testIamPermissions]

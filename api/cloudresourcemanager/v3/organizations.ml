@@ -8,7 +8,7 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v3/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_18.Organization.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_organizations.Organization.jsont) ()
 
 let get_boundary_config ~name () =
   Gcloud_runtime.make ~meth:`GET
@@ -16,7 +16,7 @@ let get_boundary_config ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v3/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_4.Boundary_config.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_1ac54506.Boundary_config.jsont) ()
 
 let get_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST
@@ -29,8 +29,9 @@ let get_iam_policy ~resource ~body () =
            ":getIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_5.Get_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_5.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_5e4df6d6.Get_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_5e4df6d6.Policy.jsont) ()
 
 let search ?page_size ?page_token ?query () =
   Gcloud_runtime.make ~meth:`GET
@@ -48,11 +49,15 @@ let search ?page_size ?page_token ?query () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              r.Schemas_18.Search_organizations_response.organizations)
+              r
+                .Schemas_organizations.Search_organizations_response
+                 .organizations)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_18.Search_organizations_response.next_page_token)
-            Schemas_18.Search_organizations_response.jsont))
+                r
+                  .Schemas_organizations.Search_organizations_response
+                   .next_page_token)
+            Schemas_organizations.Search_organizations_response.jsont))
     ()
 
 let set_iam_policy ~resource ~body () =
@@ -66,8 +71,9 @@ let set_iam_policy ~resource ~body () =
            ":setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_5.Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_5.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_5e4df6d6.Set_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_5e4df6d6.Policy.jsont) ()
 
 let test_iam_permissions ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST
@@ -81,9 +87,10 @@ let test_iam_permissions ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_5.Test_iam_permissions_request.jsont, body))
+         (Schemas_5e4df6d6.Test_iam_permissions_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_5.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_5e4df6d6.Test_iam_permissions_response.jsont)
+    ()
 
 let update_boundary_config ~name ?update_mask ~body () =
   Gcloud_runtime.make ~meth:`PATCH
@@ -94,7 +101,8 @@ let update_boundary_config ~name ?update_mask ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_4.Boundary_config.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_1ac54506.Boundary_config.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

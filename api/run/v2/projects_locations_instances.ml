@@ -18,13 +18,15 @@ let create ~parent ?instance_id ?validate_only ~body () =
            Gcloud_runtime.Query.opt "validateOnly" Stdlib.string_of_bool
              validate_only;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_6.Instance.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_locations_instances.Instance.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
-            Schemas_6.Instance.jsont))
+            Schemas_projects_locations_instances.Instance.jsont))
     ()
 
 let delete ~name ?etag ?validate_only () =
@@ -44,7 +46,7 @@ let delete ~name ?etag ?validate_only () =
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
-            Schemas_6.Instance.jsont))
+            Schemas_projects_locations_instances.Instance.jsont))
     ()
 
 let get ~name () =
@@ -52,7 +54,9 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_6.Instance.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_projects_locations_instances.Instance.jsont)
+    ()
 
 let get_iam_policy ~resource ?options_requested_policy_version () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
@@ -69,7 +73,7 @@ let get_iam_policy ~resource ?options_requested_policy_version () =
            Gcloud_runtime.Query.opt "options.requestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_9.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_409d9a5d.Policy.jsont) ()
 
 let list ~parent ?page_size ?page_token ?show_deleted () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
@@ -92,11 +96,16 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_6.List_instances_response.instances)
+            ~items:(fun r ->
+              r
+                .Schemas_projects_locations_instances.List_instances_response
+                 .instances)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_6.List_instances_response.next_page_token)
-            Schemas_6.List_instances_response.jsont))
+                r
+                  .Schemas_projects_locations_instances.List_instances_response
+                   .next_page_token)
+            Schemas_projects_locations_instances.List_instances_response.jsont))
     ()
 
 let patch ~name ?allow_missing ?update_mask ?validate_only ~body () =
@@ -113,13 +122,15 @@ let patch ~name ?allow_missing ?update_mask ?validate_only ~body () =
            Gcloud_runtime.Query.opt "validateOnly" Stdlib.string_of_bool
              validate_only;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_6.Instance.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_locations_instances.Instance.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
-            Schemas_6.Instance.jsont))
+            Schemas_projects_locations_instances.Instance.jsont))
     ()
 
 let set_iam_policy ~resource ~body () =
@@ -132,8 +143,9 @@ let set_iam_policy ~resource ~body () =
            ":setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_9.Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_9.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_409d9a5d.Set_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_409d9a5d.Policy.jsont) ()
 
 let start ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://run.googleapis.com/"
@@ -141,13 +153,15 @@ let start ~name ~body () =
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":start" ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_6.Start_instance_request.jsont, body))
+      (Gcloud_runtime.Json_body
+         ( Schemas_projects_locations_instances.Start_instance_request.jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
-            Schemas_6.Instance.jsont))
+            Schemas_projects_locations_instances.Instance.jsont))
     ()
 
 let stop ~name ~body () =
@@ -156,13 +170,14 @@ let stop ~name ~body () =
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":stop" ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_6.Stop_instance_request.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_locations_instances.Stop_instance_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
-            Schemas_6.Instance.jsont))
+            Schemas_projects_locations_instances.Instance.jsont))
     ()
 
 let test_iam_permissions ~resource ~body () =
@@ -176,6 +191,7 @@ let test_iam_permissions ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_9.Test_iam_permissions_request.jsont, body))
+         (Schemas_409d9a5d.Test_iam_permissions_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_9.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_409d9a5d.Test_iam_permissions_response.jsont)
+    ()

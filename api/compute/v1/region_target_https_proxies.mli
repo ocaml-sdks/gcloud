@@ -14,7 +14,7 @@ val delete :
   target_https_proxy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified TargetHttpsProxy resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/targetHttpsProxies/{targetHttpsProxy}]
@@ -42,7 +42,7 @@ val get :
   region:string ->
   target_https_proxy:string ->
   unit ->
-  Schemas_180.Target_https_proxy.t Gcloud_runtime.op
+  Schemas_1a0cbf85.Target_https_proxy.t Gcloud_runtime.op
 (** Returns the specified TargetHttpsProxy resource in the specified region.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/targetHttpsProxies/{targetHttpsProxy}]
@@ -61,9 +61,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_180.Target_https_proxy.t ->
+  body:Schemas_1a0cbf85.Target_https_proxy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a TargetHttpsProxy resource in the specified project and region using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetHttpsProxies]
@@ -92,8 +92,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_180.Target_https_proxy_list.t,
-    Schemas_180.Target_https_proxy.t )
+  ( Schemas_1a0cbf85.Target_https_proxy_list.t,
+    Schemas_1a0cbf85.Target_https_proxy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -180,9 +180,9 @@ val patch :
   region:string ->
   target_https_proxy:string ->
   ?request_id:string ->
-  body:Schemas_180.Target_https_proxy.t ->
+  body:Schemas_1a0cbf85.Target_https_proxy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified regional TargetHttpsProxy resource with the data included in the request. This method supports PATCH semantics and usesJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/targetHttpsProxies/{targetHttpsProxy}]
@@ -210,9 +210,12 @@ val set_ssl_certificates :
   region:string ->
   target_https_proxy:string ->
   ?request_id:string ->
-  body:Schemas_179.Region_target_https_proxies_set_ssl_certificates_request.t ->
+  body:
+    Schemas_region_target_https_proxies
+    .Region_target_https_proxies_set_ssl_certificates_request
+    .t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Replaces SslCertificates for TargetHttpsProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetHttpsProxies/{targetHttpsProxy}/setSslCertificates]
@@ -240,9 +243,9 @@ val set_url_map :
   region:string ->
   target_https_proxy:string ->
   ?request_id:string ->
-  body:Schemas_178.Url_map_reference.t ->
+  body:Schemas_cbb1b508.Url_map_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes the URL map for TargetHttpsProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetHttpsProxies/{targetHttpsProxy}/setUrlMap]

@@ -123,7 +123,7 @@ let get ~project_id ~dataset_id ?access_policy_version ?dataset_view () =
            Gcloud_runtime.Query.opt "datasetView" Dataset_view.to_string
              dataset_view;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_1.Dataset.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_datasets.Dataset.jsont) ()
 
 let insert ~project_id ?access_policy_version ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://bigquery.googleapis.com/"
@@ -140,8 +140,8 @@ let insert ~project_id ?access_policy_version ~body () =
            Gcloud_runtime.Query.opt "accessPolicyVersion" Stdlib.string_of_int
              access_policy_version;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_1.Dataset.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_1.Dataset.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_datasets.Dataset.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_datasets.Dataset.jsont) ()
 
 let list ~project_id ?all ?filter ?max_results ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://bigquery.googleapis.com/"
@@ -166,11 +166,11 @@ let list ~project_id ?all ?filter ?max_results ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_1.Dataset_list.datasets with
+              match r.Schemas_datasets.Dataset_list.datasets with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_1.Dataset_list.next_page_token)
-            Schemas_1.Dataset_list.jsont))
+            ~next:(fun r -> r.Schemas_datasets.Dataset_list.next_page_token)
+            Schemas_datasets.Dataset_list.jsont))
     ()
 
 let patch ~project_id ~dataset_id ?access_policy_version ?update_mode ~body () =
@@ -191,8 +191,8 @@ let patch ~project_id ~dataset_id ?access_policy_version ?update_mode ~body () =
            Gcloud_runtime.Query.opt "updateMode" Update_mode.to_string
              update_mode;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_1.Dataset.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_1.Dataset.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_datasets.Dataset.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_datasets.Dataset.jsont) ()
 
 let undelete ~project_id ~dataset_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://bigquery.googleapis.com/"
@@ -206,8 +206,9 @@ let undelete ~project_id ~dataset_id ~body () =
            ":undelete";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_1.Undelete_dataset_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_1.Dataset.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_datasets.Undelete_dataset_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_datasets.Dataset.jsont) ()
 
 let update ~project_id ~dataset_id ?access_policy_version ?update_mode ~body ()
     =
@@ -228,5 +229,5 @@ let update ~project_id ~dataset_id ?access_policy_version ?update_mode ~body ()
            Gcloud_runtime.Query.opt "updateMode" Update_update_mode.to_string
              update_mode;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_1.Dataset.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_1.Dataset.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_datasets.Dataset.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_datasets.Dataset.jsont) ()

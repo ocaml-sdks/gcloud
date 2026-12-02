@@ -55,8 +55,14 @@ let create ~name ~body () =
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); "/keys" ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_21.Create_service_account_key_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_21.Service_account_key.jsont) ()
+         ( Schemas_projects_service_accounts_keys
+           .Create_service_account_key_request
+           .jsont,
+           body ))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts_keys.Service_account_key.jsont)
+    ()
 
 let delete ~name () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://iam.googleapis.com/"
@@ -74,7 +80,10 @@ let disable ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_21.Disable_service_account_key_request.jsont, body))
+         ( Schemas_projects_service_accounts_keys
+           .Disable_service_account_key_request
+           .jsont,
+           body ))
     ~response:Gcloud_runtime.Empty ()
 
 let enable ~name ~body () =
@@ -86,7 +95,10 @@ let enable ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_21.Enable_service_account_key_request.jsont, body))
+         ( Schemas_projects_service_accounts_keys
+           .Enable_service_account_key_request
+           .jsont,
+           body ))
     ~response:Gcloud_runtime.Empty ()
 
 let get ~name ?public_key_type () =
@@ -100,7 +112,10 @@ let get ~name ?public_key_type () =
            Gcloud_runtime.Query.opt "publicKeyType" Public_key_type.to_string
              public_key_type;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_21.Service_account_key.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts_keys.Service_account_key.jsont)
+    ()
 
 let list ~name ?key_types () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://iam.googleapis.com/"
@@ -114,7 +129,10 @@ let list ~name ?key_types () =
              key_types;
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_21.List_service_account_keys_response.jsont)
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts_keys
+         .List_service_account_keys_response
+         .jsont)
     ()
 
 let upload ~name ~body () =
@@ -128,5 +146,11 @@ let upload ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_21.Upload_service_account_key_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_21.Service_account_key.jsont) ()
+         ( Schemas_projects_service_accounts_keys
+           .Upload_service_account_key_request
+           .jsont,
+           body ))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts_keys.Service_account_key.jsont)
+    ()

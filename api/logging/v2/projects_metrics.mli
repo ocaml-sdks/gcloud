@@ -10,9 +10,9 @@
 
 val create :
   parent:string ->
-  body:Schemas_17.Log_metric.t ->
+  body:Schemas_projects_metrics.Log_metric.t ->
   unit ->
-  Schemas_17.Log_metric.t Gcloud_runtime.op
+  Schemas_projects_metrics.Log_metric.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a logs-based metric.\n\n\
    {b Request:} [POST /v2/{parent}/metrics]\n\n\
@@ -39,7 +39,9 @@ val delete : metric_name:string -> unit -> unit Gcloud_runtime.op
    [^projects/[^/]+/metrics/[^/]+$]."]
 
 val get :
-  metric_name:string -> unit -> Schemas_17.Log_metric.t Gcloud_runtime.op
+  metric_name:string ->
+  unit ->
+  Schemas_projects_metrics.Log_metric.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets a logs-based metric.\n\n\
    {b Request:} [GET /v2/{metricName}]\n\n\
@@ -58,8 +60,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_17.List_log_metrics_response.t,
-    Schemas_17.Log_metric.t )
+  ( Schemas_projects_metrics.List_log_metrics_response.t,
+    Schemas_projects_metrics.Log_metric.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -86,9 +88,9 @@ val list :
 
 val update :
   metric_name:string ->
-  body:Schemas_17.Log_metric.t ->
+  body:Schemas_projects_metrics.Log_metric.t ->
   unit ->
-  Schemas_17.Log_metric.t Gcloud_runtime.op
+  Schemas_projects_metrics.Log_metric.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates or updates a logs-based metric.\n\n\
    {b Request:} [PUT /v2/{metricName}]\n\n\

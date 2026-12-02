@@ -12,7 +12,7 @@ val get_rest :
   api:string ->
   version:string ->
   unit ->
-  Schemas_1.Rest_description.t Gcloud_runtime.op
+  Schemas_apis.Rest_description.t Gcloud_runtime.op
 (** Retrieve the description of a particular version of an api.
 
 {b Request:} [GET /discovery/v1/apis/{api}/{version}/rest]
@@ -27,7 +27,7 @@ val list :
   ?name:string ->
   ?preferred:bool ->
   unit ->
-  Schemas_1.Directory_list.t Gcloud_runtime.op
+  Schemas_apis.Directory_list.t Gcloud_runtime.op
 (** Retrieve the list of APIs supported at this endpoint.
 
 {b Request:} [GET /discovery/v1/apis]

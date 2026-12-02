@@ -13,7 +13,7 @@ val delete :
   ?etag:string ->
   ?validate_only:bool ->
   unit ->
-  Schemas_21.Revision.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_8c294ede.Revision.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a Revision.
 
 {b Request:} [DELETE /v2/{name}]
@@ -30,7 +30,7 @@ val delete :
 
 @param validate_only Indicates that the request should be validated without actually deleting any resources. *)
 
-val get : name:string -> unit -> Schemas_21.Revision.t Gcloud_runtime.op
+val get : name:string -> unit -> Schemas_8c294ede.Revision.t Gcloud_runtime.op
 (** Gets information about a Revision.
 
 {b Request:} [GET /v2/{name}]
@@ -47,8 +47,8 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  ( Schemas_21.List_revisions_response.t,
-    Schemas_21.Revision.t )
+  ( Schemas_8c294ede.List_revisions_response.t,
+    Schemas_8c294ede.Revision.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

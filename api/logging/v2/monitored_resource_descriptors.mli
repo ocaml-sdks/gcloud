@@ -12,8 +12,10 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_13.List_monitored_resource_descriptors_response.t,
-    Schemas_13.Monitored_resource_descriptor.t )
+  ( Schemas_monitored_resource_descriptors
+    .List_monitored_resource_descriptors_response
+    .t,
+    Schemas_monitored_resource_descriptors.Monitored_resource_descriptor.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists the descriptors for monitored resource types used by Logging.

@@ -10,7 +10,8 @@ let cancel ~name ~body () =
            "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":cancel";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_19.Cancel_operation_request.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_0a4cd5e3.Cancel_operation_request.jsont, body))
     ~response:Gcloud_runtime.Empty ()
 
 let get ~name () =
@@ -49,9 +50,10 @@ let list ~name ?filter ?page_size ?page_token ?return_partial_success () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_19.List_operations_response.operations)
+            ~items:(fun r ->
+              r.Schemas_0a4cd5e3.List_operations_response.operations)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_19.List_operations_response.next_page_token)
-            Schemas_19.List_operations_response.jsont))
+                r.Schemas_0a4cd5e3.List_operations_response.next_page_token)
+            Schemas_0a4cd5e3.List_operations_response.jsont))
     ()

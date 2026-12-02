@@ -17,7 +17,10 @@ let create ~parent ?workforce_pool_provider_key_id ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_24.Workforce_pool_provider_key.jsont, body))
+         ( Schemas_locations_workforce_pools_providers_keys
+           .Workforce_pool_provider_key
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -44,7 +47,11 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_24.Workforce_pool_provider_key.jsont)
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_locations_workforce_pools_providers_keys
+         .Workforce_pool_provider_key
+         .jsont)
     ()
 
 let list ~parent ?page_size ?page_token ?show_deleted () =
@@ -69,16 +76,20 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
             ~items:(fun r ->
               match
                 r
-                  .Schemas_24.List_workforce_pool_provider_keys_response
+                  .Schemas_locations_workforce_pools_providers_keys
+                   .List_workforce_pool_provider_keys_response
                    .workforce_pool_provider_keys
               with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
               r
-                .Schemas_24.List_workforce_pool_provider_keys_response
+                .Schemas_locations_workforce_pools_providers_keys
+                 .List_workforce_pool_provider_keys_response
                  .next_page_token)
-            Schemas_24.List_workforce_pool_provider_keys_response.jsont))
+            Schemas_locations_workforce_pools_providers_keys
+            .List_workforce_pool_provider_keys_response
+            .jsont))
     ()
 
 let undelete ~name ~body () =
@@ -92,7 +103,10 @@ let undelete ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_24.Undelete_workforce_pool_provider_key_request.jsont, body))
+         ( Schemas_locations_workforce_pools_providers_keys
+           .Undelete_workforce_pool_provider_key_request
+           .jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

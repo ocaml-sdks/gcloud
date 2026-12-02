@@ -11,7 +11,8 @@ let access ~name () =
            "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":access";
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_4.Access_secret_version_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_eff0fbad.Access_secret_version_response.jsont)
+    ()
 
 let destroy ~name ~body () =
   Gcloud_runtime.make ~meth:`POST
@@ -23,8 +24,8 @@ let destroy ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_4.Destroy_secret_version_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Secret_version.jsont) ()
+         (Schemas_eff0fbad.Destroy_secret_version_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_f04a4414.Secret_version.jsont) ()
 
 let disable ~name ~body () =
   Gcloud_runtime.make ~meth:`POST
@@ -36,8 +37,8 @@ let disable ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_4.Disable_secret_version_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Secret_version.jsont) ()
+         (Schemas_eff0fbad.Disable_secret_version_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_f04a4414.Secret_version.jsont) ()
 
 let enable ~name ~body () =
   Gcloud_runtime.make ~meth:`POST
@@ -49,8 +50,8 @@ let enable ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_4.Enable_secret_version_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Secret_version.jsont) ()
+         (Schemas_eff0fbad.Enable_secret_version_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_f04a4414.Secret_version.jsont) ()
 
 let get ~name () =
   Gcloud_runtime.make ~meth:`GET
@@ -58,7 +59,7 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_2.Secret_version.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_f04a4414.Secret_version.jsont) ()
 
 let list ~parent ?filter ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET
@@ -81,9 +82,10 @@ let list ~parent ?filter ?page_size ?page_token () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_4.List_secret_versions_response.versions)
+            ~items:(fun r ->
+              r.Schemas_eff0fbad.List_secret_versions_response.versions)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_4.List_secret_versions_response.next_page_token)
-            Schemas_4.List_secret_versions_response.jsont))
+                r.Schemas_eff0fbad.List_secret_versions_response.next_page_token)
+            Schemas_eff0fbad.List_secret_versions_response.jsont))
     ()

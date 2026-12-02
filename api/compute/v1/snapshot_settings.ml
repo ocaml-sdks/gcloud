@@ -11,8 +11,8 @@ let get ~project () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id project);
            "/global/snapshotSettings";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_170.Snapshot_settings_schema.jsont)
-    ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_3ab3fd8a.Snapshot_settings_schema.jsont) ()
 
 let patch ~project ?request_id ?update_mask ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://compute.googleapis.com/"
@@ -31,12 +31,12 @@ let patch ~project ?request_id ?update_mask ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_170.Snapshot_settings_schema.jsont, body))
+         (Schemas_3ab3fd8a.Snapshot_settings_schema.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

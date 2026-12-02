@@ -323,7 +323,7 @@ end
 
 val bulk_restore :
   bucket:string ->
-  body:Schemas_15.Bulk_restore_objects_request.t ->
+  body:Schemas_objects.Bulk_restore_objects_request.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Initiates a long-running bulk restore operation on the specified bucket.
@@ -347,9 +347,9 @@ val compose :
   ?if_metageneration_match:int64 ->
   ?kms_key_name:string ->
   ?user_project:string ->
-  body:Schemas_15.Compose_request.t ->
+  body:Schemas_objects.Compose_request.t ->
   unit ->
-  Schemas_15.Object.t Gcloud_runtime.op
+  Schemas_objects.Object.t Gcloud_runtime.op
 (** Concatenates a list of existing objects into a new object in the same bucket.
 
 {b Request:} [POST /storage/v1/b/{destinationBucket}/o/{destinationObject}/compose]
@@ -396,9 +396,9 @@ val copy :
   ?projection:Projection.t ->
   ?source_generation:int64 ->
   ?user_project:string ->
-  body:Schemas_15.Object.t ->
+  body:Schemas_objects.Object.t ->
   unit ->
-  Schemas_15.Object.t Gcloud_runtime.op
+  Schemas_objects.Object.t Gcloud_runtime.op
 (** Copies a source object to a destination object. Optionally overrides metadata.
 
 {b Request:} [POST /storage/v1/b/{sourceBucket}/o/{sourceObject}/copyTo/b/{destinationBucket}/o/{destinationObject}]
@@ -489,7 +489,7 @@ val get :
   ?soft_deleted:bool ->
   ?user_project:string ->
   unit ->
-  Schemas_15.Object.t Gcloud_runtime.op
+  Schemas_objects.Object.t Gcloud_runtime.op
 (** Retrieves an object or its metadata.
 
 {b Request:} [GET /storage/v1/b/{bucket}/o/{object}]
@@ -526,7 +526,7 @@ val get_iam_policy :
   ?generation:int64 ->
   ?user_project:string ->
   unit ->
-  Schemas_10.Policy.t Gcloud_runtime.op
+  Schemas_d0b1f3f5.Policy.t Gcloud_runtime.op
 (** Returns an IAM policy for the specified object.
 
 {b Request:} [GET /storage/v1/b/{bucket}/o/{object}/iam]
@@ -555,9 +555,9 @@ val insert :
   ?predefined_acl:Predefined_acl.t ->
   ?projection:Insert_projection.t ->
   ?user_project:string ->
-  body:Schemas_15.Object.t ->
+  body:Schemas_objects.Object.t ->
   unit ->
-  Schemas_15.Object.t Gcloud_runtime.op
+  Schemas_objects.Object.t Gcloud_runtime.op
 (** Stores a new object and metadata.
 
 {b Request:} [POST /storage/v1/b/{bucket}/o]
@@ -605,7 +605,9 @@ val list :
   ?user_project:string ->
   ?versions:bool ->
   unit ->
-  (Schemas_15.Objects_schema.t, Schemas_15.Object.t) Gcloud_runtime.Page.t
+  ( Schemas_objects.Objects_schema.t,
+    Schemas_objects.Object.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Retrieves a list of objects matching the criteria.
 
@@ -662,7 +664,7 @@ val move :
   ?projection:Move_projection.t ->
   ?user_project:string ->
   unit ->
-  Schemas_15.Object.t Gcloud_runtime.op
+  Schemas_objects.Object.t Gcloud_runtime.op
 (** Moves the source object to the destination object in the same bucket.
 
 {b Request:} [POST /storage/v1/b/{bucket}/o/{sourceObject}/moveTo/o/{destinationObject}]
@@ -709,9 +711,9 @@ val patch :
   ?predefined_acl:Patch_predefined_acl.t ->
   ?projection:Patch_projection.t ->
   ?user_project:string ->
-  body:Schemas_15.Object.t ->
+  body:Schemas_objects.Object.t ->
   unit ->
-  Schemas_15.Object.t Gcloud_runtime.op
+  Schemas_objects.Object.t Gcloud_runtime.op
 (** Patches an object's metadata.
 
 {b Request:} [PATCH /storage/v1/b/{bucket}/o/{object}]
@@ -755,7 +757,7 @@ val restore :
   ?restore_token:string ->
   ?user_project:string ->
   unit ->
-  Schemas_15.Object.t Gcloud_runtime.op
+  Schemas_objects.Object.t Gcloud_runtime.op
 (** Restores a soft-deleted object.
 
 {b Request:} [POST /storage/v1/b/{bucket}/o/{object}/restore]
@@ -807,9 +809,9 @@ val rewrite :
   ?rewrite_token:string ->
   ?source_generation:int64 ->
   ?user_project:string ->
-  body:Schemas_15.Object.t ->
+  body:Schemas_objects.Object.t ->
   unit ->
-  Schemas_15.Rewrite_response.t Gcloud_runtime.op
+  Schemas_objects.Rewrite_response.t Gcloud_runtime.op
 (** Rewrites a source object to a destination object. Optionally overrides metadata.
 
 {b Request:} [POST /storage/v1/b/{sourceBucket}/o/{sourceObject}/rewriteTo/b/{destinationBucket}/o/{destinationObject}]
@@ -867,9 +869,9 @@ val set_iam_policy :
   object_:string ->
   ?generation:int64 ->
   ?user_project:string ->
-  body:Schemas_10.Policy.t ->
+  body:Schemas_d0b1f3f5.Policy.t ->
   unit ->
-  Schemas_10.Policy.t Gcloud_runtime.op
+  Schemas_d0b1f3f5.Policy.t Gcloud_runtime.op
 (** Updates an IAM policy for the specified object.
 
 {b Request:} [PUT /storage/v1/b/{bucket}/o/{object}/iam]
@@ -893,7 +895,7 @@ val test_iam_permissions :
   ?generation:int64 ->
   ?user_project:string ->
   unit ->
-  Schemas_10.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_d0b1f3f5.Test_iam_permissions_response.t Gcloud_runtime.op
 (** Tests a set of permissions on the given object to see which, if any, are held by the caller.
 
 {b Request:} [GET /storage/v1/b/{bucket}/o/{object}/iam/testPermissions]
@@ -924,9 +926,9 @@ val update :
   ?predefined_acl:Update_predefined_acl.t ->
   ?projection:Update_projection.t ->
   ?user_project:string ->
-  body:Schemas_15.Object.t ->
+  body:Schemas_objects.Object.t ->
   unit ->
-  Schemas_15.Object.t Gcloud_runtime.op
+  Schemas_objects.Object.t Gcloud_runtime.op
 (** Updates an object's metadata.
 
 {b Request:} [PUT /storage/v1/b/{bucket}/o/{object}]
@@ -964,7 +966,7 @@ val view_full_context :
   ?generation:int64 ->
   ?user_project:string ->
   unit ->
-  Schemas_15.Object_full_context.t Gcloud_runtime.op
+  Schemas_objects.Object_full_context.t Gcloud_runtime.op
 (** Retrieves a specific object context with its extended data for a given object.
 
 {b Request:} [GET /storage/v1/b/{bucket}/o/{object}/viewFullContext]
@@ -1043,9 +1045,9 @@ val insert_media :
   ?predefined_acl:Predefined_acl.t ->
   ?projection:Insert_projection.t ->
   ?user_project:string ->
-  ?body:Schemas_15.Object.t ->
+  ?body:Schemas_objects.Object.t ->
   unit ->
-  Schemas_15.Object.t Gcloud_media.upload
+  Schemas_objects.Object.t Gcloud_media.upload
 (** Upload variant of {!val-insert}: the data, and the metadata if [body] is given. Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
 
 {b Media upload:} simple and multipart ([POST /upload/storage/v1/b/{bucket}/o]); resumable ([POST /resumable/upload/storage/v1/b/{bucket}/o]).

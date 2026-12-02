@@ -26,7 +26,9 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
              Stdlib.Int64.to_string service_project_number;
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_29.Storage_pool_aggregated_list.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_storage_pools.Storage_pool_aggregated_list.jsont)
+    ()
 
 let delete ~project ~zone ~storage_pool ?request_id () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://compute.googleapis.com/"
@@ -49,7 +51,7 @@ let delete ~project ~zone ~storage_pool ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~zone ~storage_pool () =
@@ -64,7 +66,7 @@ let get ~project ~zone ~storage_pool () =
            "/storagePools/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id storage_pool);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_29.Storage_pool.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_storage_pools.Storage_pool.jsont) ()
 
 let get_iam_policy ~project ~zone ~resource ?options_requested_policy_version ()
     =
@@ -86,7 +88,7 @@ let get_iam_policy ~project ~zone ~resource ?options_requested_policy_version ()
            Gcloud_runtime.Query.opt "optionsRequestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let insert ~project ~zone ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -102,14 +104,15 @@ let insert ~project ~zone ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_29.Storage_pool.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_storage_pools.Storage_pool.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
@@ -137,11 +140,12 @@ let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_29.Storage_pool_list.items with
+              match r.Schemas_storage_pools.Storage_pool_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_29.Storage_pool_list.next_page_token)
-            Schemas_29.Storage_pool_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_storage_pools.Storage_pool_list.next_page_token)
+            Schemas_storage_pools.Storage_pool_list.jsont))
     ()
 
 let list_disks ~project ~zone ~storage_pool ?filter ?max_results ?order_by
@@ -172,12 +176,12 @@ let list_disks ~project ~zone ~storage_pool ?filter ?max_results ?order_by
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_29.Storage_pool_list_disks.items with
+              match r.Schemas_storage_pools.Storage_pool_list_disks.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_29.Storage_pool_list_disks.next_page_token)
-            Schemas_29.Storage_pool_list_disks.jsont))
+              r.Schemas_storage_pools.Storage_pool_list_disks.next_page_token)
+            Schemas_storage_pools.Storage_pool_list_disks.jsont))
     ()
 
 let set_iam_policy ~project ~zone ~resource ~body () =
@@ -194,8 +198,9 @@ let set_iam_policy ~project ~zone ~resource ~body () =
            "/setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_163.Zone_set_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_2206b2a1.Zone_set_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let test_iam_permissions ~project ~zone ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -211,8 +216,10 @@ let test_iam_permissions ~project ~zone ~resource ~body () =
            "/testIamPermissions";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_8.Test_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Test_permissions_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()
 
 let update ~project ~zone ~storage_pool ?request_id ?update_mask ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://compute.googleapis.com/"
@@ -232,12 +239,13 @@ let update ~project ~zone ~storage_pool ?request_id ?update_mask ~body () =
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
            Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_29.Storage_pool.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_storage_pools.Storage_pool.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

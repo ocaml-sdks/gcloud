@@ -8,7 +8,8 @@
 
     Each function describes a request; run it with a transport. *)
 
-val get : name:string -> unit -> Schemas_1.Location.t Gcloud_runtime.op
+val get :
+  name:string -> unit -> Schemas_projects_locations.Location.t Gcloud_runtime.op
 (** Gets information about a location.
 
 {b Request:} [GET /v1/{name}]
@@ -26,8 +27,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_1.List_locations_response.t,
-    Schemas_1.Location.t )
+  ( Schemas_projects_locations.List_locations_response.t,
+    Schemas_projects_locations.Location.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

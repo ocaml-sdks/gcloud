@@ -33,7 +33,7 @@ val get :
   dataset_id:string ->
   model_id:string ->
   unit ->
-  Schemas_15.Model.t Gcloud_runtime.op
+  Schemas_models.Model.t Gcloud_runtime.op
 (** Gets the specified model resource by model ID. # IAM Permissions Requires the [bigquery.models.getMetadata] permission on the model.
 
 {b Request:} [GET /bigquery/v2/projects/{projectId}/datasets/{datasetId}/models/{modelId}]
@@ -54,7 +54,9 @@ val list :
   ?max_results:int ->
   ?page_token:string ->
   unit ->
-  (Schemas_15.List_models_response.t, Schemas_15.Model.t) Gcloud_runtime.Page.t
+  ( Schemas_models.List_models_response.t,
+    Schemas_models.Model.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all models in the specified dataset. Requires the READER dataset role. After retrieving the list of models, you can get information about a particular model by calling the models.get method. # IAM Permissions Requires the [bigquery.models.list] permission on the dataset.
 
@@ -78,9 +80,9 @@ val patch :
   project_id:string ->
   dataset_id:string ->
   model_id:string ->
-  body:Schemas_15.Model.t ->
+  body:Schemas_models.Model.t ->
   unit ->
-  Schemas_15.Model.t Gcloud_runtime.op
+  Schemas_models.Model.t Gcloud_runtime.op
 (** Patch specific fields in the specified model. # IAM Permissions Requires the [bigquery.models.updateMetadata] permission on the model.
 
 {b Request:} [PATCH /bigquery/v2/projects/{projectId}/datasets/{datasetId}/models/{modelId}]

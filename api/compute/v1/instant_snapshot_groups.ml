@@ -23,7 +23,7 @@ let delete ~project ~zone ~instant_snapshot_group ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~zone ~instant_snapshot_group () =
@@ -38,7 +38,8 @@ let get ~project ~zone ~instant_snapshot_group () =
            "/instantSnapshotGroups/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id instant_snapshot_group);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_96.Instant_snapshot_group.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_d4c6b772.Instant_snapshot_group.jsont) ()
 
 let get_iam_policy ~project ~zone ~resource ?options_requested_policy_version ()
     =
@@ -60,7 +61,7 @@ let get_iam_policy ~project ~zone ~resource ?options_requested_policy_version ()
            Gcloud_runtime.Query.opt "optionsRequestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let insert ~project ~zone ?request_id ?source_consistency_group ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -81,14 +82,15 @@ let insert ~project ~zone ?request_id ?source_consistency_group ~body () =
              source_consistency_group;
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_96.Instant_snapshot_group.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_d4c6b772.Instant_snapshot_group.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
@@ -116,12 +118,12 @@ let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_96.List_instant_snapshot_groups.items with
+              match r.Schemas_d4c6b772.List_instant_snapshot_groups.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_96.List_instant_snapshot_groups.next_page_token)
-            Schemas_96.List_instant_snapshot_groups.jsont))
+              r.Schemas_d4c6b772.List_instant_snapshot_groups.next_page_token)
+            Schemas_d4c6b772.List_instant_snapshot_groups.jsont))
     ()
 
 let set_iam_policy ~project ~zone ~resource ~body () =
@@ -138,8 +140,9 @@ let set_iam_policy ~project ~zone ~resource ~body () =
            "/setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_163.Zone_set_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_2206b2a1.Zone_set_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let test_iam_permissions ~project ~zone ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -155,5 +158,7 @@ let test_iam_permissions ~project ~zone ~resource ~body () =
            "/testIamPermissions";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_8.Test_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Test_permissions_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()

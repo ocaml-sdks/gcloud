@@ -13,9 +13,9 @@ val add_instances :
   zone:string ->
   instance_group:string ->
   ?request_id:string ->
-  body:Schemas_85.Instance_groups_add_instances_request.t ->
+  body:Schemas_instance_groups.Instance_groups_add_instances_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Adds a list of instances to the specified instance group.  All of the instances in the instance group must be in the same network/subnetwork. Read Adding instances for more information.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instanceGroups/{instanceGroup}/addInstances]
@@ -47,7 +47,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_85.Instance_group_aggregated_list.t Gcloud_runtime.op
+  Schemas_instance_groups.Instance_group_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of instance groups and sorts them by zone.\n\n\
    To prevent failure, Google recommends that you set the \
@@ -139,7 +139,7 @@ val delete :
   instance_group:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified instance group. The instances in the group are not deleted. Note that instance group must not belong to a backend service. Read Deleting an instance group for more information.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/zones/{zone}/instanceGroups/{instanceGroup}]
@@ -167,7 +167,7 @@ val get :
   zone:string ->
   instance_group:string ->
   unit ->
-  Schemas_87.Instance_group.t Gcloud_runtime.op
+  Schemas_7c81b0ed.Instance_group.t Gcloud_runtime.op
 (** Returns the specified zonal instance group. Get a list of available zonal instance groups by making a list() request.
 
 For managed instance groups, use theinstanceGroupManagers or regionInstanceGroupManagers methods instead.
@@ -188,9 +188,9 @@ val insert :
   project:string ->
   zone:string ->
   ?request_id:string ->
-  body:Schemas_87.Instance_group.t ->
+  body:Schemas_7c81b0ed.Instance_group.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates an instance group in the specified project using the parameters that are included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instanceGroups]
@@ -219,8 +219,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_85.Instance_group_list.t,
-    Schemas_87.Instance_group.t )
+  ( Schemas_instance_groups.Instance_group_list.t,
+    Schemas_7c81b0ed.Instance_group.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -311,10 +311,10 @@ val list_instances :
   ?max_results:int ->
   ?order_by:string ->
   ?page_token:string ->
-  body:Schemas_85.Instance_groups_list_instances_request.t ->
+  body:Schemas_instance_groups.Instance_groups_list_instances_request.t ->
   unit ->
-  ( Schemas_85.Instance_groups_list_instances.t,
-    Schemas_87.Instance_with_named_ports.t )
+  ( Schemas_instance_groups.Instance_groups_list_instances.t,
+    Schemas_7c81b0ed.Instance_with_named_ports.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -403,9 +403,9 @@ val remove_instances :
   zone:string ->
   instance_group:string ->
   ?request_id:string ->
-  body:Schemas_85.Instance_groups_remove_instances_request.t ->
+  body:Schemas_instance_groups.Instance_groups_remove_instances_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Removes one or more instances from the specified instance group, but does not delete those instances.
 
 If the group is part of a backend service that has enabled connection draining, it can take up to 60 seconds after the connection draining duration before the VM instance is removed or deleted.
@@ -435,9 +435,9 @@ val set_named_ports :
   zone:string ->
   instance_group:string ->
   ?request_id:string ->
-  body:Schemas_85.Instance_groups_set_named_ports_request.t ->
+  body:Schemas_instance_groups.Instance_groups_set_named_ports_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the named ports for the specified instance group.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instanceGroups/{instanceGroup}/setNamedPorts]
@@ -464,9 +464,9 @@ val test_iam_permissions :
   project:string ->
   zone:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instanceGroups/{resource}/testIamPermissions]

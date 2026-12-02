@@ -38,7 +38,9 @@ let get ~project ~zone ~reservation ~reservation_block ?view () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "view" View.to_string view ])
     ~response:
-      (Gcloud_runtime.Json Schemas_187.Reservation_blocks_get_response.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_reservation_blocks.Reservation_blocks_get_response.jsont)
+    ()
 
 let get_iam_policy ~project ~zone ~parent_resource ~resource
     ?options_requested_policy_version () =
@@ -62,7 +64,7 @@ let get_iam_policy ~project ~zone ~parent_resource ~resource
            Gcloud_runtime.Query.opt "optionsRequestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let list ~project ~zone ~reservation ?filter ?max_results ?order_by ?page_token
     () =
@@ -92,12 +94,18 @@ let list ~project ~zone ~reservation ?filter ?max_results ?order_by ?page_token
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_187.Reservation_blocks_list_response.items with
+              match
+                r
+                  .Schemas_reservation_blocks.Reservation_blocks_list_response
+                   .items
+              with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_187.Reservation_blocks_list_response.next_page_token)
-            Schemas_187.Reservation_blocks_list_response.jsont))
+              r
+                .Schemas_reservation_blocks.Reservation_blocks_list_response
+                 .next_page_token)
+            Schemas_reservation_blocks.Reservation_blocks_list_response.jsont))
     ()
 
 let perform_maintenance ~project ~zone ~reservation ~reservation_block
@@ -121,7 +129,9 @@ let perform_maintenance ~project ~zone ~reservation ~reservation_block
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_187.Reservations_blocks_perform_maintenance_request.jsont,
+         ( Schemas_reservation_blocks
+           .Reservations_blocks_perform_maintenance_request
+           .jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json
@@ -129,7 +139,7 @@ let perform_maintenance ~project ~zone ~reservation ~reservation_block
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_iam_policy ~project ~zone ~parent_resource ~resource ~body () =
@@ -149,8 +159,8 @@ let set_iam_policy ~project ~zone ~parent_resource ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_188.Zone_set_nested_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+         (Schemas_e0186983.Zone_set_nested_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let test_iam_permissions ~project ~zone ~parent_resource ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -168,5 +178,7 @@ let test_iam_permissions ~project ~zone ~parent_resource ~resource ~body () =
            "/testIamPermissions";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_8.Test_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Test_permissions_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()

@@ -17,7 +17,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_13.Reservation_aggregated_list.t Gcloud_runtime.op
+  Schemas_reservations.Reservation_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of reservations.\n\n\
    To prevent failure, it is recommended that you set the \
@@ -109,7 +109,7 @@ val delete :
   reservation:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified reservation.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/zones/{zone}/reservations/{reservation}]
@@ -137,7 +137,7 @@ val get :
   zone:string ->
   reservation:string ->
   unit ->
-  Schemas_148.Reservation.t Gcloud_runtime.op
+  Schemas_c7e463f5.Reservation.t Gcloud_runtime.op
 (** Retrieves information about the specified reservation.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/reservations/{reservation}]
@@ -158,7 +158,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/reservations/{resource}/getIamPolicy]
@@ -179,9 +179,9 @@ val insert :
   project:string ->
   zone:string ->
   ?request_id:string ->
-  body:Schemas_148.Reservation.t ->
+  body:Schemas_c7e463f5.Reservation.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new reservation. For more information, readReserving zonal resources.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/reservations]
@@ -210,8 +210,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_13.Reservation_list.t,
-    Schemas_148.Reservation.t )
+  ( Schemas_reservations.Reservation_list.t,
+    Schemas_c7e463f5.Reservation.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -297,9 +297,9 @@ val perform_maintenance :
   zone:string ->
   reservation:string ->
   ?request_id:string ->
-  body:Schemas_13.Reservations_perform_maintenance_request.t ->
+  body:Schemas_reservations.Reservations_perform_maintenance_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Perform maintenance on an extended reservation
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/reservations/{reservation}/performMaintenance]
@@ -327,9 +327,9 @@ val resize :
   zone:string ->
   reservation:string ->
   ?request_id:string ->
-  body:Schemas_13.Reservations_resize_request.t ->
+  body:Schemas_reservations.Reservations_resize_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Resizes the reservation (applicable to standalone reservations only). For more information, readModifying reservations.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/reservations/{reservation}/resize]
@@ -356,9 +356,9 @@ val set_iam_policy :
   project:string ->
   zone:string ->
   resource:string ->
-  body:Schemas_163.Zone_set_policy_request.t ->
+  body:Schemas_2206b2a1.Zone_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/reservations/{resource}/setIamPolicy]
@@ -377,9 +377,9 @@ val test_iam_permissions :
   project:string ->
   zone:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/reservations/{resource}/testIamPermissions]
@@ -401,9 +401,9 @@ val update :
   ?paths:string list ->
   ?request_id:string ->
   ?update_mask:string ->
-  body:Schemas_148.Reservation.t ->
+  body:Schemas_c7e463f5.Reservation.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Update share settings of the reservation.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/zones/{zone}/reservations/{reservation}]

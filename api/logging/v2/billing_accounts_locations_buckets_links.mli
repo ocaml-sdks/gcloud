@@ -11,9 +11,9 @@
 val create :
   parent:string ->
   ?link_id:string ->
-  body:Schemas_15.Link.t ->
+  body:Schemas_4da8ee71.Link.t ->
   unit ->
-  Schemas_15.Link.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_4da8ee71.Link.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
   "Asynchronously creates a linked dataset in BigQuery which makes it possible \
    to use BigQuery to read the logs stored in the log bucket. A log bucket may \
@@ -53,7 +53,7 @@ val delete :
    Pattern: \
    [^billingAccounts/[^/]+/locations/[^/]+/buckets/[^/]+/links/[^/]+$]."]
 
-val get : name:string -> unit -> Schemas_15.Link.t Gcloud_runtime.op
+val get : name:string -> unit -> Schemas_4da8ee71.Link.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets a link.\n\n\
    {b Request:} [GET /v2/{name}]\n\n\
@@ -76,7 +76,9 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  (Schemas_15.List_links_response.t, Schemas_15.Link.t) Gcloud_runtime.Page.t
+  ( Schemas_4da8ee71.List_links_response.t,
+    Schemas_4da8ee71.Link.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Lists links.\n\n\

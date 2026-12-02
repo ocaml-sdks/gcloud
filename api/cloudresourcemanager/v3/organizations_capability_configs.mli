@@ -11,7 +11,7 @@
 val create :
   parent:string ->
   ?capability_config_id:string ->
-  body:Schemas_14.Capability_config.t ->
+  body:Schemas_5e2ad558.Capability_config.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a CapabilityConfig under a parent Organization, Folder or Project. Creating a CapabilityConfig triggers the creation of a Management Project if one is not supplied.
@@ -43,7 +43,7 @@ val delete :
 @param name Required. The name of the CapabilityConfig to delete. Format: [organizations/{organization}/capabilityConfigs/{capabilityConfig}] or, [folders/{folder}/capabilityConfigs/{capabilityConfig}] or, [projects/{project}/capabilityConfigs/{capabilityConfig}] Pattern: [^organizations/[^/]+/capabilityConfigs/[^/]+$]. *)
 
 val get :
-  name:string -> unit -> Schemas_14.Capability_config.t Gcloud_runtime.op
+  name:string -> unit -> Schemas_5e2ad558.Capability_config.t Gcloud_runtime.op
 (** Retrieves the CapabilityConfig identified by the specified [name] (for example, [folders/123456789/capabilityConfigs/my-capability-config]).
 
 {b Request:} [GET /v3/{name}]
@@ -59,8 +59,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_14.List_capability_configs_response.t,
-    Schemas_14.Capability_config.t )
+  ( Schemas_5e2ad558.List_capability_configs_response.t,
+    Schemas_5e2ad558.Capability_config.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists CapabilityConfigs that are direct children of the specified organization, folder or project resource.
@@ -82,7 +82,7 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_14.Capability_config.t ->
+  body:Schemas_5e2ad558.Capability_config.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the [display_name], [types] and [boundaries] of the CapabilityConfig identified by the specified [name] (for example, [folders/123456789/capabilityConfigs/my-capability-config]).

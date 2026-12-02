@@ -12,9 +12,9 @@ val bulk_insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_95.Bulk_insert_instance_resource.t ->
+  body:Schemas_2e64ad44.Bulk_insert_instance_resource.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates multiple instances in a given region. Count specifies the number of instances to create.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/instances/bulkInsert]

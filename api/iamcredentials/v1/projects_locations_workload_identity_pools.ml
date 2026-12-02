@@ -14,5 +14,7 @@ let get_allowed_locations ~name () =
          ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_2.Workload_identity_pool_allowed_locations.jsont)
+         Schemas_projects_locations_workload_identity_pools
+         .Workload_identity_pool_allowed_locations
+         .jsont)
     ()

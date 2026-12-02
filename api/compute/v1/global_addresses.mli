@@ -13,7 +13,7 @@ val delete :
   address:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified address resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/addresses/{address}]
@@ -38,7 +38,7 @@ val get :
   project:string ->
   address:string ->
   unit ->
-  Schemas_6.Address.t Gcloud_runtime.op
+  Schemas_67fad462.Address.t Gcloud_runtime.op
 (** Returns the specified address resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/addresses/{address}]
@@ -54,9 +54,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_6.Address.t ->
+  body:Schemas_67fad462.Address.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates an address resource in the specified project by using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/addresses]
@@ -82,7 +82,9 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_6.Address_list.t, Schemas_6.Address.t) Gcloud_runtime.Page.t
+  ( Schemas_67fad462.Address_list.t,
+    Schemas_67fad462.Address.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of global addresses.\n\n\
@@ -163,9 +165,9 @@ val move :
   project:string ->
   address:string ->
   ?request_id:string ->
-  body:Schemas_53.Global_addresses_move_request.t ->
+  body:Schemas_global_addresses.Global_addresses_move_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Moves the specified address resource from one project to another project.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/addresses/{address}/move]
@@ -189,9 +191,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val set_labels :
   project:string ->
   resource:string ->
-  body:Schemas_175.Global_set_labels_request.t ->
+  body:Schemas_d35cdfb4.Global_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on a GlobalAddress. To learn more about labels, read theLabeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/addresses/{resource}/setLabels]
@@ -209,9 +211,9 @@ val set_labels :
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/addresses/{resource}/testIamPermissions]

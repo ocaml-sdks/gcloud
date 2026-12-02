@@ -13,9 +13,9 @@ val add_health_check :
   region:string ->
   target_pool:string ->
   ?request_id:string ->
-  body:Schemas_40.Target_pools_add_health_check_request.t ->
+  body:Schemas_target_pools.Target_pools_add_health_check_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Adds health check URLs to a target pool.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetPools/{targetPool}/addHealthCheck]
@@ -43,9 +43,9 @@ val add_instance :
   region:string ->
   target_pool:string ->
   ?request_id:string ->
-  body:Schemas_40.Target_pools_add_instance_request.t ->
+  body:Schemas_target_pools.Target_pools_add_instance_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Adds an instance to a target pool.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetPools/{targetPool}/addInstance]
@@ -77,7 +77,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_40.Target_pool_aggregated_list.t Gcloud_runtime.op
+  Schemas_target_pools.Target_pool_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves an aggregated list of target pools.\n\n\
    To prevent failure, Google recommends that you set the \
@@ -169,7 +169,7 @@ val delete :
   target_pool:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified target pool.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/targetPools/{targetPool}]
@@ -197,7 +197,7 @@ val get :
   region:string ->
   target_pool:string ->
   unit ->
-  Schemas_40.Target_pool.t Gcloud_runtime.op
+  Schemas_target_pools.Target_pool.t Gcloud_runtime.op
 (** Returns the specified target pool.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/targetPools/{targetPool}]
@@ -216,9 +216,9 @@ val get_health :
   project:string ->
   region:string ->
   target_pool:string ->
-  body:Schemas_86.Instance_reference.t ->
+  body:Schemas_c082ac70.Instance_reference.t ->
   unit ->
-  Schemas_40.Target_pool_instance_health.t Gcloud_runtime.op
+  Schemas_target_pools.Target_pool_instance_health.t Gcloud_runtime.op
 (** Gets the most recent health check results for each IP for the instance that is referenced by the given target pool.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetPools/{targetPool}/getHealth]
@@ -237,9 +237,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_40.Target_pool.t ->
+  body:Schemas_target_pools.Target_pool.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a target pool in the specified project and region using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetPools]
@@ -268,8 +268,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_40.Target_pool_list.t,
-    Schemas_40.Target_pool.t )
+  ( Schemas_target_pools.Target_pool_list.t,
+    Schemas_target_pools.Target_pool.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -356,9 +356,9 @@ val remove_health_check :
   region:string ->
   target_pool:string ->
   ?request_id:string ->
-  body:Schemas_40.Target_pools_remove_health_check_request.t ->
+  body:Schemas_target_pools.Target_pools_remove_health_check_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Removes health check URL from a target pool.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetPools/{targetPool}/removeHealthCheck]
@@ -386,9 +386,9 @@ val remove_instance :
   region:string ->
   target_pool:string ->
   ?request_id:string ->
-  body:Schemas_40.Target_pools_remove_instance_request.t ->
+  body:Schemas_target_pools.Target_pools_remove_instance_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Removes instance URL from a target pool.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetPools/{targetPool}/removeInstance]
@@ -417,9 +417,9 @@ val set_backup :
   target_pool:string ->
   ?failover_ratio:float ->
   ?request_id:string ->
-  body:Schemas_38.Target_reference.t ->
+  body:Schemas_aa75db1d.Target_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes a backup target pool's configurations.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetPools/{targetPool}/setBackup]
@@ -449,9 +449,9 @@ val set_security_policy :
   region:string ->
   target_pool:string ->
   ?request_id:string ->
-  body:Schemas_107.Security_policy_reference.t ->
+  body:Schemas_600e511d.Security_policy_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the Google Cloud Armor security policy for the specified target pool. For more information, seeGoogle Cloud Armor Overview
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetPools/{targetPool}/setSecurityPolicy]
@@ -478,9 +478,9 @@ val test_iam_permissions :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetPools/{resource}/testIamPermissions]

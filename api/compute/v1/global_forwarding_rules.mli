@@ -34,7 +34,7 @@ val delete :
   forwarding_rule:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified GlobalForwardingRule resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/forwardingRules/{forwardingRule}]
@@ -60,7 +60,7 @@ val get :
   forwarding_rule:string ->
   ?view:View.t ->
   unit ->
-  Schemas_37.Forwarding_rule.t Gcloud_runtime.op
+  Schemas_d830443b.Forwarding_rule.t Gcloud_runtime.op
 (** Returns the specified GlobalForwardingRule resource. Gets a list of available forwarding rules by making a list() request.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/forwardingRules/{forwardingRule}]
@@ -76,9 +76,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_37.Forwarding_rule.t ->
+  body:Schemas_d830443b.Forwarding_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a GlobalForwardingRule resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/forwardingRules]
@@ -104,8 +104,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_37.Forwarding_rule_list.t,
-    Schemas_37.Forwarding_rule.t )
+  ( Schemas_d830443b.Forwarding_rule_list.t,
+    Schemas_d830443b.Forwarding_rule.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -188,9 +188,9 @@ val patch :
   project:string ->
   forwarding_rule:string ->
   ?request_id:string ->
-  body:Schemas_37.Forwarding_rule.t ->
+  body:Schemas_d830443b.Forwarding_rule.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified forwarding rule with the data included in the request. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules. Currently, you can only patch the network_tier field.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/forwardingRules/{forwardingRule}]
@@ -214,9 +214,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val set_labels :
   project:string ->
   resource:string ->
-  body:Schemas_175.Global_set_labels_request.t ->
+  body:Schemas_d35cdfb4.Global_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on the specified resource. To learn more about labels, read the Labeling resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/forwardingRules/{resource}/setLabels]
@@ -235,9 +235,9 @@ val set_target :
   project:string ->
   forwarding_rule:string ->
   ?request_id:string ->
-  body:Schemas_38.Target_reference.t ->
+  body:Schemas_aa75db1d.Target_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes target URL for the GlobalForwardingRule resource. The new target should be of the same type as the old target.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/forwardingRules/{forwardingRule}/setTarget]

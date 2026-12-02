@@ -21,14 +21,14 @@ let add_association ~security_policy ?replace_existing_association ?request_id
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_136.Security_policy_association.jsont, body))
+         (Schemas_9b19cb33.Security_policy_association.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let add_rule ~security_policy ?request_id ~body () =
@@ -44,14 +44,15 @@ let add_rule ~security_policy ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_136.Security_policy_rule.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_9b19cb33.Security_policy_rule.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let copy_rules ~security_policy ?request_id ?source_security_policy () =
@@ -76,7 +77,7 @@ let copy_rules ~security_policy ?request_id ?source_security_policy () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete ~security_policy ?request_id () =
@@ -96,7 +97,7 @@ let delete ~security_policy ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~security_policy () =
@@ -107,7 +108,7 @@ let get ~security_policy () =
            "/compute/v1/locations/global/securityPolicies/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id security_policy);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_136.Security_policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_9b19cb33.Security_policy.jsont) ()
 
 let get_association ~security_policy ?name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -122,7 +123,8 @@ let get_association ~security_policy ?name () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "name" Stdlib.Fun.id name ])
     ~response:
-      (Gcloud_runtime.Json Schemas_136.Security_policy_association.jsont) ()
+      (Gcloud_runtime.Json Schemas_9b19cb33.Security_policy_association.jsont)
+    ()
 
 let get_rule ~security_policy ?priority () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -136,7 +138,8 @@ let get_rule ~security_policy ?priority () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "priority" Stdlib.string_of_int priority ])
-    ~response:(Gcloud_runtime.Json Schemas_136.Security_policy_rule.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_9b19cb33.Security_policy_rule.jsont)
+    ()
 
 let insert ?parent_id ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -149,14 +152,15 @@ let insert ?parent_id ?request_id ~body () =
            Gcloud_runtime.Query.opt "parentId" Stdlib.Fun.id parent_id;
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_136.Security_policy.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_9b19cb33.Security_policy.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ?filter ?max_results ?order_by ?page_token ?parent_id () =
@@ -179,11 +183,12 @@ let list ?filter ?max_results ?order_by ?page_token ?parent_id () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_136.Security_policy_list.items with
+              match r.Schemas_9b19cb33.Security_policy_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_136.Security_policy_list.next_page_token)
-            Schemas_136.Security_policy_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_9b19cb33.Security_policy_list.next_page_token)
+            Schemas_9b19cb33.Security_policy_list.jsont))
     ()
 
 let list_associations ?target_resource () =
@@ -199,7 +204,8 @@ let list_associations ?target_resource () =
          ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_134.Organization_security_policies_list_associations_response
+         Schemas_organization_security_policies
+         .Organization_security_policies_list_associations_response
          .jsont)
     ()
 
@@ -223,7 +229,7 @@ let list_preconfigured_expression_sets ?filter ?max_results ?order_by
          ])
     ~response:
       (Gcloud_runtime.Json
-         Schemas_135
+         Schemas_2a625d5f
          .Security_policies_list_preconfigured_expression_sets_response
          .jsont)
     ()
@@ -249,7 +255,7 @@ let move ~security_policy ?parent_id ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let patch ~security_policy ?request_id ~body () =
@@ -263,14 +269,15 @@ let patch ~security_policy ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_136.Security_policy.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_9b19cb33.Security_policy.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let patch_rule ~security_policy ?priority ?request_id ~body () =
@@ -289,14 +296,15 @@ let patch_rule ~security_policy ?priority ?request_id ~body () =
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_136.Security_policy_rule.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_9b19cb33.Security_policy_rule.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let remove_association ~security_policy ?name ?request_id () =
@@ -320,7 +328,7 @@ let remove_association ~security_policy ?name ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let remove_rule ~security_policy ?priority ?request_id () =
@@ -344,5 +352,5 @@ let remove_rule ~security_policy ?priority ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

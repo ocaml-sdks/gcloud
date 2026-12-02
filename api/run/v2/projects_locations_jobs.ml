@@ -16,13 +16,14 @@ let create ~parent ?job_id ?validate_only ~body () =
            Gcloud_runtime.Query.opt "validateOnly" Stdlib.string_of_bool
              validate_only;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_11.Job.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_projects_locations_jobs.Job.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
-            Schemas_11.Job.jsont))
+            Schemas_projects_locations_jobs.Job.jsont))
     ()
 
 let delete ~name ?etag ?validate_only () =
@@ -42,7 +43,7 @@ let delete ~name ?etag ?validate_only () =
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
-            Schemas_11.Job.jsont))
+            Schemas_projects_locations_jobs.Job.jsont))
     ()
 
 let get ~name () =
@@ -50,7 +51,7 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_11.Job.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_projects_locations_jobs.Job.jsont) ()
 
 let get_iam_policy ~resource ?options_requested_policy_version () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
@@ -67,7 +68,7 @@ let get_iam_policy ~resource ?options_requested_policy_version () =
            Gcloud_runtime.Query.opt "options.requestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_9.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_409d9a5d.Policy.jsont) ()
 
 let list ~parent ?page_size ?page_token ?show_deleted () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
@@ -88,10 +89,14 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_11.List_jobs_response.jobs)
+            ~items:(fun r ->
+              r.Schemas_projects_locations_jobs.List_jobs_response.jobs)
             ~next:(fun r ->
-              Stdlib.Option.Some r.Schemas_11.List_jobs_response.next_page_token)
-            Schemas_11.List_jobs_response.jsont))
+              Stdlib.Option.Some
+                r
+                  .Schemas_projects_locations_jobs.List_jobs_response
+                   .next_page_token)
+            Schemas_projects_locations_jobs.List_jobs_response.jsont))
     ()
 
 let patch ~name ?allow_missing ?validate_only ~body () =
@@ -107,13 +112,14 @@ let patch ~name ?allow_missing ?validate_only ~body () =
            Gcloud_runtime.Query.opt "validateOnly" Stdlib.string_of_bool
              validate_only;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_11.Job.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_projects_locations_jobs.Job.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
-            Schemas_11.Job.jsont))
+            Schemas_projects_locations_jobs.Job.jsont))
     ()
 
 let run ~name ~body () =
@@ -121,13 +127,15 @@ let run ~name ~body () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v2/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":run" ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_11.Run_job_request.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_locations_jobs.Run_job_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
-            Schemas_12.Execution.jsont))
+            Schemas_83922caf.Execution.jsont))
     ()
 
 let set_iam_policy ~resource ~body () =
@@ -140,8 +148,9 @@ let set_iam_policy ~resource ~body () =
            ":setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_9.Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_9.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_409d9a5d.Set_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_409d9a5d.Policy.jsont) ()
 
 let test_iam_permissions ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://run.googleapis.com/"
@@ -154,9 +163,10 @@ let test_iam_permissions ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_9.Test_iam_permissions_request.jsont, body))
+         (Schemas_409d9a5d.Test_iam_permissions_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_9.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_409d9a5d.Test_iam_permissions_response.jsont)
+    ()
 
 (** {1 Subresources} *)
 

@@ -9,4 +9,8 @@ let get ~name () =
       (Stdlib.String.concat ""
          [ "/v3/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
     ~response:
-      (Gcloud_runtime.Json Schemas_16.Effective_tag_binding_collection.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_locations_effective_tag_binding_collections
+         .Effective_tag_binding_collection
+         .jsont)
+    ()

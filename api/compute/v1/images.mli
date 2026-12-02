@@ -13,7 +13,7 @@ val delete :
   image:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified image.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/images/{image}]
@@ -38,9 +38,9 @@ val deprecate :
   project:string ->
   image:string ->
   ?request_id:string ->
-  body:Schemas_3.Deprecation_status.t ->
+  body:Schemas_31990c5c.Deprecation_status.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the deprecation status of an image.
 
 If an empty request body is given, clears the deprecation status instead.
@@ -64,7 +64,10 @@ For example, consider a situation where you make an initial request and the requ
 The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). *)
 
 val get :
-  project:string -> image:string -> unit -> Schemas_71.Image.t Gcloud_runtime.op
+  project:string ->
+  image:string ->
+  unit ->
+  Schemas_b5b39573.Image.t Gcloud_runtime.op
 (** Returns the specified image.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/images/{image}]
@@ -81,7 +84,7 @@ val get_from_family :
   project:string ->
   family:string ->
   unit ->
-  Schemas_71.Image.t Gcloud_runtime.op
+  Schemas_b5b39573.Image.t Gcloud_runtime.op
 (** Returns the latest image that is part of an image family and is not deprecated. For more information on image families, seePublic image families documentation.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/images/family/{family}]
@@ -99,7 +102,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/images/{resource}/getIamPolicy]
@@ -118,9 +121,9 @@ val insert :
   project:string ->
   ?force_create:bool ->
   ?request_id:string ->
-  body:Schemas_71.Image.t ->
+  body:Schemas_b5b39573.Image.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates an image in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/images]
@@ -148,7 +151,7 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_74.Image_list.t, Schemas_71.Image.t) Gcloud_runtime.Page.t
+  (Schemas_images.Image_list.t, Schemas_b5b39573.Image.t) Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of custom images available to the specified project. \
@@ -234,9 +237,9 @@ val patch :
   project:string ->
   image:string ->
   ?request_id:string ->
-  body:Schemas_71.Image.t ->
+  body:Schemas_b5b39573.Image.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified image with the data included in the request. Only the following fields can be modified: family, description, deprecation status.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/images/{image}]
@@ -260,9 +263,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val set_iam_policy :
   project:string ->
   resource:string ->
-  body:Schemas_106.Global_set_policy_request.t ->
+  body:Schemas_b58fae60.Global_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/images/{resource}/setIamPolicy]
@@ -278,9 +281,9 @@ val set_iam_policy :
 val set_labels :
   project:string ->
   resource:string ->
-  body:Schemas_175.Global_set_labels_request.t ->
+  body:Schemas_d35cdfb4.Global_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on an image. To learn more about labels, read theLabeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/images/{resource}/setLabels]
@@ -298,9 +301,9 @@ val set_labels :
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/images/{resource}/testIamPermissions]

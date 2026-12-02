@@ -23,7 +23,7 @@ let delete ~project ~region ~target_http_proxy ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~region ~target_http_proxy () =
@@ -38,7 +38,7 @@ let get ~project ~region ~target_http_proxy () =
            "/targetHttpProxies/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id target_http_proxy);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_177.Target_http_proxy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_cffe4e0c.Target_http_proxy.jsont) ()
 
 let insert ~project ~region ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -54,14 +54,15 @@ let insert ~project ~region ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_177.Target_http_proxy.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_cffe4e0c.Target_http_proxy.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
@@ -89,12 +90,12 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_177.Target_http_proxy_list.items with
+              match r.Schemas_cffe4e0c.Target_http_proxy_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_177.Target_http_proxy_list.next_page_token)
-            Schemas_177.Target_http_proxy_list.jsont))
+              r.Schemas_cffe4e0c.Target_http_proxy_list.next_page_token)
+            Schemas_cffe4e0c.Target_http_proxy_list.jsont))
     ()
 
 let set_url_map ~project ~region ~target_http_proxy ?request_id ~body () =
@@ -113,12 +114,13 @@ let set_url_map ~project ~region ~target_http_proxy ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_178.Url_map_reference.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_cbb1b508.Url_map_reference.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

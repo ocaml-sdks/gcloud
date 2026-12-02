@@ -12,7 +12,7 @@ val disable :
   bucket:string ->
   anywhere_cache_id:string ->
   unit ->
-  Schemas_1.Anywhere_cache.t Gcloud_runtime.op
+  Schemas_anywhere_caches.Anywhere_cache.t Gcloud_runtime.op
 (** Disables an Anywhere Cache instance.
 
 {b Request:} [POST /storage/v1/b/{bucket}/anywhereCaches/{anywhereCacheId}/disable]
@@ -29,7 +29,7 @@ val get :
   bucket:string ->
   anywhere_cache_id:string ->
   unit ->
-  Schemas_1.Anywhere_cache.t Gcloud_runtime.op
+  Schemas_anywhere_caches.Anywhere_cache.t Gcloud_runtime.op
 (** Returns the metadata of an Anywhere Cache instance.
 
 {b Request:} [GET /storage/v1/b/{bucket}/anywhereCaches/{anywhereCacheId}]
@@ -44,9 +44,10 @@ val get :
 
 val insert :
   bucket:string ->
-  body:Schemas_1.Anywhere_cache.t ->
+  body:Schemas_anywhere_caches.Anywhere_cache.t ->
   unit ->
-  Schemas_1.Anywhere_cache.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_anywhere_caches.Anywhere_cache.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Creates an Anywhere Cache instance.
 
 {b Request:} [POST /storage/v1/b/{bucket}/anywhereCaches]
@@ -64,8 +65,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_1.Anywhere_caches_schema.t,
-    Schemas_1.Anywhere_cache.t )
+  ( Schemas_anywhere_caches.Anywhere_caches_schema.t,
+    Schemas_anywhere_caches.Anywhere_cache.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Returns a list of Anywhere Cache instances of the bucket matching the criteria.
@@ -88,7 +89,7 @@ val resume :
   bucket:string ->
   anywhere_cache_id:string ->
   unit ->
-  Schemas_1.Anywhere_cache.t Gcloud_runtime.op
+  Schemas_anywhere_caches.Anywhere_cache.t Gcloud_runtime.op
 (** Resumes a disabled Anywhere Cache instance.
 
 {b Request:} [POST /storage/v1/b/{bucket}/anywhereCaches/{anywhereCacheId}/resume]
@@ -104,9 +105,10 @@ val resume :
 val update :
   bucket:string ->
   anywhere_cache_id:string ->
-  body:Schemas_1.Anywhere_cache.t ->
+  body:Schemas_anywhere_caches.Anywhere_cache.t ->
   unit ->
-  Schemas_1.Anywhere_cache.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_anywhere_caches.Anywhere_cache.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Updates the config of an Anywhere Cache instance.
 
 {b Request:} [PATCH /storage/v1/b/{bucket}/anywhereCaches/{anywhereCacheId}]

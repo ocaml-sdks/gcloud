@@ -11,9 +11,10 @@
 val create :
   parent:string ->
   ?validate_only:bool ->
-  body:Schemas_10.Tag_hold.t ->
+  body:Schemas_tag_values_tag_holds.Tag_hold.t ->
   unit ->
-  Schemas_10.Tag_hold.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_tag_values_tag_holds.Tag_hold.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Creates a TagHold. Returns ALREADY_EXISTS if a TagHold with the same resource and origin exists under the same TagValue.
 
 {b Request:} [POST /v3/{parent}/tagHolds]
@@ -53,8 +54,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_10.List_tag_holds_response.t,
-    Schemas_10.Tag_hold.t )
+  ( Schemas_tag_values_tag_holds.List_tag_holds_response.t,
+    Schemas_tag_values_tag_holds.Tag_hold.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists TagHolds under a TagValue.

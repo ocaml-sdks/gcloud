@@ -12,7 +12,8 @@ let get ~project ~reliability_risk () =
            "/global/reliabilityRisks/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id reliability_risk);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_186.Reliability_risk.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_reliability_risks.Reliability_risk.jsont) ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -37,10 +38,16 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_186.Reliability_risks_list_response.items with
+              match
+                r
+                  .Schemas_reliability_risks.Reliability_risks_list_response
+                   .items
+              with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_186.Reliability_risks_list_response.next_page_token)
-            Schemas_186.Reliability_risks_list_response.jsont))
+              r
+                .Schemas_reliability_risks.Reliability_risks_list_response
+                 .next_page_token)
+            Schemas_reliability_risks.Reliability_risks_list_response.jsont))
     ()

@@ -13,7 +13,7 @@ val delete :
   ?etag:string ->
   ?validate_only:bool ->
   unit ->
-  Schemas_21.Revision.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_8c294ede.Revision.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a Revision.
 
 {b Request:} [DELETE /v2/{name}]
@@ -34,7 +34,7 @@ val export_status :
   name:string ->
   operation_id:string ->
   unit ->
-  Schemas_15.Export_status_response.t Gcloud_runtime.op
+  Schemas_3b0674bc.Export_status_response.t Gcloud_runtime.op
 (** Read the status of an image export operation.
 
 {b Request:} [GET /v2/{name}/{operationId}:exportStatus]
@@ -47,7 +47,7 @@ val export_status :
 
 @param operation_id Required. The operation id returned from ExportImage. Pattern: [^[^/]+$]. *)
 
-val get : name:string -> unit -> Schemas_21.Revision.t Gcloud_runtime.op
+val get : name:string -> unit -> Schemas_8c294ede.Revision.t Gcloud_runtime.op
 (** Gets information about a Revision.
 
 {b Request:} [GET /v2/{name}]
@@ -64,8 +64,8 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  ( Schemas_21.List_revisions_response.t,
-    Schemas_21.Revision.t )
+  ( Schemas_8c294ede.List_revisions_response.t,
+    Schemas_8c294ede.Revision.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

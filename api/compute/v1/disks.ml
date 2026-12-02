@@ -20,14 +20,14 @@ let add_resource_policies ~project ~zone ~disk ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_161.Disks_add_resource_policies_request.jsont, body))
+         (Schemas_disks.Disks_add_resource_policies_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
@@ -53,7 +53,7 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
            Gcloud_runtime.Query.opt "serviceProjectNumber"
              Stdlib.Int64.to_string service_project_number;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_161.Disk_aggregated_list.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_disks.Disk_aggregated_list.jsont) ()
 
 let bulk_insert ~project ~zone ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -71,14 +71,14 @@ let bulk_insert ~project ~zone ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_165.Bulk_insert_disk_resource.jsont, body))
+         (Schemas_b3ff930c.Bulk_insert_disk_resource.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let bulk_set_labels ~project ~zone ?request_id ?resource ~body () =
@@ -100,14 +100,14 @@ let bulk_set_labels ~project ~zone ?request_id ?resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_161.Bulk_zone_set_labels_request.jsont, body))
+         (Schemas_disks.Bulk_zone_set_labels_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let create_snapshot ~project ~zone ~disk ?guest_flush ?request_id ~body () =
@@ -130,14 +130,14 @@ let create_snapshot ~project ~zone ~disk ?guest_flush ?request_id ~body () =
              guest_flush;
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_166.Snapshot.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_3a29bdd2.Snapshot.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let delete ~project ~zone ~disk ?request_id () =
@@ -161,7 +161,7 @@ let delete ~project ~zone ~disk ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~zone ~disk () =
@@ -176,7 +176,7 @@ let get ~project ~zone ~disk () =
            "/disks/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id disk);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_165.Disk.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_b3ff930c.Disk.jsont) ()
 
 let get_iam_policy ~project ~zone ~resource ?options_requested_policy_version ()
     =
@@ -198,7 +198,7 @@ let get_iam_policy ~project ~zone ~resource ?options_requested_policy_version ()
            Gcloud_runtime.Query.opt "optionsRequestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let insert ~project ~zone ?request_id ?source_image ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -217,14 +217,14 @@ let insert ~project ~zone ?request_id ?source_image ~body () =
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
            Gcloud_runtime.Query.opt "sourceImage" Stdlib.Fun.id source_image;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_165.Disk.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_b3ff930c.Disk.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
@@ -252,11 +252,11 @@ let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_165.Disk_list.items with
+              match r.Schemas_b3ff930c.Disk_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_165.Disk_list.next_page_token)
-            Schemas_165.Disk_list.jsont))
+            ~next:(fun r -> r.Schemas_b3ff930c.Disk_list.next_page_token)
+            Schemas_b3ff930c.Disk_list.jsont))
     ()
 
 let remove_resource_policies ~project ~zone ~disk ?request_id ~body () =
@@ -277,14 +277,14 @@ let remove_resource_policies ~project ~zone ~disk ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_161.Disks_remove_resource_policies_request.jsont, body))
+         (Schemas_disks.Disks_remove_resource_policies_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let resize ~project ~zone ~disk ?request_id ~body () =
@@ -304,14 +304,14 @@ let resize ~project ~zone ~disk ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_161.Disks_resize_request.jsont, body))
+      (Gcloud_runtime.Json_body (Schemas_disks.Disks_resize_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let set_iam_policy ~project ~zone ~resource ~body () =
@@ -328,8 +328,9 @@ let set_iam_policy ~project ~zone ~resource ~body () =
            "/setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_163.Zone_set_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_109.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_2206b2a1.Zone_set_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let set_labels ~project ~zone ~resource ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -348,14 +349,15 @@ let set_labels ~project ~zone ~resource ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_164.Zone_set_labels_request.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_23ee4b2b.Zone_set_labels_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let start_async_replication ~project ~zone ~disk ?request_id ~body () =
@@ -376,14 +378,14 @@ let start_async_replication ~project ~zone ~disk ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_161.Disks_start_async_replication_request.jsont, body))
+         (Schemas_disks.Disks_start_async_replication_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let stop_async_replication ~project ~zone ~disk ?request_id () =
@@ -408,7 +410,7 @@ let stop_async_replication ~project ~zone ~disk ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let stop_group_async_replication ~project ~zone ?request_id ~body () =
@@ -427,14 +429,15 @@ let stop_group_async_replication ~project ~zone ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_165.Disks_stop_group_async_replication_resource.jsont, body))
+         ( Schemas_b3ff930c.Disks_stop_group_async_replication_resource.jsont,
+           body ))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let test_iam_permissions ~project ~zone ~resource ~body () =
@@ -451,8 +454,10 @@ let test_iam_permissions ~project ~zone ~resource ~body () =
            "/testIamPermissions";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_8.Test_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Test_permissions_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()
 
 let update ~project ~zone ~disk ?paths ?request_id ?update_mask ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://compute.googleapis.com/"
@@ -473,14 +478,14 @@ let update ~project ~zone ~disk ?paths ?request_id ?update_mask ~body () =
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
            Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_165.Disk.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_b3ff930c.Disk.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let update_kms_key ~project ~zone ~disk ?request_id ~body () =
@@ -501,12 +506,12 @@ let update_kms_key ~project ~zone ~disk ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_161.Disk_update_kms_key_request.jsont, body))
+         (Schemas_disks.Disk_update_kms_key_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

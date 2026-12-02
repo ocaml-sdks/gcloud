@@ -11,7 +11,7 @@ let get_cmek_settings ~name () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
            "/cmekSettings";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_3.Cmek_settings.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_8b329916.Cmek_settings.jsont) ()
 
 let get_settings ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://logging.googleapis.com/"
@@ -22,7 +22,7 @@ let get_settings ~name () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
            "/settings";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_2.Settings.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_e5644a69.Settings.jsont) ()
 
 (** {1 Subresources} *)
 

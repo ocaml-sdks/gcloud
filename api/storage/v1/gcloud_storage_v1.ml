@@ -50,152 +50,170 @@ module Rapid_caches = Rapid_caches
 (** {1 Schemas} *)
 
 module Advance_relocate_bucket_operation_request =
-  Schemas_16.Advance_relocate_bucket_operation_request
+  Schemas_operations.Advance_relocate_bucket_operation_request
 
-module Anywhere_cache = Schemas_1.Anywhere_cache
-module Anywhere_caches_schema = Schemas_1.Anywhere_caches_schema
+module Anywhere_cache = Schemas_anywhere_caches.Anywhere_cache
+module Anywhere_caches_schema = Schemas_anywhere_caches.Anywhere_caches_schema
 
 module Bucket_access_control_project_team =
-  Schemas_4.Bucket_access_control_project_team
+  Schemas_c4722c14.Bucket_access_control_project_team
 
-module Bucket_access_control = Schemas_4.Bucket_access_control
-module Bucket_autoclass = Schemas_8.Bucket_autoclass
-module Bucket_billing = Schemas_8.Bucket_billing
-module Bucket_cors_item = Schemas_8.Bucket_cors_item
-module Bucket_custom_placement_config = Schemas_8.Bucket_custom_placement_config
+module Bucket_access_control = Schemas_c4722c14.Bucket_access_control
+module Bucket_autoclass = Schemas_buckets.Bucket_autoclass
+module Bucket_billing = Schemas_buckets.Bucket_billing
+module Bucket_cors_item = Schemas_buckets.Bucket_cors_item
+
+module Bucket_custom_placement_config =
+  Schemas_buckets.Bucket_custom_placement_config
 
 module Object_access_control_project_team =
-  Schemas_9.Object_access_control_project_team
+  Schemas_84ff86a7.Object_access_control_project_team
 
-module Object_access_control = Schemas_9.Object_access_control
+module Object_access_control = Schemas_84ff86a7.Object_access_control
 
 module
   Bucket_encryption_customer_managed_encryption_enforcement_config_restriction_mode =
-  Schemas_8
+  Schemas_buckets
   .Bucket_encryption_customer_managed_encryption_enforcement_config_restriction_mode
 
 module Bucket_encryption_customer_managed_encryption_enforcement_config =
-  Schemas_8.Bucket_encryption_customer_managed_encryption_enforcement_config
+  Schemas_buckets
+  .Bucket_encryption_customer_managed_encryption_enforcement_config
 
 module
   Bucket_encryption_customer_supplied_encryption_enforcement_config_restriction_mode =
-  Schemas_8
+  Schemas_buckets
   .Bucket_encryption_customer_supplied_encryption_enforcement_config_restriction_mode
 
 module Bucket_encryption_customer_supplied_encryption_enforcement_config =
-  Schemas_8.Bucket_encryption_customer_supplied_encryption_enforcement_config
+  Schemas_buckets
+  .Bucket_encryption_customer_supplied_encryption_enforcement_config
 
 module
   Bucket_encryption_google_managed_encryption_enforcement_config_restriction_mode =
-  Schemas_8
+  Schemas_buckets
   .Bucket_encryption_google_managed_encryption_enforcement_config_restriction_mode
 
 module Bucket_encryption_google_managed_encryption_enforcement_config =
-  Schemas_8.Bucket_encryption_google_managed_encryption_enforcement_config
+  Schemas_buckets.Bucket_encryption_google_managed_encryption_enforcement_config
 
-module Bucket_encryption = Schemas_8.Bucket_encryption
-module Bucket_hierarchical_namespace = Schemas_8.Bucket_hierarchical_namespace
+module Bucket_encryption = Schemas_buckets.Bucket_encryption
+
+module Bucket_hierarchical_namespace =
+  Schemas_buckets.Bucket_hierarchical_namespace
 
 module Bucket_iam_configuration_bucket_policy_only =
-  Schemas_8.Bucket_iam_configuration_bucket_policy_only
+  Schemas_buckets.Bucket_iam_configuration_bucket_policy_only
 
 module Bucket_iam_configuration_uniform_bucket_level_access =
-  Schemas_8.Bucket_iam_configuration_uniform_bucket_level_access
+  Schemas_buckets.Bucket_iam_configuration_uniform_bucket_level_access
 
-module Bucket_iam_configuration = Schemas_8.Bucket_iam_configuration
+module Bucket_iam_configuration = Schemas_buckets.Bucket_iam_configuration
 
 module Bucket_ip_filter_public_network_source =
-  Schemas_8.Bucket_ip_filter_public_network_source
+  Schemas_buckets.Bucket_ip_filter_public_network_source
 
 module Bucket_ip_filter_vpc_network_sources_item =
-  Schemas_8.Bucket_ip_filter_vpc_network_sources_item
+  Schemas_buckets.Bucket_ip_filter_vpc_network_sources_item
 
-module Bucket_ip_filter = Schemas_8.Bucket_ip_filter
+module Bucket_ip_filter = Schemas_buckets.Bucket_ip_filter
 
 module Bucket_lifecycle_rule_item_action =
-  Schemas_8.Bucket_lifecycle_rule_item_action
+  Schemas_buckets.Bucket_lifecycle_rule_item_action
 
 module Bucket_lifecycle_rule_item_condition =
-  Schemas_8.Bucket_lifecycle_rule_item_condition
+  Schemas_buckets.Bucket_lifecycle_rule_item_condition
 
-module Bucket_lifecycle_rule_item = Schemas_8.Bucket_lifecycle_rule_item
-module Bucket_lifecycle = Schemas_8.Bucket_lifecycle
-module Bucket_logging = Schemas_8.Bucket_logging
-module Bucket_object_retention = Schemas_8.Bucket_object_retention
-module Bucket_owner = Schemas_8.Bucket_owner
-module Bucket_retention_policy = Schemas_8.Bucket_retention_policy
+module Bucket_lifecycle_rule_item = Schemas_buckets.Bucket_lifecycle_rule_item
+module Bucket_lifecycle = Schemas_buckets.Bucket_lifecycle
+module Bucket_logging = Schemas_buckets.Bucket_logging
+module Bucket_object_retention = Schemas_buckets.Bucket_object_retention
+module Bucket_owner = Schemas_buckets.Bucket_owner
+module Bucket_retention_policy = Schemas_buckets.Bucket_retention_policy
 
 module Bucket_soft_delete_policy_hard_delete_pause =
-  Schemas_8.Bucket_soft_delete_policy_hard_delete_pause
+  Schemas_buckets.Bucket_soft_delete_policy_hard_delete_pause
 
-module Bucket_soft_delete_policy = Schemas_8.Bucket_soft_delete_policy
-module Bucket_versioning = Schemas_8.Bucket_versioning
-module Bucket_website = Schemas_8.Bucket_website
-module Bucket = Schemas_8.Bucket
-module Bucket_access_controls_schema = Schemas_3.Bucket_access_controls_schema
+module Bucket_soft_delete_policy = Schemas_buckets.Bucket_soft_delete_policy
+module Bucket_versioning = Schemas_buckets.Bucket_versioning
+module Bucket_website = Schemas_buckets.Bucket_website
+module Bucket = Schemas_buckets.Bucket
+
+module Bucket_access_controls_schema =
+  Schemas_bucket_access_controls.Bucket_access_controls_schema
 
 module Bucket_storage_layout_custom_placement_config =
-  Schemas_8.Bucket_storage_layout_custom_placement_config
+  Schemas_buckets.Bucket_storage_layout_custom_placement_config
 
 module Bucket_storage_layout_hierarchical_namespace =
-  Schemas_8.Bucket_storage_layout_hierarchical_namespace
+  Schemas_buckets.Bucket_storage_layout_hierarchical_namespace
 
 module Bucket_storage_layout_rapid_cache_info =
-  Schemas_8.Bucket_storage_layout_rapid_cache_info
+  Schemas_buckets.Bucket_storage_layout_rapid_cache_info
 
-module Bucket_storage_layout = Schemas_8.Bucket_storage_layout
-module Buckets_schema = Schemas_8.Buckets_schema
-module Bulk_restore_objects_request = Schemas_15.Bulk_restore_objects_request
-module Object_custom_context_payload = Schemas_15.Object_custom_context_payload
-module Object_contexts = Schemas_15.Object_contexts
-module Object_customer_encryption = Schemas_15.Object_customer_encryption
-module Object_owner = Schemas_15.Object_owner
-module Object_retention = Schemas_15.Object_retention
+module Bucket_storage_layout = Schemas_buckets.Bucket_storage_layout
+module Buckets_schema = Schemas_buckets.Buckets_schema
+
+module Bulk_restore_objects_request =
+  Schemas_objects.Bulk_restore_objects_request
+
+module Object_custom_context_payload =
+  Schemas_objects.Object_custom_context_payload
+
+module Object_contexts = Schemas_objects.Object_contexts
+module Object_customer_encryption = Schemas_objects.Object_customer_encryption
+module Object_owner = Schemas_objects.Object_owner
+module Object_retention = Schemas_objects.Object_retention
 
 module Object_zonal_availability_info =
-  Schemas_15.Object_zonal_availability_info
+  Schemas_objects.Object_zonal_availability_info
 
-module Object = Schemas_15.Object
+module Object = Schemas_objects.Object
 
 module Compose_request_source_objects_item_object_preconditions =
-  Schemas_15.Compose_request_source_objects_item_object_preconditions
+  Schemas_objects.Compose_request_source_objects_item_object_preconditions
 
 module Compose_request_source_objects_item =
-  Schemas_15.Compose_request_source_objects_item
+  Schemas_objects.Compose_request_source_objects_item
 
-module Compose_request = Schemas_15.Compose_request
-module Expr = Schemas_10.Expr
-module Folder_pending_rename_info = Schemas_12.Folder_pending_rename_info
-module Folder = Schemas_12.Folder
-module Folders_schema = Schemas_12.Folders_schema
-module Status = Schemas_2.Status
-module Operation = Schemas_2.Operation
-module List_operations_response = Schemas_16.List_operations_response
-module Hmac_key_metadata = Schemas_5.Hmac_key_metadata
-module Hmac_key = Schemas_5.Hmac_key
-module Hmac_keys_metadata = Schemas_5.Hmac_keys_metadata
+module Compose_request = Schemas_objects.Compose_request
+module Expr = Schemas_d0b1f3f5.Expr
+module Folder_pending_rename_info = Schemas_folders.Folder_pending_rename_info
+module Folder = Schemas_folders.Folder
+module Folders_schema = Schemas_folders.Folders_schema
+module Status = Schemas_4f83dcf0.Status
+module Operation = Schemas_4f83dcf0.Operation
+module List_operations_response = Schemas_operations.List_operations_response
+module Hmac_key_metadata = Schemas_projects_hmac_keys.Hmac_key_metadata
+module Hmac_key = Schemas_projects_hmac_keys.Hmac_key
+module Hmac_keys_metadata = Schemas_projects_hmac_keys.Hmac_keys_metadata
 
 module Rapid_cache_policy_ingest_on_write =
-  Schemas_13.Rapid_cache_policy_ingest_on_write
+  Schemas_managed_folders.Rapid_cache_policy_ingest_on_write
 
-module Rapid_cache_policy = Schemas_13.Rapid_cache_policy
-module Rapid_cache_config = Schemas_13.Rapid_cache_config
-module Managed_folder = Schemas_13.Managed_folder
-module Managed_folders_schema = Schemas_13.Managed_folders_schema
-module Notification = Schemas_14.Notification
-module Notifications_schema = Schemas_14.Notifications_schema
-module Object_access_controls_schema = Schemas_11.Object_access_controls_schema
-module Object_full_context = Schemas_15.Object_full_context
-module Objects_schema = Schemas_15.Objects_schema
-module Policy_bindings_item = Schemas_10.Policy_bindings_item
-module Policy = Schemas_10.Policy
-module Rapid_cache = Schemas_7.Rapid_cache
-module Rapid_caches_schema = Schemas_7.Rapid_caches_schema
+module Rapid_cache_policy = Schemas_managed_folders.Rapid_cache_policy
+module Rapid_cache_config = Schemas_managed_folders.Rapid_cache_config
+module Managed_folder = Schemas_managed_folders.Managed_folder
+module Managed_folders_schema = Schemas_managed_folders.Managed_folders_schema
+module Notification = Schemas_notifications.Notification
+module Notifications_schema = Schemas_notifications.Notifications_schema
+
+module Object_access_controls_schema =
+  Schemas_a4a2ee7d.Object_access_controls_schema
+
+module Object_full_context = Schemas_objects.Object_full_context
+module Objects_schema = Schemas_objects.Objects_schema
+module Policy_bindings_item = Schemas_d0b1f3f5.Policy_bindings_item
+module Policy = Schemas_d0b1f3f5.Policy
+module Rapid_cache = Schemas_rapid_caches.Rapid_cache
+module Rapid_caches_schema = Schemas_rapid_caches.Rapid_caches_schema
 
 module Relocate_bucket_request_destination_custom_placement_config =
-  Schemas_8.Relocate_bucket_request_destination_custom_placement_config
+  Schemas_buckets.Relocate_bucket_request_destination_custom_placement_config
 
-module Relocate_bucket_request = Schemas_8.Relocate_bucket_request
-module Rewrite_response = Schemas_15.Rewrite_response
-module Service_account = Schemas_6.Service_account
-module Test_iam_permissions_response = Schemas_10.Test_iam_permissions_response
+module Relocate_bucket_request = Schemas_buckets.Relocate_bucket_request
+module Rewrite_response = Schemas_objects.Rewrite_response
+module Service_account = Schemas_projects_service_account.Service_account
+
+module Test_iam_permissions_response =
+  Schemas_d0b1f3f5.Test_iam_permissions_response

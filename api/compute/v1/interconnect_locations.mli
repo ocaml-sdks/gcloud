@@ -12,7 +12,7 @@ val get :
   project:string ->
   interconnect_location:string ->
   unit ->
-  Schemas_111.Interconnect_location.t Gcloud_runtime.op
+  Schemas_interconnect_locations.Interconnect_location.t Gcloud_runtime.op
 (** Returns the details for the specified interconnect location. Gets a list of available interconnect locations by making a list() request.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/interconnectLocations/{interconnectLocation}]
@@ -32,8 +32,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_111.Interconnect_location_list.t,
-    Schemas_111.Interconnect_location.t )
+  ( Schemas_interconnect_locations.Interconnect_location_list.t,
+    Schemas_interconnect_locations.Interconnect_location.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

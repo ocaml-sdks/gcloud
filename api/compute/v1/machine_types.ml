@@ -26,7 +26,9 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
              Stdlib.Int64.to_string service_project_number;
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_117.Machine_type_aggregated_list.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_machine_types.Machine_type_aggregated_list.jsont)
+    ()
 
 let get ~project ~zone ~machine_type () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -40,7 +42,7 @@ let get ~project ~zone ~machine_type () =
            "/machineTypes/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id machine_type);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_117.Machine_type.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_machine_types.Machine_type.jsont) ()
 
 let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -67,9 +69,10 @@ let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_117.Machine_type_list.items with
+              match r.Schemas_machine_types.Machine_type_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_117.Machine_type_list.next_page_token)
-            Schemas_117.Machine_type_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_machine_types.Machine_type_list.next_page_token)
+            Schemas_machine_types.Machine_type_list.jsont))
     ()

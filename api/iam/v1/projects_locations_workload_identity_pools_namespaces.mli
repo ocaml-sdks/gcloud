@@ -11,7 +11,10 @@
 val create :
   parent:string ->
   ?workload_identity_pool_namespace_id:string ->
-  body:Schemas_16.Workload_identity_pool_namespace.t ->
+  body:
+    Schemas_projects_locations_workload_identity_pools_namespaces
+    .Workload_identity_pool_namespace
+    .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 [@@ocaml.doc
@@ -50,7 +53,10 @@ val delete :
 val get :
   name:string ->
   unit ->
-  Schemas_16.Workload_identity_pool_namespace.t Gcloud_runtime.op
+  Schemas_projects_locations_workload_identity_pools_namespaces
+  .Workload_identity_pool_namespace
+  .t
+  Gcloud_runtime.op
 (** Gets an individual WorkloadIdentityPoolNamespace.
 
 {b Request:} [GET /v1/{name}]
@@ -67,8 +73,12 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  ( Schemas_16.List_workload_identity_pool_namespaces_response.t,
-    Schemas_16.Workload_identity_pool_namespace.t )
+  ( Schemas_projects_locations_workload_identity_pools_namespaces
+    .List_workload_identity_pool_namespaces_response
+    .t,
+    Schemas_projects_locations_workload_identity_pools_namespaces
+    .Workload_identity_pool_namespace
+    .t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all non-deleted WorkloadIdentityPoolNamespaces in a workload identity pool. If [show_deleted] is set to [true], then deleted namespaces are also listed.
@@ -92,7 +102,10 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_16.Workload_identity_pool_namespace.t ->
+  body:
+    Schemas_projects_locations_workload_identity_pools_namespaces
+    .Workload_identity_pool_namespace
+    .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an existing WorkloadIdentityPoolNamespace in a WorkloadIdentityPool.
@@ -111,7 +124,10 @@ val patch :
 
 val undelete :
   name:string ->
-  body:Schemas_16.Undelete_workload_identity_pool_namespace_request.t ->
+  body:
+    Schemas_projects_locations_workload_identity_pools_namespaces
+    .Undelete_workload_identity_pool_namespace_request
+    .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Undeletes a WorkloadIdentityPoolNamespace, as long as it was deleted fewer than 30 days ago.

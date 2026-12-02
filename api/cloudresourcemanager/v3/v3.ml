@@ -13,5 +13,5 @@ let fetch_resource_semantics ?full_resource_name () =
              full_resource_name;
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_11.Fetch_resource_semantics_response.jsont)
+      (Gcloud_runtime.Json Schemas_v3.Fetch_resource_semantics_response.jsont)
     ()

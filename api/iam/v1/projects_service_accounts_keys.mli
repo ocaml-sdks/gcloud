@@ -50,9 +50,10 @@ end
 
 val create :
   name:string ->
-  body:Schemas_21.Create_service_account_key_request.t ->
+  body:
+    Schemas_projects_service_accounts_keys.Create_service_account_key_request.t ->
   unit ->
-  Schemas_21.Service_account_key.t Gcloud_runtime.op
+  Schemas_projects_service_accounts_keys.Service_account_key.t Gcloud_runtime.op
 (** Creates a ServiceAccountKey.
 
 {b Request:} [POST /v1/{name}/keys]
@@ -76,7 +77,8 @@ val delete : name:string -> unit -> unit Gcloud_runtime.op
 
 val disable :
   name:string ->
-  body:Schemas_21.Disable_service_account_key_request.t ->
+  body:
+    Schemas_projects_service_accounts_keys.Disable_service_account_key_request.t ->
   unit ->
   unit Gcloud_runtime.op
 (** Disable a ServiceAccountKey. A disabled service account key can be re-enabled with EnableServiceAccountKey.
@@ -91,7 +93,8 @@ val disable :
 
 val enable :
   name:string ->
-  body:Schemas_21.Enable_service_account_key_request.t ->
+  body:
+    Schemas_projects_service_accounts_keys.Enable_service_account_key_request.t ->
   unit ->
   unit Gcloud_runtime.op
 (** Enable a ServiceAccountKey.
@@ -108,7 +111,7 @@ val get :
   name:string ->
   ?public_key_type:Public_key_type.t ->
   unit ->
-  Schemas_21.Service_account_key.t Gcloud_runtime.op
+  Schemas_projects_service_accounts_keys.Service_account_key.t Gcloud_runtime.op
 (** Gets a ServiceAccountKey.
 
 {b Request:} [GET /v1/{name}]
@@ -125,7 +128,8 @@ val list :
   name:string ->
   ?key_types:Key_types.t list ->
   unit ->
-  Schemas_21.List_service_account_keys_response.t Gcloud_runtime.op
+  Schemas_projects_service_accounts_keys.List_service_account_keys_response.t
+  Gcloud_runtime.op
 (** Lists every ServiceAccountKey for a service account.
 
 {b Request:} [GET /v1/{name}/keys]
@@ -140,9 +144,10 @@ val list :
 
 val upload :
   name:string ->
-  body:Schemas_21.Upload_service_account_key_request.t ->
+  body:
+    Schemas_projects_service_accounts_keys.Upload_service_account_key_request.t ->
   unit ->
-  Schemas_21.Service_account_key.t Gcloud_runtime.op
+  Schemas_projects_service_accounts_keys.Service_account_key.t Gcloud_runtime.op
 (** Uploads the public key portion of a key pair that you manage, and associates the public key with a ServiceAccount. After you upload the public key, you can use the private key from the key pair as a service account key.
 
 {b Request:} [POST /v1/{name}/keys:upload]

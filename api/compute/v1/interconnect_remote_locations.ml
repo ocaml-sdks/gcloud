@@ -14,7 +14,10 @@ let get ~project ~interconnect_remote_location () =
              (Stdlib.Fun.id interconnect_remote_location);
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_112.Interconnect_remote_location.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_interconnect_remote_locations.Interconnect_remote_location
+         .jsont)
+    ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -39,10 +42,20 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_112.Interconnect_remote_location_list.items with
+              match
+                r
+                  .Schemas_interconnect_remote_locations
+                   .Interconnect_remote_location_list
+                   .items
+              with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_112.Interconnect_remote_location_list.next_page_token)
-            Schemas_112.Interconnect_remote_location_list.jsont))
+              r
+                .Schemas_interconnect_remote_locations
+                 .Interconnect_remote_location_list
+                 .next_page_token)
+            Schemas_interconnect_remote_locations
+            .Interconnect_remote_location_list
+            .jsont))
     ()

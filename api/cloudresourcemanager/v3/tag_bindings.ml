@@ -12,14 +12,15 @@ let create ?validate_only ~body () =
            Gcloud_runtime.Query.opt "validateOnly" Stdlib.string_of_bool
              validate_only;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_7.Tag_binding.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_tag_bindings.Tag_binding.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://cloudresourcemanager.googleapis.com/"
                ~get:"/v3/{+name}" ())
-            Schemas_7.Tag_binding.jsont))
+            Schemas_tag_bindings.Tag_binding.jsont))
     ()
 
 let delete ~name () =
@@ -53,9 +54,11 @@ let list ?page_size ?page_token ?parent () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              r.Schemas_7.List_tag_bindings_response.tag_bindings)
+              r.Schemas_tag_bindings.List_tag_bindings_response.tag_bindings)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_7.List_tag_bindings_response.next_page_token)
-            Schemas_7.List_tag_bindings_response.jsont))
+                r
+                  .Schemas_tag_bindings.List_tag_bindings_response
+                   .next_page_token)
+            Schemas_tag_bindings.List_tag_bindings_response.jsont))
     ()

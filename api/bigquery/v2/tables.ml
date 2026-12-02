@@ -60,7 +60,7 @@ let get ~project_id ~dataset_id ~table_id ?selected_fields ?view () =
              selected_fields;
            Gcloud_runtime.Query.opt "view" View.to_string view;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_22.Table.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_tables.Table.jsont) ()
 
 let get_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://bigquery.googleapis.com/"
@@ -72,8 +72,9 @@ let get_iam_policy ~resource ~body () =
            ":getIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_18.Get_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_18.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_5188448d.Get_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_5188448d.Policy.jsont) ()
 
 let insert ~project_id ~dataset_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://bigquery.googleapis.com/"
@@ -86,8 +87,8 @@ let insert ~project_id ~dataset_id ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id dataset_id);
            "/tables";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_22.Table.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_22.Table.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_tables.Table.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_tables.Table.jsont) ()
 
 let list ~project_id ~dataset_id ?max_results ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://bigquery.googleapis.com/"
@@ -112,11 +113,11 @@ let list ~project_id ~dataset_id ?max_results ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_22.Table_list.tables with
+              match r.Schemas_tables.Table_list.tables with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_22.Table_list.next_page_token)
-            Schemas_22.Table_list.jsont))
+            ~next:(fun r -> r.Schemas_tables.Table_list.next_page_token)
+            Schemas_tables.Table_list.jsont))
     ()
 
 let patch ~project_id ~dataset_id ~table_id ?autodetect_schema ~body () =
@@ -137,8 +138,8 @@ let patch ~project_id ~dataset_id ~table_id ?autodetect_schema ~body () =
            Gcloud_runtime.Query.opt "autodetect_schema" Stdlib.string_of_bool
              autodetect_schema;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_22.Table.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_22.Table.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_tables.Table.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_tables.Table.jsont) ()
 
 let set_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://bigquery.googleapis.com/"
@@ -150,8 +151,9 @@ let set_iam_policy ~resource ~body () =
            ":setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_19.Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_18.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_01a72382.Set_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_5188448d.Policy.jsont) ()
 
 let test_iam_permissions ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://bigquery.googleapis.com/"
@@ -164,9 +166,10 @@ let test_iam_permissions ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_18.Test_iam_permissions_request.jsont, body))
+         (Schemas_5188448d.Test_iam_permissions_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_18.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_5188448d.Test_iam_permissions_response.jsont)
+    ()
 
 let update ~project_id ~dataset_id ~table_id ?autodetect_schema ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://bigquery.googleapis.com/"
@@ -186,5 +189,5 @@ let update ~project_id ~dataset_id ~table_id ?autodetect_schema ~body () =
            Gcloud_runtime.Query.opt "autodetect_schema" Stdlib.string_of_bool
              autodetect_schema;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_22.Table.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_22.Table.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_tables.Table.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_tables.Table.jsont) ()

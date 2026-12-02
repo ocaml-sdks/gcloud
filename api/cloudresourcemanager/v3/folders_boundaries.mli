@@ -11,7 +11,7 @@
 val create :
   parent:string ->
   ?boundary_id:string ->
-  body:Schemas_12.Boundary.t ->
+  body:Schemas_e221a732.Boundary.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a Boundary under a parent Folder or Organization. Creating a Boundary triggers the creation of a Management Project if one is not supplied.
@@ -42,7 +42,7 @@ val delete :
 
 @param name Required. The name of the Boundary to delete. Format: [organizations/{organization_id}/boundaries/{boundary_id}] or [folders/{folder_id}/boundaries/{boundary_id}] Pattern: [^folders/[^/]+/boundaries/[^/]+$]. *)
 
-val get : name:string -> unit -> Schemas_12.Boundary.t Gcloud_runtime.op
+val get : name:string -> unit -> Schemas_e221a732.Boundary.t Gcloud_runtime.op
 (** Retrieves the Boundary identified by the specified [name] (for example, [folders/123456789/boundaries/my-boundary]).
 
 {b Request:} [GET /v3/{name}]
@@ -58,8 +58,8 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_12.List_boundaries_response.t,
-    Schemas_12.Boundary.t )
+  ( Schemas_e221a732.List_boundaries_response.t,
+    Schemas_e221a732.Boundary.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists Boundaries that are direct children of the specified organization or folder resource.
@@ -81,7 +81,7 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_12.Boundary.t ->
+  body:Schemas_e221a732.Boundary.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the [display_name] and [resource_filter.tag_filter.tag_value] of the Boundary identified by the specified [name] (for example, [folders/123456789/boundaries/my-boundary]).

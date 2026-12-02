@@ -26,7 +26,9 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
              Stdlib.Int64.to_string service_project_number;
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_35.Target_instance_aggregated_list.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_target_instances.Target_instance_aggregated_list.jsont)
+    ()
 
 let delete ~project ~zone ~target_instance ?request_id () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://compute.googleapis.com/"
@@ -49,7 +51,7 @@ let delete ~project ~zone ~target_instance ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~zone ~target_instance () =
@@ -64,7 +66,8 @@ let get ~project ~zone ~target_instance () =
            "/targetInstances/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id target_instance);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_35.Target_instance.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_target_instances.Target_instance.jsont) ()
 
 let insert ~project ~zone ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -80,14 +83,16 @@ let insert ~project ~zone ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_35.Target_instance.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_target_instances.Target_instance.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
@@ -115,11 +120,12 @@ let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_35.Target_instance_list.items with
+              match r.Schemas_target_instances.Target_instance_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_35.Target_instance_list.next_page_token)
-            Schemas_35.Target_instance_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_target_instances.Target_instance_list.next_page_token)
+            Schemas_target_instances.Target_instance_list.jsont))
     ()
 
 let set_security_policy ~project ~zone ~target_instance ?request_id ~body () =
@@ -140,14 +146,14 @@ let set_security_policy ~project ~zone ~target_instance ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_107.Security_policy_reference.jsont, body))
+         (Schemas_600e511d.Security_policy_reference.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let test_iam_permissions ~project ~zone ~resource ~body () =
@@ -164,5 +170,7 @@ let test_iam_permissions ~project ~zone ~resource ~body () =
            "/testIamPermissions";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_8.Test_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Test_permissions_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()

@@ -13,7 +13,8 @@ let disable ~bucket ~anywhere_cache_id () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id anywhere_cache_id);
            "/disable";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_1.Anywhere_cache.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_anywhere_caches.Anywhere_cache.jsont)
+    ()
 
 let get ~bucket ~anywhere_cache_id () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://storage.googleapis.com/"
@@ -25,7 +26,8 @@ let get ~bucket ~anywhere_cache_id () =
            "/anywhereCaches/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id anywhere_cache_id);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_1.Anywhere_cache.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_anywhere_caches.Anywhere_cache.jsont)
+    ()
 
 let insert ~bucket ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://storage.googleapis.com/"
@@ -36,7 +38,9 @@ let insert ~bucket ~body () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
            "/anywhereCaches";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_1.Anywhere_cache.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_anywhere_caches.Anywhere_cache.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -46,7 +50,7 @@ let insert ~bucket ~body () =
                ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
                ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
                ~cancel_body:false ())
-            Schemas_1.Anywhere_cache.jsont))
+            Schemas_anywhere_caches.Anywhere_cache.jsont))
     ()
 
 let list ~bucket ?page_size ?page_token () =
@@ -69,11 +73,12 @@ let list ~bucket ?page_size ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_1.Anywhere_caches_schema.items with
+              match r.Schemas_anywhere_caches.Anywhere_caches_schema.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_1.Anywhere_caches_schema.next_page_token)
-            Schemas_1.Anywhere_caches_schema.jsont))
+            ~next:(fun r ->
+              r.Schemas_anywhere_caches.Anywhere_caches_schema.next_page_token)
+            Schemas_anywhere_caches.Anywhere_caches_schema.jsont))
     ()
 
 let resume ~bucket ~anywhere_cache_id () =
@@ -87,7 +92,8 @@ let resume ~bucket ~anywhere_cache_id () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id anywhere_cache_id);
            "/resume";
          ])
-    ~response:(Gcloud_runtime.Json Schemas_1.Anywhere_cache.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_anywhere_caches.Anywhere_cache.jsont)
+    ()
 
 let update ~bucket ~anywhere_cache_id ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://storage.googleapis.com/"
@@ -99,7 +105,9 @@ let update ~bucket ~anywhere_cache_id ~body () =
            "/anywhereCaches/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id anywhere_cache_id);
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_1.Anywhere_cache.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_anywhere_caches.Anywhere_cache.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -109,5 +117,5 @@ let update ~bucket ~anywhere_cache_id ~body () =
                ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
                ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
                ~cancel_body:false ())
-            Schemas_1.Anywhere_cache.jsont))
+            Schemas_anywhere_caches.Anywhere_cache.jsont))
     ()

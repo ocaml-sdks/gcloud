@@ -12,7 +12,8 @@ let get ~project ~managed_ruleset () =
            "/global/managedRulesets/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id managed_ruleset);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_118.Managed_ruleset.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_managed_rulesets.Managed_ruleset.jsont) ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -37,9 +38,10 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_118.Managed_ruleset_list.items with
+              match r.Schemas_managed_rulesets.Managed_ruleset_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_118.Managed_ruleset_list.next_page_token)
-            Schemas_118.Managed_ruleset_list.jsont))
+            ~next:(fun r ->
+              r.Schemas_managed_rulesets.Managed_ruleset_list.next_page_token)
+            Schemas_managed_rulesets.Managed_ruleset_list.jsont))
     ()

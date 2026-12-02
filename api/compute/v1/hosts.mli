@@ -14,7 +14,7 @@ val get :
   association:string ->
   host:string ->
   unit ->
-  Schemas_67.Host.t Gcloud_runtime.op
+  Schemas_hosts.Host.t Gcloud_runtime.op
 (** Retrieves information about the specified host.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/{association}/hosts/{host}]
@@ -37,9 +37,9 @@ val get_version :
   association:string ->
   host:string ->
   ?request_id:string ->
-  body:Schemas_67.Hosts_get_version_request.t ->
+  body:Schemas_hosts.Hosts_get_version_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Allows customers to get SBOM versions of a host.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/{association}/hosts/{host}/getVersion]
@@ -69,7 +69,9 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_67.Hosts_list_response.t, Schemas_67.Host.t) Gcloud_runtime.Page.t
+  ( Schemas_hosts.Hosts_list_response.t,
+    Schemas_hosts.Host.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of hosts.\n\n\

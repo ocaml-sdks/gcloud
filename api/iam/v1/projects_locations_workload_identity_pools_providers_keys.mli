@@ -11,7 +11,10 @@
 val create :
   parent:string ->
   ?workload_identity_pool_provider_key_id:string ->
-  body:Schemas_19.Workload_identity_pool_provider_key.t ->
+  body:
+    Schemas_projects_locations_workload_identity_pools_providers_keys
+    .Workload_identity_pool_provider_key
+    .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Create a new WorkloadIdentityPoolProviderKey in a WorkloadIdentityPoolProvider.
@@ -45,7 +48,10 @@ val delete :
 val get :
   name:string ->
   unit ->
-  Schemas_19.Workload_identity_pool_provider_key.t Gcloud_runtime.op
+  Schemas_projects_locations_workload_identity_pools_providers_keys
+  .Workload_identity_pool_provider_key
+  .t
+  Gcloud_runtime.op
 (** Gets an individual WorkloadIdentityPoolProviderKey.
 
 {b Request:} [GET /v1/{name}]
@@ -62,8 +68,12 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  ( Schemas_19.List_workload_identity_pool_provider_keys_response.t,
-    Schemas_19.Workload_identity_pool_provider_key.t )
+  ( Schemas_projects_locations_workload_identity_pools_providers_keys
+    .List_workload_identity_pool_provider_keys_response
+    .t,
+    Schemas_projects_locations_workload_identity_pools_providers_keys
+    .Workload_identity_pool_provider_key
+    .t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all non-deleted WorkloadIdentityPoolProviderKeys in a project. If show_deleted is set to [true], then deleted pools are also listed.
@@ -86,7 +96,10 @@ val list :
 
 val undelete :
   name:string ->
-  body:Schemas_19.Undelete_workload_identity_pool_provider_key_request.t ->
+  body:
+    Schemas_projects_locations_workload_identity_pools_providers_keys
+    .Undelete_workload_identity_pool_provider_key_request
+    .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Undeletes an WorkloadIdentityPoolProviderKey, as long as it was deleted fewer than 30 days ago.

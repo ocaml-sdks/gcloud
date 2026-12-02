@@ -105,7 +105,7 @@ val get :
   ?access_policy_version:int ->
   ?dataset_view:Dataset_view.t ->
   unit ->
-  Schemas_1.Dataset.t Gcloud_runtime.op
+  Schemas_datasets.Dataset.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns the dataset specified by datasetID. # IAM Permissions Requires the \
    [bigquery.datasets.get] permission on the dataset.\n\n\
@@ -140,9 +140,9 @@ val get :
 val insert :
   project_id:string ->
   ?access_policy_version:int ->
-  body:Schemas_1.Dataset.t ->
+  body:Schemas_datasets.Dataset.t ->
   unit ->
-  Schemas_1.Dataset.t Gcloud_runtime.op
+  Schemas_datasets.Dataset.t Gcloud_runtime.op
 (** Creates a new empty dataset. # IAM Permissions Requires the [bigquery.datasets.create] permission on the project.
 
 {b Request:} [POST /bigquery/v2/projects/{projectId}/datasets]
@@ -162,8 +162,8 @@ val list :
   ?max_results:int ->
   ?page_token:string ->
   unit ->
-  ( Schemas_1.Dataset_list.t,
-    Schemas_1.Dataset_list_datasets_item.t )
+  ( Schemas_datasets.Dataset_list.t,
+    Schemas_datasets.Dataset_list_datasets_item.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists all datasets in the specified project to which the user has been granted the READER dataset role. # IAM Permissions Requires no specific IAM permission(s) to use this method. Results are filtered to only include datasets on which the caller has the [bigquery.datasets.get] permission.
@@ -191,9 +191,9 @@ val patch :
   dataset_id:string ->
   ?access_policy_version:int ->
   ?update_mode:Update_mode.t ->
-  body:Schemas_1.Dataset.t ->
+  body:Schemas_datasets.Dataset.t ->
   unit ->
-  Schemas_1.Dataset.t Gcloud_runtime.op
+  Schemas_datasets.Dataset.t Gcloud_runtime.op
 (** Updates information in an existing dataset. The update method replaces the entire dataset resource, whereas the patch method only replaces fields that are provided in the submitted dataset resource. This method supports RFC5789 patch semantics. # IAM Permissions Requires the following IAM permission(s) to use this method: - [bigquery.datasets.update] on the dataset. - [bigquery.datasets.get] on the dataset.
 
 {b Request:} [PATCH /bigquery/v2/projects/{projectId}/datasets/{datasetId}]
@@ -213,9 +213,9 @@ val patch :
 val undelete :
   project_id:string ->
   dataset_id:string ->
-  body:Schemas_1.Undelete_dataset_request.t ->
+  body:Schemas_datasets.Undelete_dataset_request.t ->
   unit ->
-  Schemas_1.Dataset.t Gcloud_runtime.op
+  Schemas_datasets.Dataset.t Gcloud_runtime.op
 (** Undeletes a dataset which is within time travel window based on datasetId. If a time is specified, the dataset version deleted at that time is undeleted, else the last live version is undeleted. # IAM Permissions Requires the following IAM permission(s) to use this method: - [bigquery.datasets.create] on the project. - [bigquery.datasets.get] on the dataset.
 
 {b Request:} [POST /bigquery/v2/projects/{projectId}/datasets/{datasetId}:undelete]
@@ -233,9 +233,9 @@ val update :
   dataset_id:string ->
   ?access_policy_version:int ->
   ?update_mode:Update_update_mode.t ->
-  body:Schemas_1.Dataset.t ->
+  body:Schemas_datasets.Dataset.t ->
   unit ->
-  Schemas_1.Dataset.t Gcloud_runtime.op
+  Schemas_datasets.Dataset.t Gcloud_runtime.op
 (** Updates information in an existing dataset. The update method replaces the entire dataset resource, whereas the patch method only replaces fields that are provided in the submitted dataset resource. # IAM Permissions Requires the [bigquery.datasets.update] permission on the dataset.
 
 {b Request:} [PUT /bigquery/v2/projects/{projectId}/datasets/{datasetId}]

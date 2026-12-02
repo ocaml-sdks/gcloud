@@ -14,7 +14,7 @@ val delete :
   instant_snapshot:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified InstantSnapshot resource. Keep in mind that deleting a single instantSnapshot might not necessarily delete all the data on that instantSnapshot. If any data on the instantSnapshot that is marked for deletion is needed for subsequent instantSnapshots, the data will be moved to the next corresponding instantSnapshot.
 
 For more information, seeDeleting instantSnapshots.
@@ -44,7 +44,7 @@ val get :
   region:string ->
   instant_snapshot:string ->
   unit ->
-  Schemas_98.Instant_snapshot.t Gcloud_runtime.op
+  Schemas_473e4a3d.Instant_snapshot.t Gcloud_runtime.op
 (** Returns the specified InstantSnapshot resource in the specified region.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/instantSnapshots/{instantSnapshot}]
@@ -65,7 +65,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/instantSnapshots/{resource}/getIamPolicy]
@@ -86,9 +86,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_98.Instant_snapshot.t ->
+  body:Schemas_473e4a3d.Instant_snapshot.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates an instant snapshot in the specified region.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/instantSnapshots]
@@ -117,8 +117,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_98.Instant_snapshot_list.t,
-    Schemas_98.Instant_snapshot.t )
+  ( Schemas_473e4a3d.Instant_snapshot_list.t,
+    Schemas_473e4a3d.Instant_snapshot.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -204,9 +204,9 @@ val set_iam_policy :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_120.Region_set_policy_request.t ->
+  body:Schemas_99686d05.Region_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/instantSnapshots/{resource}/setIamPolicy]
@@ -226,9 +226,9 @@ val set_labels :
   region:string ->
   resource:string ->
   ?request_id:string ->
-  body:Schemas_5.Region_set_labels_request.t ->
+  body:Schemas_d9371647.Region_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on a instantSnapshot in the given region. To learn more about labels, read the Labeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/instantSnapshots/{resource}/setLabels]
@@ -255,9 +255,9 @@ val test_iam_permissions :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/instantSnapshots/{resource}/testIamPermissions]

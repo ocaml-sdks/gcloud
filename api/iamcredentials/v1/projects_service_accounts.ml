@@ -14,9 +14,12 @@ let generate_access_token ~name ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_3.Generate_access_token_request.jsont, body))
+         ( Schemas_projects_service_accounts.Generate_access_token_request.jsont,
+           body ))
     ~response:
-      (Gcloud_runtime.Json Schemas_3.Generate_access_token_response.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts.Generate_access_token_response.jsont)
+    ()
 
 let generate_id_token ~name ~body () =
   Gcloud_runtime.make ~meth:`POST
@@ -29,8 +32,12 @@ let generate_id_token ~name ~body () =
            ":generateIdToken";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_3.Generate_id_token_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_3.Generate_id_token_response.jsont)
+      (Gcloud_runtime.Json_body
+         ( Schemas_projects_service_accounts.Generate_id_token_request.jsont,
+           body ))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts.Generate_id_token_response.jsont)
     ()
 
 let get_allowed_locations ~name () =
@@ -44,7 +51,10 @@ let get_allowed_locations ~name () =
            "/allowedLocations";
          ])
     ~response:
-      (Gcloud_runtime.Json Schemas_3.Service_account_allowed_locations.jsont) ()
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts.Service_account_allowed_locations
+         .jsont)
+    ()
 
 let sign_blob ~name ~body () =
   Gcloud_runtime.make ~meth:`POST
@@ -56,8 +66,13 @@ let sign_blob ~name ~body () =
            Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
            ":signBlob";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_3.Sign_blob_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_3.Sign_blob_response.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_service_accounts.Sign_blob_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts.Sign_blob_response.jsont)
+    ()
 
 let sign_jwt ~name ~body () =
   Gcloud_runtime.make ~meth:`POST
@@ -67,5 +82,10 @@ let sign_jwt ~name ~body () =
          [
            "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":signJwt";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_3.Sign_jwt_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_3.Sign_jwt_response.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_service_accounts.Sign_jwt_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_service_accounts.Sign_jwt_response.jsont)
+    ()

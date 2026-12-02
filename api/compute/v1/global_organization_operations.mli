@@ -26,7 +26,7 @@ val get :
   operation:string ->
   ?parent_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Retrieves the specified Operations resource. Gets a list of operations by making a [list()] request.
 
 {b Request:} [GET /compute/v1/locations/global/operations/{operation}]
@@ -48,7 +48,9 @@ val list :
   ?page_token:string ->
   ?parent_id:string ->
   unit ->
-  (Schemas_59.Operation_list.t, Schemas_7.Operation.t) Gcloud_runtime.Page.t
+  ( Schemas_fcfb6ddd.Operation_list.t,
+    Schemas_746e7134.Operation.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves a list of Operation resources contained within the specified \

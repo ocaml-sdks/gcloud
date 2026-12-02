@@ -14,7 +14,7 @@ let get ~project ~region ~resource_id () =
            "/imageViews/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id resource_id);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_73.Image_view.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_image_views.Image_view.jsont) ()
 
 let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://compute.googleapis.com/"
@@ -41,10 +41,10 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_73.Image_views_list_response.items with
+              match r.Schemas_image_views.Image_views_list_response.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_73.Image_views_list_response.next_page_token)
-            Schemas_73.Image_views_list_response.jsont))
+              r.Schemas_image_views.Image_views_list_response.next_page_token)
+            Schemas_image_views.Image_views_list_response.jsont))
     ()

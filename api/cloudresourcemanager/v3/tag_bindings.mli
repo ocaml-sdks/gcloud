@@ -10,9 +10,10 @@
 
 val create :
   ?validate_only:bool ->
-  body:Schemas_7.Tag_binding.t ->
+  body:Schemas_tag_bindings.Tag_binding.t ->
   unit ->
-  Schemas_7.Tag_binding.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_tag_bindings.Tag_binding.t Gcloud_runtime.Operation.t
+  Gcloud_runtime.op
 (** Creates a TagBinding between a TagValue and a Google Cloud resource.
 
 {b Request:} [POST /v3/tagBindings]
@@ -44,8 +45,8 @@ val list :
   ?page_token:string ->
   ?parent:string ->
   unit ->
-  ( Schemas_7.List_tag_bindings_response.t,
-    Schemas_7.Tag_binding.t )
+  ( Schemas_tag_bindings.List_tag_bindings_response.t,
+    Schemas_tag_bindings.Tag_binding.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

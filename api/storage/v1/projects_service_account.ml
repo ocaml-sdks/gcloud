@@ -14,4 +14,6 @@ let get ~project_id ?user_project () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
-    ~response:(Gcloud_runtime.Json Schemas_6.Service_account.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_projects_service_account.Service_account.jsont) ()

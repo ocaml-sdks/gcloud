@@ -11,9 +11,15 @@
 val create :
   parent:string ->
   ?workforce_pool_provider_scim_tenant_id:string ->
-  body:Schemas_26.Workforce_pool_provider_scim_tenant.t ->
+  body:
+    Schemas_locations_workforce_pools_providers_scim_tenants
+    .Workforce_pool_provider_scim_tenant
+    .t ->
   unit ->
-  Schemas_26.Workforce_pool_provider_scim_tenant.t Gcloud_runtime.op
+  Schemas_locations_workforce_pools_providers_scim_tenants
+  .Workforce_pool_provider_scim_tenant
+  .t
+  Gcloud_runtime.op
 (** Gemini Enterprise and Looker only. Creates a new WorkforcePoolProviderScimTenant in a WorkforcePoolProvider. You cannot reuse the name of a deleted SCIM tenant until 30 days after deletion.
 
 {b Request:} [POST /v1/{parent}/scimTenants]
@@ -30,7 +36,10 @@ val delete :
   name:string ->
   ?hard_delete:bool ->
   unit ->
-  Schemas_26.Workforce_pool_provider_scim_tenant.t Gcloud_runtime.op
+  Schemas_locations_workforce_pools_providers_scim_tenants
+  .Workforce_pool_provider_scim_tenant
+  .t
+  Gcloud_runtime.op
 (** Gemini Enterprise and Looker only. Deletes a WorkforcePoolProviderScimTenant. You can undelete a SCIM tenant for 30 days. After 30 days, deletion is permanent. You cannot update deleted SCIM tenants. However, you can view and list them.
 
 {b Request:} [DELETE /v1/{name}]
@@ -46,7 +55,10 @@ val delete :
 val get :
   name:string ->
   unit ->
-  Schemas_26.Workforce_pool_provider_scim_tenant.t Gcloud_runtime.op
+  Schemas_locations_workforce_pools_providers_scim_tenants
+  .Workforce_pool_provider_scim_tenant
+  .t
+  Gcloud_runtime.op
 (** Gemini Enterprise and Looker only. Gets an individual WorkforcePoolProviderScimTenant.
 
 {b Request:} [GET /v1/{name}]
@@ -59,9 +71,9 @@ val get :
 
 val get_iam_policy :
   resource:string ->
-  body:Schemas_5.Get_iam_policy_request.t ->
+  body:Schemas_5474efd8.Get_iam_policy_request.t ->
   unit ->
-  Schemas_6.Policy.t Gcloud_runtime.op
+  Schemas_cd13015b.Policy.t Gcloud_runtime.op
 (** Gets IAM policies on a WorkforcePool.
 
 {b Request:} [POST /v1/{resource}:getIamPolicy]
@@ -78,8 +90,12 @@ val list :
   ?page_token:string ->
   ?show_deleted:bool ->
   unit ->
-  ( Schemas_26.List_workforce_pool_provider_scim_tenants_response.t,
-    Schemas_26.Workforce_pool_provider_scim_tenant.t )
+  ( Schemas_locations_workforce_pools_providers_scim_tenants
+    .List_workforce_pool_provider_scim_tenants_response
+    .t,
+    Schemas_locations_workforce_pools_providers_scim_tenants
+    .Workforce_pool_provider_scim_tenant
+    .t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Gemini Enterprise and Looker only. Lists all non-deleted WorkforcePoolProviderScimTenants in a WorkforcePoolProvider. If [show_deleted] is set to [true], then deleted SCIM tenants are also listed.
@@ -103,9 +119,15 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_26.Workforce_pool_provider_scim_tenant.t ->
+  body:
+    Schemas_locations_workforce_pools_providers_scim_tenants
+    .Workforce_pool_provider_scim_tenant
+    .t ->
   unit ->
-  Schemas_26.Workforce_pool_provider_scim_tenant.t Gcloud_runtime.op
+  Schemas_locations_workforce_pools_providers_scim_tenants
+  .Workforce_pool_provider_scim_tenant
+  .t
+  Gcloud_runtime.op
 (** Gemini Enterprise and Looker only. Updates an existing WorkforcePoolProviderScimTenant.
 
 {b Request:} [PATCH /v1/{name}]
@@ -120,9 +142,9 @@ val patch :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_6.Set_iam_policy_request.t ->
+  body:Schemas_cd13015b.Set_iam_policy_request.t ->
   unit ->
-  Schemas_6.Policy.t Gcloud_runtime.op
+  Schemas_cd13015b.Policy.t Gcloud_runtime.op
 (** Sets IAM policies on a WorkforcePool.
 
 {b Request:} [POST /v1/{resource}:setIamPolicy]
@@ -135,9 +157,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_6.Test_iam_permissions_request.t ->
+  body:Schemas_cd13015b.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_6.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_cd13015b.Test_iam_permissions_response.t Gcloud_runtime.op
 (** Returns the caller's permissions on the WorkforcePool. If the pool doesn't exist, this call returns an empty set of permissions. It doesn't return a [NOT_FOUND] error.
 
 {b Request:} [POST /v1/{resource}:testIamPermissions]
@@ -150,9 +172,15 @@ val test_iam_permissions :
 
 val undelete :
   name:string ->
-  body:Schemas_26.Undelete_workforce_pool_provider_scim_tenant_request.t ->
+  body:
+    Schemas_locations_workforce_pools_providers_scim_tenants
+    .Undelete_workforce_pool_provider_scim_tenant_request
+    .t ->
   unit ->
-  Schemas_26.Workforce_pool_provider_scim_tenant.t Gcloud_runtime.op
+  Schemas_locations_workforce_pools_providers_scim_tenants
+  .Workforce_pool_provider_scim_tenant
+  .t
+  Gcloud_runtime.op
 (** Gemini Enterprise and Looker only. Undeletes a WorkforcePoolProviderScimTenant, that was deleted fewer than 30 days ago.
 
 {b Request:} [POST /v1/{name}:undelete]

@@ -17,7 +17,10 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_155.Health_aggregation_policy_aggregated_list.t Gcloud_runtime.op
+  Schemas_region_health_aggregation_policies
+  .Health_aggregation_policy_aggregated_list
+  .t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all HealthAggregationPolicy resources, regional and \
    global, available to the specified project.\n\n\
@@ -111,7 +114,7 @@ val delete :
   health_aggregation_policy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified HealthAggregationPolicy in the given region.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/healthAggregationPolicies/{healthAggregationPolicy}]
@@ -139,7 +142,8 @@ val get :
   region:string ->
   health_aggregation_policy:string ->
   unit ->
-  Schemas_155.Health_aggregation_policy.t Gcloud_runtime.op
+  Schemas_region_health_aggregation_policies.Health_aggregation_policy.t
+  Gcloud_runtime.op
 (** Returns the specified HealthAggregationPolicy resource in the given region.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/healthAggregationPolicies/{healthAggregationPolicy}]
@@ -158,9 +162,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_155.Health_aggregation_policy.t ->
+  body:Schemas_region_health_aggregation_policies.Health_aggregation_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Create a HealthAggregationPolicy in the specified project in the given region using the parameters that are included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/healthAggregationPolicies]
@@ -189,8 +193,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_155.Health_aggregation_policy_list.t,
-    Schemas_155.Health_aggregation_policy.t )
+  ( Schemas_region_health_aggregation_policies.Health_aggregation_policy_list.t,
+    Schemas_region_health_aggregation_policies.Health_aggregation_policy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -276,9 +280,9 @@ val patch :
   region:string ->
   health_aggregation_policy:string ->
   ?request_id:string ->
-  body:Schemas_155.Health_aggregation_policy.t ->
+  body:Schemas_region_health_aggregation_policies.Health_aggregation_policy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified regional HealthAggregationPolicy resource with the data included in the request. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/regions/{region}/healthAggregationPolicies/{healthAggregationPolicy}]
@@ -305,9 +309,9 @@ val test_iam_permissions :
   project:string ->
   region:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/healthAggregationPolicies/{resource}/testIamPermissions]

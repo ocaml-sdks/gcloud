@@ -37,9 +37,9 @@ val insert_all :
   project_id:string ->
   dataset_id:string ->
   table_id:string ->
-  body:Schemas_21.Table_data_insert_all_request.t ->
+  body:Schemas_tabledata.Table_data_insert_all_request.t ->
   unit ->
-  Schemas_21.Table_data_insert_all_response.t Gcloud_runtime.op
+  Schemas_tabledata.Table_data_insert_all_response.t Gcloud_runtime.op
 (** Streams data into BigQuery one record at a time without needing to run a load job. # IAM Permissions Requires the following IAM permission(s) to use this method: - [bigquery.tables.updateData] on the table. - [bigquery.tables.get] on the table. - [bigquery.datasets.get] on the dataset.
 
 {b Request:} [POST /bigquery/v2/projects/{projectId}/datasets/{datasetId}/tables/{tableId}/insertAll]
@@ -66,7 +66,9 @@ val list :
   ?selected_fields:string ->
   ?start_index:int64 ->
   unit ->
-  (Schemas_21.Table_data_list.t, Schemas_13.Table_row.t) Gcloud_runtime.Page.t
+  ( Schemas_tabledata.Table_data_list.t,
+    Schemas_fa9806f4.Table_row.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "List the content of a table in rows. # IAM Permissions Requires the \

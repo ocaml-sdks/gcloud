@@ -6,14 +6,14 @@ let create ~body () =
   Gcloud_runtime.make ~meth:`POST
     ~base_url:"https://cloudresourcemanager.googleapis.com/"
     ~path:(Stdlib.String.concat "" [ "/v3/projects" ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_6.Project.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_projects.Project.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://cloudresourcemanager.googleapis.com/"
                ~get:"/v3/{+name}" ())
-            Schemas_6.Project.jsont))
+            Schemas_projects.Project.jsont))
     ()
 
 let delete ~name () =
@@ -28,7 +28,7 @@ let delete ~name () =
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://cloudresourcemanager.googleapis.com/"
                ~get:"/v3/{+name}" ())
-            Schemas_6.Project.jsont))
+            Schemas_projects.Project.jsont))
     ()
 
 let get ~name () =
@@ -37,7 +37,7 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v3/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_6.Project.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_projects.Project.jsont) ()
 
 let get_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST
@@ -50,8 +50,9 @@ let get_iam_policy ~resource ~body () =
            ":getIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_5.Get_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_5.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_5e4df6d6.Get_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_5e4df6d6.Policy.jsont) ()
 
 let list ?page_size ?page_token ?parent ?show_deleted () =
   Gcloud_runtime.make ~meth:`GET
@@ -70,11 +71,11 @@ let list ?page_size ?page_token ?parent ?show_deleted () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_6.List_projects_response.projects)
+            ~items:(fun r -> r.Schemas_projects.List_projects_response.projects)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_6.List_projects_response.next_page_token)
-            Schemas_6.List_projects_response.jsont))
+                r.Schemas_projects.List_projects_response.next_page_token)
+            Schemas_projects.List_projects_response.jsont))
     ()
 
 let move ~name ~body () =
@@ -84,14 +85,15 @@ let move ~name ~body () =
       (Stdlib.String.concat ""
          [ "/v3/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":move" ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_6.Move_project_request.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_projects.Move_project_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://cloudresourcemanager.googleapis.com/"
                ~get:"/v3/{+name}" ())
-            Schemas_6.Project.jsont))
+            Schemas_projects.Project.jsont))
     ()
 
 let patch ~name ?update_mask ~body () =
@@ -103,14 +105,14 @@ let patch ~name ?update_mask ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_6.Project.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_projects.Project.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://cloudresourcemanager.googleapis.com/"
                ~get:"/v3/{+name}" ())
-            Schemas_6.Project.jsont))
+            Schemas_projects.Project.jsont))
     ()
 
 let search ?page_size ?page_token ?query () =
@@ -128,11 +130,12 @@ let search ?page_size ?page_token ?query () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_6.Search_projects_response.projects)
+            ~items:(fun r ->
+              r.Schemas_projects.Search_projects_response.projects)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_6.Search_projects_response.next_page_token)
-            Schemas_6.Search_projects_response.jsont))
+                r.Schemas_projects.Search_projects_response.next_page_token)
+            Schemas_projects.Search_projects_response.jsont))
     ()
 
 let set_iam_policy ~resource ~body () =
@@ -146,8 +149,9 @@ let set_iam_policy ~resource ~body () =
            ":setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_5.Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_5.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_5e4df6d6.Set_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_5e4df6d6.Policy.jsont) ()
 
 let test_iam_permissions ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST
@@ -161,9 +165,10 @@ let test_iam_permissions ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_5.Test_iam_permissions_request.jsont, body))
+         (Schemas_5e4df6d6.Test_iam_permissions_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_5.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_5e4df6d6.Test_iam_permissions_response.jsont)
+    ()
 
 let undelete ~name ~body () =
   Gcloud_runtime.make ~meth:`POST
@@ -176,14 +181,15 @@ let undelete ~name ~body () =
            ":undelete";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_6.Undelete_project_request.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_projects.Undelete_project_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://cloudresourcemanager.googleapis.com/"
                ~get:"/v3/{+name}" ())
-            Schemas_6.Project.jsont))
+            Schemas_projects.Project.jsont))
     ()
 
 (** {1 Subresources} *)

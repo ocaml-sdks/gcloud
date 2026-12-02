@@ -13,7 +13,7 @@ val delete :
   snapshot:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified Snapshot resource. Keep in mind that deleting a single snapshot might not necessarily delete all the data on that snapshot. If any data on the snapshot that is marked for deletion is needed for subsequent snapshots, the data will be moved to the next corresponding snapshot.
 
 For more information, seeDeleting snapshots.
@@ -40,7 +40,7 @@ val get :
   project:string ->
   snapshot:string ->
   unit ->
-  Schemas_166.Snapshot.t Gcloud_runtime.op
+  Schemas_3a29bdd2.Snapshot.t Gcloud_runtime.op
 (** Returns the specified Snapshot resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/snapshots/{snapshot}]
@@ -58,7 +58,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/snapshots/{resource}/getIamPolicy]
@@ -76,9 +76,9 @@ val get_iam_policy :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_166.Snapshot.t ->
+  body:Schemas_3a29bdd2.Snapshot.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a snapshot in the specified project using the data included in the request. For regular snapshot creation, consider using this method instead of disks.createSnapshot, as this method supports more features, such as creating snapshots in a project different from the source disk project.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/snapshots]
@@ -104,7 +104,9 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  (Schemas_172.Snapshot_list.t, Schemas_166.Snapshot.t) Gcloud_runtime.Page.t
+  ( Schemas_fbf10498.Snapshot_list.t,
+    Schemas_3a29bdd2.Snapshot.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of Snapshot resources contained within the specified \
@@ -185,9 +187,9 @@ val list :
 val set_iam_policy :
   project:string ->
   resource:string ->
-  body:Schemas_106.Global_set_policy_request.t ->
+  body:Schemas_b58fae60.Global_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/snapshots/{resource}/setIamPolicy]
@@ -203,9 +205,9 @@ val set_iam_policy :
 val set_labels :
   project:string ->
   resource:string ->
-  body:Schemas_175.Global_set_labels_request.t ->
+  body:Schemas_d35cdfb4.Global_set_labels_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the labels on a snapshot. To learn more about labels, read theLabeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/snapshots/{resource}/setLabels]
@@ -223,9 +225,9 @@ val set_labels :
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/snapshots/{resource}/testIamPermissions]
@@ -242,9 +244,9 @@ val update_kms_key :
   project:string ->
   snapshot:string ->
   ?request_id:string ->
-  body:Schemas_25.Snapshot_update_kms_key_request.t ->
+  body:Schemas_snapshots.Snapshot_update_kms_key_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Rotates the customer-managed encryption key to the latest version for the specified snapshot.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/snapshots/{snapshot}/updateKmsKey]

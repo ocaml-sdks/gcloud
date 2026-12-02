@@ -21,7 +21,7 @@ let delete ~project ~firewall ?request_id () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let get ~project ~firewall () =
@@ -34,7 +34,7 @@ let get ~project ~firewall () =
            "/global/firewalls/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id firewall);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_24.Firewall.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_71970457.Firewall.jsont) ()
 
 let insert ~project ?request_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://compute.googleapis.com/"
@@ -48,14 +48,14 @@ let insert ~project ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_24.Firewall.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_71970457.Firewall.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
@@ -81,11 +81,11 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_23.Firewall_list.items with
+              match r.Schemas_firewalls.Firewall_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_23.Firewall_list.next_page_token)
-            Schemas_23.Firewall_list.jsont))
+            ~next:(fun r -> r.Schemas_firewalls.Firewall_list.next_page_token)
+            Schemas_firewalls.Firewall_list.jsont))
     ()
 
 let patch ~project ~firewall ?request_id ~body () =
@@ -101,14 +101,14 @@ let patch ~project ~firewall ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_24.Firewall.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_71970457.Firewall.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let test_iam_permissions ~project ~resource ~body () =
@@ -123,8 +123,10 @@ let test_iam_permissions ~project ~resource ~body () =
            "/testIamPermissions";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_8.Test_permissions_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Test_permissions_response.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~response:
+      (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()
 
 let update ~project ~firewall ?request_id ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://compute.googleapis.com/"
@@ -139,12 +141,12 @@ let update ~project ~firewall ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_24.Firewall.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_71970457.Firewall.jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

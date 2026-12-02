@@ -13,7 +13,7 @@ val get :
   region:string ->
   resource_id:string ->
   unit ->
-  Schemas_73.Image_view.t Gcloud_runtime.op
+  Schemas_image_views.Image_view.t Gcloud_runtime.op
 (** Returns the specified global ImageView resource, with a regional context.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/imageViews/{resourceId}]
@@ -36,8 +36,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_73.Image_views_list_response.t,
-    Schemas_73.Image_view.t )
+  ( Schemas_image_views.Image_views_list_response.t,
+    Schemas_image_views.Image_view.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

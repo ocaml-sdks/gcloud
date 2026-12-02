@@ -17,8 +17,10 @@ let create ~parent ~body () =
          [
            "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id parent); "/roles";
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_7.Create_role_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Role.jsont) ()
+    ~body:
+      (Gcloud_runtime.Json_body
+         (Schemas_f13966a9.Create_role_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_2d7dc339.Role.jsont) ()
 
 let delete ~name ?etag () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://iam.googleapis.com/"
@@ -28,14 +30,14 @@ let delete ~name ?etag () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "etag" Gcloud_runtime.base64_encode etag ])
-    ~response:(Gcloud_runtime.Json Schemas_8.Role.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_2d7dc339.Role.jsont) ()
 
 let get ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://iam.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:(Gcloud_runtime.Json Schemas_8.Role.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_2d7dc339.Role.jsont) ()
 
 let list ~parent ?page_size ?page_token ?show_deleted ?view () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://iam.googleapis.com/"
@@ -57,10 +59,11 @@ let list ~parent ?page_size ?page_token ?show_deleted ?view () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_8.List_roles_response.roles)
+            ~items:(fun r -> r.Schemas_2d7dc339.List_roles_response.roles)
             ~next:(fun r ->
-              Stdlib.Option.Some r.Schemas_8.List_roles_response.next_page_token)
-            Schemas_8.List_roles_response.jsont))
+              Stdlib.Option.Some
+                r.Schemas_2d7dc339.List_roles_response.next_page_token)
+            Schemas_2d7dc339.List_roles_response.jsont))
     ()
 
 let patch ~name ?update_mask ~body () =
@@ -71,8 +74,8 @@ let patch ~name ?update_mask ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_8.Role.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Role.jsont) ()
+    ~body:(Gcloud_runtime.Json_body (Schemas_2d7dc339.Role.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_2d7dc339.Role.jsont) ()
 
 let undelete ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://iam.googleapis.com/"
@@ -84,5 +87,6 @@ let undelete ~name ~body () =
            ":undelete";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_7.Undelete_role_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_8.Role.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_f13966a9.Undelete_role_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_2d7dc339.Role.jsont) ()

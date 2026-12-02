@@ -10,9 +10,9 @@
 
 val create :
   name:string ->
-  body:Schemas_6.Topic.t ->
+  body:Schemas_projects_topics.Topic.t ->
   unit ->
-  Schemas_6.Topic.t Gcloud_runtime.op
+  Schemas_projects_topics.Topic.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates the given topic with the given name. See the \
    {{:https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names} \
@@ -41,7 +41,8 @@ val delete : topic:string -> unit -> unit Gcloud_runtime.op
 
 @param topic Required. Name of the topic to delete. Format is [projects/{project}/topics/{topic}]. Pattern: [^projects/[^/]+/topics/[^/]+$]. *)
 
-val get : topic:string -> unit -> Schemas_6.Topic.t Gcloud_runtime.op
+val get :
+  topic:string -> unit -> Schemas_projects_topics.Topic.t Gcloud_runtime.op
 (** Gets the configuration of a topic.
 
 {b Request:} [GET /v1/{topic}]
@@ -56,7 +57,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_2.Policy.t Gcloud_runtime.op
+  Schemas_3bb5d264.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 
 {b Request:} [GET /v1/{resource}:getIamPolicy]
@@ -74,7 +75,9 @@ val list :
   ?page_size:int ->
   ?page_token:string ->
   unit ->
-  (Schemas_6.List_topics_response.t, Schemas_6.Topic.t) Gcloud_runtime.Page.t
+  ( Schemas_projects_topics.List_topics_response.t,
+    Schemas_projects_topics.Topic.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 (** Lists matching topics.
 
@@ -94,9 +97,9 @@ val list :
 
 val patch :
   name:string ->
-  body:Schemas_6.Update_topic_request.t ->
+  body:Schemas_projects_topics.Update_topic_request.t ->
   unit ->
-  Schemas_6.Topic.t Gcloud_runtime.op
+  Schemas_projects_topics.Topic.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates an existing topic by updating the fields specified in the update \
    mask. Note that certain properties of a topic are not modifiable.\n\n\
@@ -115,9 +118,9 @@ val patch :
 
 val publish :
   topic:string ->
-  body:Schemas_6.Publish_request.t ->
+  body:Schemas_projects_topics.Publish_request.t ->
   unit ->
-  Schemas_6.Publish_response.t Gcloud_runtime.op
+  Schemas_projects_topics.Publish_response.t Gcloud_runtime.op
 (** Adds one or more messages to the topic. Returns [NOT_FOUND] if the topic does not exist.
 
 {b Request:} [POST /v1/{topic}:publish]
@@ -130,9 +133,9 @@ val publish :
 
 val set_iam_policy :
   resource:string ->
-  body:Schemas_2.Set_iam_policy_request.t ->
+  body:Schemas_3bb5d264.Set_iam_policy_request.t ->
   unit ->
-  Schemas_2.Policy.t Gcloud_runtime.op
+  Schemas_3bb5d264.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy. Can return [NOT_FOUND], [INVALID_ARGUMENT], and [PERMISSION_DENIED] errors.
 
 {b Request:} [POST /v1/{resource}:setIamPolicy]
@@ -145,9 +148,9 @@ val set_iam_policy :
 
 val test_iam_permissions :
   resource:string ->
-  body:Schemas_2.Test_iam_permissions_request.t ->
+  body:Schemas_3bb5d264.Test_iam_permissions_request.t ->
   unit ->
-  Schemas_2.Test_iam_permissions_response.t Gcloud_runtime.op
+  Schemas_3bb5d264.Test_iam_permissions_response.t Gcloud_runtime.op
 [@@ocaml.doc
   "Returns permissions that a caller has on the specified resource. If the \
    resource does not exist, this will return an empty set of permissions, not \

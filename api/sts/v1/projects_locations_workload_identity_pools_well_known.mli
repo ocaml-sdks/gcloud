@@ -9,7 +9,9 @@
     Each function describes a request; run it with a transport. *)
 
 val get_openid_configuration :
-  name:string -> unit -> Schemas_2.Open_id_provider_config.t Gcloud_runtime.op
+  name:string ->
+  unit ->
+  Schemas_2e85a28d.Open_id_provider_config.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets the OIDC provider configuration for an agentic or managed workload \
    identity pool following \

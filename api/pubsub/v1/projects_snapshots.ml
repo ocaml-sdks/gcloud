@@ -8,8 +8,9 @@ let create ~name ~body () =
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_3.Create_snapshot_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_3.Snapshot.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_snapshots.Create_snapshot_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_projects_snapshots.Snapshot.jsont) ()
 
 let delete ~snapshot () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://pubsub.googleapis.com/"
@@ -23,7 +24,7 @@ let get ~snapshot () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id snapshot) ])
-    ~response:(Gcloud_runtime.Json Schemas_3.Snapshot.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_projects_snapshots.Snapshot.jsont) ()
 
 let get_iam_policy ~resource ?options_requested_policy_version () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
@@ -40,7 +41,7 @@ let get_iam_policy ~resource ?options_requested_policy_version () =
            Gcloud_runtime.Query.opt "options.requestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_2.Policy.jsont) ()
+    ~response:(Gcloud_runtime.Json Schemas_3bb5d264.Policy.jsont) ()
 
 let list ~project ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://pubsub.googleapis.com/"
@@ -61,11 +62,14 @@ let list ~project ?page_size ?page_token () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r -> r.Schemas_3.List_snapshots_response.snapshots)
+            ~items:(fun r ->
+              r.Schemas_projects_snapshots.List_snapshots_response.snapshots)
             ~next:(fun r ->
               Stdlib.Option.Some
-                r.Schemas_3.List_snapshots_response.next_page_token)
-            Schemas_3.List_snapshots_response.jsont))
+                r
+                  .Schemas_projects_snapshots.List_snapshots_response
+                   .next_page_token)
+            Schemas_projects_snapshots.List_snapshots_response.jsont))
     ()
 
 let patch ~name ~body () =
@@ -74,8 +78,9 @@ let patch ~name ~body () =
       (Stdlib.String.concat ""
          [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_3.Update_snapshot_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_3.Snapshot.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_projects_snapshots.Update_snapshot_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_projects_snapshots.Snapshot.jsont) ()
 
 let set_iam_policy ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -87,8 +92,9 @@ let set_iam_policy ~resource ~body () =
            ":setIamPolicy";
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_2.Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_2.Policy.jsont) ()
+      (Gcloud_runtime.Json_body
+         (Schemas_3bb5d264.Set_iam_policy_request.jsont, body))
+    ~response:(Gcloud_runtime.Json Schemas_3bb5d264.Policy.jsont) ()
 
 let test_iam_permissions ~resource ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://pubsub.googleapis.com/"
@@ -101,6 +107,7 @@ let test_iam_permissions ~resource ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_2.Test_iam_permissions_request.jsont, body))
+         (Schemas_3bb5d264.Test_iam_permissions_request.jsont, body))
     ~response:
-      (Gcloud_runtime.Json Schemas_2.Test_iam_permissions_response.jsont) ()
+      (Gcloud_runtime.Json Schemas_3bb5d264.Test_iam_permissions_response.jsont)
+    ()

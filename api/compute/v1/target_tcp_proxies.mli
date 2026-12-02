@@ -17,7 +17,8 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_42.Target_tcp_proxy_aggregated_list.t Gcloud_runtime.op
+  Schemas_target_tcp_proxies.Target_tcp_proxy_aggregated_list.t
+  Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all TargetTcpProxy resources, regional and global, \
    available to the specified project.\n\n\
@@ -110,7 +111,7 @@ val delete :
   target_tcp_proxy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified TargetTcpProxy resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/targetTcpProxies/{targetTcpProxy}]
@@ -135,7 +136,7 @@ val get :
   project:string ->
   target_tcp_proxy:string ->
   unit ->
-  Schemas_181.Target_tcp_proxy.t Gcloud_runtime.op
+  Schemas_ef83ec14.Target_tcp_proxy.t Gcloud_runtime.op
 (** Returns the specified TargetTcpProxy resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/targetTcpProxies/{targetTcpProxy}]
@@ -151,9 +152,9 @@ val get :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_181.Target_tcp_proxy.t ->
+  body:Schemas_ef83ec14.Target_tcp_proxy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a TargetTcpProxy resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetTcpProxies]
@@ -179,8 +180,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_181.Target_tcp_proxy_list.t,
-    Schemas_181.Target_tcp_proxy.t )
+  ( Schemas_ef83ec14.Target_tcp_proxy_list.t,
+    Schemas_ef83ec14.Target_tcp_proxy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -263,9 +264,10 @@ val set_backend_service :
   project:string ->
   target_tcp_proxy:string ->
   ?request_id:string ->
-  body:Schemas_42.Target_tcp_proxies_set_backend_service_request.t ->
+  body:
+    Schemas_target_tcp_proxies.Target_tcp_proxies_set_backend_service_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes the BackendService for TargetTcpProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetTcpProxies/{targetTcpProxy}/setBackendService]
@@ -290,9 +292,9 @@ val set_proxy_header :
   project:string ->
   target_tcp_proxy:string ->
   ?request_id:string ->
-  body:Schemas_42.Target_tcp_proxies_set_proxy_header_request.t ->
+  body:Schemas_target_tcp_proxies.Target_tcp_proxies_set_proxy_header_request.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes the ProxyHeaderType for TargetTcpProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetTcpProxies/{targetTcpProxy}/setProxyHeader]
@@ -316,9 +318,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/targetTcpProxies/{resource}/testIamPermissions]

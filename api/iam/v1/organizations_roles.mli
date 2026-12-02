@@ -30,9 +30,9 @@ end
 
 val create :
   parent:string ->
-  body:Schemas_7.Create_role_request.t ->
+  body:Schemas_f13966a9.Create_role_request.t ->
   unit ->
-  Schemas_8.Role.t Gcloud_runtime.op
+  Schemas_2d7dc339.Role.t Gcloud_runtime.op
 [@@ocaml.doc
   "Creates a new custom Role.\n\n\
    {b Request:} [POST /v1/{parent}/roles]\n\n\
@@ -62,7 +62,10 @@ val create :
    organization ID. Pattern: [^organizations/[^/]+$]."]
 
 val delete :
-  name:string -> ?etag:string -> unit -> Schemas_8.Role.t Gcloud_runtime.op
+  name:string ->
+  ?etag:string ->
+  unit ->
+  Schemas_2d7dc339.Role.t Gcloud_runtime.op
 [@@ocaml.doc
   "Deletes a custom Role. When you delete a custom role, the following changes \
    occur immediately: * You cannot bind a principal to the custom role in an \
@@ -105,7 +108,7 @@ val delete :
    ID or organization ID. Pattern: [^organizations/[^/]+/roles/[^/]+$].\n\n\
    @param etag Used to perform a consistent read-modify-write."]
 
-val get : name:string -> unit -> Schemas_8.Role.t Gcloud_runtime.op
+val get : name:string -> unit -> Schemas_2d7dc339.Role.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets the definition of a Role.\n\n\
    {b Request:} [GET /v1/{name}]\n\n\
@@ -149,7 +152,9 @@ val list :
   ?show_deleted:bool ->
   ?view:View.t ->
   unit ->
-  (Schemas_8.List_roles_response.t, Schemas_8.Role.t) Gcloud_runtime.Page.t
+  ( Schemas_2d7dc339.List_roles_response.t,
+    Schemas_2d7dc339.Role.t )
+  Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
   "Lists every predefined Role that IAM supports, or every custom role that is \
@@ -200,9 +205,9 @@ val list :
 val patch :
   name:string ->
   ?update_mask:string ->
-  body:Schemas_8.Role.t ->
+  body:Schemas_2d7dc339.Role.t ->
   unit ->
-  Schemas_8.Role.t Gcloud_runtime.op
+  Schemas_2d7dc339.Role.t Gcloud_runtime.op
 [@@ocaml.doc
   "Updates the definition of a custom Role.\n\n\
    {b Request:} [PATCH /v1/{name}]\n\n\
@@ -237,9 +242,9 @@ val patch :
 
 val undelete :
   name:string ->
-  body:Schemas_7.Undelete_role_request.t ->
+  body:Schemas_f13966a9.Undelete_role_request.t ->
   unit ->
-  Schemas_8.Role.t Gcloud_runtime.op
+  Schemas_2d7dc339.Role.t Gcloud_runtime.op
 [@@ocaml.doc
   "Undeletes a custom Role.\n\n\
    {b Request:} [POST /v1/{name}:undelete]\n\n\

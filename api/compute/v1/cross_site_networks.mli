@@ -13,7 +13,7 @@ val delete :
   cross_site_network:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified cross-site network in the given scope.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/crossSiteNetworks/{crossSiteNetwork}]
@@ -38,7 +38,7 @@ val get :
   project:string ->
   cross_site_network:string ->
   unit ->
-  Schemas_139.Cross_site_network.t Gcloud_runtime.op
+  Schemas_cross_site_networks.Cross_site_network.t Gcloud_runtime.op
 (** Returns the specified cross-site network in the given scope.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/crossSiteNetworks/{crossSiteNetwork}]
@@ -55,9 +55,9 @@ val insert :
   project:string ->
   ?request_id:string ->
   ?validate_only:bool ->
-  body:Schemas_139.Cross_site_network.t ->
+  body:Schemas_cross_site_networks.Cross_site_network.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a cross-site network in the specified project in the given scope using the parameters that are included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/crossSiteNetworks]
@@ -85,8 +85,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_139.Cross_site_network_list.t,
-    Schemas_139.Cross_site_network.t )
+  ( Schemas_cross_site_networks.Cross_site_network_list.t,
+    Schemas_cross_site_networks.Cross_site_network.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -170,9 +170,9 @@ val patch :
   ?request_id:string ->
   ?update_mask:string ->
   ?validate_only:bool ->
-  body:Schemas_139.Cross_site_network.t ->
+  body:Schemas_cross_site_networks.Cross_site_network.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified cross-site network with the data included in the request. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/crossSiteNetworks/{crossSiteNetwork}]

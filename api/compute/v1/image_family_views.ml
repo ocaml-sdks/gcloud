@@ -14,4 +14,6 @@ let get ~project ~zone ~family () =
            "/imageFamilyViews/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id family);
          ])
-    ~response:(Gcloud_runtime.Json Schemas_70.Image_family_view.jsont) ()
+    ~response:
+      (Gcloud_runtime.Json Schemas_image_family_views.Image_family_view.jsont)
+    ()

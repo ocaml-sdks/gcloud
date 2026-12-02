@@ -25,7 +25,9 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
            Gcloud_runtime.Query.opt "serviceProjectNumber"
              Stdlib.Int64.to_string service_project_number;
          ])
-    ~response:(Gcloud_runtime.Json Schemas_58.Operation_aggregated_list.jsont)
+    ~response:
+      (Gcloud_runtime.Json
+         Schemas_global_operations.Operation_aggregated_list.jsont)
     ()
 
 let delete ~project ~operation () =
@@ -56,7 +58,7 @@ let get ~project ~operation () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
@@ -82,11 +84,11 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_59.Operation_list.items with
+              match r.Schemas_fcfb6ddd.Operation_list.items with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_59.Operation_list.next_page_token)
-            Schemas_59.Operation_list.jsont))
+            ~next:(fun r -> r.Schemas_fcfb6ddd.Operation_list.next_page_token)
+            Schemas_fcfb6ddd.Operation_list.jsont))
     ()
 
 let wait ~project ~operation () =
@@ -106,5 +108,5 @@ let wait ~project ~operation () =
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
                ~done_value:"DONE" ~wait:true ())
-            Schemas_7.Operation.jsont))
+            Schemas_746e7134.Operation.jsont))
     ()

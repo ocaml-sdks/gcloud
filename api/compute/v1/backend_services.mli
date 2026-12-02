@@ -12,9 +12,9 @@ val add_signed_url_key :
   project:string ->
   backend_service:string ->
   ?request_id:string ->
-  body:Schemas_105.Signed_url_key.t ->
+  body:Schemas_2b7ecc9d.Signed_url_key.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Adds a key for validating requests with signed URLs for this backend service.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendServices/{backendService}/addSignedUrlKey]
@@ -44,7 +44,7 @@ val aggregated_list :
   ?page_token:string ->
   ?service_project_number:int64 ->
   unit ->
-  Schemas_122.Backend_service_aggregated_list.t Gcloud_runtime.op
+  Schemas_backend_services.Backend_service_aggregated_list.t Gcloud_runtime.op
 [@@ocaml.doc
   "Retrieves the list of all BackendService resources, regional and global, \
    available to the specified project.\n\n\
@@ -137,7 +137,7 @@ val delete :
   backend_service:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified BackendService resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/backendServices/{backendService}]
@@ -164,7 +164,7 @@ val delete_signed_url_key :
   key_name:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a key for validating requests with signed URLs for this backend service.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendServices/{backendService}/deleteSignedUrlKey]
@@ -191,7 +191,7 @@ val get :
   project:string ->
   backend_service:string ->
   unit ->
-  Schemas_124.Backend_service.t Gcloud_runtime.op
+  Schemas_aff28c45.Backend_service.t Gcloud_runtime.op
 (** Returns the specified BackendService resource.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/backendServices/{backendService}]
@@ -221,9 +221,9 @@ val get_effective_security_policies :
 val get_health :
   project:string ->
   backend_service:string ->
-  body:Schemas_124.Resource_group_reference.t ->
+  body:Schemas_aff28c45.Resource_group_reference.t ->
   unit ->
-  Schemas_124.Backend_service_group_health.t Gcloud_runtime.op
+  Schemas_aff28c45.Backend_service_group_health.t Gcloud_runtime.op
 [@@ocaml.doc
   "Gets the most recent health check results for this BackendService.\n\n\
    Example request body:\n\n\
@@ -246,7 +246,7 @@ val get_iam_policy :
   resource:string ->
   ?options_requested_policy_version:int ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Gets the access control policy for a resource. May be empty if no such policy or resource exists.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/backendServices/{resource}/getIamPolicy]
@@ -264,9 +264,9 @@ val get_iam_policy :
 val insert :
   project:string ->
   ?request_id:string ->
-  body:Schemas_124.Backend_service.t ->
+  body:Schemas_aff28c45.Backend_service.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a BackendService resource in the specified project using the data included in the request. For more information, see Backend services overview.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendServices]
@@ -292,8 +292,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_124.Backend_service_list.t,
-    Schemas_124.Backend_service.t )
+  ( Schemas_aff28c45.Backend_service_list.t,
+    Schemas_aff28c45.Backend_service.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -379,8 +379,8 @@ val list_usable :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_124.Backend_service_list_usable.t,
-    Schemas_124.Backend_service.t )
+  ( Schemas_aff28c45.Backend_service_list_usable.t,
+    Schemas_aff28c45.Backend_service.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -466,9 +466,9 @@ val patch :
   project:string ->
   backend_service:string ->
   ?request_id:string ->
-  body:Schemas_124.Backend_service.t ->
+  body:Schemas_aff28c45.Backend_service.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified BackendService resource with the data included in the request. For more information, see Backend services overview. This method supports PATCH semantics and uses the JSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/backendServices/{backendService}]
@@ -493,9 +493,9 @@ val set_edge_security_policy :
   project:string ->
   backend_service:string ->
   ?request_id:string ->
-  body:Schemas_107.Security_policy_reference.t ->
+  body:Schemas_600e511d.Security_policy_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the edge security policy for the specified backend service.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendServices/{backendService}/setEdgeSecurityPolicy]
@@ -519,9 +519,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val set_iam_policy :
   project:string ->
   resource:string ->
-  body:Schemas_106.Global_set_policy_request.t ->
+  body:Schemas_b58fae60.Global_set_policy_request.t ->
   unit ->
-  Schemas_109.Policy.t Gcloud_runtime.op
+  Schemas_ee5a516b.Policy.t Gcloud_runtime.op
 (** Sets the access control policy on the specified resource. Replaces any existing policy.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendServices/{resource}/setIamPolicy]
@@ -538,9 +538,9 @@ val set_security_policy :
   project:string ->
   backend_service:string ->
   ?request_id:string ->
-  body:Schemas_107.Security_policy_reference.t ->
+  body:Schemas_600e511d.Security_policy_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the Google Cloud Armor security policy for the specified backend service. For more information, seeGoogle Cloud Armor Overview
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendServices/{backendService}/setSecurityPolicy]
@@ -564,9 +564,9 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val test_iam_permissions :
   project:string ->
   resource:string ->
-  body:Schemas_8.Test_permissions_request.t ->
+  body:Schemas_0cea0858.Test_permissions_request.t ->
   unit ->
-  Schemas_8.Test_permissions_response.t Gcloud_runtime.op
+  Schemas_0cea0858.Test_permissions_response.t Gcloud_runtime.op
 (** Returns permissions that a caller has on the specified resource.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/backendServices/{resource}/testIamPermissions]
@@ -583,9 +583,9 @@ val update :
   project:string ->
   backend_service:string ->
   ?request_id:string ->
-  body:Schemas_124.Backend_service.t ->
+  body:Schemas_aff28c45.Backend_service.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified BackendService resource with the data included in the request. For more information, seeBackend services overview.
 
 {b Request:} [PUT /compute/v1/projects/{project}/global/backendServices/{backendService}]

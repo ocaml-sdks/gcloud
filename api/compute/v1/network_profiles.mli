@@ -12,7 +12,7 @@ val get :
   project:string ->
   network_profile:string ->
   unit ->
-  Schemas_128.Network_profile.t Gcloud_runtime.op
+  Schemas_network_profiles.Network_profile.t Gcloud_runtime.op
 (** Returns the specified network profile.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/networkProfiles/{networkProfile}]
@@ -32,8 +32,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_128.Network_profiles_list_response.t,
-    Schemas_128.Network_profile.t )
+  ( Schemas_network_profiles.Network_profiles_list_response.t,
+    Schemas_network_profiles.Network_profile.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc

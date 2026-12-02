@@ -14,7 +14,7 @@ val delete :
   target_http_proxy:string ->
   ?request_id:string ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes the specified TargetHttpProxy resource.
 
 {b Request:} [DELETE /compute/v1/projects/{project}/regions/{region}/targetHttpProxies/{targetHttpProxy}]
@@ -42,7 +42,7 @@ val get :
   region:string ->
   target_http_proxy:string ->
   unit ->
-  Schemas_177.Target_http_proxy.t Gcloud_runtime.op
+  Schemas_cffe4e0c.Target_http_proxy.t Gcloud_runtime.op
 (** Returns the specified TargetHttpProxy resource in the specified region.
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}/targetHttpProxies/{targetHttpProxy}]
@@ -61,9 +61,9 @@ val insert :
   project:string ->
   region:string ->
   ?request_id:string ->
-  body:Schemas_177.Target_http_proxy.t ->
+  body:Schemas_cffe4e0c.Target_http_proxy.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a TargetHttpProxy resource in the specified project and region using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetHttpProxies]
@@ -92,8 +92,8 @@ val list :
   ?order_by:string ->
   ?page_token:string ->
   unit ->
-  ( Schemas_177.Target_http_proxy_list.t,
-    Schemas_177.Target_http_proxy.t )
+  ( Schemas_cffe4e0c.Target_http_proxy_list.t,
+    Schemas_cffe4e0c.Target_http_proxy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
 [@@ocaml.doc
@@ -180,9 +180,9 @@ val set_url_map :
   region:string ->
   target_http_proxy:string ->
   ?request_id:string ->
-  body:Schemas_178.Url_map_reference.t ->
+  body:Schemas_cbb1b508.Url_map_reference.t ->
   unit ->
-  Schemas_7.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Changes the URL map for TargetHttpProxy.
 
 {b Request:} [POST /compute/v1/projects/{project}/regions/{region}/targetHttpProxies/{targetHttpProxy}/setUrlMap]

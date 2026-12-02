@@ -24,11 +24,11 @@ let list ~parent ?filter ?page_size ?page_token () =
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
               match
-                r.Schemas_20.List_recent_queries_response.recent_queries
+                r.Schemas_7277e4fc.List_recent_queries_response.recent_queries
               with
               | Stdlib.Option.Some l -> l
               | Stdlib.Option.None -> [])
             ~next:(fun r ->
-              r.Schemas_20.List_recent_queries_response.next_page_token)
-            Schemas_20.List_recent_queries_response.jsont))
+              r.Schemas_7277e4fc.List_recent_queries_response.next_page_token)
+            Schemas_7277e4fc.List_recent_queries_response.jsont))
     ()

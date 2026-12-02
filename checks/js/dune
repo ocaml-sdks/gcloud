@@ -12,3 +12,18 @@
   gcloud-api.storage.v1
   openapi-lwt-js
   lwt))
+
+; Live, with credentials (GCLOUD_CHECK_PROJECT): a gzip object downloaded
+; with fetch (node checks/js/gzip.bc.js).
+
+(executable
+ (name gzip)
+ (modes js)
+ (optional)
+ (libraries
+  gcloud.runtime
+  gcloud-lwt
+  gcloud-api.storage.v1
+  openapi-lwt-js
+  js_of_ocaml
+  lwt))

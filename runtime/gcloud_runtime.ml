@@ -34,6 +34,94 @@ let with_headers headers (op : _ op) =
       @ headers;
   }
 
+(* URLs *)
+
+type url = {
+  scheme : string;
+  host : string;
+  port : int option;
+  target : string;
+}
+
+let parse_url u =
+  match String.index_opt u ':' with
+  | Some i when i + 2 < String.length u && String.sub u i 3 = "://" -> (
+      let scheme = String.lowercase_ascii (String.sub u 0 i) in
+      let rest = String.sub u (i + 3) (String.length u - i - 3) in
+      let cut =
+        List.fold_left
+          (fun acc c ->
+            match String.index_opt rest c with
+            | Some j -> min acc j
+            | None -> acc)
+          (String.length rest) [ '/'; '?'; '#' ]
+      in
+      let authority = String.sub rest 0 cut in
+      let target = String.sub rest cut (String.length rest - cut) in
+      (* Fragments are not sent. *)
+      let target =
+        match String.index_opt target '#' with
+        | Some j -> String.sub target 0 j
+        | None -> target
+      in
+      let target =
+        if target = "" || target.[0] = '?' then "/" ^ target else target
+      in
+      (* The port follows the last colon, unless an IPv6 address's. *)
+      let host, port =
+        match String.rindex_opt authority ':' with
+        | Some j when not (String.contains_from authority j ']') -> (
+            let p =
+              String.sub authority (j + 1) (String.length authority - j - 1)
+            in
+            ( String.sub authority 0 j,
+              match int_of_string_opt p with
+              | Some n
+                when p <> ""
+                     && String.for_all (fun c -> c >= '0' && c <= '9') p
+                     && n < 65536 ->
+                  `Port n
+              | _ -> `Bad ))
+        | _ -> (authority, `Default)
+      in
+      let host = String.lowercase_ascii host in
+      let valid c =
+        match c with
+        | 'a' .. 'z' | '0' .. '9' | '-' | '.' | '_' | '[' | ']' | ':' -> true
+        | _ -> false
+      in
+      match port with
+      | (`Port _ | `Default)
+        when (scheme = "http" || scheme = "https")
+             && host <> "" && String.for_all valid host ->
+          Some
+            {
+              scheme;
+              host;
+              port = (match port with `Port n -> Some n | _ -> None);
+              target;
+            }
+      | _ -> None)
+  | _ -> None
+
+let url_origin u =
+  Printf.sprintf "%s://%s%s" u.scheme u.host
+    (match u.port with Some p -> ":" ^ string_of_int p | None -> "")
+
+let is_loopback host =
+  host = "localhost" || host = "[::1]"
+  || String.ends_with ~suffix:".localhost" host
+  ||
+  match String.split_on_char '.' host with
+  | [ "127"; _; _; _ ] as l ->
+      List.for_all
+        (fun s ->
+          s <> ""
+          && String.for_all (fun c -> c >= '0' && c <= '9') s
+          && int_of_string s < 256)
+        l
+  | _ -> false
+
 (* Formats (PLAN 6.7): date-time and date are Openapi_runtime's;
    google-duration and google-fieldmask, protobuf's JSON mapping of
    Duration and FieldMask, are here. *)
@@ -854,15 +942,18 @@ module Operation = struct
              "Gcloud_runtime.Operation: the name %S does not match %S" (name t)
              pattern)
 
-  (* The path of an absolute URL. *)
-  let url_path u =
-    match String.index_opt u ':' with
-    | Some i when i + 2 < String.length u && String.sub u i 3 = "://" -> (
-        let rest = String.sub u (i + 3) (String.length u - i - 3) in
-        match String.index_opt rest '/' with
-        | Some j -> String.sub rest j (String.length rest - j)
-        | None -> "/")
-    | _ -> u
+  (* The path (and query) of a selfLink, which goes to the poller's base
+     URL: an absolute URL's, or an absolute path. *)
+  let url_path t u =
+    match parse_url u with
+    | Some u -> u.target
+    | None when String.starts_with ~prefix:"/" u -> u
+    | None ->
+        invalid_arg
+          (Printf.sprintf
+             "Gcloud_runtime.Operation.get: operation %s has an unreadable \
+              selfLink"
+             (name t))
 
   let blocking t =
     match t.poller with
@@ -883,7 +974,7 @@ module Operation = struct
               ("Gcloud_runtime.Operation.get: operation " ^ name t
              ^ " has no selfLink")
         | Some link ->
-            let path = url_path link in
+            let path = url_path t link in
             (* Organization operations (locations/global/operations) have
                no wait method. *)
             let projects =

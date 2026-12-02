@@ -846,26 +846,33 @@ module Make (Io : IO) = struct
             Openapi_runtime.Raw_body { content_type; data })
           r.body
       in
-      (* Token requests are safe to repeat: retried after a 5xx or a
-         transport error whatever their method. *)
-      let op =
-        Openapi_runtime.make ~meth ~base_url:r.url ~path:""
-          ~headers:(List.filter (fun h -> not (is_ct h)) r.headers)
-          ?body ~idempotent:true ~response:Openapi_runtime.Raw ()
-      in
-      let retry =
-        Openapi_runtime.Retry.make ~max_retries:(max 0 (attempts - 1)) ()
-      in
-      let* r = run ~timeout ~retry op in
-      let rec response : Openapi_runtime.error -> _ = function
-        | Status { status; body; _ } | Unexpected { status; body; _ } ->
-            Ok { Gcloud_runtime.status; headers = []; body }
-        | Api { status; _ } ->
-            Ok { Gcloud_runtime.status; headers = []; body = "" }
-        | Rate_limited { error; _ } -> response error
-        | Transport m | Runtime m -> Error m
-      in
-      return (match r with Ok raw -> Ok raw | Error e -> response e)
+      match Gcloud_runtime.parse_url r.url with
+      | None -> return (Error "not an absolute http(s) URL")
+      | Some u ->
+          (* The URL as given: its origin, then its path and query (a base
+             URL would lose a final /). Token requests are safe to repeat:
+             retried after a 5xx or a transport error whatever their
+             method. *)
+          let op =
+            Openapi_runtime.make ~meth
+              ~base_url:(Gcloud_runtime.url_origin u)
+              ~path:u.target
+              ~headers:(List.filter (fun h -> not (is_ct h)) r.headers)
+              ?body ~idempotent:true ~response:Openapi_runtime.Raw ()
+          in
+          let retry =
+            Openapi_runtime.Retry.make ~max_retries:(max 0 (attempts - 1)) ()
+          in
+          let* r = run ~timeout ~retry op in
+          let rec response : Openapi_runtime.error -> _ = function
+            | Status { status; body; _ } | Unexpected { status; body; _ } ->
+                Ok { Gcloud_runtime.status; headers = []; body }
+            | Api { status; _ } ->
+                Ok { Gcloud_runtime.status; headers = []; body = "" }
+            | Rate_limited { error; _ } -> response error
+            | Transport m | Runtime m -> Error m
+          in
+          return (match r with Ok raw -> Ok raw | Error e -> response e)
     in
     { send; now }
 

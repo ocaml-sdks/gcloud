@@ -355,23 +355,56 @@ module File = struct
     | Ok _ -> Error "not a JSON object"
 end
 
-(* The URLs of federation files, which an untrusted file could point
-   anywhere (review-auth 1): https, and for STS and IAM Credentials, the
-   hosts google-auth-library-python allowed from v2.7.0 to v2.16.0
-   (google/auth/external_account.py at 7ca711f, lines 439-445 and 454-460:
-   _TOKEN_URL_PATTERNS, also for token_info_url, and
-   _SERVICE_ACCOUNT_IMPERSONATION_URL_PATTERNS; removed in v2.16.1, 8b95515,
-   for other universes), with the file's universe domain in place of
-   googleapis.com. A label is [^.\s/\\]+ there; Gcloud_runtime.parse_url
-   allows fewer characters. *)
+(* What a credential file may name (review-auth 1). *)
 
-(* L.svc, svc, svc.L, L-svc, svc-L.p, then .UNIVERSE (STS: optionally
-   .mtls before it). *)
+let normal_universe u = String.lowercase_ascii (String.trim u)
+
+let file_universe (file : File.t) =
+  let rec go : File.t -> string option = function
+    | Authorized_user u -> u.universe_domain
+    | Service_account k -> k.universe_domain
+    | External_account e -> e.universe_domain
+    | External_authorized_user e -> e.universe_domain
+    (* Its IAM Credentials URL is rebuilt in its source's universe. *)
+    | Impersonated i -> go i.source_credentials
+  in
+  normal_universe (Option.value (go file) ~default:default_universe_domain)
+
+(* A file's universe domain decides the hosts its credentials go to
+   (STS, IAM Credentials, the APIs): it must be the one the caller
+   expects, as Google's client libraries compare the client's universe
+   (GOOGLE_CLOUD_UNIVERSE_DOMAIN, else googleapis.com) with the
+   credentials' (google-api-core universe.py, compare_domains). *)
+let check_universe ~universe_domain (file : File.t) =
+  let expected = normal_universe universe_domain in
+  let u = file_universe file in
+  if u = expected then Ok ()
+  else
+    Error
+      (Invalid_credentials
+         (Printf.sprintf
+            "%s: universe_domain %s, not the expected %s (to accept it: \
+             ~universe_domain:%S, or GOOGLE_CLOUD_UNIVERSE_DOMAIN=%s)"
+            (File.kind file) u expected u u))
+
+(* The hosts of STS and IAM Credentials in universe U, from
+   google-auth-library-python 2.7.0 to 2.16.0 (google/auth/external_account.py
+   at 7ca711f, lines 439-445 and 454-460; removed in 2.16.1, 8b95515, for
+   other universes): L.svc, svc, svc.L, L-svc, svc-L.p, then .U, where STS
+   may have .mtls before .U. Since documented (2026-12-02,
+   dev/notes/review.md): sts.L.rep[.mtls].U, the regional STS endpoints
+   (docs.cloud.google.com/iam/docs/best-practices-for-using-workload-identity-federation,
+   gcloud 594.0.1 cred_config.py lines 39-67, --sts-location), and
+   iamcredentials.mtls.U (google-auth google/auth/iam.py lines 39-56 at
+   google-cloud-python 16a402dc; cred_config.py lines 91-103 with mTLS). A
+   label is [^.\s/\\]+ there; Gcloud_runtime.parse_url allows fewer
+   characters. *)
 let google_host ~universe service host =
   let suffix = "." ^ universe in
   let shape = function
     | ([ _; s ] | [ s ]) when s = service -> true
     | [ s; _ ] when s = service -> true
+    | [ s; _; "rep" ] when s = service && service = "sts" -> true
     | [ l ] ->
         String.length l > String.length service + 1
         && String.ends_with ~suffix:("-" ^ service) l
@@ -388,59 +421,84 @@ let google_host ~universe service host =
   in
   List.for_all (( <> ) "") labels
   && (shape labels
-     || service = "sts"
-        &&
-        match List.rev labels with
-        | "mtls" :: r -> shape (List.rev r)
-        | _ -> false)
+     ||
+     match List.rev labels with
+     | "mtls" :: r -> (
+         match List.rev r with
+         | [ s ] when s = service -> true
+         | l -> service = "sts" && shape l)
+     | _ -> false)
 
-let check_urls (file : File.t) =
-  let check kind ~universe field ?service url =
-    let universe = Option.value universe ~default:default_universe_domain in
-    match Gcloud_runtime.parse_url url with
-    | Some u
-      when u.scheme = "https"
-           && Option.fold ~none:true
-                ~some:(fun s -> google_host ~universe s u.host)
-                service ->
-        None
-    | _ ->
-        Some
-          (Invalid_credentials
-             (Printf.sprintf
-                "%s: %s %s is not %s (if the file is trusted: ~trust_urls:true)"
-                kind field url
-                (match service with
-                | Some "sts" -> "an https URL of STS in " ^ universe
-                | Some s -> "an https URL of " ^ s ^ " in " ^ universe
-                | None -> "an https URL")))
+(* Where a subject token may come from over plain http: a cloud's metadata
+   server, at its link-local address (Azure's and AWS's 169.254.169.254,
+   AWS's IPv6 fd00:ec2::254: what gcloud's create-cred-config --azure and
+   --aws write), or this machine. IP literals only, in their usual
+   spelling. *)
+let metadata_host host =
+  Gcloud_runtime.is_loopback host
+  || host = "[fd00:ec2::254]"
+  ||
+  match String.split_on_char '.' host with
+  | [ "169"; "254"; c; d ] ->
+      List.for_all
+        (fun s ->
+          s <> ""
+          && String.length s <= 3
+          && String.for_all (fun c -> c >= '0' && c <= '9') s
+          && (s = "0" || s.[0] <> '0')
+          && int_of_string s < 256)
+        [ c; d ]
+  | _ -> false
+
+let check_urls ?(universe_domain = default_universe_domain) (file : File.t) =
+  let universe = normal_universe universe_domain in
+  let check kind field ?service url =
+    let ok =
+      match Gcloud_runtime.parse_url url with
+      | None -> false
+      | Some u -> (
+          match service with
+          | Some s -> u.scheme = "https" && google_host ~universe s u.host
+          | None -> u.scheme = "https" || metadata_host u.host)
+    in
+    if ok then None
+    else
+      Some
+        (Invalid_credentials
+           (Printf.sprintf
+              "%s: %s %s is not %s (if the file is trusted: ~trust_urls:true)"
+              kind field
+              (Gcloud_runtime.redact_url url)
+              (match service with
+              | Some "sts" -> "an https URL of STS in " ^ universe
+              | Some s -> "an https URL of " ^ s ^ " in " ^ universe
+              | None ->
+                  "an https URL, or an http URL of a metadata server \
+                   (169.254.0.0/16, fd00:ec2::254, loopback)")))
   in
   let first l = List.find_map Fun.id l in
   let rec go : File.t -> error option = function
     | External_account e ->
-        let k = "external_account" and universe = e.universe_domain in
+        let k = "external_account" in
         first
           [
-            Option.bind e.token_url
-              (check k ~universe "token_url" ~service:"sts");
+            Option.bind e.token_url (check k "token_url" ~service:"sts");
             Option.bind e.token_info_url
-              (check k ~universe "token_info_url" ~service:"sts");
+              (check k "token_info_url" ~service:"sts");
             Option.bind e.service_account_impersonation_url
-              (check k ~universe "service_account_impersonation_url"
+              (check k "service_account_impersonation_url"
                  ~service:"iamcredentials");
             (match e.credential_source with
-            | Url_source { url; _ } ->
-                check k ~universe "credential_source.url" url
+            | Url_source { url; _ } -> check k "credential_source.url" url
             | File_source _ | Executable_source _ | Aws_source _ -> None);
           ]
     | External_authorized_user e ->
-        let k = "external_account_authorized_user"
-        and universe = e.universe_domain in
+        let k = "external_account_authorized_user" in
         first
           [
-            check k ~universe "token_url" ~service:"sts" e.token_url;
+            check k "token_url" ~service:"sts" e.token_url;
             Option.bind e.token_info_url
-              (check k ~universe "token_info_url" ~service:"sts");
+              (check k "token_info_url" ~service:"sts");
           ]
     | Impersonated i -> go i.source_credentials
     | Authorized_user _ | Service_account _ -> None
@@ -746,7 +804,11 @@ module type S = sig
   val authorized_user_id_token : http -> File.authorized_user -> provider
 
   val external_authorized_user :
-    http -> ?trust_urls:bool -> File.external_authorized_user -> provider
+    http ->
+    ?trust_urls:bool ->
+    ?universe_domain:string ->
+    File.external_authorized_user ->
+    provider
 
   val service_account :
     http ->
@@ -852,6 +914,7 @@ module type S = sig
   val external_account :
     http ->
     ?trust_urls:bool ->
+    ?universe_domain:string ->
     ?read_file:(string -> (string, string) result) ->
     ?scopes:string list ->
     File.external_account ->
@@ -860,6 +923,7 @@ module type S = sig
   val of_file :
     http ->
     ?trust_urls:bool ->
+    ?universe_domain:string ->
     ?getenv:(string -> string option) ->
     ?read_file:(string -> (string, string) result) ->
     ?signer_of_pem:(string -> (Jwt.signer, string) result) ->
@@ -872,6 +936,7 @@ module type S = sig
   val default :
     http ->
     ?trust_urls:bool ->
+    ?universe_domain:string ->
     ?getenv:(string -> string option) ->
     ?read_file:(string -> (string, string) result) ->
     ?file_exists:(string -> bool) ->
@@ -1525,16 +1590,23 @@ module Make (Io : IO) = struct
   let basic (id, secret) =
     ("Authorization", "Basic " ^ Jwt.base64 (id ^ ":" ^ secret))
 
-  let trusted trust_urls file f =
-    if trust_urls then f ()
-    else
-      match check_urls file with Error e -> return (Error e) | Ok () -> f ()
+  (* The universe always; the URLs unless trusted. *)
+  let checked ~trust_urls ~universe_domain file =
+    Result.bind (check_universe ~universe_domain file) (fun () ->
+        if trust_urls then Ok () else check_urls ~universe_domain file)
+
+  let trusted trust_urls universe_domain file f =
+    match checked ~trust_urls ~universe_domain file with
+    | Error e -> return (Error e)
+    | Ok () -> f ()
 
   let external_authorized_user http ?(trust_urls = false)
+      ?(universe_domain = default_universe_domain)
       (f : File.external_authorized_user) =
     let refresh_token = ref f.refresh_token in
     fun () ->
-      trusted trust_urls (External_authorized_user f) @@ fun () ->
+      trusted trust_urls universe_domain (External_authorized_user f)
+      @@ fun () ->
       let url = f.token_url in
       let* r =
         post_form http
@@ -1623,9 +1695,10 @@ module Make (Io : IO) = struct
     | _ -> false
 
   let external_account http ?(trust_urls = false)
+      ?(universe_domain = default_universe_domain)
       ?(read_file = read_file_default) ?(scopes = [ cloud_platform_scope ])
       (f : File.external_account) () =
-    trusted trust_urls (External_account f) @@ fun () ->
+    trusted trust_urls universe_domain (External_account f) @@ fun () ->
     let universe =
       Option.value f.universe_domain ~default:default_universe_domain
     in
@@ -1695,8 +1768,8 @@ module Make (Io : IO) = struct
     | Some p -> Some p
     | None -> nonempty getenv "GCLOUD_PROJECT"
 
-  let rec provider_of_file http ~trust_urls ~getenv ~read_file ~signer_of_pem
-      ~scopes (file : File.t) =
+  let rec provider_of_file http ~trust_urls ~universe_domain ~getenv ~read_file
+      ~signer_of_pem ~scopes (file : File.t) =
     match file with
     | Authorized_user u -> Ok (authorized_user http u, u.universe_domain)
     | Service_account k -> (
@@ -1726,8 +1799,8 @@ module Make (Io : IO) = struct
             ))
     | Impersonated i -> (
         match
-          provider_of_file http ~trust_urls ~getenv ~read_file ~signer_of_pem
-            ~scopes:[ iam_scope ] i.source_credentials
+          provider_of_file http ~trust_urls ~universe_domain ~getenv ~read_file
+            ~signer_of_pem ~scopes:[ iam_scope ] i.source_credentials
         with
         | Error e -> Error e
         | Ok (p, u) -> (
@@ -1750,10 +1823,13 @@ module Make (Io : IO) = struct
                     u )))
     | External_account e ->
         Ok
-          ( external_account http ~trust_urls ~read_file ~scopes e,
+          ( external_account http ~trust_urls ~universe_domain ~read_file
+              ~scopes e,
             e.universe_domain )
     | External_authorized_user e ->
-        Ok (external_authorized_user http ~trust_urls e, e.universe_domain)
+        Ok
+          ( external_authorized_user http ~trust_urls ~universe_domain e,
+            e.universe_domain )
 
   let file_quota_project : File.t -> string option = function
     | Authorized_user u -> u.quota_project_id
@@ -1762,16 +1838,23 @@ module Make (Io : IO) = struct
     | External_account e -> e.quota_project_id
     | External_authorized_user e -> e.quota_project_id
 
-  let of_file http ?(trust_urls = false) ?(getenv = Sys.getenv_opt)
-      ?(read_file = read_file_default) ?signer_of_pem
+  let expected_universe ?universe_domain getenv =
+    match universe_domain with
+    | Some u -> u
+    | None -> (
+        match nonempty getenv "GOOGLE_CLOUD_UNIVERSE_DOMAIN" with
+        | Some u -> u
+        | None -> default_universe_domain)
+
+  let of_file http ?(trust_urls = false) ?universe_domain
+      ?(getenv = Sys.getenv_opt) ?(read_file = read_file_default) ?signer_of_pem
       ?(scopes = [ cloud_platform_scope ]) ?quota_project ?describe
       (file : File.t) =
+    let universe_domain = expected_universe ?universe_domain getenv in
     match
-      Result.bind
-        (if trust_urls then Ok () else check_urls file)
-        (fun () ->
-          provider_of_file http ~trust_urls ~getenv ~read_file ~signer_of_pem
-            ~scopes file)
+      Result.bind (checked ~trust_urls ~universe_domain file) (fun () ->
+          provider_of_file http ~trust_urls ~universe_domain ~getenv ~read_file
+            ~signer_of_pem ~scopes file)
     with
     | Error e -> Error e
     | Ok (provider, universe_domain) ->
@@ -1795,7 +1878,7 @@ module Make (Io : IO) = struct
              ~project_id:(fun () -> return project)
              ~now:http.now ~describe provider)
 
-  let default http ?trust_urls ?(getenv = Sys.getenv_opt)
+  let default http ?trust_urls ?universe_domain ?(getenv = Sys.getenv_opt)
       ?(read_file = read_file_default) ?(file_exists = Sys.file_exists) ?windows
       ?signer_of_pem ?scopes ?quota_project () =
     let from_file ~what path =
@@ -1807,8 +1890,8 @@ module Make (Io : IO) = struct
           | Ok file ->
               let describe = Printf.sprintf "%s (%s)" (File.kind file) path in
               return
-                (of_file http ?trust_urls ~getenv ~read_file ?signer_of_pem
-                   ?scopes ?quota_project ~describe file))
+                (of_file http ?trust_urls ?universe_domain ~getenv ~read_file
+                   ?signer_of_pem ?scopes ?quota_project ~describe file))
     in
     let source =
       match adc_source ~getenv ~file_exists ?windows () with

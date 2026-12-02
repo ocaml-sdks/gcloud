@@ -64,10 +64,10 @@ module Client = struct
     }
 
   let default ?base_url ?timeout ?retry ?log ?user_agent ?allow_http ?trust_urls
-      ?scopes ?quota_project ?signer_of_pem () =
+      ?universe_domain ?scopes ?quota_project ?signer_of_pem () =
     Deferred.map
-      (Auth.default (http ?log ?user_agent ()) ?trust_urls ?scopes
-         ?quota_project ?signer_of_pem ())
+      (Auth.default (http ?log ?user_agent ()) ?trust_urls ?universe_domain
+         ?scopes ?quota_project ?signer_of_pem ())
       ~f:(function
         | Ok c ->
             of_credentials ?base_url ?timeout ?retry ?log ?user_agent

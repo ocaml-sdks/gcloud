@@ -1176,11 +1176,11 @@ module Make (R : RUNNER) = struct
     show "external_authorized_user" r;
     Printf.printf "  requests: %d\n" (count ());
     print_endline "-- loaded (of_file), no token asked";
-    let load what json =
+    let load ?universe_domain ?(getenv = fun _ -> None) ?trust_urls what json =
       match Gcloud_auth.File.of_string json with
       | Error m -> Printf.printf "%s: %s\n" what m
       | Ok f -> (
-          match Auth.of_file h ~getenv:(fun _ -> None) f with
+          match Auth.of_file h ?universe_domain ?trust_urls ~getenv f with
           | Ok _ -> Printf.printf "%s: accepted\n" what
           | Error e -> Printf.printf "%s: %s\n" what (pp_auth_error e))
     in
@@ -1199,6 +1199,10 @@ module Make (R : RUNNER) = struct
         "https://sts.mtls.googleapis.com/v1/token";
         "https://us-east1.sts.googleapis.com/v1/token";
         "https://sts.us-east1.rep.googleapis.com/v1/token";
+        "https://sts.us-east1.rep.mtls.googleapis.com/v1/token";
+        "https://sts.rep.googleapis.com/v1/token";
+        "https://a.us-east1.rep.googleapis.com/v1/token";
+        "https://sts.a.b.rep.googleapis.com/v1/token";
         "https://sts.europe-west1.googleapis.com/v1/token";
         "https://us-east1-sts.googleapis.com/v1/token";
         "https://sts-xyz.p.googleapis.com/v1/token";
@@ -1214,14 +1218,31 @@ module Make (R : RUNNER) = struct
         "https://iamcredentials.googleapis.com/v1/token";
         "https://sts.example.com/v1/token";
       ];
-    load "universe example.com, sts.example.com"
-      (ext ~universe:"example.com" "https://sts.example.com/v1/token");
-    (* The universe domain is the file's too: a file can name its own
-       (not checked against the caller's). *)
-    load "universe evil.example, sts.evil.example (the file's universe)"
+    (* The universe is the caller's: another one in a file is refused
+       unless the caller expects it. *)
+    load "universe evil.example, sts.evil.example"
       (ext ~universe:"evil.example" "https://sts.evil.example/v1/token");
-    load "universe example.com, sts.googleapis.com"
+    load "the same, ~trust_urls:true" ~trust_urls:true
+      (ext ~universe:"evil.example" "https://sts.evil.example/v1/token");
+    load "universe EXAMPLE.com, sts.example.com, ~universe_domain:example.com"
+      ~universe_domain:"example.com"
+      (ext ~universe:"EXAMPLE.com" "https://sts.example.com/v1/token");
+    load "the same, GOOGLE_CLOUD_UNIVERSE_DOMAIN=example.com"
+      ~getenv:(env [ ("GOOGLE_CLOUD_UNIVERSE_DOMAIN", "example.com") ])
+      (ext ~universe:"example.com" "https://sts.example.com/v1/token");
+    load
+      "universe example.com, sts.googleapis.com, ~universe_domain:example.com"
+      ~universe_domain:"example.com"
       (ext ~universe:"example.com" "https://sts.googleapis.com/v1/token");
+    load "no universe (googleapis.com), ~universe_domain:example.com"
+      ~universe_domain:"example.com"
+      (ext "https://sts.googleapis.com/v1/token");
+    load "service_account, universe evil.example"
+      {|{"type":"service_account","client_email":"sa@p.iam.gserviceaccount.com","private_key":"k","token_uri":"https://oauth2.googleapis.com/token","universe_domain":"evil.example"}|};
+    load "authorized_user, universe evil.example"
+      {|{"type":"authorized_user","client_id":"c","client_secret":"s","refresh_token":"r","universe_domain":"evil.example"}|};
+    load "impersonated, its source a key of universe evil.example"
+      {|{"type":"impersonated_service_account","service_account_impersonation_url":"https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken","source_credentials":{"type":"service_account","client_email":"s@p.iam.gserviceaccount.com","private_key":"k","token_uri":"https://oauth2.googleapis.com/token","universe_domain":"evil.example"}}|};
     let iam =
       "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken"
     in
@@ -1233,6 +1254,8 @@ module Make (R : RUNNER) = struct
                (Printf.sprintf {|,"service_account_impersonation_url":"%s"|} u)))
       [
         iam;
+        "https://iamcredentials.mtls.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken";
+        "https://iamcredentials.us-east1.rep.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken";
         "https://iamcredentials-x.p.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken";
         "https://sts.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken";
         "https://evil.example/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken";
@@ -1240,10 +1263,36 @@ module Make (R : RUNNER) = struct
     load "token_info_url elsewhere"
       (ext "https://sts.googleapis.com/v1/token"
          ~extra:{|,"token_info_url":"https://evil.example/introspect"|});
-    load "credential_source.url over http"
-      {|{"type":"external_account","audience":"a","subject_token_type":"t","credential_source":{"url":"http://169.254.169.254/metadata/identity/oauth2/token"}}|};
-    load "credential_source.url over https"
-      {|{"type":"external_account","audience":"a","subject_token_type":"t","credential_source":{"url":"https://idp.example/token"}}|};
+    (* What gcloud iam workload-identity-pools create-cred-config --azure
+       writes (gcloud 594.0.1, cred_config.py, AzureCredConfigGenerator). *)
+    load "credential_source: Azure's, as gcloud writes it"
+      {|{"universe_domain":"googleapis.com","type":"external_account","audience":"//iam.googleapis.com/projects/123/locations/global/workloadIdentityPools/pool/providers/azure","subject_token_type":"urn:ietf:params:oauth:token-type:jwt","token_url":"https://sts.googleapis.com/v1/token","credential_source":{"url":"http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://iam.googleapis.com/projects/123/locations/global/workloadIdentityPools/pool/providers/azure","headers":{"Metadata":"True"},"format":{"type":"json","subject_token_field_name":"access_token"}},"service_account_impersonation_url":"https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken"}|};
+    List.iter
+      (fun u ->
+        load
+          ("credential_source.url " ^ u)
+          (Printf.sprintf
+             {|{"type":"external_account","audience":"a","subject_token_type":"t","credential_source":{"url":"%s"}}|}
+             u))
+      [
+        "https://idp.example/token";
+        "http://169.254.169.254/latest/meta-data/iam/security-credentials";
+        "http://169.254.1.2:8080/token";
+        "http://[fd00:ec2::254]/latest/meta-data/iam/security-credentials";
+        "http://127.0.0.1:5000/token";
+        "http://localhost/token";
+        "http://[::1]/token";
+        "http://idp.example/token";
+        "http://10.0.0.1/token";
+        "http://169.254.169.254.evil.example/token";
+        "http://169.254.169.254@evil.example/token";
+        "http://2852039166/token";
+        "http://169.254.0169.254/token";
+        "http://169.254.256.1/token";
+        "http://[fd00:ec2::255]/token";
+        "http://idp.example/token?key=SECRET";
+        "ftp://169.254.169.254/token";
+      ];
     load "no token_url (the default)"
       {|{"type":"external_account","audience":"a","subject_token_type":"t","credential_source":{"file":"/f"}}|};
     load "workforce user, token_url elsewhere"

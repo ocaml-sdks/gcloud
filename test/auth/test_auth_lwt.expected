@@ -304,7 +304,11 @@ external_authorized_user: error: invalid credentials: external_account_authorize
 https://sts.googleapis.com/v1/token: accepted
 https://sts.mtls.googleapis.com/v1/token: accepted
 https://us-east1.sts.googleapis.com/v1/token: accepted
-https://sts.us-east1.rep.googleapis.com/v1/token: invalid credentials: external_account: token_url https://sts.us-east1.rep.googleapis.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+https://sts.us-east1.rep.googleapis.com/v1/token: accepted
+https://sts.us-east1.rep.mtls.googleapis.com/v1/token: accepted
+https://sts.rep.googleapis.com/v1/token: accepted
+https://a.us-east1.rep.googleapis.com/v1/token: invalid credentials: external_account: token_url https://a.us-east1.rep.googleapis.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
+https://sts.a.b.rep.googleapis.com/v1/token: invalid credentials: external_account: token_url https://sts.a.b.rep.googleapis.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
 https://sts.europe-west1.googleapis.com/v1/token: accepted
 https://us-east1-sts.googleapis.com/v1/token: accepted
 https://sts-xyz.p.googleapis.com/v1/token: accepted
@@ -319,16 +323,40 @@ https://a.b.sts.googleapis.com/v1/token: invalid credentials: external_account: 
 https://-sts.googleapis.com/v1/token: invalid credentials: external_account: token_url https://-sts.googleapis.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
 https://iamcredentials.googleapis.com/v1/token: invalid credentials: external_account: token_url https://iamcredentials.googleapis.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
 https://sts.example.com/v1/token: invalid credentials: external_account: token_url https://sts.example.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
-universe example.com, sts.example.com: accepted
-universe evil.example, sts.evil.example (the file's universe): accepted
-universe example.com, sts.googleapis.com: invalid credentials: external_account: token_url https://sts.googleapis.com/v1/token is not an https URL of STS in example.com (if the file is trusted: ~trust_urls:true)
+universe evil.example, sts.evil.example: invalid credentials: external_account: universe_domain evil.example, not the expected googleapis.com (to accept it: ~universe_domain:"evil.example", or GOOGLE_CLOUD_UNIVERSE_DOMAIN=evil.example)
+the same, ~trust_urls:true: invalid credentials: external_account: universe_domain evil.example, not the expected googleapis.com (to accept it: ~universe_domain:"evil.example", or GOOGLE_CLOUD_UNIVERSE_DOMAIN=evil.example)
+universe EXAMPLE.com, sts.example.com, ~universe_domain:example.com: accepted
+the same, GOOGLE_CLOUD_UNIVERSE_DOMAIN=example.com: accepted
+universe example.com, sts.googleapis.com, ~universe_domain:example.com: invalid credentials: external_account: token_url https://sts.googleapis.com/v1/token is not an https URL of STS in example.com (if the file is trusted: ~trust_urls:true)
+no universe (googleapis.com), ~universe_domain:example.com: invalid credentials: external_account: universe_domain googleapis.com, not the expected example.com (to accept it: ~universe_domain:"googleapis.com", or GOOGLE_CLOUD_UNIVERSE_DOMAIN=googleapis.com)
+service_account, universe evil.example: invalid credentials: service_account: universe_domain evil.example, not the expected googleapis.com (to accept it: ~universe_domain:"evil.example", or GOOGLE_CLOUD_UNIVERSE_DOMAIN=evil.example)
+authorized_user, universe evil.example: invalid credentials: authorized_user: universe_domain evil.example, not the expected googleapis.com (to accept it: ~universe_domain:"evil.example", or GOOGLE_CLOUD_UNIVERSE_DOMAIN=evil.example)
+impersonated, its source a key of universe evil.example: invalid credentials: impersonated_service_account: universe_domain evil.example, not the expected googleapis.com (to accept it: ~universe_domain:"evil.example", or GOOGLE_CLOUD_UNIVERSE_DOMAIN=evil.example)
 impersonation https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken: accepted
+impersonation https://iamcredentials.mtls.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken: accepted
+impersonation https://iamcredentials.us-east1.rep.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken: invalid credentials: external_account: service_account_impersonation_url https://iamcredentials.us-east1.rep.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken is not an https URL of iamcredentials in googleapis.com (if the file is trusted: ~trust_urls:true)
 impersonation https://iamcredentials-x.p.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken: accepted
 impersonation https://sts.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken: invalid credentials: external_account: service_account_impersonation_url https://sts.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken is not an https URL of iamcredentials in googleapis.com (if the file is trusted: ~trust_urls:true)
 impersonation https://evil.example/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken: invalid credentials: external_account: service_account_impersonation_url https://evil.example/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken is not an https URL of iamcredentials in googleapis.com (if the file is trusted: ~trust_urls:true)
 token_info_url elsewhere: invalid credentials: external_account: token_info_url https://evil.example/introspect is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
-credential_source.url over http: invalid credentials: external_account: credential_source.url http://169.254.169.254/metadata/identity/oauth2/token is not an https URL (if the file is trusted: ~trust_urls:true)
-credential_source.url over https: accepted
+credential_source: Azure's, as gcloud writes it: accepted
+credential_source.url https://idp.example/token: accepted
+credential_source.url http://169.254.169.254/latest/meta-data/iam/security-credentials: accepted
+credential_source.url http://169.254.1.2:8080/token: accepted
+credential_source.url http://[fd00:ec2::254]/latest/meta-data/iam/security-credentials: accepted
+credential_source.url http://127.0.0.1:5000/token: accepted
+credential_source.url http://localhost/token: accepted
+credential_source.url http://[::1]/token: accepted
+credential_source.url http://idp.example/token: invalid credentials: external_account: credential_source.url http://idp.example/token is not an https URL, or an http URL of a metadata server (169.254.0.0/16, fd00:ec2::254, loopback) (if the file is trusted: ~trust_urls:true)
+credential_source.url http://10.0.0.1/token: invalid credentials: external_account: credential_source.url http://10.0.0.1/token is not an https URL, or an http URL of a metadata server (169.254.0.0/16, fd00:ec2::254, loopback) (if the file is trusted: ~trust_urls:true)
+credential_source.url http://169.254.169.254.evil.example/token: invalid credentials: external_account: credential_source.url http://169.254.169.254.evil.example/token is not an https URL, or an http URL of a metadata server (169.254.0.0/16, fd00:ec2::254, loopback) (if the file is trusted: ~trust_urls:true)
+credential_source.url http://169.254.169.254@evil.example/token: invalid credentials: external_account: credential_source.url http://169.254.169.254@evil.example/token is not an https URL, or an http URL of a metadata server (169.254.0.0/16, fd00:ec2::254, loopback) (if the file is trusted: ~trust_urls:true)
+credential_source.url http://2852039166/token: invalid credentials: external_account: credential_source.url http://2852039166/token is not an https URL, or an http URL of a metadata server (169.254.0.0/16, fd00:ec2::254, loopback) (if the file is trusted: ~trust_urls:true)
+credential_source.url http://169.254.0169.254/token: invalid credentials: external_account: credential_source.url http://169.254.0169.254/token is not an https URL, or an http URL of a metadata server (169.254.0.0/16, fd00:ec2::254, loopback) (if the file is trusted: ~trust_urls:true)
+credential_source.url http://169.254.256.1/token: invalid credentials: external_account: credential_source.url http://169.254.256.1/token is not an https URL, or an http URL of a metadata server (169.254.0.0/16, fd00:ec2::254, loopback) (if the file is trusted: ~trust_urls:true)
+credential_source.url http://[fd00:ec2::255]/token: invalid credentials: external_account: credential_source.url http://[fd00:ec2::255]/token is not an https URL, or an http URL of a metadata server (169.254.0.0/16, fd00:ec2::254, loopback) (if the file is trusted: ~trust_urls:true)
+credential_source.url http://idp.example/token?key=SECRET: invalid credentials: external_account: credential_source.url http://idp.example/token?key=REDACTED is not an https URL, or an http URL of a metadata server (169.254.0.0/16, fd00:ec2::254, loopback) (if the file is trusted: ~trust_urls:true)
+credential_source.url ftp://169.254.169.254/token: invalid credentials: external_account: credential_source.url ftp://169.254.169.254/token is not an https URL, or an http URL of a metadata server (169.254.0.0/16, fd00:ec2::254, loopback) (if the file is trusted: ~trust_urls:true)
 no token_url (the default): accepted
 workforce user, token_url elsewhere: invalid credentials: external_account_authorized_user: token_url https://evil.example/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
 impersonated, its source a workforce user elsewhere: invalid credentials: external_account_authorized_user: token_url https://evil.example/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)

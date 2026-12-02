@@ -10,6 +10,10 @@
 module N = Openapi_gen.Normalise
 module E = Openapi_gen.Emit
 
+(* What generated code calls; no [@canonical] paths in the groups'
+   modules (the schemas' are Shared's). *)
+let env = E.env ~runtime:Profile_google.rt ()
+
 let write dir f s =
   Out_channel.with_open_bin (Filename.concat dir f) (fun oc ->
       output_string oc s)
@@ -129,10 +133,10 @@ let custom_responses ~(d : Discovery.t) ~(shared : Openapi_gen.Shared.t)
             (* Items in a map: its bindings, (key, value) pairs. *)
             let items_of (fi : N.field) =
               match fi.ty with
-              | List it -> Some (E.ty_s (qualify it), "")
+              | List it -> Some (E.ty_s env (qualify it), "")
               | Map it ->
                   Some
-                    ( Printf.sprintf "(string * %s)" (E.ty_s (qualify it)),
+                    ( Printf.sprintf "(string * %s)" (E.ty_s env (qualify it)),
                       "Gcloud_runtime.String_map.bindings " )
               | _ -> None
             in
@@ -147,7 +151,7 @@ let custom_responses ~(d : Discovery.t) ~(shared : Openapi_gen.Shared.t)
                      {
                        custom_ty =
                          Printf.sprintf "(%s, %s) Gcloud_runtime.Page.t"
-                           (E.ty_s rt) item_ty;
+                           (E.ty_s env rt) item_ty;
                        custom_args =
                          Printf.sprintf
                            "~paging:Gcloud_runtime.Page.%s\n\
@@ -165,7 +169,7 @@ let custom_responses ~(d : Discovery.t) ~(shared : Openapi_gen.Shared.t)
                                 (get fi) bindings)
                            (if plain fn then "Stdlib.Option.Some " ^ get fn
                             else get fn)
-                           (E.codec rt);
+                           (E.codec env rt);
                        custom_named = Some rm;
                      })
             | _ -> None)
@@ -340,7 +344,7 @@ let media ~entries (g : Discovery.group) (ops : N.op list) =
             let arg (p : N.param) =
               Printf.sprintf "%s%s:%s"
                 (if p.prequired then "" else "?")
-                p.label (E.ty_s p.pty)
+                p.label (E.ty_s env p.pty)
             in
             let pat (p : N.param) =
               (if p.prequired then "~" else "?") ^ p.label
@@ -377,7 +381,7 @@ let media ~entries (g : Discovery.group) (ops : N.op list) =
                 let template p =
                   let p, reserved = Discovery.path ~service_path:"" p in
                   match
-                    E.path_code entries
+                    E.path_code env entries
                       {
                         op with
                         path = p;
@@ -480,16 +484,16 @@ let media ~entries (g : Discovery.group) (ops : N.op list) =
                       (String.concat " ->\n  "
                          (List.map arg ordered
                          @ (match body_ty with
-                           | Some t -> [ "?body:" ^ E.ty_s t ]
+                           | Some t -> [ "?body:" ^ E.ty_s env t ]
                            | None -> [])
                          @ [ "unit" ]))
-                      (let t = E.response_ty op.response in
+                      (let t = E.response_ty env op.response in
                        if String.contains t ' ' then "(" ^ t ^ ")" else t)
                       after;
                     (* The metadata request: the method's, without its
                        body, then given the optional one. *)
                     let b = Buffer.create 1024 in
-                    E.emit_op entries (Buffer.create 1024) b
+                    E.emit_op env entries (Buffer.create 1024) b
                       { op with body = None; fn = "_" };
                     let make =
                       let s = Buffer.contents b in
@@ -505,7 +509,8 @@ let media ~entries (g : Discovery.group) (ops : N.op list) =
                             "%s\n\
                             \    ?body:(Stdlib.Option.map (fun b -> \
                              %s.Json_body (%s, b)) body)%s"
-                            (String.sub make 0 i) !E.rt (E.codec t)
+                            (String.sub make 0 i) Profile_google.rt
+                            (E.codec env t)
                             (String.sub make i (String.length make - i))
                     in
                     Printf.bprintf ml
@@ -562,7 +567,7 @@ let media ~entries (g : Discovery.group) (ops : N.op list) =
                   (String.concat " ->\n  "
                      (List.map arg ordered
                      @ (match body_ty with
-                       | Some t -> [ "body:" ^ E.ty_s t ]
+                       | Some t -> [ "body:" ^ E.ty_s env t ]
                        | None -> [])
                      @ [ "unit" ]))
                   after;

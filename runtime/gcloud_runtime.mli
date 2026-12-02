@@ -245,9 +245,10 @@ type error =
   | Other of Openapi_runtime.error
       (** Anything else the runner reports: a transport failure or timeout,
           an undecodable response, an error status whose body is not
-          Google's (a rate limit whose body is Google's is [Api]); or a
-          response this library cannot follow (a next page token equal to
-          the one just sent). *)
+          Google's (a rate limit whose body is Google's is [Api]). *)
+  | Page_cycle of { token : string }
+      (** Following pages came back to a page token already sent: the
+          next page token of the last page fetched. *)
   | Operation_failed of { name : string; error : api_error }
       (** A long-running operation ended with an error: its
           [google.rpc.Status] (see {!of_status}; [CANCELLED], 499, once
@@ -329,8 +330,19 @@ module Page : sig
   val next : ('r, 'i) t op -> ('r, 'i) t -> ('r, 'i) t op option
   (** [next op p]: the request for the page after [p] ([op] returned [p]),
       or [None] if [p] has no next page token or an empty one. Raises
-      {!Error} ([Other (Unexpected _)]) if the token is the one [op] sent,
-      rather than loop. *)
+      {!Error} ([Page_cycle _]) if the token is the one [op] sent, rather
+      than loop. *)
+
+  type sent
+  (** The page tokens a loop over pages has sent. *)
+
+  val none_sent : sent
+
+  val follow :
+    sent -> ('r, 'i) t op -> ('r, 'i) t -> (('r, 'i) t op * sent) option
+  (** As {!next}, for a loop over pages: also raises [Page_cycle] if the
+      next token is one sent before ([A], [B], [A]). [sent] is what the
+      previous call returned ({!none_sent} at first). *)
 end
 
 (** {1 Long-running operations}

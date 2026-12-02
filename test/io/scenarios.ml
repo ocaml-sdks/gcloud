@@ -239,6 +239,42 @@ module Make (R : RUNNER) = struct
         (fun () -> R.all client list)
     in
     show_requests server;
+    pr "== pages, a cycle of tokens (review-auth 9)";
+    F.set_handler server (fun r ->
+        let next =
+          match List.assoc_opt "pageToken" (query_of r.target) with
+          | None -> "A"
+          | Some "A" -> "B"
+          | Some _ -> "A"
+        in
+        F.json
+          (Printf.sprintf {|{"topics":[{"name":"t"}],"nextPageToken":"%s"}|}
+             next));
+    let cycle = P.Projects.Topics.list ~project:"projects/p" () in
+    let* () =
+      show "all"
+        (fun l -> string_of_int (List.length l))
+        (fun () -> R.all client cycle)
+    in
+    show_requests server;
+    let* () =
+      show "the iterator's first 10 items"
+        (fun l -> string_of_int (List.length l))
+        (fun () -> R.first_items client 10 cycle)
+    in
+    show_requests server;
+    F.set_handler server (fun r ->
+        F.json
+          (match body_member "pageToken" r with
+          | None -> {|{"entries":[{}],"nextPageToken":"X"}|}
+          | Some "X" -> {|{"entries":[{}],"nextPageToken":"Y"}|}
+          | Some _ -> {|{"entries":[{}],"nextPageToken":"X"}|}));
+    let* () =
+      show "all, in the body"
+        (fun l -> string_of_int (List.length l))
+        (fun () -> R.all client list)
+    in
+    show_requests server;
     pr "== pages, no nextPageToken";
     F.set_handler server (fun _ -> F.json {|{"topics":[{"name":"t"}]}|});
     let* () =

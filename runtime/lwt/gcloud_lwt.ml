@@ -112,17 +112,18 @@ let fold_pages = H.fold_pages
 let all = H.all
 
 let items client op =
-  let rec from op () =
+  let rec from sent op () =
     Lwt.bind (run ~idempotent:true client op)
       (fun (p : _ Gcloud_runtime.Page.t) ->
         let rest =
-          match Gcloud_runtime.Page.next op p with
-          | Some op -> from op
+          match Gcloud_runtime.Page.follow sent op p with
+          | Some (op, sent) -> from sent op
           | None -> Lwt_seq.empty
+          | exception e -> fun () -> Lwt.fail e
         in
         Lwt_seq.append (Lwt_seq.of_list p.items) rest ())
   in
-  from op
+  from Gcloud_runtime.Page.none_sent op
 
 module Operation = struct
   let poll = H.poll

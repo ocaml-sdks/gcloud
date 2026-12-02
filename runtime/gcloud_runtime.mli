@@ -11,6 +11,18 @@ include module type of struct
   include Openapi_runtime
 end
 
+(** [uint32] members and parameters ({!Openapi_runtime.Uint32}): an [int]
+    holds 31 bits with wasm_of_ocaml, 32 with js_of_ocaml. *)
+module Uint32 : sig
+  include module type of struct
+    include Openapi_runtime.Uint32
+  end
+
+  val of_int_exn : int -> t
+  (** Raises [Invalid_argument] outside \[0;2{^32}-1\]: for literals,
+      [~max_results:(Gcloud_runtime.Uint32.of_int_exn 10)]. *)
+end
+
 (** {1 Credentials} *)
 
 type auth =
@@ -19,7 +31,7 @@ type auth =
   | Api_key of string
       (** An API key, sent as the [key] query parameter. (Storage ignores
           the [x-goog-api-key] header, checked 2026-12-01.) Logged URLs
-          show it. *)
+          show it redacted ({!log_redact}). *)
   | Bearer of string
       (** An OAuth 2.0 access token (e.g. from [gcloud auth print-access-token]).
           It is not refreshed. *)

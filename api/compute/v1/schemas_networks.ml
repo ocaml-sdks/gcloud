@@ -31,7 +31,7 @@ module Exchanged_peering_route = struct
     dest_range : string option;
     imported : bool option;
     next_hop_region : string option;
-    priority : int option;
+    priority : Gcloud_runtime.Uint32.t option;
     type_ : Exchanged_peering_route_type.t option;
   }
 
@@ -48,7 +48,7 @@ module Exchanged_peering_route = struct
     |> Jsont.Object.mem "nextHopRegion" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next_hop_region)
-    |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "priority" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.mem "type" (Jsont.option Exchanged_peering_route_type.jsont)

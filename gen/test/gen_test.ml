@@ -157,7 +157,24 @@ let () =
         | Some k -> Ex.Widget_kind.to_string k
         | None -> "-")
   | Error e -> print_endline e);
-  roundtrip "bad uint64" Ex.Widget.jsont {|{"serial":"18446744073709551616"}|}
+  roundtrip "bad uint64" Ex.Widget.jsont {|{"serial":"18446744073709551616"}|};
+  (* uint32 (review-gen 9): Gcloud_runtime.Uint32.t, to 2^32-1, beyond an
+     int's 31 bits under wasm_of_ocaml (32 under js_of_ocaml); numbers or
+     decimal strings read, numbers written; out of range refused. *)
+  roundtrip "uint32" Ex.Widget.jsont
+    {|{"asn":4294967295,"asns":[2147483648,"7",0]}|};
+  (match Gcloud_runtime.decode_json Ex.Widget.jsont {|{"asn":3000000000}|} with
+  | Ok { asn = Some a; _ } ->
+      Printf.printf "asn: %Ld\n" (Gcloud_runtime.Uint32.to_int64 a)
+  | _ -> print_endline "asn?");
+  roundtrip "uint32 too big" Ex.Widget.jsont {|{"asn":4294967296}|};
+  roundtrip "uint32 negative" Ex.Widget.jsont {|{"asns":[-1]}|};
+  roundtrip "uint32 not an integer" Ex.Widget.jsont {|{"asn":"1e3"}|};
+  print_endline "uint32 in a query:";
+  request
+    (Items.rows ~name:"projects/p/items/i"
+       ~max_results:(Gcloud_runtime.Uint32.of_int64_exn 4294967295L)
+       ())
 
 (* A response, through an operation's codec. *)
 let decode (op : 'a Gcloud_runtime.op) s =
@@ -241,7 +258,7 @@ let () =
     Printf.printf
       "name %S, count %d, size %Ld, ratio %g, enabled %b, blob %S, state %s, \
        severity %s, mode %s, tags %d, kinds %d, labels %d, items %d, note %s, \
-       limit %s\n"
+       limit %s, port %s\n"
       p.name p.count p.size p.ratio p.enabled p.blob
       (match p.state with
       | Other s -> "Other " ^ s
@@ -255,6 +272,7 @@ let () =
       (List.length p.items)
       (Option.fold ~none:"None" ~some:(Printf.sprintf "%S") p.note)
       (Option.fold ~none:"None" ~some:string_of_int p.limit)
+      (Gcloud_runtime.Uint32.to_string p.port)
   in
   let decode s =
     match Gcloud_runtime.decode_json Ex.Presence.jsont s with
@@ -272,12 +290,12 @@ let () =
     {|{"name":null,"count":null,"state":null,"severity":null,"tags":null,"labels":null,"note":null}|};
   print_endline "zero values sent by a server:";
   decode
-    {|{"name":"","count":0,"size":"0","ratio":0,"enabled":false,"blob":"","state":"STATE_UNSPECIFIED","severity":"DEFAULT","tags":[],"kinds":[],"labels":{},"items":[]}|};
+    {|{"name":"","count":0,"port":0,"size":"0","ratio":0,"enabled":false,"blob":"","state":"STATE_UNSPECIFIED","severity":"DEFAULT","tags":[],"kinds":[],"labels":{},"items":[]}|};
   print_endline "zero values of options (kept):";
   decode {|{"note":"","limit":0,"mode":"MODE_A","expireTime":"","wrong":""}|};
   print_endline "set:";
   decode
-    {|{"name":"n","count":2,"size":"3","ratio":0.5,"enabled":true,"blob":"AAE=","state":"ON","severity":"ERROR","tags":["t"],"kinds":["BIG"],"labels":{"k":"v"},"items":[{"name":"i"}]}|};
+    {|{"name":"n","count":2,"port":3000000000,"size":"3","ratio":0.5,"enabled":true,"blob":"AAE=","state":"ON","severity":"ERROR","tags":["t"],"kinds":["BIG"],"labels":{"k":"v"},"items":[{"name":"i"}]}|};
   print_endline "unknown enum values:";
   decode {|{"state":"DIMMED","severity":"FATAL","kinds":["HUGE"]}|};
   print_endline "make, zero values given or not:";

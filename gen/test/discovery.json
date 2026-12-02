@@ -179,6 +179,18 @@
           "format": "uint64",
           "description": "Above `Int64.max_int` for some."
         },
+        "asn": {
+          "type": "integer",
+          "format": "uint32",
+          "description": "Above 2^31 for some (Compute's 4-byte ASNs)."
+        },
+        "asns": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "uint32"
+          }
+        },
         "blob": {
           "type": "string",
           "format": "byte",
@@ -547,6 +559,10 @@
         "count": {
           "type": "integer",
           "format": "int32"
+        },
+        "port": {
+          "type": "integer",
+          "format": "uint32"
         },
         "size": {
           "type": "string",

@@ -75,14 +75,18 @@ module Table_data_insert_all_response_insert_errors_item : sig
   type t = {
     errors : Schemas_b4653649.Error_proto.t list option;
         (** Error information for the row indicated by the index property. *)
-    index : int option;  (** The index of the row that error applies to. *)
+    index : Gcloud_runtime.Uint32.t option;
+        (** The index of the row that error applies to. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?errors:Schemas_b4653649.Error_proto.t list -> ?index:int -> unit -> t
+    ?errors:Schemas_b4653649.Error_proto.t list ->
+    ?index:Gcloud_runtime.Uint32.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 

@@ -21,7 +21,7 @@ let list ?max_results ?page_token () =
     ~query:
       (Stdlib.List.concat
          [
-           Gcloud_runtime.Query.opt "maxResults" Stdlib.string_of_int
+           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
              max_results;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])

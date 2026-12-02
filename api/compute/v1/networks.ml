@@ -157,7 +157,7 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
       (Stdlib.List.concat
          [
            Gcloud_runtime.Query.opt "filter" Stdlib.Fun.id filter;
-           Gcloud_runtime.Query.opt "maxResults" Stdlib.string_of_int
+           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
              max_results;
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
@@ -191,7 +191,7 @@ let list_peering_routes ~project ~network ?direction ?filter ?max_results
          [
            Gcloud_runtime.Query.opt "direction" Direction.to_string direction;
            Gcloud_runtime.Query.opt "filter" Stdlib.Fun.id filter;
-           Gcloud_runtime.Query.opt "maxResults" Stdlib.string_of_int
+           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
              max_results;
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;

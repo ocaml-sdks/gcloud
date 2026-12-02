@@ -51,7 +51,7 @@ val get :
 val list :
   project_id:string ->
   dataset_id:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?page_token:string ->
   unit ->
   ( Schemas_models.List_models_response.t,

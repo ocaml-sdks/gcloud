@@ -137,10 +137,10 @@ val get_query_results :
     Format_options_timestamp_output_format.t ->
   ?format_options_use_int64_timestamp:bool ->
   ?location:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?page_token:string ->
   ?start_index:int64 ->
-  ?timeout_ms:int ->
+  ?timeout_ms:Gcloud_runtime.Uint32.t ->
   unit ->
   ( Schemas_jobs.Get_query_results_response.t,
     Schemas_fa9806f4.Table_row.t )
@@ -193,7 +193,7 @@ val list :
   project_id:string ->
   ?all_users:bool ->
   ?max_creation_time:int64 ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?min_creation_time:int64 ->
   ?page_token:string ->
   ?parent_job_id:string ->

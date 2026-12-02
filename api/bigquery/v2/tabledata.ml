@@ -74,7 +74,7 @@ let list ~project_id ~dataset_id ~table_id
              format_options_timestamp_output_format;
            Gcloud_runtime.Query.opt "formatOptions.useInt64Timestamp"
              Stdlib.string_of_bool format_options_use_int64_timestamp;
-           Gcloud_runtime.Query.opt "maxResults" Stdlib.string_of_int
+           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
              max_results;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "selectedFields" Stdlib.Fun.id

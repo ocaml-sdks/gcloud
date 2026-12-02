@@ -46,7 +46,10 @@ let () =
          | _ -> ())
        items;
      let* p1 =
-       Gcloud_lwt.run client (S.Objects.list ~bucket ~max_results:3 ())
+       Gcloud_lwt.run client
+         (S.Objects.list ~bucket
+            ~max_results:(Gcloud_runtime.Uint32.of_int_exn 3)
+            ())
      in
      Printf.printf "storage.objects.list %s, page 1:\n" bucket;
      names p1;
@@ -56,7 +59,9 @@ let () =
        | Some page_token ->
            let* p2 =
              Gcloud_lwt.run client
-               (S.Objects.list ~bucket ~max_results:3 ~page_token ())
+               (S.Objects.list ~bucket
+                  ~max_results:(Gcloud_runtime.Uint32.of_int_exn 3)
+                  ~page_token ())
            in
            print_endline "page 2 (pageToken):";
            names p2;
@@ -66,7 +71,8 @@ let () =
        expect_error "missing bucket" (fun () ->
            Gcloud_lwt.run client
              (S.Objects.list ~bucket:"gcloud-ocaml-no-such-bucket-4f1c"
-                ~max_results:1 ()))
+                ~max_results:(Gcloud_runtime.Uint32.of_int_exn 1)
+                ()))
      in
      (* Reserved expansion: {+project} keeps its slash; a wrong path would
         give a 404, an anonymous call to the right one a 403. *)
@@ -83,4 +89,7 @@ let () =
            Gcloud_lwt.run bad_key (D.Apis.list ~name:"storage" ()))
      in
      expect_error "invalid API key, storage" (fun () ->
-         Gcloud_lwt.run bad_key (S.Objects.list ~bucket ~max_results:1 ())))
+         Gcloud_lwt.run bad_key
+           (S.Objects.list ~bucket
+              ~max_results:(Gcloud_runtime.Uint32.of_int_exn 1)
+              ())))

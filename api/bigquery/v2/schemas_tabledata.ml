@@ -88,7 +88,7 @@ end
 module Table_data_insert_all_response_insert_errors_item = struct
   type t = {
     errors : Schemas_b4653649.Error_proto.t list option;
-    index : int option;
+    index : Gcloud_runtime.Uint32.t option;
   }
 
   let jsont =
@@ -98,7 +98,7 @@ module Table_data_insert_all_response_insert_errors_item = struct
          (Jsont.option (Jsont.list Schemas_b4653649.Error_proto.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "index" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.index)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

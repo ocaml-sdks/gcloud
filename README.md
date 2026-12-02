@@ -75,7 +75,8 @@ sizes: `dev/notes/size.md`.
 ```ocaml
 let client = Gcloud_lwt.Client.make Gcloud_runtime.Anonymous in
 Gcloud_lwt.run client
-  (Gcloud_storage_v1.Objects.list ~bucket:"gcp-public-data-landsat" ~max_results:3 ())
+  (Gcloud_storage_v1.Objects.list ~bucket:"gcp-public-data-landsat"
+     ~max_results:(Gcloud_runtime.Uint32.of_int_exn 3) ())
 ```
 
 ## Records

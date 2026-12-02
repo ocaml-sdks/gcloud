@@ -50,7 +50,7 @@ end
 
 module Vpn_gateway_vpn_gateway_interface = struct
   type t = {
-    id : int option;
+    id : Gcloud_runtime.Uint32.t option;
     interconnect_attachment : string option;
     ip_address : string option;
     ipv6_address : string option;
@@ -60,7 +60,7 @@ module Vpn_gateway_vpn_gateway_interface = struct
     Jsont.Object.map ~kind:"Vpn_gateway_vpn_gateway_interface"
       (fun id interconnect_attachment ip_address ipv6_address ->
         { id; interconnect_attachment; ip_address; ipv6_address })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "interconnectAttachment" (Jsont.option Jsont.string)
@@ -809,8 +809,8 @@ end
 
 module Vpn_gateway_status_tunnel = struct
   type t = {
-    local_gateway_interface : int option;
-    peer_gateway_interface : int option;
+    local_gateway_interface : Gcloud_runtime.Uint32.t option;
+    peer_gateway_interface : Gcloud_runtime.Uint32.t option;
     tunnel_url : string option;
   }
 
@@ -818,10 +818,12 @@ module Vpn_gateway_status_tunnel = struct
     Jsont.Object.map ~kind:"Vpn_gateway_status_tunnel"
       (fun local_gateway_interface peer_gateway_interface tunnel_url ->
         { local_gateway_interface; peer_gateway_interface; tunnel_url })
-    |> Jsont.Object.mem "localGatewayInterface" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "localGatewayInterface"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.local_gateway_interface)
-    |> Jsont.Object.mem "peerGatewayInterface" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "peerGatewayInterface"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.peer_gateway_interface)
     |> Jsont.Object.mem "tunnelUrl" (Jsont.option Jsont.string)

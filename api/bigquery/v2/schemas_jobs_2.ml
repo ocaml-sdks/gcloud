@@ -1170,7 +1170,7 @@ module Query_request = struct
     kind : string option;
     labels : string Gcloud_runtime.String_map.t option;
     location : string option;
-    max_results : int option;
+    max_results : Gcloud_runtime.Uint32.t option;
     max_slots : int option;
     maximum_bytes_billed : int64 option;
     parameter_mode : string option;
@@ -1181,7 +1181,7 @@ module Query_request = struct
     request_id : string option;
     reservation : string option;
     secure_context : Schemas_jobs.Secure_context.t option;
-    timeout_ms : int option;
+    timeout_ms : Gcloud_runtime.Uint32.t option;
     use_legacy_sql : bool option;
     use_query_cache : bool option;
     write_incremental_results : bool option;
@@ -1296,7 +1296,7 @@ module Query_request = struct
     |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "maxResults" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "maxResults" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_results)
     |> Jsont.Object.mem "maxSlots" (Jsont.option Jsont.int)
@@ -1333,7 +1333,7 @@ module Query_request = struct
          (Jsont.option Schemas_jobs.Secure_context.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secure_context)
-    |> Jsont.Object.mem "timeoutMs" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "timeoutMs" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout_ms)
     |> Jsont.Object.mem "useLegacySql" (Jsont.option Jsont.bool)

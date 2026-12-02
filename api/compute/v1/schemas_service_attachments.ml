@@ -41,7 +41,7 @@ module Service_attachment_connected_endpoint = struct
     endpoint : string option;
     endpoint_with_id : string option;
     nat_ips : string list option;
-    propagated_connection_count : int option;
+    propagated_connection_count : Gcloud_runtime.Uint32.t option;
     psc_connection_id : int64 option;
     status : Service_attachment_connected_endpoint_status.t option;
   }
@@ -79,7 +79,8 @@ module Service_attachment_connected_endpoint = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.nat_ips)
-    |> Jsont.Object.mem "propagatedConnectionCount" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "propagatedConnectionCount"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.propagated_connection_count)
     |> Jsont.Object.mem "pscConnectionId"
@@ -131,7 +132,7 @@ end
 
 module Service_attachment_consumer_project_limit = struct
   type t = {
-    connection_limit : int option;
+    connection_limit : Gcloud_runtime.Uint32.t option;
     endpoint_url : string option;
     network_url : string option;
     project_id_or_num : string option;
@@ -141,7 +142,8 @@ module Service_attachment_consumer_project_limit = struct
     Jsont.Object.map ~kind:"Service_attachment_consumer_project_limit"
       (fun connection_limit endpoint_url network_url project_id_or_num ->
         { connection_limit; endpoint_url; network_url; project_id_or_num })
-    |> Jsont.Object.mem "connectionLimit" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "connectionLimit"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.connection_limit)
     |> Jsont.Object.mem "endpointUrl" (Jsont.option Jsont.string)
@@ -175,10 +177,10 @@ module Service_attachment = struct
     kind : string option;
     metadata : string Gcloud_runtime.String_map.t option;
     name : string option;
-    nat_ips_per_endpoint : int option;
+    nat_ips_per_endpoint : Gcloud_runtime.Uint32.t option;
     nat_subnets : string list option;
     producer_forwarding_rule : string option;
-    propagated_connection_limit : int option;
+    propagated_connection_limit : Gcloud_runtime.Uint32.t option;
     psc_service_attachment_id : Schemas_daa1d054.Uint128.t option;
     reconcile_connections : bool option;
     region : string option;
@@ -282,7 +284,8 @@ module Service_attachment = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "natIpsPerEndpoint" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "natIpsPerEndpoint"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.nat_ips_per_endpoint)
     |> Jsont.Object.mem "natSubnets"
@@ -292,7 +295,8 @@ module Service_attachment = struct
     |> Jsont.Object.mem "producerForwardingRule" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.producer_forwarding_rule)
-    |> Jsont.Object.mem "propagatedConnectionLimit" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "propagatedConnectionLimit"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.propagated_connection_limit)
     |> Jsont.Object.mem "pscServiceAttachmentId"

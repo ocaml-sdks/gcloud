@@ -31,7 +31,7 @@ end
 
 module Route_as_path = struct
   type t = {
-    as_lists : int list option;
+    as_lists : Gcloud_runtime.Uint32.t list option;
     path_segment_type : Route_as_path_path_segment_type.t option;
   }
 
@@ -39,7 +39,7 @@ module Route_as_path = struct
     Jsont.Object.map ~kind:"Route_as_path" (fun as_lists path_segment_type ->
         { as_lists; path_segment_type })
     |> Jsont.Object.mem "asLists"
-         (Jsont.option (Jsont.list Jsont.int))
+         (Jsont.option (Jsont.list Gcloud_runtime.Uint32.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.as_lists)
     |> Jsont.Object.mem "pathSegmentType"
@@ -294,16 +294,16 @@ module Route = struct
     next_hop_hub : string option;
     next_hop_ilb : string option;
     next_hop_instance : string option;
-    next_hop_inter_region_cost : int option;
+    next_hop_inter_region_cost : Gcloud_runtime.Uint32.t option;
     next_hop_interconnect_attachment : string option;
     next_hop_ip : string option;
-    next_hop_med : int option;
+    next_hop_med : Gcloud_runtime.Uint32.t option;
     next_hop_network : string option;
     next_hop_origin : Route_next_hop_origin.t option;
     next_hop_peering : string option;
     next_hop_vpn_tunnel : string option;
     params : Route_params.t option;
-    priority : int option;
+    priority : Gcloud_runtime.Uint32.t option;
     route_status : Route_route_status.t option;
     route_type : Route_route_type.t option;
     self_link : string option;
@@ -408,7 +408,8 @@ module Route = struct
     |> Jsont.Object.mem "nextHopInstance" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next_hop_instance)
-    |> Jsont.Object.mem "nextHopInterRegionCost" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "nextHopInterRegionCost"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next_hop_inter_region_cost)
     |> Jsont.Object.mem "nextHopInterconnectAttachment"
@@ -418,7 +419,7 @@ module Route = struct
     |> Jsont.Object.mem "nextHopIp" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next_hop_ip)
-    |> Jsont.Object.mem "nextHopMed" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "nextHopMed" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next_hop_med)
     |> Jsont.Object.mem "nextHopNetwork" (Jsont.option Jsont.string)
@@ -437,7 +438,7 @@ module Route = struct
     |> Jsont.Object.mem "params" (Jsont.option Route_params.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.params)
-    |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "priority" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.mem "routeStatus" (Jsont.option Route_route_status.jsont)

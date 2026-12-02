@@ -323,7 +323,7 @@ let list ~bucket ?delimiter ?end_offset ?filter ?include_folders_as_prefixes
            Gcloud_runtime.Query.opt "includeTrailingDelimiter"
              Stdlib.string_of_bool include_trailing_delimiter;
            Gcloud_runtime.Query.opt "matchGlob" Stdlib.Fun.id match_glob;
-           Gcloud_runtime.Query.opt "maxResults" Stdlib.string_of_int
+           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
              max_results;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "prefix" Stdlib.Fun.id prefix;

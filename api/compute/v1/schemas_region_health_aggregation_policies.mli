@@ -36,7 +36,7 @@ module Health_aggregation_policy : sig
         (** An optional description of this resource. Provide this property when you create the resource. *)
     fingerprint : string option;
         (** Fingerprint of this resource. A hash of the contents stored in this object. This field is used in optimistic locking. This field will be ignored when inserting a HealthAggregationPolicy. An up-to-date fingerprint must be provided in order to patch the HealthAggregationPolicy; Otherwise, the request will fail with error 412 conditionNotMet. To see the latest fingerprint, make a get() request to retrieve the HealthAggregationPolicy. *)
-    healthy_percent_threshold : int option;
+    healthy_percent_threshold : Gcloud_runtime.Uint32.t option;
         [@ocaml.doc
           "Can only be set if the policyType field isBACKEND_SERVICE_POLICY. \
            Specifies the threshold (as a percentage) of healthy endpoints \
@@ -52,7 +52,7 @@ module Health_aggregation_policy : sig
         (** Output only. \[Output Only\] The unique identifier for the resource. This identifier is defined by the server. *)
     kind : string option;
         (** Output only. \[Output Only\] Type of the resource. Alwayscompute#healthAggregationPolicy for health aggregation policies. Default: [compute#healthAggregationPolicy]. *)
-    min_healthy_threshold : int option;
+    min_healthy_threshold : Gcloud_runtime.Uint32.t option;
         [@ocaml.doc
           "Can only be set if the policyType field isBACKEND_SERVICE_POLICY. \
            Specifies the minimum number of healthy endpoints required in order \
@@ -83,10 +83,10 @@ module Health_aggregation_policy : sig
     ?creation_timestamp:string ->
     ?description:string ->
     ?fingerprint:string ->
-    ?healthy_percent_threshold:int ->
+    ?healthy_percent_threshold:Gcloud_runtime.Uint32.t ->
     ?id:int64 ->
     ?kind:string ->
-    ?min_healthy_threshold:int ->
+    ?min_healthy_threshold:Gcloud_runtime.Uint32.t ->
     ?name:string ->
     ?policy_type:Health_aggregation_policy_policy_type.t ->
     ?region:string ->

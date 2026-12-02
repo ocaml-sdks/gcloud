@@ -25,10 +25,10 @@ module Health_aggregation_policy = struct
     creation_timestamp : string option;
     description : string option;
     fingerprint : string option;
-    healthy_percent_threshold : int option;
+    healthy_percent_threshold : Gcloud_runtime.Uint32.t option;
     id : int64 option;
     kind : string option;
-    min_healthy_threshold : int option;
+    min_healthy_threshold : Gcloud_runtime.Uint32.t option;
     name : string option;
     policy_type : Health_aggregation_policy_policy_type.t option;
     region : string option;
@@ -75,7 +75,8 @@ module Health_aggregation_policy = struct
     |> Jsont.Object.mem "fingerprint" (Jsont.option Gcloud_runtime.base64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fingerprint)
-    |> Jsont.Object.mem "healthyPercentThreshold" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "healthyPercentThreshold"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.healthy_percent_threshold)
     |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
@@ -84,7 +85,8 @@ module Health_aggregation_policy = struct
     |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "minHealthyThreshold" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "minHealthyThreshold"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_healthy_threshold)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

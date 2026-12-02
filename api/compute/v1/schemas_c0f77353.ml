@@ -24,17 +24,20 @@ end
 
 module Interconnect_attachment_configuration_constraints_bgp_peer_asn_range =
 struct
-  type t = { max : int option; min : int option }
+  type t = {
+    max : Gcloud_runtime.Uint32.t option;
+    min : Gcloud_runtime.Uint32.t option;
+  }
 
   let jsont =
     Jsont.Object.map
       ~kind:
         "Interconnect_attachment_configuration_constraints_bgp_peer_asn_range"
       (fun max min -> { max; min })
-    |> Jsont.Object.mem "max" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "max" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max)
-    |> Jsont.Object.mem "min" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "min" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

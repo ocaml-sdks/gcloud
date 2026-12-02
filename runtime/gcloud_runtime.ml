@@ -4,6 +4,15 @@
 
 include Openapi_runtime
 
+module Uint32 = struct
+  include Openapi_runtime.Uint32
+
+  let of_int_exn i =
+    match of_int i with
+    | Some v -> v
+    | None -> invalid_arg (Printf.sprintf "Uint32.of_int_exn %d" i)
+end
+
 type auth = Anonymous | Api_key of string | Bearer of string
 
 (* "%%VERSION_NUM%%" is replaced by dune subst in releases. *)

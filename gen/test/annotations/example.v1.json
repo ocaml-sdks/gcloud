@@ -24,6 +24,7 @@
         "members": {
           "name": {"class": "scalar"},
           "count": {"class": "scalar"},
+          "port": {"class": "scalar"},
           "size": {"class": "scalar"},
           "ratio": {"class": "scalar"},
           "enabled": {"class": "scalar"},

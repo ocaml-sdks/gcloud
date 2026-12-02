@@ -8,7 +8,7 @@
   media variant not generated files.watch (media download): the method is not generated
   presence not applied Presence.mode: enum: value 0 is MODE_UNSPECIFIED, Discovery's first MODE_A
   presence not applied Presence.wrong: repeated, but not of that shape in Discovery
-example:v1: 35 schemas (8 renamed), 35 types, 6 resources, 33 methods generated, 1 skipped, media variants: 4 uploads, 2 downloads, 2 not generated, 11 paginated (8 resolved), 12 of 87 members plain
+example:v1: 35 schemas (8 renamed), 35 types, 6 resources, 33 methods generated, 1 skipped, media variants: 4 uploads, 2 downloads, 2 not generated, 11 paginated (8 resolved), 13 of 90 members plain
 == schemas_projects_locations.mli: Widget_kind
 module Widget_kind : sig
   type t =
@@ -116,7 +116,7 @@ val aggregated_list :
 val rows :
   name:string ->
   ?page_token:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   unit ->
   ((Schemas_projects_items.Rows_response.t, string) Gcloud_runtime.Page.t) Gcloud_runtime.op
 
@@ -273,6 +273,13 @@ size: 9007199254740993, state: ARCHIVED, parent's size (a number): 42
 widget: {"name":"w","serial":"18446744073709551615","blob":"+/8=","kind":"SQUARE","thing":{"other":{"name":"o"}},"spec":{"level":"HIGH"}}
 serial: -1 (18446744073709551615), blob: "\251\255", kind: Other OVAL
 bad uint64: decode error: "18446744073709551616" is not uint64 (at .serial)
+uint32: {"asn":4294967295,"asns":[2147483648,7,0]}
+asn: 3000000000
+uint32 too big: decode error: 4294967296 is not uint32 (0 to 4294967295) (at .asn)
+uint32 negative: decode error: -1 is not uint32 (0 to 4294967295) (at .asns[0])
+uint32 not an integer: decode error: "1e3" is not uint32 (0 to 4294967295) (at .asn)
+uint32 in a query:
+GET https://example.googleapis.com/v1/projects/p/items/i/rows?maxResults=4294967295
 == operations
 archive: projects/p/operations/o1, done false: running
 GET https://example.googleapis.com/v1/projects/p/operations/o1
@@ -297,6 +304,7 @@ module Presence : sig
   type t = {
     name : string;
     count : int;
+    port : Gcloud_runtime.Uint32.t;
     size : int64;
     ratio : float;
     enabled : bool;
@@ -319,22 +327,22 @@ module Presence : sig
   val jsont : t Jsont.t
 == presence: decode, encode
 absent:
-name "", count 0, size 0, ratio 0, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode None, tags 0, kinds 0, labels 0, items 0, note None, limit None
+name "", count 0, size 0, ratio 0, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode None, tags 0, kinds 0, labels 0, items 0, note None, limit None, port 0
   encoded: {}
 null:
-name "", count 0, size 0, ratio 0, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode None, tags 0, kinds 0, labels 0, items 0, note None, limit None
+name "", count 0, size 0, ratio 0, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode None, tags 0, kinds 0, labels 0, items 0, note None, limit None, port 0
   encoded: {}
 zero values sent by a server:
-name "", count 0, size 0, ratio 0, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode None, tags 0, kinds 0, labels 0, items 0, note None, limit None
+name "", count 0, size 0, ratio 0, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode None, tags 0, kinds 0, labels 0, items 0, note None, limit None, port 0
   encoded: {}
 zero values of options (kept):
-name "", count 0, size 0, ratio 0, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode MODE_A, tags 0, kinds 0, labels 0, items 0, note "", limit 0
+name "", count 0, size 0, ratio 0, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode MODE_A, tags 0, kinds 0, labels 0, items 0, note "", limit 0, port 0
   encoded: {"mode":"MODE_A","note":"","limit":0,"wrong":""}
 set:
-name "n", count 2, size 3, ratio 0.5, enabled true, blob "\000\001", state ON, severity ERROR, mode None, tags 1, kinds 1, labels 1, items 1, note None, limit None
-  encoded: {"name":"n","count":2,"size":"3","ratio":0.5,"enabled":true,"blob":"AAE=","state":"ON","severity":"ERROR","tags":["t"],"kinds":["BIG"],"labels":{"k":"v"},"items":[{"name":"i"}]}
+name "n", count 2, size 3, ratio 0.5, enabled true, blob "\000\001", state ON, severity ERROR, mode None, tags 1, kinds 1, labels 1, items 1, note None, limit None, port 3000000000
+  encoded: {"name":"n","count":2,"port":3000000000,"size":"3","ratio":0.5,"enabled":true,"blob":"AAE=","state":"ON","severity":"ERROR","tags":["t"],"kinds":["BIG"],"labels":{"k":"v"},"items":[{"name":"i"}]}
 unknown enum values:
-name "", count 0, size 0, ratio 0, enabled false, blob "", state Other DIMMED, severity Other FATAL, mode None, tags 0, kinds 1, labels 0, items 0, note None, limit None
+name "", count 0, size 0, ratio 0, enabled false, blob "", state Other DIMMED, severity Other FATAL, mode None, tags 0, kinds 1, labels 0, items 0, note None, limit None, port 0
   encoded: {"state":"DIMMED","severity":"FATAL","kinds":["HUGE"]}
 make, zero values given or not:
 {}

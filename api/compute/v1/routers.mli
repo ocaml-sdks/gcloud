@@ -50,7 +50,7 @@ val aggregated_list :
   project:string ->
   ?filter:string ->
   ?include_all_scopes:bool ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?order_by:string ->
   ?page_token:string ->
   ?service_project_number:int64 ->
@@ -311,7 +311,7 @@ val get_nat_mapping_info :
   region:string ->
   router:string ->
   ?filter:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?nat_name:string ->
   ?order_by:string ->
   ?page_token:string ->
@@ -479,7 +479,7 @@ val list :
   project:string ->
   region:string ->
   ?filter:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->
@@ -572,7 +572,7 @@ val list_bgp_routes :
   ?address_family:Address_family.t ->
   ?destination_prefix:string ->
   ?filter:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?order_by:string ->
   ?page_token:string ->
   ?peer:string ->
@@ -680,7 +680,7 @@ val list_named_sets :
   region:string ->
   router:string ->
   ?filter:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->
@@ -776,7 +776,7 @@ val list_route_policies :
   region:string ->
   router:string ->
   ?filter:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->

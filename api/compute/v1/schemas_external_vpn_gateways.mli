@@ -7,7 +7,7 @@
 @canonical Gcloud_compute_v1.External_vpn_gateway_interface *)
 module External_vpn_gateway_interface : sig
   type t = {
-    id : int option;
+    id : Gcloud_runtime.Uint32.t option;
         (** The numeric ID of this interface. The allowed input values for this id for different redundancy types of external VPN gateway:
 
 {ul
@@ -23,7 +23,12 @@ module External_vpn_gateway_interface : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?id:int -> ?ip_address:string -> ?ipv6_address:string -> unit -> t
+  val make :
+    ?id:Gcloud_runtime.Uint32.t ->
+    ?ip_address:string ->
+    ?ipv6_address:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 

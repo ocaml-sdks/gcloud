@@ -157,12 +157,12 @@ module Interconnect_attachment_l2_forwarding_appliance_mapping = struct
 end
 
 module Interconnect_attachment_l2_forwarding_geneve_header = struct
-  type t = { vni : int option }
+  type t = { vni : Gcloud_runtime.Uint32.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Interconnect_attachment_l2_forwarding_geneve_header"
       (fun vni -> { vni })
-    |> Jsont.Object.mem "vni" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "vni" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vni)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -291,12 +291,12 @@ module Interconnect_attachment_partner_metadata = struct
 end
 
 module Interconnect_attachment_private_info = struct
-  type t = { tag8021q : int option }
+  type t = { tag8021q : Gcloud_runtime.Uint32.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Interconnect_attachment_private_info"
       (fun tag8021q -> { tag8021q })
-    |> Jsont.Object.mem "tag8021q" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "tag8021q" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag8021q)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

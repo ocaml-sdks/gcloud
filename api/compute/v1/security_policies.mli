@@ -35,7 +35,7 @@ val aggregated_list :
   project:string ->
   ?filter:string ->
   ?include_all_scopes:bool ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?order_by:string ->
   ?page_token:string ->
   ?service_project_number:int64 ->
@@ -227,7 +227,7 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val list :
   project:string ->
   ?filter:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->
@@ -314,7 +314,7 @@ val list :
 val list_preconfigured_expression_sets :
   project:string ->
   ?filter:string ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->

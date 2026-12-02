@@ -34,7 +34,7 @@ end
 
 module Interconnect_application_aware_interconnect_bandwidth_percentage = struct
   type t = {
-    percentage : int option;
+    percentage : Gcloud_runtime.Uint32.t option;
     traffic_class :
       Interconnect_application_aware_interconnect_bandwidth_percentage_traffic_class
       .t
@@ -45,7 +45,7 @@ module Interconnect_application_aware_interconnect_bandwidth_percentage = struct
     Jsont.Object.map
       ~kind:"Interconnect_application_aware_interconnect_bandwidth_percentage"
       (fun percentage traffic_class -> { percentage; traffic_class })
-    |> Jsont.Object.mem "percentage" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "percentage" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.percentage)
     |> Jsont.Object.mem "trafficClass"

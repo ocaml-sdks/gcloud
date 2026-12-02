@@ -78,17 +78,17 @@ module Bfd_packet = struct
     demand : bool option;
     diagnostic : Bfd_packet_diagnostic.t option;
     final : bool option;
-    length : int option;
-    min_echo_rx_interval_ms : int option;
-    min_rx_interval_ms : int option;
-    min_tx_interval_ms : int option;
-    multiplier : int option;
+    length : Gcloud_runtime.Uint32.t option;
+    min_echo_rx_interval_ms : Gcloud_runtime.Uint32.t option;
+    min_rx_interval_ms : Gcloud_runtime.Uint32.t option;
+    min_tx_interval_ms : Gcloud_runtime.Uint32.t option;
+    multiplier : Gcloud_runtime.Uint32.t option;
     multipoint : bool option;
-    my_discriminator : int option;
+    my_discriminator : Gcloud_runtime.Uint32.t option;
     poll : bool option;
     state : Bfd_packet_state.t option;
-    version : int option;
-    your_discriminator : int option;
+    version : Gcloud_runtime.Uint32.t option;
+    your_discriminator : Gcloud_runtime.Uint32.t option;
   }
 
   let jsont =
@@ -144,25 +144,29 @@ module Bfd_packet = struct
     |> Jsont.Object.mem "final" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.final)
-    |> Jsont.Object.mem "length" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "length" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.length)
-    |> Jsont.Object.mem "minEchoRxIntervalMs" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "minEchoRxIntervalMs"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_echo_rx_interval_ms)
-    |> Jsont.Object.mem "minRxIntervalMs" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "minRxIntervalMs"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_rx_interval_ms)
-    |> Jsont.Object.mem "minTxIntervalMs" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "minTxIntervalMs"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_tx_interval_ms)
-    |> Jsont.Object.mem "multiplier" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "multiplier" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.multiplier)
     |> Jsont.Object.mem "multipoint" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.multipoint)
-    |> Jsont.Object.mem "myDiscriminator" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "myDiscriminator"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.my_discriminator)
     |> Jsont.Object.mem "poll" (Jsont.option Jsont.bool)
@@ -171,10 +175,11 @@ module Bfd_packet = struct
     |> Jsont.Object.mem "state" (Jsont.option Bfd_packet_state.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "version" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "yourDiscriminator" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "yourDiscriminator"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.your_discriminator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -225,26 +230,28 @@ end
 
 module Bfd_status_packet_counts = struct
   type t = {
-    num_rx : int option;
-    num_rx_rejected : int option;
-    num_rx_successful : int option;
-    num_tx : int option;
+    num_rx : Gcloud_runtime.Uint32.t option;
+    num_rx_rejected : Gcloud_runtime.Uint32.t option;
+    num_rx_successful : Gcloud_runtime.Uint32.t option;
+    num_tx : Gcloud_runtime.Uint32.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Bfd_status_packet_counts"
       (fun num_rx num_rx_rejected num_rx_successful num_tx ->
         { num_rx; num_rx_rejected; num_rx_successful; num_tx })
-    |> Jsont.Object.mem "numRx" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "numRx" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.num_rx)
-    |> Jsont.Object.mem "numRxRejected" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "numRxRejected"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.num_rx_rejected)
-    |> Jsont.Object.mem "numRxSuccessful" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "numRxSuccessful"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.num_rx_successful)
-    |> Jsont.Object.mem "numTx" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "numTx" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.num_tx)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -415,7 +422,7 @@ module Bfd_status = struct
     control_packet_intervals : Packet_intervals.t list option;
     local_diagnostic : Bfd_status_local_diagnostic.t option;
     local_state : Bfd_status_local_state.t option;
-    negotiated_local_control_tx_interval_ms : int option;
+    negotiated_local_control_tx_interval_ms : Gcloud_runtime.Uint32.t option;
     rx_packet : Bfd_packet.t option;
     tx_packet : Bfd_packet.t option;
     uptime_ms : int64 option;
@@ -471,9 +478,9 @@ module Bfd_status = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.local_state)
     |> Jsont.Object.mem "negotiatedLocalControlTxIntervalMs"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.negotiated_local_control_tx_interval_ms)
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.negotiated_local_control_tx_interval_ms)
     |> Jsont.Object.mem "rxPacket" (Jsont.option Bfd_packet.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rx_packet)
@@ -524,7 +531,7 @@ end
 module Bgp_route_as_path = struct
   type t = {
     asns : int list option;
-    asns32 : int list option;
+    asns32 : Gcloud_runtime.Uint32.t list option;
     type_ : Bgp_route_as_path_type.t option;
   }
 
@@ -536,7 +543,7 @@ module Bgp_route_as_path = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.asns)
     |> Jsont.Object.mem "asns32"
-         (Jsont.option (Jsont.list Jsont.int))
+         (Jsont.option (Jsont.list Gcloud_runtime.Uint32.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.asns32)
     |> Jsont.Object.mem "type" (Jsont.option Bgp_route_as_path_type.jsont)
@@ -548,12 +555,12 @@ module Bgp_route_as_path = struct
 end
 
 module Bgp_route_network_layer_reachability_information = struct
-  type t = { path_id : int option; prefix : string option }
+  type t = { path_id : Gcloud_runtime.Uint32.t option; prefix : string option }
 
   let jsont =
     Jsont.Object.map ~kind:"Bgp_route_network_layer_reachability_information"
       (fun path_id prefix -> { path_id; prefix })
-    |> Jsont.Object.mem "pathId" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "pathId" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.path_id)
     |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
@@ -593,7 +600,7 @@ module Bgp_route = struct
     as_paths : Bgp_route_as_path.t list option;
     communities : string list option;
     destination : Bgp_route_network_layer_reachability_information.t option;
-    med : int option;
+    med : Gcloud_runtime.Uint32.t option;
     origin : Bgp_route_origin.t option;
   }
 
@@ -613,7 +620,7 @@ module Bgp_route = struct
          (Jsont.option Bgp_route_network_layer_reachability_information.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destination)
-    |> Jsont.Object.mem "med" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "med" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.med)
     |> Jsont.Object.mem "origin" (Jsont.option Bgp_route_origin.jsont)
@@ -889,9 +896,9 @@ module Router_bgp = struct
     advertise_mode : Router_bgp_advertise_mode.t option;
     advertised_groups : string list option;
     advertised_ip_ranges : Router_advertised_ip_range.t list option;
-    asn : int option;
+    asn : Gcloud_runtime.Uint32.t option;
     identifier_range : string option;
-    keepalive_interval : int option;
+    keepalive_interval : Gcloud_runtime.Uint32.t option;
   }
 
   let jsont =
@@ -924,13 +931,14 @@ module Router_bgp = struct
          (Jsont.option (Jsont.list Router_advertised_ip_range.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advertised_ip_ranges)
-    |> Jsont.Object.mem "asn" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "asn" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.mem "identifierRange" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.identifier_range)
-    |> Jsont.Object.mem "keepaliveInterval" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "keepaliveInterval"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keepalive_interval)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -987,9 +995,9 @@ end
 
 module Router_bgp_peer_bfd = struct
   type t = {
-    min_receive_interval : int option;
-    min_transmit_interval : int option;
-    multiplier : int option;
+    min_receive_interval : Gcloud_runtime.Uint32.t option;
+    min_transmit_interval : Gcloud_runtime.Uint32.t option;
+    multiplier : Gcloud_runtime.Uint32.t option;
     session_initialization_mode :
       Router_bgp_peer_bfd_session_initialization_mode.t option;
   }
@@ -1008,13 +1016,15 @@ module Router_bgp_peer_bfd = struct
           multiplier;
           session_initialization_mode;
         })
-    |> Jsont.Object.mem "minReceiveInterval" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "minReceiveInterval"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_receive_interval)
-    |> Jsont.Object.mem "minTransmitInterval" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "minTransmitInterval"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_transmit_interval)
-    |> Jsont.Object.mem "multiplier" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "multiplier" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.multiplier)
     |> Jsont.Object.mem "sessionInitializationMode"
@@ -1081,7 +1091,7 @@ module Router_bgp_peer = struct
     advertise_mode : Router_bgp_peer_advertise_mode.t option;
     advertised_groups : string list option;
     advertised_ip_ranges : Router_advertised_ip_range.t list option;
-    advertised_route_priority : int option;
+    advertised_route_priority : Gcloud_runtime.Uint32.t option;
     bfd : Router_bgp_peer_bfd.t option;
     custom_learned_ip_ranges :
       Router_bgp_peer_custom_learned_ip_range.t list option;
@@ -1098,7 +1108,7 @@ module Router_bgp_peer = struct
     management_type : Router_bgp_peer_management_type.t option;
     md5_authentication_key_name : string option;
     name : string option;
-    peer_asn : int option;
+    peer_asn : Gcloud_runtime.Uint32.t option;
     peer_ip_address : string option;
     peer_ipv4_nexthop_address : string option;
     peer_ipv6_nexthop_address : string option;
@@ -1171,7 +1181,8 @@ module Router_bgp_peer = struct
          (Jsont.option (Jsont.list Router_advertised_ip_range.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advertised_ip_ranges)
-    |> Jsont.Object.mem "advertisedRoutePriority" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "advertisedRoutePriority"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advertised_route_priority)
     |> Jsont.Object.mem "bfd" (Jsont.option Router_bgp_peer_bfd.jsont)
@@ -1224,7 +1235,7 @@ module Router_bgp_peer = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "peerAsn" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "peerAsn" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.peer_asn)
     |> Jsont.Object.mem "peerIpAddress" (Jsont.option Jsont.string)
@@ -1587,7 +1598,7 @@ module Router_nat_rule = struct
     action : Router_nat_rule_action.t option;
     description : string option;
     match_ : string option;
-    rule_number : int option;
+    rule_number : Gcloud_runtime.Uint32.t option;
   }
 
   let jsont =
@@ -1603,7 +1614,7 @@ module Router_nat_rule = struct
     |> Jsont.Object.mem "match" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.match_)
-    |> Jsont.Object.mem "ruleNumber" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "ruleNumber" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rule_number)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2698,7 +2709,7 @@ module Router_status_bgp_peer_status = struct
     linked_vpn_tunnel : string option;
     md5_auth_enabled : bool option;
     name : string option;
-    num_learned_routes : int option;
+    num_learned_routes : Gcloud_runtime.Uint32.t option;
     peer_ip_address : string option;
     peer_ipv4_nexthop_address : string option;
     peer_ipv6_nexthop_address : string option;
@@ -2792,7 +2803,8 @@ module Router_status_bgp_peer_status = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "numLearnedRoutes" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "numLearnedRoutes"
+         (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.num_learned_routes)
     |> Jsont.Object.mem "peerIpAddress" (Jsont.option Jsont.string)

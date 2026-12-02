@@ -61,7 +61,7 @@ val list :
   ?format_options_timestamp_output_format:
     Format_options_timestamp_output_format.t ->
   ?format_options_use_int64_timestamp:bool ->
-  ?max_results:int ->
+  ?max_results:Gcloud_runtime.Uint32.t ->
   ?page_token:string ->
   ?selected_fields:string ->
   ?start_index:int64 ->

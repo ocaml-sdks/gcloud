@@ -157,6 +157,23 @@ Compute's 53 `aggregated_list` return `(R.t, string * Scoped.t) Page.t`
 `rapid_caches.insert`, `update`, `disable`, `folders.rename` and IAM's
 4 above return `Jsont.json Operation.t`; docs.
 
+## Checks (2026-12-02)
+
+`dune build`, `dune test --force` (Lwt, Eio and Async suites), `dune build
+@doc` (0 warnings), `gen/gen-api.sh` twice (identical, and as
+committed). All documents with the generator of `bb5d740`
+(`port/scripts/genall_par.sh`, annotations `presence/ann311`): 523 of 523
+generated, the 322 (311 preferred, 11 others with media methods)
+compiled, 0 failed (38 min wall, load from other sessions; the runtime
+copied at `6e1885c`: later commits change no signature it uses). Live,
+project of the brief: `checks/live`, `checks/auth/live_{lwt,eio}`
+(impersonation and key sections skipped: not set), `checks/live_api` (0
+failures, leftovers 0), `checks/media` (all checks passed, run again
+after `dc20695`), `checks/js/smoke`, `checks/js/gzip` (all checks
+passed; before `03c9cac`, 52,475 of 740,000 bytes). No
+`gcloud-ocaml-check-` topic, subscription, secret, bucket (live or
+soft-deleted) or Run service (europe-west1) left.
+
 ## Changes needed upstream (openapi-gen), for the rebase
 
 - A chunked body without its terminating chunk is a transport error in

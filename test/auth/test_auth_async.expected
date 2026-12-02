@@ -320,6 +320,7 @@ https://-sts.googleapis.com/v1/token: invalid credentials: external_account: tok
 https://iamcredentials.googleapis.com/v1/token: invalid credentials: external_account: token_url https://iamcredentials.googleapis.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
 https://sts.example.com/v1/token: invalid credentials: external_account: token_url https://sts.example.com/v1/token is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)
 universe example.com, sts.example.com: accepted
+universe evil.example, sts.evil.example (the file's universe): accepted
 universe example.com, sts.googleapis.com: invalid credentials: external_account: token_url https://sts.googleapis.com/v1/token is not an https URL of STS in example.com (if the file is trusted: ~trust_urls:true)
 impersonation https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken: accepted
 impersonation https://iamcredentials-x.p.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken: accepted

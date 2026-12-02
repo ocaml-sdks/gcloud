@@ -1216,6 +1216,10 @@ module Make (R : RUNNER) = struct
       ];
     load "universe example.com, sts.example.com"
       (ext ~universe:"example.com" "https://sts.example.com/v1/token");
+    (* The universe domain is the file's too: a file can name its own
+       (not checked against the caller's). *)
+    load "universe evil.example, sts.evil.example (the file's universe)"
+      (ext ~universe:"evil.example" "https://sts.evil.example/v1/token");
     load "universe example.com, sts.googleapis.com"
       (ext ~universe:"example.com" "https://sts.googleapis.com/v1/token");
     let iam =

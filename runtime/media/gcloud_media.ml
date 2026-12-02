@@ -900,8 +900,10 @@ module Make (R : RUNNER) = struct
       in
       G.with_headers (range_header ()) { op with query }
     in
+    (* The end asked for, or the data's (a range may go past it). *)
     let done_ () =
       match (last, !meta) with
+      | Some l, Some { size = Some s; _ } -> !pos > l || !pos >= s
       | Some l, _ -> !pos > l
       | None, Some { size = Some s; _ } -> !pos >= s
       | None, _ -> false
@@ -922,7 +924,15 @@ module Make (R : RUNNER) = struct
             | Some (a, b, _) when status = 206 -> (a, Some (Int64.succ b))
             | _ ->
                 ( 0L,
-                  if m.transcoded || encoded m.content_encoding then None
+                  (* Encoded, fewer bytes than Content-Length are a broken
+                     transfer where backends hand the body over as sent
+                     (native ones); fetch (js_of_ocaml, wasm) decodes it,
+                     possibly to fewer bytes, and reports a cut itself. *)
+                  if
+                    m.transcoded
+                    || encoded m.content_encoding && Sys.backend_type <> Native
+                       && Sys.backend_type <> Bytecode
+                  then None
                   else int64_header m.headers "content-length" )
           in
           let* () =

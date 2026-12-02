@@ -202,7 +202,10 @@ val check_urls : File.t -> (unit, error) result
     google-auth-library-python applied from 2.7.0 to 2.16.0, which Google
     removed to support other universes); [credential_source.url] is an
     [https] URL. A refused file is {!Invalid_credentials} naming the
-    field. AWS sources (not implemented) are not checked. *)
+    field. AWS sources (not implemented) are not checked. The universe
+    domain is the file's own [universe_domain]: a file naming another
+    universe passes with that universe's hosts, so this check does not make
+    a file from an untrusted source safe. *)
 
 (** {1 Where ADC looks} *)
 

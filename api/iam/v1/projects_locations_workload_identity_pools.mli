@@ -31,9 +31,7 @@ val create :
   body:
     Schemas_projects_locations_workload_identity_pools.Workload_identity_pool.t ->
   unit ->
-  Schemas_projects_locations_workload_identity_pools.Workload_identity_pool.t
-  Gcloud_runtime.Operation.t
-  Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a new WorkloadIdentityPool. You cannot reuse the name of a deleted pool until 30 days after deletion.
 
 {b Request:} [POST /v1/{parent}/workloadIdentityPools]
@@ -42,18 +40,14 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is a {!Gcloud_iam_v1.Workload_identity_pool.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param parent Required. The parent resource to create the pool in. The only supported location is [global]. Pattern: [^projects/[^/]+/locations/[^/]+$].
 
 @param workload_identity_pool_id Required. The ID to use for the pool, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters \[a-z0-9-\]. The prefix [gcp-] is reserved for use by Google, and may not be specified. *)
 
 val delete :
-  name:string ->
-  unit ->
-  Schemas_projects_locations_workload_identity_pools.Workload_identity_pool.t
-  Gcloud_runtime.Operation.t
-  Gcloud_runtime.op
+  name:string -> unit -> Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Deletes a WorkloadIdentityPool. You cannot use a deleted pool to exchange external credentials for Google Cloud credentials. However, deletion does not revoke credentials that have already been issued. Credentials issued for a deleted pool do not grant access to resources. If the pool is undeleted, and the credentials are not expired, they grant access again. You can undelete a pool for 30 days. After 30 days, deletion is permanent. You cannot update deleted pools. However, you can view and list them.
 
 {b Request:} [DELETE /v1/{name}]
@@ -62,7 +56,7 @@ val delete :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is a {!Gcloud_iam_v1.Workload_identity_pool.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the pool to delete. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$]. *)
 
@@ -161,9 +155,7 @@ val patch :
   body:
     Schemas_projects_locations_workload_identity_pools.Workload_identity_pool.t ->
   unit ->
-  Schemas_projects_locations_workload_identity_pools.Workload_identity_pool.t
-  Gcloud_runtime.Operation.t
-  Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an existing WorkloadIdentityPool.
 
 {b Request:} [PATCH /v1/{name}]
@@ -172,7 +164,7 @@ val patch :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is a {!Gcloud_iam_v1.Workload_identity_pool.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Identifier. The resource name of the pool. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$].
 
@@ -249,9 +241,7 @@ val undelete :
     .Undelete_workload_identity_pool_request
     .t ->
   unit ->
-  Schemas_projects_locations_workload_identity_pools.Workload_identity_pool.t
-  Gcloud_runtime.Operation.t
-  Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Undeletes a WorkloadIdentityPool, as long as it was deleted fewer than 30 days ago.
 
 {b Request:} [POST /v1/{name}:undelete]
@@ -260,7 +250,7 @@ val undelete :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-{b Long-running operation:} its result is a {!Gcloud_iam_v1.Workload_identity_pool.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param name Required. The name of the pool to undelete. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$]. *)
 

@@ -62,16 +62,18 @@
       "why": "no RPC with operation_info found"
     },
     "iam.projects.locations.workloadIdentityPools.create": {
-      "response": "WorkloadIdentityPool",
+      "response": null,
       "metadata": "WorkloadIdentityPoolOperationMetadata",
       "rpc": "google.iam.v1beta.WorkloadIdentityPools/CreateWorkloadIdentityPool",
-      "match": "name, other version"
+      "match": "name, other version",
+      "why": "an RPC of google.iam.v1beta, its type not checked live against the document's"
     },
     "iam.projects.locations.workloadIdentityPools.delete": {
-      "response": "WorkloadIdentityPool",
+      "response": null,
       "metadata": "WorkloadIdentityPoolOperationMetadata",
       "rpc": "google.iam.v1beta.WorkloadIdentityPools/DeleteWorkloadIdentityPool",
-      "match": "name, other version"
+      "match": "name, other version",
+      "why": "an RPC of google.iam.v1beta, its type not checked live against the document's"
     },
     "iam.projects.locations.workloadIdentityPools.namespaces.create": {
       "response": null,
@@ -118,10 +120,11 @@
       "why": "no RPC with operation_info found"
     },
     "iam.projects.locations.workloadIdentityPools.patch": {
-      "response": "WorkloadIdentityPool",
+      "response": null,
       "metadata": "WorkloadIdentityPoolOperationMetadata",
       "rpc": "google.iam.v1beta.WorkloadIdentityPools/UpdateWorkloadIdentityPool",
-      "match": "name, other version"
+      "match": "name, other version",
+      "why": "an RPC of google.iam.v1beta, its type not checked live against the document's"
     },
     "iam.projects.locations.workloadIdentityPools.providers.create": {
       "response": null,
@@ -160,10 +163,11 @@
       "why": "no RPC with operation_info found"
     },
     "iam.projects.locations.workloadIdentityPools.undelete": {
-      "response": "WorkloadIdentityPool",
+      "response": null,
       "metadata": "WorkloadIdentityPoolOperationMetadata",
       "rpc": "google.iam.v1beta.WorkloadIdentityPools/UndeleteWorkloadIdentityPool",
-      "match": "name, other version"
+      "match": "name, other version",
+      "why": "an RPC of google.iam.v1beta, its type not checked live against the document's"
     }
   },
   "presence": {

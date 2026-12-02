@@ -48,9 +48,7 @@ let create ~parent ?workload_identity_pool_id ~body () =
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
-            Schemas_projects_locations_workload_identity_pools
-            .Workload_identity_pool
-            .jsont))
+            Jsont.json))
     ()
 
 let delete ~name () =
@@ -63,9 +61,7 @@ let delete ~name () =
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
-            Schemas_projects_locations_workload_identity_pools
-            .Workload_identity_pool
-            .jsont))
+            Jsont.json))
     ()
 
 let get ~name () =
@@ -189,9 +185,7 @@ let patch ~name ?update_mask ~body () =
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
-            Schemas_projects_locations_workload_identity_pools
-            .Workload_identity_pool
-            .jsont))
+            Jsont.json))
     ()
 
 let remove_attestation_rule ~resource ~body () =
@@ -284,9 +278,7 @@ let undelete ~name ~body () =
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.standard
                ~base_url:"https://iam.googleapis.com/" ~get:"/v1/{+name}" ())
-            Schemas_projects_locations_workload_identity_pools
-            .Workload_identity_pool
-            .jsont))
+            Jsont.json))
     ()
 
 (** {1 Subresources} *)

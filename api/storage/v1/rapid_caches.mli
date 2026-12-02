@@ -12,8 +12,7 @@ val disable :
   bucket:string ->
   rapid_cache_id:string ->
   unit ->
-  Schemas_rapid_caches.Rapid_cache.t Gcloud_runtime.Operation.t
-  Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Disables a Rapid Cache instance.
 
 {b Request:} [POST /storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}/disable]
@@ -22,7 +21,7 @@ val disable :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
 
-{b Long-running operation:} its result is a {!Gcloud_storage_v1.Rapid_cache.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param bucket Name of the parent bucket.
 
@@ -49,8 +48,7 @@ val insert :
   bucket:string ->
   body:Schemas_rapid_caches.Rapid_cache.t ->
   unit ->
-  Schemas_rapid_caches.Rapid_cache.t Gcloud_runtime.Operation.t
-  Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates a Rapid Cache instance.
 
 {b Request:} [POST /storage/v1/b/{bucket}/rapidCaches]
@@ -59,7 +57,7 @@ val insert :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
 
-{b Long-running operation:} its result is a {!Gcloud_storage_v1.Rapid_cache.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param bucket Name of the parent bucket. *)
 
@@ -93,8 +91,7 @@ val update :
   rapid_cache_id:string ->
   body:Schemas_rapid_caches.Rapid_cache.t ->
   unit ->
-  Schemas_rapid_caches.Rapid_cache.t Gcloud_runtime.Operation.t
-  Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the configuration of a Rapid Cache instance.
 
 {b Request:} [PATCH /storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}]
@@ -103,7 +100,7 @@ val update :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
 
-{b Long-running operation:} its result is a {!Gcloud_storage_v1.Rapid_cache.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param bucket Name of the parent bucket.
 

@@ -725,8 +725,17 @@ module Make (R : RUNNER) = struct
           ^ String.sub (G.Operation.name op) (i + 1) 4
       | None -> "?")
       (G.Operation.is_done op);
-    let* (f : S.Folder.t) = R.wait op in
-    (* The result is google.storage.control.v2.Folder, named in full. *)
+    (* The result is google.storage.control.v2.Folder, named in full:
+       untyped (review-gen 10). *)
+    let* (f : Jsont.json) = R.wait op in
+    let name =
+      match f with
+      | Jsont.Object (ms, _) -> (
+          match List.find_opt (fun ((n, _), _) -> n = "name") ms with
+          | Some (_, Jsont.String (s, _)) -> Some s
+          | _ -> None)
+      | _ -> None
+    in
     let ty =
       match G.Operation.raw op with
       | Jsont.Object (ms, _) -> (
@@ -740,9 +749,9 @@ module Make (R : RUNNER) = struct
     in
     check
       (Printf.sprintf "storage: rename waited, result: folder %s (%s)"
-         (Option.value ~default:"?" f.name)
+         (Option.value ~default:"?" name)
          ty)
-      (match f.name with
+      (match name with
       | Some n -> String.ends_with ~suffix:"/folders/two/" n || n = "two/"
       | None -> false);
     let* op = R.run (S.Folders.delete_recursive ~bucket:b2 ~folder:"two/" ()) in

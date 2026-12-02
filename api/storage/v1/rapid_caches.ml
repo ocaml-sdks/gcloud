@@ -22,7 +22,7 @@ let disable ~bucket ~rapid_cache_id () =
                ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
                ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
                ~cancel_body:false ())
-            Schemas_rapid_caches.Rapid_cache.jsont))
+            Jsont.json))
     ()
 
 let get ~bucket ~rapid_cache_id () =
@@ -57,7 +57,7 @@ let insert ~bucket ~body () =
                ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
                ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
                ~cancel_body:false ())
-            Schemas_rapid_caches.Rapid_cache.jsont))
+            Jsont.json))
     ()
 
 let list ~bucket ?page_size ?page_token () =
@@ -109,5 +109,5 @@ let update ~bucket ~rapid_cache_id ~body () =
                ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
                ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
                ~cancel_body:false ())
-            Schemas_rapid_caches.Rapid_cache.jsont))
+            Jsont.json))
     ()

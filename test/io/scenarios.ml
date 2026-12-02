@@ -544,8 +544,14 @@ module Make (R : RUNNER) = struct
           ~extra:{|,"response":{"name":"projects/_/buckets/b1/folders/two/"}|};
       ];
     let* () =
-      show "rename, cancel then wait"
-        (fun (f : S.Folder.t) -> Option.value ~default:"?" f.name)
+      show "rename, cancel then wait (untyped: review-gen 10)"
+        (fun (f : Jsont.json) ->
+          match f with
+          | Jsont.Object (ms, _) -> (
+              match List.find_opt (fun ((n, _), _) -> n = "name") ms with
+              | Some (_, Jsont.String (s, _)) -> s
+              | _ -> "?")
+          | _ -> "?")
         (fun () ->
           let* op =
             R.run client

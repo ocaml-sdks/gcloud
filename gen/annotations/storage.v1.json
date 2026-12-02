@@ -2,16 +2,18 @@
   "_comment": "gen/annotations: result types of the long-running operations of storage:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
   "operations": {
     "storage.anywhereCaches.insert": {
-      "response": "AnywhereCache",
+      "response": null,
       "metadata": null,
       "rpc": "google.storage.control.v2.StorageControl/CreateAnywhereCache",
-      "match": "name, other version"
+      "match": "name, other version",
+      "why": "an RPC of google.storage.control.v2, its type not checked live against the document's"
     },
     "storage.anywhereCaches.update": {
-      "response": "AnywhereCache",
+      "response": null,
       "metadata": null,
       "rpc": "google.storage.control.v2.StorageControl/UpdateAnywhereCache",
-      "match": "name, other version"
+      "match": "name, other version",
+      "why": "an RPC of google.storage.control.v2, its type not checked live against the document's"
     },
     "storage.buckets.relocate": {
       "response": null,
@@ -24,32 +26,36 @@
       "match": "table"
     },
     "storage.folders.rename": {
-      "response": "Folder",
+      "response": null,
       "metadata": null,
       "rpc": "google.storage.control.v2.StorageControl/RenameFolder",
-      "match": "name, other version"
+      "match": "name, other version",
+      "why": "live (2026-12-01): a google.storage.control.v2.Folder (name: the full resource name), not the JSON API's Folder"
     },
     "storage.objects.bulkRestore": {
       "response": null,
       "why": "no RPC with operation_info found"
     },
     "storage.rapidCaches.disable": {
-      "response": "RapidCache",
+      "response": null,
       "metadata": null,
       "rpc": "google.storage.control.v2.StorageControl/DisableRapidCache",
-      "match": "name, other version"
+      "match": "name, other version",
+      "why": "an RPC of google.storage.control.v2, its type not checked live against the document's"
     },
     "storage.rapidCaches.insert": {
-      "response": "RapidCache",
+      "response": null,
       "metadata": null,
       "rpc": "google.storage.control.v2.StorageControl/CreateRapidCache",
-      "match": "name, other version"
+      "match": "name, other version",
+      "why": "an RPC of google.storage.control.v2, its type not checked live against the document's"
     },
     "storage.rapidCaches.update": {
-      "response": "RapidCache",
+      "response": null,
       "metadata": null,
       "rpc": "google.storage.control.v2.StorageControl/UpdateRapidCache",
-      "match": "name, other version"
+      "match": "name, other version",
+      "why": "an RPC of google.storage.control.v2, its type not checked live against the document's"
     }
   }
 }

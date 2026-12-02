@@ -46,8 +46,7 @@ val insert :
   bucket:string ->
   body:Schemas_anywhere_caches.Anywhere_cache.t ->
   unit ->
-  Schemas_anywhere_caches.Anywhere_cache.t Gcloud_runtime.Operation.t
-  Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Creates an Anywhere Cache instance.
 
 {b Request:} [POST /storage/v1/b/{bucket}/anywhereCaches]
@@ -56,7 +55,7 @@ val insert :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
 
-{b Long-running operation:} its result is a {!Gcloud_storage_v1.Anywhere_cache.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param bucket Name of the parent bucket. *)
 
@@ -107,8 +106,7 @@ val update :
   anywhere_cache_id:string ->
   body:Schemas_anywhere_caches.Anywhere_cache.t ->
   unit ->
-  Schemas_anywhere_caches.Anywhere_cache.t Gcloud_runtime.Operation.t
-  Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the config of an Anywhere Cache instance.
 
 {b Request:} [PATCH /storage/v1/b/{bucket}/anywhereCaches/{anywhereCacheId}]
@@ -117,7 +115,7 @@ val update :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
 
-{b Long-running operation:} its result is a {!Gcloud_storage_v1.Anywhere_cache.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param bucket Name of the parent bucket.
 

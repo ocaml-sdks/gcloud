@@ -1,0 +1,43 @@
+; Live checks of the storage service layer with application default
+; credentials (opt-in, not run by dune test), with Lwt, Eio and Async: a
+; bucket gcloud-ocaml-check-svc-st-* of the project GCLOUD_CHECK_PROJECT
+; (soft delete off), a few MiB of objects, deleted at the end. See
+; storage_live.ml.
+
+(library
+ (name storage_live)
+ (modules storage_live)
+ (libraries
+  gcloud-services.storage
+  gcloud-api.storage.v1
+  gcloud.media
+  gcloud.runtime
+  openapi-runtime
+  ptime))
+
+(executable
+ (name live_lwt)
+ (modules live_lwt)
+ (libraries
+  storage_live
+  gcloud-services-lwt.storage
+  gcloud-lwt
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(executable
+ (name live_eio)
+ (modules live_eio)
+ (libraries storage_live gcloud-services-eio.storage gcloud-eio eio eio_main))
+
+(executable
+ (name live_async)
+ (modules live_async)
+ (optional)
+ (libraries
+  storage_live
+  gcloud-services-async.storage
+  gcloud-async
+  async_kernel
+  async_unix))

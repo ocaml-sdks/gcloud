@@ -426,6 +426,49 @@ module Make (R : RUNNER) = struct
           return ())
     in
     show server;
+    section "download, gzip served as stored (review-gen 1, 12)";
+    Fake_gcs.inject server (Fake_gcs.Gzip_as_stored { good_hash = true });
+    let* () =
+      collect "obj2" (fun m got ->
+          pr "  transcoded %b, size %s, content-encoding %s" m.transcoded
+            (Option.fold ~none:"-" ~some:Int64.to_string m.size)
+            (Option.value ~default:"-" m.content_encoding);
+          same "the stored bytes" got d;
+          return ())
+    in
+    Fake_gcs.inject server (Fake_gcs.Gzip_as_stored { good_hash = false });
+    let* () =
+      expect_error "another hash" (fun () ->
+          collect "obj2" (fun _ _ -> return ()))
+    in
+    show server;
+    section "download, transcoded and cut (review-gen 2)";
+    Fake_gcs.inject server Fake_gcs.Gzip_stored;
+    Fake_gcs.inject server (Fake_gcs.Truncate 50_000);
+    (* Detected, the download is resumed (with a range, served whole here
+       as the object is not transcoded any more); pending upstream with
+       cohttp and Eio, which take the connection's end for the body's. *)
+    let* () =
+      attempt "the chunked body without its last chunk" (fun () ->
+          collect "obj2" (fun _ got ->
+              same "whole" got d;
+              return ()))
+    in
+    show server;
+    section "download, a 206 shorter than the range asked (review-gen 6)";
+    Fake_gcs.inject server (Fake_gcs.Short_206 500);
+    let* () =
+      collect ~range:(1000L, Some 2999L) "obj2" (fun _ got ->
+          same "bytes 1000-2999" got (String.sub d 1000 2000);
+          return ())
+    in
+    Fake_gcs.inject server (Fake_gcs.Short_206 500);
+    let* () =
+      collect ~range:(1000L, None) "obj2" (fun _ got ->
+          same "bytes 1000-" got (String.sub d 1000 (String.length d - 1000));
+          return ())
+    in
+    show server;
     section "download, empty and missing objects";
     Fake_gcs.put_object server ~bucket ~name:"empty" "";
     let* () =
@@ -447,7 +490,128 @@ module Make (R : RUNNER) = struct
     download_tests server c
 end
 
+(* Gcloud_media over a runner in memory: a download's response as a
+   backend gives it, and a resumable session committing all it gets. *)
+module Memory = struct
+  let response = ref (200, [], [])
+  let received = ref 0
+
+  include Gcloud_media.Make (struct
+    type 'a io = 'a
+    type client = unit
+
+    let return x = x
+    let bind x f = f x
+    let fail = raise
+    let catch f h = try f () with e -> h e
+    let run ?timeout:_ ?idempotent:_ () _ = failwith "run"
+    let sleep () _ = ()
+    let now () = 0.
+    let retry_policy () = Openapi_runtime.Retry.none
+
+    let exchange ?timeout:_ ~credentials:_ () (op : _ Gcloud_runtime.op) =
+      let range =
+        Option.value ~default:"" (List.assoc_opt "Content-Range" op.headers)
+      in
+      let n =
+        match op.body with
+        | Some (Raw_body { data; _ }) -> String.length data
+        | _ -> 0
+      in
+      received := !received + n;
+      let total =
+        match String.rindex_opt range '/' with
+        | Some i ->
+            int_of_string_opt
+              (String.sub range (i + 1) (String.length range - i - 1))
+        | None -> None
+      in
+      if total = Some !received then
+        { Gcloud_runtime.status = 200; headers = []; body = "{}" }
+      else
+        {
+          status = 308;
+          headers = [ ("Range", Printf.sprintf "bytes=0-%d" (!received - 1)) ];
+          body = "";
+        }
+
+    let with_body ?timeout:_ () _ f =
+      let status, headers, chunks = !response in
+      let q = ref chunks in
+      f status headers (fun () ->
+          match !q with
+          | [] -> None
+          | c :: r ->
+              q := r;
+              Some c)
+  end)
+end
+
+let memory () =
+  let d = data ~seed:30 100_000 in
+  let get = Gcloud_storage_v1.Objects.get_media ~bucket ~object_:"o" () in
+  pr "== a gzip object as fetch gives it (review-gen 1)";
+  (* Content-Encoding and Content-Length are the stored bytes' (1,000),
+     the body is decoded (100,000 bytes). *)
+  Memory.response :=
+    ( 200,
+      [
+        ("content-encoding", "gzip");
+        ("content-length", "1000");
+        ("x-goog-stored-content-encoding", "gzip");
+        ("x-goog-stored-content-length", "1000");
+        ("x-goog-hash", "crc32c=" ^ crc "the stored bytes");
+      ],
+      List.init 10 (fun i -> String.sub d (i * 10_000) 10_000) );
+  let b = Buffer.create 100_000 in
+  (match Memory.download_to () get (Buffer.add_string b) with
+  | m ->
+      pr "  size %s, %d bytes, %s"
+        (Option.fold ~none:"-" ~some:Int64.to_string m.size)
+        (Buffer.length b)
+        (if Buffer.contents b = d then "equal" else "DIFFERENT")
+  | exception e -> pr "  %s" (describe e));
+  pr "== a resumable upload of a string (review-gen 3)";
+  let n = 16 * 1024 * 1024 in
+  let big = String.make n 'x' in
+  Memory.received := 0;
+  let session =
+    Gcloud_media.session_of_uri
+      (Gcloud_storage_v1.Objects.insert_media ~bucket ~name:"big" ())
+      "https://storage.googleapis.com/upload/storage/v1/b/b/o?upload_id=x"
+  in
+  let before = Gc.allocated_bytes () in
+  let _ = Memory.send ~chunk_size:(256 * 1024) () session (String big) in
+  let allocated = Gc.allocated_bytes () -. before in
+  pr
+    "  16 MiB in 256 KiB chunks: %d bytes sent, allocated under 8 times the \
+     data: %b"
+    !Memory.received
+    (allocated < 8. *. float n);
+  pr "== header values (review-gen 7, 8)";
+  (match
+     Gcloud_media.multipart_body ~boundary:"B" ~metadata:"{}"
+       ~content_type:"text/plain\r\n\r\nINJECTED" "data"
+   with
+  | _ -> pr "  a content type with CR LF: accepted"
+  | exception Invalid_argument m -> pr "  a content type with CR LF: %s" m);
+  match
+    Gcloud_media.session_of_uri
+      (Gcloud_storage_v1.Objects.insert_media ~bucket ~name:"o" ())
+      "/upload/storage/v1/b/b/o?upload_id=SESSION-SECRET"
+  with
+  | _ -> pr "  a relative session URI: accepted"
+  | exception Invalid_argument m ->
+      pr "  a relative session URI: %s (the URI in it: %b)" m
+        (let sub = "SESSION-SECRET" in
+         let k = String.length sub in
+         let rec go i =
+           i + k <= String.length m && (String.sub m i k = sub || go (i + 1))
+         in
+         go 0)
+
 let pure () =
+  memory ();
   pr "== CRC32C";
   let hex s =
     Printf.sprintf "%08lx" Gcloud_media.Crc32c.(to_int32 (string s))

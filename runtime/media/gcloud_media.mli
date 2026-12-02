@@ -122,7 +122,8 @@ val multipart_body :
     [multipart/related] body of a multipart upload: the metadata part
     (JSON, [application/json; charset=UTF-8]), then the media part, lines
     ending with CRLF. The request's [Content-Type] is
-    [multipart/related; boundary=BOUNDARY]. *)
+    [multipart/related; boundary=BOUNDARY]. Raises [Invalid_argument] if
+    [content_type] has CR, LF or NUL. *)
 
 type media = {
   status : int;  (** Of the first response: 200, or 206 for a range. *)
@@ -133,8 +134,10 @@ type media = {
       (** Of the response ([gzip] when asked for with [Accept-Encoding]). *)
   size : int64 option;
       (** The size of the whole data, if the response says
-          ([Content-Range] total, or [Content-Length] of a whole,
-          untranscoded response). *)
+          ([Content-Range] total, or [Content-Length] of a whole response
+          neither transcoded nor encoded: the [Content-Length] of a
+          [gzip] response is the stored size, and a backend may decode
+          the body, as fetch does). *)
   crc32c : Crc32c.t option;  (** [x-goog-hash: crc32c=...]. *)
   md5 : string option;  (** [x-goog-hash: md5=...] (base64). *)
   generation : string option;  (** [x-goog-generation] (Storage). *)
@@ -323,10 +326,14 @@ module type S = sig
       resumed from the next byte with a [Range] request, pinned as the
       download says (Storage: the generation), after [retry]'s delays
       (default: the client's policy; attempts restart with progress); a
-      body shorter than its announced length counts as broken off. Fails
+      body shorter than its announced length counts as broken off, and a
+      response ending before the end asked for or announced (a 206
+      shorter than the range) is followed by a request for the rest. Fails
       on a CRC32C mismatch ({!Gcloud_media.checksum_mismatch}) at the end, when the
       response announced a CRC for the whole data and the whole data was
-      asked for (not transcoded). *)
+      asked for (not transcoded; served [gzip] as stored, only when the
+      bytes received are as many as [x-goog-stored-content-length], i.e.
+      the backend did not decode them). *)
 end
 
 module Make (R : RUNNER) :

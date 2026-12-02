@@ -15,6 +15,8 @@ type fault =
   | Truncate_and_replace of int
   | Corrupt
   | Gzip_stored
+  | Gzip_as_stored of { good_hash : bool }
+  | Short_206 of int
 
 type obj = {
   data : string;
@@ -39,7 +41,8 @@ type action =
   | Respond of int * (string * string) list * string
   | Close  (** No answer. *)
   | Partial of int * (string * string) list * string * int
-      (** The head (with the whole body's length) and [n] bytes. *)
+      (** The head (with the whole body's length, or chunked) and [n]
+          bytes; chunked, without the terminating chunk. *)
 
 type t = {
   socket : Unix.file_descr;
@@ -173,7 +176,11 @@ let send fd = function
       write_all fd s 0 (String.length s)
   | Partial (status, headers, body, n) ->
       let s =
-        head status headers (Some (String.length body)) ^ String.sub body 0 n
+        if List.mem_assoc "Transfer-Encoding" headers then
+          head status headers None
+          ^ Printf.sprintf "%x\r\n%s" (String.length body) (String.sub body 0 n)
+        else
+          head status headers (Some (String.length body)) ^ String.sub body 0 n
       in
       write_all fd s 0 (String.length s)
 
@@ -422,9 +429,16 @@ let download t req ~bucket ~name ~query =
       | Some g when g <> string_of_int o.generation ->
           error 404 "No such object (generation)"
       | _ -> (
+          (* How the object is served, then what happens to the body:
+             one fault of each kind per request. *)
+          let encoding =
+            take_fault t (function
+              | Gzip_stored | Gzip_as_stored _ -> true
+              | _ -> false)
+          in
           let fault =
             take_fault t (function
-              | Truncate _ | Truncate_and_replace _ | Corrupt | Gzip_stored ->
+              | Truncate _ | Truncate_and_replace _ | Corrupt | Short_206 _ ->
                   true
               | _ -> false)
           in
@@ -436,18 +450,41 @@ let download t req ~bucket ~name ~query =
               ("X-Goog-Stored-Content-Length", string_of_int size);
             ]
           in
-          match fault with
+          let cut status headers body =
+            match fault with
+            | Some (Truncate n) ->
+                Partial (status, headers, body, min n (String.length body))
+            | Some (Truncate_and_replace n) ->
+                ignore
+                  (store t ~bucket ~name ~content_type:o.content_type
+                     ~metadata:o.metadata
+                     (String.map (fun _ -> 'z') o.data));
+                Partial (status, headers, body, min n (String.length body))
+            | _ -> Respond (status, headers, body)
+          in
+          match encoding with
           | Some Gzip_stored ->
-              Respond
-                ( 200,
-                  base
-                  @ [
-                      ("X-Goog-Stored-Content-Encoding", "gzip");
-                      ("X-Goog-Hash", "crc32c=AAAAAA==,md5=" ^ md5 "x");
-                      ("Transfer-Encoding", "chunked");
-                    ],
-                  o.data )
-          | _ -> (
+              cut 200
+                (base
+                @ [
+                    ("X-Goog-Stored-Content-Encoding", "gzip");
+                    ("X-Goog-Hash", "crc32c=AAAAAA==,md5=" ^ md5 "x");
+                    ("Transfer-Encoding", "chunked");
+                  ])
+                o.data
+          | Some (Gzip_as_stored { good_hash }) ->
+              (* The object's data stands for the gzip bytes stored. *)
+              let h = if good_hash then o.data else "other" in
+              cut 200
+                (base
+                @ [
+                    ("X-Goog-Stored-Content-Encoding", "gzip");
+                    ("Content-Encoding", "gzip");
+                    ( "X-Goog-Hash",
+                      Printf.sprintf "crc32c=%s,md5=%s" (crc h) (md5 h) );
+                  ])
+                o.data
+          | _ ->
               let range =
                 match List.assoc_opt "range" req.headers with
                 | Some r -> (
@@ -478,6 +515,11 @@ let download t req ~bucket ~name ~query =
                       [ ("Content-Range", Printf.sprintf "bytes */%d" size) ],
                       "" )
                 | Some (a, b) ->
+                    let b =
+                      match fault with
+                      | Some (Short_206 n) -> min b (a + n - 1)
+                      | _ -> b
+                    in
                     ( 206,
                       base
                       @ [
@@ -495,16 +537,7 @@ let download t req ~bucket ~name ~query =
                         ],
                       corrupt o.data )
               in
-              match fault with
-              | Some (Truncate n) ->
-                  Partial (status, headers, body, min n (String.length body))
-              | Some (Truncate_and_replace n) ->
-                  ignore
-                    (store t ~bucket ~name ~content_type:o.content_type
-                       ~metadata:o.metadata
-                       (String.map (fun _ -> 'z') o.data));
-                  Partial (status, headers, body, min n (String.length body))
-              | _ -> Respond (status, headers, body))))
+              cut status headers body))
 
 let handle t base req =
   let path, query = split_target req.target in

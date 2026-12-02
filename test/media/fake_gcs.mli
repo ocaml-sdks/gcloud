@@ -12,7 +12,10 @@ val stop : t -> unit
 val base_url : t -> string
 (** [http://127.0.0.1:PORT]. *)
 
-(** Faults, each used by the first request it applies to. *)
+(** Faults, each used by the first request it applies to. A download
+    takes one of [Gzip_stored], [Gzip_as_stored], and one of the others
+    ([Truncate] of a transcoded download is chunked, without its
+    terminating chunk). *)
 type fault =
   | Drop of int
       (** A chunk: keep its first [n] bytes, close without answering. *)
@@ -29,8 +32,15 @@ type fault =
   | Corrupt  (** A download: flip the first byte served. *)
   | Gzip_stored
       (** A download: the object is served as Cloud Storage transcodes a
-          gzip object: whole (ranges ignored), without Content-Length, with
-          the hash of other bytes. *)
+          gzip object: whole (ranges ignored), chunked, without
+          Content-Length, with the hash of other bytes. *)
+  | Gzip_as_stored of { good_hash : bool }
+      (** A download: the object's data served as the bytes of a gzip
+          object, as stored ([Content-Encoding: gzip], whole), with their
+          hash, or another's. *)
+  | Short_206 of int
+      (** A ranged download: at most [n] bytes, the [Content-Range]
+          saying so. *)
 
 val inject : t -> fault -> unit
 

@@ -1,3 +1,10 @@
+== a gzip object as fetch gives it (review-gen 1)
+  size -, 100000 bytes, equal
+== a resumable upload of a string (review-gen 3)
+  16 MiB in 256 KiB chunks: 16777216 bytes sent, allocated under 8 times the data: true
+== header values (review-gen 7, 8)
+  a content type with CR LF: Gcloud_media.multipart_body: header value contains CR, LF or NUL
+  a relative session URI: Gcloud_media: a session URI that is not an absolute URL (the URI in it: false)
 == CRC32C
   "123456789": e3069283 (want e3069283)
   32 zeros: 8a9136aa (want 8a9136aa)
@@ -151,6 +158,23 @@ hello\r\n
   bytes 10-19, cut here: 10 bytes, equal
   GET /storage/v1/b/b/o/obj2?alt=media (0 bytes)
   GET /storage/v1/b/b/o/obj2?alt=media [range: bytes=10-19] (0 bytes)
+== download, gzip served as stored (review-gen 1, 12)
+  transcoded false, size -, content-encoding gzip
+  the stored bytes: 307200 bytes, equal
+  another hash: checksum mismatch
+  GET /storage/v1/b/b/o/obj2?alt=media (0 bytes)
+  GET /storage/v1/b/b/o/obj2?alt=media (0 bytes)
+== download, transcoded and cut (review-gen 2)
+  whole: 307200 bytes, equal
+  GET /storage/v1/b/b/o/obj2?alt=media (0 bytes)
+  GET /storage/v1/b/b/o/obj2?alt=media&generation=1019 [range: bytes=50000-] (0 bytes)
+== download, a 206 shorter than the range asked (review-gen 6)
+  bytes 1000-2999: 2000 bytes, equal
+  bytes 1000-: 306200 bytes, equal
+  GET /storage/v1/b/b/o/obj2?alt=media [range: bytes=1000-2999] (0 bytes)
+  GET /storage/v1/b/b/o/obj2?alt=media&generation=1019 [range: bytes=1500-2999] (0 bytes)
+  GET /storage/v1/b/b/o/obj2?alt=media [range: bytes=1000-] (0 bytes)
+  GET /storage/v1/b/b/o/obj2?alt=media&generation=1019 [range: bytes=1500-] (0 bytes)
 == download, empty and missing objects
   empty: 0 bytes, equal
   missing: HTTP 404 (No such object)

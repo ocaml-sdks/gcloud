@@ -116,6 +116,7 @@ type protocol = [ `Simple | `Multipart | `Resumable ]
 (* Lines end with CRLF (RFC 2046); the metadata part's type is the one
    Google's documentation and Python client give. *)
 let multipart_body ~boundary ~metadata ~content_type data =
+  C.check_header_value ~what:"Gcloud_media.multipart_body" content_type;
   String.concat ""
     [
       "--"; boundary; "\r\n";
@@ -191,10 +192,13 @@ let media_of_response ~status headers =
   let stored = header headers "x-goog-stored-content-encoding" in
   let transcoded = encoded stored && not (encoded content_encoding) in
   let hashes = goog_hashes headers in
+  (* Content-Length is the encoded size: a backend decoding the body
+     (fetch) gives more bytes. *)
   let size =
     match content_range headers with
     | Some (_, _, total) -> total
-    | None when status = 200 && not transcoded ->
+    | None
+      when status = 200 && (not transcoded) && not (encoded content_encoding) ->
         int64_header headers "content-length"
     | None -> None
   in
@@ -271,8 +275,9 @@ let origin u = Option.map (fun (o, _) -> String.lowercase_ascii o) (split_url u)
    authorises the upload by itself, and a Location naming another host (an
    emulator, a proxy) must not receive the token. *)
 let make_session ~content_type ~length upload uri =
+  (* Not the URI itself: it authorises the upload. *)
   if split_url uri = None then
-    invalid_arg ("Gcloud_media: not an absolute URL: " ^ uri);
+    invalid_arg "Gcloud_media: a session URI that is not an absolute URL";
   let credentials =
     match (upload.op.base_url, origin uri) with
     | Some b, Some o -> origin b = Some o
@@ -669,15 +674,18 @@ module Make (R : RUNNER) = struct
     check_chunk_size chunk_size;
     check_max_size s.upload (Option.map (Int64.add offset) (length data));
     let policy = R.retry_policy client in
+    (* A string by slices: as one piece, each chunk would copy the rest. *)
     let next =
       match data with
       | String str ->
-          let given = ref false in
+          let off = ref 0 in
           fun () ->
-            if !given then return None
-            else (
-              given := true;
-              return (Some str))
+            let n = min chunk_size (String.length str - !off) in
+            if n <= 0 then return None
+            else
+              let piece = String.sub str !off n in
+              off := !off + n;
+              return (Some piece)
       | Stream { read; _ } -> read
     in
     let declared =
@@ -686,9 +694,10 @@ module Make (R : RUNNER) = struct
       | None -> s.length
     in
     (* The bytes from [base] the server does not have yet, then those read
-       ahead. *)
-    let pending = Buffer.create (chunk_size + 65536) in
-    let held () = Buffer.length pending in
+       ahead: [pending] from [start], compacted once half of it is behind
+       (a large piece read at once is not copied at every chunk). *)
+    let pending = Buffer.create (chunk_size + 65536) and start = ref 0 in
+    let held () = Buffer.length pending - !start in
     let base = ref offset and eof = ref false in
     let crc = ref (if offset = 0L then Some Crc32c.empty else None) in
     let rec fill want =
@@ -717,9 +726,12 @@ module Make (R : RUNNER) = struct
                 n !base have))
       else
         let k = Int64.to_int (Int64.sub n !base) in
-        let rest = Buffer.sub pending k (held () - k) in
-        Buffer.clear pending;
-        Buffer.add_string pending rest;
+        start := !start + k;
+        if !start > 0 && !start >= Buffer.length pending / 2 then (
+          let rest = Buffer.sub pending !start (held ()) in
+          Buffer.clear pending;
+          Buffer.add_string pending rest;
+          start := 0);
         base := n;
         Option.iter (fun f -> f n) progress;
         return ()
@@ -754,7 +766,10 @@ module Make (R : RUNNER) = struct
           ~headers:(no_308 :: ("Content-Range", range) :: hash)
           (Some
              (G.Raw_body
-                { content_type = s.content_type; data = Buffer.sub pending 0 n }))
+                {
+                  content_type = s.content_type;
+                  data = Buffer.sub pending !start n;
+                }))
       in
       let before = !base in
       let* r =
@@ -907,7 +922,7 @@ module Make (R : RUNNER) = struct
             | Some (a, b, _) when status = 206 -> (a, Some (Int64.succ b))
             | _ ->
                 ( 0L,
-                  if m.transcoded then None
+                  if m.transcoded || encoded m.content_encoding then None
                   else int64_header m.headers "content-length" )
           in
           let* () =
@@ -966,11 +981,24 @@ module Make (R : RUNNER) = struct
           in
           loop ()
     in
+    (* Where the data ends, if known: a response may stop short of it (a
+       206 shorter than the range asked). *)
+    let known_end () =
+      match (last, !meta) with
+      | Some _, _ | None, Some { size = Some _; _ } -> true
+      | None, _ -> false
+    in
     let rec attempt n =
       let before = !pos in
       let* r = try_ (fun () -> R.with_body ?timeout client (request ()) body) in
       match r with
-      | Ok () -> return ()
+      | Ok () when done_ () || not (known_end ()) -> return ()
+      | Ok () when !pos > before -> attempt 1
+      | Ok () ->
+          R.fail
+            (unexpected
+               (Printf.sprintf
+                  "the response ended at byte %Ld, short of the end" !pos))
       | Error e when error_status e = Some 416 && done_ () -> return ()
       | Error e when error_status e = Some 416 && !meta <> None -> (
           (* At the end of data whose size was not announced. *)
@@ -990,10 +1018,17 @@ module Make (R : RUNNER) = struct
     match !meta with
     | None -> R.fail (unexpected "no response")
     | Some m -> (
+        (* Encoded (gzip served as stored), the hash is the stored bytes':
+           the body is those if it has their length (a backend that decodes
+           it, as fetch does, gives others). *)
+        let as_stored () =
+          (not (encoded m.content_encoding))
+          || int64_header m.headers "x-goog-stored-content-length"
+             = Some (Int64.sub !pos first)
+        in
         match m.crc32c with
         | Some expected
-          when whole && (not m.transcoded)
-               && (not (encoded m.content_encoding))
+          when whole && (not m.transcoded) && as_stored ()
                && not (Crc32c.equal expected !crc) ->
             R.fail
               (unexpected ~status:m.status

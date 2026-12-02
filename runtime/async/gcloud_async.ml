@@ -294,10 +294,12 @@ module Media = struct
            return ()))
       ~f:(fun m -> (m, Buffer.contents b))
 
+  (* Results, so that the reader sees a failure after the first
+     response. *)
   let download ?range ?retry ?timeout client d =
     let head = Ivar.create () in
     let body =
-      Pipe.create_reader ~close_on_exception:true (fun w ->
+      Pipe.create_reader ~close_on_exception:false (fun w ->
           Deferred.bind
             (Monitor.try_with ~extract_exn:true (fun () ->
                  download_to ?range ?retry ?timeout
@@ -305,13 +307,13 @@ module Media = struct
                      Ivar.fill_if_empty head (Ok m);
                      return ())
                    client d
-                   (fun s -> Pipe.write_if_open w s)))
+                   (fun s -> Pipe.write_if_open w (Ok s))))
             ~f:(function
               | Ok _ -> return ()
               | Error e when Ivar.is_empty head ->
                   Ivar.fill_if_empty head (Error e);
                   return ()
-              | Error e -> raise e))
+              | Error e -> Pipe.write_if_open w (Error e)))
     in
     Deferred.map (Ivar.read head) ~f:(function
       | Ok m -> (m, body)

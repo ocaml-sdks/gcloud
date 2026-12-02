@@ -90,3 +90,23 @@ GET https://pubsub.googleapis.com/v1/projects/p/topics?pageSize=10&key=AIza
 PATCH https://run.googleapis.com/v2/projects/p/locations/l/services/s?updateMask=description%2Ctemplate.scaling
   Content-Type: application/json
   User-Agent: GCLOUD
+== Compute-style operations: the URL polled
+  https://www.googleapis.com/compute/v1/projects/p/zones/z/operations/op -> https://compute.googleapis.com/compute/v1/projects/p/zones/z/operations/op
+  https://evil.example/compute/v1/projects/p/zones/z/operations/op -> https://compute.googleapis.com/compute/v1/projects/p/zones/z/operations/op
+  .evil.example/compute/v1/projects/p/zones/z/operations/op -> Gcloud_runtime.Operation.get: operation op has an unreadable selfLink
+  @evil.example/compute/v1/projects/p/zones/z/operations/op -> Gcloud_runtime.Operation.get: operation op has an unreadable selfLink
+  /compute/v1/projects/p/zones/z/operations/op -> https://compute.googleapis.com/compute/v1/projects/p/zones/z/operations/op
+== URLs (Gcloud_runtime.parse_url)
+  https://oauth2.googleapis.com/token -> https://oauth2.googleapis.com /token
+  HTTPS://Example.COM -> https://example.com /
+  http://127.0.0.1:8080/a/?q=https://x/#frag -> http://127.0.0.1:8080 /a/?q=https://x/ (loopback)
+  http://[::1]:9/x -> http://[::1]:9 /x (loopback)
+  http://localhost?x=1 -> http://localhost /?x=1 (loopback)
+  https://a@evil.example/ -> -
+  https://good.example@evil.example/ -> -
+  https://host:99999/ -> -
+  https://host:8x/ -> -
+  ftp://host/ -> -
+  /relative -> -
+  https:///nohost -> -
+  http://127.0.0.1.evil.example/ -> http://127.0.0.1.evil.example /

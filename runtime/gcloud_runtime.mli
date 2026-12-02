@@ -35,6 +35,29 @@ val with_headers : (string * string) list -> 'a op -> 'a op
 (** The operation with these headers added, replacing any of the same name
     (case-insensitively): per-request credentials. *)
 
+(** {1 URLs} *)
+
+type url = {
+  scheme : string;  (** [http] or [https], in lowercase. *)
+  host : string;
+      (** In lowercase; an IPv6 address keeps its brackets ([[::1]]). *)
+  port : int option;
+  target : string;
+      (** The path and query, as given ([/] at least), without fragment. *)
+}
+
+val parse_url : string -> url option
+(** An absolute [http] or [https] URL. [None] for anything else,
+    including a URL with user information ([https://a@b/]) or a malformed
+    port. *)
+
+val url_origin : url -> string
+(** [scheme://host[:port]]. *)
+
+val is_loopback : string -> bool
+(** Whether a host ({!url}[.host]) is this machine's: [localhost],
+    [*.localhost], [127.x.y.z], [[::1]]. *)
+
 (** {1 Formats}
 
     Google's string formats, as the generated types have them (PLAN 6.7):

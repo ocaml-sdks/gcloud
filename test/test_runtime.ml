@@ -295,3 +295,67 @@ let () =
        ~name:"projects/p/locations/l/services/s"
        ~update_mask:[ "description"; "template.scaling" ]
        ~body:(Run.Service.make ()) ())
+
+(* The URL polled for a Compute-style operation: its selfLink's path on the
+   poller's base URL, whatever the selfLink says (review-auth 4). *)
+let () =
+  print_endline "== Compute-style operations: the URL polled";
+  let poller =
+    Gcloud_runtime.Operation.self_link
+      ~base_url:"https://compute.googleapis.com/" ~wait:false ()
+  in
+  List.iter
+    (fun link ->
+      let json =
+        Printf.sprintf {|{"name":"op","status":"RUNNING","selfLink":%S}|} link
+      in
+      match
+        Gcloud_runtime.decode_json
+          (Gcloud_runtime.Operation.jsont poller Jsont.json)
+          json
+      with
+      | Error e -> print_endline e
+      | Ok op -> (
+          match Gcloud_runtime.Operation.get op with
+          | get ->
+              let r =
+                Openapi_runtime.to_http ~base_url:(Option.get get.base_url)
+                  ~auth:(Openapi_runtime.Headers []) get
+              in
+              Printf.printf "  %s -> %s\n" link r.url
+          | exception Invalid_argument m -> Printf.printf "  %s -> %s\n" link m))
+    [
+      "https://www.googleapis.com/compute/v1/projects/p/zones/z/operations/op";
+      "https://evil.example/compute/v1/projects/p/zones/z/operations/op";
+      ".evil.example/compute/v1/projects/p/zones/z/operations/op";
+      "@evil.example/compute/v1/projects/p/zones/z/operations/op";
+      "/compute/v1/projects/p/zones/z/operations/op";
+    ]
+
+let () =
+  print_endline "== URLs (Gcloud_runtime.parse_url)";
+  List.iter
+    (fun u ->
+      Printf.printf "  %s -> %s\n" u
+        (match Gcloud_runtime.parse_url u with
+        | Some p ->
+            Printf.sprintf "%s %s%s"
+              (Gcloud_runtime.url_origin p)
+              p.target
+              (if Gcloud_runtime.is_loopback p.host then " (loopback)" else "")
+        | None -> "-"))
+    [
+      "https://oauth2.googleapis.com/token";
+      "HTTPS://Example.COM";
+      "http://127.0.0.1:8080/a/?q=https://x/#frag";
+      "http://[::1]:9/x";
+      "http://localhost?x=1";
+      "https://a@evil.example/";
+      "https://good.example@evil.example/";
+      "https://host:99999/";
+      "https://host:8x/";
+      "ftp://host/";
+      "/relative";
+      "https:///nohost";
+      "http://127.0.0.1.evil.example/";
+    ]

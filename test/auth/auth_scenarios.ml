@@ -984,6 +984,31 @@ module Make (R : RUNNER) = struct
     requests ();
     return ()
 
+  (* URLs are sent as given, a final / included (review-auth 5). *)
+  let trailing_slash () =
+    print_endline "== URLs ending in /";
+    clock := t0;
+    handle (fun r ->
+        if String.starts_with ~prefix:"/computeMetadata" r.target then
+          metadata_handler (counter ()) r
+        else iam_handler r);
+    let h = http () and getenv = metadata_env () in
+    let* _ = Auth.Metadata.get h ~getenv "instance/attributes/" in
+    let* _ =
+      Auth.Metadata.get h ~getenv ~query:[ ("resource", "https://x/") ] "a/"
+    in
+    let* () =
+      get "URL source"
+        (creds
+           (Auth.external_account h
+              (external_
+                 (external_file
+                    (Printf.sprintf {|{"url":"http://%s/subject?r=https://x/"}|}
+                       (fake ()))))))
+    in
+    requests ();
+    return ()
+
   let main s =
     server := Some s;
     tmp := Filename.temp_dir "gcloud-auth-test" "";
@@ -1003,5 +1028,6 @@ module Make (R : RUNNER) = struct
         impersonation;
         federation;
         adc;
+        trailing_slash;
       ]
 end

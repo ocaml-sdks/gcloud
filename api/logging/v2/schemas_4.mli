@@ -11,8 +11,8 @@ module Log_exclusion = Schemas_1.Log_exclusion
 @canonical Gcloud_logging_v2.List_exclusions_response *)
 module List_exclusions_response : sig
   type t = {
-    exclusions : Log_exclusion.t list option;  (** A list of exclusions. *)
-    next_page_token : string option;
+    exclusions : Log_exclusion.t list;  (** A list of exclusions. *)
+    next_page_token : string;
         (** If there might be more results than appear in this response, then nextPageToken is included. To get the next set of results, call the same method again using the value of nextPageToken as pageToken. *)
   }
 

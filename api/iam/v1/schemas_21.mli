@@ -47,10 +47,9 @@ end
 @canonical Gcloud_iam_v1.Create_service_account_key_request *)
 module Create_service_account_key_request : sig
   type t = {
-    key_algorithm : Create_service_account_key_request_key_algorithm.t option;
+    key_algorithm : Create_service_account_key_request_key_algorithm.t;
         (** Which type of key and algorithm to use for the key. The default is currently a 2K RSA key. However this may change in the future. *)
-    private_key_type :
-      Create_service_account_key_request_private_key_type.t option;
+    private_key_type : Create_service_account_key_request_private_key_type.t;
         (** The output format of the private key. The default value is [TYPE_GOOGLE_CREDENTIALS_FILE], which is the Google Credentials File format. *)
   }
 
@@ -243,21 +242,20 @@ module Service_account_key : sig
   type t = {
     disable_reason : Service_account_key_disable_reason.t option;
         (** Output only. optional. If the key is disabled, it may have a DisableReason describing why it was disabled. *)
-    disabled : bool option;  (** The key status. *)
+    disabled : bool;  (** The key status. *)
     extended_status : Extended_status.t list option;
         (** Output only. Extended Status provides permanent information about a service account key. For example, if this key was detected as exposed or compromised, that information will remain for the lifetime of the key in the extended_status. *)
-    key_algorithm : Service_account_key_key_algorithm.t option;
+    key_algorithm : Service_account_key_key_algorithm.t;
         (** Specifies the algorithm (and possibly key size) for the key. *)
-    key_origin : Service_account_key_key_origin.t option;
-        (** The key origin. *)
-    key_type : Service_account_key_key_type.t option;  (** The key type. *)
-    name : string option;
+    key_origin : Service_account_key_key_origin.t;  (** The key origin. *)
+    key_type : Service_account_key_key_type.t;  (** The key type. *)
+    name : string;
         (** The resource name of the service account key in the following format [projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT}/keys/{key}]. *)
-    private_key_data : string option;
+    private_key_data : string;
         (** The private key data. Only provided in [CreateServiceAccountKey] responses. Make sure to keep the private key data secure because it allows for the assertion of the service account identity. When base64 decoded, the private key data can be used to authenticate with Google API client libraries and with gcloud auth activate-service-account. *)
-    private_key_type : Service_account_key_private_key_type.t option;
+    private_key_type : Service_account_key_private_key_type.t;
         (** The output format for the private key. Only provided in [CreateServiceAccountKey] responses, not in [GetServiceAccountKey] or [ListServiceAccountKey] responses. Google never exposes system-managed private keys, and never retains user-managed private keys. *)
-    public_key_data : string option;
+    public_key_data : string;
         (** The public key data. Only provided in [GetServiceAccountKey] responses. *)
     valid_after_time : string option;
         (** The key can be used after this timestamp. *)
@@ -291,7 +289,7 @@ end
 @canonical Gcloud_iam_v1.List_service_account_keys_response *)
 module List_service_account_keys_response : sig
   type t = {
-    keys : Service_account_key.t list option;
+    keys : Service_account_key.t list;
         (** The public keys for the service account. *)
   }
 
@@ -307,7 +305,7 @@ end
 @canonical Gcloud_iam_v1.Upload_service_account_key_request *)
 module Upload_service_account_key_request : sig
   type t = {
-    public_key_data : string option;
+    public_key_data : string;
         (** The public key to associate with the service account. Must be an RSA public key that is wrapped in an X.509 v3 certificate. Include the first line, [-----BEGIN CERTIFICATE-----], and the last line, [-----END CERTIFICATE-----]. *)
   }
 

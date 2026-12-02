@@ -19,8 +19,8 @@ end
 
 module Ai_inference = struct
   type t = {
-    endpoint : string option;
-    service_account_email : string option;
+    endpoint : string;
+    service_account_email : string;
     unstructured_inference : Unstructured_inference.t option;
   }
 
@@ -28,11 +28,15 @@ module Ai_inference = struct
     Jsont.Object.map ~kind:"Ai_inference"
       (fun endpoint service_account_email unstructured_inference ->
         { endpoint; service_account_email; unstructured_inference })
-    |> Jsont.Object.mem "endpoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "endpoint"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.endpoint)
-    |> Jsont.Object.mem "serviceAccountEmail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "serviceAccountEmail"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.service_account_email)
     |> Jsont.Object.mem "unstructuredInference"
          (Jsont.option Unstructured_inference.jsont)
@@ -40,7 +44,8 @@ module Ai_inference = struct
          ~enc:(fun (r : t) -> r.unstructured_inference)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?endpoint ?service_account_email ?unstructured_inference () =
+  let make ?(endpoint = "") ?(service_account_email = "")
+      ?unstructured_inference () =
     { endpoint; service_account_email; unstructured_inference }
 end
 
@@ -90,8 +95,8 @@ end
 
 module Compression = struct
   type t = {
-    compression_algorithm : Compression_compression_algorithm.t option;
-    compression_mode : Compression_compression_mode.t option;
+    compression_algorithm : Compression_compression_algorithm.t;
+    compression_mode : Compression_compression_mode.t;
   }
 
   let jsont =
@@ -99,42 +104,60 @@ module Compression = struct
       (fun compression_algorithm compression_mode ->
         { compression_algorithm; compression_mode })
     |> Jsont.Object.mem "compressionAlgorithm"
-         (Jsont.option Compression_compression_algorithm.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Compression_compression_algorithm.COMPRESSION_ALGORITHM_UNSPECIFIED
+            Compression_compression_algorithm.jsont)
+         ~dec_absent:
+           Compression_compression_algorithm.COMPRESSION_ALGORITHM_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v
+           = Compression_compression_algorithm.COMPRESSION_ALGORITHM_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.compression_algorithm)
     |> Jsont.Object.mem "compressionMode"
-         (Jsont.option Compression_compression_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Compression_compression_mode.COMPRESSION_MODE_UNSPECIFIED
+            Compression_compression_mode.jsont)
+         ~dec_absent:Compression_compression_mode.COMPRESSION_MODE_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v = Compression_compression_mode.COMPRESSION_MODE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.compression_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?compression_algorithm ?compression_mode () =
+  let make
+      ?(compression_algorithm =
+        Compression_compression_algorithm.COMPRESSION_ALGORITHM_UNSPECIFIED)
+      ?(compression_mode =
+        Compression_compression_mode.COMPRESSION_MODE_UNSPECIFIED) () =
     { compression_algorithm; compression_mode }
 end
 
 module Java_script_udf = struct
-  type t = { code : string option; function_name : string option }
+  type t = { code : string; function_name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Java_script_udf" (fun code function_name ->
         { code; function_name })
-    |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "code"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "functionName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "functionName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.function_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?code ?function_name () = { code; function_name }
+  let make ?(code = "") ?(function_name = "") () = { code; function_name }
 end
 
 module Message_transform = struct
   type t = {
     ai_inference : Ai_inference.t option;
     compression : Compression.t option;
-    disabled : bool option;
-    enabled : bool option;
+    disabled : bool;
+    enabled : bool;
     javascript_udf : Java_script_udf.t option;
   }
 
@@ -148,27 +171,32 @@ module Message_transform = struct
     |> Jsont.Object.mem "compression" (Jsont.option Compression.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.compression)
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "disabled"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "enabled"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "javascriptUdf" (Jsont.option Java_script_udf.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.javascript_udf)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ai_inference ?compression ?disabled ?enabled ?javascript_udf () =
+  let make ?ai_inference ?compression ?(disabled = false) ?(enabled = false)
+      ?javascript_udf () =
     { ai_inference; compression; disabled; enabled; javascript_udf }
 end
 
 module Pubsub_message = struct
   type t = {
-    attributes : string Gcloud_runtime.String_map.t option;
-    data : string option;
-    message_id : string option;
-    ordering_key : string option;
+    attributes : string Gcloud_runtime.String_map.t;
+    data : string;
+    message_id : string;
+    ordering_key : string;
     publish_time : string option;
   }
 
@@ -177,23 +205,32 @@ module Pubsub_message = struct
       (fun attributes data message_id ordering_key publish_time ->
         { attributes; data; message_id; ordering_key; publish_time })
     |> Jsont.Object.mem "attributes"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.attributes)
-    |> Jsont.Object.mem "data" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "data"
+         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "messageId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "messageId"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.message_id)
-    |> Jsont.Object.mem "orderingKey" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "orderingKey"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.ordering_key)
     |> Jsont.Object.mem "publishTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.publish_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?attributes ?data ?message_id ?ordering_key ?publish_time () =
+  let make ?(attributes = Gcloud_runtime.String_map.empty) ?(data = "")
+      ?(message_id = "") ?(ordering_key = "") ?publish_time () =
     { attributes; data; message_id; ordering_key; publish_time }
 end

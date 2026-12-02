@@ -1,0 +1,56 @@
+; Media uploads and downloads against a local fake of Cloud Storage's
+; media endpoints (faults injected), with Lwt (curl and cohttp backends)
+; and Eio (the same scenarios);
+; with Async, compiled only.
+
+(library
+ (name fake_gcs)
+ (modules fake_gcs)
+ (libraries gcloud.media gcloud.runtime jsont jsont.bytesrw unix))
+
+(library
+ (name media_storage)
+ (wrapped false)
+ (modules storage_media)
+ (libraries gcloud.media gcloud.runtime gcloud-api.storage.v1))
+
+(library
+ (name media_scenarios)
+ (wrapped false)
+ (modules scenarios)
+ (libraries
+  fake_gcs
+  media_storage
+  gcloud.media
+  gcloud.runtime
+  cloudflare-api.runtime
+  gcloud-api.storage.v1))
+
+(library
+ (name media_lwt)
+ (modules media_lwt)
+ (libraries media_scenarios fake_gcs gcloud.runtime gcloud-lwt lwt lwt.unix))
+
+(test
+ (name test_media_lwt)
+ (modules test_media_lwt)
+ (package gcloud-api)
+ (libraries media_lwt cloudflare-api-lwt-curl))
+
+(test
+ (name test_media_cohttp)
+ (modules test_media_cohttp)
+ (package gcloud-api)
+ (libraries media_lwt cloudflare-api-lwt-cohttp))
+
+(test
+ (name test_media_eio)
+ (modules test_media_eio)
+ (package gcloud-api)
+ (libraries media_scenarios fake_gcs gcloud.runtime gcloud-eio eio eio_main))
+
+(executable
+ (name compile_async)
+ (modules compile_async)
+ (optional)
+ (libraries media_scenarios gcloud.runtime gcloud-async async_kernel))

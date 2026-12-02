@@ -197,5 +197,382 @@
       "rpc": "google.cloud.resourcemanager.v3.TagHolds/DeleteTagHold",
       "match": "path"
     }
+  },
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of cloudresourcemanager:v3 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.resourcemanager.v3"
+    ],
+    "schemas": {
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "exemptedMembers": {"class": "repeated"},
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "Boundary": {
+        "message": null,
+        "unmatched": ["createTime", "displayName", "etag", "managementProject", "name", "resourceFilter", "state", "updateTime"]
+      },
+      "BoundaryConfig": {
+        "message": null,
+        "unmatched": ["etag", "name", "tagKey", "updateTime"]
+      },
+      "Capability": {
+        "message": null,
+        "unmatched": ["name", "value"]
+      },
+      "CapabilityConfig": {
+        "message": null,
+        "unmatched": ["boundaries", "createTime", "displayName", "etag", "managementProject", "name", "state", "types", "updateTime"]
+      },
+      "CloudresourcemanagerGoogleCloudResourcemanagerV2alpha1FolderOperation": {
+        "message": null,
+        "unmatched": ["destinationParent", "displayName", "operationType", "sourceParent"]
+      },
+      "CloudresourcemanagerGoogleCloudResourcemanagerV2beta1FolderOperation": {
+        "message": null,
+        "unmatched": ["destinationParent", "displayName", "operationType", "sourceParent"]
+      },
+      "CreateFolderMetadata": {
+        "message": "google.cloud.resourcemanager.v3.CreateFolderMetadata",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "parent": {"class": "scalar"}
+        }
+      },
+      "CreateProjectMetadata": {
+        "message": "google.cloud.resourcemanager.v3.CreateProjectMetadata",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "gettable": {"class": "scalar"},
+          "ready": {"class": "scalar"}
+        }
+      },
+      "EffectiveTag": {
+        "message": "google.cloud.resourcemanager.v3.EffectiveTag",
+        "members": {
+          "inherited": {"class": "scalar"},
+          "namespacedTagKey": {"class": "scalar"},
+          "namespacedTagValue": {"class": "scalar"},
+          "tagKey": {"class": "scalar"},
+          "tagKeyParentName": {"class": "scalar"},
+          "tagValue": {"class": "scalar"}
+        }
+      },
+      "EffectiveTagBindingCollection": {
+        "message": null,
+        "unmatched": ["effectiveTags", "fullResourceName", "name"]
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "FetchResourceSemanticsResponse": {
+        "message": null,
+        "unmatched": ["fullResourceName", "semantics"]
+      },
+      "Folder": {
+        "message": "google.cloud.resourcemanager.v3.Folder",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["configuredCapabilities", "managementProject", "tags"]
+      },
+      "FolderOperation": {
+        "message": null,
+        "unmatched": ["destinationParent", "displayName", "operationType", "sourceParent"]
+      },
+      "FolderOperationError": {
+        "message": null,
+        "unmatched": ["errorMessageId"]
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "Lien": {
+        "message": null,
+        "unmatched": ["createTime", "name", "origin", "parent", "reason", "restrictions"]
+      },
+      "ListBoundariesResponse": {
+        "message": null,
+        "unmatched": ["boundaries", "nextPageToken"]
+      },
+      "ListCapabilityConfigsResponse": {
+        "message": null,
+        "unmatched": ["capabilityConfigs", "nextPageToken"]
+      },
+      "ListEffectiveTagsResponse": {
+        "message": "google.cloud.resourcemanager.v3.ListEffectiveTagsResponse",
+        "members": {
+          "effectiveTags": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListFoldersResponse": {
+        "message": "google.cloud.resourcemanager.v3.ListFoldersResponse",
+        "members": {
+          "folders": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLiensResponse": {
+        "message": null,
+        "unmatched": ["liens", "nextPageToken"]
+      },
+      "ListProjectsResponse": {
+        "message": "google.cloud.resourcemanager.v3.ListProjectsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "projects": {"class": "repeated"}
+        }
+      },
+      "ListTagBindingsResponse": {
+        "message": "google.cloud.resourcemanager.v3.ListTagBindingsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "tagBindings": {"class": "repeated"}
+        }
+      },
+      "ListTagHoldsResponse": {
+        "message": "google.cloud.resourcemanager.v3.ListTagHoldsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "tagHolds": {"class": "repeated"}
+        }
+      },
+      "ListTagKeysResponse": {
+        "message": "google.cloud.resourcemanager.v3.ListTagKeysResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "tagKeys": {"class": "repeated"}
+        }
+      },
+      "ListTagValuesResponse": {
+        "message": "google.cloud.resourcemanager.v3.ListTagValuesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "tagValues": {"class": "repeated"}
+        }
+      },
+      "MoveFolderMetadata": {
+        "message": "google.cloud.resourcemanager.v3.MoveFolderMetadata",
+        "members": {
+          "destinationParent": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "sourceParent": {"class": "scalar"}
+        }
+      },
+      "MoveFolderRequest": {
+        "message": "google.cloud.resourcemanager.v3.MoveFolderRequest",
+        "members": {
+          "destinationParent": {"class": "scalar"}
+        }
+      },
+      "MoveProjectRequest": {
+        "message": "google.cloud.resourcemanager.v3.MoveProjectRequest",
+        "members": {
+          "destinationParent": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "Organization": {
+        "message": "google.cloud.resourcemanager.v3.Organization",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "directoryCustomerId": {"class": "oneof", "oneof": "owner"},
+          "displayName": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "auditConfigs": {"class": "repeated"},
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "Project": {
+        "message": "google.cloud.resourcemanager.v3.Project",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "projectId": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["configuredCapabilities", "isManagementProject", "managementType", "tags"]
+      },
+      "ProjectCreationStatus": {
+        "message": null,
+        "unmatched": ["createTime", "gettable", "ready"]
+      },
+      "ResourceFilter": {
+        "message": null,
+        "unmatched": ["tagFilter"]
+      },
+      "SearchFoldersResponse": {
+        "message": "google.cloud.resourcemanager.v3.SearchFoldersResponse",
+        "members": {
+          "folders": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "SearchOrganizationsResponse": {
+        "message": "google.cloud.resourcemanager.v3.SearchOrganizationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "organizations": {"class": "repeated"}
+        }
+      },
+      "SearchProjectsResponse": {
+        "message": "google.cloud.resourcemanager.v3.SearchProjectsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "projects": {"class": "repeated"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "TagBinding": {
+        "message": "google.cloud.resourcemanager.v3.TagBinding",
+        "members": {
+          "name": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "tagValue": {"class": "scalar"},
+          "tagValueNamespacedName": {"class": "scalar"}
+        }
+      },
+      "TagBindingCollection": {
+        "message": null,
+        "unmatched": ["etag", "fullResourceName", "name", "tags"]
+      },
+      "TagFilter": {
+        "message": null,
+        "unmatched": ["tagKey", "tagValue"]
+      },
+      "TagHold": {
+        "message": "google.cloud.resourcemanager.v3.TagHold",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "helpLink": {"class": "scalar"},
+          "holder": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "origin": {"class": "scalar"}
+        }
+      },
+      "TagKey": {
+        "message": "google.cloud.resourcemanager.v3.TagKey",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "namespacedName": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "purpose": {"class": "enum", "zero": "PURPOSE_UNSPECIFIED"},
+          "purposeData": {"class": "map"},
+          "shortName": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["allowedValuesRegex"]
+      },
+      "TagValue": {
+        "message": "google.cloud.resourcemanager.v3.TagValue",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "namespacedName": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "shortName": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      }
+    }
   }
 }

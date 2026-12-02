@@ -47,58 +47,67 @@ end
 
 module Audit_log_config = struct
   type t = {
-    exempted_members : string list option;
-    log_type : Audit_log_config_log_type.t option;
+    exempted_members : string list;
+    log_type : Audit_log_config_log_type.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Audit_log_config" (fun exempted_members log_type ->
         { exempted_members; log_type })
     |> Jsont.Object.mem "exemptedMembers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.exempted_members)
-    |> Jsont.Object.mem "logType" (Jsont.option Audit_log_config_log_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "logType"
+         (Gcloud_runtime.lenient Audit_log_config_log_type.LOG_TYPE_UNSPECIFIED
+            Audit_log_config_log_type.jsont)
+         ~dec_absent:Audit_log_config_log_type.LOG_TYPE_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Audit_log_config_log_type.LOG_TYPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.log_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?exempted_members ?log_type () = { exempted_members; log_type }
+  let make ?(exempted_members = [])
+      ?(log_type = Audit_log_config_log_type.LOG_TYPE_UNSPECIFIED) () =
+    { exempted_members; log_type }
 end
 
 module Audit_config = struct
-  type t = {
-    audit_log_configs : Audit_log_config.t list option;
-    service : string option;
-  }
+  type t = { audit_log_configs : Audit_log_config.t list; service : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Audit_config" (fun audit_log_configs service ->
         { audit_log_configs; service })
     |> Jsont.Object.mem "auditLogConfigs"
-         (Jsont.option (Jsont.list Audit_log_config.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Audit_log_config.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.audit_log_configs)
-    |> Jsont.Object.mem "service" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "service"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.service)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?audit_log_configs ?service () = { audit_log_configs; service }
+  let make ?(audit_log_configs = []) ?(service = "") () =
+    { audit_log_configs; service }
 end
 
 module Customer_managed_encryption = struct
-  type t = { kms_key_name : string option }
+  type t = { kms_key_name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Customer_managed_encryption" (fun kms_key_name ->
         { kms_key_name })
-    |> Jsont.Object.mem "kmsKeyName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "kmsKeyName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.kms_key_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?kms_key_name () = { kms_key_name }
+  let make ?(kms_key_name = "") () = { kms_key_name }
 end
 
 module Automatic = struct
@@ -120,39 +129,44 @@ end
 
 module Expr = struct
   type t = {
-    description : string option;
-    expression : string option;
-    location : string option;
-    title : string option;
+    description : string;
+    expression : string;
+    location : string;
+    title : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Expr" (fun description expression location title ->
         { description; expression; location; title })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "description"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "expression"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "location"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "title"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?description ?expression ?location ?title () =
+  let make ?(description = "") ?(expression = "") ?(location = "") ?(title = "")
+      () =
     { description; expression; location; title }
 end
 
 module Binding = struct
-  type t = {
-    condition : Expr.t option;
-    members : string list option;
-    role : string option;
-  }
+  type t = { condition : Expr.t option; members : string list; role : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Binding" (fun condition members role ->
@@ -161,39 +175,45 @@ module Binding = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.condition)
     |> Jsont.Object.mem "members"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.members)
-    |> Jsont.Object.mem "role" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "role"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.role)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?condition ?members ?role () = { condition; members; role }
+  let make ?condition ?(members = []) ?(role = "") () =
+    { condition; members; role }
 end
 
 module Cloud_sql_single_user_credentials = struct
-  type t = {
-    instance_id : string option;
-    password : string option;
-    username : string option;
-  }
+  type t = { instance_id : string; password : string; username : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Cloud_sql_single_user_credentials"
       (fun instance_id password username -> { instance_id; password; username })
-    |> Jsont.Object.mem "instanceId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "instanceId"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.instance_id)
-    |> Jsont.Object.mem "password" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "password"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.password)
-    |> Jsont.Object.mem "username" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "username"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.username)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?instance_id ?password ?username () =
+  let make ?(instance_id = "") ?(password = "") ?(username = "") () =
     { instance_id; password; username }
 end
 
@@ -225,30 +245,35 @@ end
 
 module Resource_policy_member = struct
   type t = {
-    iam_policy_name_principal : string option;
-    iam_policy_uid_principal : string option;
+    iam_policy_name_principal : string;
+    iam_policy_uid_principal : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Resource_policy_member"
       (fun iam_policy_name_principal iam_policy_uid_principal ->
         { iam_policy_name_principal; iam_policy_uid_principal })
-    |> Jsont.Object.mem "iamPolicyNamePrincipal" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "iamPolicyNamePrincipal"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.iam_policy_name_principal)
-    |> Jsont.Object.mem "iamPolicyUidPrincipal" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "iamPolicyUidPrincipal"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.iam_policy_uid_principal)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?iam_policy_name_principal ?iam_policy_uid_principal () =
+  let make ?(iam_policy_name_principal = "") ?(iam_policy_uid_principal = "") ()
+      =
     { iam_policy_name_principal; iam_policy_uid_principal }
 end
 
 module Replica = struct
   type t = {
     customer_managed_encryption : Customer_managed_encryption.t option;
-    location : string option;
+    location : string;
   }
 
   let jsont =
@@ -259,27 +284,30 @@ module Replica = struct
          (Jsont.option Customer_managed_encryption.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.customer_managed_encryption)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "location"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.location)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?customer_managed_encryption ?location () =
+  let make ?customer_managed_encryption ?(location = "") () =
     { customer_managed_encryption; location }
 end
 
 module User_managed = struct
-  type t = { replicas : Replica.t list option }
+  type t = { replicas : Replica.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"User_managed" (fun replicas -> { replicas })
     |> Jsont.Object.mem "replicas"
-         (Jsont.option (Jsont.list Replica.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Replica.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.replicas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?replicas () = { replicas }
+  let make ?(replicas = []) () = { replicas }
 end
 
 module Replication = struct
@@ -304,27 +332,34 @@ end
 
 module Status = struct
   type t = {
-    code : int option;
-    details : Jsont.json Gcloud_runtime.String_map.t list option;
-    message : string option;
+    code : int;
+    details : Jsont.json Gcloud_runtime.String_map.t list;
+    message : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Status" (fun code details message ->
         { code; details; message })
-    |> Jsont.Object.mem "code" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "code"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.code)
     |> Jsont.Object.mem "details"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient []
+            (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.details)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "message"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?code ?details ?message () = { code; details; message }
+  let make ?(code = 0) ?(details = []) ?(message = "") () =
+    { code; details; message }
 end
 
 module Managed_rotation_status_state = struct
@@ -348,10 +383,7 @@ module Managed_rotation_status_state = struct
 end
 
 module Managed_rotation_status = struct
-  type t = {
-    error : Status.t option;
-    state : Managed_rotation_status_state.t option;
-  }
+  type t = { error : Status.t option; state : Managed_rotation_status_state.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Managed_rotation_status" (fun error state ->
@@ -360,12 +392,17 @@ module Managed_rotation_status = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "state"
-         (Jsont.option Managed_rotation_status_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Managed_rotation_status_state.STATE_UNSPECIFIED
+            Managed_rotation_status_state.jsont)
+         ~dec_absent:Managed_rotation_status_state.STATE_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v = Managed_rotation_status_state.STATE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?error ?state () = { error; state }
+  let make ?error ?(state = Managed_rotation_status_state.STATE_UNSPECIFIED) ()
+      =
+    { error; state }
 end
 
 module Rotation = struct
@@ -429,35 +466,37 @@ module Secret_secret_type = struct
 end
 
 module Topic = struct
-  type t = { name : string option }
+  type t = { name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Topic" (fun name -> { name })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?name () = { name }
+  let make ?(name = "") () = { name }
 end
 
 module Secret = struct
   type t = {
-    annotations : string Gcloud_runtime.String_map.t option;
+    annotations : string Gcloud_runtime.String_map.t;
     create_time : string option;
     customer_managed_encryption : Customer_managed_encryption.t option;
-    etag : string option;
+    etag : string;
     expire_time : string option;
-    labels : string Gcloud_runtime.String_map.t option;
-    name : string option;
+    labels : string Gcloud_runtime.String_map.t;
+    name : string;
     policy_member : Resource_policy_member.t option;
     replication : Replication.t option;
     rotation : Rotation.t option;
-    secret_type : Secret_secret_type.t option;
-    tags : string Gcloud_runtime.String_map.t option;
-    topics : Topic.t list option;
+    secret_type : Secret_secret_type.t;
+    tags : string Gcloud_runtime.String_map.t;
+    topics : Topic.t list;
     ttl : string option;
-    version_aliases : int64 Gcloud_runtime.String_map.t option;
+    version_aliases : int64 Gcloud_runtime.String_map.t;
     version_destroy_ttl : string option;
   }
 
@@ -500,8 +539,10 @@ module Secret = struct
           version_destroy_ttl;
         })
     |> Jsont.Object.mem "annotations"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.annotations)
     |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -510,18 +551,24 @@ module Secret = struct
          (Jsont.option Customer_managed_encryption.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.customer_managed_encryption)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "etag"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
     |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "policyMember"
          (Jsont.option Resource_policy_member.jsont)
@@ -533,32 +580,45 @@ module Secret = struct
     |> Jsont.Object.mem "rotation" (Jsont.option Rotation.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rotation)
-    |> Jsont.Object.mem "secretType" (Jsont.option Secret_secret_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "secretType"
+         (Gcloud_runtime.lenient Secret_secret_type.SECRET_TYPE_UNSPECIFIED
+            Secret_secret_type.jsont)
+         ~dec_absent:Secret_secret_type.SECRET_TYPE_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Secret_secret_type.SECRET_TYPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.secret_type)
     |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "topics"
-         (Jsont.option (Jsont.list Topic.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Topic.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.topics)
     |> Jsont.Object.mem "ttl" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.mem "versionAliases"
-         (Jsont.option (Jsont.Object.as_string_map Gcloud_runtime.int64_string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Gcloud_runtime.int64_string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.version_aliases)
     |> Jsont.Object.mem "versionDestroyTtl" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version_destroy_ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?annotations ?create_time ?customer_managed_encryption ?etag
-      ?expire_time ?labels ?name ?policy_member ?replication ?rotation
-      ?secret_type ?tags ?topics ?ttl ?version_aliases ?version_destroy_ttl () =
+  let make ?(annotations = Gcloud_runtime.String_map.empty) ?create_time
+      ?customer_managed_encryption ?(etag = "") ?expire_time
+      ?(labels = Gcloud_runtime.String_map.empty) ?(name = "") ?policy_member
+      ?replication ?rotation
+      ?(secret_type = Secret_secret_type.SECRET_TYPE_UNSPECIFIED)
+      ?(tags = Gcloud_runtime.String_map.empty) ?(topics = []) ?ttl
+      ?(version_aliases = Gcloud_runtime.String_map.empty) ?version_destroy_ttl
+      () =
     {
       annotations;
       create_time;
@@ -581,59 +641,71 @@ end
 
 module List_secrets_response = struct
   type t = {
-    next_page_token : string option;
-    secrets : Secret.t list option;
-    total_size : int option;
+    next_page_token : string;
+    secrets : Secret.t list;
+    total_size : int;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"List_secrets_response"
       (fun next_page_token secrets total_size ->
         { next_page_token; secrets; total_size })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "secrets"
-         (Jsont.option (Jsont.list Secret.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Secret.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.secrets)
-    |> Jsont.Object.mem "totalSize" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "totalSize"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.total_size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?secrets ?total_size () =
+  let make ?(next_page_token = "") ?(secrets = []) ?(total_size = 0) () =
     { next_page_token; secrets; total_size }
 end
 
 module Policy = struct
   type t = {
-    audit_configs : Audit_config.t list option;
-    bindings : Binding.t list option;
-    etag : string option;
-    version : int option;
+    audit_configs : Audit_config.t list;
+    bindings : Binding.t list;
+    etag : string;
+    version : int;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Policy" (fun audit_configs bindings etag version ->
         { audit_configs; bindings; etag; version })
     |> Jsont.Object.mem "auditConfigs"
-         (Jsont.option (Jsont.list Audit_config.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Audit_config.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.audit_configs)
     |> Jsont.Object.mem "bindings"
-         (Jsont.option (Jsont.list Binding.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Binding.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.bindings)
-    |> Jsont.Object.mem "etag" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "etag"
+         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "version"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?audit_configs ?bindings ?etag ?version () =
+  let make ?(audit_configs = []) ?(bindings = []) ?(etag = "") ?(version = 0) ()
+      =
     { audit_configs; bindings; etag; version }
 end
 
@@ -661,31 +733,33 @@ module Set_iam_policy_request = struct
 end
 
 module Test_iam_permissions_request = struct
-  type t = { permissions : string list option }
+  type t = { permissions : string list }
 
   let jsont =
     Jsont.Object.map ~kind:"Test_iam_permissions_request" (fun permissions ->
         { permissions })
     |> Jsont.Object.mem "permissions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?permissions () = { permissions }
+  let make ?(permissions = []) () = { permissions }
 end
 
 module Test_iam_permissions_response = struct
-  type t = { permissions : string list option }
+  type t = { permissions : string list }
 
   let jsont =
     Jsont.Object.map ~kind:"Test_iam_permissions_response" (fun permissions ->
         { permissions })
     |> Jsont.Object.mem "permissions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?permissions () = { permissions }
+  let make ?(permissions = []) () = { permissions }
 end

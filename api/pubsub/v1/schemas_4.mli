@@ -12,7 +12,7 @@ module Pubsub_message = Schemas_5.Pubsub_message
 @canonical Gcloud_pubsub_v1.Acknowledge_request *)
 module Acknowledge_request : sig
   type t = {
-    ack_ids : string list option;
+    ack_ids : string list;
         (** Required. The acknowledgment ID for the messages being acknowledged that was returned by the Pub/Sub system in the [Pull] response. Must not be empty. *)
   }
 
@@ -28,12 +28,12 @@ end
 @canonical Gcloud_pubsub_v1.Analytics_hub_subscription_info *)
 module Analytics_hub_subscription_info : sig
   type t = {
-    listing : string option;
+    listing : string;
         [@ocaml.doc
           "Optional. The name of the associated Analytics Hub listing \
            resource. Pattern: \
            \"projects/\\{project\\}/locations/\\{location\\}/dataExchanges/\\{data_exchange\\}/listings/\\{listing\\}\""]
-    subscription : string option;
+    subscription : string;
         [@ocaml.doc
           "Optional. The name of the associated Analytics Hub subscription \
            resource. Pattern: \
@@ -52,9 +52,9 @@ end
 @canonical Gcloud_pubsub_v1.Avro_config *)
 module Avro_config : sig
   type t = {
-    use_topic_schema : bool option;
+    use_topic_schema : bool;
         (** Optional. When true, the output Cloud Storage file will be serialized using the topic schema, if it exists. *)
-    write_metadata : bool option;
+    write_metadata : bool;
         (** Optional. When true, write the subscription name, message_id, publish_time, attributes, and ordering_key as additional fields in the output. The subscription name, message_id, and publish_time fields are put in their own fields while all other message properties other than data (for example, an ordering_key, if present) are added as entries in the attributes map. *)
   }
 
@@ -99,19 +99,19 @@ end
 @canonical Gcloud_pubsub_v1.Big_query_config *)
 module Big_query_config : sig
   type t = {
-    drop_unknown_fields : bool option;
+    drop_unknown_fields : bool;
         (** Optional. If true and [use_topic_schema] is true, drops any fields that are part of the topic schema that are not part of the BigQuery table schema when writing to BigQuery. Otherwise, the schemas must be kept in sync and any messages with extra fields are not written and remain in the subscription's backlog. If true and [use_table_schema] is true, drops any fields in the message that are not part of the BigQuery table schema when writing to BigQuery. Otherwise, the write to BigQuery will fail. *)
-    service_account_email : string option;
+    service_account_email : string;
         (** Optional. The service account to use to write to BigQuery. The subscription creator or updater that specifies this field must have [iam.serviceAccounts.actAs] permission on the service account. If not specified, the Pub/Sub {{:https://cloud.google.com/iam/docs/service-agents} service agent}, service-\{project_number\}\@gcp-sa-pubsub.iam.gserviceaccount.com, is used. *)
-    state : Big_query_config_state.t option;
+    state : Big_query_config_state.t;
         (** Output only. An output-only field that indicates whether or not the subscription can receive messages. *)
-    table : string option;
+    table : string;
         (** Optional. The name of the table to which to write data, of the form \{projectId\}.\{datasetId\}.\{tableId\} *)
-    use_table_schema : bool option;
+    use_table_schema : bool;
         (** Optional. When true, use the BigQuery table's schema as the columns to write to in BigQuery. [use_table_schema] and [use_topic_schema] cannot be enabled at the same time. *)
-    use_topic_schema : bool option;
+    use_topic_schema : bool;
         (** Optional. When true, use the topic's schema as the columns to write to in BigQuery, if it exists. [use_topic_schema] and [use_table_schema] cannot be enabled at the same time. *)
-    write_metadata : bool option;
+    write_metadata : bool;
         (** Optional. When true, write the subscription name, message_id, publish_time, attributes, and ordering_key to additional columns in the table. The subscription name, message_id, and publish_time fields are put in their own columns while all other message properties (other than data) are written to a JSON object in the attributes column. *)
   }
 
@@ -136,9 +136,9 @@ end
 @canonical Gcloud_pubsub_v1.Delimited_key *)
 module Delimited_key : sig
   type t = {
-    delimiter : string option;
+    delimiter : string;
         (** Optional. Byte sequence used to delimit concatenated fields. Must be specified if multiple key fields are used. The delimiter must contain at least 1 character and at most 50 characters. *)
-    key_fields : string list option;
+    key_fields : string list;
         (** Required. The key fields to construct from the row key. The fields must be present in the message as a top-level field, i.e. JSON path expressions will not traverse into nested objects. *)
   }
 
@@ -218,20 +218,20 @@ end
 @canonical Gcloud_pubsub_v1.Bigtable_config *)
 module Bigtable_config : sig
   type t = {
-    app_profile_id : string option;
+    app_profile_id : string;
         [@ocaml.doc
           "Optional. The app profile to use for the Bigtable writes. If not \
            specified, the \"default\" application profile will be used. The \
            app profile must use single-cluster routing."]
     column_family_mapping : Column_family_mapping.t option;
         (** Optional. Configuration that allows writing row keys and/or columns based on fields in the input message. The input message format must be JSON if this field is set. *)
-    service_account_email : string option;
+    service_account_email : string;
         (** Optional. The service account to use to write to Bigtable. The subscription creator or updater that specifies this field must have [iam.serviceAccounts.actAs] permission on the service account. If not specified, the Pub/Sub {{:https://cloud.google.com/iam/docs/service-agents} service agent}, service-\{project_number\}\@gcp-sa-pubsub.iam.gserviceaccount.com, is used. *)
-    state : Bigtable_config_state.t option;
+    state : Bigtable_config_state.t;
         (** Output only. An output-only field that indicates whether or not the subscription can receive messages. *)
-    table : string option;
+    table : string;
         (** Optional. The unique name of the table to write messages to. Values are of the form [projects//instances//tables/]. *)
-    write_metadata : bool option;
+    write_metadata : bool;
         (** Optional. When true, write the subscription name, message_id, publish_time, attributes, and ordering_key to additional columns in the table under the pubsub_metadata column family. The subscription name, message_id, and publish_time fields are put in their own columns while all other message properties (other than data) are written to a JSON object in the attributes column. *)
   }
 
@@ -298,30 +298,30 @@ module Cloud_storage_config : sig
   type t = {
     avro_config : Avro_config.t option;
         (** Optional. If set, message data will be written to Cloud Storage in Avro format. *)
-    bucket : string option;
+    bucket : string;
         [@ocaml.doc
           "Required. User-provided name for the Cloud Storage bucket. The \
            bucket must be created by the user. The bucket name must be without \
            any prefix like \"gs://\". See the \\[bucket naming requirements\\] \
            (https://cloud.google.com/storage/docs/buckets#naming)."]
-    filename_datetime_format : string option;
+    filename_datetime_format : string;
         (** Optional. User-provided format string specifying how to represent datetimes in Cloud Storage filenames. See the {{:https://cloud.google.com/pubsub/docs/create-cloudstorage-subscription#file_names} datetime format guidance}. *)
-    filename_prefix : string option;
+    filename_prefix : string;
         (** Optional. User-provided prefix for Cloud Storage filename. See the {{:https://cloud.google.com/storage/docs/objects#naming} object naming requirements}. *)
-    filename_suffix : string option;
+    filename_suffix : string;
         [@ocaml.doc
           "Optional. User-provided suffix for Cloud Storage filename. See the \
            {{:https://cloud.google.com/storage/docs/objects#naming} object \
            naming requirements}. Must not end in \"/\"."]
-    max_bytes : int64 option;
+    max_bytes : int64;
         (** Optional. The maximum bytes that can be written to a Cloud Storage file before a new file is created. Min 1 KB, max 10 GiB. The max_bytes limit may be exceeded in cases where messages are larger than the limit. *)
     max_duration : string option;
         (** Optional. The maximum duration that can elapse before a new Cloud Storage file is created. Min 1 minute, max 10 minutes, default 5 minutes. May not exceed the subscription's acknowledgment deadline. *)
-    max_messages : int64 option;
+    max_messages : int64;
         (** Optional. The maximum number of messages that can be written to a Cloud Storage file before a new file is created. Min 1000 messages. *)
-    service_account_email : string option;
+    service_account_email : string;
         (** Optional. The service account to use to write to Cloud Storage. The subscription creator or updater that specifies this field must have [iam.serviceAccounts.actAs] permission on the service account. If not specified, the Pub/Sub {{:https://cloud.google.com/iam/docs/service-agents} service agent}, service-\{project_number\}\@gcp-sa-pubsub.iam.gserviceaccount.com, is used. *)
-    state : Cloud_storage_config_state.t option;
+    state : Cloud_storage_config_state.t;
         (** Output only. An output-only field that indicates whether or not the subscription can receive messages. *)
     text_config : Text_config.t option;
         (** Optional. If set, message data will be written to Cloud Storage in text format. *)
@@ -352,9 +352,9 @@ end
 @canonical Gcloud_pubsub_v1.Dead_letter_policy *)
 module Dead_letter_policy : sig
   type t = {
-    dead_letter_topic : string option;
+    dead_letter_topic : string;
         (** Optional. The name of the topic to which dead letter messages should be published. Format is [projects/{project}/topics/{topic}].The Pub/Sub service account associated with the enclosing subscription's parent project (i.e., service-\{project_number\}\@gcp-sa-pubsub.iam.gserviceaccount.com) must have permission to Publish() to this topic. The operation will fail if the topic does not exist. Users should ensure that there is a subscription attached to this topic since messages published to a topic with no subscriptions are lost. *)
-    max_delivery_attempts : int option;
+    max_delivery_attempts : int;
         (** Optional. The maximum number of delivery attempts for any message. The value must be between 5 and 100. The number of delivery attempts is defined as 1 + (the sum of number of NACKs and number of times the acknowledgment deadline has been exceeded for the message). A NACK is any call to ModifyAckDeadline with a 0 deadline. Note that client libraries may automatically extend ack_deadlines. This field will be honored on a best effort basis. If this parameter is 0, a default value of 5 is used. *)
   }
 
@@ -404,7 +404,7 @@ end
 @canonical Gcloud_pubsub_v1.No_wrapper *)
 module No_wrapper : sig
   type t = {
-    write_metadata : bool option;
+    write_metadata : bool;
         (** Optional. When true, writes the Pub/Sub message metadata to [x-goog-pubsub-:] headers of the HTTP request. Writes the Pub/Sub message attributes to [:] headers of the HTTP request. *)
   }
 
@@ -420,9 +420,9 @@ end
 @canonical Gcloud_pubsub_v1.Oidc_token *)
 module Oidc_token : sig
   type t = {
-    audience : string option;
+    audience : string;
         (** Optional. Audience to be used when generating OIDC token. The audience claim identifies the recipients that the JWT is intended for. The audience value is a single case-sensitive string. Having multiple values (array) for the audience field is not supported. More info about the OIDC JWT token audience here: https://tools.ietf.org/html/rfc7519#section-4.1.3 Note: if not specified, the Push endpoint URL will be used. *)
-    service_account_email : string option;
+    service_account_email : string;
         (** Optional. {{:https://cloud.google.com/iam/docs/service-accounts} Service account email} used for generating the OIDC token. For more information on setting up authentication, see {{:https://cloud.google.com/pubsub/docs/push} Push subscriptions}. *)
   }
 
@@ -449,7 +449,7 @@ end
 @canonical Gcloud_pubsub_v1.Push_config *)
 module Push_config : sig
   type t = {
-    attributes : string Gcloud_runtime.String_map.t option;
+    attributes : string Gcloud_runtime.String_map.t;
         [@ocaml.doc
           "Optional. Endpoint configuration attributes that can be used to \
            control different aspects of the message delivery. The only \
@@ -473,7 +473,7 @@ module Push_config : sig
         (** Optional. If specified, Pub/Sub will generate and attach an OIDC JWT token as an [Authorization] header in the HTTP request for every pushed message. *)
     pubsub_wrapper : Pubsub_wrapper.t option;
         (** Optional. When set, the payload to the push endpoint is in the form of the JSON representation of a {{:https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage} PubsubMessage}. *)
-    push_endpoint : string option;
+    push_endpoint : string;
         (** Optional. A URL locating the endpoint to which messages should be pushed. For example, a Webhook endpoint might use [https://example.com/push]. *)
   }
 
@@ -535,7 +535,7 @@ end
 @canonical Gcloud_pubsub_v1.Subscription *)
 module Subscription : sig
   type t = {
-    ack_deadline_seconds : int option;
+    ack_deadline_seconds : int;
         (** Optional. The approximate amount of time (on a best-effort basis) Pub/Sub waits for the subscriber to acknowledge receipt before resending the message. In the interval after the message is delivered and before it is acknowledged, it is considered to be {e outstanding}. During that time period, the message will not be redelivered (on a best-effort basis). For pull subscriptions, this value is used as the initial value for the ack deadline. To override this value for a given message, call [ModifyAckDeadline] with the corresponding [ack_id] if using non-streaming pull or send the [ack_id] in a [StreamingModifyAckDeadlineRequest] if using streaming pull. The minimum custom deadline you can specify is 10 seconds. The maximum custom deadline you can specify is 600 seconds (10 minutes). If this parameter is 0, a default value of 10 seconds is used. For push delivery, this value is also used to set the request timeout for the call to the push endpoint. If the subscriber never acknowledges the message, the Pub/Sub system will eventually redeliver the message. *)
     analytics_hub_subscription_info : Analytics_hub_subscription_info.t option;
         (** Output only. Information about the associated Analytics Hub subscription. Only set if the subscription is created by Analytics Hub. *)
@@ -547,23 +547,23 @@ module Subscription : sig
         (** Optional. If delivery to Google Cloud Storage is used with this subscription, this field is used to configure it. *)
     dead_letter_policy : Dead_letter_policy.t option;
         (** Optional. A policy that specifies the conditions for dead lettering messages in this subscription. If dead_letter_policy is not set, dead lettering is disabled. The Pub/Sub service account associated with this subscriptions's parent project (i.e., service-\{project_number\}\@gcp-sa-pubsub.iam.gserviceaccount.com) must have permission to Acknowledge() messages on this subscription. *)
-    detached : bool option;
+    detached : bool;
         (** Optional. Indicates whether the subscription is detached from its topic. Detached subscriptions don't receive messages from their topic and don't retain any backlog. [Pull] and [StreamingPull] requests will return FAILED_PRECONDITION. If the subscription is a push subscription, pushes to the endpoint will not be made. *)
-    enable_exactly_once_delivery : bool option;
+    enable_exactly_once_delivery : bool;
         (** Optional. If true, Pub/Sub provides the following guarantees for the delivery of a message with a given value of [message_id] on this subscription: * The message sent to a subscriber is guaranteed not to be resent before the message's acknowledgment deadline expires. * An acknowledged message will not be resent to a subscriber. Note that subscribers may still receive multiple copies of a message when [enable_exactly_once_delivery] is true if the message was published multiple times by a publisher client. These copies are considered distinct by Pub/Sub and have distinct [message_id] values. *)
-    enable_message_ordering : bool option;
+    enable_message_ordering : bool;
         (** Optional. If true, messages published with the same [ordering_key] in [PubsubMessage] will be delivered to the subscribers in the order in which they are received by the Pub/Sub system. Otherwise, they may be delivered in any order. *)
     expiration_policy : Expiration_policy.t option;
         (** Optional. A policy that specifies the conditions for this subscription's expiration. A subscription is considered active as long as any connected subscriber is successfully consuming messages from the subscription or is issuing operations on the subscription. If [expiration_policy] is not set, a {e default policy} with [ttl] of 31 days will be used. The minimum allowed value for [expiration_policy.ttl] is 1 day. If [expiration_policy] is set, but [expiration_policy.ttl] is not set, the subscription never expires. *)
-    filter : string option;
+    filter : string;
         (** Optional. An expression written in the Pub/Sub {{:https://cloud.google.com/pubsub/docs/filtering} filter language}. If non-empty, then only [PubsubMessage]s whose [attributes] field matches the filter are delivered on this subscription. If empty, then no messages are filtered out. *)
-    labels : string Gcloud_runtime.String_map.t option;
+    labels : string Gcloud_runtime.String_map.t;
         (** Optional. See {{:https://cloud.google.com/pubsub/docs/labels} Creating and managing labels}. *)
     message_retention_duration : string option;
         (** Optional. How long to retain unacknowledged messages in the subscription's backlog, from the moment a message is published. If [retain_acked_messages] is true, then this also configures the retention of acknowledged messages, and thus configures how far back in time a [Seek] can be done. Defaults to 7 days. Cannot be more than 31 days or less than 10 minutes. *)
-    message_transforms : Message_transform.t list option;
+    message_transforms : Message_transform.t list;
         (** Optional. Transforms to be applied to messages before they are delivered to subscribers. Transforms are applied in the order specified. *)
-    name : string option;
+    name : string;
         [@ocaml.doc
           "Required. Identifier. The name of the subscription. It must have \
            the format [\"projects/{project}/subscriptions/{subscription}\"]. \
@@ -574,20 +574,20 @@ module Subscription : sig
            start with [\"goog\"]."]
     push_config : Push_config.t option;
         (** Optional. If push delivery is used with this subscription, this field is used to configure it. *)
-    retain_acked_messages : bool option;
+    retain_acked_messages : bool;
         (** Optional. Indicates whether to retain acknowledged messages. If true, then messages are not expunged from the subscription's backlog, even if they are acknowledged, until they fall out of the [message_retention_duration] window. This must be true if you would like to {{:https://cloud.google.com/pubsub/docs/replay-overview#seek_to_a_time} [Seek] to a timestamp} in the past to replay previously-acknowledged messages. *)
     retry_policy : Retry_policy.t option;
         (** Optional. A policy that specifies how Pub/Sub retries message delivery for this subscription. If not set, the default retry policy is applied. This generally implies that messages will be retried as soon as possible for healthy subscribers. RetryPolicy will be triggered on NACKs or acknowledgment deadline exceeded events for a given message. *)
-    state : Subscription_state.t option;
+    state : Subscription_state.t;
         (** Output only. An output-only field indicating whether or not the subscription can receive messages. *)
-    tags : string Gcloud_runtime.String_map.t option;
+    tags : string Gcloud_runtime.String_map.t;
         [@ocaml.doc
           "Optional. Input only. Immutable. Tag keys/values directly bound to \
            this resource. For example: \"123/environment\": \"production\", \
            \"123/costCenter\": \"marketing\" See \
            https://\\{$universe.dns_names.final_documentation_domain\\}/pubsub/docs/tags \
            for more information on using tags with Pub/Sub resources."]
-    topic : string option;
+    topic : string;
         (** Required. The name of the topic from which this subscription is receiving messages. Format is [projects/{project}/topics/{topic}]. The value of this field will be [_deleted-topic_] if the topic has been deleted. *)
     topic_message_retention_duration : string option;
         (** Output only. Indicates the minimum duration for which a message is retained after it is published to the subscription's topic. If this field is set, messages published to the subscription's topic in the last [topic_message_retention_duration] are always available to subscribers. See the [message_retention_duration] field in [Topic]. This field is set only in responses from the server; it is ignored if it is set in any requests. *)
@@ -629,9 +629,9 @@ end
 @canonical Gcloud_pubsub_v1.List_subscriptions_response *)
 module List_subscriptions_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** Optional. If not empty, indicates that there may be more subscriptions that match the request; this value should be passed in a new [ListSubscriptionsRequest] to get more subscriptions. *)
-    subscriptions : Subscription.t list option;
+    subscriptions : Subscription.t list;
         (** Optional. The subscriptions that match the request. *)
   }
 
@@ -648,9 +648,9 @@ end
 @canonical Gcloud_pubsub_v1.Modify_ack_deadline_request *)
 module Modify_ack_deadline_request : sig
   type t = {
-    ack_deadline_seconds : int option;
+    ack_deadline_seconds : int;
         (** Required. The new ack deadline with respect to the time this request was sent to the Pub/Sub system. For example, if the value is 10, the new ack deadline will expire 10 seconds after the [ModifyAckDeadline] call was made. Specifying zero might immediately make the message available for delivery to another subscriber client. This typically results in an increase in the rate of message redeliveries (that is, duplicates). The minimum deadline you can specify is 0 seconds. The maximum deadline you can specify in a single request is 600 seconds (10 minutes). *)
-    ack_ids : string list option;  (** Required. List of acknowledgment IDs. *)
+    ack_ids : string list;  (** Required. List of acknowledgment IDs. *)
   }
 
   val jsont : t Jsont.t
@@ -681,9 +681,9 @@ end
 @canonical Gcloud_pubsub_v1.Pull_request *)
 module Pull_request : sig
   type t = {
-    max_messages : int option;
+    max_messages : int;
         (** Required. The maximum number of messages to return for this request. Must be a positive integer. The Pub/Sub system may return fewer than the number specified. *)
-    return_immediately : bool option;
+    return_immediately : bool;
         (** Optional. If this field set to true, the system will respond immediately even if it there are no messages available to return in the [Pull] response. Otherwise, the system may wait (for a bounded amount of time) until at least one message is available, rather than returning no messages. Warning: setting this field to [true] is discouraged because it adversely impacts the performance of [Pull] operations. We recommend that users do not set this field.
 
 {b Deprecated.} *)
@@ -701,9 +701,9 @@ end
 @canonical Gcloud_pubsub_v1.Received_message *)
 module Received_message : sig
   type t = {
-    ack_id : string option;
+    ack_id : string;
         (** Optional. This ID can be used to acknowledge the received message. *)
-    delivery_attempt : int option;
+    delivery_attempt : int;
         (** Optional. The approximate number of times that Pub/Sub has attempted to deliver the associated message to a subscriber. More precisely, this is 1 + (number of NACKs) + (number of ack_deadline exceeds) for this message. A NACK is any call to ModifyAckDeadline with a 0 deadline. An ack_deadline exceeds event is whenever a message is not acknowledged within ack_deadline. Note that ack_deadline is initially Subscription.ackDeadlineSeconds, but may get extended automatically by the client library. Upon the first delivery of a given message, [delivery_attempt] will have a value of 1. The value is calculated at best effort and is approximate. If a DeadLetterPolicy is not set on the subscription, this will be 0. *)
     message : Pubsub_message.t option;  (** Optional. The message. *)
   }
@@ -725,7 +725,7 @@ end
 @canonical Gcloud_pubsub_v1.Pull_response *)
 module Pull_response : sig
   type t = {
-    received_messages : Received_message.t list option;
+    received_messages : Received_message.t list;
         (** Optional. Received Pub/Sub messages. The list will be empty if there are no more messages available in the backlog, or if no messages could be returned before the request timeout. For JSON, the response can be entirely empty. The Pub/Sub system may return fewer than the [maxMessages] requested even if there are more messages available in the backlog. *)
   }
 

@@ -13,7 +13,7 @@ val http :
   ?now:(unit -> float) ->
   unit ->
   Auth.http
-(** As {!Gcloud_lwt.http}. *)
+(** As [Gcloud_lwt.http]. *)
 
 module Client : sig
   type t
@@ -35,7 +35,7 @@ module Client : sig
     ?user_agent:string ->
     Auth.credentials ->
     t
-  (** As {!Gcloud_lwt.Client.of_credentials}. *)
+  (** As [Gcloud_lwt.Client.of_credentials]. *)
 end
 
 val run :
@@ -44,7 +44,7 @@ val run :
   Client.t ->
   'a Gcloud_runtime.op ->
   'a Async_kernel.Deferred.t
-(** As {!Gcloud_lwt.run}. *)
+(** As [Gcloud_lwt.run]. *)
 
 val fold_pages :
   Client.t ->
@@ -90,4 +90,44 @@ module Operation : sig
     Client.t ->
     'a Gcloud_runtime.Operation.t Gcloud_runtime.op ->
     'a Async_kernel.Deferred.t
+end
+
+(** {1 Media}
+
+    Uploads and downloads of media methods ({!Gcloud_media}). Failures are
+    {!Gcloud_runtime.Error}. *)
+
+module Media : sig
+  (** @inline *)
+  include
+    Gcloud_media.S
+      with type 'a io = 'a Async_kernel.Deferred.t
+       and type client = Client.t
+
+  val of_pipe : ?length:int64 -> string Async_kernel.Pipe.Reader.t -> data
+  (** Data read from a pipe ([length]: how many bytes it gives, if
+      known). *)
+
+  val download :
+    ?range:int64 * int64 option ->
+    ?retry:Cloudflare_runtime.Retry.t ->
+    ?timeout:float ->
+    Client.t ->
+    Gcloud_media.download ->
+    (Gcloud_media.media * string Async_kernel.Pipe.Reader.t)
+    Async_kernel.Deferred.t
+  (** The first response's {!Gcloud_media.media} and the body as a pipe,
+      resumed after failures as {!download_to} does. An error after the
+      first response (including a CRC32C mismatch, at the end) closes the
+      pipe and is raised to the monitor current at the call: use
+      {!download_to} to handle it in place. *)
+
+  val download_string :
+    ?range:int64 * int64 option ->
+    ?retry:Cloudflare_runtime.Retry.t ->
+    ?timeout:float ->
+    Client.t ->
+    Gcloud_media.download ->
+    (Gcloud_media.media * string) Async_kernel.Deferred.t
+  (** The whole body, in memory. *)
 end

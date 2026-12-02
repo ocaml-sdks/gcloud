@@ -2,7 +2,7 @@
    of generated interfaces (docs of enums, deprecation, pages, parameters),
    requests (reserved expansion, query parameters and their enums, int64 in
    queries, base URLs, credentials, Empty responses), and values decoded
-   and encoded back (int64, uint64, bytes, enums, recursion). *)
+   and encoded back (int64, uint64, bytes, enums, recursion, presence). *)
 
 module Ex = Gcloud_example_v1
 module Items = Ex.Projects.Items
@@ -201,3 +201,65 @@ let () =
        ~body:(Ex.Search_widgets_request.make ~page_token:"t" ())
        ())
     {|{"results":[{"name":"w"}],"nextPageToken":"t2"}|}
+
+(* Presence (PLAN 6.6): plain members decode absent or null as their zero
+   value and are not sent at zero; the others stay options. *)
+let () =
+  print_endline "== presence: schemas_12.mli";
+  section "schemas_12.mli" "module Presence : sig" "  val jsont";
+  print_endline "== presence: decode, encode";
+  let show (p : Ex.Presence.t) =
+    Printf.printf
+      "name %S, count %d, size %Ld, ratio %g, enabled %b, blob %S, state %s, \
+       severity %s, mode %s, tags %d, kinds %d, labels %d, items %d, note %s, \
+       limit %s\n"
+      p.name p.count p.size p.ratio p.enabled p.blob
+      (match p.state with
+      | Other s -> "Other " ^ s
+      | v -> Ex.Presence_state.to_string v)
+      (match p.severity with
+      | Other s -> "Other " ^ s
+      | v -> Ex.Presence_severity.to_string v)
+      (Option.fold ~none:"None" ~some:Ex.Presence_mode.to_string p.mode)
+      (List.length p.tags) (List.length p.kinds)
+      (Gcloud_runtime.String_map.cardinal p.labels)
+      (List.length p.items)
+      (Option.fold ~none:"None" ~some:(Printf.sprintf "%S") p.note)
+      (Option.fold ~none:"None" ~some:string_of_int p.limit)
+  in
+  let decode s =
+    match Gcloud_runtime.decode_json Ex.Presence.jsont s with
+    | Ok p ->
+        show p;
+        print_endline
+          ("  encoded: "
+          ^ Result.get_ok (Jsont_bytesrw.encode_string Ex.Presence.jsont p))
+    | Error e -> print_endline ("decode error: " ^ e)
+  in
+  print_endline "absent:";
+  decode "{}";
+  print_endline "null:";
+  decode
+    {|{"name":null,"count":null,"state":null,"severity":null,"tags":null,"labels":null,"note":null}|};
+  print_endline "zero values sent by a server:";
+  decode
+    {|{"name":"","count":0,"size":"0","ratio":0,"enabled":false,"blob":"","state":"STATE_UNSPECIFIED","severity":"DEFAULT","tags":[],"kinds":[],"labels":{},"items":[]}|};
+  print_endline "zero values of options (kept):";
+  decode {|{"note":"","limit":0,"mode":"MODE_A","expireTime":"","wrong":""}|};
+  print_endline "set:";
+  decode
+    {|{"name":"n","count":2,"size":"3","ratio":0.5,"enabled":true,"blob":"AAE=","state":"ON","severity":"ERROR","tags":["t"],"kinds":["BIG"],"labels":{"k":"v"},"items":[{"name":"i"}]}|};
+  print_endline "unknown enum values:";
+  decode {|{"state":"DIMMED","severity":"FATAL","kinds":["HUGE"]}|};
+  print_endline "make, zero values given or not:";
+  List.iter
+    (fun p ->
+      print_endline
+        (Result.get_ok (Jsont_bytesrw.encode_string Ex.Presence.jsont p)))
+    [
+      Ex.Presence.make ();
+      Ex.Presence.make ~name:"" ~count:0 ~enabled:false
+        ~state:Ex.Presence_state.STATE_UNSPECIFIED
+        ~severity:Ex.Presence_severity.DEFAULT ~tags:[] ();
+      Ex.Presence.make ~severity:Ex.Presence_severity.DEBUG ~note:"" ~limit:0 ();
+    ]

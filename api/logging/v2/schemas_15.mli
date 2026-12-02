@@ -5,7 +5,7 @@
 @canonical Gcloud_logging_v2.Big_query_dataset *)
 module Big_query_dataset : sig
   type t = {
-    dataset_id : string option;
+    dataset_id : string;
         [@ocaml.doc
           "Output only. The full resource name of the BigQuery dataset. The \
            DATASET_ID will match the ID of the link, so the link must match \
@@ -58,11 +58,11 @@ module Link : sig
         (** Optional. The information of a BigQuery Dataset. When a link is created, a BigQuery dataset is created along with it, in the same project as the LogBucket it's linked to. This dataset will also have BigQuery Views corresponding to the LogViews in the bucket. *)
     create_time : string option;
         (** Output only. The creation timestamp of the link. *)
-    description : string option;
+    description : string;
         (** Optional. Describes this link.The maximum length of the description is 8000 characters. *)
-    lifecycle_state : Link_lifecycle_state.t option;
+    lifecycle_state : Link_lifecycle_state.t;
         (** Output only. The resource lifecycle state. *)
-    name : string option;
+    name : string;
         [@ocaml.doc
           "Output only. The resource name of the link. The name can have up to \
            100 characters. A valid link id (at the end of the link name) must \
@@ -94,8 +94,8 @@ end
 @canonical Gcloud_logging_v2.List_links_response *)
 module List_links_response : sig
   type t = {
-    links : Link.t list option;  (** A list of links. *)
-    next_page_token : string option;
+    links : Link.t list;  (** A list of links. *)
+    next_page_token : string;
         (** If there might be more results than those appearing in this response, then nextPageToken is included. To get the next set of results, call the same method again using the value of nextPageToken as pageToken. *)
   }
 

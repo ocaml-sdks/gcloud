@@ -3,24 +3,23 @@
 [@@@warning "-30"]
 
 module Publish_operation = struct
-  type t = {
-    hedged_attempt_count : int option;
-    publish_start_time : string option;
-  }
+  type t = { hedged_attempt_count : int; publish_start_time : string option }
 
   let jsont =
     Jsont.Object.map ~kind:"Publish_operation"
       (fun hedged_attempt_count publish_start_time ->
         { hedged_attempt_count; publish_start_time })
-    |> Jsont.Object.mem "hedgedAttemptCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "hedgedAttemptCount"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.hedged_attempt_count)
     |> Jsont.Object.mem "publishStartTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.publish_start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?hedged_attempt_count ?publish_start_time () =
+  let make ?(hedged_attempt_count = 0) ?publish_start_time () =
     { hedged_attempt_count; publish_start_time }
 end
 

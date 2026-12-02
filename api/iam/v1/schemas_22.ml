@@ -17,49 +17,61 @@ end
 
 module Query_grantable_roles_request = struct
   type t = {
-    full_resource_name : string option;
-    page_size : int option;
-    page_token : string option;
-    view : Query_grantable_roles_request_view.t option;
+    full_resource_name : string;
+    page_size : int;
+    page_token : string;
+    view : Query_grantable_roles_request_view.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Query_grantable_roles_request"
       (fun full_resource_name page_size page_token view ->
         { full_resource_name; page_size; page_token; view })
-    |> Jsont.Object.mem "fullResourceName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "fullResourceName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.full_resource_name)
-    |> Jsont.Object.mem "pageSize" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "pageSize"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.page_size)
-    |> Jsont.Object.mem "pageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "pageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.page_token)
     |> Jsont.Object.mem "view"
-         (Jsont.option Query_grantable_roles_request_view.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Query_grantable_roles_request_view.BASIC
+            Query_grantable_roles_request_view.jsont)
+         ~dec_absent:Query_grantable_roles_request_view.BASIC
+         ~enc_omit:(fun v -> v = Query_grantable_roles_request_view.BASIC)
          ~enc:(fun (r : t) -> r.view)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?full_resource_name ?page_size ?page_token ?view () =
+  let make ?(full_resource_name = "") ?(page_size = 0) ?(page_token = "")
+      ?(view = Query_grantable_roles_request_view.BASIC) () =
     { full_resource_name; page_size; page_token; view }
 end
 
 module Query_grantable_roles_response = struct
-  type t = { next_page_token : string option; roles : Role.t list option }
+  type t = { next_page_token : string; roles : Role.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Query_grantable_roles_response"
       (fun next_page_token roles -> { next_page_token; roles })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "roles"
-         (Jsont.option (Jsont.list Role.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Role.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.roles)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?roles () = { next_page_token; roles }
+  let make ?(next_page_token = "") ?(roles = []) () = { next_page_token; roles }
 end

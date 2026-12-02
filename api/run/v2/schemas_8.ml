@@ -3,25 +3,28 @@
 [@@@warning "-30"]
 
 module Cloud_storage_source = struct
-  type t = {
-    bucket : string option;
-    generation : int64 option;
-    object_ : string option;
-  }
+  type t = { bucket : string; generation : int64; object_ : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Cloud_storage_source"
       (fun bucket generation object_ -> { bucket; generation; object_ })
-    |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "bucket"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "generation" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "generation"
+         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+         ~dec_absent:0L
+         ~enc_omit:(fun v -> v = 0L)
          ~enc:(fun (r : t) -> r.generation)
-    |> Jsont.Object.mem "object" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "object"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.object_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?bucket ?generation ?object_ () = { bucket; generation; object_ }
+  let make ?(bucket = "") ?(generation = 0L) ?(object_ = "") () =
+    { bucket; generation; object_ }
 end

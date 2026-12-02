@@ -25,11 +25,11 @@ end
 @canonical Gcloud_run_v2.Workload_identity_config *)
 module Workload_identity_config : sig
   type t = {
-    identity : string option;
+    identity : string;
         (** Optional. The Revision's SPIFFE workload identity. Enables provisioning of SPIFFE workload certificates. *)
     identity_certificate_enabled : bool option;
         (** Optional. Controls whether an instance receives a MWLID certificate. Corresponds to the intention of the original --\[no-\]identity-certificate flag. *)
-    identity_type : Workload_identity_config_identity_type.t option;
+    identity_type : Workload_identity_config_identity_type.t;
         (** Optional. The type of identity to use. *)
   }
 

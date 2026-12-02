@@ -78,11 +78,10 @@ let list ?page_size ?page_token ?parent ?show_deleted () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r ->
-              match r.Schemas_2.List_folders_response.folders with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_2.List_folders_response.next_page_token)
+            ~items:(fun r -> r.Schemas_2.List_folders_response.folders)
+            ~next:(fun r ->
+              Stdlib.Option.Some
+                r.Schemas_2.List_folders_response.next_page_token)
             Schemas_2.List_folders_response.jsont))
     ()
 
@@ -136,11 +135,10 @@ let search ?page_size ?page_token ?query () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r ->
-              match r.Schemas_2.Search_folders_response.folders with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_2.Search_folders_response.next_page_token)
+            ~items:(fun r -> r.Schemas_2.Search_folders_response.folders)
+            ~next:(fun r ->
+              Stdlib.Option.Some
+                r.Schemas_2.Search_folders_response.next_page_token)
             Schemas_2.Search_folders_response.jsont))
     ()
 

@@ -4,8 +4,8 @@
    as the resources are (Gcloud_pubsub_v1.Projects.Topics), and its dune
    file (unless --no-dune: in a dune rule). FILE gives the items member of
    the paginated methods the rule does not resolve (gen/pages.json); DIR
-   the result types of long-running operations (gen/annotations,
-   API.VERSION.json). Prints what was not generated. *)
+   the result types of long-running operations and the presence of members
+   (gen/annotations, API.VERSION.json). Prints what was not generated. *)
 
 module N = Cloudflare_gen.Normalise
 module E = Cloudflare_gen.Emit
@@ -36,23 +36,47 @@ let pages_overrides file api =
             l
       | _ -> [])
 
-(* The annotations of one API (DIR/NAME.VERSION.json): method id -> the
-   result type of the operation it starts (a Discovery schema name, or
-   google.protobuf.Empty). *)
-let annotations dir ~name ~version =
+(* The annotation file of one API (DIR/NAME.VERSION.json), if any. *)
+let annotation_file dir ~name ~version =
   match dir with
-  | None -> []
-  | Some dir -> (
+  | None -> None
+  | Some dir ->
       let f = Filename.concat dir (name ^ "." ^ version ^ ".json") in
-      if not (Sys.file_exists f) then []
-      else
-        match Discovery.member "operations" (Yojson.Safe.from_file f) with
-        | Some (`Assoc l) ->
-            List.filter_map
-              (fun (id, v) ->
-                Option.map (fun r -> (id, r)) (Discovery.str "response" v))
-              l
-        | _ -> [])
+      if Sys.file_exists f then Some (Yojson.Safe.from_file f) else None
+
+(* Method id -> the result type of the operation it starts (a Discovery
+   schema name, or google.protobuf.Empty). *)
+let annotations = function
+  | None -> []
+  | Some j -> (
+      match Discovery.member "operations" j with
+      | Some (`Assoc l) ->
+          List.filter_map
+            (fun (id, v) ->
+              Option.map (fun r -> (id, r)) (Discovery.str "response" v))
+            l
+      | _ -> [])
+
+(* Schema (Discovery name) -> member -> its proto3 presence. *)
+let presence = function
+  | None -> []
+  | Some j ->
+      List.filter_map
+        (fun (sname, s) ->
+          match Discovery.member "members" s with
+          | Some (`Assoc ms) ->
+              Some
+                ( sname,
+                  List.filter_map
+                    (fun (m, e) ->
+                      Option.map
+                        (fun cls ->
+                          (m, { Discovery.cls; zero = Discovery.str "zero" e }))
+                        (Discovery.str "class" e))
+                    ms )
+          | _ -> None)
+        (Discovery.assoc "schemas"
+           (Option.value ~default:`Null (Discovery.member "presence" j)))
 
 (* The schemas, in compilation units of about [chunk] schemas each
    (Schemas_1, ...), in dependency order, mutually recursive ones together;
@@ -198,7 +222,9 @@ let custom_responses ~(d : Discovery.t) ~homes ~entries (g : Discovery.group)
             let field n =
               List.find_opt (fun (f : N.field) -> f.json_name = n) fields
             in
-            let plain (f : N.field) = f.required && not f.nullable in
+            let plain (f : N.field) =
+              (f.required && not f.nullable) || f.absent <> None
+            in
             match (field items, field next) with
             | ( Some ({ ty = List it; _ } as fi),
                 Some ({ ty = Prim String; _ } as fn) )
@@ -308,10 +334,13 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
   let api = Option.value ~default:"" (Discovery.str "id" json) in
   let name = Option.value ~default:"" (Discovery.str "name" json)
   and version = Option.value ~default:"" (Discovery.str "version" json) in
+  let file = annotation_file annotations_dir ~name ~version in
+  let excluded = List.assoc_opt name Profile_google.presence_excluded in
   let d =
     Discovery.convert
       ~pages_overrides:(pages_overrides pages api)
-      ~annotations:(annotations annotations_dir ~name ~version)
+      ~annotations:(annotations file)
+      ~presence:(if excluded = None then presence file else [])
       ~status_operations:Profile_google.status_operations
       ~operation_names:Profile_google.operation_names json
   in
@@ -502,6 +531,11 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
   (match d.poller with
   | Some (No_poll why) -> Printf.printf "  operations not pollable: %s\n" why
   | _ -> ());
+  List.iter
+    (fun (m, why) -> Printf.printf "  presence not applied %s: %s\n" m why)
+    d.presence_ignored;
+  if presence file <> [] then
+    Option.iter (Printf.printf "  presence not applied: %s\n") excluded;
   (* Nesting: each module ends with aliases to its subgroups, and the main
      module holds the top-level ones (intermediate resources without
      methods become plain structures), as cloudflare-gen --tree does. *)
@@ -551,12 +585,20 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
     (Printf.sprintf
        "(** %s ([%s:%s]).\n\n\
        \    Bindings generated by [gcloud-gen] from its Discovery document \
-        (revision %s); do not edit.\n\n\
+        (revision %s); do not edit.%s\n\n\
        \    {1 Resources}\n\n\
        \    Their methods. *)\n\n\
         %s(** {1 Schemas} *)\n\n\
         %s%s"
        d.title d.name d.version d.revision
+       (if d.plain = 0 then ""
+        else
+          "\n\n\
+          \    Members that are not options are proto3 fields without presence \
+           (gen/annotations): absent from JSON is their zero value ([\"\"], \
+           [0], [false], [[]], an empty map, an enum's first constructor), and \
+           the zero value is not sent. A response trimmed by [fields], a view \
+           or a read mask reads as zero there too.")
        (aliases ~sig_:false "" [] units)
        (String.concat ""
           (List.map
@@ -586,11 +628,11 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
   Printf.printf
     "%s:%s: %d schemas (%d renamed), %d types, %d resources, %d methods \
      generated, %d skipped, %d media variants not generated, %d paginated (%d \
-     resolved)\n"
+     resolved), %d of %d members plain\n"
     d.name d.version (List.length d.schemas) (List.length d.renamed)
     (List.length entries) (List.length modules) !ops
     (!skipped + List.length methods)
-    (List.length variants) (List.length d.pages) resolved
+    (List.length variants) (List.length d.pages) resolved d.plain d.members
 
 let () =
   let annotations_dir = ref None in

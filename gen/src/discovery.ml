@@ -105,6 +105,11 @@ and extra = {
   operation : operation option;  (** a long-running operation *)
 }
 
+(* The proto3 presence of a member matched to a proto field
+   (gen/annotations, "presence"): its class (scalar, enum, repeated, map:
+   plain; optional, message, oneof: option), and an enum's value 0. *)
+type presence = { cls : string; zero : string option }
+
 type t = {
   name : string;  (** storage *)
   version : string;  (** v1 *)
@@ -123,6 +128,10 @@ type t = {
   status_operation : status_operation option;
   unresolved_results : (string * string) list;
       (** method id, annotated result type not found in the document *)
+  members : int;  (** members of the document's schemas *)
+  plain : int;  (** of which plain, by their presence *)
+  presence_ignored : (string * string) list;
+      (** schema.member, why its annotated presence was not applied *)
 }
 
 let number s =
@@ -469,7 +478,7 @@ let rec schema ~rename (s : json) : json =
              | "enumDescriptions", _ -> [ ("x-enum-descriptions", v) ]
              | "enumDeprecated", _ -> [ ("x-enum-deprecated", v) ]
              | ( ( "type" | "format" | "description" | "enum" | "default"
-                 | "readOnly" | "pattern" | "deprecated" ),
+                 | "readOnly" | "pattern" | "deprecated" | "x-zero-default" ),
                  _ ) ->
                  [ (k, v) ]
              | k, v -> [ ("x-google-" ^ k, v) ])
@@ -660,7 +669,90 @@ let poll_path ~service_path ~version (m : json) =
       Some (p, Some (String.concat "/" rest))
   | _ -> None
 
-let convert ?(pages_overrides = []) ?(annotations = [])
+(* Plain members (PLAN 6.6): the members of a schema ([original], as in
+   the document; [lifted], with its inline types out) whose presence is
+   plain get [x-zero-default], if their JSON shape is the one their class
+   predicts and, for an enum, its value 0 is the first Discovery lists
+   (the one decoded from absence). [ignored] collects the others. *)
+let mark_plain ~presence ~ignored name (original : json) (lifted : json) =
+  let props = assoc "properties" original in
+  let plain m p =
+    match List.assoc_opt m presence with
+    | None -> false
+    | Some { cls; zero } -> (
+        let t = str "type" p in
+        let enum =
+          match member "enum" p with
+          | Some (`List l) ->
+              List.filter_map (function `String v -> Some v | _ -> None) l
+          | _ -> []
+        in
+        let verdict =
+          match cls with
+          | "scalar"
+            when List.mem t
+                   [
+                     Some "string";
+                     Some "integer";
+                     Some "number";
+                     Some "boolean";
+                   ]
+                 && enum = [] ->
+              `Plain
+          | "enum" when t = Some "string" -> (
+              match (enum, zero) with
+              | [ _ ], _ ->
+                  (* Generated as a string, whose absent value "" is not
+                     the enum's value 0. *)
+                  `Ignored "enum: one value in Discovery"
+              | first :: _, Some z when first = z -> `Plain
+              | first :: _, Some z ->
+                  `Ignored
+                    (Printf.sprintf "enum: value 0 is %s, Discovery's first %s"
+                       z first)
+              | [], _ -> `Ignored "enum: no values in Discovery"
+              | _, None -> `Ignored "enum: no value 0")
+          | "repeated" when t = Some "array" -> `Plain
+          | "map"
+            when t = Some "object" && member "additionalProperties" p <> None ->
+              `Plain
+          | "scalar" | "enum" | "repeated" | "map" ->
+              `Ignored
+                (Printf.sprintf "%s, but not of that shape in Discovery" cls)
+          | _ -> `Option
+        in
+        match verdict with
+        | `Plain -> true
+        | `Option -> false
+        | `Ignored why ->
+            ignored := (name ^ "." ^ m, why) :: !ignored;
+            false)
+  in
+  let marked = List.filter (fun (m, p) -> plain m p) props in
+  ( List.length marked,
+    match lifted with
+    | `Assoc kv ->
+        `Assoc
+          (List.map
+             (fun (k, v) ->
+               match (k, v) with
+               | "properties", `Assoc ps ->
+                   ( k,
+                     `Assoc
+                       (List.map
+                          (fun (m, p) ->
+                            match p with
+                            | `Assoc pk when List.mem_assoc m marked ->
+                                ( m,
+                                  `Assoc
+                                    (pk @ [ ("x-zero-default", `Bool true) ]) )
+                            | _ -> (m, p))
+                          ps) )
+               | _ -> (k, v))
+             kv)
+    | j -> j )
+
+let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
     ?(status_operations = []) ?(operation_names = []) (doc : json) : t =
   let doc = fix_docs doc in
   let get k = Option.value ~default:"" (str k doc) in
@@ -689,11 +781,19 @@ let convert ?(pages_overrides = []) ?(annotations = [])
     lifted := (n, body) :: !lifted;
     n
   in
+  let ignored = ref [] and plain = ref 0 and members = ref 0 in
   let schemas =
     List.map
       (fun (n, s) ->
         let r = rename n in
-        (r, lift ~add r s))
+        members := !members + List.length (assoc "properties" s);
+        let lifted = lift ~add r s in
+        match List.assoc_opt n presence with
+        | Some presence ->
+            let k, marked = mark_plain ~presence ~ignored n s lifted in
+            plain := !plain + k;
+            (r, marked)
+        | None -> (r, lifted))
       originals
   in
   let schemas = schemas @ List.rev !lifted in
@@ -1087,6 +1187,9 @@ let convert ?(pages_overrides = []) ?(annotations = [])
     poller;
     status_operation;
     unresolved_results = List.rev !unresolved;
+    members = !members;
+    plain = !plain;
+    presence_ignored = List.rev !ignored;
   }
 
 (* The OpenAPI document of a path table of a group (or, without [group],

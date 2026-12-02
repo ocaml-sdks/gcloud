@@ -3,34 +3,38 @@
 [@@@warning "-30"]
 
 module Secret_payload = struct
-  type t = { data : string option; data_crc32c : int64 option }
+  type t = { data : string; data_crc32c : int64 option }
 
   let jsont =
     Jsont.Object.map ~kind:"Secret_payload" (fun data data_crc32c ->
         { data; data_crc32c })
-    |> Jsont.Object.mem "data" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "data"
+         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "dataCrc32c" (Jsont.option Gcloud_runtime.int64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data_crc32c)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?data ?data_crc32c () = { data; data_crc32c }
+  let make ?(data = "") ?data_crc32c () = { data; data_crc32c }
 end
 
 module Customer_managed_encryption_status = struct
-  type t = { kms_key_version_name : string option }
+  type t = { kms_key_version_name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Customer_managed_encryption_status"
       (fun kms_key_version_name -> { kms_key_version_name })
-    |> Jsont.Object.mem "kmsKeyVersionName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "kmsKeyVersionName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.kms_key_version_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?kms_key_version_name () = { kms_key_version_name }
+  let make ?(kms_key_version_name = "") () = { kms_key_version_name }
 end
 
 module Automatic_status = struct
@@ -53,7 +57,7 @@ end
 module Replica_status = struct
   type t = {
     customer_managed_encryption : Customer_managed_encryption_status.t option;
-    location : string option;
+    location : string;
   }
 
   let jsont =
@@ -64,27 +68,30 @@ module Replica_status = struct
          (Jsont.option Customer_managed_encryption_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.customer_managed_encryption)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "location"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.location)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?customer_managed_encryption ?location () =
+  let make ?customer_managed_encryption ?(location = "") () =
     { customer_managed_encryption; location }
 end
 
 module User_managed_status = struct
-  type t = { replicas : Replica_status.t list option }
+  type t = { replicas : Replica_status.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"User_managed_status" (fun replicas -> { replicas })
     |> Jsont.Object.mem "replicas"
-         (Jsont.option (Jsont.list Replica_status.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Replica_status.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.replicas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?replicas () = { replicas }
+  let make ?(replicas = []) () = { replicas }
 end
 
 module Replication_status = struct
@@ -136,15 +143,15 @@ end
 
 module Secret_version = struct
   type t = {
-    client_specified_payload_checksum : bool option;
+    client_specified_payload_checksum : bool;
     create_time : string option;
     customer_managed_encryption : Customer_managed_encryption_status.t option;
     destroy_time : string option;
-    etag : string option;
-    name : string option;
+    etag : string;
+    name : string;
     replication_status : Replication_status.t option;
     scheduled_destroy_time : string option;
-    state : Secret_version_state.t option;
+    state : Secret_version_state.t;
   }
 
   let jsont =
@@ -172,9 +179,10 @@ module Secret_version = struct
           state;
         })
     |> Jsont.Object.mem "clientSpecifiedPayloadChecksum"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.client_specified_payload_checksum)
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
+         ~enc:(fun (r : t) -> r.client_specified_payload_checksum)
     |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
@@ -185,11 +193,15 @@ module Secret_version = struct
     |> Jsont.Object.mem "destroyTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destroy_time)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "etag"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "replicationStatus"
          (Jsont.option Replication_status.jsont)
@@ -198,14 +210,18 @@ module Secret_version = struct
     |> Jsont.Object.mem "scheduledDestroyTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scheduled_destroy_time)
-    |> Jsont.Object.mem "state" (Jsont.option Secret_version_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "state"
+         (Gcloud_runtime.lenient Secret_version_state.STATE_UNSPECIFIED
+            Secret_version_state.jsont)
+         ~dec_absent:Secret_version_state.STATE_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Secret_version_state.STATE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?client_specified_payload_checksum ?create_time
-      ?customer_managed_encryption ?destroy_time ?etag ?name ?replication_status
-      ?scheduled_destroy_time ?state () =
+  let make ?(client_specified_payload_checksum = false) ?create_time
+      ?customer_managed_encryption ?destroy_time ?(etag = "") ?(name = "")
+      ?replication_status ?scheduled_destroy_time
+      ?(state = Secret_version_state.STATE_UNSPECIFIED) () =
     {
       client_specified_payload_checksum;
       create_time;

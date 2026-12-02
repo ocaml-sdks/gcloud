@@ -90,11 +90,10 @@ let list ?page_size ?page_token ?parent () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r ->
-              match r.Schemas_8.List_tag_keys_response.tag_keys with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_8.List_tag_keys_response.next_page_token)
+            ~items:(fun r -> r.Schemas_8.List_tag_keys_response.tag_keys)
+            ~next:(fun r ->
+              Stdlib.Option.Some
+                r.Schemas_8.List_tag_keys_response.next_page_token)
             Schemas_8.List_tag_keys_response.jsont))
     ()
 

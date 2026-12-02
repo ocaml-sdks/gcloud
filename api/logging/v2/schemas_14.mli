@@ -25,10 +25,9 @@ end
 @canonical Gcloud_logging_v2.Label_descriptor *)
 module Label_descriptor : sig
   type t = {
-    description : string option;
-        (** A human-readable description for the label. *)
-    key : string option;  (** The label key. *)
-    value_type : Label_descriptor_value_type.t option;
+    description : string;  (** A human-readable description for the label. *)
+    key : string;  (** The label key. *)
+    value_type : Label_descriptor_value_type.t;
         (** The type of data that can be assigned to the label. *)
   }
 

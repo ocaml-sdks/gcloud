@@ -48,19 +48,19 @@ end
 @canonical Gcloud_iam_v1.Permission *)
 module Permission : sig
   type t = {
-    api_disabled : bool option;
+    api_disabled : bool;
         (** The service API associated with the permission is not enabled. *)
-    custom_roles_support_level : Permission_custom_roles_support_level.t option;
+    custom_roles_support_level : Permission_custom_roles_support_level.t;
         (** The current custom role support level. *)
-    description : string option;
+    description : string;
         (** A brief description of what this Permission is used for. *)
-    name : string option;  (** The name of this Permission. *)
-    only_in_predefined_roles : bool option;  (** {b Deprecated.} *)
-    primary_permission : string option;
+    name : string;  (** The name of this Permission. *)
+    only_in_predefined_roles : bool;  (** {b Deprecated.} *)
+    primary_permission : string;
         (** The preferred name for this permission. If present, then this permission is an alias of, and equivalent to, the listed primary_permission. *)
-    stage : Permission_stage.t option;
+    stage : Permission_stage.t;
         (** The current launch stage of the permission. *)
-    title : string option;  (** The title of this Permission. *)
+    title : string;  (** The title of this Permission. *)
   }
 
   val jsont : t Jsont.t
@@ -85,11 +85,11 @@ end
 @canonical Gcloud_iam_v1.Query_testable_permissions_request *)
 module Query_testable_permissions_request : sig
   type t = {
-    full_resource_name : string option;
+    full_resource_name : string;
         (** Required. The full resource name to query from the list of testable permissions. The name follows the Google Cloud Platform resource format. For example, a Cloud Platform project with id [my-project] will be named [//cloudresourcemanager.googleapis.com/projects/my-project]. *)
-    page_size : int option;
+    page_size : int;
         (** Optional limit on the number of permissions to include in the response. The default is 100, and the maximum is 1,000. *)
-    page_token : string option;
+    page_token : string;
         (** Optional pagination token returned in an earlier QueryTestablePermissionsRequest. *)
   }
 
@@ -110,9 +110,9 @@ end
 @canonical Gcloud_iam_v1.Query_testable_permissions_response *)
 module Query_testable_permissions_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** To retrieve the next page of results, set [QueryTestableRolesRequest.page_token] to this value. *)
-    permissions : Permission.t list option;
+    permissions : Permission.t list;
         (** The Permissions testable on the requested resource. *)
   }
 

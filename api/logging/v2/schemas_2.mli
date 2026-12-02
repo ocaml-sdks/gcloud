@@ -69,9 +69,9 @@ module Settings : sig
   type t = {
     default_sink_config : Default_sink_config.t option;
         (** Optional. Overrides the built-in configuration for _Default sink. *)
-    disable_default_sink : bool option;
+    disable_default_sink : bool;
         (** Optional. If set to true, the _Default sink in newly created projects and folders will created in a disabled state. This can be used to automatically disable log storage if there is already an aggregated sink configured in the hierarchy. The _Default sink can be re-enabled manually if needed. *)
-    kms_key_name : string option;
+    kms_key_name : string;
         [@ocaml.doc
           "Optional. The resource name for the configured Cloud KMS key.KMS \
            key name format: \
@@ -87,13 +87,12 @@ module Settings : sig
            CMEK for Cloud Logging \
            (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) \
            for more information."]
-    kms_service_account_id : string option;
+    kms_service_account_id : string;
         (** Output only. The service account that will be used by the Log Router to access your Cloud KMS key.Before enabling CMEK, you must first assign the role roles/cloudkms.cryptoKeyEncrypterDecrypter to the service account that will be used to access your Cloud KMS key. Use GetSettings to obtain the service account ID.See Configure CMEK for Cloud Logging (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) for more information. *)
     logging_service_account_id : string option;
         (** Output only. The service account for the given resource container, such as project or folder. Log sinks use this service account as their writer_identity if no custom service account is provided in the request when calling the create sink method. *)
-    name : string option;
-        (** Output only. The resource name of the settings. *)
-    storage_location : string option;
+    name : string;  (** Output only. The resource name of the settings. *)
+    storage_location : string;
         (** Optional. The storage location for the _Default and _Required log buckets of newly created projects and folders, unless the storage location is explicitly provided.Example value: europe-west1.Note: this setting does not affect the location of resources where a location is explicitly provided when created, such as custom log buckets. *)
   }
 

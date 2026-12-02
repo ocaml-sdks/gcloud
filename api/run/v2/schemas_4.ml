@@ -6,10 +6,10 @@ module Status = Schemas_3.Status
 
 module Operation = struct
   type t = {
-    done_ : bool option;
+    done_ : bool;
     error : Status.t option;
     metadata : Jsont.json Gcloud_runtime.String_map.t option;
-    name : string option;
+    name : string;
     response : Jsont.json Gcloud_runtime.String_map.t option;
   }
 
@@ -17,8 +17,10 @@ module Operation = struct
     Jsont.Object.map ~kind:"Operation"
       (fun done_ error metadata name response ->
         { done_; error; metadata; name; response })
-    |> Jsont.Object.mem "done" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "done"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.done_)
     |> Jsont.Object.mem "error" (Jsont.option Status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -27,8 +29,10 @@ module Operation = struct
          (Jsont.option (Jsont.Object.as_string_map Jsont.json))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "response"
          (Jsont.option (Jsont.Object.as_string_map Jsont.json))
@@ -36,6 +40,6 @@ module Operation = struct
          ~enc:(fun (r : t) -> r.response)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?done_ ?error ?metadata ?name ?response () =
+  let make ?(done_ = false) ?error ?metadata ?(name = "") ?response () =
     { done_; error; metadata; name; response }
 end

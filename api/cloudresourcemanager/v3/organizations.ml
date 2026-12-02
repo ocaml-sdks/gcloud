@@ -48,13 +48,10 @@ let search ?page_size ?page_token ?query () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match
-                r.Schemas_18.Search_organizations_response.organizations
-              with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
+              r.Schemas_18.Search_organizations_response.organizations)
             ~next:(fun r ->
-              r.Schemas_18.Search_organizations_response.next_page_token)
+              Stdlib.Option.Some
+                r.Schemas_18.Search_organizations_response.next_page_token)
             Schemas_18.Search_organizations_response.jsont))
     ()
 

@@ -11,7 +11,7 @@ module Expr = Schemas_2.Expr
 @canonical Gcloud_iam_v1.Auditable_service *)
 module Auditable_service : sig
   type t = {
-    name : string option;
+    name : string;
         (** Public name of the service. For example, the service name for IAM is 'iam.googleapis.com'. *)
   }
 
@@ -29,7 +29,7 @@ module Lint_policy_request : sig
   type t = {
     condition : Expr.t option;
         (** google.iam.v1.Binding.condition object to be linted. *)
-    full_resource_name : string option;
+    full_resource_name : string;
         (** The full resource name of the policy this lint request is about. The name follows the Google Cloud format for full resource names. For example, a Google Cloud project with ID [my-project] will be named [//cloudresourcemanager.googleapis.com/projects/my-project]. The resource name is not used to read a policy from IAM. Only the data in the request object is linted. *)
   }
 
@@ -92,16 +92,15 @@ end
 @canonical Gcloud_iam_v1.Lint_result *)
 module Lint_result : sig
   type t = {
-    debug_message : string option;
+    debug_message : string;
         (** Human readable debug message associated with the issue. *)
-    field_name : string option;
+    field_name : string;
         (** The name of the field for which this lint result is about. For nested messages [field_name] consists of names of the embedded fields separated by period character. The top-level qualifier is the input object to lint in the request. For example, the [field_name] value [condition.expression] identifies a lint result for the [expression] field of the provided condition. *)
-    level : Lint_result_level.t option;  (** The validation unit level. *)
-    location_offset : int option;
+    level : Lint_result_level.t;  (** The validation unit level. *)
+    location_offset : int;
         (** 0-based character position of problematic construct within the object identified by [field_name]. Currently, this is populated only for condition expression. *)
-    severity : Lint_result_severity.t option;
-        (** The validation unit severity. *)
-    validation_unit_name : string option;
+    severity : Lint_result_severity.t;  (** The validation unit severity. *)
+    validation_unit_name : string;
         [@ocaml.doc
           "The validation unit name, for instance \
            \"lintValidationUnits/ConditionComplexityCheck\"."]
@@ -127,7 +126,7 @@ end
 @canonical Gcloud_iam_v1.Lint_policy_response *)
 module Lint_policy_response : sig
   type t = {
-    lint_results : Lint_result.t list option;
+    lint_results : Lint_result.t list;
         (** List of lint results sorted by [severity] in descending order. *)
   }
 
@@ -143,7 +142,7 @@ end
 @canonical Gcloud_iam_v1.Query_auditable_services_request *)
 module Query_auditable_services_request : sig
   type t = {
-    full_resource_name : string option;
+    full_resource_name : string;
         (** Required. The full resource name to query from the list of auditable services. The name follows the Google Cloud Platform resource format. For example, a Cloud Platform project with id [my-project] will be named [//cloudresourcemanager.googleapis.com/projects/my-project]. *)
   }
 
@@ -159,7 +158,7 @@ end
 @canonical Gcloud_iam_v1.Query_auditable_services_response *)
 module Query_auditable_services_response : sig
   type t = {
-    services : Auditable_service.t list option;
+    services : Auditable_service.t list;
         (** The auditable services for a resource. *)
   }
 

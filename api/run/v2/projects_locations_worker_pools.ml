@@ -93,11 +93,10 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_5.List_worker_pools_response.worker_pools with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
+              r.Schemas_5.List_worker_pools_response.worker_pools)
             ~next:(fun r ->
-              r.Schemas_5.List_worker_pools_response.next_page_token)
+              Stdlib.Option.Some
+                r.Schemas_5.List_worker_pools_response.next_page_token)
             Schemas_5.List_worker_pools_response.jsont))
     ()
 

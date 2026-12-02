@@ -143,28 +143,28 @@ module Create_capability_config_metadata = struct
 end
 
 module Create_folder_metadata = struct
-  type t = { display_name : string option; parent : string option }
+  type t = { display_name : string; parent : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_folder_metadata" (fun display_name parent ->
         { display_name; parent })
-    |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "displayName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "parent"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.parent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?display_name ?parent () = { display_name; parent }
+  let make ?(display_name = "") ?(parent = "") () = { display_name; parent }
 end
 
 module Create_project_metadata = struct
-  type t = {
-    create_time : string option;
-    gettable : bool option;
-    ready : bool option;
-  }
+  type t = { create_time : string option; gettable : bool; ready : bool }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_project_metadata"
@@ -172,15 +172,20 @@ module Create_project_metadata = struct
     |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "gettable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "gettable"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.gettable)
-    |> Jsont.Object.mem "ready" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "ready"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.ready)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?create_time ?gettable ?ready () = { create_time; gettable; ready }
+  let make ?create_time ?(gettable = false) ?(ready = false) () =
+    { create_time; gettable; ready }
 end
 
 module Create_semantic_tag_binding_metadata = struct
@@ -395,27 +400,34 @@ end
 
 module Move_folder_metadata = struct
   type t = {
-    destination_parent : string option;
-    display_name : string option;
-    source_parent : string option;
+    destination_parent : string;
+    display_name : string;
+    source_parent : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Move_folder_metadata"
       (fun destination_parent display_name source_parent ->
         { destination_parent; display_name; source_parent })
-    |> Jsont.Object.mem "destinationParent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "destinationParent"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.destination_parent)
-    |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "displayName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "sourceParent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "sourceParent"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.source_parent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?destination_parent ?display_name ?source_parent () =
+  let make ?(destination_parent = "") ?(display_name = "") ?(source_parent = "")
+      () =
     { destination_parent; display_name; source_parent }
 end
 

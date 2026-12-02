@@ -25,7 +25,7 @@ end
 @canonical Gcloud_run_v2.Ambient_networking *)
 module Ambient_networking : sig
   type t = {
-    ambient_scope : Ambient_networking_ambient_scope.t option;
+    ambient_scope : Ambient_networking_ambient_scope.t;
         (** The ambient networking scope of the instance. *)
     enabled : bool option;
         (** Optional. Whether ambient networking is enabled. *)
@@ -51,9 +51,9 @@ module Revision_scaling : sig
         (** Optional. Determines a threshold for concurrency utilization before scaling begins. Accepted values are between [0.1] and [0.95] (inclusive) or [0.0] to disable concurrency utilization as threshold for scaling. CPU and concurrency scaling cannot both be disabled. *)
     cpu_utilization : float option;
         (** Optional. Determines a threshold for CPU utilization before scaling begins. Accepted values are between [0.1] and [0.90] (inclusive) or [0.0] to disable CPU utilization as threshold for scaling. CPU and concurrency scaling cannot both be disabled. *)
-    max_instance_count : int option;
+    max_instance_count : int;
         (** Optional. Maximum number of serving instances that this resource should have. When unspecified, the field is set to the server default value of 100. For more information see https://cloud.google.com/run/docs/configuring/max-instances *)
-    min_instance_count : int option;
+    min_instance_count : int;
         (** Optional. Minimum number of serving instances that this resource should have. *)
   }
 

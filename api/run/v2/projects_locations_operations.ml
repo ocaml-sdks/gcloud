@@ -44,12 +44,10 @@ let list ~name ?filter ?page_size ?page_token ?return_partial_success () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r ->
-              match r.Schemas_17.List_operations_response.operations with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
+            ~items:(fun r -> r.Schemas_17.List_operations_response.operations)
             ~next:(fun r ->
-              r.Schemas_17.List_operations_response.next_page_token)
+              Stdlib.Option.Some
+                r.Schemas_17.List_operations_response.next_page_token)
             Schemas_17.List_operations_response.jsont))
     ()
 

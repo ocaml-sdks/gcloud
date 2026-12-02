@@ -5,10 +5,10 @@
 module Tag_hold = struct
   type t = {
     create_time : string option;
-    help_link : string option;
-    holder : string option;
-    name : string option;
-    origin : string option;
+    help_link : string;
+    holder : string;
+    name : string;
+    origin : string;
   }
 
   let jsont =
@@ -18,41 +18,51 @@ module Tag_hold = struct
     |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "helpLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "helpLink"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.help_link)
-    |> Jsont.Object.mem "holder" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "holder"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.holder)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "origin" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "origin"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.origin)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?create_time ?help_link ?holder ?name ?origin () =
+  let make ?create_time ?(help_link = "") ?(holder = "") ?(name = "")
+      ?(origin = "") () =
     { create_time; help_link; holder; name; origin }
 end
 
 module List_tag_holds_response = struct
-  type t = {
-    next_page_token : string option;
-    tag_holds : Tag_hold.t list option;
-  }
+  type t = { next_page_token : string; tag_holds : Tag_hold.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"List_tag_holds_response"
       (fun next_page_token tag_holds -> { next_page_token; tag_holds })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "tagHolds"
-         (Jsont.option (Jsont.list Tag_hold.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Tag_hold.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.tag_holds)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?tag_holds () = { next_page_token; tag_holds }
+  let make ?(next_page_token = "") ?(tag_holds = []) () =
+    { next_page_token; tag_holds }
 end

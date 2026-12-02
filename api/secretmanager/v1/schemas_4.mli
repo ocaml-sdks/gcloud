@@ -12,7 +12,7 @@ module Secret_version = Schemas_2.Secret_version
 @canonical Gcloud_secretmanager_v1.Access_secret_version_response *)
 module Access_secret_version_response : sig
   type t = {
-    name : string option;
+    name : string;
         (** The resource name of the SecretVersion in the format [projects/*/secrets/*/versions/*] or [projects/*/locations/*/secrets/*/versions/*]. *)
     payload : Secret_payload.t option;  (** Secret payload *)
   }
@@ -29,7 +29,7 @@ end
 @canonical Gcloud_secretmanager_v1.Destroy_secret_version_request *)
 module Destroy_secret_version_request : sig
   type t = {
-    etag : string option;
+    etag : string;
         (** Optional. Etag of the SecretVersion. The request succeeds if it matches the etag of the currently stored secret version object. If the etag is omitted, the request succeeds. *)
   }
 
@@ -45,7 +45,7 @@ end
 @canonical Gcloud_secretmanager_v1.Disable_secret_version_request *)
 module Disable_secret_version_request : sig
   type t = {
-    etag : string option;
+    etag : string;
         (** Optional. Etag of the SecretVersion. The request succeeds if it matches the etag of the currently stored secret version object. If the etag is omitted, the request succeeds. *)
   }
 
@@ -61,7 +61,7 @@ end
 @canonical Gcloud_secretmanager_v1.Enable_secret_version_request *)
 module Enable_secret_version_request : sig
   type t = {
-    etag : string option;
+    etag : string;
         (** Optional. Etag of the SecretVersion. The request succeeds if it matches the etag of the currently stored secret version object. If the etag is omitted, the request succeeds. *)
   }
 
@@ -77,11 +77,11 @@ end
 @canonical Gcloud_secretmanager_v1.List_secret_versions_response *)
 module List_secret_versions_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** A token to retrieve the next page of results. Pass this value in ListSecretVersionsRequest.page_token to retrieve the next page. *)
-    total_size : int option;
+    total_size : int;
         (** The total number of SecretVersions but 0 when the ListSecretsRequest.filter field is set. *)
-    versions : Secret_version.t list option;
+    versions : Secret_version.t list;
         (** The list of SecretVersions sorted in reverse by create_time (newest first). *)
   }
 

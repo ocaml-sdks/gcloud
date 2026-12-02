@@ -5,7 +5,7 @@
 @canonical Gcloud_pubsub_v1.Publish_operation *)
 module Publish_operation : sig
   type t = {
-    hedged_attempt_count : int option;
+    hedged_attempt_count : int;
         (** Optional. If the publisher client is using publish hedging, provides the attempt count for the hedge (starting at 1). A value of 0 indicates that the request was not hedged. *)
     publish_start_time : string option;
         (** Optional. Time at which the [publish()] call was initiated in the client library, meaning across all RPC retry attempts, see {{:https://grpc.io/docs/guides/retry/} grpc retries}. Provides a sense of the end-to-end publish duration from the client perspective, across retries. *)

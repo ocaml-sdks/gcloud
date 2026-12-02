@@ -7,13 +7,12 @@ module Log_exclusion : sig
   type t = {
     create_time : string option;
         (** Output only. The creation timestamp of the exclusion.This field may not be present for older exclusions. *)
-    description : string option;
-        (** Optional. A description of this exclusion. *)
-    disabled : bool option;
+    description : string;  (** Optional. A description of this exclusion. *)
+    disabled : bool;
         (** Optional. If set to True, then this exclusion is disabled and it does not exclude any log entries. You can update an exclusion to change the value of this field. *)
-    filter : string option;
+    filter : string;
         (** Required. An advanced logs filter (https://docs.cloud.google.com/logging/docs/view/building-queries#queries-by-expression) that matches the log entries to be excluded. By using the sample function (https://docs.cloud.google.com/logging/docs/view/logging-query-language#sample), you can exclude less than 100% of the matching log entries.For example, the following query matches 99% of low-severity log entries from Google Cloud Storage buckets:resource.type=gcs_bucket severity<ERROR sample(insertId, 0.99) *)
-    name : string option;
+    name : string;
         [@ocaml.doc
           "Optional. A client-assigned identifier, such as \
            \"load-balancer-exclusion\". Identifiers are limited to 100 \

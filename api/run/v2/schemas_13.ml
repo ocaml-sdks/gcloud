@@ -28,27 +28,36 @@ end
 
 module Workload_identity_config = struct
   type t = {
-    identity : string option;
+    identity : string;
     identity_certificate_enabled : bool option;
-    identity_type : Workload_identity_config_identity_type.t option;
+    identity_type : Workload_identity_config_identity_type.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Workload_identity_config"
       (fun identity identity_certificate_enabled identity_type ->
         { identity; identity_certificate_enabled; identity_type })
-    |> Jsont.Object.mem "identity" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "identity"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.identity)
     |> Jsont.Object.mem "identityCertificateEnabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.identity_certificate_enabled)
     |> Jsont.Object.mem "identityType"
-         (Jsont.option Workload_identity_config_identity_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Workload_identity_config_identity_type.IDENTITY_TYPE_UNSPECIFIED
+            Workload_identity_config_identity_type.jsont)
+         ~dec_absent:
+           Workload_identity_config_identity_type.IDENTITY_TYPE_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v = Workload_identity_config_identity_type.IDENTITY_TYPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.identity_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?identity ?identity_certificate_enabled ?identity_type () =
+  let make ?(identity = "") ?identity_certificate_enabled
+      ?(identity_type =
+        Workload_identity_config_identity_type.IDENTITY_TYPE_UNSPECIFIED) () =
     { identity; identity_certificate_enabled; identity_type }
 end

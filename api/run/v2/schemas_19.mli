@@ -5,7 +5,7 @@
 @canonical Gcloud_run_v2.Service_mesh *)
 module Service_mesh : sig
   type t = {
-    mesh : string option;
+    mesh : string;
         (** The Mesh resource name. Format: [projects/{project}/locations/global/meshes/{mesh}], where [{project}] can be project id or number. *)
   }
 

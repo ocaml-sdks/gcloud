@@ -115,5 +115,1504 @@
       "rpc": "google.cloud.run.v2.Revisions/DeleteRevision",
       "match": "path"
     }
+  },
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of run:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.run.v2"
+    ],
+    "schemas": {
+      "GoogleCloudRunV2AmbientNetworking": {
+        "message": "google.cloud.run.v2.AmbientNetworking",
+        "members": {
+          "ambientScope": {"class": "enum", "zero": "AMBIENT_SCOPE_UNSPECIFIED"},
+          "enabled": {"class": "optional"}
+        }
+      },
+      "GoogleCloudRunV2BinaryAuthorization": {
+        "message": "google.cloud.run.v2.BinaryAuthorization",
+        "members": {
+          "breakglassJustification": {"class": "scalar"},
+          "policy": {"class": "oneof", "oneof": "binauthz_method"},
+          "useDefault": {"class": "oneof", "oneof": "binauthz_method"}
+        }
+      },
+      "GoogleCloudRunV2BuildConfig": {
+        "message": "google.cloud.run.v2.BuildConfig",
+        "members": {
+          "baseImage": {"class": "scalar"},
+          "enableAutomaticUpdates": {"class": "scalar"},
+          "environmentVariables": {"class": "map"},
+          "functionTarget": {"class": "scalar"},
+          "imageUri": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "sourceLocation": {"class": "scalar"},
+          "workerPool": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2BuildConfiguration": {
+        "message": null,
+        "unmatched": ["buildpacksBuild", "dockerBuild", "environmentVariables", "imageRepositoryUri", "serviceAccount", "tags", "workerConfiguration"]
+      },
+      "GoogleCloudRunV2BuildConfigurationBuildpacksBuild": {
+        "message": null,
+        "unmatched": ["buildBaseImageUri", "cacheImageUri", "environmentVariables"]
+      },
+      "GoogleCloudRunV2BuildInfo": {
+        "message": "google.cloud.run.v2.BuildInfo",
+        "members": {
+          "functionTarget": {"class": "scalar"},
+          "sourceLocation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2BuildStatus": {
+        "message": null,
+        "unmatched": ["cloudBuildLogUrl", "message", "status"]
+      },
+      "GoogleCloudRunV2BuildpacksBuild": {
+        "message": "google.cloud.run.v2.SubmitBuildRequest.BuildpacksBuild",
+        "members": {
+          "baseImage": {"class": "scalar"},
+          "cacheImageUri": {"class": "scalar"},
+          "enableAutomaticUpdates": {"class": "scalar"},
+          "environmentVariables": {"class": "map"},
+          "functionTarget": {"class": "scalar"},
+          "projectDescriptor": {"class": "scalar"},
+          "runtime": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2CancelExecutionRequest": {
+        "message": "google.cloud.run.v2.CancelExecutionRequest",
+        "members": {
+          "etag": {"class": "scalar"},
+          "validateOnly": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2CloudBuildWorkerConfiguration": {
+        "message": null,
+        "unmatched": ["machineType", "workerPool"]
+      },
+      "GoogleCloudRunV2CloudSqlInstance": {
+        "message": "google.cloud.run.v2.CloudSqlInstance",
+        "members": {
+          "instances": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRunV2CloudStorageSource": {
+        "message": "google.cloud.run.v2.SourceCode.CloudStorageSource",
+        "members": {
+          "bucket": {"class": "scalar"},
+          "generation": {"class": "scalar"},
+          "object": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2Condition": {
+        "message": "google.cloud.run.v2.Condition",
+        "members": {
+          "executionReason": {"class": "oneof", "oneof": "reasons", "zero": "EXECUTION_REASON_UNDEFINED"},
+          "instanceReason": {"class": "oneof", "oneof": "reasons", "zero": "INSTANCE_REASON_UNSPECIFIED"},
+          "lastTransitionTime": {"class": "message", "wkt": "Timestamp"},
+          "message": {"class": "scalar"},
+          "reason": {"class": "oneof", "oneof": "reasons", "zero": "COMMON_REASON_UNDEFINED"},
+          "revisionReason": {"class": "oneof", "oneof": "reasons", "zero": "REVISION_REASON_UNDEFINED"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2Container": {
+        "message": "google.cloud.run.v2.Container",
+        "members": {
+          "args": {"class": "repeated"},
+          "baseImageUri": {"class": "scalar"},
+          "buildInfo": {"class": "message"},
+          "command": {"class": "repeated"},
+          "dependsOn": {"class": "repeated"},
+          "env": {"class": "repeated"},
+          "image": {"class": "scalar"},
+          "livenessProbe": {"class": "message"},
+          "name": {"class": "scalar"},
+          "ports": {"class": "repeated"},
+          "readinessProbe": {"class": "message"},
+          "resources": {"class": "message"},
+          "sandboxLauncher": {"class": "optional"},
+          "sourceCode": {"class": "message"},
+          "startupProbe": {"class": "message"},
+          "volumeMounts": {"class": "repeated"},
+          "workingDir": {"class": "scalar"}
+        },
+        "unmatched": ["buildConfig"]
+      },
+      "GoogleCloudRunV2ContainerOverride": {
+        "message": "google.cloud.run.v2.RunJobRequest.Overrides.ContainerOverride",
+        "members": {
+          "args": {"class": "repeated"},
+          "clearArgs": {"class": "scalar"},
+          "env": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2ContainerPort": {
+        "message": "google.cloud.run.v2.ContainerPort",
+        "members": {
+          "containerPort": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2ContainerStatus": {
+        "message": "google.cloud.run.v2.ContainerStatus",
+        "members": {
+          "imageDigest": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["buildStatus"]
+      },
+      "GoogleCloudRunV2CpuScaling": {
+        "message": null,
+        "unmatched": ["cpuUtilization"]
+      },
+      "GoogleCloudRunV2EmptyDirVolumeSource": {
+        "message": "google.cloud.run.v2.EmptyDirVolumeSource",
+        "members": {
+          "medium": {"class": "enum", "zero": "MEDIUM_UNSPECIFIED"},
+          "sizeLimit": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2EnvVar": {
+        "message": "google.cloud.run.v2.EnvVar",
+        "members": {
+          "name": {"class": "scalar"},
+          "value": {"class": "oneof", "oneof": "values"},
+          "valueSource": {"class": "oneof", "oneof": "values"}
+        }
+      },
+      "GoogleCloudRunV2EnvVarSource": {
+        "message": "google.cloud.run.v2.EnvVarSource",
+        "members": {
+          "secretKeyRef": {"class": "message"}
+        }
+      },
+      "GoogleCloudRunV2Execution": {
+        "message": "google.cloud.run.v2.Execution",
+        "members": {
+          "annotations": {"class": "map"},
+          "cancelledCount": {"class": "scalar"},
+          "client": {"class": "scalar"},
+          "clientVersion": {"class": "scalar"},
+          "completionTime": {"class": "message", "wkt": "Timestamp"},
+          "conditions": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "creator": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "failedCount": {"class": "scalar"},
+          "generation": {"class": "scalar"},
+          "job": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "logUri": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "observedGeneration": {"class": "scalar"},
+          "parallelism": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "retriedCount": {"class": "scalar"},
+          "runningCount": {"class": "scalar"},
+          "satisfiesPzs": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "succeededCount": {"class": "scalar"},
+          "taskCount": {"class": "scalar"},
+          "template": {"class": "message"},
+          "uid": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudRunV2ExecutionReference": {
+        "message": "google.cloud.run.v2.ExecutionReference",
+        "members": {
+          "completionStatus": {"class": "enum", "zero": "COMPLETION_STATUS_UNSPECIFIED"},
+          "completionTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2ExecutionTemplate": {
+        "message": "google.cloud.run.v2.ExecutionTemplate",
+        "members": {
+          "annotations": {"class": "map"},
+          "client": {"class": "scalar"},
+          "clientVersion": {"class": "scalar"},
+          "delayExecution": {"class": "optional"},
+          "labels": {"class": "map"},
+          "parallelism": {"class": "scalar"},
+          "taskCount": {"class": "scalar"},
+          "template": {"class": "message"}
+        }
+      },
+      "GoogleCloudRunV2ExportImageRequest": {
+        "message": null,
+        "unmatched": ["destinationRepo"]
+      },
+      "GoogleCloudRunV2ExportImageResponse": {
+        "message": null,
+        "unmatched": ["operationId"]
+      },
+      "GoogleCloudRunV2ExportStatusResponse": {
+        "message": null,
+        "unmatched": ["imageExportStatuses", "operationId", "operationState"]
+      },
+      "GoogleCloudRunV2GCSVolumeSource": {
+        "message": "google.cloud.run.v2.GCSVolumeSource",
+        "members": {
+          "bucket": {"class": "scalar"},
+          "mountOptions": {"class": "repeated"},
+          "readOnly": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2GRPCAction": {
+        "message": "google.cloud.run.v2.GRPCAction",
+        "members": {
+          "port": {"class": "scalar"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2HTTPGetAction": {
+        "message": "google.cloud.run.v2.HTTPGetAction",
+        "members": {
+          "httpHeaders": {"class": "repeated"},
+          "path": {"class": "scalar"},
+          "port": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2HTTPHeader": {
+        "message": "google.cloud.run.v2.HTTPHeader",
+        "members": {
+          "name": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2ImageExportStatus": {
+        "message": null,
+        "unmatched": ["exportJobState", "exportedImageDigest", "status", "tag"]
+      },
+      "GoogleCloudRunV2InlinedSource": {
+        "message": "google.cloud.run.v2.SourceCode.InlinedSource",
+        "members": {
+          "sources": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRunV2Instance": {
+        "message": "google.cloud.run.v2.Instance",
+        "members": {
+          "annotations": {"class": "map"},
+          "binaryAuthorization": {"class": "message"},
+          "client": {"class": "scalar"},
+          "clientVersion": {"class": "scalar"},
+          "conditions": {"class": "repeated"},
+          "containerStatuses": {"class": "repeated"},
+          "containers": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "creator": {"class": "scalar"},
+          "defaultUriDisabled": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "encryptionKey": {"class": "scalar"},
+          "encryptionKeyRevocationAction": {"class": "enum", "zero": "ENCRYPTION_KEY_REVOCATION_ACTION_UNSPECIFIED"},
+          "encryptionKeyShutdownDuration": {"class": "message", "wkt": "Duration"},
+          "etag": {"class": "scalar"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "generation": {"class": "scalar"},
+          "gpuZonalRedundancyDisabled": {"class": "optional"},
+          "iapEnabled": {"class": "scalar"},
+          "ingress": {"class": "enum", "zero": "INGRESS_TRAFFIC_UNSPECIFIED"},
+          "invokerIamDisabled": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "lastModifier": {"class": "scalar"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "logUri": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "nodeSelector": {"class": "message"},
+          "observedGeneration": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "restartPolicy": {"class": "enum", "zero": "RESTART_POLICY_UNSPECIFIED"},
+          "sandboxes": {"class": "message"},
+          "satisfiesPzs": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "sshEnabled": {"class": "optional"},
+          "terminalCondition": {"class": "message"},
+          "uid": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "urls": {"class": "repeated"},
+          "volumes": {"class": "repeated"},
+          "vpcAccess": {"class": "message"}
+        }
+      },
+      "GoogleCloudRunV2InstanceSplit": {
+        "message": "google.cloud.run.v2.InstanceSplit",
+        "members": {
+          "percent": {"class": "scalar"},
+          "revision": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "INSTANCE_SPLIT_ALLOCATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudRunV2InstanceSplitStatus": {
+        "message": "google.cloud.run.v2.InstanceSplitStatus",
+        "members": {
+          "percent": {"class": "scalar"},
+          "revision": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "INSTANCE_SPLIT_ALLOCATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudRunV2Job": {
+        "message": "google.cloud.run.v2.Job",
+        "members": {
+          "annotations": {"class": "map"},
+          "binaryAuthorization": {"class": "message"},
+          "client": {"class": "scalar"},
+          "clientVersion": {"class": "scalar"},
+          "conditions": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "creator": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "executionCount": {"class": "scalar"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "functionalType": {"class": "enum", "zero": "FUNCTIONAL_TYPE_UNSPECIFIED"},
+          "generation": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "lastModifier": {"class": "scalar"},
+          "latestCreatedExecution": {"class": "message"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "observedGeneration": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "runExecutionToken": {"class": "oneof", "oneof": "create_execution"},
+          "satisfiesPzs": {"class": "scalar"},
+          "startExecutionToken": {"class": "oneof", "oneof": "create_execution"},
+          "template": {"class": "message"},
+          "terminalCondition": {"class": "message"},
+          "uid": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudRunV2ListExecutionsResponse": {
+        "message": "google.cloud.run.v2.ListExecutionsResponse",
+        "members": {
+          "executions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2ListInstancesResponse": {
+        "message": "google.cloud.run.v2.ListInstancesResponse",
+        "members": {
+          "instances": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2ListJobsResponse": {
+        "message": "google.cloud.run.v2.ListJobsResponse",
+        "members": {
+          "jobs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2ListRevisionsResponse": {
+        "message": "google.cloud.run.v2.ListRevisionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "revisions": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRunV2ListServicesResponse": {
+        "message": "google.cloud.run.v2.ListServicesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "services": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRunV2ListTasksResponse": {
+        "message": "google.cloud.run.v2.ListTasksResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "tasks": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRunV2ListWorkerPoolsResponse": {
+        "message": "google.cloud.run.v2.ListWorkerPoolsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "workerPools": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRunV2Metadata": {
+        "message": null,
+        "unmatched": ["metadata"]
+      },
+      "GoogleCloudRunV2MultiRegionSettings": {
+        "message": "google.cloud.run.v2.Service.MultiRegionSettings",
+        "members": {
+          "multiRegionId": {"class": "scalar"},
+          "regions": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRunV2NFSVolumeSource": {
+        "message": "google.cloud.run.v2.NFSVolumeSource",
+        "members": {
+          "path": {"class": "scalar"},
+          "readOnly": {"class": "scalar"},
+          "server": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2NetworkInterface": {
+        "message": "google.cloud.run.v2.VpcAccess.NetworkInterface",
+        "members": {
+          "network": {"class": "scalar"},
+          "subnetwork": {"class": "scalar"},
+          "tags": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRunV2NodeSelector": {
+        "message": "google.cloud.run.v2.NodeSelector",
+        "members": {
+          "accelerator": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2Overrides": {
+        "message": "google.cloud.run.v2.RunJobRequest.Overrides",
+        "members": {
+          "containerOverrides": {"class": "repeated"},
+          "delayExecution": {"class": "optional"},
+          "taskCount": {"class": "scalar"},
+          "timeout": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "GoogleCloudRunV2Probe": {
+        "message": "google.cloud.run.v2.Probe",
+        "members": {
+          "failureThreshold": {"class": "scalar"},
+          "grpc": {"class": "oneof", "oneof": "probe_type"},
+          "httpGet": {"class": "oneof", "oneof": "probe_type"},
+          "initialDelaySeconds": {"class": "scalar"},
+          "periodSeconds": {"class": "scalar"},
+          "tcpSocket": {"class": "oneof", "oneof": "probe_type"},
+          "timeoutSeconds": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2ResourceRequirements": {
+        "message": "google.cloud.run.v2.ResourceRequirements",
+        "members": {
+          "cpuIdle": {"class": "scalar"},
+          "limits": {"class": "map"},
+          "startupCpuBoost": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2Revision": {
+        "message": "google.cloud.run.v2.Revision",
+        "members": {
+          "ambientNetworking": {"class": "message"},
+          "annotations": {"class": "map"},
+          "client": {"class": "scalar"},
+          "clientVersion": {"class": "scalar"},
+          "conditions": {"class": "repeated"},
+          "containers": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "creator": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "encryptionKey": {"class": "scalar"},
+          "encryptionKeyRevocationAction": {"class": "enum", "zero": "ENCRYPTION_KEY_REVOCATION_ACTION_UNSPECIFIED"},
+          "encryptionKeyShutdownDuration": {"class": "message", "wkt": "Duration"},
+          "etag": {"class": "scalar"},
+          "executionEnvironment": {"class": "enum", "zero": "EXECUTION_ENVIRONMENT_UNSPECIFIED"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "generation": {"class": "scalar"},
+          "gpuZonalRedundancyDisabled": {"class": "optional"},
+          "labels": {"class": "map"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "logUri": {"class": "scalar"},
+          "maxInstanceRequestConcurrency": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "nodeSelector": {"class": "message"},
+          "observedGeneration": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "sandboxes": {"class": "message"},
+          "satisfiesPzs": {"class": "scalar"},
+          "scaling": {"class": "message"},
+          "scalingStatus": {"class": "message"},
+          "service": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "serviceMesh": {"class": "message"},
+          "sessionAffinity": {"class": "scalar"},
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "uid": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "volumes": {"class": "repeated"},
+          "vpcAccess": {"class": "message"},
+          "workloadIdentityConfig": {"class": "message"}
+        },
+        "unmatched": ["containerStatuses"]
+      },
+      "GoogleCloudRunV2RevisionScaling": {
+        "message": "google.cloud.run.v2.RevisionScaling",
+        "members": {
+          "concurrencyUtilization": {"class": "optional"},
+          "cpuUtilization": {"class": "optional"},
+          "maxInstanceCount": {"class": "scalar"},
+          "minInstanceCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2RevisionScalingStatus": {
+        "message": "google.cloud.run.v2.RevisionScalingStatus",
+        "members": {
+          "desiredMinInstanceCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2RevisionTemplate": {
+        "message": "google.cloud.run.v2.RevisionTemplate",
+        "members": {
+          "ambientNetworking": {"class": "message"},
+          "annotations": {"class": "map"},
+          "client": {"class": "scalar"},
+          "clientVersion": {"class": "scalar"},
+          "containers": {"class": "repeated"},
+          "encryptionKey": {"class": "scalar"},
+          "encryptionKeyRevocationAction": {"class": "enum", "zero": "ENCRYPTION_KEY_REVOCATION_ACTION_UNSPECIFIED"},
+          "encryptionKeyShutdownDuration": {"class": "message", "wkt": "Duration"},
+          "executionEnvironment": {"class": "enum", "zero": "EXECUTION_ENVIRONMENT_UNSPECIFIED"},
+          "gpuZonalRedundancyDisabled": {"class": "optional"},
+          "healthCheckDisabled": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "maxInstanceRequestConcurrency": {"class": "scalar"},
+          "nodeSelector": {"class": "message"},
+          "revision": {"class": "scalar"},
+          "sandboxes": {"class": "message"},
+          "scaling": {"class": "message"},
+          "serviceAccount": {"class": "scalar"},
+          "serviceMesh": {"class": "message"},
+          "sessionAffinity": {"class": "scalar"},
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "volumes": {"class": "repeated"},
+          "vpcAccess": {"class": "message"},
+          "workloadIdentityConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudRunV2RunJobRequest": {
+        "message": "google.cloud.run.v2.RunJobRequest",
+        "members": {
+          "etag": {"class": "scalar"},
+          "overrides": {"class": "message"},
+          "validateOnly": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2SandboxConfiguration": {
+        "message": "google.cloud.run.v2.SandboxConfiguration",
+        "members": {
+          "templates": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRunV2SandboxTemplate": {
+        "message": "google.cloud.run.v2.SandboxTemplate",
+        "members": {
+          "args": {"class": "repeated"},
+          "command": {"class": "repeated"},
+          "env": {"class": "repeated"},
+          "image": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "volumeMounts": {"class": "repeated"},
+          "workingDir": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2SecretKeySelector": {
+        "message": "google.cloud.run.v2.SecretKeySelector",
+        "members": {
+          "secret": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2SecretVolumeSource": {
+        "message": "google.cloud.run.v2.SecretVolumeSource",
+        "members": {
+          "defaultMode": {"class": "scalar"},
+          "items": {"class": "repeated"},
+          "secret": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2Service": {
+        "message": "google.cloud.run.v2.Service",
+        "members": {
+          "annotations": {"class": "map"},
+          "binaryAuthorization": {"class": "message"},
+          "buildConfig": {"class": "message"},
+          "client": {"class": "scalar"},
+          "clientVersion": {"class": "scalar"},
+          "conditions": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "creator": {"class": "scalar"},
+          "customAudiences": {"class": "repeated"},
+          "defaultUriDisabled": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "functionalType": {"class": "enum", "zero": "FUNCTIONAL_TYPE_UNSPECIFIED"},
+          "generation": {"class": "scalar"},
+          "iapEnabled": {"class": "scalar"},
+          "ingress": {"class": "enum", "zero": "INGRESS_TRAFFIC_UNSPECIFIED"},
+          "invokerIamDisabled": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "lastModifier": {"class": "scalar"},
+          "latestCreatedRevision": {"class": "scalar"},
+          "latestReadyRevision": {"class": "scalar"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "multiRegionSettings": {"class": "message"},
+          "name": {"class": "scalar"},
+          "observedGeneration": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "satisfiesPzs": {"class": "scalar"},
+          "scaling": {"class": "message"},
+          "sshEnabled": {"class": "optional"},
+          "template": {"class": "message"},
+          "terminalCondition": {"class": "message"},
+          "threatDetectionEnabled": {"class": "scalar"},
+          "traffic": {"class": "repeated"},
+          "trafficStatuses": {"class": "repeated"},
+          "uid": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "uri": {"class": "scalar"},
+          "urls": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRunV2ServiceMesh": {
+        "message": "google.cloud.run.v2.ServiceMesh",
+        "members": {
+          "mesh": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2ServiceScaling": {
+        "message": "google.cloud.run.v2.ServiceScaling",
+        "members": {
+          "manualInstanceCount": {"class": "optional"},
+          "maxInstanceCount": {"class": "scalar"},
+          "minInstanceCount": {"class": "scalar"},
+          "scalingMode": {"class": "enum", "zero": "SCALING_MODE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudRunV2SourceCode": {
+        "message": "google.cloud.run.v2.SourceCode",
+        "members": {
+          "cloudStorageSource": {"class": "oneof", "oneof": "source_type"},
+          "inlinedSource": {"class": "oneof", "oneof": "source_type"}
+        }
+      },
+      "GoogleCloudRunV2SourceFile": {
+        "message": "google.cloud.run.v2.SourceCode.SourceFile",
+        "members": {
+          "content": {"class": "scalar"},
+          "filename": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2StartInstanceRequest": {
+        "message": "google.cloud.run.v2.StartInstanceRequest",
+        "members": {
+          "etag": {"class": "scalar"},
+          "validateOnly": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2StopInstanceRequest": {
+        "message": "google.cloud.run.v2.StopInstanceRequest",
+        "members": {
+          "etag": {"class": "scalar"},
+          "validateOnly": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2StorageSource": {
+        "message": "google.cloud.run.v2.StorageSource",
+        "members": {
+          "bucket": {"class": "scalar"},
+          "generation": {"class": "scalar"},
+          "object": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2SubmitBuildRequest": {
+        "message": "google.cloud.run.v2.SubmitBuildRequest",
+        "members": {
+          "buildpackBuild": {"class": "oneof", "oneof": "build_type"},
+          "client": {"class": "scalar"},
+          "dockerBuild": {"class": "oneof", "oneof": "build_type"},
+          "imageUri": {"class": "scalar"},
+          "machineType": {"class": "scalar"},
+          "releaseTrack": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "serviceAccount": {"class": "scalar"},
+          "storageSource": {"class": "oneof", "oneof": "source"},
+          "tags": {"class": "repeated"},
+          "workerPool": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2SubmitBuildResponse": {
+        "message": "google.cloud.run.v2.SubmitBuildResponse",
+        "members": {
+          "baseImageUri": {"class": "scalar"},
+          "baseImageWarning": {"class": "scalar"},
+          "buildOperation": {"class": "message"}
+        }
+      },
+      "GoogleCloudRunV2TCPSocketAction": {
+        "message": "google.cloud.run.v2.TCPSocketAction",
+        "members": {
+          "port": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2Task": {
+        "message": "google.cloud.run.v2.Task",
+        "members": {
+          "annotations": {"class": "map"},
+          "completionTime": {"class": "message", "wkt": "Timestamp"},
+          "conditions": {"class": "repeated"},
+          "containers": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "encryptionKey": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "execution": {"class": "scalar"},
+          "executionEnvironment": {"class": "enum", "zero": "EXECUTION_ENVIRONMENT_UNSPECIFIED"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "generation": {"class": "scalar"},
+          "gpuZonalRedundancyDisabled": {"class": "optional"},
+          "index": {"class": "scalar"},
+          "job": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "lastAttemptResult": {"class": "message"},
+          "logUri": {"class": "scalar"},
+          "maxRetries": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "nodeSelector": {"class": "message"},
+          "observedGeneration": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "retried": {"class": "scalar"},
+          "sandboxes": {"class": "message"},
+          "satisfiesPzs": {"class": "scalar"},
+          "scheduledTime": {"class": "message", "wkt": "Timestamp"},
+          "serviceAccount": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "uid": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "volumes": {"class": "repeated"},
+          "vpcAccess": {"class": "message"},
+          "workloadIdentityConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudRunV2TaskAttemptResult": {
+        "message": "google.cloud.run.v2.TaskAttemptResult",
+        "members": {
+          "exitCode": {"class": "scalar"},
+          "status": {"class": "message"},
+          "termSignal": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2TaskTemplate": {
+        "message": "google.cloud.run.v2.TaskTemplate",
+        "members": {
+          "containers": {"class": "repeated"},
+          "encryptionKey": {"class": "scalar"},
+          "executionEnvironment": {"class": "enum", "zero": "EXECUTION_ENVIRONMENT_UNSPECIFIED"},
+          "gpuZonalRedundancyDisabled": {"class": "optional"},
+          "maxRetries": {"class": "oneof", "oneof": "retries"},
+          "nodeSelector": {"class": "message"},
+          "sandboxes": {"class": "message"},
+          "serviceAccount": {"class": "scalar"},
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "volumes": {"class": "repeated"},
+          "vpcAccess": {"class": "message"},
+          "workloadIdentityConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudRunV2TrafficTarget": {
+        "message": "google.cloud.run.v2.TrafficTarget",
+        "members": {
+          "percent": {"class": "scalar"},
+          "revision": {"class": "scalar"},
+          "tag": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TRAFFIC_TARGET_ALLOCATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudRunV2TrafficTargetStatus": {
+        "message": "google.cloud.run.v2.TrafficTargetStatus",
+        "members": {
+          "percent": {"class": "scalar"},
+          "revision": {"class": "scalar"},
+          "tag": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TRAFFIC_TARGET_ALLOCATION_TYPE_UNSPECIFIED"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2UploadSourceRequest": {
+        "message": "google.cloud.run.v2.UploadSourceRequest",
+        "members": {
+          "service": {"class": "oneof", "oneof": "target"}
+        }
+      },
+      "GoogleCloudRunV2UploadSourceResponse": {
+        "message": "google.cloud.run.v2.UploadSourceResponse",
+        "members": {
+          "cloudStorageSource": {"class": "message"}
+        }
+      },
+      "GoogleCloudRunV2VersionToPath": {
+        "message": "google.cloud.run.v2.VersionToPath",
+        "members": {
+          "mode": {"class": "scalar"},
+          "path": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2Volume": {
+        "message": "google.cloud.run.v2.Volume",
+        "members": {
+          "cloudSqlInstance": {"class": "oneof", "oneof": "volume_type"},
+          "emptyDir": {"class": "oneof", "oneof": "volume_type"},
+          "gcs": {"class": "oneof", "oneof": "volume_type"},
+          "name": {"class": "scalar"},
+          "nfs": {"class": "oneof", "oneof": "volume_type"},
+          "secret": {"class": "oneof", "oneof": "volume_type"}
+        }
+      },
+      "GoogleCloudRunV2VolumeMount": {
+        "message": "google.cloud.run.v2.VolumeMount",
+        "members": {
+          "mountPath": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "subPath": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRunV2VpcAccess": {
+        "message": "google.cloud.run.v2.VpcAccess",
+        "members": {
+          "connector": {"class": "scalar"},
+          "egress": {"class": "enum", "zero": "VPC_EGRESS_UNSPECIFIED"},
+          "networkInterfaces": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRunV2WorkerConfiguration": {
+        "message": null,
+        "unmatched": ["cloudBuildWorkerConfiguration"]
+      },
+      "GoogleCloudRunV2WorkerPool": {
+        "message": "google.cloud.run.v2.WorkerPool",
+        "members": {
+          "annotations": {"class": "map"},
+          "binaryAuthorization": {"class": "message"},
+          "client": {"class": "scalar"},
+          "clientVersion": {"class": "scalar"},
+          "conditions": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "creator": {"class": "scalar"},
+          "customAudiences": {"class": "repeated"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "generation": {"class": "scalar"},
+          "instanceSplitStatuses": {"class": "repeated"},
+          "instanceSplits": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "lastModifier": {"class": "scalar"},
+          "latestCreatedRevision": {"class": "scalar"},
+          "latestReadyRevision": {"class": "scalar"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "observedGeneration": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "satisfiesPzs": {"class": "scalar"},
+          "scaling": {"class": "message"},
+          "template": {"class": "message"},
+          "terminalCondition": {"class": "message"},
+          "threatDetectionEnabled": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudRunV2WorkerPoolRevisionTemplate": {
+        "message": "google.cloud.run.v2.WorkerPoolRevisionTemplate",
+        "members": {
+          "annotations": {"class": "map"},
+          "client": {"class": "scalar"},
+          "clientVersion": {"class": "scalar"},
+          "containers": {"class": "repeated"},
+          "encryptionKey": {"class": "scalar"},
+          "encryptionKeyRevocationAction": {"class": "enum", "zero": "ENCRYPTION_KEY_REVOCATION_ACTION_UNSPECIFIED"},
+          "encryptionKeyShutdownDuration": {"class": "message", "wkt": "Duration"},
+          "gpuZonalRedundancyDisabled": {"class": "optional"},
+          "labels": {"class": "map"},
+          "nodeSelector": {"class": "message"},
+          "revision": {"class": "scalar"},
+          "sandboxes": {"class": "message"},
+          "serviceAccount": {"class": "scalar"},
+          "serviceMesh": {"class": "message"},
+          "volumes": {"class": "repeated"},
+          "vpcAccess": {"class": "message"}
+        }
+      },
+      "GoogleCloudRunV2WorkerPoolScaling": {
+        "message": "google.cloud.run.v2.WorkerPoolScaling",
+        "members": {
+          "manualInstanceCount": {"class": "optional"}
+        },
+        "unmatched": ["cpuScaling", "maxInstanceCount", "minInstanceCount", "scalingMode"]
+      },
+      "GoogleCloudRunV2WorkloadIdentityConfig": {
+        "message": "google.cloud.run.v2.WorkloadIdentityConfig",
+        "members": {
+          "identity": {"class": "scalar"},
+          "identityCertificateEnabled": {"class": "optional"},
+          "identityType": {"class": "enum", "zero": "IDENTITY_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1ApprovalConfig": {
+        "message": "google.devtools.cloudbuild.v1.ApprovalConfig",
+        "members": {
+          "approvalRequired": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1ApprovalResult": {
+        "message": "google.devtools.cloudbuild.v1.ApprovalResult",
+        "members": {
+          "approvalTime": {"class": "message", "wkt": "Timestamp"},
+          "approverAccount": {"class": "scalar"},
+          "comment": {"class": "scalar"},
+          "decision": {"class": "enum", "zero": "DECISION_UNSPECIFIED"},
+          "url": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1ArtifactObjects": {
+        "message": "google.devtools.cloudbuild.v1.Artifacts.ArtifactObjects",
+        "members": {
+          "location": {"class": "scalar"},
+          "paths": {"class": "repeated"},
+          "timing": {"class": "message"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1Artifacts": {
+        "message": "google.devtools.cloudbuild.v1.Artifacts",
+        "members": {
+          "goModules": {"class": "repeated"},
+          "images": {"class": "repeated"},
+          "mavenArtifacts": {"class": "repeated"},
+          "npmPackages": {"class": "repeated"},
+          "objects": {"class": "message"},
+          "pythonPackages": {"class": "repeated"}
+        },
+        "unmatched": ["genericArtifacts", "oci"]
+      },
+      "GoogleDevtoolsCloudbuildV1Build": {
+        "message": "google.devtools.cloudbuild.v1.Build",
+        "members": {
+          "approval": {"class": "message"},
+          "artifacts": {"class": "message"},
+          "availableSecrets": {"class": "message"},
+          "buildTriggerId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "dependencies": {"class": "repeated"},
+          "failureInfo": {"class": "message"},
+          "finishTime": {"class": "message", "wkt": "Timestamp"},
+          "gitConfig": {"class": "message"},
+          "id": {"class": "scalar"},
+          "images": {"class": "repeated"},
+          "logUrl": {"class": "scalar"},
+          "logsBucket": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "options": {"class": "message"},
+          "projectId": {"class": "scalar"},
+          "queueTtl": {"class": "message", "wkt": "Duration"},
+          "results": {"class": "message"},
+          "secrets": {"class": "repeated"},
+          "serviceAccount": {"class": "scalar"},
+          "source": {"class": "message"},
+          "sourceProvenance": {"class": "message"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "status": {"class": "enum", "zero": "STATUS_UNKNOWN"},
+          "statusDetail": {"class": "scalar"},
+          "steps": {"class": "repeated"},
+          "substitutions": {"class": "map"},
+          "tags": {"class": "repeated"},
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "timing": {"class": "map"},
+          "warnings": {"class": "repeated"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1BuildApproval": {
+        "message": "google.devtools.cloudbuild.v1.BuildApproval",
+        "members": {
+          "config": {"class": "message"},
+          "result": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1BuildOperationMetadata": {
+        "message": "google.devtools.cloudbuild.v1.BuildOperationMetadata",
+        "members": {
+          "build": {"class": "message"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1BuildOptions": {
+        "message": "google.devtools.cloudbuild.v1.BuildOptions",
+        "members": {
+          "automapSubstitutions": {"class": "scalar"},
+          "defaultLogsBucketBehavior": {"class": "enum", "zero": "DEFAULT_LOGS_BUCKET_BEHAVIOR_UNSPECIFIED"},
+          "diskSizeGb": {"class": "scalar"},
+          "dynamicSubstitutions": {"class": "scalar"},
+          "enableStructuredLogging": {"class": "scalar"},
+          "env": {"class": "repeated"},
+          "logStreamingOption": {"class": "enum", "zero": "STREAM_DEFAULT"},
+          "logging": {"class": "enum", "zero": "LOGGING_UNSPECIFIED"},
+          "machineType": {"class": "enum", "zero": "UNSPECIFIED"},
+          "pool": {"class": "message"},
+          "requestedVerifyOption": {"class": "enum", "zero": "NOT_VERIFIED"},
+          "resolvedWorkerRelease": {"class": "scalar"},
+          "secretEnv": {"class": "repeated"},
+          "sourceProvenanceHash": {"class": "repeated"},
+          "substitutionOption": {"class": "enum", "zero": "MUST_MATCH"},
+          "volumes": {"class": "repeated"},
+          "workerPool": {"class": "scalar"},
+          "workerRelease": {"class": "scalar"}
+        },
+        "unmatched": ["pubsubTopic", "rankedMachineSeries"]
+      },
+      "GoogleDevtoolsCloudbuildV1BuildResourceUsage": {
+        "message": null,
+        "unmatched": ["averageCpuUtilization", "averageMemoryUtilization", "peakCpuUtilization", "peakMemoryUtilization", "totalCpuDuration"]
+      },
+      "GoogleDevtoolsCloudbuildV1BuildStep": {
+        "message": "google.devtools.cloudbuild.v1.BuildStep",
+        "members": {
+          "allowExitCodes": {"class": "repeated"},
+          "allowFailure": {"class": "scalar"},
+          "args": {"class": "repeated"},
+          "automapSubstitutions": {"class": "optional"},
+          "dir": {"class": "scalar"},
+          "entrypoint": {"class": "scalar"},
+          "env": {"class": "repeated"},
+          "exitCode": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "pullTiming": {"class": "message"},
+          "script": {"class": "scalar"},
+          "secretEnv": {"class": "repeated"},
+          "status": {"class": "enum", "zero": "STATUS_UNKNOWN"},
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "timing": {"class": "message"},
+          "volumes": {"class": "repeated"},
+          "waitFor": {"class": "repeated"}
+        },
+        "unmatched": ["results"]
+      },
+      "GoogleDevtoolsCloudbuildV1BuildStepResults": {
+        "message": null,
+        "unmatched": ["results"]
+      },
+      "GoogleDevtoolsCloudbuildV1BuiltImage": {
+        "message": "google.devtools.cloudbuild.v1.BuiltImage",
+        "members": {
+          "artifactRegistryPackage": {"class": "scalar"},
+          "digest": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "pushTiming": {"class": "message"}
+        },
+        "unmatched": ["ociMediaType"]
+      },
+      "GoogleDevtoolsCloudbuildV1ConnectedRepository": {
+        "message": "google.devtools.cloudbuild.v1.ConnectedRepository",
+        "members": {
+          "dir": {"class": "scalar"},
+          "repository": {"class": "scalar"},
+          "revision": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1Dependency": {
+        "message": "google.devtools.cloudbuild.v1.Dependency",
+        "members": {
+          "empty": {"class": "oneof", "oneof": "dep"},
+          "gitSource": {"class": "oneof", "oneof": "dep"}
+        },
+        "unmatched": ["genericArtifact"]
+      },
+      "GoogleDevtoolsCloudbuildV1DeveloperConnectConfig": {
+        "message": null,
+        "unmatched": ["dir", "gitRepositoryLink", "revision"]
+      },
+      "GoogleDevtoolsCloudbuildV1FailureInfo": {
+        "message": "google.devtools.cloudbuild.v1.Build.FailureInfo",
+        "members": {
+          "detail": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "FAILURE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1FileHashes": {
+        "message": "google.devtools.cloudbuild.v1.FileHashes",
+        "members": {
+          "fileHash": {"class": "repeated"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1GenericArtifact": {
+        "message": null,
+        "unmatched": ["folder", "registryPath"]
+      },
+      "GoogleDevtoolsCloudbuildV1GenericArtifactDependency": {
+        "message": null,
+        "unmatched": ["destPath", "resource"]
+      },
+      "GoogleDevtoolsCloudbuildV1GitConfig": {
+        "message": "google.devtools.cloudbuild.v1.GitConfig",
+        "members": {
+          "http": {"class": "message"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1GitSource": {
+        "message": "google.devtools.cloudbuild.v1.GitSource",
+        "members": {
+          "dir": {"class": "scalar"},
+          "revision": {"class": "scalar"},
+          "url": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1GitSourceDependency": {
+        "message": "google.devtools.cloudbuild.v1.Dependency.GitSourceDependency",
+        "members": {
+          "depth": {"class": "scalar"},
+          "destPath": {"class": "scalar"},
+          "fetchTags": {"class": "scalar"},
+          "recurseSubmodules": {"class": "scalar"},
+          "repository": {"class": "message"},
+          "revision": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1GitSourceRepository": {
+        "message": "google.devtools.cloudbuild.v1.Dependency.GitSourceRepository",
+        "members": {
+          "developerConnect": {"class": "oneof", "oneof": "repotype"},
+          "url": {"class": "oneof", "oneof": "repotype"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1GoModule": {
+        "message": "google.devtools.cloudbuild.v1.Artifacts.GoModule",
+        "members": {
+          "modulePath": {"class": "scalar"},
+          "moduleVersion": {"class": "scalar"},
+          "repositoryLocation": {"class": "scalar"},
+          "repositoryName": {"class": "scalar"},
+          "repositoryProjectId": {"class": "scalar"},
+          "sourcePath": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1Hash": {
+        "message": "google.devtools.cloudbuild.v1.Hash",
+        "members": {
+          "type": {"class": "enum", "zero": "NONE"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1HttpConfig": {
+        "message": "google.devtools.cloudbuild.v1.GitConfig.HttpConfig",
+        "members": {
+          "proxySecretVersionName": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1InlineSecret": {
+        "message": "google.devtools.cloudbuild.v1.InlineSecret",
+        "members": {
+          "envMap": {"class": "map"},
+          "kmsKeyName": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1MavenArtifact": {
+        "message": "google.devtools.cloudbuild.v1.Artifacts.MavenArtifact",
+        "members": {
+          "artifactId": {"class": "scalar"},
+          "groupId": {"class": "scalar"},
+          "path": {"class": "scalar"},
+          "repository": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        },
+        "unmatched": ["deployFolder"]
+      },
+      "GoogleDevtoolsCloudbuildV1NpmPackage": {
+        "message": "google.devtools.cloudbuild.v1.Artifacts.NpmPackage",
+        "members": {
+          "packagePath": {"class": "scalar"},
+          "repository": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1Oci": {
+        "message": null,
+        "unmatched": ["file", "registryPath", "tags"]
+      },
+      "GoogleDevtoolsCloudbuildV1PoolOption": {
+        "message": "google.devtools.cloudbuild.v1.BuildOptions.PoolOption",
+        "members": {
+          "name": {"class": "scalar"},
+          "resolvedWorkerRelease": {"class": "scalar"},
+          "workerRelease": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1PythonPackage": {
+        "message": "google.devtools.cloudbuild.v1.Artifacts.PythonPackage",
+        "members": {
+          "paths": {"class": "repeated"},
+          "repository": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1RepoSource": {
+        "message": "google.devtools.cloudbuild.v1.RepoSource",
+        "members": {
+          "branchName": {"class": "oneof", "oneof": "revision"},
+          "commitSha": {"class": "oneof", "oneof": "revision"},
+          "dir": {"class": "scalar"},
+          "invertRegex": {"class": "scalar"},
+          "projectId": {"class": "scalar"},
+          "repoName": {"class": "scalar"},
+          "substitutions": {"class": "map"},
+          "tagName": {"class": "oneof", "oneof": "revision"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1Results": {
+        "message": "google.devtools.cloudbuild.v1.Results",
+        "members": {
+          "artifactManifest": {"class": "scalar"},
+          "artifactTiming": {"class": "message"},
+          "buildStepImages": {"class": "repeated"},
+          "buildStepOutputs": {"class": "repeated"},
+          "goModules": {"class": "repeated"},
+          "images": {"class": "repeated"},
+          "mavenArtifacts": {"class": "repeated"},
+          "npmPackages": {"class": "repeated"},
+          "numArtifacts": {"class": "scalar"},
+          "pythonPackages": {"class": "repeated"}
+        },
+        "unmatched": ["buildStepResults", "genericArtifacts", "resourceUsage"]
+      },
+      "GoogleDevtoolsCloudbuildV1Secret": {
+        "message": "google.devtools.cloudbuild.v1.Secret",
+        "members": {
+          "kmsKeyName": {"class": "scalar"},
+          "secretEnv": {"class": "map"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1SecretManagerSecret": {
+        "message": "google.devtools.cloudbuild.v1.SecretManagerSecret",
+        "members": {
+          "env": {"class": "scalar"},
+          "versionName": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1Secrets": {
+        "message": "google.devtools.cloudbuild.v1.Secrets",
+        "members": {
+          "inline": {"class": "repeated"},
+          "secretManager": {"class": "repeated"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1Source": {
+        "message": "google.devtools.cloudbuild.v1.Source",
+        "members": {
+          "connectedRepository": {"class": "oneof", "oneof": "source"},
+          "gitSource": {"class": "oneof", "oneof": "source"},
+          "repoSource": {"class": "oneof", "oneof": "source"},
+          "storageSource": {"class": "oneof", "oneof": "source"},
+          "storageSourceManifest": {"class": "oneof", "oneof": "source"}
+        },
+        "unmatched": ["developerConnectConfig"]
+      },
+      "GoogleDevtoolsCloudbuildV1SourceProvenance": {
+        "message": "google.devtools.cloudbuild.v1.SourceProvenance",
+        "members": {
+          "fileHashes": {"class": "map"},
+          "resolvedConnectedRepository": {"class": "message"},
+          "resolvedGitSource": {"class": "message"},
+          "resolvedRepoSource": {"class": "message"},
+          "resolvedStorageSource": {"class": "message"},
+          "resolvedStorageSourceManifest": {"class": "message"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1StepResult": {
+        "message": null,
+        "unmatched": ["attestationContent", "attestationType", "name"]
+      },
+      "GoogleDevtoolsCloudbuildV1StorageSource": {
+        "message": "google.devtools.cloudbuild.v1.StorageSource",
+        "members": {
+          "bucket": {"class": "scalar"},
+          "generation": {"class": "scalar"},
+          "object": {"class": "scalar"},
+          "sourceFetcher": {"class": "enum", "zero": "SOURCE_FETCHER_UNSPECIFIED"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1StorageSourceManifest": {
+        "message": "google.devtools.cloudbuild.v1.StorageSourceManifest",
+        "members": {
+          "bucket": {"class": "scalar"},
+          "generation": {"class": "scalar"},
+          "object": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1TimeSpan": {
+        "message": "google.devtools.cloudbuild.v1.TimeSpan",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1UploadedGenericArtifact": {
+        "message": null,
+        "unmatched": ["artifactFingerprint", "artifactRegistryPackage", "fileHashes", "pushTiming", "uri"]
+      },
+      "GoogleDevtoolsCloudbuildV1UploadedGoModule": {
+        "message": "google.devtools.cloudbuild.v1.UploadedGoModule",
+        "members": {
+          "artifactRegistryPackage": {"class": "scalar"},
+          "fileHashes": {"class": "message"},
+          "pushTiming": {"class": "message"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1UploadedMavenArtifact": {
+        "message": "google.devtools.cloudbuild.v1.UploadedMavenArtifact",
+        "members": {
+          "artifactRegistryPackage": {"class": "scalar"},
+          "fileHashes": {"class": "message"},
+          "pushTiming": {"class": "message"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1UploadedNpmPackage": {
+        "message": "google.devtools.cloudbuild.v1.UploadedNpmPackage",
+        "members": {
+          "artifactRegistryPackage": {"class": "scalar"},
+          "fileHashes": {"class": "message"},
+          "pushTiming": {"class": "message"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1UploadedPythonPackage": {
+        "message": "google.devtools.cloudbuild.v1.UploadedPythonPackage",
+        "members": {
+          "artifactRegistryPackage": {"class": "scalar"},
+          "fileHashes": {"class": "message"},
+          "pushTiming": {"class": "message"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1Volume": {
+        "message": "google.devtools.cloudbuild.v1.Volume",
+        "members": {
+          "name": {"class": "scalar"},
+          "path": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV1Warning": {
+        "message": "google.devtools.cloudbuild.v1.Build.Warning",
+        "members": {
+          "priority": {"class": "enum", "zero": "PRIORITY_UNSPECIFIED"},
+          "text": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "exemptedMembers": {"class": "repeated"},
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleIamV1Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "auditConfigs": {"class": "repeated"},
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "GoogleIamV1TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "GoogleLongrunningWaitOperationRequest": {
+        "message": "google.longrunning.WaitOperationRequest",
+        "members": {
+          "timeout": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeExpr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "UtilStatusProto": {
+        "message": null,
+        "unmatched": ["canonicalCode", "code", "message", "messageSet", "space"]
+      }
+    }
   }
 }

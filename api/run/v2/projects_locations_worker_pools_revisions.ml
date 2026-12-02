@@ -50,11 +50,9 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r ->
-              match r.Schemas_21.List_revisions_response.revisions with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
+            ~items:(fun r -> r.Schemas_21.List_revisions_response.revisions)
             ~next:(fun r ->
-              r.Schemas_21.List_revisions_response.next_page_token)
+              Stdlib.Option.Some
+                r.Schemas_21.List_revisions_response.next_page_token)
             Schemas_21.List_revisions_response.jsont))
     ()

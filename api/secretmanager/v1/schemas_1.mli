@@ -5,20 +5,20 @@
 @canonical Gcloud_secretmanager_v1.Location *)
 module Location : sig
   type t = {
-    display_name : string option;
+    display_name : string;
         [@ocaml.doc
           "The friendly name for this location, typically a nearby city name. \
            For example, \"Tokyo\"."]
-    labels : string Gcloud_runtime.String_map.t option;
+    labels : string Gcloud_runtime.String_map.t;
         [@ocaml.doc
           "Cross-service attributes for the location. For example \
            \\{\"cloud.googleapis.com/region\": \"us-east1\"\\}"]
-    location_id : string option;
+    location_id : string;
         [@ocaml.doc
           "The canonical id for this location. For example: [\"us-east1\"]."]
     metadata : Jsont.json Gcloud_runtime.String_map.t option;
         (** Service-specific metadata. For example the available capacity at the given location. *)
-    name : string option;
+    name : string;
         [@ocaml.doc
           "Resource name for the location, which may vary between \
            implementations. For example: \
@@ -44,9 +44,9 @@ end
 @canonical Gcloud_secretmanager_v1.List_locations_response *)
 module List_locations_response : sig
   type t = {
-    locations : Location.t list option;
+    locations : Location.t list;
         (** A list of locations that matches the specified filter in the request. *)
-    next_page_token : string option;  (** The standard List next-page token. *)
+    next_page_token : string;  (** The standard List next-page token. *)
   }
 
   val jsont : t Jsont.t

@@ -3,17 +3,19 @@
 [@@@warning "-30"]
 
 module Approval_config = struct
-  type t = { approval_required : bool option }
+  type t = { approval_required : bool }
 
   let jsont =
     Jsont.Object.map ~kind:"Approval_config" (fun approval_required ->
         { approval_required })
-    |> Jsont.Object.mem "approvalRequired" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "approvalRequired"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.approval_required)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?approval_required () = { approval_required }
+  let make ?(approval_required = false) () = { approval_required }
 end
 
 module Approval_result_decision = struct
@@ -39,10 +41,10 @@ end
 module Approval_result = struct
   type t = {
     approval_time : string option;
-    approver_account : string option;
-    comment : string option;
-    decision : Approval_result_decision.t option;
-    url : string option;
+    approver_account : string;
+    comment : string;
+    decision : Approval_result_decision.t;
+    url : string;
   }
 
   let jsont =
@@ -52,21 +54,32 @@ module Approval_result = struct
     |> Jsont.Object.mem "approvalTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.approval_time)
-    |> Jsont.Object.mem "approverAccount" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "approverAccount"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.approver_account)
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "comment"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "decision" (Jsont.option Approval_result_decision.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "decision"
+         (Gcloud_runtime.lenient Approval_result_decision.DECISION_UNSPECIFIED
+            Approval_result_decision.jsont)
+         ~dec_absent:Approval_result_decision.DECISION_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Approval_result_decision.DECISION_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.decision)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "url"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?approval_time ?approver_account ?comment ?decision ?url () =
+  let make ?approval_time ?(approver_account = "") ?(comment = "")
+      ?(decision = Approval_result_decision.DECISION_UNSPECIFIED) ?(url = "") ()
+      =
     { approval_time; approver_account; comment; decision; url }
 end
 
@@ -89,27 +102,31 @@ end
 
 module Artifact_objects = struct
   type t = {
-    location : string option;
-    paths : string list option;
+    location : string;
+    paths : string list;
     timing : Time_span.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Artifact_objects" (fun location paths timing ->
         { location; paths; timing })
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "location"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.location)
     |> Jsont.Object.mem "paths"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.paths)
     |> Jsont.Object.mem "timing" (Jsont.option Time_span.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?location ?paths ?timing () = { location; paths; timing }
+  let make ?(location = "") ?(paths = []) ?timing () =
+    { location; paths; timing }
 end
 
 module Generic_artifact = struct
@@ -131,12 +148,12 @@ end
 
 module Go_module = struct
   type t = {
-    module_path : string option;
-    module_version : string option;
-    repository_location : string option;
-    repository_name : string option;
-    repository_project_id : string option;
-    source_path : string option;
+    module_path : string;
+    module_version : string;
+    repository_location : string;
+    repository_name : string;
+    repository_project_id : string;
+    source_path : string;
   }
 
   let jsont =
@@ -157,28 +174,41 @@ module Go_module = struct
           repository_project_id;
           source_path;
         })
-    |> Jsont.Object.mem "modulePath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "modulePath"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.module_path)
-    |> Jsont.Object.mem "moduleVersion" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "moduleVersion"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.module_version)
-    |> Jsont.Object.mem "repositoryLocation" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "repositoryLocation"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.repository_location)
-    |> Jsont.Object.mem "repositoryName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "repositoryName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.repository_name)
-    |> Jsont.Object.mem "repositoryProjectId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "repositoryProjectId"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.repository_project_id)
-    |> Jsont.Object.mem "sourcePath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "sourcePath"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.source_path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?module_path ?module_version ?repository_location ?repository_name
-      ?repository_project_id ?source_path () =
+  let make ?(module_path = "") ?(module_version = "")
+      ?(repository_location = "") ?(repository_name = "")
+      ?(repository_project_id = "") ?(source_path = "") () =
     {
       module_path;
       module_version;
@@ -191,57 +221,73 @@ end
 
 module Maven_artifact = struct
   type t = {
-    artifact_id : string option;
+    artifact_id : string;
     deploy_folder : string option;
-    group_id : string option;
-    path : string option;
-    repository : string option;
-    version : string option;
+    group_id : string;
+    path : string;
+    repository : string;
+    version : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Maven_artifact"
       (fun artifact_id deploy_folder group_id path repository version ->
         { artifact_id; deploy_folder; group_id; path; repository; version })
-    |> Jsont.Object.mem "artifactId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "artifactId"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.artifact_id)
     |> Jsont.Object.mem "deployFolder" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deploy_folder)
-    |> Jsont.Object.mem "groupId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "groupId"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.group_id)
-    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "path"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "repository" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "repository"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "version"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?artifact_id ?deploy_folder ?group_id ?path ?repository ?version () =
+  let make ?(artifact_id = "") ?deploy_folder ?(group_id = "") ?(path = "")
+      ?(repository = "") ?(version = "") () =
     { artifact_id; deploy_folder; group_id; path; repository; version }
 end
 
 module Npm_package = struct
-  type t = { package_path : string option; repository : string option }
+  type t = { package_path : string; repository : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Npm_package" (fun package_path repository ->
         { package_path; repository })
-    |> Jsont.Object.mem "packagePath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "packagePath"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.package_path)
-    |> Jsont.Object.mem "repository" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "repository"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?package_path ?repository () = { package_path; repository }
+  let make ?(package_path = "") ?(repository = "") () =
+    { package_path; repository }
 end
 
 module Oci = struct
@@ -270,33 +316,36 @@ module Oci = struct
 end
 
 module Python_package = struct
-  type t = { paths : string list option; repository : string option }
+  type t = { paths : string list; repository : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Python_package" (fun paths repository ->
         { paths; repository })
     |> Jsont.Object.mem "paths"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.paths)
-    |> Jsont.Object.mem "repository" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "repository"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?paths ?repository () = { paths; repository }
+  let make ?(paths = []) ?(repository = "") () = { paths; repository }
 end
 
 module Artifacts = struct
   type t = {
     generic_artifacts : Generic_artifact.t list option;
-    go_modules : Go_module.t list option;
-    images : string list option;
-    maven_artifacts : Maven_artifact.t list option;
-    npm_packages : Npm_package.t list option;
+    go_modules : Go_module.t list;
+    images : string list;
+    maven_artifacts : Maven_artifact.t list;
+    npm_packages : Npm_package.t list;
     objects : Artifact_objects.t option;
     oci : Oci.t list option;
-    python_packages : Python_package.t list option;
+    python_packages : Python_package.t list;
   }
 
   let jsont =
@@ -326,20 +375,24 @@ module Artifacts = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.generic_artifacts)
     |> Jsont.Object.mem "goModules"
-         (Jsont.option (Jsont.list Go_module.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Go_module.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.go_modules)
     |> Jsont.Object.mem "images"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.images)
     |> Jsont.Object.mem "mavenArtifacts"
-         (Jsont.option (Jsont.list Maven_artifact.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Maven_artifact.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.maven_artifacts)
     |> Jsont.Object.mem "npmPackages"
-         (Jsont.option (Jsont.list Npm_package.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Npm_package.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.npm_packages)
     |> Jsont.Object.mem "objects" (Jsont.option Artifact_objects.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -349,13 +402,15 @@ module Artifacts = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.oci)
     |> Jsont.Object.mem "pythonPackages"
-         (Jsont.option (Jsont.list Python_package.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Python_package.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.python_packages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?generic_artifacts ?go_modules ?images ?maven_artifacts ?npm_packages
-      ?objects ?oci ?python_packages () =
+  let make ?generic_artifacts ?(go_modules = []) ?(images = [])
+      ?(maven_artifacts = []) ?(npm_packages = []) ?objects ?oci
+      ?(python_packages = []) () =
     {
       generic_artifacts;
       go_modules;
@@ -402,7 +457,7 @@ module Build_approval = struct
   type t = {
     config : Approval_config.t option;
     result : Approval_result.t option;
-    state : Build_approval_state.t option;
+    state : Build_approval_state.t;
   }
 
   let jsont =
@@ -414,72 +469,89 @@ module Build_approval = struct
     |> Jsont.Object.mem "result" (Jsont.option Approval_result.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result)
-    |> Jsont.Object.mem "state" (Jsont.option Build_approval_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "state"
+         (Gcloud_runtime.lenient Build_approval_state.STATE_UNSPECIFIED
+            Build_approval_state.jsont)
+         ~dec_absent:Build_approval_state.STATE_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Build_approval_state.STATE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?config ?result ?state () = { config; result; state }
+  let make ?config ?result ?(state = Build_approval_state.STATE_UNSPECIFIED) ()
+      =
+    { config; result; state }
 end
 
 module Inline_secret = struct
   type t = {
-    env_map : string Gcloud_runtime.String_map.t option;
-    kms_key_name : string option;
+    env_map : string Gcloud_runtime.String_map.t;
+    kms_key_name : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Inline_secret" (fun env_map kms_key_name ->
         { env_map; kms_key_name })
     |> Jsont.Object.mem "envMap"
-         (Jsont.option (Jsont.Object.as_string_map Gcloud_runtime.base64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Gcloud_runtime.base64))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.env_map)
-    |> Jsont.Object.mem "kmsKeyName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "kmsKeyName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.kms_key_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?env_map ?kms_key_name () = { env_map; kms_key_name }
+  let make ?(env_map = Gcloud_runtime.String_map.empty) ?(kms_key_name = "") ()
+      =
+    { env_map; kms_key_name }
 end
 
 module Secret_manager_secret = struct
-  type t = { env : string option; version_name : string option }
+  type t = { env : string; version_name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Secret_manager_secret" (fun env version_name ->
         { env; version_name })
-    |> Jsont.Object.mem "env" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "env"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.env)
-    |> Jsont.Object.mem "versionName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "versionName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.version_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?env ?version_name () = { env; version_name }
+  let make ?(env = "") ?(version_name = "") () = { env; version_name }
 end
 
 module Secrets = struct
   type t = {
-    inline : Inline_secret.t list option;
-    secret_manager : Secret_manager_secret.t list option;
+    inline : Inline_secret.t list;
+    secret_manager : Secret_manager_secret.t list;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Secrets" (fun inline secret_manager ->
         { inline; secret_manager })
     |> Jsont.Object.mem "inline"
-         (Jsont.option (Jsont.list Inline_secret.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Inline_secret.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.inline)
     |> Jsont.Object.mem "secretManager"
-         (Jsont.option (Jsont.list Secret_manager_secret.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Secret_manager_secret.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.secret_manager)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?inline ?secret_manager () = { inline; secret_manager }
+  let make ?(inline = []) ?(secret_manager = []) () = { inline; secret_manager }
 end
 
 module Generic_artifact_dependency = struct
@@ -518,12 +590,12 @@ end
 
 module Git_source_dependency = struct
   type t = {
-    depth : int64 option;
-    dest_path : string option;
-    fetch_tags : bool option;
-    recurse_submodules : bool option;
+    depth : int64;
+    dest_path : string;
+    fetch_tags : bool;
+    recurse_submodules : bool;
     repository : Git_source_repository.t option;
-    revision : string option;
+    revision : string;
   }
 
   let jsont =
@@ -537,28 +609,38 @@ module Git_source_dependency = struct
           repository;
           revision;
         })
-    |> Jsont.Object.mem "depth" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "depth"
+         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+         ~dec_absent:0L
+         ~enc_omit:(fun v -> v = 0L)
          ~enc:(fun (r : t) -> r.depth)
-    |> Jsont.Object.mem "destPath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "destPath"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.dest_path)
-    |> Jsont.Object.mem "fetchTags" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "fetchTags"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.fetch_tags)
-    |> Jsont.Object.mem "recurseSubmodules" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "recurseSubmodules"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.recurse_submodules)
     |> Jsont.Object.mem "repository" (Jsont.option Git_source_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "revision" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "revision"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.revision)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?depth ?dest_path ?fetch_tags ?recurse_submodules ?repository
-      ?revision () =
+  let make ?(depth = 0L) ?(dest_path = "") ?(fetch_tags = false)
+      ?(recurse_submodules = false) ?repository ?(revision = "") () =
     { depth; dest_path; fetch_tags; recurse_submodules; repository; revision }
 end
 
@@ -626,34 +708,43 @@ module Failure_info_type = struct
 end
 
 module Failure_info = struct
-  type t = { detail : string option; type_ : Failure_info_type.t option }
+  type t = { detail : string; type_ : Failure_info_type.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Failure_info" (fun detail type_ ->
         { detail; type_ })
-    |> Jsont.Object.mem "detail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "detail"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.detail)
-    |> Jsont.Object.mem "type" (Jsont.option Failure_info_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "type"
+         (Gcloud_runtime.lenient Failure_info_type.FAILURE_TYPE_UNSPECIFIED
+            Failure_info_type.jsont)
+         ~dec_absent:Failure_info_type.FAILURE_TYPE_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Failure_info_type.FAILURE_TYPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?detail ?type_ () = { detail; type_ }
+  let make ?(detail = "") ?(type_ = Failure_info_type.FAILURE_TYPE_UNSPECIFIED)
+      () =
+    { detail; type_ }
 end
 
 module Http_config = struct
-  type t = { proxy_secret_version_name : string option }
+  type t = { proxy_secret_version_name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Http_config" (fun proxy_secret_version_name ->
         { proxy_secret_version_name })
-    |> Jsont.Object.mem "proxySecretVersionName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "proxySecretVersionName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.proxy_secret_version_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?proxy_secret_version_name () = { proxy_secret_version_name }
+  let make ?(proxy_secret_version_name = "") () = { proxy_secret_version_name }
 end
 
 module Git_config = struct
@@ -786,27 +877,34 @@ end
 
 module Pool_option = struct
   type t = {
-    name : string option;
-    resolved_worker_release : string option;
-    worker_release : string option;
+    name : string;
+    resolved_worker_release : string;
+    worker_release : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Pool_option"
       (fun name resolved_worker_release worker_release ->
         { name; resolved_worker_release; worker_release })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "resolvedWorkerRelease" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "resolvedWorkerRelease"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.resolved_worker_release)
-    |> Jsont.Object.mem "workerRelease" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "workerRelease"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.worker_release)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?name ?resolved_worker_release ?worker_release () =
+  let make ?(name = "") ?(resolved_worker_release = "") ?(worker_release = "")
+      () =
     { name; resolved_worker_release; worker_release }
 end
 
@@ -909,47 +1007,49 @@ module Build_options_substitution_option = struct
 end
 
 module Volume_devtools_cloudbuild_v1 = struct
-  type t = { name : string option; path : string option }
+  type t = { name : string; path : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Volume_devtools_cloudbuild_v1" (fun name path ->
         { name; path })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "path"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?name ?path () = { name; path }
+  let make ?(name = "") ?(path = "") () = { name; path }
 end
 
 module Build_options = struct
   type t = {
-    automap_substitutions : bool option;
-    default_logs_bucket_behavior :
-      Build_options_default_logs_bucket_behavior.t option;
-    disk_size_gb : int64 option;
-    dynamic_substitutions : bool option;
-    enable_structured_logging : bool option;
-    env : string list option;
-    log_streaming_option : Build_options_log_streaming_option.t option;
-    logging : Build_options_logging.t option;
-    machine_type : Build_options_machine_type.t option;
+    automap_substitutions : bool;
+    default_logs_bucket_behavior : Build_options_default_logs_bucket_behavior.t;
+    disk_size_gb : int64;
+    dynamic_substitutions : bool;
+    enable_structured_logging : bool;
+    env : string list;
+    log_streaming_option : Build_options_log_streaming_option.t;
+    logging : Build_options_logging.t;
+    machine_type : Build_options_machine_type.t;
     pool : Pool_option.t option;
     pubsub_topic : string option;
     ranked_machine_series :
       Build_options_ranked_machine_series_item.t list option;
-    requested_verify_option : Build_options_requested_verify_option.t option;
-    resolved_worker_release : string option;
-    secret_env : string list option;
-    source_provenance_hash :
-      Build_options_source_provenance_hash_item.t list option;
-    substitution_option : Build_options_substitution_option.t option;
-    volumes : Volume_devtools_cloudbuild_v1.t list option;
-    worker_pool : string option;
-    worker_release : string option;
+    requested_verify_option : Build_options_requested_verify_option.t;
+    resolved_worker_release : string;
+    secret_env : string list;
+    source_provenance_hash : Build_options_source_provenance_hash_item.t list;
+    substitution_option : Build_options_substitution_option.t;
+    volumes : Volume_devtools_cloudbuild_v1.t list;
+    worker_pool : string;
+    worker_release : string;
   }
 
   let jsont =
@@ -998,36 +1098,63 @@ module Build_options = struct
           worker_pool;
           worker_release;
         })
-    |> Jsont.Object.mem "automapSubstitutions" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "automapSubstitutions"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.automap_substitutions)
     |> Jsont.Object.mem "defaultLogsBucketBehavior"
-         (Jsont.option Build_options_default_logs_bucket_behavior.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Build_options_default_logs_bucket_behavior
+            .DEFAULT_LOGS_BUCKET_BEHAVIOR_UNSPECIFIED
+            Build_options_default_logs_bucket_behavior.jsont)
+         ~dec_absent:
+           Build_options_default_logs_bucket_behavior
+           .DEFAULT_LOGS_BUCKET_BEHAVIOR_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v
+           = Build_options_default_logs_bucket_behavior
+             .DEFAULT_LOGS_BUCKET_BEHAVIOR_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.default_logs_bucket_behavior)
-    |> Jsont.Object.mem "diskSizeGb" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "diskSizeGb"
+         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+         ~dec_absent:0L
+         ~enc_omit:(fun v -> v = 0L)
          ~enc:(fun (r : t) -> r.disk_size_gb)
-    |> Jsont.Object.mem "dynamicSubstitutions" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "dynamicSubstitutions"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.dynamic_substitutions)
-    |> Jsont.Object.mem "enableStructuredLogging" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "enableStructuredLogging"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.enable_structured_logging)
     |> Jsont.Object.mem "env"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.env)
     |> Jsont.Object.mem "logStreamingOption"
-         (Jsont.option Build_options_log_streaming_option.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Build_options_log_streaming_option.STREAM_DEFAULT
+            Build_options_log_streaming_option.jsont)
+         ~dec_absent:Build_options_log_streaming_option.STREAM_DEFAULT
+         ~enc_omit:(fun v ->
+           v = Build_options_log_streaming_option.STREAM_DEFAULT)
          ~enc:(fun (r : t) -> r.log_streaming_option)
-    |> Jsont.Object.mem "logging" (Jsont.option Build_options_logging.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "logging"
+         (Gcloud_runtime.lenient Build_options_logging.LOGGING_UNSPECIFIED
+            Build_options_logging.jsont)
+         ~dec_absent:Build_options_logging.LOGGING_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Build_options_logging.LOGGING_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.logging)
     |> Jsont.Object.mem "machineType"
-         (Jsont.option Build_options_machine_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Build_options_machine_type.UNSPECIFIED
+            Build_options_machine_type.jsont)
+         ~dec_absent:Build_options_machine_type.UNSPECIFIED
+         ~enc_omit:(fun v -> v = Build_options_machine_type.UNSPECIFIED)
          ~enc:(fun (r : t) -> r.machine_type)
     |> Jsont.Object.mem "pool" (Jsont.option Pool_option.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1041,43 +1168,70 @@ module Build_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ranked_machine_series)
     |> Jsont.Object.mem "requestedVerifyOption"
-         (Jsont.option Build_options_requested_verify_option.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Build_options_requested_verify_option.NOT_VERIFIED
+            Build_options_requested_verify_option.jsont)
+         ~dec_absent:Build_options_requested_verify_option.NOT_VERIFIED
+         ~enc_omit:(fun v ->
+           v = Build_options_requested_verify_option.NOT_VERIFIED)
          ~enc:(fun (r : t) -> r.requested_verify_option)
-    |> Jsont.Object.mem "resolvedWorkerRelease" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "resolvedWorkerRelease"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.resolved_worker_release)
     |> Jsont.Object.mem "secretEnv"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.secret_env)
     |> Jsont.Object.mem "sourceProvenanceHash"
-         (Jsont.option
+         (Gcloud_runtime.lenient []
             (Jsont.list Build_options_source_provenance_hash_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.source_provenance_hash)
     |> Jsont.Object.mem "substitutionOption"
-         (Jsont.option Build_options_substitution_option.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Build_options_substitution_option.MUST_MATCH
+            Build_options_substitution_option.jsont)
+         ~dec_absent:Build_options_substitution_option.MUST_MATCH
+         ~enc_omit:(fun v -> v = Build_options_substitution_option.MUST_MATCH)
          ~enc:(fun (r : t) -> r.substitution_option)
     |> Jsont.Object.mem "volumes"
-         (Jsont.option (Jsont.list Volume_devtools_cloudbuild_v1.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient []
+            (Jsont.list Volume_devtools_cloudbuild_v1.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.volumes)
-    |> Jsont.Object.mem "workerPool" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "workerPool"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.worker_pool)
-    |> Jsont.Object.mem "workerRelease" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "workerRelease"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.worker_release)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?automap_substitutions ?default_logs_bucket_behavior ?disk_size_gb
-      ?dynamic_substitutions ?enable_structured_logging ?env
-      ?log_streaming_option ?logging ?machine_type ?pool ?pubsub_topic
-      ?ranked_machine_series ?requested_verify_option ?resolved_worker_release
-      ?secret_env ?source_provenance_hash ?substitution_option ?volumes
-      ?worker_pool ?worker_release () =
+  let make ?(automap_substitutions = false)
+      ?(default_logs_bucket_behavior =
+        Build_options_default_logs_bucket_behavior
+        .DEFAULT_LOGS_BUCKET_BEHAVIOR_UNSPECIFIED) ?(disk_size_gb = 0L)
+      ?(dynamic_substitutions = false) ?(enable_structured_logging = false)
+      ?(env = [])
+      ?(log_streaming_option =
+        Build_options_log_streaming_option.STREAM_DEFAULT)
+      ?(logging = Build_options_logging.LOGGING_UNSPECIFIED)
+      ?(machine_type = Build_options_machine_type.UNSPECIFIED) ?pool
+      ?pubsub_topic ?ranked_machine_series
+      ?(requested_verify_option =
+        Build_options_requested_verify_option.NOT_VERIFIED)
+      ?(resolved_worker_release = "") ?(secret_env = [])
+      ?(source_provenance_hash = [])
+      ?(substitution_option = Build_options_substitution_option.MUST_MATCH)
+      ?(volumes = []) ?(worker_pool = "") ?(worker_release = "") () =
     {
       automap_substitutions;
       default_logs_bucket_behavior;
@@ -1149,33 +1303,38 @@ module Hash_type = struct
 end
 
 module Hash = struct
-  type t = { type_ : Hash_type.t option; value : string option }
+  type t = { type_ : Hash_type.t; value : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Hash" (fun type_ value -> { type_; value })
-    |> Jsont.Object.mem "type" (Jsont.option Hash_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "type"
+         (Gcloud_runtime.lenient Hash_type.NONE Hash_type.jsont)
+         ~dec_absent:Hash_type.NONE
+         ~enc_omit:(fun v -> v = Hash_type.NONE)
          ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "value" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "value"
+         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?type_ ?value () = { type_; value }
+  let make ?(type_ = Hash_type.NONE) ?(value = "") () = { type_; value }
 end
 
 module File_hashes = struct
-  type t = { file_hash : Hash.t list option }
+  type t = { file_hash : Hash.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"File_hashes" (fun file_hash -> { file_hash })
     |> Jsont.Object.mem "fileHash"
-         (Jsont.option (Jsont.list Hash.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Hash.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.file_hash)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?file_hash () = { file_hash }
+  let make ?(file_hash = []) () = { file_hash }
 end
 
 module Uploaded_generic_artifact = struct
@@ -1234,18 +1393,20 @@ end
 
 module Uploaded_go_module = struct
   type t = {
-    artifact_registry_package : string option;
+    artifact_registry_package : string;
     file_hashes : File_hashes.t option;
     push_timing : Time_span.t option;
-    uri : string option;
+    uri : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Uploaded_go_module"
       (fun artifact_registry_package file_hashes push_timing uri ->
         { artifact_registry_package; file_hashes; push_timing; uri })
-    |> Jsont.Object.mem "artifactRegistryPackage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "artifactRegistryPackage"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.artifact_registry_package)
     |> Jsont.Object.mem "fileHashes" (Jsont.option File_hashes.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1253,12 +1414,15 @@ module Uploaded_go_module = struct
     |> Jsont.Object.mem "pushTiming" (Jsont.option Time_span.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.push_timing)
-    |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "uri"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.uri)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?artifact_registry_package ?file_hashes ?push_timing ?uri () =
+  let make ?(artifact_registry_package = "") ?file_hashes ?push_timing
+      ?(uri = "") () =
     { artifact_registry_package; file_hashes; push_timing; uri }
 end
 
@@ -1288,9 +1452,9 @@ end
 
 module Built_image = struct
   type t = {
-    artifact_registry_package : string option;
-    digest : string option;
-    name : string option;
+    artifact_registry_package : string;
+    digest : string;
+    name : string;
     oci_media_type : Built_image_oci_media_type.t option;
     push_timing : Time_span.t option;
   }
@@ -1299,14 +1463,20 @@ module Built_image = struct
     Jsont.Object.map ~kind:"Built_image"
       (fun artifact_registry_package digest name oci_media_type push_timing ->
         { artifact_registry_package; digest; name; oci_media_type; push_timing })
-    |> Jsont.Object.mem "artifactRegistryPackage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "artifactRegistryPackage"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.artifact_registry_package)
-    |> Jsont.Object.mem "digest" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "digest"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.digest)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "ociMediaType"
          (Jsont.option Built_image_oci_media_type.jsont)
@@ -1317,25 +1487,27 @@ module Built_image = struct
          ~enc:(fun (r : t) -> r.push_timing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?artifact_registry_package ?digest ?name ?oci_media_type ?push_timing
-      () =
+  let make ?(artifact_registry_package = "") ?(digest = "") ?(name = "")
+      ?oci_media_type ?push_timing () =
     { artifact_registry_package; digest; name; oci_media_type; push_timing }
 end
 
 module Uploaded_maven_artifact = struct
   type t = {
-    artifact_registry_package : string option;
+    artifact_registry_package : string;
     file_hashes : File_hashes.t option;
     push_timing : Time_span.t option;
-    uri : string option;
+    uri : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Uploaded_maven_artifact"
       (fun artifact_registry_package file_hashes push_timing uri ->
         { artifact_registry_package; file_hashes; push_timing; uri })
-    |> Jsont.Object.mem "artifactRegistryPackage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "artifactRegistryPackage"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.artifact_registry_package)
     |> Jsont.Object.mem "fileHashes" (Jsont.option File_hashes.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1343,29 +1515,34 @@ module Uploaded_maven_artifact = struct
     |> Jsont.Object.mem "pushTiming" (Jsont.option Time_span.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.push_timing)
-    |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "uri"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.uri)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?artifact_registry_package ?file_hashes ?push_timing ?uri () =
+  let make ?(artifact_registry_package = "") ?file_hashes ?push_timing
+      ?(uri = "") () =
     { artifact_registry_package; file_hashes; push_timing; uri }
 end
 
 module Uploaded_npm_package = struct
   type t = {
-    artifact_registry_package : string option;
+    artifact_registry_package : string;
     file_hashes : File_hashes.t option;
     push_timing : Time_span.t option;
-    uri : string option;
+    uri : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Uploaded_npm_package"
       (fun artifact_registry_package file_hashes push_timing uri ->
         { artifact_registry_package; file_hashes; push_timing; uri })
-    |> Jsont.Object.mem "artifactRegistryPackage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "artifactRegistryPackage"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.artifact_registry_package)
     |> Jsont.Object.mem "fileHashes" (Jsont.option File_hashes.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1373,29 +1550,34 @@ module Uploaded_npm_package = struct
     |> Jsont.Object.mem "pushTiming" (Jsont.option Time_span.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.push_timing)
-    |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "uri"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.uri)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?artifact_registry_package ?file_hashes ?push_timing ?uri () =
+  let make ?(artifact_registry_package = "") ?file_hashes ?push_timing
+      ?(uri = "") () =
     { artifact_registry_package; file_hashes; push_timing; uri }
 end
 
 module Uploaded_python_package = struct
   type t = {
-    artifact_registry_package : string option;
+    artifact_registry_package : string;
     file_hashes : File_hashes.t option;
     push_timing : Time_span.t option;
-    uri : string option;
+    uri : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Uploaded_python_package"
       (fun artifact_registry_package file_hashes push_timing uri ->
         { artifact_registry_package; file_hashes; push_timing; uri })
-    |> Jsont.Object.mem "artifactRegistryPackage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "artifactRegistryPackage"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.artifact_registry_package)
     |> Jsont.Object.mem "fileHashes" (Jsont.option File_hashes.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1403,12 +1585,15 @@ module Uploaded_python_package = struct
     |> Jsont.Object.mem "pushTiming" (Jsont.option Time_span.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.push_timing)
-    |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "uri"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.uri)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?artifact_registry_package ?file_hashes ?push_timing ?uri () =
+  let make ?(artifact_registry_package = "") ?file_hashes ?push_timing
+      ?(uri = "") () =
     { artifact_registry_package; file_hashes; push_timing; uri }
 end
 
@@ -1467,19 +1652,19 @@ end
 
 module Results = struct
   type t = {
-    artifact_manifest : string option;
+    artifact_manifest : string;
     artifact_timing : Time_span.t option;
-    build_step_images : string list option;
-    build_step_outputs : string list option;
+    build_step_images : string list;
+    build_step_outputs : string list;
     build_step_results :
       Build_step_results.t Gcloud_runtime.String_map.t option;
     generic_artifacts : Uploaded_generic_artifact.t list option;
-    go_modules : Uploaded_go_module.t list option;
-    images : Built_image.t list option;
-    maven_artifacts : Uploaded_maven_artifact.t list option;
-    npm_packages : Uploaded_npm_package.t list option;
-    num_artifacts : int64 option;
-    python_packages : Uploaded_python_package.t list option;
+    go_modules : Uploaded_go_module.t list;
+    images : Built_image.t list;
+    maven_artifacts : Uploaded_maven_artifact.t list;
+    npm_packages : Uploaded_npm_package.t list;
+    num_artifacts : int64;
+    python_packages : Uploaded_python_package.t list;
     resource_usage : Build_resource_usage.t option;
   }
 
@@ -1515,19 +1700,23 @@ module Results = struct
           python_packages;
           resource_usage;
         })
-    |> Jsont.Object.mem "artifactManifest" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "artifactManifest"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.artifact_manifest)
     |> Jsont.Object.mem "artifactTiming" (Jsont.option Time_span.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.artifact_timing)
     |> Jsont.Object.mem "buildStepImages"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.build_step_images)
     |> Jsont.Object.mem "buildStepOutputs"
-         (Jsont.option (Jsont.list Gcloud_runtime.base64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Gcloud_runtime.base64))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.build_step_outputs)
     |> Jsont.Object.mem "buildStepResults"
          (Jsont.option (Jsont.Object.as_string_map Build_step_results.jsont))
@@ -1538,28 +1727,34 @@ module Results = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.generic_artifacts)
     |> Jsont.Object.mem "goModules"
-         (Jsont.option (Jsont.list Uploaded_go_module.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Uploaded_go_module.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.go_modules)
     |> Jsont.Object.mem "images"
-         (Jsont.option (Jsont.list Built_image.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Built_image.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.images)
     |> Jsont.Object.mem "mavenArtifacts"
-         (Jsont.option (Jsont.list Uploaded_maven_artifact.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Uploaded_maven_artifact.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.maven_artifacts)
     |> Jsont.Object.mem "npmPackages"
-         (Jsont.option (Jsont.list Uploaded_npm_package.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Uploaded_npm_package.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.npm_packages)
     |> Jsont.Object.mem "numArtifacts"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+         ~dec_absent:0L
+         ~enc_omit:(fun v -> v = 0L)
          ~enc:(fun (r : t) -> r.num_artifacts)
     |> Jsont.Object.mem "pythonPackages"
-         (Jsont.option (Jsont.list Uploaded_python_package.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Uploaded_python_package.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.python_packages)
     |> Jsont.Object.mem "resourceUsage"
          (Jsont.option Build_resource_usage.jsont)
@@ -1567,9 +1762,10 @@ module Results = struct
          ~enc:(fun (r : t) -> r.resource_usage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?artifact_manifest ?artifact_timing ?build_step_images
-      ?build_step_outputs ?build_step_results ?generic_artifacts ?go_modules
-      ?images ?maven_artifacts ?npm_packages ?num_artifacts ?python_packages
+  let make ?(artifact_manifest = "") ?artifact_timing ?(build_step_images = [])
+      ?(build_step_outputs = []) ?build_step_results ?generic_artifacts
+      ?(go_modules = []) ?(images = []) ?(maven_artifacts = [])
+      ?(npm_packages = []) ?(num_artifacts = 0L) ?(python_packages = [])
       ?resource_usage () =
     {
       artifact_manifest;
@@ -1590,47 +1786,56 @@ end
 
 module Secret = struct
   type t = {
-    kms_key_name : string option;
-    secret_env : string Gcloud_runtime.String_map.t option;
+    kms_key_name : string;
+    secret_env : string Gcloud_runtime.String_map.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Secret" (fun kms_key_name secret_env ->
         { kms_key_name; secret_env })
-    |> Jsont.Object.mem "kmsKeyName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "kmsKeyName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.kms_key_name)
     |> Jsont.Object.mem "secretEnv"
-         (Jsont.option (Jsont.Object.as_string_map Gcloud_runtime.base64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Gcloud_runtime.base64))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.secret_env)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?kms_key_name ?secret_env () = { kms_key_name; secret_env }
+  let make ?(kms_key_name = "") ?(secret_env = Gcloud_runtime.String_map.empty)
+      () =
+    { kms_key_name; secret_env }
 end
 
 module Connected_repository = struct
-  type t = {
-    dir : string option;
-    repository : string option;
-    revision : string option;
-  }
+  type t = { dir : string; repository : string; revision : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Connected_repository"
       (fun dir repository revision -> { dir; repository; revision })
-    |> Jsont.Object.mem "dir" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "dir"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.dir)
-    |> Jsont.Object.mem "repository" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "repository"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "revision" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "revision"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.revision)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?dir ?repository ?revision () = { dir; repository; revision }
+  let make ?(dir = "") ?(repository = "") ?(revision = "") () =
+    { dir; repository; revision }
 end
 
 module Developer_connect_config = struct
@@ -1660,38 +1865,40 @@ module Developer_connect_config = struct
 end
 
 module Git_source = struct
-  type t = {
-    dir : string option;
-    revision : string option;
-    url : string option;
-  }
+  type t = { dir : string; revision : string; url : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Git_source" (fun dir revision url ->
         { dir; revision; url })
-    |> Jsont.Object.mem "dir" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "dir"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.dir)
-    |> Jsont.Object.mem "revision" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "revision"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.revision)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "url"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?dir ?revision ?url () = { dir; revision; url }
+  let make ?(dir = "") ?(revision = "") ?(url = "") () = { dir; revision; url }
 end
 
 module Repo_source = struct
   type t = {
     branch_name : string option;
     commit_sha : string option;
-    dir : string option;
-    invert_regex : bool option;
-    project_id : string option;
-    repo_name : string option;
-    substitutions : string Gcloud_runtime.String_map.t option;
+    dir : string;
+    invert_regex : bool;
+    project_id : string;
+    repo_name : string;
+    substitutions : string Gcloud_runtime.String_map.t;
     tag_name : string option;
   }
 
@@ -1723,29 +1930,40 @@ module Repo_source = struct
     |> Jsont.Object.mem "commitSha" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.commit_sha)
-    |> Jsont.Object.mem "dir" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "dir"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.dir)
-    |> Jsont.Object.mem "invertRegex" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "invertRegex"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.invert_regex)
-    |> Jsont.Object.mem "projectId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "projectId"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.project_id)
-    |> Jsont.Object.mem "repoName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "repoName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.repo_name)
     |> Jsont.Object.mem "substitutions"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.substitutions)
     |> Jsont.Object.mem "tagName" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?branch_name ?commit_sha ?dir ?invert_regex ?project_id ?repo_name
-      ?substitutions ?tag_name () =
+  let make ?branch_name ?commit_sha ?(dir = "") ?(invert_regex = false)
+      ?(project_id = "") ?(repo_name = "")
+      ?(substitutions = Gcloud_runtime.String_map.empty) ?tag_name () =
     {
       branch_name;
       commit_sha;
@@ -1780,59 +1998,78 @@ end
 
 module Storage_source_devtools_cloudbuild_v1 = struct
   type t = {
-    bucket : string option;
-    generation : int64 option;
-    object_ : string option;
-    source_fetcher :
-      Storage_source_devtools_cloudbuild_v1_source_fetcher.t option;
+    bucket : string;
+    generation : int64;
+    object_ : string;
+    source_fetcher : Storage_source_devtools_cloudbuild_v1_source_fetcher.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Storage_source_devtools_cloudbuild_v1"
       (fun bucket generation object_ source_fetcher ->
         { bucket; generation; object_; source_fetcher })
-    |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "bucket"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "generation" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "generation"
+         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+         ~dec_absent:0L
+         ~enc_omit:(fun v -> v = 0L)
          ~enc:(fun (r : t) -> r.generation)
-    |> Jsont.Object.mem "object" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "object"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.object_)
     |> Jsont.Object.mem "sourceFetcher"
-         (Jsont.option
+         (Gcloud_runtime.lenient
+            Storage_source_devtools_cloudbuild_v1_source_fetcher
+            .SOURCE_FETCHER_UNSPECIFIED
             Storage_source_devtools_cloudbuild_v1_source_fetcher.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:
+           Storage_source_devtools_cloudbuild_v1_source_fetcher
+           .SOURCE_FETCHER_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v
+           = Storage_source_devtools_cloudbuild_v1_source_fetcher
+             .SOURCE_FETCHER_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.source_fetcher)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?bucket ?generation ?object_ ?source_fetcher () =
+  let make ?(bucket = "") ?(generation = 0L) ?(object_ = "")
+      ?(source_fetcher =
+        Storage_source_devtools_cloudbuild_v1_source_fetcher
+        .SOURCE_FETCHER_UNSPECIFIED) () =
     { bucket; generation; object_; source_fetcher }
 end
 
 module Storage_source_manifest = struct
-  type t = {
-    bucket : string option;
-    generation : int64 option;
-    object_ : string option;
-  }
+  type t = { bucket : string; generation : int64; object_ : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Storage_source_manifest"
       (fun bucket generation object_ -> { bucket; generation; object_ })
-    |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "bucket"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "generation" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "generation"
+         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+         ~dec_absent:0L
+         ~enc_omit:(fun v -> v = 0L)
          ~enc:(fun (r : t) -> r.generation)
-    |> Jsont.Object.mem "object" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "object"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.object_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?bucket ?generation ?object_ () = { bucket; generation; object_ }
+  let make ?(bucket = "") ?(generation = 0L) ?(object_ = "") () =
+    { bucket; generation; object_ }
 end
 
 module Source = struct
@@ -1901,7 +2138,7 @@ end
 
 module Source_provenance = struct
   type t = {
-    file_hashes : File_hashes.t Gcloud_runtime.String_map.t option;
+    file_hashes : File_hashes.t Gcloud_runtime.String_map.t;
     resolved_connected_repository : Connected_repository.t option;
     resolved_git_source : Git_source.t option;
     resolved_repo_source : Repo_source.t option;
@@ -1928,8 +2165,10 @@ module Source_provenance = struct
           resolved_storage_source_manifest;
         })
     |> Jsont.Object.mem "fileHashes"
-         (Jsont.option (Jsont.Object.as_string_map File_hashes.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map File_hashes.jsont))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.file_hashes)
     |> Jsont.Object.mem "resolvedConnectedRepository"
          (Jsont.option Connected_repository.jsont)
@@ -1951,9 +2190,9 @@ module Source_provenance = struct
          ~enc:(fun (r : t) -> r.resolved_storage_source_manifest)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?file_hashes ?resolved_connected_repository ?resolved_git_source
-      ?resolved_repo_source ?resolved_storage_source
-      ?resolved_storage_source_manifest () =
+  let make ?(file_hashes = Gcloud_runtime.String_map.empty)
+      ?resolved_connected_repository ?resolved_git_source ?resolved_repo_source
+      ?resolved_storage_source ?resolved_storage_source_manifest () =
     {
       file_hashes;
       resolved_connected_repository;
@@ -2081,25 +2320,25 @@ end
 
 module Build_step = struct
   type t = {
-    allow_exit_codes : int list option;
-    allow_failure : bool option;
-    args : string list option;
+    allow_exit_codes : int list;
+    allow_failure : bool;
+    args : string list;
     automap_substitutions : bool option;
-    dir : string option;
-    entrypoint : string option;
-    env : string list option;
-    exit_code : int option;
-    id : string option;
-    name : string option;
+    dir : string;
+    entrypoint : string;
+    env : string list;
+    exit_code : int;
+    id : string;
+    name : string;
     pull_timing : Time_span.t option;
     results : Step_result.t list option;
-    script : string option;
-    secret_env : string list option;
-    status : Build_step_status.t option;
+    script : string;
+    secret_env : string list;
+    status : Build_step_status.t;
     timeout : string option;
     timing : Time_span.t option;
-    volumes : Volume_devtools_cloudbuild_v1.t list option;
-    wait_for : string list option;
+    volumes : Volume_devtools_cloudbuild_v1.t list;
+    wait_for : string list;
   }
 
   let jsont =
@@ -2147,37 +2386,52 @@ module Build_step = struct
           wait_for;
         })
     |> Jsont.Object.mem "allowExitCodes"
-         (Jsont.option (Jsont.list Jsont.int))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.int))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.allow_exit_codes)
-    |> Jsont.Object.mem "allowFailure" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "allowFailure"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.allow_failure)
     |> Jsont.Object.mem "args"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.args)
     |> Jsont.Object.mem "automapSubstitutions" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.automap_substitutions)
-    |> Jsont.Object.mem "dir" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "dir"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.dir)
-    |> Jsont.Object.mem "entrypoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "entrypoint"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.entrypoint)
     |> Jsont.Object.mem "env"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.env)
-    |> Jsont.Object.mem "exitCode" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "exitCode"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.exit_code)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "id"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "pullTiming" (Jsont.option Time_span.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2186,15 +2440,21 @@ module Build_step = struct
          (Jsont.option (Jsont.list Step_result.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.results)
-    |> Jsont.Object.mem "script" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "script"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.script)
     |> Jsont.Object.mem "secretEnv"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.secret_env)
-    |> Jsont.Object.mem "status" (Jsont.option Build_step_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "status"
+         (Gcloud_runtime.lenient Build_step_status.STATUS_UNKNOWN
+            Build_step_status.jsont)
+         ~dec_absent:Build_step_status.STATUS_UNKNOWN
+         ~enc_omit:(fun v -> v = Build_step_status.STATUS_UNKNOWN)
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "timeout" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2203,18 +2463,24 @@ module Build_step = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timing)
     |> Jsont.Object.mem "volumes"
-         (Jsont.option (Jsont.list Volume_devtools_cloudbuild_v1.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient []
+            (Jsont.list Volume_devtools_cloudbuild_v1.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.volumes)
     |> Jsont.Object.mem "waitFor"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.wait_for)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allow_exit_codes ?allow_failure ?args ?automap_substitutions ?dir
-      ?entrypoint ?env ?exit_code ?id ?name ?pull_timing ?results ?script
-      ?secret_env ?status ?timeout ?timing ?volumes ?wait_for () =
+  let make ?(allow_exit_codes = []) ?(allow_failure = false) ?(args = [])
+      ?automap_substitutions ?(dir = "") ?(entrypoint = "") ?(env = [])
+      ?(exit_code = 0) ?(id = "") ?(name = "") ?pull_timing ?results
+      ?(script = "") ?(secret_env = [])
+      ?(status = Build_step_status.STATUS_UNKNOWN) ?timeout ?timing
+      ?(volumes = []) ?(wait_for = []) () =
     {
       allow_exit_codes;
       allow_failure;
@@ -2261,19 +2527,25 @@ module Warning_priority = struct
 end
 
 module Warning = struct
-  type t = { priority : Warning_priority.t option; text : string option }
+  type t = { priority : Warning_priority.t; text : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Warning" (fun priority text -> { priority; text })
-    |> Jsont.Object.mem "priority" (Jsont.option Warning_priority.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "priority"
+         (Gcloud_runtime.lenient Warning_priority.PRIORITY_UNSPECIFIED
+            Warning_priority.jsont)
+         ~dec_absent:Warning_priority.PRIORITY_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Warning_priority.PRIORITY_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "text"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?priority ?text () = { priority; text }
+  let make ?(priority = Warning_priority.PRIORITY_UNSPECIFIED) ?(text = "") () =
+    { priority; text }
 end
 
 module Build = struct
@@ -2281,34 +2553,34 @@ module Build = struct
     approval : Build_approval.t option;
     artifacts : Artifacts.t option;
     available_secrets : Secrets.t option;
-    build_trigger_id : string option;
+    build_trigger_id : string;
     create_time : string option;
-    dependencies : Dependency.t list option;
+    dependencies : Dependency.t list;
     failure_info : Failure_info.t option;
     finish_time : string option;
     git_config : Git_config.t option;
-    id : string option;
-    images : string list option;
-    log_url : string option;
-    logs_bucket : string option;
-    name : string option;
+    id : string;
+    images : string list;
+    log_url : string;
+    logs_bucket : string;
+    name : string;
     options : Build_options.t option;
-    project_id : string option;
+    project_id : string;
     queue_ttl : string option;
     results : Results.t option;
-    secrets : Secret.t list option;
-    service_account : string option;
+    secrets : Secret.t list;
+    service_account : string;
     source : Source.t option;
     source_provenance : Source_provenance.t option;
     start_time : string option;
-    status : Build_status2.t option;
-    status_detail : string option;
-    steps : Build_step.t list option;
-    substitutions : string Gcloud_runtime.String_map.t option;
-    tags : string list option;
+    status : Build_status2.t;
+    status_detail : string;
+    steps : Build_step.t list;
+    substitutions : string Gcloud_runtime.String_map.t;
+    tags : string list;
     timeout : string option;
-    timing : Time_span.t Gcloud_runtime.String_map.t option;
-    warnings : Warning.t list option;
+    timing : Time_span.t Gcloud_runtime.String_map.t;
+    warnings : Warning.t list;
   }
 
   let jsont =
@@ -2388,15 +2660,18 @@ module Build = struct
     |> Jsont.Object.mem "availableSecrets" (Jsont.option Secrets.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.available_secrets)
-    |> Jsont.Object.mem "buildTriggerId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "buildTriggerId"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.build_trigger_id)
     |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "dependencies"
-         (Jsont.option (Jsont.list Dependency.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Dependency.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.dependencies)
     |> Jsont.Object.mem "failureInfo" (Jsont.option Failure_info.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2407,27 +2682,38 @@ module Build = struct
     |> Jsont.Object.mem "gitConfig" (Jsont.option Git_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.git_config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "id"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "images"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.images)
-    |> Jsont.Object.mem "logUrl" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "logUrl"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.log_url)
-    |> Jsont.Object.mem "logsBucket" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "logsBucket"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.logs_bucket)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "options" (Jsont.option Build_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.options)
-    |> Jsont.Object.mem "projectId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "projectId"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.project_id)
     |> Jsont.Object.mem "queueTtl" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2436,11 +2722,14 @@ module Build = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.results)
     |> Jsont.Object.mem "secrets"
-         (Jsont.option (Jsont.list Secret.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Secret.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.secrets)
-    |> Jsont.Object.mem "serviceAccount" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "serviceAccount"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.service_account)
     |> Jsont.Object.mem "source" (Jsont.option Source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2452,43 +2741,58 @@ module Build = struct
     |> Jsont.Object.mem "startTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "status" (Jsont.option Build_status2.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "status"
+         (Gcloud_runtime.lenient Build_status2.STATUS_UNKNOWN
+            Build_status2.jsont)
+         ~dec_absent:Build_status2.STATUS_UNKNOWN
+         ~enc_omit:(fun v -> v = Build_status2.STATUS_UNKNOWN)
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "statusDetail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "statusDetail"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.status_detail)
     |> Jsont.Object.mem "steps"
-         (Jsont.option (Jsont.list Build_step.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Build_step.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.steps)
     |> Jsont.Object.mem "substitutions"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.substitutions)
     |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "timeout" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.mem "timing"
-         (Jsont.option (Jsont.Object.as_string_map Time_span.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Time_span.jsont))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.timing)
     |> Jsont.Object.mem "warnings"
-         (Jsont.option (Jsont.list Warning.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Warning.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.warnings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?approval ?artifacts ?available_secrets ?build_trigger_id
-      ?create_time ?dependencies ?failure_info ?finish_time ?git_config ?id
-      ?images ?log_url ?logs_bucket ?name ?options ?project_id ?queue_ttl
-      ?results ?secrets ?service_account ?source ?source_provenance ?start_time
-      ?status ?status_detail ?steps ?substitutions ?tags ?timeout ?timing
-      ?warnings () =
+  let make ?approval ?artifacts ?available_secrets ?(build_trigger_id = "")
+      ?create_time ?(dependencies = []) ?failure_info ?finish_time ?git_config
+      ?(id = "") ?(images = []) ?(log_url = "") ?(logs_bucket = "") ?(name = "")
+      ?options ?(project_id = "") ?queue_ttl ?results ?(secrets = [])
+      ?(service_account = "") ?source ?source_provenance ?start_time
+      ?(status = Build_status2.STATUS_UNKNOWN) ?(status_detail = "")
+      ?(steps = []) ?(substitutions = Gcloud_runtime.String_map.empty)
+      ?(tags = []) ?timeout ?(timing = Gcloud_runtime.String_map.empty)
+      ?(warnings = []) () =
     {
       approval;
       artifacts;

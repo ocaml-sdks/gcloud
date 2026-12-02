@@ -4,36 +4,44 @@
 
 module Create_snapshot_request = struct
   type t = {
-    labels : string Gcloud_runtime.String_map.t option;
-    subscription : string option;
-    tags : string Gcloud_runtime.String_map.t option;
+    labels : string Gcloud_runtime.String_map.t;
+    subscription : string;
+    tags : string Gcloud_runtime.String_map.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_snapshot_request"
       (fun labels subscription tags -> { labels; subscription; tags })
     |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "subscription" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "subscription"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.subscription)
     |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?labels ?subscription ?tags () = { labels; subscription; tags }
+  let make ?(labels = Gcloud_runtime.String_map.empty) ?(subscription = "")
+      ?(tags = Gcloud_runtime.String_map.empty) () =
+    { labels; subscription; tags }
 end
 
 module Snapshot = struct
   type t = {
     expire_time : string option;
-    labels : string Gcloud_runtime.String_map.t option;
-    name : string option;
-    topic : string option;
+    labels : string Gcloud_runtime.String_map.t;
+    name : string;
+    topic : string;
   }
 
   let jsont =
@@ -43,40 +51,48 @@ module Snapshot = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "topic" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "topic"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.topic)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?expire_time ?labels ?name ?topic () =
+  let make ?expire_time ?(labels = Gcloud_runtime.String_map.empty) ?(name = "")
+      ?(topic = "") () =
     { expire_time; labels; name; topic }
 end
 
 module List_snapshots_response = struct
-  type t = {
-    next_page_token : string option;
-    snapshots : Snapshot.t list option;
-  }
+  type t = { next_page_token : string; snapshots : Snapshot.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"List_snapshots_response"
       (fun next_page_token snapshots -> { next_page_token; snapshots })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "snapshots"
-         (Jsont.option (Jsont.list Snapshot.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Snapshot.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.snapshots)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?snapshots () = { next_page_token; snapshots }
+  let make ?(next_page_token = "") ?(snapshots = []) () =
+    { next_page_token; snapshots }
 end
 
 module Update_snapshot_request = struct

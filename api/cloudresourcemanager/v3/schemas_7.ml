@@ -4,51 +4,61 @@
 
 module Tag_binding = struct
   type t = {
-    name : string option;
-    parent : string option;
-    tag_value : string option;
-    tag_value_namespaced_name : string option;
+    name : string;
+    parent : string;
+    tag_value : string;
+    tag_value_namespaced_name : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Tag_binding"
       (fun name parent tag_value tag_value_namespaced_name ->
         { name; parent; tag_value; tag_value_namespaced_name })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "parent"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.mem "tagValue" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "tagValue"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.tag_value)
-    |> Jsont.Object.mem "tagValueNamespacedName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "tagValueNamespacedName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.tag_value_namespaced_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?name ?parent ?tag_value ?tag_value_namespaced_name () =
+  let make ?(name = "") ?(parent = "") ?(tag_value = "")
+      ?(tag_value_namespaced_name = "") () =
     { name; parent; tag_value; tag_value_namespaced_name }
 end
 
 module List_tag_bindings_response = struct
-  type t = {
-    next_page_token : string option;
-    tag_bindings : Tag_binding.t list option;
-  }
+  type t = { next_page_token : string; tag_bindings : Tag_binding.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"List_tag_bindings_response"
       (fun next_page_token tag_bindings -> { next_page_token; tag_bindings })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "tagBindings"
-         (Jsont.option (Jsont.list Tag_binding.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Tag_binding.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.tag_bindings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?tag_bindings () = { next_page_token; tag_bindings }
+  let make ?(next_page_token = "") ?(tag_bindings = []) () =
+    { next_page_token; tag_bindings }
 end

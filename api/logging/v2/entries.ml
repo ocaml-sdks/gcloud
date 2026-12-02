@@ -25,12 +25,10 @@ let list ~body () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r ->
-              match r.Schemas_7.List_log_entries_response.entries with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
+            ~items:(fun r -> r.Schemas_7.List_log_entries_response.entries)
             ~next:(fun r ->
-              r.Schemas_7.List_log_entries_response.next_page_token)
+              Stdlib.Option.Some
+                r.Schemas_7.List_log_entries_response.next_page_token)
             Schemas_7.List_log_entries_response.jsont))
     ()
 

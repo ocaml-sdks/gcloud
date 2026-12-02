@@ -5,12 +5,12 @@
 @canonical Gcloud_logging_v2.List_logs_response *)
 module List_logs_response : sig
   type t = {
-    log_names : string list option;
+    log_names : string list;
         [@ocaml.doc
           "A list of log names. For example, \
            \"projects/my-project/logs/syslog\" or \
            \"organizations/123/logs/cloudresourcemanager.googleapis.com%2Factivity\"."]
-    next_page_token : string option;
+    next_page_token : string;
         (** If there might be more results than those appearing in this response, then nextPageToken is included. To get the next set of results, call this method again using the value of nextPageToken as pageToken. *)
   }
 

@@ -153,3 +153,41 @@ module Operation : sig
     'a Lwt.t
   (** {!run}, then {!wait}. *)
 end
+
+(** {1 Media}
+
+    Uploads and downloads of media methods ({!Gcloud_media}): e.g.
+    [Media.upload client (Objects.insert_media ~bucket ~name ()) (String
+    data)], [Media.download client (Objects.get_media ~bucket ~object_ ())].
+    Failures are {!Gcloud_runtime.Error}. *)
+
+module Media : sig
+  (** @inline *)
+  include Gcloud_media.S with type 'a io = 'a Lwt.t and type client = Client.t
+
+  val of_stream : ?length:int64 -> string Lwt_stream.t -> data
+  (** Data read from a stream ([length]: how many bytes it gives, if
+      known). *)
+
+  val download :
+    ?range:int64 * int64 option ->
+    ?retry:Cloudflare_runtime.Retry.t ->
+    ?timeout:float ->
+    Client.t ->
+    Gcloud_media.download ->
+    (Gcloud_media.media * string Lwt_stream.t) Lwt.t
+  (** The first response's {!Gcloud_media.media} and the body, resumed
+      after failures as {!download_to} does; reading the stream fails with
+      the error that ends the download (including a CRC32C mismatch,
+      at the end). Read it to the end: a stream left unread holds the
+      transfer until its idle timeout. *)
+
+  val download_string :
+    ?range:int64 * int64 option ->
+    ?retry:Cloudflare_runtime.Retry.t ->
+    ?timeout:float ->
+    Client.t ->
+    Gcloud_media.download ->
+    (Gcloud_media.media * string) Lwt.t
+  (** The whole body, in memory. *)
+end

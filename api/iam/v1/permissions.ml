@@ -14,12 +14,9 @@ let query_testable_permissions ~body () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match
-                r.Schemas_9.Query_testable_permissions_response.permissions
-              with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
+              r.Schemas_9.Query_testable_permissions_response.permissions)
             ~next:(fun r ->
-              r.Schemas_9.Query_testable_permissions_response.next_page_token)
+              Stdlib.Option.Some
+                r.Schemas_9.Query_testable_permissions_response.next_page_token)
             Schemas_9.Query_testable_permissions_response.jsont))
     ()

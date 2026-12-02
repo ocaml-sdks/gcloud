@@ -29,9 +29,9 @@ end
 
 module Audit_log_config : sig
   type t = {
-    exempted_members : string list option;
+    exempted_members : string list;
         (** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. *)
-    log_type : Audit_log_config_log_type.t option;
+    log_type : Audit_log_config_log_type.t;
         (** The log type that this config enables. *)
   }
 
@@ -56,9 +56,9 @@ end
 
 module Audit_config : sig
   type t = {
-    audit_log_configs : Audit_log_config.t list option;
+    audit_log_configs : Audit_log_config.t list;
         (** The configuration for logging of each type of permission. *)
-    service : string option;
+    service : string;
         (** Specifies a service that will be enabled for audit logging. For example, [storage.googleapis.com], [cloudsql.googleapis.com]. [allServices] is a special value that covers all services. *)
   }
 
@@ -97,9 +97,9 @@ module Binding : sig
   type t = {
     condition : Expr.t option;
         (** The condition that is associated with this binding. If the condition evaluates to [true], then this binding applies to the current request. If the condition evaluates to [false], then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the {{:https://cloud.google.com/iam/help/conditions/resource-policies} IAM documentation}. *)
-    members : string list option;
+    members : string list;
         (** Specifies the principals requesting access for a Google Cloud resource. [members] can have the following values: * [allUsers]: A special identifier that represents anyone who is on the internet; with or without a Google account. * [allAuthenticatedUsers]: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * [user:{emailid}]: An email address that represents a specific Google account. For example, [alice@example.com] . * [serviceAccount:{emailid}]: An email address that represents a Google service account. For example, [my-other-app@appspot.gserviceaccount.com]. * [serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]]: An identifier for a {{:https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts} Kubernetes service account}. For example, [my-project.svc.id.goog[my-namespace/my-kubernetes-sa]]. * [group:{emailid}]: An email address that represents a Google group. For example, [admins@example.com]. * [domain:{domain}]: The G Suite domain (primary) that represents all the users of that domain. For example, [google.com] or [example.com]. * [principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}]: A single identity in a workforce identity pool. * [principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}]: All workforce identities in a group. * [principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}]: All workforce identities with a specific attribute value. * [principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*]: All identities in a workforce identity pool. * [principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}]: A single identity in a workload identity pool. * [principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}]: A workload identity pool group. * [principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}]: All identities in a workload identity pool with a certain attribute. * [principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*]: All identities in a workload identity pool. * [deleted:user:{emailid}?uid={uniqueid}]: An email address (plus unique identifier) representing a user that has been recently deleted. For example, [alice@example.com?uid=123456789012345678901]. If the user is recovered, this value reverts to [user:{emailid}] and the recovered user retains the role in the binding. * [deleted:serviceAccount:{emailid}?uid={uniqueid}]: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, [my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901]. If the service account is undeleted, this value reverts to [serviceAccount:{emailid}] and the undeleted service account retains the role in the binding. * [deleted:group:{emailid}?uid={uniqueid}]: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, [admins@example.com?uid=123456789012345678901]. If the group is recovered, this value reverts to [group:{emailid}] and the recovered group retains the role in the binding. * [deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}]: Deleted single identity in a workforce identity pool. For example, [deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value]. *)
-    role : string option;
+    role : string;
         (** Role that is assigned to the list of [members], or principals. For example, [roles/viewer], [roles/editor], or [roles/owner]. For an overview of the IAM roles and permissions, see the {{:https://cloud.google.com/iam/docs/roles-overview} IAM documentation}. For a list of the available pre-defined roles, see {{:https://cloud.google.com/iam/docs/understanding-roles} here}. *)
   }
 
@@ -113,13 +113,13 @@ end
 
 module Policy : sig
   type t = {
-    audit_configs : Audit_config.t list option;
+    audit_configs : Audit_config.t list;
         (** Specifies cloud audit logging configuration for this policy. *)
-    bindings : Binding.t list option;
+    bindings : Binding.t list;
         (** Associates a list of [members], or principals, with a [role]. Optionally, may specify a [condition] that determines how and when the [bindings] are applied. Each of the [bindings] must contain at least one principal. The [bindings] in a [Policy] can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the [bindings] grant 50 different roles to [user:alice@example.com], and not to any other principal, then you can add another 1,450 principals to the [bindings] in the [Policy]. *)
-    etag : string option;
+    etag : string;
         (** [etag] is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the [etag] in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An [etag] is returned in the response to [getIamPolicy], and systems are expected to put that etag in the request to [setIamPolicy] to ensure that their change will be applied to the same version of the policy. {b Important:} If you use IAM Conditions, you must include the [etag] field whenever you call [setIamPolicy]. If you omit this field, then IAM allows you to overwrite a version [3] policy with a version [1] policy, and all of the conditions in the version [3] policy are lost. *)
-    version : int option;
+    version : int;
         (** Specifies the format of the policy. Valid values are [0], [1], and [3]. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version [3]. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions {b Important:} If you use IAM Conditions, you must include the [etag] field whenever you call [setIamPolicy]. If you omit this field, then IAM allows you to overwrite a version [3] policy with a version [1] policy, and all of the conditions in the version [3] policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the {{:https://cloud.google.com/iam/help/conditions/resource-policies} IAM documentation}. *)
   }
 
@@ -196,7 +196,7 @@ end
 @canonical Gcloud_iam_v1.Test_iam_permissions_request *)
 module Test_iam_permissions_request : sig
   type t = {
-    permissions : string list option;
+    permissions : string list;
         (** The set of permissions to check for the [resource]. Permissions with wildcards (such as [*] or [storage.*]) are not allowed. For more information see {{:https://cloud.google.com/iam/docs/overview#permissions} IAM Overview}. *)
   }
 
@@ -212,7 +212,7 @@ end
 @canonical Gcloud_iam_v1.Test_iam_permissions_response *)
 module Test_iam_permissions_response : sig
   type t = {
-    permissions : string list option;
+    permissions : string list;
         (** A subset of [TestPermissionsRequest.permissions] that the caller is allowed. *)
   }
 

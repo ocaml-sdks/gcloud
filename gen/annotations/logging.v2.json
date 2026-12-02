@@ -127,5 +127,738 @@
       "rpc": "google.logging.v2.ConfigServiceV2/UpdateBucketAsync",
       "match": "path"
     }
+  },
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of logging:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.logging.v2"
+    ],
+    "schemas": {
+      "AppHub": {
+        "message": null,
+        "unmatched": ["application", "service", "workload"]
+      },
+      "AppHubApplication": {
+        "message": null,
+        "unmatched": ["container", "id", "location"]
+      },
+      "AppHubService": {
+        "message": null,
+        "unmatched": ["criticalityType", "environmentType", "id"]
+      },
+      "AppHubWorkload": {
+        "message": null,
+        "unmatched": ["criticalityType", "environmentType", "id"]
+      },
+      "BigQueryDataset": {
+        "message": "google.logging.v2.BigQueryDataset",
+        "members": {
+          "datasetId": {"class": "scalar"}
+        }
+      },
+      "BigQueryOptions": {
+        "message": "google.logging.v2.BigQueryOptions",
+        "members": {
+          "usePartitionedTables": {"class": "scalar"},
+          "usesTimestampColumnPartitioning": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "BucketMetadata": {
+        "message": "google.logging.v2.BucketMetadata",
+        "members": {
+          "createBucketRequest": {"class": "oneof", "oneof": "request"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "OPERATION_STATE_UNSPECIFIED"},
+          "updateBucketRequest": {"class": "oneof", "oneof": "request"}
+        }
+      },
+      "BucketOptions": {
+        "message": "google.api.Distribution.BucketOptions",
+        "members": {
+          "explicitBuckets": {"class": "oneof", "oneof": "options"},
+          "exponentialBuckets": {"class": "oneof", "oneof": "options"},
+          "linearBuckets": {"class": "oneof", "oneof": "options"}
+        }
+      },
+      "CmekSettings": {
+        "message": "google.logging.v2.CmekSettings",
+        "members": {
+          "kmsKeyName": {"class": "scalar"},
+          "kmsKeyVersionName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "serviceAccountId": {"class": "scalar"}
+        }
+      },
+      "CopyLogEntriesMetadata": {
+        "message": "google.logging.v2.CopyLogEntriesMetadata",
+        "members": {
+          "cancellationRequested": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "progress": {"class": "scalar"},
+          "request": {"class": "message"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "OPERATION_STATE_UNSPECIFIED"},
+          "writerIdentity": {"class": "scalar"}
+        },
+        "unmatched": ["destination", "source", "verb"]
+      },
+      "CopyLogEntriesRequest": {
+        "message": "google.logging.v2.CopyLogEntriesRequest",
+        "members": {
+          "destination": {"class": "scalar"},
+          "filter": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "CopyLogEntriesResponse": {
+        "message": "google.logging.v2.CopyLogEntriesResponse",
+        "members": {
+          "logEntriesCopiedCount": {"class": "scalar"}
+        }
+      },
+      "CreateBucketRequest": {
+        "message": "google.logging.v2.CreateBucketRequest",
+        "members": {
+          "bucket": {"class": "message"},
+          "bucketId": {"class": "scalar"},
+          "parent": {"class": "scalar"}
+        }
+      },
+      "CreateLinkRequest": {
+        "message": "google.logging.v2.CreateLinkRequest",
+        "members": {
+          "link": {"class": "message"},
+          "linkId": {"class": "scalar"},
+          "parent": {"class": "scalar"}
+        }
+      },
+      "DefaultSinkConfig": {
+        "message": null,
+        "unmatched": ["exclusions", "filter", "mode"]
+      },
+      "DeleteLinkRequest": {
+        "message": "google.logging.v2.DeleteLinkRequest",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "Explicit": {
+        "message": "google.api.Distribution.BucketOptions.Explicit",
+        "members": {
+          "bounds": {"class": "repeated"}
+        }
+      },
+      "Exponential": {
+        "message": "google.api.Distribution.BucketOptions.Exponential",
+        "members": {
+          "growthFactor": {"class": "scalar"},
+          "numFiniteBuckets": {"class": "scalar"},
+          "scale": {"class": "scalar"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "FieldSource": {
+        "message": null,
+        "unmatched": ["aliasRef", "columnType", "field", "isJson", "parentPath", "projectedField"]
+      },
+      "FilterExpression": {
+        "message": null,
+        "unmatched": ["comparator", "fieldSource", "fieldSourceValue", "isNegation", "literalValue"]
+      },
+      "FilterPredicate": {
+        "message": null,
+        "unmatched": ["childPredicates", "leafPredicate", "operatorType"]
+      },
+      "FunctionApplication": {
+        "message": null,
+        "unmatched": ["parameters", "type"]
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "HttpRequest": {
+        "message": "google.logging.type.HttpRequest",
+        "members": {
+          "cacheFillBytes": {"class": "scalar"},
+          "cacheHit": {"class": "scalar"},
+          "cacheLookup": {"class": "scalar"},
+          "cacheValidatedWithOriginServer": {"class": "scalar"},
+          "latency": {"class": "message", "wkt": "Duration"},
+          "protocol": {"class": "scalar"},
+          "referer": {"class": "scalar"},
+          "remoteIp": {"class": "scalar"},
+          "requestMethod": {"class": "scalar"},
+          "requestSize": {"class": "scalar"},
+          "requestUrl": {"class": "scalar"},
+          "responseSize": {"class": "scalar"},
+          "serverIp": {"class": "scalar"},
+          "status": {"class": "scalar"},
+          "userAgent": {"class": "scalar"}
+        }
+      },
+      "IndexConfig": {
+        "message": "google.logging.v2.IndexConfig",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "fieldPath": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "INDEX_TYPE_UNSPECIFIED"}
+        }
+      },
+      "LabelDescriptor": {
+        "message": "google.api.LabelDescriptor",
+        "members": {
+          "description": {"class": "scalar"},
+          "key": {"class": "scalar"},
+          "valueType": {"class": "enum", "zero": "STRING"}
+        }
+      },
+      "Linear": {
+        "message": "google.api.Distribution.BucketOptions.Linear",
+        "members": {
+          "numFiniteBuckets": {"class": "scalar"},
+          "offset": {"class": "scalar"},
+          "width": {"class": "scalar"}
+        }
+      },
+      "Link": {
+        "message": "google.logging.v2.Link",
+        "members": {
+          "bigqueryDataset": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "lifecycleState": {"class": "enum", "zero": "LIFECYCLE_STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "LinkMetadata": {
+        "message": "google.logging.v2.LinkMetadata",
+        "members": {
+          "createLinkRequest": {"class": "oneof", "oneof": "request"},
+          "deleteLinkRequest": {"class": "oneof", "oneof": "request"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "OPERATION_STATE_UNSPECIFIED"}
+        }
+      },
+      "ListBucketsResponse": {
+        "message": "google.logging.v2.ListBucketsResponse",
+        "members": {
+          "buckets": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListExclusionsResponse": {
+        "message": "google.logging.v2.ListExclusionsResponse",
+        "members": {
+          "exclusions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLinksResponse": {
+        "message": "google.logging.v2.ListLinksResponse",
+        "members": {
+          "links": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLogEntriesRequest": {
+        "message": "google.logging.v2.ListLogEntriesRequest",
+        "members": {
+          "filter": {"class": "scalar"},
+          "orderBy": {"class": "scalar"},
+          "pageSize": {"class": "scalar"},
+          "pageToken": {"class": "scalar"},
+          "resourceNames": {"class": "repeated"}
+        },
+        "unmatched": ["projectIds"]
+      },
+      "ListLogEntriesResponse": {
+        "message": "google.logging.v2.ListLogEntriesResponse",
+        "members": {
+          "entries": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLogMetricsResponse": {
+        "message": "google.logging.v2.ListLogMetricsResponse",
+        "members": {
+          "metrics": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLogScopesResponse": {
+        "message": null,
+        "unmatched": ["logScopes", "nextPageToken"]
+      },
+      "ListLogsResponse": {
+        "message": "google.logging.v2.ListLogsResponse",
+        "members": {
+          "logNames": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListMonitoredResourceDescriptorsResponse": {
+        "message": "google.logging.v2.ListMonitoredResourceDescriptorsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "resourceDescriptors": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListRecentQueriesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "recentQueries", "unreachable"]
+      },
+      "ListSavedQueriesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "savedQueries", "unreachable"]
+      },
+      "ListSinksResponse": {
+        "message": "google.logging.v2.ListSinksResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "sinks": {"class": "repeated"}
+        }
+      },
+      "ListViewsResponse": {
+        "message": "google.logging.v2.ListViewsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "views": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "locationId": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "LocationMetadata": {
+        "message": "google.logging.v2.LocationMetadata",
+        "members": {
+          "logAnalyticsEnabled": {"class": "scalar"}
+        }
+      },
+      "LogBucket": {
+        "message": "google.logging.v2.LogBucket",
+        "members": {
+          "analyticsEnabled": {"class": "scalar"},
+          "cmekSettings": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "indexConfigs": {"class": "repeated"},
+          "lifecycleState": {"class": "enum", "zero": "LIFECYCLE_STATE_UNSPECIFIED"},
+          "locked": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "restrictedFields": {"class": "repeated"},
+          "retentionDays": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "LogEntry": {
+        "message": "google.logging.v2.LogEntry",
+        "members": {
+          "httpRequest": {"class": "message"},
+          "insertId": {"class": "scalar"},
+          "jsonPayload": {"class": "oneof", "wkt": "Struct", "oneof": "payload"},
+          "labels": {"class": "map"},
+          "logName": {"class": "scalar"},
+          "operation": {"class": "message"},
+          "protoPayload": {"class": "oneof", "wkt": "Any", "oneof": "payload"},
+          "receiveTimestamp": {"class": "message", "wkt": "Timestamp"},
+          "resource": {"class": "message"},
+          "severity": {"class": "enum", "zero": "DEFAULT"},
+          "sourceLocation": {"class": "message"},
+          "spanId": {"class": "scalar"},
+          "split": {"class": "message"},
+          "textPayload": {"class": "oneof", "oneof": "payload"},
+          "timestamp": {"class": "message", "wkt": "Timestamp"},
+          "trace": {"class": "scalar"},
+          "traceSampled": {"class": "scalar"}
+        },
+        "unmatched": ["apphub", "apphubDestination", "apphubSource", "errorGroups", "metadata", "otel"]
+      },
+      "LogEntryOperation": {
+        "message": "google.logging.v2.LogEntryOperation",
+        "members": {
+          "first": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "last": {"class": "scalar"},
+          "producer": {"class": "scalar"}
+        }
+      },
+      "LogEntrySourceLocation": {
+        "message": "google.logging.v2.LogEntrySourceLocation",
+        "members": {
+          "file": {"class": "scalar"},
+          "function": {"class": "scalar"},
+          "line": {"class": "scalar"}
+        }
+      },
+      "LogErrorGroup": {
+        "message": null,
+        "unmatched": ["id"]
+      },
+      "LogExclusion": {
+        "message": "google.logging.v2.LogExclusion",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "disabled": {"class": "scalar"},
+          "filter": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "LogLine": {
+        "message": "google.appengine.logging.v1.LogLine",
+        "members": {
+          "logMessage": {"class": "scalar"},
+          "severity": {"class": "enum", "zero": "DEFAULT"},
+          "sourceLocation": {"class": "message"},
+          "time": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "LogMetric": {
+        "message": "google.logging.v2.LogMetric",
+        "members": {
+          "bucketName": {"class": "scalar"},
+          "bucketOptions": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "disabled": {"class": "scalar"},
+          "filter": {"class": "scalar"},
+          "labelExtractors": {"class": "map"},
+          "metricDescriptor": {"class": "message"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "valueExtractor": {"class": "scalar"},
+          "version": {"class": "enum", "zero": "V2"}
+        },
+        "unmatched": ["resourceName"]
+      },
+      "LogScope": {
+        "message": null,
+        "unmatched": ["createTime", "description", "name", "resourceNames", "updateTime"]
+      },
+      "LogSink": {
+        "message": "google.logging.v2.LogSink",
+        "members": {
+          "bigqueryOptions": {"class": "oneof", "oneof": "options"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "destination": {"class": "scalar"},
+          "disabled": {"class": "scalar"},
+          "exclusions": {"class": "repeated"},
+          "filter": {"class": "scalar"},
+          "includeChildren": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "outputVersionFormat": {"class": "enum", "zero": "VERSION_FORMAT_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "writerIdentity": {"class": "scalar"}
+        },
+        "unmatched": ["interceptChildren", "resourceName"]
+      },
+      "LogSplit": {
+        "message": "google.logging.v2.LogSplit",
+        "members": {
+          "index": {"class": "scalar"},
+          "totalSplits": {"class": "scalar"},
+          "uid": {"class": "scalar"}
+        }
+      },
+      "LogView": {
+        "message": "google.logging.v2.LogView",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "filter": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "LoggingQuery": {
+        "message": null,
+        "unmatched": ["filter", "summaryFieldEnd", "summaryFieldStart", "summaryFields"]
+      },
+      "MetricDescriptor": {
+        "message": "google.api.MetricDescriptor",
+        "members": {
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "repeated"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "metadata": {"class": "message"},
+          "metricKind": {"class": "enum", "zero": "METRIC_KIND_UNSPECIFIED"},
+          "monitoredResourceTypes": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "unit": {"class": "scalar"},
+          "valueType": {"class": "enum", "zero": "VALUE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "MetricDescriptorMetadata": {
+        "message": "google.api.MetricDescriptor.MetricDescriptorMetadata",
+        "members": {
+          "ingestDelay": {"class": "message", "wkt": "Duration"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "samplePeriod": {"class": "message", "wkt": "Duration"},
+          "timeSeriesResourceHierarchyLevel": {"class": "repeated"}
+        }
+      },
+      "MonitoredResource": {
+        "message": "google.api.MonitoredResource",
+        "members": {
+          "labels": {"class": "map"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "MonitoredResourceDescriptor": {
+        "message": "google.api.MonitoredResourceDescriptor",
+        "members": {
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "repeated"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "MonitoredResourceMetadata": {
+        "message": "google.api.MonitoredResourceMetadata",
+        "members": {
+          "systemLabels": {"class": "message", "wkt": "Struct"},
+          "userLabels": {"class": "map"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "OpsAnalyticsQuery": {
+        "message": null,
+        "unmatched": ["queryBuilder", "sqlQueryText"]
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "ProjectedField": {
+        "message": null,
+        "unmatched": ["alias", "cast", "field", "operation", "regexExtraction", "sqlAggregationFunction", "truncationGranularity", "virtualField"]
+      },
+      "QueryBuilderConfig": {
+        "message": null,
+        "unmatched": ["fieldSources", "filter", "limit", "orderBys", "resourceNames", "searchTerm"]
+      },
+      "RecentQuery": {
+        "message": null,
+        "unmatched": ["lastRunTime", "loggingQuery", "name", "opsAnalyticsQuery"]
+      },
+      "RequestLog": {
+        "message": "google.appengine.logging.v1.RequestLog",
+        "members": {
+          "appEngineRelease": {"class": "scalar"},
+          "appId": {"class": "scalar"},
+          "cost": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "finished": {"class": "scalar"},
+          "first": {"class": "scalar"},
+          "host": {"class": "scalar"},
+          "httpVersion": {"class": "scalar"},
+          "instanceId": {"class": "scalar"},
+          "instanceIndex": {"class": "scalar"},
+          "ip": {"class": "scalar"},
+          "latency": {"class": "message", "wkt": "Duration"},
+          "line": {"class": "repeated"},
+          "megaCycles": {"class": "scalar"},
+          "method": {"class": "scalar"},
+          "moduleId": {"class": "scalar"},
+          "nickname": {"class": "scalar"},
+          "pendingTime": {"class": "message", "wkt": "Duration"},
+          "referrer": {"class": "scalar"},
+          "requestId": {"class": "scalar"},
+          "resource": {"class": "scalar"},
+          "responseSize": {"class": "scalar"},
+          "sourceReference": {"class": "repeated"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "status": {"class": "scalar"},
+          "taskName": {"class": "scalar"},
+          "taskQueueName": {"class": "scalar"},
+          "traceId": {"class": "scalar"},
+          "traceSampled": {"class": "scalar"},
+          "urlMapEntry": {"class": "scalar"},
+          "userAgent": {"class": "scalar"},
+          "versionId": {"class": "scalar"},
+          "wasLoadingRequest": {"class": "scalar"}
+        },
+        "unmatched": ["spanId"]
+      },
+      "SavedQuery": {
+        "message": null,
+        "unmatched": ["createTime", "description", "displayName", "loggingQuery", "name", "opsAnalyticsQuery", "updateTime", "visibility"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "Settings": {
+        "message": "google.logging.v2.Settings",
+        "members": {
+          "disableDefaultSink": {"class": "scalar"},
+          "kmsKeyName": {"class": "scalar"},
+          "kmsServiceAccountId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "storageLocation": {"class": "scalar"}
+        },
+        "unmatched": ["defaultSinkConfig", "loggingServiceAccountId"]
+      },
+      "SortOrderParameter": {
+        "message": null,
+        "unmatched": ["fieldSource", "sortOrderDirection"]
+      },
+      "SourceLocation": {
+        "message": "google.appengine.logging.v1.SourceLocation",
+        "members": {
+          "file": {"class": "scalar"},
+          "functionName": {"class": "scalar"},
+          "line": {"class": "scalar"}
+        }
+      },
+      "SourceReference": {
+        "message": "google.appengine.logging.v1.SourceReference",
+        "members": {
+          "repository": {"class": "scalar"},
+          "revisionId": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "SummaryField": {
+        "message": null,
+        "unmatched": ["field"]
+      },
+      "SuppressionInfo": {
+        "message": "google.logging.v2.TailLogEntriesResponse.SuppressionInfo",
+        "members": {
+          "reason": {"class": "enum", "zero": "REASON_UNSPECIFIED"},
+          "suppressedCount": {"class": "scalar"}
+        }
+      },
+      "TailLogEntriesRequest": {
+        "message": "google.logging.v2.TailLogEntriesRequest",
+        "members": {
+          "bufferWindow": {"class": "message", "wkt": "Duration"},
+          "filter": {"class": "scalar"},
+          "resourceNames": {"class": "repeated"}
+        }
+      },
+      "TailLogEntriesResponse": {
+        "message": "google.logging.v2.TailLogEntriesResponse",
+        "members": {
+          "entries": {"class": "repeated"},
+          "suppressionInfo": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "UpdateBucketRequest": {
+        "message": "google.logging.v2.UpdateBucketRequest",
+        "members": {
+          "bucket": {"class": "message"},
+          "name": {"class": "scalar"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "VirtualField": {
+        "message": null,
+        "unmatched": ["underlyingFieldSources", "virtualFieldType"]
+      },
+      "WriteLogEntriesRequest": {
+        "message": "google.logging.v2.WriteLogEntriesRequest",
+        "members": {
+          "dryRun": {"class": "scalar"},
+          "entries": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "logName": {"class": "scalar"},
+          "partialSuccess": {"class": "scalar"},
+          "resource": {"class": "message"}
+        }
+      }
+    }
   }
 }

@@ -6,87 +6,100 @@ module Secret_payload = Schemas_2.Secret_payload
 module Secret_version = Schemas_2.Secret_version
 
 module Access_secret_version_response = struct
-  type t = { name : string option; payload : Secret_payload.t option }
+  type t = { name : string; payload : Secret_payload.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Access_secret_version_response" (fun name payload ->
         { name; payload })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "payload" (Jsont.option Secret_payload.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.payload)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?name ?payload () = { name; payload }
+  let make ?(name = "") ?payload () = { name; payload }
 end
 
 module Destroy_secret_version_request = struct
-  type t = { etag : string option }
+  type t = { etag : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Destroy_secret_version_request" (fun etag ->
         { etag })
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "etag"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?etag () = { etag }
+  let make ?(etag = "") () = { etag }
 end
 
 module Disable_secret_version_request = struct
-  type t = { etag : string option }
+  type t = { etag : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Disable_secret_version_request" (fun etag ->
         { etag })
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "etag"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?etag () = { etag }
+  let make ?(etag = "") () = { etag }
 end
 
 module Enable_secret_version_request = struct
-  type t = { etag : string option }
+  type t = { etag : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Enable_secret_version_request" (fun etag ->
         { etag })
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "etag"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?etag () = { etag }
+  let make ?(etag = "") () = { etag }
 end
 
 module List_secret_versions_response = struct
   type t = {
-    next_page_token : string option;
-    total_size : int option;
-    versions : Secret_version.t list option;
+    next_page_token : string;
+    total_size : int;
+    versions : Secret_version.t list;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"List_secret_versions_response"
       (fun next_page_token total_size versions ->
         { next_page_token; total_size; versions })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "totalSize" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "totalSize"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.total_size)
     |> Jsont.Object.mem "versions"
-         (Jsont.option (Jsont.list Secret_version.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Secret_version.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.versions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?total_size ?versions () =
+  let make ?(next_page_token = "") ?(total_size = 0) ?(versions = []) () =
     { next_page_token; total_size; versions }
 end

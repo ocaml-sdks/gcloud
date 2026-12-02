@@ -50,15 +50,15 @@ end
 @canonical Gcloud_pubsub_v1.Aws_kinesis *)
 module Aws_kinesis : sig
   type t = {
-    aws_role_arn : string option;
+    aws_role_arn : string;
         (** Required. AWS role ARN to be used for Federated Identity authentication with Kinesis. Check the Pub/Sub docs for how to set up this role and the required permissions that need to be attached to it. *)
-    consumer_arn : string option;
+    consumer_arn : string;
         (** Required. The Kinesis consumer ARN to used for ingestion in Enhanced Fan-Out mode. The consumer must be already created and ready to be used. *)
-    gcp_service_account : string option;
+    gcp_service_account : string;
         (** Required. The GCP service account to be used for Federated Identity authentication with Kinesis (via a [AssumeRoleWithWebIdentity] call for the provided role). The [aws_role_arn] must be set up with [accounts.google.com:sub] equals to this service account number. *)
-    state : Aws_kinesis_state.t option;
+    state : Aws_kinesis_state.t;
         (** Output only. An output-only field that indicates the state of the Kinesis ingestion source. *)
-    stream_arn : string option;
+    stream_arn : string;
         (** Required. The Kinesis stream ARN to ingest data from. *)
   }
 
@@ -108,15 +108,15 @@ end
 @canonical Gcloud_pubsub_v1.Aws_msk *)
 module Aws_msk : sig
   type t = {
-    aws_role_arn : string option;
+    aws_role_arn : string;
         (** Required. AWS role ARN to be used for Federated Identity authentication with Amazon MSK. Check the Pub/Sub docs for how to set up this role and the required permissions that need to be attached to it. *)
-    cluster_arn : string option;
+    cluster_arn : string;
         (** Required. The Amazon Resource Name (ARN) that uniquely identifies the cluster. *)
-    gcp_service_account : string option;
+    gcp_service_account : string;
         (** Required. The GCP service account to be used for Federated Identity authentication with Amazon MSK (via a [AssumeRoleWithWebIdentity] call for the provided role). The [aws_role_arn] must be set up with [accounts.google.com:sub] equals to this service account number. *)
-    state : Aws_msk_state.t option;
+    state : Aws_msk_state.t;
         (** Output only. An output-only field that indicates the state of the Amazon MSK ingestion source. *)
-    topic : string option;
+    topic : string;
         (** Required. The name of the topic in the Amazon MSK cluster that Pub/Sub will import from. *)
   }
 
@@ -171,20 +171,18 @@ end
 @canonical Gcloud_pubsub_v1.Azure_event_hubs *)
 module Azure_event_hubs : sig
   type t = {
-    client_id : string option;
+    client_id : string;
         (** Optional. The client id of the Azure application that is being used to authenticate Pub/Sub. *)
-    event_hub : string option;  (** Optional. The name of the Event Hub. *)
-    gcp_service_account : string option;
+    event_hub : string;  (** Optional. The name of the Event Hub. *)
+    gcp_service_account : string;
         (** Optional. The GCP service account to be used for Federated Identity authentication. *)
-    namespace : string option;
-        (** Optional. The name of the Event Hubs namespace. *)
-    resource_group : string option;
+    namespace : string;  (** Optional. The name of the Event Hubs namespace. *)
+    resource_group : string;
         (** Optional. Name of the resource group within the azure subscription. *)
-    state : Azure_event_hubs_state.t option;
+    state : Azure_event_hubs_state.t;
         (** Output only. An output-only field that indicates the state of the Event Hubs ingestion source. *)
-    subscription_id : string option;
-        (** Optional. The Azure subscription id. *)
-    tenant_id : string option;
+    subscription_id : string;  (** Optional. The Azure subscription id. *)
+    tenant_id : string;
         (** Optional. The tenant id of the Azure application that is being used to authenticate Pub/Sub. *)
   }
 
@@ -266,19 +264,19 @@ module Cloud_storage : sig
   type t = {
     avro_format : Avro_format.t option;
         (** Optional. Data from Cloud Storage will be interpreted in Avro format. *)
-    bucket : string option;
+    bucket : string;
         [@ocaml.doc
           "Optional. Cloud Storage bucket. The bucket name must be without any \
            prefix like \"gs://\". See the \
            {{:https://cloud.google.com/storage/docs/buckets#naming} bucket \
            naming requirements}."]
-    match_glob : string option;
+    match_glob : string;
         (** Optional. Glob pattern used to match objects that will be ingested. If unset, all objects will be ingested. See the {{:https://cloud.google.com/storage/docs/json_api/v1/objects/list#list-objects-and-prefixes-using-glob} supported patterns}. *)
     minimum_object_create_time : string option;
         (** Optional. Only objects with a larger or equal creation timestamp will be ingested. *)
     pubsub_avro_format : Pub_sub_avro_format.t option;
         (** Optional. It will be assumed data from Cloud Storage was written via {{:https://cloud.google.com/pubsub/docs/cloudstorage} Cloud Storage subscriptions}. *)
-    state : Cloud_storage_state.t option;
+    state : Cloud_storage_state.t;
         (** Output only. An output-only field that indicates the state of the Cloud Storage ingestion source. *)
     text_format : Text_format.t option;
         (** Optional. Data from Cloud Storage will be interpreted as text. *)
@@ -334,16 +332,16 @@ end
 @canonical Gcloud_pubsub_v1.Confluent_cloud *)
 module Confluent_cloud : sig
   type t = {
-    bootstrap_server : string option;
+    bootstrap_server : string;
         (** Required. The address of the bootstrap server. The format is url:port. *)
-    cluster_id : string option;  (** Required. The id of the cluster. *)
-    gcp_service_account : string option;
+    cluster_id : string;  (** Required. The id of the cluster. *)
+    gcp_service_account : string;
         (** Required. The GCP service account to be used for Federated Identity authentication with [identity_pool_id]. *)
-    identity_pool_id : string option;
+    identity_pool_id : string;
         (** Required. The id of the identity pool to be used for Federated Identity authentication with Confluent Cloud. See https://docs.confluent.io/cloud/current/security/authenticate/workload-identities/identity-providers/oauth/identity-pools.html#add-oauth-identity-pools. *)
-    state : Confluent_cloud_state.t option;
+    state : Confluent_cloud_state.t;
         (** Output only. An output-only field that indicates the state of the Confluent Cloud ingestion source. *)
-    topic : string option;
+    topic : string;
         (** Required. The name of the topic in the Confluent Cloud cluster that Pub/Sub will import from. *)
   }
 
@@ -391,7 +389,7 @@ end
 @canonical Gcloud_pubsub_v1.Platform_logs_settings *)
 module Platform_logs_settings : sig
   type t = {
-    severity : Platform_logs_settings_severity.t option;
+    severity : Platform_logs_settings_severity.t;
         (** Optional. The minimum severity level of Platform Logs that will be written. *)
   }
 
@@ -439,9 +437,9 @@ end
 @canonical Gcloud_pubsub_v1.Message_storage_policy *)
 module Message_storage_policy : sig
   type t = {
-    allowed_persistence_regions : string list option;
+    allowed_persistence_regions : string list;
         (** Optional. A list of IDs of Google Cloud regions where messages that are published to the topic may be persisted in storage. Messages published by publishers running in non-allowed Google Cloud regions (or running outside of Google Cloud altogether) are routed for storage in one of the allowed regions. An empty list means that no regions are allowed, and is not a valid configuration. *)
-    enforce_in_transit : bool option;
+    enforce_in_transit : bool;
         (** Optional. If true, [allowed_persistence_regions] is also used to enforce in-transit guarantees for messages. That is, Pub/Sub will fail Publish operations on this topic and subscribe operations on any subscription attached to this topic in any region that is not in [allowed_persistence_regions]. *)
   }
 
@@ -482,13 +480,13 @@ end
 @canonical Gcloud_pubsub_v1.Schema_settings *)
 module Schema_settings : sig
   type t = {
-    encoding : Schema_settings_encoding.t option;
+    encoding : Schema_settings_encoding.t;
         (** Optional. The encoding of messages validated against [schema]. *)
-    first_revision_id : string option;
+    first_revision_id : string;
         (** Optional. The minimum (inclusive) revision allowed for validating messages. If empty or not present, allow any revision to be validated against last_revision or any revision created before. *)
-    last_revision_id : string option;
+    last_revision_id : string;
         (** Optional. The maximum (inclusive) revision allowed for validating messages. If empty or not present, allow any revision to be validated against first_revision or any revision created after. *)
-    schema : string option;
+    schema : string;
         (** Required. The name of the schema that messages published should be validated against. Format is [projects/{project}/schemas/{schema}]. The value of this field will be [_deleted-schema_] if the schema has been deleted. *)
   }
 
@@ -533,17 +531,17 @@ module Topic : sig
   type t = {
     ingestion_data_source_settings : Ingestion_data_source_settings.t option;
         (** Optional. Settings for ingestion from a data source into this topic. *)
-    kms_key_name : string option;
+    kms_key_name : string;
         (** Optional. The resource name of the Cloud KMS CryptoKey to be used to protect access to messages published on this topic. The expected format is [projects/*/locations/*/keyRings/*/cryptoKeys/*]. *)
-    labels : string Gcloud_runtime.String_map.t option;
+    labels : string Gcloud_runtime.String_map.t;
         (** Optional. See {{:https://cloud.google.com/pubsub/docs/labels} Creating and managing labels}. *)
     message_retention_duration : string option;
         (** Optional. Indicates the minimum duration to retain a message after it is published to the topic. If this field is set, messages published to the topic in the last [message_retention_duration] are always available to subscribers. For instance, it allows any attached subscription to {{:https://cloud.google.com/pubsub/docs/replay-overview#seek_to_a_time} seek to a timestamp} that is up to [message_retention_duration] in the past. If this field is not set, message retention is controlled by settings on individual subscriptions. Cannot be more than 31 days or less than 10 minutes. *)
     message_storage_policy : Message_storage_policy.t option;
         (** Optional. Policy constraining the set of Google Cloud Platform regions where messages published to the topic may be stored. If not present, then no constraints are in effect. *)
-    message_transforms : Message_transform.t list option;
+    message_transforms : Message_transform.t list;
         (** Optional. Transforms to be applied to messages published to the topic. Transforms are applied in the order specified. *)
-    name : string option;
+    name : string;
         [@ocaml.doc
           "Required. Identifier. The name of the topic. It must have the \
            format [\"projects/{project}/topics/{topic}\"]. [{topic}] must \
@@ -551,13 +549,13 @@ module Topic : sig
            ([[0-9]]), dashes ([-]), underscores ([_]), periods ([.]), tildes \
            ([~]), plus ([+]) or percent signs ([%]). It must be between 3 and \
            255 characters in length, and it must not start with [\"goog\"]."]
-    satisfies_pzs : bool option;
+    satisfies_pzs : bool;
         (** Optional. Reserved for future use. This field is set only in responses from the server; it is ignored if it is set in any requests. *)
     schema_settings : Schema_settings.t option;
         (** Optional. Settings for validating messages published against a schema. *)
-    state : Topic_state.t option;
+    state : Topic_state.t;
         (** Output only. An output-only field indicating the state of the topic. *)
-    tags : string Gcloud_runtime.String_map.t option;
+    tags : string Gcloud_runtime.String_map.t;
         [@ocaml.doc
           "Optional. Input only. Immutable. Tag keys/values directly bound to \
            this resource. For example: \"123/environment\": \"production\", \
@@ -591,9 +589,9 @@ end
 @canonical Gcloud_pubsub_v1.List_topics_response *)
 module List_topics_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** Optional. If not empty, indicates that there may be more topics that match the request; this value should be passed in a new [ListTopicsRequest]. *)
-    topics : Topic.t list option;  (** Optional. The resulting topics. *)
+    topics : Topic.t list;  (** Optional. The resulting topics. *)
   }
 
   val jsont : t Jsont.t
@@ -608,8 +606,7 @@ end
 @canonical Gcloud_pubsub_v1.Publish_request *)
 module Publish_request : sig
   type t = {
-    messages : Pubsub_message.t list option;
-        (** Required. The messages to publish. *)
+    messages : Pubsub_message.t list;  (** Required. The messages to publish. *)
   }
 
   val jsont : t Jsont.t
@@ -624,7 +621,7 @@ end
 @canonical Gcloud_pubsub_v1.Publish_response *)
 module Publish_response : sig
   type t = {
-    message_ids : string list option;
+    message_ids : string list;
         (** Optional. The server-assigned ID of each published message, in the same order as the messages in the request. IDs are guaranteed to be unique within the topic. *)
   }
 

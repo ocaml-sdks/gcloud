@@ -18,10 +18,9 @@ let list ?page_size ?page_token ?parent () =
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
             ~items:(fun r ->
-              match r.Schemas_1.List_effective_tags_response.effective_tags with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
+              r.Schemas_1.List_effective_tags_response.effective_tags)
             ~next:(fun r ->
-              r.Schemas_1.List_effective_tags_response.next_page_token)
+              Stdlib.Option.Some
+                r.Schemas_1.List_effective_tags_response.next_page_token)
             Schemas_1.List_effective_tags_response.jsont))
     ()

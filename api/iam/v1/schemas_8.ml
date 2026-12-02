@@ -29,62 +29,79 @@ end
 
 module Role = struct
   type t = {
-    deleted : bool option;
-    description : string option;
-    etag : string option;
-    included_permissions : string list option;
-    name : string option;
-    stage : Role_stage.t option;
-    title : string option;
+    deleted : bool;
+    description : string;
+    etag : string;
+    included_permissions : string list;
+    name : string;
+    stage : Role_stage.t;
+    title : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Role"
       (fun deleted description etag included_permissions name stage title ->
         { deleted; description; etag; included_permissions; name; stage; title })
-    |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "deleted"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "description"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "etag" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "etag"
+         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
     |> Jsont.Object.mem "includedPermissions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.included_permissions)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "stage" (Jsont.option Role_stage.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "stage"
+         (Gcloud_runtime.lenient Role_stage.ALPHA Role_stage.jsont)
+         ~dec_absent:Role_stage.ALPHA
+         ~enc_omit:(fun v -> v = Role_stage.ALPHA)
          ~enc:(fun (r : t) -> r.stage)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "title"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?deleted ?description ?etag ?included_permissions ?name ?stage ?title
-      () =
+  let make ?(deleted = false) ?(description = "") ?(etag = "")
+      ?(included_permissions = []) ?(name = "") ?(stage = Role_stage.ALPHA)
+      ?(title = "") () =
     { deleted; description; etag; included_permissions; name; stage; title }
 end
 
 module List_roles_response = struct
-  type t = { next_page_token : string option; roles : Role.t list option }
+  type t = { next_page_token : string; roles : Role.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"List_roles_response" (fun next_page_token roles ->
         { next_page_token; roles })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "roles"
-         (Jsont.option (Jsont.list Role.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Role.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.roles)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?roles () = { next_page_token; roles }
+  let make ?(next_page_token = "") ?(roles = []) () = { next_page_token; roles }
 end

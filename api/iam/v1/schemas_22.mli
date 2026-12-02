@@ -31,13 +31,13 @@ end
 @canonical Gcloud_iam_v1.Query_grantable_roles_request *)
 module Query_grantable_roles_request : sig
   type t = {
-    full_resource_name : string option;
+    full_resource_name : string;
         (** Required. Required. The full resource name to query from the list of grantable roles. The name follows the Google Cloud Platform resource format. For example, a Cloud Platform project with id [my-project] will be named [//cloudresourcemanager.googleapis.com/projects/my-project]. *)
-    page_size : int option;
+    page_size : int;
         (** Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 3,000. *)
-    page_token : string option;
+    page_token : string;
         (** Optional pagination token returned in an earlier QueryGrantableRolesResponse. *)
-    view : Query_grantable_roles_request_view.t option;
+    view : Query_grantable_roles_request_view.t;
   }
 
   val jsont : t Jsont.t
@@ -58,9 +58,9 @@ end
 @canonical Gcloud_iam_v1.Query_grantable_roles_response *)
 module Query_grantable_roles_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** To retrieve the next page of results, set [QueryGrantableRolesRequest.page_token] to this value. *)
-    roles : Role.t list option;  (** The list of matching roles. *)
+    roles : Role.t list;  (** The list of matching roles. *)
   }
 
   val jsont : t Jsont.t

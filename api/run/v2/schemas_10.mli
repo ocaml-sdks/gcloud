@@ -30,9 +30,9 @@ module Container_status : sig
   type t = {
     build_status : Build_status.t option;
         (** Output only. The build status of the container image. *)
-    image_digest : string option;
+    image_digest : string;
         (** ImageDigest holds the resolved digest for the image specified and resolved during the creation of Revision. This field holds the digest value regardless of whether a tag or digest was originally specified in the Container object. *)
-    name : string option;  (** The name of the container, if specified. *)
+    name : string;  (** The name of the container, if specified. *)
   }
 
   val jsont : t Jsont.t

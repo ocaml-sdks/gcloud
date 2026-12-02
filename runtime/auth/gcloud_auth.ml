@@ -1539,7 +1539,7 @@ module Make (Io : IO) = struct
             Error
               (Unsupported
                  "service_account keys need RS256 signing: link \
-                  gcloud.auth-service-account and pass \
+                  gcloud-auth-service-account and pass \
                   ~signer_of_pem:Gcloud_auth_service_account.signer")
         | Some of_pem -> (
             match of_pem k.private_key with

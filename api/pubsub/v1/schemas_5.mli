@@ -21,9 +21,9 @@ end
 @canonical Gcloud_pubsub_v1.Ai_inference *)
 module Ai_inference : sig
   type t = {
-    endpoint : string option;
+    endpoint : string;
         (** Required. An endpoint to a Vertex AI model of the form [projects/{project}/locations/{location}/endpoints/{endpoint}] or [projects/{project}/locations/{location}/publishers/{publisher}/models/{model}]. Vertex AI API requests will be sent to this endpoint. *)
-    service_account_email : string option;
+    service_account_email : string;
         (** Optional. The service account to use to make prediction requests against endpoints. The resource creator or updater that specifies this field must have [iam.serviceAccounts.actAs] permission on the service account. If not specified, the Pub/Sub {{:https://cloud.google.com/iam/docs/service-agents} service agent}, service-\{project_number\}\@gcp-sa-pubsub.iam.gserviceaccount.com, is used. *)
     unstructured_inference : Unstructured_inference.t option;
         (** Optional. Requests and responses can be any arbitrary JSON object. *)
@@ -86,9 +86,9 @@ end
 @canonical Gcloud_pubsub_v1.Compression *)
 module Compression : sig
   type t = {
-    compression_algorithm : Compression_compression_algorithm.t option;
+    compression_algorithm : Compression_compression_algorithm.t;
         (** Required. Specifies the compression algorithm to use. *)
-    compression_mode : Compression_compression_mode.t option;
+    compression_mode : Compression_compression_mode.t;
         (** Required. Specifies whether to compress or decompress the message. *)
   }
 
@@ -108,9 +108,9 @@ end
 @canonical Gcloud_pubsub_v1.Java_script_udf *)
 module Java_script_udf : sig
   type t = {
-    code : string option;
+    code : string;
         (** Required. JavaScript code that contains a function [function_name] with the below signature: [/** * Transforms a Pub/Sub message. * @return {(Object)>|null)} - To * filter a message, return `null`. To transform a message return a map * with the following keys: * - (required) 'data' : {string} * - (optional) 'attributes' : {Object} * Returning empty `attributes` will remove all attributes from the * message. * * @param {(Object)>} Pub/Sub * message. Keys: * - (required) 'data' : {string} * - (required) 'attributes' : {Object} * * @param {Object} metadata - Pub/Sub message metadata. * Keys: * - (optional) 'message_id' : {string} * - (optional) 'publish_time': {string} YYYY-MM-DDTHH:MM:SSZ format * - (optional) 'ordering_key': {string} */ function (message, metadata) { }] *)
-    function_name : string option;
+    function_name : string;
         (** Required. Name of the JavasScript function that should applied to Pub/Sub messages. *)
   }
 
@@ -130,9 +130,9 @@ module Message_transform : sig
         (** Optional. AI Inference. Specifies the Vertex AI endpoint that inference requests built from the Pub/Sub message data and provided parameters will be sent to. *)
     compression : Compression.t option;
         (** Optional. Compression/Decompression. *)
-    disabled : bool option;
+    disabled : bool;
         (** Optional. If true, the transform is disabled and will not be applied to messages. Defaults to [false]. *)
-    enabled : bool option;
+    enabled : bool;
         (** Optional. This field is deprecated, use the [disabled] field to disable transforms.
 
 {b Deprecated.} *)
@@ -159,13 +159,13 @@ end
 @canonical Gcloud_pubsub_v1.Pubsub_message *)
 module Pubsub_message : sig
   type t = {
-    attributes : string Gcloud_runtime.String_map.t option;
+    attributes : string Gcloud_runtime.String_map.t;
         (** Optional. Attributes for this message. If this field is empty, the message must contain non-empty data. This can be used to filter messages on the subscription. *)
-    data : string option;
+    data : string;
         (** Optional. The message data field. If this field is empty, the message must contain at least one attribute. *)
-    message_id : string option;
+    message_id : string;
         (** ID of this message, assigned by the server when the message is published. Guaranteed to be unique within the topic. This value may be read by a subscriber that receives a [PubsubMessage] via a [Pull] call or a push delivery. It must not be populated by the publisher in a [Publish] call. *)
-    ordering_key : string option;
+    ordering_key : string;
         (** Optional. If non-empty, identifies related messages for which publish order should be respected. If a [Subscription] has [enable_message_ordering] set to [true], messages published with the same non-empty [ordering_key] value will be delivered to subscribers in the order in which they are received by the Pub/Sub system. All [PubsubMessage]s published in a given [PublishRequest] must specify the same [ordering_key] value. For more information, see {{:https://cloud.google.com/pubsub/docs/ordering} ordering messages}. *)
     publish_time : string option;
         (** The time at which the message was published, populated by the server when it receives the [Publish] call. It must not be populated by the publisher in a [Publish] call. *)

@@ -54,13 +54,13 @@ module Project : sig
     create_time : string option;  (** Output only. Creation time. *)
     delete_time : string option;
         (** Output only. The time at which this resource was requested for deletion. *)
-    display_name : string option;
+    display_name : string;
         (** Optional. A user-assigned display name of the project. When present it must be between 4 to 30 characters. Allowed characters are: lowercase and uppercase letters, numbers, hyphen, single-quote, double-quote, space, and exclamation point. Example: [My Project] *)
-    etag : string option;
+    etag : string;
         (** Output only. A checksum computed by the server based on the current value of the Project resource. This may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. *)
     is_management_project : bool option;
         (** Output only. If [true], this project is a Management Project. A Management Project manages dedicated project groups for specific purposes (e.g., agent management or app management). *)
-    labels : string Gcloud_runtime.String_map.t option;
+    labels : string Gcloud_runtime.String_map.t;
         [@ocaml.doc
           "Optional. The labels associated with this project. Label keys must \
            be between 1 and 63 characters long and must conform to the \
@@ -74,17 +74,16 @@ module Project : sig
            [\"myBusinessDimension\" : \"businessValue\"]"]
     management_type : Project_management_type.t option;
         (** Output only. The type of Management Project. This field is only populated if [is_management_project] is [true]. *)
-    name : string option;
+    name : string;
         [@ocaml.doc
           "Output only. The unique resource name of the project. It is an \
            int64 generated number prefixed by \"projects/\". Example: \
            [projects/415104041262]"]
-    parent : string option;
+    parent : string;
         (** Optional. A reference to a parent Resource. eg., [organizations/123] or [folders/876]. *)
-    project_id : string option;
+    project_id : string;
         (** Immutable. The unique, user-assigned id of the project. It must be 6 to 30 lowercase ASCII letters, digits, or hyphens. It must start with a letter. Trailing hyphens are prohibited. Example: [tokyo-rain-123] *)
-    state : Project_state.t option;
-        (** Output only. The project lifecycle state. *)
+    state : Project_state.t;  (** Output only. The project lifecycle state. *)
     tags : string Gcloud_runtime.String_map.t option;
         [@ocaml.doc
           "Optional. Input only. Immutable. Tag keys/values directly bound to \
@@ -124,9 +123,9 @@ end
 @canonical Gcloud_cloudresourcemanager_v3.List_projects_response *)
 module List_projects_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** Pagination token. If the result set is too large to fit in a single response, this token is returned. It encodes the position of the current result cursor. Feeding this value into a new list request with the [page_token] parameter gives the next page of the results. When [next_page_token] is not filled in, there is no next page and the list returned is the last page in the result set. Pagination tokens have a limited lifetime. *)
-    projects : Project.t list option;
+    projects : Project.t list;
         (** The list of Projects under the parent. This list can be paginated. *)
   }
 
@@ -142,7 +141,7 @@ end
 @canonical Gcloud_cloudresourcemanager_v3.Move_project_request *)
 module Move_project_request : sig
   type t = {
-    destination_parent : string option;
+    destination_parent : string;
         (** Required. The new parent to move the Project under. *)
   }
 
@@ -158,9 +157,9 @@ end
 @canonical Gcloud_cloudresourcemanager_v3.Search_projects_response *)
 module Search_projects_response : sig
   type t = {
-    next_page_token : string option;
+    next_page_token : string;
         (** Pagination token. If the result set is too large to fit in a single response, this token is returned. It encodes the position of the current result cursor. Feeding this value into a new list request with the [page_token] parameter gives the next page of the results. When [next_page_token] is not filled in, there is no next page and the list returned is the last page in the result set. Pagination tokens have a limited lifetime. *)
-    projects : Project.t list option;
+    projects : Project.t list;
         (** The list of Projects that matched the list filter query. This list can be paginated. *)
   }
 

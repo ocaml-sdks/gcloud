@@ -31,8 +31,8 @@ end
 module Container_status = struct
   type t = {
     build_status : Build_status.t option;
-    image_digest : string option;
-    name : string option;
+    image_digest : string;
+    name : string;
   }
 
   let jsont =
@@ -42,14 +42,18 @@ module Container_status = struct
     |> Jsont.Object.mem "buildStatus" (Jsont.option Build_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.build_status)
-    |> Jsont.Object.mem "imageDigest" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "imageDigest"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.image_digest)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?build_status ?image_digest ?name () =
+  let make ?build_status ?(image_digest = "") ?(name = "") () =
     { build_status; image_digest; name }
 end

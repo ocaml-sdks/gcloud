@@ -31,8 +31,8 @@ end
 module Index_config = struct
   type t = {
     create_time : string option;
-    field_path : string option;
-    type_ : Index_config_type.t option;
+    field_path : string;
+    type_ : Index_config_type.t;
   }
 
   let jsont =
@@ -41,15 +41,21 @@ module Index_config = struct
     |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "fieldPath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "fieldPath"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.field_path)
-    |> Jsont.Object.mem "type" (Jsont.option Index_config_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "type"
+         (Gcloud_runtime.lenient Index_config_type.INDEX_TYPE_UNSPECIFIED
+            Index_config_type.jsont)
+         ~dec_absent:Index_config_type.INDEX_TYPE_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Index_config_type.INDEX_TYPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?create_time ?field_path ?type_ () =
+  let make ?create_time ?(field_path = "")
+      ?(type_ = Index_config_type.INDEX_TYPE_UNSPECIFIED) () =
     { create_time; field_path; type_ }
 end
 
@@ -88,16 +94,16 @@ end
 
 module Log_bucket = struct
   type t = {
-    analytics_enabled : bool option;
+    analytics_enabled : bool;
     cmek_settings : Cmek_settings.t option;
     create_time : string option;
-    description : string option;
-    index_configs : Index_config.t list option;
-    lifecycle_state : Log_bucket_lifecycle_state.t option;
-    locked : bool option;
-    name : string option;
-    restricted_fields : string list option;
-    retention_days : int option;
+    description : string;
+    index_configs : Index_config.t list;
+    lifecycle_state : Log_bucket_lifecycle_state.t;
+    locked : bool;
+    name : string;
+    restricted_fields : string list;
+    retention_days : int;
     update_time : string option;
   }
 
@@ -129,8 +135,10 @@ module Log_bucket = struct
           retention_days;
           update_time;
         })
-    |> Jsont.Object.mem "analyticsEnabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "analyticsEnabled"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.analytics_enabled)
     |> Jsont.Object.mem "cmekSettings" (Jsont.option Cmek_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -138,38 +146,55 @@ module Log_bucket = struct
     |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "description"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "indexConfigs"
-         (Jsont.option (Jsont.list Index_config.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Index_config.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.index_configs)
     |> Jsont.Object.mem "lifecycleState"
-         (Jsont.option Log_bucket_lifecycle_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Log_bucket_lifecycle_state.LIFECYCLE_STATE_UNSPECIFIED
+            Log_bucket_lifecycle_state.jsont)
+         ~dec_absent:Log_bucket_lifecycle_state.LIFECYCLE_STATE_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v = Log_bucket_lifecycle_state.LIFECYCLE_STATE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.lifecycle_state)
-    |> Jsont.Object.mem "locked" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "locked"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.locked)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "restrictedFields"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.restricted_fields)
-    |> Jsont.Object.mem "retentionDays" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "retentionDays"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.retention_days)
     |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?analytics_enabled ?cmek_settings ?create_time ?description
-      ?index_configs ?lifecycle_state ?locked ?name ?restricted_fields
-      ?retention_days ?update_time () =
+  let make ?(analytics_enabled = false) ?cmek_settings ?create_time
+      ?(description = "") ?(index_configs = [])
+      ?(lifecycle_state =
+        Log_bucket_lifecycle_state.LIFECYCLE_STATE_UNSPECIFIED)
+      ?(locked = false) ?(name = "") ?(restricted_fields = [])
+      ?(retention_days = 0) ?update_time () =
     {
       analytics_enabled;
       cmek_settings;
@@ -186,24 +211,25 @@ module Log_bucket = struct
 end
 
 module List_buckets_response = struct
-  type t = {
-    buckets : Log_bucket.t list option;
-    next_page_token : string option;
-  }
+  type t = { buckets : Log_bucket.t list; next_page_token : string }
 
   let jsont =
     Jsont.Object.map ~kind:"List_buckets_response"
       (fun buckets next_page_token -> { buckets; next_page_token })
     |> Jsont.Object.mem "buckets"
-         (Jsont.option (Jsont.list Log_bucket.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Log_bucket.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.buckets)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?buckets ?next_page_token () = { buckets; next_page_token }
+  let make ?(buckets = []) ?(next_page_token = "") () =
+    { buckets; next_page_token }
 end
 
 module Undelete_bucket_request = struct

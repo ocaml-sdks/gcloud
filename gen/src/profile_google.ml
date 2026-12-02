@@ -69,6 +69,20 @@ let status_operations : Discovery.status_operation list =
 let operation_names =
   [ ("storage", "projects/_/buckets/{bucket}/operations/{operationId}") ]
 
+(* APIs whose members all stay [option] whatever gen/annotations says
+   (PLAN 6.6), and why. The REST-first ones have proto-backed REST servers
+   whose presence was not shown to follow proto3 (dev/notes/presence.md);
+   the presence tool does not annotate them either. An API whose server
+   contradicts the rule live goes here too. *)
+let presence_excluded =
+  [
+    ("storage", "REST-first API (PLAN 6.6)");
+    ("compute", "REST-first API (PLAN 6.6)");
+    ("bigquery", "REST-first API (PLAN 6.6)");
+    ("sqladmin", "REST-first API (PLAN 6.6)");
+    ("container", "REST-first API (PLAN 6.6)");
+  ]
+
 (* Paragraphs added to a method's docs. [lib]: the library's main module,
    through which docs refer to its schemas. *)
 let docs ?lib o =

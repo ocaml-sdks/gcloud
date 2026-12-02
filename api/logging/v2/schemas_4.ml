@@ -5,22 +5,23 @@
 module Log_exclusion = Schemas_1.Log_exclusion
 
 module List_exclusions_response = struct
-  type t = {
-    exclusions : Log_exclusion.t list option;
-    next_page_token : string option;
-  }
+  type t = { exclusions : Log_exclusion.t list; next_page_token : string }
 
   let jsont =
     Jsont.Object.map ~kind:"List_exclusions_response"
       (fun exclusions next_page_token -> { exclusions; next_page_token })
     |> Jsont.Object.mem "exclusions"
-         (Jsont.option (Jsont.list Log_exclusion.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Log_exclusion.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.exclusions)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?exclusions ?next_page_token () = { exclusions; next_page_token }
+  let make ?(exclusions = []) ?(next_page_token = "") () =
+    { exclusions; next_page_token }
 end

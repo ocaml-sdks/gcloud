@@ -46,14 +46,14 @@ end
 
 module Permission = struct
   type t = {
-    api_disabled : bool option;
-    custom_roles_support_level : Permission_custom_roles_support_level.t option;
-    description : string option;
-    name : string option;
-    only_in_predefined_roles : bool option;
-    primary_permission : string option;
-    stage : Permission_stage.t option;
-    title : string option;
+    api_disabled : bool;
+    custom_roles_support_level : Permission_custom_roles_support_level.t;
+    description : string;
+    name : string;
+    only_in_predefined_roles : bool;
+    primary_permission : string;
+    stage : Permission_stage.t;
+    title : string;
   }
 
   let jsont =
@@ -78,35 +78,56 @@ module Permission = struct
           stage;
           title;
         })
-    |> Jsont.Object.mem "apiDisabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "apiDisabled"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.api_disabled)
     |> Jsont.Object.mem "customRolesSupportLevel"
-         (Jsont.option Permission_custom_roles_support_level.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Permission_custom_roles_support_level.SUPPORTED
+            Permission_custom_roles_support_level.jsont)
+         ~dec_absent:Permission_custom_roles_support_level.SUPPORTED
+         ~enc_omit:(fun v ->
+           v = Permission_custom_roles_support_level.SUPPORTED)
          ~enc:(fun (r : t) -> r.custom_roles_support_level)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "description"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "onlyInPredefinedRoles" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "onlyInPredefinedRoles"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.only_in_predefined_roles)
-    |> Jsont.Object.mem "primaryPermission" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "primaryPermission"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.primary_permission)
-    |> Jsont.Object.mem "stage" (Jsont.option Permission_stage.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "stage"
+         (Gcloud_runtime.lenient Permission_stage.ALPHA Permission_stage.jsont)
+         ~dec_absent:Permission_stage.ALPHA
+         ~enc_omit:(fun v -> v = Permission_stage.ALPHA)
          ~enc:(fun (r : t) -> r.stage)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "title"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?api_disabled ?custom_roles_support_level ?description ?name
-      ?only_in_predefined_roles ?primary_permission ?stage ?title () =
+  let make ?(api_disabled = false)
+      ?(custom_roles_support_level =
+        Permission_custom_roles_support_level.SUPPORTED) ?(description = "")
+      ?(name = "") ?(only_in_predefined_roles = false)
+      ?(primary_permission = "") ?(stage = Permission_stage.ALPHA) ?(title = "")
+      () =
     {
       api_disabled;
       custom_roles_support_level;
@@ -120,48 +141,51 @@ module Permission = struct
 end
 
 module Query_testable_permissions_request = struct
-  type t = {
-    full_resource_name : string option;
-    page_size : int option;
-    page_token : string option;
-  }
+  type t = { full_resource_name : string; page_size : int; page_token : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Query_testable_permissions_request"
       (fun full_resource_name page_size page_token ->
         { full_resource_name; page_size; page_token })
-    |> Jsont.Object.mem "fullResourceName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "fullResourceName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.full_resource_name)
-    |> Jsont.Object.mem "pageSize" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "pageSize"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.page_size)
-    |> Jsont.Object.mem "pageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "pageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.page_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?full_resource_name ?page_size ?page_token () =
+  let make ?(full_resource_name = "") ?(page_size = 0) ?(page_token = "") () =
     { full_resource_name; page_size; page_token }
 end
 
 module Query_testable_permissions_response = struct
-  type t = {
-    next_page_token : string option;
-    permissions : Permission.t list option;
-  }
+  type t = { next_page_token : string; permissions : Permission.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Query_testable_permissions_response"
       (fun next_page_token permissions -> { next_page_token; permissions })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "permissions"
-         (Jsont.option (Jsont.list Permission.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Permission.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?permissions () = { next_page_token; permissions }
+  let make ?(next_page_token = "") ?(permissions = []) () =
+    { next_page_token; permissions }
 end

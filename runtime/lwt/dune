@@ -3,10 +3,11 @@
 
 (library
  (name gcloud_lwt)
- (public_name gcloud.lwt)
+ (public_name gcloud-lwt)
  (libraries
   gcloud.runtime
   gcloud.auth
+  gcloud.media
   cloudflare-api.runtime
   cloudflare-api-lwt
   lwt

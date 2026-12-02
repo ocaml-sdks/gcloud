@@ -5,7 +5,7 @@
 @canonical Gcloud_logging_v2.Cmek_settings *)
 module Cmek_settings : sig
   type t = {
-    kms_key_name : string option;
+    kms_key_name : string;
         [@ocaml.doc
           "Optional. The resource name for the configured Cloud KMS key.KMS \
            key name format: \
@@ -25,7 +25,7 @@ module Cmek_settings : sig
            to an empty string.See Configure CMEK for Cloud Logging \
            (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) \
            for more information."]
-    kms_key_version_name : string option;
+    kms_key_version_name : string;
         [@ocaml.doc
           "Output only. The CryptoKeyVersion resource name for the configured \
            Cloud KMS key.KMS key name format: \
@@ -37,9 +37,8 @@ module Cmek_settings : sig
            populated in cases where the CMEK settings are bound to a single \
            key version.If this field is populated, the kms_key is tied to a \
            specific CryptoKeyVersion."]
-    name : string option;
-        (** Output only. The resource name of the CMEK settings. *)
-    service_account_id : string option;
+    name : string;  (** Output only. The resource name of the CMEK settings. *)
+    service_account_id : string;
         (** Output only. The service account that will be used by the Log Router to access your Cloud KMS key.Before enabling CMEK for Log Router, you must first assign the cloudkms.cryptoKeyEncrypterDecrypter role to the service account that the Log Router will use to access your Cloud KMS key. Use GetCmekSettings to obtain the service account ID.See Configure CMEK for Cloud Logging (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) for more information. *)
   }
 

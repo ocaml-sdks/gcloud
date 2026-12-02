@@ -46,15 +46,15 @@ module Project = struct
     configured_capabilities : string list option;
     create_time : string option;
     delete_time : string option;
-    display_name : string option;
-    etag : string option;
+    display_name : string;
+    etag : string;
     is_management_project : bool option;
-    labels : string Gcloud_runtime.String_map.t option;
+    labels : string Gcloud_runtime.String_map.t;
     management_type : Project_management_type.t option;
-    name : string option;
-    parent : string option;
-    project_id : string option;
-    state : Project_state.t option;
+    name : string;
+    parent : string;
+    project_id : string;
+    state : Project_state.t;
     tags : string Gcloud_runtime.String_map.t option;
     update_time : string option;
   }
@@ -103,34 +103,49 @@ module Project = struct
     |> Jsont.Object.mem "deleteTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_time)
-    |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "displayName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "etag"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
     |> Jsont.Object.mem "isManagementProject" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_management_project)
     |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.mem "managementType"
          (Jsont.option Project_management_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.management_type)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "parent"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.mem "projectId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "projectId"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.project_id)
-    |> Jsont.Object.mem "state" (Jsont.option Project_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "state"
+         (Gcloud_runtime.lenient Project_state.STATE_UNSPECIFIED
+            Project_state.jsont)
+         ~dec_absent:Project_state.STATE_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Project_state.STATE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
@@ -141,9 +156,11 @@ module Project = struct
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?configured_capabilities ?create_time ?delete_time ?display_name
-      ?etag ?is_management_project ?labels ?management_type ?name ?parent
-      ?project_id ?state ?tags ?update_time () =
+  let make ?configured_capabilities ?create_time ?delete_time
+      ?(display_name = "") ?(etag = "") ?is_management_project
+      ?(labels = Gcloud_runtime.String_map.empty) ?management_type ?(name = "")
+      ?(parent = "") ?(project_id = "")
+      ?(state = Project_state.STATE_UNSPECIFIED) ?tags ?update_time () =
     {
       configured_capabilities;
       create_time;
@@ -163,53 +180,63 @@ module Project = struct
 end
 
 module List_projects_response = struct
-  type t = { next_page_token : string option; projects : Project.t list option }
+  type t = { next_page_token : string; projects : Project.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"List_projects_response"
       (fun next_page_token projects -> { next_page_token; projects })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "projects"
-         (Jsont.option (Jsont.list Project.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Project.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.projects)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?projects () = { next_page_token; projects }
+  let make ?(next_page_token = "") ?(projects = []) () =
+    { next_page_token; projects }
 end
 
 module Move_project_request = struct
-  type t = { destination_parent : string option }
+  type t = { destination_parent : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Move_project_request" (fun destination_parent ->
         { destination_parent })
-    |> Jsont.Object.mem "destinationParent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "destinationParent"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.destination_parent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?destination_parent () = { destination_parent }
+  let make ?(destination_parent = "") () = { destination_parent }
 end
 
 module Search_projects_response = struct
-  type t = { next_page_token : string option; projects : Project.t list option }
+  type t = { next_page_token : string; projects : Project.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Search_projects_response"
       (fun next_page_token projects -> { next_page_token; projects })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "projects"
-         (Jsont.option (Jsont.list Project.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Project.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.projects)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?projects () = { next_page_token; projects }
+  let make ?(next_page_token = "") ?(projects = []) () =
+    { next_page_token; projects }
 end
 
 module Undelete_project_request = struct

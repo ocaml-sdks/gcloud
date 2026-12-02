@@ -52,9 +52,8 @@ end
 
 module Create_service_account_key_request = struct
   type t = {
-    key_algorithm : Create_service_account_key_request_key_algorithm.t option;
-    private_key_type :
-      Create_service_account_key_request_private_key_type.t option;
+    key_algorithm : Create_service_account_key_request_key_algorithm.t;
+    private_key_type : Create_service_account_key_request_private_key_type.t;
   }
 
   let jsont =
@@ -62,16 +61,35 @@ module Create_service_account_key_request = struct
       (fun key_algorithm private_key_type ->
         { key_algorithm; private_key_type })
     |> Jsont.Object.mem "keyAlgorithm"
-         (Jsont.option Create_service_account_key_request_key_algorithm.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Create_service_account_key_request_key_algorithm.KEY_ALG_UNSPECIFIED
+            Create_service_account_key_request_key_algorithm.jsont)
+         ~dec_absent:
+           Create_service_account_key_request_key_algorithm.KEY_ALG_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v
+           = Create_service_account_key_request_key_algorithm
+             .KEY_ALG_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.key_algorithm)
     |> Jsont.Object.mem "privateKeyType"
-         (Jsont.option Create_service_account_key_request_private_key_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Create_service_account_key_request_private_key_type.TYPE_UNSPECIFIED
+            Create_service_account_key_request_private_key_type.jsont)
+         ~dec_absent:
+           Create_service_account_key_request_private_key_type.TYPE_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v
+           = Create_service_account_key_request_private_key_type
+             .TYPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.private_key_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?key_algorithm ?private_key_type () =
+  let make
+      ?(key_algorithm =
+        Create_service_account_key_request_key_algorithm.KEY_ALG_UNSPECIFIED)
+      ?(private_key_type =
+        Create_service_account_key_request_private_key_type.TYPE_UNSPECIFIED) ()
+      =
     { key_algorithm; private_key_type }
 end
 
@@ -267,15 +285,15 @@ end
 module Service_account_key = struct
   type t = {
     disable_reason : Service_account_key_disable_reason.t option;
-    disabled : bool option;
+    disabled : bool;
     extended_status : Extended_status.t list option;
-    key_algorithm : Service_account_key_key_algorithm.t option;
-    key_origin : Service_account_key_key_origin.t option;
-    key_type : Service_account_key_key_type.t option;
-    name : string option;
-    private_key_data : string option;
-    private_key_type : Service_account_key_private_key_type.t option;
-    public_key_data : string option;
+    key_algorithm : Service_account_key_key_algorithm.t;
+    key_origin : Service_account_key_key_origin.t;
+    key_type : Service_account_key_key_type.t;
+    name : string;
+    private_key_data : string;
+    private_key_type : Service_account_key_private_key_type.t;
+    public_key_data : string;
     valid_after_time : string option;
     valid_before_time : string option;
   }
@@ -314,37 +332,61 @@ module Service_account_key = struct
          (Jsont.option Service_account_key_disable_reason.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disable_reason)
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "disabled"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.disabled)
     |> Jsont.Object.mem "extendedStatus"
          (Jsont.option (Jsont.list Extended_status.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.extended_status)
     |> Jsont.Object.mem "keyAlgorithm"
-         (Jsont.option Service_account_key_key_algorithm.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Service_account_key_key_algorithm.KEY_ALG_UNSPECIFIED
+            Service_account_key_key_algorithm.jsont)
+         ~dec_absent:Service_account_key_key_algorithm.KEY_ALG_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v = Service_account_key_key_algorithm.KEY_ALG_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.key_algorithm)
     |> Jsont.Object.mem "keyOrigin"
-         (Jsont.option Service_account_key_key_origin.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Service_account_key_key_origin.ORIGIN_UNSPECIFIED
+            Service_account_key_key_origin.jsont)
+         ~dec_absent:Service_account_key_key_origin.ORIGIN_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v = Service_account_key_key_origin.ORIGIN_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.key_origin)
     |> Jsont.Object.mem "keyType"
-         (Jsont.option Service_account_key_key_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Service_account_key_key_type.KEY_TYPE_UNSPECIFIED
+            Service_account_key_key_type.jsont)
+         ~dec_absent:Service_account_key_key_type.KEY_TYPE_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v = Service_account_key_key_type.KEY_TYPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.key_type)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "privateKeyData" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "privateKeyData"
+         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.private_key_data)
     |> Jsont.Object.mem "privateKeyType"
-         (Jsont.option Service_account_key_private_key_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient
+            Service_account_key_private_key_type.TYPE_UNSPECIFIED
+            Service_account_key_private_key_type.jsont)
+         ~dec_absent:Service_account_key_private_key_type.TYPE_UNSPECIFIED
+         ~enc_omit:(fun v ->
+           v = Service_account_key_private_key_type.TYPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.private_key_type)
-    |> Jsont.Object.mem "publicKeyData" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "publicKeyData"
+         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.public_key_data)
     |> Jsont.Object.mem "validAfterTime" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -354,9 +396,14 @@ module Service_account_key = struct
          ~enc:(fun (r : t) -> r.valid_before_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?disable_reason ?disabled ?extended_status ?key_algorithm ?key_origin
-      ?key_type ?name ?private_key_data ?private_key_type ?public_key_data
-      ?valid_after_time ?valid_before_time () =
+  let make ?disable_reason ?(disabled = false) ?extended_status
+      ?(key_algorithm = Service_account_key_key_algorithm.KEY_ALG_UNSPECIFIED)
+      ?(key_origin = Service_account_key_key_origin.ORIGIN_UNSPECIFIED)
+      ?(key_type = Service_account_key_key_type.KEY_TYPE_UNSPECIFIED)
+      ?(name = "") ?(private_key_data = "")
+      ?(private_key_type =
+        Service_account_key_private_key_type.TYPE_UNSPECIFIED)
+      ?(public_key_data = "") ?valid_after_time ?valid_before_time () =
     {
       disable_reason;
       disabled;
@@ -374,30 +421,33 @@ module Service_account_key = struct
 end
 
 module List_service_account_keys_response = struct
-  type t = { keys : Service_account_key.t list option }
+  type t = { keys : Service_account_key.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"List_service_account_keys_response" (fun keys ->
         { keys })
     |> Jsont.Object.mem "keys"
-         (Jsont.option (Jsont.list Service_account_key.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Service_account_key.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.keys)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?keys () = { keys }
+  let make ?(keys = []) () = { keys }
 end
 
 module Upload_service_account_key_request = struct
-  type t = { public_key_data : string option }
+  type t = { public_key_data : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Upload_service_account_key_request"
       (fun public_key_data -> { public_key_data })
-    |> Jsont.Object.mem "publicKeyData" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "publicKeyData"
+         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.public_key_data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?public_key_data () = { public_key_data }
+  let make ?(public_key_data = "") () = { public_key_data }
 end

@@ -28,10 +28,8 @@ let list ~parent ?page_size ?page_token ?resource_names () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r ->
-              match r.Schemas_18.List_logs_response.log_names with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_18.List_logs_response.next_page_token)
+            ~items:(fun r -> r.Schemas_18.List_logs_response.log_names)
+            ~next:(fun r ->
+              Stdlib.Option.Some r.Schemas_18.List_logs_response.next_page_token)
             Schemas_18.List_logs_response.jsont))
     ()

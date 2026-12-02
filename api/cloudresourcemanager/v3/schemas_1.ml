@@ -4,12 +4,12 @@
 
 module Effective_tag = struct
   type t = {
-    inherited : bool option;
-    namespaced_tag_key : string option;
-    namespaced_tag_value : string option;
-    tag_key : string option;
-    tag_key_parent_name : string option;
-    tag_value : string option;
+    inherited : bool;
+    namespaced_tag_key : string;
+    namespaced_tag_value : string;
+    tag_key : string;
+    tag_key_parent_name : string;
+    tag_value : string;
   }
 
   let jsont =
@@ -30,28 +30,41 @@ module Effective_tag = struct
           tag_key_parent_name;
           tag_value;
         })
-    |> Jsont.Object.mem "inherited" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "inherited"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.inherited)
-    |> Jsont.Object.mem "namespacedTagKey" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "namespacedTagKey"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.namespaced_tag_key)
-    |> Jsont.Object.mem "namespacedTagValue" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "namespacedTagValue"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.namespaced_tag_value)
-    |> Jsont.Object.mem "tagKey" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "tagKey"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.tag_key)
-    |> Jsont.Object.mem "tagKeyParentName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "tagKeyParentName"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.tag_key_parent_name)
-    |> Jsont.Object.mem "tagValue" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "tagValue"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.tag_value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?inherited ?namespaced_tag_key ?namespaced_tag_value ?tag_key
-      ?tag_key_parent_name ?tag_value () =
+  let make ?(inherited = false) ?(namespaced_tag_key = "")
+      ?(namespaced_tag_value = "") ?(tag_key = "") ?(tag_key_parent_name = "")
+      ?(tag_value = "") () =
     {
       inherited;
       namespaced_tag_key;
@@ -63,24 +76,24 @@ module Effective_tag = struct
 end
 
 module List_effective_tags_response = struct
-  type t = {
-    effective_tags : Effective_tag.t list option;
-    next_page_token : string option;
-  }
+  type t = { effective_tags : Effective_tag.t list; next_page_token : string }
 
   let jsont =
     Jsont.Object.map ~kind:"List_effective_tags_response"
       (fun effective_tags next_page_token ->
         { effective_tags; next_page_token })
     |> Jsont.Object.mem "effectiveTags"
-         (Jsont.option (Jsont.list Effective_tag.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Effective_tag.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.effective_tags)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?effective_tags ?next_page_token () =
+  let make ?(effective_tags = []) ?(next_page_token = "") () =
     { effective_tags; next_page_token }
 end

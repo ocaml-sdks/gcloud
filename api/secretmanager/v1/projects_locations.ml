@@ -33,11 +33,10 @@ let list ~name ?extra_location_types ?filter ?page_size ?page_token () =
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Page.jsont
-            ~items:(fun r ->
-              match r.Schemas_1.List_locations_response.locations with
-              | Stdlib.Option.Some l -> l
-              | Stdlib.Option.None -> [])
-            ~next:(fun r -> r.Schemas_1.List_locations_response.next_page_token)
+            ~items:(fun r -> r.Schemas_1.List_locations_response.locations)
+            ~next:(fun r ->
+              Stdlib.Option.Some
+                r.Schemas_1.List_locations_response.next_page_token)
             Schemas_1.List_locations_response.jsont))
     ()
 

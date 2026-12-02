@@ -6,8 +6,8 @@ module Expr = Schemas_2.Expr
 
 module Permission_delta = struct
   type t = {
-    added_permissions : string list option;
-    removed_permissions : string list option;
+    added_permissions : string list;
+    removed_permissions : string list;
   }
 
   let jsont =
@@ -15,16 +15,18 @@ module Permission_delta = struct
       (fun added_permissions removed_permissions ->
         { added_permissions; removed_permissions })
     |> Jsont.Object.mem "addedPermissions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.added_permissions)
     |> Jsont.Object.mem "removedPermissions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.removed_permissions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?added_permissions ?removed_permissions () =
+  let make ?(added_permissions = []) ?(removed_permissions = []) () =
     { added_permissions; removed_permissions }
 end
 
@@ -64,46 +66,55 @@ end
 
 module Binding_delta = struct
   type t = {
-    action : Binding_delta_action.t option;
+    action : Binding_delta_action.t;
     condition : Expr.t option;
-    member : string option;
-    role : string option;
+    member : string;
+    role : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Binding_delta" (fun action condition member role ->
         { action; condition; member; role })
-    |> Jsont.Object.mem "action" (Jsont.option Binding_delta_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "action"
+         (Gcloud_runtime.lenient Binding_delta_action.ACTION_UNSPECIFIED
+            Binding_delta_action.jsont)
+         ~dec_absent:Binding_delta_action.ACTION_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Binding_delta_action.ACTION_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.mem "condition" (Jsont.option Expr.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "member" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "member"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.member)
-    |> Jsont.Object.mem "role" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "role"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.role)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?action ?condition ?member ?role () =
+  let make ?(action = Binding_delta_action.ACTION_UNSPECIFIED) ?condition
+      ?(member = "") ?(role = "") () =
     { action; condition; member; role }
 end
 
 module Policy_delta = struct
-  type t = { binding_deltas : Binding_delta.t list option }
+  type t = { binding_deltas : Binding_delta.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Policy_delta" (fun binding_deltas ->
         { binding_deltas })
     |> Jsont.Object.mem "bindingDeltas"
-         (Jsont.option (Jsont.list Binding_delta.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Binding_delta.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.binding_deltas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?binding_deltas () = { binding_deltas }
+  let make ?(binding_deltas = []) () = { binding_deltas }
 end
 
 module Audit_data = struct

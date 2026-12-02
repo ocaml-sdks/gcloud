@@ -6,51 +6,60 @@ module Message_transform = Schemas_5.Message_transform
 module Pubsub_message = Schemas_5.Pubsub_message
 
 module Acknowledge_request = struct
-  type t = { ack_ids : string list option }
+  type t = { ack_ids : string list }
 
   let jsont =
     Jsont.Object.map ~kind:"Acknowledge_request" (fun ack_ids -> { ack_ids })
     |> Jsont.Object.mem "ackIds"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.ack_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ack_ids () = { ack_ids }
+  let make ?(ack_ids = []) () = { ack_ids }
 end
 
 module Analytics_hub_subscription_info = struct
-  type t = { listing : string option; subscription : string option }
+  type t = { listing : string; subscription : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Analytics_hub_subscription_info"
       (fun listing subscription -> { listing; subscription })
-    |> Jsont.Object.mem "listing" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "listing"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.listing)
-    |> Jsont.Object.mem "subscription" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "subscription"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.subscription)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?listing ?subscription () = { listing; subscription }
+  let make ?(listing = "") ?(subscription = "") () = { listing; subscription }
 end
 
 module Avro_config = struct
-  type t = { use_topic_schema : bool option; write_metadata : bool option }
+  type t = { use_topic_schema : bool; write_metadata : bool }
 
   let jsont =
     Jsont.Object.map ~kind:"Avro_config" (fun use_topic_schema write_metadata ->
         { use_topic_schema; write_metadata })
-    |> Jsont.Object.mem "useTopicSchema" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "useTopicSchema"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.use_topic_schema)
-    |> Jsont.Object.mem "writeMetadata" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "writeMetadata"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.write_metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?use_topic_schema ?write_metadata () =
+  let make ?(use_topic_schema = false) ?(write_metadata = false) () =
     { use_topic_schema; write_metadata }
 end
 
@@ -92,13 +101,13 @@ end
 
 module Big_query_config = struct
   type t = {
-    drop_unknown_fields : bool option;
-    service_account_email : string option;
-    state : Big_query_config_state.t option;
-    table : string option;
-    use_table_schema : bool option;
-    use_topic_schema : bool option;
-    write_metadata : bool option;
+    drop_unknown_fields : bool;
+    service_account_email : string;
+    state : Big_query_config_state.t;
+    table : string;
+    use_table_schema : bool;
+    use_topic_schema : bool;
+    write_metadata : bool;
   }
 
   let jsont =
@@ -121,31 +130,48 @@ module Big_query_config = struct
           use_topic_schema;
           write_metadata;
         })
-    |> Jsont.Object.mem "dropUnknownFields" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "dropUnknownFields"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.drop_unknown_fields)
-    |> Jsont.Object.mem "serviceAccountEmail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "serviceAccountEmail"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.service_account_email)
-    |> Jsont.Object.mem "state" (Jsont.option Big_query_config_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "state"
+         (Gcloud_runtime.lenient Big_query_config_state.STATE_UNSPECIFIED
+            Big_query_config_state.jsont)
+         ~dec_absent:Big_query_config_state.STATE_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Big_query_config_state.STATE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "table" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "table"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.table)
-    |> Jsont.Object.mem "useTableSchema" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "useTableSchema"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.use_table_schema)
-    |> Jsont.Object.mem "useTopicSchema" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "useTopicSchema"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.use_topic_schema)
-    |> Jsont.Object.mem "writeMetadata" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "writeMetadata"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.write_metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?drop_unknown_fields ?service_account_email ?state ?table
-      ?use_table_schema ?use_topic_schema ?write_metadata () =
+  let make ?(drop_unknown_fields = false) ?(service_account_email = "")
+      ?(state = Big_query_config_state.STATE_UNSPECIFIED) ?(table = "")
+      ?(use_table_schema = false) ?(use_topic_schema = false)
+      ?(write_metadata = false) () =
     {
       drop_unknown_fields;
       service_account_email;
@@ -158,21 +184,24 @@ module Big_query_config = struct
 end
 
 module Delimited_key = struct
-  type t = { delimiter : string option; key_fields : string list option }
+  type t = { delimiter : string; key_fields : string list }
 
   let jsont =
     Jsont.Object.map ~kind:"Delimited_key" (fun delimiter key_fields ->
         { delimiter; key_fields })
-    |> Jsont.Object.mem "delimiter" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "delimiter"
+         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.delimiter)
     |> Jsont.Object.mem "keyFields"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.key_fields)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?delimiter ?key_fields () = { delimiter; key_fields }
+  let make ?(delimiter = "") ?(key_fields = []) () = { delimiter; key_fields }
 end
 
 module Row_key_schema = struct
@@ -242,12 +271,12 @@ end
 
 module Bigtable_config = struct
   type t = {
-    app_profile_id : string option;
+    app_profile_id : string;
     column_family_mapping : Column_family_mapping.t option;
-    service_account_email : string option;
-    state : Bigtable_config_state.t option;
-    table : string option;
-    write_metadata : bool option;
+    service_account_email : string;
+    state : Bigtable_config_state.t;
+    table : string;
+    write_metadata : bool;
   }
 
   let jsont =
@@ -268,29 +297,42 @@ module Bigtable_config = struct
           table;
           write_metadata;
         })
-    |> Jsont.Object.mem "appProfileId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "appProfileId"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.app_profile_id)
     |> Jsont.Object.mem "columnFamilyMapping"
          (Jsont.option Column_family_mapping.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.column_family_mapping)
-    |> Jsont.Object.mem "serviceAccountEmail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "serviceAccountEmail"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.service_account_email)
-    |> Jsont.Object.mem "state" (Jsont.option Bigtable_config_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "state"
+         (Gcloud_runtime.lenient Bigtable_config_state.STATE_UNSPECIFIED
+            Bigtable_config_state.jsont)
+         ~dec_absent:Bigtable_config_state.STATE_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Bigtable_config_state.STATE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "table" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "table"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.table)
-    |> Jsont.Object.mem "writeMetadata" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "writeMetadata"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.write_metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?app_profile_id ?column_family_mapping ?service_account_email ?state
-      ?table ?write_metadata () =
+  let make ?(app_profile_id = "") ?column_family_mapping
+      ?(service_account_email = "")
+      ?(state = Bigtable_config_state.STATE_UNSPECIFIED) ?(table = "")
+      ?(write_metadata = false) () =
     {
       app_profile_id;
       column_family_mapping;
@@ -346,15 +388,15 @@ end
 module Cloud_storage_config = struct
   type t = {
     avro_config : Avro_config.t option;
-    bucket : string option;
-    filename_datetime_format : string option;
-    filename_prefix : string option;
-    filename_suffix : string option;
-    max_bytes : int64 option;
+    bucket : string;
+    filename_datetime_format : string;
+    filename_prefix : string;
+    filename_suffix : string;
+    max_bytes : int64;
     max_duration : string option;
-    max_messages : int64 option;
-    service_account_email : string option;
-    state : Cloud_storage_config_state.t option;
+    max_messages : int64;
+    service_account_email : string;
+    state : Cloud_storage_config_state.t;
     text_config : Text_config.t option;
   }
 
@@ -389,41 +431,59 @@ module Cloud_storage_config = struct
     |> Jsont.Object.mem "avroConfig" (Jsont.option Avro_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.avro_config)
-    |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "bucket"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "filenameDatetimeFormat" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "filenameDatetimeFormat"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.filename_datetime_format)
-    |> Jsont.Object.mem "filenamePrefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "filenamePrefix"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.filename_prefix)
-    |> Jsont.Object.mem "filenameSuffix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "filenameSuffix"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.filename_suffix)
-    |> Jsont.Object.mem "maxBytes" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "maxBytes"
+         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+         ~dec_absent:0L
+         ~enc_omit:(fun v -> v = 0L)
          ~enc:(fun (r : t) -> r.max_bytes)
     |> Jsont.Object.mem "maxDuration" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_duration)
-    |> Jsont.Object.mem "maxMessages" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "maxMessages"
+         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+         ~dec_absent:0L
+         ~enc_omit:(fun v -> v = 0L)
          ~enc:(fun (r : t) -> r.max_messages)
-    |> Jsont.Object.mem "serviceAccountEmail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "serviceAccountEmail"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.service_account_email)
-    |> Jsont.Object.mem "state" (Jsont.option Cloud_storage_config_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "state"
+         (Gcloud_runtime.lenient Cloud_storage_config_state.STATE_UNSPECIFIED
+            Cloud_storage_config_state.jsont)
+         ~dec_absent:Cloud_storage_config_state.STATE_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Cloud_storage_config_state.STATE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "textConfig" (Jsont.option Text_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.text_config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?avro_config ?bucket ?filename_datetime_format ?filename_prefix
-      ?filename_suffix ?max_bytes ?max_duration ?max_messages
-      ?service_account_email ?state ?text_config () =
+  let make ?avro_config ?(bucket = "") ?(filename_datetime_format = "")
+      ?(filename_prefix = "") ?(filename_suffix = "") ?(max_bytes = 0L)
+      ?max_duration ?(max_messages = 0L) ?(service_account_email = "")
+      ?(state = Cloud_storage_config_state.STATE_UNSPECIFIED) ?text_config () =
     {
       avro_config;
       bucket;
@@ -440,24 +500,25 @@ module Cloud_storage_config = struct
 end
 
 module Dead_letter_policy = struct
-  type t = {
-    dead_letter_topic : string option;
-    max_delivery_attempts : int option;
-  }
+  type t = { dead_letter_topic : string; max_delivery_attempts : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Dead_letter_policy"
       (fun dead_letter_topic max_delivery_attempts ->
         { dead_letter_topic; max_delivery_attempts })
-    |> Jsont.Object.mem "deadLetterTopic" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "deadLetterTopic"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.dead_letter_topic)
-    |> Jsont.Object.mem "maxDeliveryAttempts" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "maxDeliveryAttempts"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.max_delivery_attempts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?dead_letter_topic ?max_delivery_attempts () =
+  let make ?(dead_letter_topic = "") ?(max_delivery_attempts = 0) () =
     { dead_letter_topic; max_delivery_attempts }
 end
 
@@ -481,34 +542,40 @@ module Expiration_policy = struct
 end
 
 module No_wrapper = struct
-  type t = { write_metadata : bool option }
+  type t = { write_metadata : bool }
 
   let jsont =
     Jsont.Object.map ~kind:"No_wrapper" (fun write_metadata ->
         { write_metadata })
-    |> Jsont.Object.mem "writeMetadata" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "writeMetadata"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.write_metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?write_metadata () = { write_metadata }
+  let make ?(write_metadata = false) () = { write_metadata }
 end
 
 module Oidc_token = struct
-  type t = { audience : string option; service_account_email : string option }
+  type t = { audience : string; service_account_email : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Oidc_token" (fun audience service_account_email ->
         { audience; service_account_email })
-    |> Jsont.Object.mem "audience" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "audience"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.audience)
-    |> Jsont.Object.mem "serviceAccountEmail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "serviceAccountEmail"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.service_account_email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?audience ?service_account_email () =
+  let make ?(audience = "") ?(service_account_email = "") () =
     { audience; service_account_email }
 end
 
@@ -520,11 +587,11 @@ end
 
 module Push_config = struct
   type t = {
-    attributes : string Gcloud_runtime.String_map.t option;
+    attributes : string Gcloud_runtime.String_map.t;
     no_wrapper : No_wrapper.t option;
     oidc_token : Oidc_token.t option;
     pubsub_wrapper : Pubsub_wrapper.t option;
-    push_endpoint : string option;
+    push_endpoint : string;
   }
 
   let jsont =
@@ -532,8 +599,10 @@ module Push_config = struct
       (fun attributes no_wrapper oidc_token pubsub_wrapper push_endpoint ->
         { attributes; no_wrapper; oidc_token; pubsub_wrapper; push_endpoint })
     |> Jsont.Object.mem "attributes"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.attributes)
     |> Jsont.Object.mem "noWrapper" (Jsont.option No_wrapper.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -544,13 +613,15 @@ module Push_config = struct
     |> Jsont.Object.mem "pubsubWrapper" (Jsont.option Pubsub_wrapper.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pubsub_wrapper)
-    |> Jsont.Object.mem "pushEndpoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "pushEndpoint"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.push_endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?attributes ?no_wrapper ?oidc_token ?pubsub_wrapper ?push_endpoint ()
-      =
+  let make ?(attributes = Gcloud_runtime.String_map.empty) ?no_wrapper
+      ?oidc_token ?pubsub_wrapper ?(push_endpoint = "") () =
     { attributes; no_wrapper; oidc_token; pubsub_wrapper; push_endpoint }
 end
 
@@ -595,27 +666,27 @@ end
 
 module Subscription = struct
   type t = {
-    ack_deadline_seconds : int option;
+    ack_deadline_seconds : int;
     analytics_hub_subscription_info : Analytics_hub_subscription_info.t option;
     bigquery_config : Big_query_config.t option;
     bigtable_config : Bigtable_config.t option;
     cloud_storage_config : Cloud_storage_config.t option;
     dead_letter_policy : Dead_letter_policy.t option;
-    detached : bool option;
-    enable_exactly_once_delivery : bool option;
-    enable_message_ordering : bool option;
+    detached : bool;
+    enable_exactly_once_delivery : bool;
+    enable_message_ordering : bool;
     expiration_policy : Expiration_policy.t option;
-    filter : string option;
-    labels : string Gcloud_runtime.String_map.t option;
+    filter : string;
+    labels : string Gcloud_runtime.String_map.t;
     message_retention_duration : string option;
-    message_transforms : Message_transform.t list option;
-    name : string option;
+    message_transforms : Message_transform.t list;
+    name : string;
     push_config : Push_config.t option;
-    retain_acked_messages : bool option;
+    retain_acked_messages : bool;
     retry_policy : Retry_policy.t option;
-    state : Subscription_state.t option;
-    tags : string Gcloud_runtime.String_map.t option;
-    topic : string option;
+    state : Subscription_state.t;
+    tags : string Gcloud_runtime.String_map.t;
+    topic : string;
     topic_message_retention_duration : string option;
   }
 
@@ -669,8 +740,10 @@ module Subscription = struct
           topic;
           topic_message_retention_duration;
         })
-    |> Jsont.Object.mem "ackDeadlineSeconds" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "ackDeadlineSeconds"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.ack_deadline_seconds)
     |> Jsont.Object.mem "analyticsHubSubscriptionInfo"
          (Jsont.option Analytics_hub_subscription_info.jsont)
@@ -690,54 +763,76 @@ module Subscription = struct
          (Jsont.option Dead_letter_policy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dead_letter_policy)
-    |> Jsont.Object.mem "detached" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "detached"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.detached)
-    |> Jsont.Object.mem "enableExactlyOnceDelivery" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "enableExactlyOnceDelivery"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.enable_exactly_once_delivery)
-    |> Jsont.Object.mem "enableMessageOrdering" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "enableMessageOrdering"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.enable_message_ordering)
     |> Jsont.Object.mem "expirationPolicy"
          (Jsont.option Expiration_policy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expiration_policy)
-    |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "filter"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.mem "messageRetentionDuration" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message_retention_duration)
     |> Jsont.Object.mem "messageTransforms"
-         (Jsont.option (Jsont.list Message_transform.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Message_transform.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.message_transforms)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "name"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "pushConfig" (Jsont.option Push_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.push_config)
-    |> Jsont.Object.mem "retainAckedMessages" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "retainAckedMessages"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.retain_acked_messages)
     |> Jsont.Object.mem "retryPolicy" (Jsont.option Retry_policy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_policy)
-    |> Jsont.Object.mem "state" (Jsont.option Subscription_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "state"
+         (Gcloud_runtime.lenient Subscription_state.STATE_UNSPECIFIED
+            Subscription_state.jsont)
+         ~dec_absent:Subscription_state.STATE_UNSPECIFIED
+         ~enc_omit:(fun v -> v = Subscription_state.STATE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Gcloud_runtime.String_map.empty
+         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "topic" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "topic"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.topic)
     |> Jsont.Object.mem "topicMessageRetentionDuration"
          (Jsont.option Jsont.string)
@@ -745,12 +840,16 @@ module Subscription = struct
          ~enc:(fun (r : t) -> r.topic_message_retention_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ack_deadline_seconds ?analytics_hub_subscription_info
+  let make ?(ack_deadline_seconds = 0) ?analytics_hub_subscription_info
       ?bigquery_config ?bigtable_config ?cloud_storage_config
-      ?dead_letter_policy ?detached ?enable_exactly_once_delivery
-      ?enable_message_ordering ?expiration_policy ?filter ?labels
-      ?message_retention_duration ?message_transforms ?name ?push_config
-      ?retain_acked_messages ?retry_policy ?state ?tags ?topic
+      ?dead_letter_policy ?(detached = false)
+      ?(enable_exactly_once_delivery = false) ?(enable_message_ordering = false)
+      ?expiration_policy ?(filter = "")
+      ?(labels = Gcloud_runtime.String_map.empty) ?message_retention_duration
+      ?(message_transforms = []) ?(name = "") ?push_config
+      ?(retain_acked_messages = false) ?retry_policy
+      ?(state = Subscription_state.STATE_UNSPECIFIED)
+      ?(tags = Gcloud_runtime.String_map.empty) ?(topic = "")
       ?topic_message_retention_duration () =
     {
       ack_deadline_seconds;
@@ -779,43 +878,47 @@ module Subscription = struct
 end
 
 module List_subscriptions_response = struct
-  type t = {
-    next_page_token : string option;
-    subscriptions : Subscription.t list option;
-  }
+  type t = { next_page_token : string; subscriptions : Subscription.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"List_subscriptions_response"
       (fun next_page_token subscriptions -> { next_page_token; subscriptions })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "nextPageToken"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "subscriptions"
-         (Jsont.option (Jsont.list Subscription.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Subscription.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.subscriptions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?next_page_token ?subscriptions () =
+  let make ?(next_page_token = "") ?(subscriptions = []) () =
     { next_page_token; subscriptions }
 end
 
 module Modify_ack_deadline_request = struct
-  type t = { ack_deadline_seconds : int option; ack_ids : string list option }
+  type t = { ack_deadline_seconds : int; ack_ids : string list }
 
   let jsont =
     Jsont.Object.map ~kind:"Modify_ack_deadline_request"
       (fun ack_deadline_seconds ack_ids -> { ack_deadline_seconds; ack_ids })
-    |> Jsont.Object.mem "ackDeadlineSeconds" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "ackDeadlineSeconds"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.ack_deadline_seconds)
     |> Jsont.Object.mem "ackIds"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.ack_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ack_deadline_seconds ?ack_ids () = { ack_deadline_seconds; ack_ids }
+  let make ?(ack_deadline_seconds = 0) ?(ack_ids = []) () =
+    { ack_deadline_seconds; ack_ids }
 end
 
 module Modify_push_config_request = struct
@@ -833,28 +936,32 @@ module Modify_push_config_request = struct
 end
 
 module Pull_request = struct
-  type t = { max_messages : int option; return_immediately : bool option }
+  type t = { max_messages : int; return_immediately : bool }
 
   let jsont =
     Jsont.Object.map ~kind:"Pull_request"
       (fun max_messages return_immediately ->
         { max_messages; return_immediately })
-    |> Jsont.Object.mem "maxMessages" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "maxMessages"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.max_messages)
-    |> Jsont.Object.mem "returnImmediately" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "returnImmediately"
+         (Gcloud_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.return_immediately)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?max_messages ?return_immediately () =
+  let make ?(max_messages = 0) ?(return_immediately = false) () =
     { max_messages; return_immediately }
 end
 
 module Received_message = struct
   type t = {
-    ack_id : string option;
-    delivery_attempt : int option;
+    ack_id : string;
+    delivery_attempt : int;
     message : Pubsub_message.t option;
   }
 
@@ -862,34 +969,39 @@ module Received_message = struct
     Jsont.Object.map ~kind:"Received_message"
       (fun ack_id delivery_attempt message ->
         { ack_id; delivery_attempt; message })
-    |> Jsont.Object.mem "ackId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "ackId"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.ack_id)
-    |> Jsont.Object.mem "deliveryAttempt" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "deliveryAttempt"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.delivery_attempt)
     |> Jsont.Object.mem "message" (Jsont.option Pubsub_message.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ack_id ?delivery_attempt ?message () =
+  let make ?(ack_id = "") ?(delivery_attempt = 0) ?message () =
     { ack_id; delivery_attempt; message }
 end
 
 module Pull_response = struct
-  type t = { received_messages : Received_message.t list option }
+  type t = { received_messages : Received_message.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Pull_response" (fun received_messages ->
         { received_messages })
     |> Jsont.Object.mem "receivedMessages"
-         (Jsont.option (Jsont.list Received_message.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         (Gcloud_runtime.lenient [] (Jsont.list Received_message.jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.received_messages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?received_messages () = { received_messages }
+  let make ?(received_messages = []) () = { received_messages }
 end
 
 module Seek_request = struct

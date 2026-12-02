@@ -535,6 +535,118 @@
           "format": "byte"
         }
       }
+    },
+    "Presence": {
+      "id": "Presence",
+      "type": "object",
+      "description": "Members of every proto3 presence class (gen/annotations/example.v1.json).",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "size": {
+          "type": "string",
+          "format": "int64"
+        },
+        "ratio": {
+          "type": "number",
+          "format": "double"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "blob": {
+          "type": "string",
+          "format": "byte"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "STATE_UNSPECIFIED",
+            "ON",
+            "OFF"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "description": "A meaningful zero: DEFAULT.",
+          "enum": [
+            "DEFAULT",
+            "DEBUG",
+            "ERROR"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "description": "Annotated with a value 0 Discovery does not list first: stays an option.",
+          "enum": [
+            "MODE_A",
+            "MODE_UNSPECIFIED"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "KIND_UNSPECIFIED",
+              "BIG"
+            ]
+          }
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "Item"
+          }
+        },
+        "note": {
+          "type": "string",
+          "description": "proto3 optional."
+        },
+        "item": {
+          "$ref": "Item"
+        },
+        "expireTime": {
+          "type": "string",
+          "format": "google-datetime",
+          "description": "In oneof expiration (a Timestamp)."
+        },
+        "ttl": {
+          "type": "string",
+          "format": "google-duration",
+          "description": "In oneof expiration (a Duration)."
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32",
+          "description": "A google.protobuf.Int32Value."
+        },
+        "wrong": {
+          "type": "string",
+          "description": "Annotated as repeated: stays an option."
+        },
+        "unannotated": {
+          "type": "string",
+          "description": "Not in the annotations: stays an option."
+        }
+      }
     }
   },
   "resources": {

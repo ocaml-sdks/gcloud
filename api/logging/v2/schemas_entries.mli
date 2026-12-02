@@ -148,7 +148,7 @@ module Http_request : sig
     cache_lookup : bool;  (** Whether or not a cache lookup was attempted. *)
     cache_validated_with_origin_server : bool;
         (** Whether or not the response was validated with the origin server before being served from cache. This field is only meaningful if cache_hit is True. *)
-    latency : string option;
+    latency : Ptime.Span.t option;
         (** The request processing latency on the server, from the time the request was received until the response was sent. For WebSocket connections, this field refers to the entire time duration of the connection. *)
     protocol : string;
         [@ocaml.doc
@@ -193,7 +193,7 @@ module Http_request : sig
     ?cache_hit:bool ->
     ?cache_lookup:bool ->
     ?cache_validated_with_origin_server:bool ->
-    ?latency:string ->
+    ?latency:Ptime.Span.t ->
     ?protocol:string ->
     ?referer:string ->
     ?remote_ip:string ->
@@ -505,7 +505,7 @@ module Log_entry : sig
            user-defined types are not \
            supported:\"type.googleapis.com/google.cloud.audit.AuditLog\" \
            \"type.googleapis.com/google.appengine.logging.v1.RequestLog\""]
-    receive_timestamp : string option;
+    receive_timestamp : Ptime.t option;
         (** Output only. The time the log entry was received by Logging. *)
     resource : Monitored_resource.t option;
         (** Required. The monitored resource that produced this log entry.Example: a log entry that reports a database error would be associated with the monitored resource designating the particular database that reported the error. *)
@@ -519,7 +519,7 @@ module Log_entry : sig
         (** Optional. Information indicating this LogEntry is part of a sequence of multiple log entries split from a single LogEntry. *)
     text_payload : string option;
         (** The log entry payload, represented as a Unicode string (UTF-8). *)
-    timestamp : string option;
+    timestamp : Ptime.t option;
         (** Optional. The time the event described by the log entry occurred. This time is used to compute the log entry's age and to enforce the logs retention period. If this field is omitted in a new log entry, then Logging assigns it the current time. Timestamps have nanosecond accuracy, but trailing zeros in the fractional seconds might be omitted when the timestamp is displayed. *)
     trace : string;
         [@ocaml.doc
@@ -555,14 +555,14 @@ module Log_entry : sig
     ?operation:Log_entry_operation.t ->
     ?otel:Jsont.json Gcloud_runtime.String_map.t ->
     ?proto_payload:Jsont.json Gcloud_runtime.String_map.t ->
-    ?receive_timestamp:string ->
+    ?receive_timestamp:Ptime.t ->
     ?resource:Monitored_resource.t ->
     ?severity:Log_entry_severity.t ->
     ?source_location:Log_entry_source_location.t ->
     ?span_id:string ->
     ?split:Log_split.t ->
     ?text_payload:string ->
-    ?timestamp:string ->
+    ?timestamp:Ptime.t ->
     ?trace:string ->
     ?trace_sampled:bool ->
     unit ->
@@ -634,7 +634,7 @@ end
 @canonical Gcloud_logging_v2.Tail_log_entries_request *)
 module Tail_log_entries_request : sig
   type t = {
-    buffer_window : string option;
+    buffer_window : Ptime.Span.t option;
         (** Optional. The amount of time to buffer log entries at the server before being returned to prevent out of order results due to late arriving log entries. Valid values are between 0-60000 milliseconds. Defaults to 2000 milliseconds. *)
     filter : string;
         (** Optional. A filter that chooses which log entries to return. For more information, see Logging query language (https://docs.cloud.google.com/logging/docs/view/logging-query-language).Only log entries that match the filter are returned. An empty filter matches all log entries in the resources listed in resource_names. Referencing a parent resource that is not listed in resource_names will cause the filter to return no results. The maximum length of a filter is 20,000 characters. *)
@@ -646,7 +646,7 @@ module Tail_log_entries_request : sig
   (** JSON codec. *)
 
   val make :
-    ?buffer_window:string ->
+    ?buffer_window:Ptime.Span.t ->
     ?filter:string ->
     ?resource_names:string list ->
     unit ->

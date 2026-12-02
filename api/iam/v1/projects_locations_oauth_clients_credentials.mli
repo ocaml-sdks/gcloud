@@ -74,7 +74,7 @@ val list :
 
 val patch :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:
     Schemas_projects_locations_oauth_clients_credentials.Oauth_client_credential
     .t ->

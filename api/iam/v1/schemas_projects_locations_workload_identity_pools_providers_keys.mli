@@ -47,7 +47,7 @@ end
 @canonical Gcloud_iam_v1.Workload_identity_pool_provider_key *)
 module Workload_identity_pool_provider_key : sig
   type t = {
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. Time after which the key will be permanently purged and cannot be recovered. Note that the key may get purged before this timestamp if the total limit of keys per provider is crossed. *)
     key_data : Schemas_77cd3ead.Key_data.t option;
         (** Immutable. Public half of the asymmetric key. *)
@@ -62,7 +62,7 @@ module Workload_identity_pool_provider_key : sig
   (** JSON codec. *)
 
   val make :
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?key_data:Schemas_77cd3ead.Key_data.t ->
     ?name:string ->
     ?state:Workload_identity_pool_provider_key_state.t ->

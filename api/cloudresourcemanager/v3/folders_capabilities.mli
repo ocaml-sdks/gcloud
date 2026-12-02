@@ -24,7 +24,7 @@ val get :
 
 val patch :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_folders_capabilities.Capability.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op

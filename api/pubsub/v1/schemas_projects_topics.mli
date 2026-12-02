@@ -267,7 +267,7 @@ module Cloud_storage : sig
            naming requirements}."]
     match_glob : string;
         (** Optional. Glob pattern used to match objects that will be ingested. If unset, all objects will be ingested. See the {{:https://cloud.google.com/storage/docs/json_api/v1/objects/list#list-objects-and-prefixes-using-glob} supported patterns}. *)
-    minimum_object_create_time : string option;
+    minimum_object_create_time : Ptime.t option;
         (** Optional. Only objects with a larger or equal creation timestamp will be ingested. *)
     pubsub_avro_format : Pub_sub_avro_format.t option;
         (** Optional. It will be assumed data from Cloud Storage was written via {{:https://cloud.google.com/pubsub/docs/cloudstorage} Cloud Storage subscriptions}. *)
@@ -284,7 +284,7 @@ module Cloud_storage : sig
     ?avro_format:Avro_format.t ->
     ?bucket:string ->
     ?match_glob:string ->
-    ?minimum_object_create_time:string ->
+    ?minimum_object_create_time:Ptime.t ->
     ?pubsub_avro_format:Pub_sub_avro_format.t ->
     ?state:Cloud_storage_state.t ->
     ?text_format:Text_format.t ->
@@ -530,7 +530,7 @@ module Topic : sig
         (** Optional. The resource name of the Cloud KMS CryptoKey to be used to protect access to messages published on this topic. The expected format is [projects/*/locations/*/keyRings/*/cryptoKeys/*]. *)
     labels : string Gcloud_runtime.String_map.t;
         (** Optional. See {{:https://cloud.google.com/pubsub/docs/labels} Creating and managing labels}. *)
-    message_retention_duration : string option;
+    message_retention_duration : Ptime.Span.t option;
         (** Optional. Indicates the minimum duration to retain a message after it is published to the topic. If this field is set, messages published to the topic in the last [message_retention_duration] are always available to subscribers. For instance, it allows any attached subscription to {{:https://cloud.google.com/pubsub/docs/replay-overview#seek_to_a_time} seek to a timestamp} that is up to [message_retention_duration] in the past. If this field is not set, message retention is controlled by settings on individual subscriptions. Cannot be more than 31 days or less than 10 minutes. *)
     message_storage_policy : Message_storage_policy.t option;
         (** Optional. Policy constraining the set of Google Cloud Platform regions where messages published to the topic may be stored. If not present, then no constraints are in effect. *)
@@ -566,7 +566,7 @@ module Topic : sig
     ?ingestion_data_source_settings:Ingestion_data_source_settings.t ->
     ?kms_key_name:string ->
     ?labels:string Gcloud_runtime.String_map.t ->
-    ?message_retention_duration:string ->
+    ?message_retention_duration:Ptime.Span.t ->
     ?message_storage_policy:Message_storage_policy.t ->
     ?message_transforms:Schemas_5ec9d213.Message_transform.t list ->
     ?name:string ->
@@ -634,7 +634,7 @@ end
 module Update_topic_request : sig
   type t = {
     topic : Topic.t option;  (** Required. The updated topic object. *)
-    update_mask : string option;
+    update_mask : string list option;
         [@ocaml.doc
           "Required. Indicates which fields in the provided topic to update. \
            Must be specified and non-empty. Note that if [update_mask] \
@@ -647,6 +647,6 @@ module Update_topic_request : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?topic:Topic.t -> ?update_mask:string -> unit -> t
+  val make : ?topic:Topic.t -> ?update_mask:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

@@ -394,7 +394,7 @@ val patch :
   project:string ->
   security_policy:string ->
   ?request_id:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_9b19cb33.Security_policy.t ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
@@ -424,7 +424,7 @@ val patch_rule :
   project:string ->
   security_policy:string ->
   ?priority:int ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   ?validate_only:bool ->
   body:Schemas_9b19cb33.Security_policy_rule.t ->
   unit ->

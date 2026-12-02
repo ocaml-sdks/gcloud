@@ -5,4 +5,4 @@
 (library
  (name gcloud_runtime)
  (public_name gcloud.runtime)
- (libraries openapi-runtime jsont jsont.bytesrw))
+ (libraries openapi-runtime jsont jsont.bytesrw ptime))

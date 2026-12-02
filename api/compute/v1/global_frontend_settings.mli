@@ -26,7 +26,7 @@ val get :
 val patch :
   project:string ->
   ?request_id:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_global_frontend_settings.Global_frontend_settings_schema.t ->
   unit ->
   Schemas_global_frontend_settings.Global_frontend_settings_patch_response.t

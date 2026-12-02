@@ -11,11 +11,11 @@ module Bucket_autoclass : sig
         (** Whether or not Autoclass is enabled on this bucket *)
     terminal_storage_class : string option;
         (** The storage class that objects in the bucket eventually transition to if they are not read for a certain length of time. Valid values are NEARLINE and ARCHIVE. *)
-    terminal_storage_class_update_time : string option;
+    terminal_storage_class_update_time : Ptime.t option;
         [@ocaml.doc
           "A date and time in RFC 3339 format representing the time of the \
            most recent update to \"terminalStorageClass\"."]
-    toggle_time : string option;
+    toggle_time : Ptime.t option;
         [@ocaml.doc
           "A date and time in RFC 3339 format representing the instant at \
            which \"enabled\" was last toggled."]
@@ -27,8 +27,8 @@ module Bucket_autoclass : sig
   val make :
     ?enabled:bool ->
     ?terminal_storage_class:string ->
-    ?terminal_storage_class_update_time:string ->
-    ?toggle_time:string ->
+    ?terminal_storage_class_update_time:Ptime.t ->
+    ?toggle_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -127,7 +127,7 @@ end
 @canonical Gcloud_storage_v1.Bucket_encryption_customer_managed_encryption_enforcement_config *)
 module Bucket_encryption_customer_managed_encryption_enforcement_config : sig
   type t = {
-    effective_time : string option;
+    effective_time : Ptime.t option;
         (** Server-determined value that indicates the time from which configuration was enforced and effective. This value is in RFC 3339 format. *)
     restriction_mode :
       Bucket_encryption_customer_managed_encryption_enforcement_config_restriction_mode
@@ -140,7 +140,7 @@ module Bucket_encryption_customer_managed_encryption_enforcement_config : sig
   (** JSON codec. *)
 
   val make :
-    ?effective_time:string ->
+    ?effective_time:Ptime.t ->
     ?restriction_mode:
       Bucket_encryption_customer_managed_encryption_enforcement_config_restriction_mode
       .t ->
@@ -176,7 +176,7 @@ end
 @canonical Gcloud_storage_v1.Bucket_encryption_customer_supplied_encryption_enforcement_config *)
 module Bucket_encryption_customer_supplied_encryption_enforcement_config : sig
   type t = {
-    effective_time : string option;
+    effective_time : Ptime.t option;
         (** Server-determined value that indicates the time from which configuration was enforced and effective. This value is in RFC 3339 format. *)
     restriction_mode :
       Bucket_encryption_customer_supplied_encryption_enforcement_config_restriction_mode
@@ -189,7 +189,7 @@ module Bucket_encryption_customer_supplied_encryption_enforcement_config : sig
   (** JSON codec. *)
 
   val make :
-    ?effective_time:string ->
+    ?effective_time:Ptime.t ->
     ?restriction_mode:
       Bucket_encryption_customer_supplied_encryption_enforcement_config_restriction_mode
       .t ->
@@ -225,7 +225,7 @@ end
 @canonical Gcloud_storage_v1.Bucket_encryption_google_managed_encryption_enforcement_config *)
 module Bucket_encryption_google_managed_encryption_enforcement_config : sig
   type t = {
-    effective_time : string option;
+    effective_time : Ptime.t option;
         (** Server-determined value that indicates the time from which configuration was enforced and effective. This value is in RFC 3339 format. *)
     restriction_mode :
       Bucket_encryption_google_managed_encryption_enforcement_config_restriction_mode
@@ -238,7 +238,7 @@ module Bucket_encryption_google_managed_encryption_enforcement_config : sig
   (** JSON codec. *)
 
   val make :
-    ?effective_time:string ->
+    ?effective_time:Ptime.t ->
     ?restriction_mode:
       Bucket_encryption_google_managed_encryption_enforcement_config_restriction_mode
       .t ->
@@ -304,14 +304,14 @@ module Bucket_iam_configuration_bucket_policy_only : sig
   type t = {
     enabled : bool option;
         (** If set, access is controlled only by bucket-level or above IAM policies. *)
-    locked_time : string option;
+    locked_time : Ptime.t option;
         (** The deadline for changing iamConfiguration.bucketPolicyOnly.enabled from true to false in RFC 3339 format. iamConfiguration.bucketPolicyOnly.enabled may be changed from true to false until the locked time, after which the field is immutable. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool -> ?locked_time:string -> unit -> t
+  val make : ?enabled:bool -> ?locked_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -322,14 +322,14 @@ module Bucket_iam_configuration_uniform_bucket_level_access : sig
   type t = {
     enabled : bool option;
         (** If set, access is controlled only by bucket-level or above IAM policies. *)
-    locked_time : string option;
+    locked_time : Ptime.t option;
         (** The deadline for changing iamConfiguration.uniformBucketLevelAccess.enabled from true to false in RFC 3339  format. iamConfiguration.uniformBucketLevelAccess.enabled may be changed from true to false until the locked time, after which the field is immutable. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool -> ?locked_time:string -> unit -> t
+  val make : ?enabled:bool -> ?locked_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -451,12 +451,12 @@ module Bucket_lifecycle_rule_item_condition : sig
   type t = {
     age : int option;
         (** Age of an object (in days). This condition is satisfied when an object reaches the specified age. *)
-    created_before : string option;
+    created_before : Ptime.date option;
         [@ocaml.doc
           "A date in RFC 3339 format with only the date part (for instance, \
            \"2013-01-15\"). This condition is satisfied when an object is \
            created before midnight of the specified date in UTC."]
-    custom_time_before : string option;
+    custom_time_before : Ptime.date option;
         [@ocaml.doc
           "A date in RFC 3339 format with only the date part (for instance, \
            \"2013-01-15\"). This condition is satisfied when the custom time \
@@ -481,7 +481,7 @@ module Bucket_lifecycle_rule_item_condition : sig
         (** Objects having any of the storage classes specified by this condition will be matched. Values include MULTI_REGIONAL, REGIONAL, NEARLINE, COLDLINE, ARCHIVE, STANDARD, and DURABLE_REDUCED_AVAILABILITY. *)
     matches_suffix : string list option;
         (** List of object name suffixes. This condition will be satisfied when at least one of the suffixes exactly matches the end of the object name. *)
-    noncurrent_time_before : string option;
+    noncurrent_time_before : Ptime.date option;
         [@ocaml.doc
           "A date in RFC 3339 format with only the date part (for instance, \
            \"2013-01-15\"). This condition is satisfied when the noncurrent \
@@ -500,8 +500,8 @@ module Bucket_lifecycle_rule_item_condition : sig
 
   val make :
     ?age:int ->
-    ?created_before:string ->
-    ?custom_time_before:string ->
+    ?created_before:Ptime.date ->
+    ?custom_time_before:Ptime.date ->
     ?days_since_custom_time:int ->
     ?days_since_noncurrent_time:int ->
     ?is_live:bool ->
@@ -509,7 +509,7 @@ module Bucket_lifecycle_rule_item_condition : sig
     ?matches_prefix:string list ->
     ?matches_storage_class:string list ->
     ?matches_suffix:string list ->
-    ?noncurrent_time_before:string ->
+    ?noncurrent_time_before:Ptime.date ->
     ?num_newer_versions:int ->
     ?size_above_bytes:int64 ->
     ?size_below_bytes:int64 ->
@@ -611,7 +611,7 @@ end
 @canonical Gcloud_storage_v1.Bucket_retention_policy *)
 module Bucket_retention_policy : sig
   type t = {
-    effective_time : string option;
+    effective_time : Ptime.t option;
         (** Server-determined value that indicates the time from which policy was enforced and effective. This value is in RFC 3339 format. *)
     is_locked : bool option;
         (** Once locked, an object retention policy cannot be modified. *)
@@ -623,7 +623,7 @@ module Bucket_retention_policy : sig
   (** JSON codec. *)
 
   val make :
-    ?effective_time:string ->
+    ?effective_time:Ptime.t ->
     ?is_locked:bool ->
     ?retention_period:int64 ->
     unit ->
@@ -636,7 +636,7 @@ end
 @canonical Gcloud_storage_v1.Bucket_soft_delete_policy_hard_delete_pause *)
 module Bucket_soft_delete_policy_hard_delete_pause : sig
   type t = {
-    effective_time : string option;
+    effective_time : Ptime.t option;
         (** Server-determined value that indicates the time from which the hard delete pause became effective. This value is in RFC 3339 format. *)
     enabled : bool option;  (** Whether hard deletions are paused. *)
   }
@@ -644,7 +644,7 @@ module Bucket_soft_delete_policy_hard_delete_pause : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?effective_time:string -> ?enabled:bool -> unit -> t
+  val make : ?effective_time:Ptime.t -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -653,7 +653,7 @@ end
 @canonical Gcloud_storage_v1.Bucket_soft_delete_policy *)
 module Bucket_soft_delete_policy : sig
   type t = {
-    effective_time : string option;
+    effective_time : Ptime.t option;
         (** Server-determined value that indicates the time from which the policy, or one with a greater retention, was effective. This value is in RFC 3339 format. *)
     hard_delete_pause : Bucket_soft_delete_policy_hard_delete_pause.t option;
         (** The bucket's hard delete pause configuration. If set, soft-deleted objects in the bucket will not be permanently deleted until the hard delete pause is disabled. *)
@@ -665,7 +665,7 @@ module Bucket_soft_delete_policy : sig
   (** JSON codec. *)
 
   val make :
-    ?effective_time:string ->
+    ?effective_time:Ptime.t ->
     ?hard_delete_pause:Bucket_soft_delete_policy_hard_delete_pause.t ->
     ?retention_duration_seconds:int64 ->
     unit ->
@@ -730,7 +730,7 @@ module Bucket : sig
         (** Encryption configuration for a bucket. *)
     etag : string option;  (** HTTP 1.1 Entity tag for the bucket. *)
     generation : int64 option;  (** The generation of this bucket. *)
-    hard_delete_time : string option;
+    hard_delete_time : Ptime.t option;
         (** The hard delete time of the bucket in RFC 3339 format. *)
     hierarchical_namespace : Bucket_hierarchical_namespace.t option;
         (** The bucket's hierarchical namespace configuration. *)
@@ -769,13 +769,13 @@ module Bucket : sig
     self_link : string option;  (** The URI of this bucket. *)
     soft_delete_policy : Bucket_soft_delete_policy.t option;
         (** The bucket's soft delete policy, which defines the period of time that soft-deleted objects will be retained, and cannot be permanently deleted. *)
-    soft_delete_time : string option;
+    soft_delete_time : Ptime.t option;
         (** The soft delete time of the bucket in RFC 3339 format. *)
     storage_class : string option;
         (** The bucket's default storage class, used whenever no storageClass is specified for a newly-created object. This defines how objects in the bucket are stored and determines the SLA and the cost of storage. Values include MULTI_REGIONAL, REGIONAL, STANDARD, NEARLINE, COLDLINE, ARCHIVE, and DURABLE_REDUCED_AVAILABILITY. If this value is not specified when the bucket is created, it will default to STANDARD. For more information, see {{:https://cloud.google.com/storage/docs/storage-classes} Storage Classes}. *)
-    time_created : string option;
+    time_created : Ptime.t option;
         (** The creation time of the bucket in RFC 3339 format. *)
-    updated : string option;
+    updated : Ptime.t option;
         (** The modification time of the bucket in RFC 3339 format. *)
     versioning : Bucket_versioning.t option;
         (** The bucket's versioning configuration. *)
@@ -797,7 +797,7 @@ module Bucket : sig
     ?encryption:Bucket_encryption.t ->
     ?etag:string ->
     ?generation:int64 ->
-    ?hard_delete_time:string ->
+    ?hard_delete_time:Ptime.t ->
     ?hierarchical_namespace:Bucket_hierarchical_namespace.t ->
     ?iam_configuration:Bucket_iam_configuration.t ->
     ?id:string ->
@@ -819,10 +819,10 @@ module Bucket : sig
     ?satisfies_pzs:bool ->
     ?self_link:string ->
     ?soft_delete_policy:Bucket_soft_delete_policy.t ->
-    ?soft_delete_time:string ->
+    ?soft_delete_time:Ptime.t ->
     ?storage_class:string ->
-    ?time_created:string ->
-    ?updated:string ->
+    ?time_created:Ptime.t ->
+    ?updated:Ptime.t ->
     ?versioning:Bucket_versioning.t ->
     ?website:Bucket_website.t ->
     unit ->

@@ -96,7 +96,7 @@ val list :
 
 val patch :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:
     Schemas_projects_locations_workload_identity_pools_providers
     .Workload_identity_pool_provider

@@ -75,13 +75,13 @@ module Workforce_pool : sig
         (** Optional. Disables the workforce pool. You cannot use a disabled pool to exchange tokens, or use existing tokens to access resources. If the pool is re-enabled, existing tokens grant access again. *)
     display_name : string option;
         (** Optional. A display name for the pool. Cannot exceed 32 characters. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. Time after which the workforce pool will be permanently purged and cannot be recovered. *)
     name : string option;
         (** Identifier. The resource name of the pool. Format: [locations/{location}/workforcePools/{workforce_pool_id}] *)
     parent : string option;
         (** Immutable. The resource name of the parent. Format: [organizations/{org-id}]. *)
-    session_duration : string option;
+    session_duration : Ptime.Span.t option;
         (** Optional. Duration that the Google Cloud access tokens, console sign-in sessions, and [gcloud] sign-in sessions from this pool are valid. Must be greater than 15 minutes (900s) and less than 12 hours (43200s). If [session_duration] is not configured, minted credentials have a default duration of one hour (3600s). For SAML providers, the lifetime of the token is the minimum of the [session_duration] and the [SessionNotOnOrAfter] claim in the SAML assertion. *)
     state : Workforce_pool_state.t option;
         (** Output only. The state of the pool. *)
@@ -95,10 +95,10 @@ module Workforce_pool : sig
     ?description:string ->
     ?disabled:bool ->
     ?display_name:string ->
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?name:string ->
     ?parent:string ->
-    ?session_duration:string ->
+    ?session_duration:Ptime.Span.t ->
     ?state:Workforce_pool_state.t ->
     unit ->
     t

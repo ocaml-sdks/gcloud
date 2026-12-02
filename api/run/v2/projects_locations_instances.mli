@@ -117,7 +117,7 @@ val list :
 val patch :
   name:string ->
   ?allow_missing:bool ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   ?validate_only:bool ->
   body:Schemas_projects_locations_instances.Instance.t ->
   unit ->

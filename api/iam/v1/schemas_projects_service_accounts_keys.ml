@@ -294,8 +294,8 @@ module Service_account_key = struct
     private_key_data : string;
     private_key_type : Service_account_key_private_key_type.t;
     public_key_data : string;
-    valid_after_time : string option;
-    valid_before_time : string option;
+    valid_after_time : Ptime.t option;
+    valid_before_time : Ptime.t option;
   }
 
   let jsont =
@@ -388,10 +388,12 @@ module Service_account_key = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.public_key_data)
-    |> Jsont.Object.mem "validAfterTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "validAfterTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.valid_after_time)
-    |> Jsont.Object.mem "validBeforeTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "validBeforeTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.valid_before_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

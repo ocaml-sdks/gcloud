@@ -214,11 +214,11 @@ end
 @canonical Gcloud_bigquery_v2.Routine_build_status *)
 module Routine_build_status : sig
   type t = {
-    build_duration : string option;
+    build_duration : Ptime.Span.t option;
         (** Output only. The time taken for the image build. Populated only after the build succeeds or fails. *)
     build_state : Routine_build_status_build_state.t option;
         (** Output only. The current build state of the routine. *)
-    build_state_update_time : string option;
+    build_state_update_time : Ptime.t option;
         (** Output only. The time when the build state was updated last. *)
     error_result : Schemas_b4653649.Error_proto.t option;
         (** Output only. A result object that will be present only if the build has failed. *)
@@ -232,9 +232,9 @@ module Routine_build_status : sig
   (** JSON codec. *)
 
   val make :
-    ?build_duration:string ->
+    ?build_duration:Ptime.Span.t ->
     ?build_state:Routine_build_status_build_state.t ->
-    ?build_state_update_time:string ->
+    ?build_state_update_time:Ptime.t ->
     ?error_result:Schemas_b4653649.Error_proto.t ->
     ?image_size_bytes:int64 ->
     ?installed_packages:Installed_package.t list ->

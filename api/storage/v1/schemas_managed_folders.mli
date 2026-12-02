@@ -69,7 +69,7 @@ module Managed_folder : sig
   type t = {
     bucket : string option;
         (** The name of the bucket containing this managed folder. *)
-    create_time : string option;
+    create_time : Ptime.t option;
         (** The creation time of the managed folder in RFC 3339 format. *)
     id : string option;
         (** The ID of the managed folder, including the bucket name and managed folder name. *)
@@ -82,7 +82,7 @@ module Managed_folder : sig
     rapid_cache_config : Rapid_cache_config.t option;
         (** The rapid cache configuration for the managed folder. *)
     self_link : string option;  (** The link to this managed folder. *)
-    update_time : string option;
+    update_time : Ptime.t option;
         (** The last update time of the managed folder metadata in RFC 3339 format. *)
   }
 
@@ -91,14 +91,14 @@ module Managed_folder : sig
 
   val make :
     ?bucket:string ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?id:string ->
     ?kind:string ->
     ?metageneration:int64 ->
     ?name:string ->
     ?rapid_cache_config:Rapid_cache_config.t ->
     ?self_link:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

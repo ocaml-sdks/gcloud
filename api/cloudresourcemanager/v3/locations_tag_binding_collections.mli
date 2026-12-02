@@ -29,7 +29,7 @@ val get :
 
 val patch :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_locations_tag_binding_collections.Tag_binding_collection.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op

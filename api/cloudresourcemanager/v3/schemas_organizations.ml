@@ -24,14 +24,14 @@ end
 
 module Organization = struct
   type t = {
-    create_time : string option;
-    delete_time : string option;
+    create_time : Ptime.t option;
+    delete_time : Ptime.t option;
     directory_customer_id : string option;
     display_name : string;
     etag : string;
     name : string;
     state : Organization_state.t;
-    update_time : string option;
+    update_time : Ptime.t option;
   }
 
   let jsont =
@@ -56,10 +56,12 @@ module Organization = struct
           state;
           update_time;
         })
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "deleteTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleteTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_time)
     |> Jsont.Object.mem "directoryCustomerId" (Jsont.option Jsont.string)
@@ -86,7 +88,8 @@ module Organization = struct
          ~dec_absent:Organization_state.STATE_UNSPECIFIED
          ~enc_omit:(fun v -> v = Organization_state.STATE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

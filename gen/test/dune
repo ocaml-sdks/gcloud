@@ -83,7 +83,7 @@
  (modules :standard \ gen_test)
  (flags
   (:standard -w -a))
- (libraries gcloud.runtime gcloud.media jsont))
+ (libraries gcloud.runtime gcloud.media jsont ptime))
 
 (test
  (name gen_test)

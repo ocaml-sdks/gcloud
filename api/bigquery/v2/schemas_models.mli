@@ -412,7 +412,7 @@ module Training_run : sig
         (** Output only. Global explanation contains the explanation of top features on the model level. Applies to both regression and classification models. *)
     results : Schemas_e5198e3e.Iteration_result.t list option;
         (** Output only. Output of each iteration run, results.size() <= max_iterations. *)
-    start_time : string option;
+    start_time : Ptime.t option;
         (** Output only. The start time of this training run. *)
     training_options : Schemas_e5198e3e.Training_options.t option;
         (** Output only. Options that were used for this training run, includes user specified and default options that were used. *)
@@ -435,7 +435,7 @@ module Training_run : sig
     ?evaluation_metrics:Schemas_e5198e3e.Evaluation_metrics.t ->
     ?model_level_global_explanation:Global_explanation.t ->
     ?results:Schemas_e5198e3e.Iteration_result.t list ->
-    ?start_time:string ->
+    ?start_time:Ptime.t ->
     ?training_options:Schemas_e5198e3e.Training_options.t ->
     ?training_start_time:int64 ->
     ?vertex_ai_model_id:string ->

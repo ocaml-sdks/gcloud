@@ -48,7 +48,7 @@ module Schema = struct
     compiled_proto_schema : Compiled_proto_schema.t option;
     definition : string;
     name : string;
-    revision_create_time : string option;
+    revision_create_time : Ptime.t option;
     revision_id : string;
     type_ : Schema_type.t;
   }
@@ -85,7 +85,8 @@ module Schema = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "revisionCreateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "revisionCreateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.revision_create_time)
     |> Jsont.Object.mem "revisionId"

@@ -254,20 +254,20 @@ It is possible to specify a contradictory time range that cannot be matched by a
 @canonical Gcloud_compute_v1.Flexible_time_range *)
 module Flexible_time_range : sig
   type t = {
-    max_duration : string option;
-    min_duration : string option;
-    start_time_not_earlier_than : string option;
-    start_time_not_later_than : string option;
+    max_duration : Ptime.Span.t option;
+    min_duration : Ptime.Span.t option;
+    start_time_not_earlier_than : Ptime.t option;
+    start_time_not_later_than : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?max_duration:string ->
-    ?min_duration:string ->
-    ?start_time_not_earlier_than:string ->
-    ?start_time_not_later_than:string ->
+    ?max_duration:Ptime.Span.t ->
+    ?min_duration:Ptime.Span.t ->
+    ?start_time_not_earlier_than:Ptime.t ->
+    ?start_time_not_later_than:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -393,7 +393,7 @@ end
 @canonical Gcloud_compute_v1.Future_resources_recommendation *)
 module Future_resources_recommendation : sig
   type t = {
-    end_time : string option;
+    end_time : Ptime.t option;
     location : string option;
         (** The advised location for resource usage. When a zone, in format 'zones/'. If not set, it means that no location is recommended - see other_locations for details. *)
     other_locations :
@@ -406,21 +406,21 @@ module Future_resources_recommendation : sig
     recommendation_type :
       Future_resources_recommendation_recommendation_type.t option;
         (** Type of recommendation. Currently only FUTURE_RESERVATION is supported. *)
-    start_time : string option;
+    start_time : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?end_time:string ->
+    ?end_time:Ptime.t ->
     ?location:string ->
     ?other_locations:
       Future_resources_recommendation_other_location.t
       Gcloud_runtime.String_map.t ->
     ?recommendation_id:string ->
     ?recommendation_type:Future_resources_recommendation_recommendation_type.t ->
-    ?start_time:string ->
+    ?start_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -741,7 +741,7 @@ end
 @canonical Gcloud_compute_v1.Capacity_advice_response_recommendation_scores *)
 module Capacity_advice_response_recommendation_scores : sig
   type t = {
-    estimated_uptime : string option;
+    estimated_uptime : Ptime.Span.t option;
         (** The estimated run time of the majority of Spot VMs in the request before preemption. The estimate is best-effort only. It is based on historical data and current conditions. *)
     obtainability : float option;
         (** The obtainability score indicates the likelihood of successfully obtaining (provisioning) the requested number of VMs. The score range is 0.0 through 1.0. Higher is better. *)
@@ -750,7 +750,7 @@ module Capacity_advice_response_recommendation_scores : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?estimated_uptime:string -> ?obtainability:float -> unit -> t
+  val make : ?estimated_uptime:Ptime.Span.t -> ?obtainability:float -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1047,11 +1047,11 @@ The start must be less than or equal to the end. When the start equals the end, 
 @canonical Gcloud_compute_v1.Interval *)
 module Interval : sig
   type t = {
-    end_time : string option;
+    end_time : Ptime.t option;
         (** Optional. Exclusive end of the interval.
 
 If specified, a Timestamp matching this interval will have to be before the end. *)
-    start_time : string option;
+    start_time : Ptime.t option;
         (** Optional. Inclusive start of the interval.
 
 If specified, a Timestamp matching this interval will have to be the same or after the start. *)
@@ -1060,7 +1060,7 @@ If specified, a Timestamp matching this interval will have to be the same or aft
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?end_time:string -> ?start_time:string -> unit -> t
+  val make : ?end_time:Ptime.t -> ?start_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

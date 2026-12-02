@@ -390,7 +390,7 @@ module Cloud_storage_config = struct
     filename_prefix : string;
     filename_suffix : string;
     max_bytes : int64;
-    max_duration : string option;
+    max_duration : Ptime.Span.t option;
     max_messages : int64;
     service_account_email : string;
     state : Cloud_storage_config_state.t;
@@ -453,7 +453,8 @@ module Cloud_storage_config = struct
          ~dec_absent:0L
          ~enc_omit:(fun v -> v = 0L)
          ~enc:(fun (r : t) -> r.max_bytes)
-    |> Jsont.Object.mem "maxDuration" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "maxDuration"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_duration)
     |> Jsont.Object.mem "maxMessages"
@@ -526,11 +527,11 @@ module Detach_subscription_response = struct
 end
 
 module Expiration_policy = struct
-  type t = { ttl : string option }
+  type t = { ttl : Ptime.Span.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Expiration_policy" (fun ttl -> { ttl })
-    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "ttl" (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -623,16 +624,21 @@ module Push_config = struct
 end
 
 module Retry_policy = struct
-  type t = { maximum_backoff : string option; minimum_backoff : string option }
+  type t = {
+    maximum_backoff : Ptime.Span.t option;
+    minimum_backoff : Ptime.Span.t option;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Retry_policy"
       (fun maximum_backoff minimum_backoff ->
         { maximum_backoff; minimum_backoff })
-    |> Jsont.Object.mem "maximumBackoff" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "maximumBackoff"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.maximum_backoff)
-    |> Jsont.Object.mem "minimumBackoff" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "minimumBackoff"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.minimum_backoff)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -675,7 +681,7 @@ module Subscription = struct
     expiration_policy : Expiration_policy.t option;
     filter : string;
     labels : string Gcloud_runtime.String_map.t;
-    message_retention_duration : string option;
+    message_retention_duration : Ptime.Span.t option;
     message_transforms : Schemas_5ec9d213.Message_transform.t list;
     name : string;
     push_config : Push_config.t option;
@@ -684,7 +690,7 @@ module Subscription = struct
     state : Subscription_state.t;
     tags : string Gcloud_runtime.String_map.t;
     topic : string;
-    topic_message_retention_duration : string option;
+    topic_message_retention_duration : Ptime.Span.t option;
   }
 
   let jsont =
@@ -790,7 +796,8 @@ module Subscription = struct
          ~dec_absent:Gcloud_runtime.String_map.empty
          ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
          ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "messageRetentionDuration" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "messageRetentionDuration"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message_retention_duration)
     |> Jsont.Object.mem "messageTransforms"
@@ -833,7 +840,7 @@ module Subscription = struct
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.topic)
     |> Jsont.Object.mem "topicMessageRetentionDuration"
-         (Jsont.option Jsont.string)
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.topic_message_retention_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1004,7 +1011,7 @@ module Pull_response = struct
 end
 
 module Seek_request = struct
-  type t = { snapshot : string option; time : string option }
+  type t = { snapshot : string option; time : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Seek_request" (fun snapshot time ->
@@ -1012,7 +1019,8 @@ module Seek_request = struct
     |> Jsont.Object.mem "snapshot" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.snapshot)
-    |> Jsont.Object.mem "time" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "time"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1027,7 +1035,10 @@ module Seek_response = struct
 end
 
 module Update_subscription_request = struct
-  type t = { subscription : Subscription.t option; update_mask : string option }
+  type t = {
+    subscription : Subscription.t option;
+    update_mask : string list option;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_subscription_request"
@@ -1035,7 +1046,8 @@ module Update_subscription_request = struct
     |> Jsont.Object.mem "subscription" (Jsont.option Subscription.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscription)
-    |> Jsont.Object.mem "updateMask" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateMask"
+         (Gcloud_runtime.optional Gcloud_runtime.field_mask)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_mask)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -127,7 +127,7 @@ val list :
 
 val patch :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_65dc254b.Secret.t ->
   unit ->
   Schemas_65dc254b.Secret.t Gcloud_runtime.op

@@ -5,7 +5,7 @@
 module Generate_access_token_request = struct
   type t = {
     delegates : string list;
-    lifetime : string option;
+    lifetime : Ptime.Span.t option;
     scope : string list;
   }
 
@@ -17,7 +17,8 @@ module Generate_access_token_request = struct
          ~dec_absent:[]
          ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.delegates)
-    |> Jsont.Object.mem "lifetime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "lifetime"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.lifetime)
     |> Jsont.Object.mem "scope"
@@ -32,7 +33,7 @@ module Generate_access_token_request = struct
 end
 
 module Generate_access_token_response = struct
-  type t = { access_token : string; expire_time : string option }
+  type t = { access_token : string; expire_time : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Generate_access_token_response"
@@ -42,7 +43,8 @@ module Generate_access_token_response = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.access_token)
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expireTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

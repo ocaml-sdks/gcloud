@@ -4,18 +4,19 @@
 
 module Log_scope = struct
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
     description : string option;
     name : string option;
     resource_names : string list option;
-    update_time : string option;
+    update_time : Ptime.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Log_scope"
       (fun create_time description name resource_names update_time ->
         { create_time; description; name; resource_names; update_time })
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -28,7 +29,8 @@ module Log_scope = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource_names)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

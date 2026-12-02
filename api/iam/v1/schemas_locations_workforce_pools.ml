@@ -64,10 +64,10 @@ module Workforce_pool = struct
     description : string option;
     disabled : bool option;
     display_name : string option;
-    expire_time : string option;
+    expire_time : Ptime.t option;
     name : string option;
     parent : string option;
-    session_duration : string option;
+    session_duration : Ptime.Span.t option;
     state : Workforce_pool_state.t option;
   }
 
@@ -108,7 +108,8 @@ module Workforce_pool = struct
     |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expireTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -117,7 +118,8 @@ module Workforce_pool = struct
     |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.mem "sessionDuration" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "sessionDuration"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "state" (Jsont.option Workforce_pool_state.jsont)

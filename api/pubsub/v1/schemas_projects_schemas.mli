@@ -51,7 +51,7 @@ module Schema : sig
         (** The definition of the schema. This should contain a string representing the full definition of the schema that is a valid schema definition of the type specified in [type]. *)
     name : string;
         (** Required. Name of the schema. Format is [projects/{project}/schemas/{schema}]. *)
-    revision_create_time : string option;
+    revision_create_time : Ptime.t option;
         (** Output only. The timestamp that the revision was created. *)
     revision_id : string;
         (** Output only. Immutable. The revision ID of the schema. *)
@@ -65,7 +65,7 @@ module Schema : sig
     ?compiled_proto_schema:Compiled_proto_schema.t ->
     ?definition:string ->
     ?name:string ->
-    ?revision_create_time:string ->
+    ?revision_create_time:Ptime.t ->
     ?revision_id:string ->
     ?type_:Schema_type.t ->
     unit ->

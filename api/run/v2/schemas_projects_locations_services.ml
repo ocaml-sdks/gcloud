@@ -357,7 +357,7 @@ module Revision_template = struct
     encryption_key : string;
     encryption_key_revocation_action :
       Revision_template_encryption_key_revocation_action.t;
-    encryption_key_shutdown_duration : string option;
+    encryption_key_shutdown_duration : Ptime.Span.t option;
     execution_environment : Revision_template_execution_environment.t;
     gpu_zonal_redundancy_disabled : bool option;
     health_check_disabled : bool;
@@ -370,7 +370,7 @@ module Revision_template = struct
     service_account : string;
     service_mesh : Schemas_1b456f2a.Service_mesh.t option;
     session_affinity : bool;
-    timeout : string option;
+    timeout : Ptime.Span.t option;
     volumes : Schemas_21b6faff.Volume.t list;
     vpc_access : Schemas_21b6faff.Vpc_access.t option;
     workload_identity_config :
@@ -476,7 +476,7 @@ module Revision_template = struct
              .ENCRYPTION_KEY_REVOCATION_ACTION_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.encryption_key_revocation_action)
     |> Jsont.Object.mem "encryptionKeyShutdownDuration"
-         (Jsont.option Jsont.string)
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.encryption_key_shutdown_duration)
     |> Jsont.Object.mem "executionEnvironment"
@@ -542,7 +542,8 @@ module Revision_template = struct
          ~dec_absent:false
          ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.session_affinity)
-    |> Jsont.Object.mem "timeout" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timeout"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.mem "volumes"
@@ -769,14 +770,14 @@ module Service = struct
     client : string;
     client_version : string;
     conditions : Schemas_21b6faff.Condition.t list;
-    create_time : string option;
+    create_time : Ptime.t option;
     creator : string;
     custom_audiences : string list;
     default_uri_disabled : bool;
-    delete_time : string option;
+    delete_time : Ptime.t option;
     description : string;
     etag : string;
-    expire_time : string option;
+    expire_time : Ptime.t option;
     functional_type : Service_functional_type.t;
     generation : int64;
     iap_enabled : bool;
@@ -800,7 +801,7 @@ module Service = struct
     traffic : Traffic_target.t list;
     traffic_statuses : Traffic_target_status.t list;
     uid : string;
-    update_time : string option;
+    update_time : Ptime.t option;
     uri : string;
     urls : string list;
   }
@@ -920,7 +921,8 @@ module Service = struct
          ~dec_absent:[]
          ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.conditions)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "creator"
@@ -938,7 +940,8 @@ module Service = struct
          ~dec_absent:false
          ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.default_uri_disabled)
-    |> Jsont.Object.mem "deleteTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleteTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_time)
     |> Jsont.Object.mem "description"
@@ -951,7 +954,8 @@ module Service = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expireTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "functionalType"
@@ -1067,7 +1071,8 @@ module Service = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.mem "uri"

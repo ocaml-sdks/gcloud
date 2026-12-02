@@ -54,7 +54,7 @@ end
 module Link = struct
   type t = {
     bigquery_dataset : Big_query_dataset.t option;
-    create_time : string option;
+    create_time : Ptime.t option;
     description : string;
     lifecycle_state : Link_lifecycle_state.t;
     name : string;
@@ -67,7 +67,8 @@ module Link = struct
     |> Jsont.Object.mem "bigqueryDataset" (Jsont.option Big_query_dataset.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bigquery_dataset)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "description"

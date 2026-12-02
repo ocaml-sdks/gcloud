@@ -1369,7 +1369,7 @@ module Training_options : sig
         (** Whether to stop early when the loss doesn't improve significantly any more (compared to min_relative_progress). Used only for iterative training algorithms. *)
     enable_global_explain : bool option;
         (** If true, enable global explanation during training. *)
-    endpoint_idle_ttl : string option;
+    endpoint_idle_ttl : Ptime.Span.t option;
         (** The idle TTL of the endpoint before the resources get destroyed. The default value is 6.5 hours. *)
     feedback_type : Training_options_feedback_type.t option;
         (** Feedback type that specifies which algorithm to run for matrix factorization. *)
@@ -1548,7 +1548,7 @@ module Training_options : sig
     ?dropout:float ->
     ?early_stop:bool ->
     ?enable_global_explain:bool ->
-    ?endpoint_idle_ttl:string ->
+    ?endpoint_idle_ttl:Ptime.Span.t ->
     ?feedback_type:Training_options_feedback_type.t ->
     ?fit_intercept:bool ->
     ?forecast_limit_lower_bound:float ->

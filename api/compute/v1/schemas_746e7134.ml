@@ -240,7 +240,7 @@ module Get_health_operation_metadata_health_info = struct
       Get_health_operation_metadata_health_info_repair_category.t option;
     unhealthy_reason :
       Get_health_operation_metadata_health_info_unhealthy_reason.t option;
-    update_time : string option;
+    update_time : Ptime.t option;
   }
 
   let jsont =
@@ -280,7 +280,8 @@ module Get_health_operation_metadata_health_info = struct
             Get_health_operation_metadata_health_info_unhealthy_reason.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unhealthy_reason)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

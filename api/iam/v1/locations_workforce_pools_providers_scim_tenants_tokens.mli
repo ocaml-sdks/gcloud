@@ -100,7 +100,7 @@ val list :
 
 val patch :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:
     Schemas_locations_workforce_pools_providers_scim_tenants_tokens
     .Workforce_pool_provider_scim_token

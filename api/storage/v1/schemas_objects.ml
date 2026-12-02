@@ -6,11 +6,11 @@ module Bulk_restore_objects_request = struct
   type t = {
     allow_overwrite : bool option;
     copy_source_acl : bool option;
-    created_after_time : string option;
-    created_before_time : string option;
+    created_after_time : Ptime.t option;
+    created_before_time : Ptime.t option;
     match_globs : string list option;
-    soft_deleted_after_time : string option;
-    soft_deleted_before_time : string option;
+    soft_deleted_after_time : Ptime.t option;
+    soft_deleted_before_time : Ptime.t option;
   }
 
   let jsont =
@@ -39,20 +39,24 @@ module Bulk_restore_objects_request = struct
     |> Jsont.Object.mem "copySourceAcl" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.copy_source_acl)
-    |> Jsont.Object.mem "createdAfterTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createdAfterTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_after_time)
-    |> Jsont.Object.mem "createdBeforeTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createdBeforeTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_before_time)
     |> Jsont.Object.mem "matchGlobs"
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.match_globs)
-    |> Jsont.Object.mem "softDeletedAfterTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "softDeletedAfterTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.soft_deleted_after_time)
-    |> Jsont.Object.mem "softDeletedBeforeTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "softDeletedBeforeTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.soft_deleted_before_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -73,9 +77,9 @@ end
 
 module Object_custom_context_payload = struct
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
     extended_data_type_url : string option;
-    update_time : string option;
+    update_time : Ptime.t option;
     value : string option;
   }
 
@@ -83,13 +87,15 @@ module Object_custom_context_payload = struct
     Jsont.Object.map ~kind:"Object_custom_context_payload"
       (fun create_time extended_data_type_url update_time value ->
         { create_time; extended_data_type_url; update_time; value })
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "extendedDataTypeUrl" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.extended_data_type_url)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
@@ -155,7 +161,7 @@ module Object_owner = struct
 end
 
 module Object_retention = struct
-  type t = { mode : string option; retain_until_time : string option }
+  type t = { mode : string option; retain_until_time : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Object_retention" (fun mode retain_until_time ->
@@ -163,7 +169,8 @@ module Object_retention = struct
     |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "retainUntilTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "retainUntilTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retain_until_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -198,12 +205,12 @@ module Object = struct
     content_type : string option;
     contexts : Object_contexts.t option;
     crc32c : string option;
-    custom_time : string option;
+    custom_time : Ptime.t option;
     customer_encryption : Object_customer_encryption.t option;
     etag : string option;
     event_based_hold : bool option;
     generation : int64 option;
-    hard_delete_time : string option;
+    hard_delete_time : Ptime.t option;
     id : string option;
     kind : string option;
     kms_key_name : string option;
@@ -215,17 +222,17 @@ module Object = struct
     owner : Object_owner.t option;
     restore_token : string option;
     retention : Object_retention.t option;
-    retention_expiration_time : string option;
+    retention_expiration_time : Ptime.t option;
     self_link : string option;
     size : int64 option;
-    soft_delete_time : string option;
+    soft_delete_time : Ptime.t option;
     storage_class : string option;
     temporary_hold : bool option;
-    time_created : string option;
-    time_deleted : string option;
-    time_finalized : string option;
-    time_storage_class_updated : string option;
-    updated : string option;
+    time_created : Ptime.t option;
+    time_deleted : Ptime.t option;
+    time_finalized : Ptime.t option;
+    time_storage_class_updated : Ptime.t option;
+    updated : Ptime.t option;
     zonal_availability_info : Object_zonal_availability_info.t option;
   }
 
@@ -345,7 +352,8 @@ module Object = struct
     |> Jsont.Object.mem "crc32c" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.crc32c)
-    |> Jsont.Object.mem "customTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "customTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_time)
     |> Jsont.Object.mem "customerEncryption"
@@ -361,7 +369,8 @@ module Object = struct
     |> Jsont.Object.mem "generation" (Jsont.option Gcloud_runtime.int64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.generation)
-    |> Jsont.Object.mem "hardDeleteTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "hardDeleteTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hard_delete_time)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -399,7 +408,8 @@ module Object = struct
     |> Jsont.Object.mem "retention" (Jsont.option Object_retention.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retention)
-    |> Jsont.Object.mem "retentionExpirationTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "retentionExpirationTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retention_expiration_time)
     |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
@@ -408,7 +418,8 @@ module Object = struct
     |> Jsont.Object.mem "size" (Jsont.option Gcloud_runtime.uint64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.mem "softDeleteTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "softDeleteTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.soft_delete_time)
     |> Jsont.Object.mem "storageClass" (Jsont.option Jsont.string)
@@ -417,19 +428,24 @@ module Object = struct
     |> Jsont.Object.mem "temporaryHold" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.temporary_hold)
-    |> Jsont.Object.mem "timeCreated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timeCreated"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time_created)
-    |> Jsont.Object.mem "timeDeleted" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timeDeleted"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time_deleted)
-    |> Jsont.Object.mem "timeFinalized" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timeFinalized"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time_finalized)
-    |> Jsont.Object.mem "timeStorageClassUpdated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timeStorageClassUpdated"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time_storage_class_updated)
-    |> Jsont.Object.mem "updated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.mem "zonalAvailabilityInfo"
@@ -567,12 +583,12 @@ end
 
 module Object_full_context = struct
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
     extended_data : Jsont.json Gcloud_runtime.String_map.t option;
     key : string option;
     kind : string option;
     type_ : string option;
-    update_time : string option;
+    update_time : Ptime.t option;
     value : string option;
   }
 
@@ -580,7 +596,8 @@ module Object_full_context = struct
     Jsont.Object.map ~kind:"Object_full_context"
       (fun create_time extended_data key kind type_ update_time value ->
         { create_time; extended_data; key; kind; type_; update_time; value })
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "extendedData"
@@ -596,7 +613,8 @@ module Object_full_context = struct
     |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.mem "value" (Jsont.option Jsont.string)

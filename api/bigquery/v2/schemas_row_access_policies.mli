@@ -25,7 +25,7 @@ end
 @canonical Gcloud_bigquery_v2.Row_access_policy *)
 module Row_access_policy : sig
   type t = {
-    creation_time : string option;
+    creation_time : Ptime.t option;
         (** Output only. The time when this row access policy was created, in milliseconds since the epoch. *)
     etag : string option;  (** Output only. A hash of this resource. *)
     filter_predicate : string option;
@@ -58,7 +58,7 @@ module Row_access_policy : sig
            the internet, including authenticated and unauthenticated users. \
            Because BigQuery requires authentication before a user can access \
            the service, allUsers includes only authenticated users."]
-    last_modified_time : string option;
+    last_modified_time : Ptime.t option;
         (** Output only. The time when this row access policy was last modified, in milliseconds since the epoch. *)
     row_access_policy_reference :
       Schemas_2f4c339e.Row_access_policy_reference.t option;
@@ -69,11 +69,11 @@ module Row_access_policy : sig
   (** JSON codec. *)
 
   val make :
-    ?creation_time:string ->
+    ?creation_time:Ptime.t ->
     ?etag:string ->
     ?filter_predicate:string ->
     ?grantees:string list ->
-    ?last_modified_time:string ->
+    ?last_modified_time:Ptime.t ->
     ?row_access_policy_reference:Schemas_2f4c339e.Row_access_policy_reference.t ->
     unit ->
     t

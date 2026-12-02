@@ -84,7 +84,7 @@ module Oauth_client : sig
         (** Optional. Whether the OauthClient is disabled. You cannot use a disabled OAuth client. *)
     display_name : string option;
         (** Optional. A user-specified display name of the OauthClient. Cannot exceed 32 characters. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. Time after which the OauthClient will be permanently purged and cannot be recovered. *)
     name : string option;
         (** Immutable. Identifier. The resource name of the OauthClient. Format:[projects/{project}/locations/{location}/oauthClients/{oauth_client}]. *)
@@ -104,7 +104,7 @@ module Oauth_client : sig
     ?description:string ->
     ?disabled:bool ->
     ?display_name:string ->
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?name:string ->
     ?state:Oauth_client_state.t ->
     unit ->

@@ -29,7 +29,7 @@ end
 @canonical Gcloud_logging_v2.Saved_query *)
 module Saved_query : sig
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. The timestamp when the saved query was created. *)
     description : string option;
         (** Optional. A human readable description of the saved query. *)
@@ -48,7 +48,7 @@ module Saved_query : sig
            alphanumeric ID."]
     ops_analytics_query : Schemas_4ae6cbc8.Ops_analytics_query.t option;
         (** Analytics query that can be executed in Log Analytics. *)
-    update_time : string option;
+    update_time : Ptime.t option;
         (** Output only. The timestamp when the saved query was last updated. *)
     visibility : Saved_query_visibility.t option;
         (** Required. The visibility status of this query, which determines its ownership. *)
@@ -58,13 +58,13 @@ module Saved_query : sig
   (** JSON codec. *)
 
   val make :
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?description:string ->
     ?display_name:string ->
     ?logging_query:Schemas_4ae6cbc8.Logging_query.t ->
     ?name:string ->
     ?ops_analytics_query:Schemas_4ae6cbc8.Ops_analytics_query.t ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     ?visibility:Saved_query_visibility.t ->
     unit ->
     t

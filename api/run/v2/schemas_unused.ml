@@ -40,7 +40,7 @@ end
 
 module Approval_result = struct
   type t = {
-    approval_time : string option;
+    approval_time : Ptime.t option;
     approver_account : string;
     comment : string;
     decision : Approval_result_decision.t;
@@ -51,7 +51,8 @@ module Approval_result = struct
     Jsont.Object.map ~kind:"Approval_result"
       (fun approval_time approver_account comment decision url ->
         { approval_time; approver_account; comment; decision; url })
-    |> Jsont.Object.mem "approvalTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "approvalTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.approval_time)
     |> Jsont.Object.mem "approverAccount"
@@ -84,15 +85,17 @@ module Approval_result = struct
 end
 
 module Time_span = struct
-  type t = { end_time : string option; start_time : string option }
+  type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Time_span" (fun end_time start_time ->
         { end_time; start_time })
-    |> Jsont.Object.mem "endTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "endTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "startTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "startTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1603,7 +1606,7 @@ module Build_resource_usage = struct
     average_memory_utilization : float option;
     peak_cpu_utilization : float option;
     peak_memory_utilization : float option;
-    total_cpu_duration : string option;
+    total_cpu_duration : Ptime.Span.t option;
   }
 
   let jsont =
@@ -1634,7 +1637,8 @@ module Build_resource_usage = struct
     |> Jsont.Object.mem "peakMemoryUtilization" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.peak_memory_utilization)
-    |> Jsont.Object.mem "totalCpuDuration" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "totalCpuDuration"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_cpu_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2335,7 +2339,7 @@ module Build_step = struct
     script : string;
     secret_env : string list;
     status : Build_step_status.t;
-    timeout : string option;
+    timeout : Ptime.Span.t option;
     timing : Time_span.t option;
     volumes : Volume_devtools_cloudbuild_v1.t list;
     wait_for : string list;
@@ -2456,7 +2460,8 @@ module Build_step = struct
          ~dec_absent:Build_step_status.STATUS_UNKNOWN
          ~enc_omit:(fun v -> v = Build_step_status.STATUS_UNKNOWN)
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "timeout" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timeout"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.mem "timing" (Jsont.option Time_span.jsont)
@@ -2554,10 +2559,10 @@ module Build = struct
     artifacts : Artifacts.t option;
     available_secrets : Secrets.t option;
     build_trigger_id : string;
-    create_time : string option;
+    create_time : Ptime.t option;
     dependencies : Dependency.t list;
     failure_info : Failure_info.t option;
-    finish_time : string option;
+    finish_time : Ptime.t option;
     git_config : Git_config.t option;
     id : string;
     images : string list;
@@ -2566,19 +2571,19 @@ module Build = struct
     name : string;
     options : Build_options.t option;
     project_id : string;
-    queue_ttl : string option;
+    queue_ttl : Ptime.Span.t option;
     results : Results.t option;
     secrets : Secret.t list;
     service_account : string;
     source : Source.t option;
     source_provenance : Source_provenance.t option;
-    start_time : string option;
+    start_time : Ptime.t option;
     status : Build_status2.t;
     status_detail : string;
     steps : Build_step.t list;
     substitutions : string Gcloud_runtime.String_map.t;
     tags : string list;
-    timeout : string option;
+    timeout : Ptime.Span.t option;
     timing : Time_span.t Gcloud_runtime.String_map.t;
     warnings : Warning.t list;
   }
@@ -2665,7 +2670,8 @@ module Build = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.build_trigger_id)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "dependencies"
@@ -2676,7 +2682,8 @@ module Build = struct
     |> Jsont.Object.mem "failureInfo" (Jsont.option Failure_info.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.failure_info)
-    |> Jsont.Object.mem "finishTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "finishTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.finish_time)
     |> Jsont.Object.mem "gitConfig" (Jsont.option Git_config.jsont)
@@ -2715,7 +2722,8 @@ module Build = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.project_id)
-    |> Jsont.Object.mem "queueTtl" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "queueTtl"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.queue_ttl)
     |> Jsont.Object.mem "results" (Jsont.option Results.jsont)
@@ -2738,7 +2746,8 @@ module Build = struct
          (Jsont.option Source_provenance.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source_provenance)
-    |> Jsont.Object.mem "startTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "startTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.mem "status"
@@ -2768,7 +2777,8 @@ module Build = struct
          ~dec_absent:[]
          ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "timeout" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timeout"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.mem "timing"

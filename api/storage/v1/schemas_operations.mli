@@ -7,16 +7,16 @@
 @canonical Gcloud_storage_v1.Advance_relocate_bucket_operation_request *)
 module Advance_relocate_bucket_operation_request : sig
   type t = {
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Specifies the time when the relocation will revert to the sync stage if the relocation hasn't succeeded. *)
-    ttl : string option;
+    ttl : Ptime.Span.t option;
         (** Specifies the duration after which the relocation will revert to the sync stage if the relocation hasn't succeeded. Optional, if not supplied, a default value of 12h will be used. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?expire_time:string -> ?ttl:string -> unit -> t
+  val make : ?expire_time:Ptime.t -> ?ttl:Ptime.Span.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

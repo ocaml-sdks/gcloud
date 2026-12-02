@@ -77,7 +77,7 @@ module Update_bucket_request = struct
   type t = {
     bucket : Schemas_5b535a4b.Log_bucket.t option;
     name : string;
-    update_mask : string option;
+    update_mask : string list option;
   }
 
   let jsont =
@@ -92,7 +92,8 @@ module Update_bucket_request = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "updateMask" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateMask"
+         (Gcloud_runtime.optional Gcloud_runtime.field_mask)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_mask)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -103,8 +104,8 @@ end
 module Bucket_metadata = struct
   type t = {
     create_bucket_request : Create_bucket_request.t option;
-    end_time : string option;
-    start_time : string option;
+    end_time : Ptime.t option;
+    start_time : Ptime.t option;
     state : Bucket_metadata_state.t;
     update_bucket_request : Update_bucket_request.t option;
   }
@@ -124,10 +125,12 @@ module Bucket_metadata = struct
          (Jsont.option Create_bucket_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_bucket_request)
-    |> Jsont.Object.mem "endTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "endTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "startTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "startTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.mem "state"
@@ -201,11 +204,11 @@ module Copy_log_entries_metadata = struct
   type t = {
     cancellation_requested : bool;
     destination : string option;
-    end_time : string option;
+    end_time : Ptime.t option;
     progress : int;
     request : Schemas_entries.Copy_log_entries_request.t option;
     source : string option;
-    start_time : string option;
+    start_time : Ptime.t option;
     state : Copy_log_entries_metadata_state.t;
     verb : string option;
     writer_identity : string;
@@ -245,7 +248,8 @@ module Copy_log_entries_metadata = struct
     |> Jsont.Object.mem "destination" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destination)
-    |> Jsont.Object.mem "endTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "endTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_time)
     |> Jsont.Object.mem "progress"
@@ -260,7 +264,8 @@ module Copy_log_entries_metadata = struct
     |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "startTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "startTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.mem "state"
@@ -387,8 +392,8 @@ module Link_metadata = struct
   type t = {
     create_link_request : Create_link_request.t option;
     delete_link_request : Delete_link_request.t option;
-    end_time : string option;
-    start_time : string option;
+    end_time : Ptime.t option;
+    start_time : Ptime.t option;
     state : Link_metadata_state.t;
   }
 
@@ -410,10 +415,12 @@ module Link_metadata = struct
          (Jsont.option Delete_link_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_link_request)
-    |> Jsont.Object.mem "endTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "endTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "startTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "startTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.mem "state"
@@ -520,7 +527,7 @@ module Log_line = struct
     log_message : string;
     severity : Log_line_severity.t;
     source_location : Source_location.t option;
-    time : string option;
+    time : Ptime.t option;
   }
 
   let jsont =
@@ -541,7 +548,8 @@ module Log_line = struct
     |> Jsont.Object.mem "sourceLocation" (Jsont.option Source_location.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source_location)
-    |> Jsont.Object.mem "time" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "time"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -578,7 +586,7 @@ module Request_log = struct
     app_engine_release : string;
     app_id : string;
     cost : float;
-    end_time : string option;
+    end_time : Ptime.t option;
     finished : bool;
     first : bool;
     host : string;
@@ -586,20 +594,20 @@ module Request_log = struct
     instance_id : string;
     instance_index : int;
     ip : string;
-    latency : string option;
+    latency : Ptime.Span.t option;
     line : Log_line.t list;
     mega_cycles : int64;
     method_ : string;
     module_id : string;
     nickname : string;
-    pending_time : string option;
+    pending_time : Ptime.Span.t option;
     referrer : string;
     request_id : string;
     resource : string;
     response_size : int64;
     source_reference : Source_reference.t list;
     span_id : string option;
-    start_time : string option;
+    start_time : Ptime.t option;
     status : int;
     task_name : string;
     task_queue_name : string;
@@ -700,7 +708,8 @@ module Request_log = struct
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.cost)
-    |> Jsont.Object.mem "endTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "endTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_time)
     |> Jsont.Object.mem "finished"
@@ -738,7 +747,8 @@ module Request_log = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.mem "latency" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "latency"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.latency)
     |> Jsont.Object.mem "line"
@@ -766,7 +776,8 @@ module Request_log = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.nickname)
-    |> Jsont.Object.mem "pendingTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "pendingTime"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pending_time)
     |> Jsont.Object.mem "referrer"
@@ -797,7 +808,8 @@ module Request_log = struct
     |> Jsont.Object.mem "spanId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.span_id)
-    |> Jsont.Object.mem "startTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "startTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.mem "status"

@@ -388,7 +388,7 @@ module Condition : sig
         (** Output only. A reason for the execution condition. *)
     instance_reason : Condition_instance_reason.t option;
         (** Output only. A reason for the instance condition. *)
-    last_transition_time : string option;
+    last_transition_time : Ptime.t option;
         (** Output only. Last time the condition transitioned from one status to another. *)
     message : string;
         (** Output only. Human readable message indicating details about the current status. *)
@@ -414,7 +414,7 @@ module Condition : sig
   val make :
     ?execution_reason:Condition_execution_reason.t ->
     ?instance_reason:Condition_instance_reason.t ->
-    ?last_transition_time:string ->
+    ?last_transition_time:Ptime.t ->
     ?message:string ->
     ?reason:Condition_reason.t ->
     ?revision_reason:Condition_revision_reason.t ->

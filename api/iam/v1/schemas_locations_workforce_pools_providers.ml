@@ -364,12 +364,12 @@ module Workforce_pool_provider = struct
   type t = {
     attribute_condition : string option;
     attribute_mapping : string Gcloud_runtime.String_map.t option;
-    attribute_sync_interval : string option;
+    attribute_sync_interval : Ptime.Span.t option;
     description : string option;
     detailed_audit_logging : bool option;
     disabled : bool option;
     display_name : string option;
-    expire_time : string option;
+    expire_time : Ptime.t option;
     extended_attributes_oauth2_client :
       Workforce_pool_provider_extra_attributes_o_auth2_client.t option;
     extra_attributes_oauth2_client :
@@ -427,7 +427,8 @@ module Workforce_pool_provider = struct
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attribute_mapping)
-    |> Jsont.Object.mem "attributeSyncInterval" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "attributeSyncInterval"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attribute_sync_interval)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -442,7 +443,8 @@ module Workforce_pool_provider = struct
     |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expireTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "extendedAttributesOauth2Client"

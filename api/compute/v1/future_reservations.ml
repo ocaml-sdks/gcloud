@@ -179,7 +179,8 @@ let update ~project ~zone ~future_reservation ?request_id ?update_mask ~body ()
       (Stdlib.List.concat
          [
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
-           Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask;
+           Gcloud_runtime.Query.opt "updateMask"
+             Gcloud_runtime.field_mask_to_string update_mask;
          ])
     ~body:
       (Gcloud_runtime.Json_body

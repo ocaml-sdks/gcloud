@@ -62,14 +62,14 @@ end
 module Managed_folder = struct
   type t = {
     bucket : string option;
-    create_time : string option;
+    create_time : Ptime.t option;
     id : string option;
     kind : string option;
     metageneration : int64 option;
     name : string option;
     rapid_cache_config : Rapid_cache_config.t option;
     self_link : string option;
-    update_time : string option;
+    update_time : Ptime.t option;
   }
 
   let jsont =
@@ -99,7 +99,8 @@ module Managed_folder = struct
     |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -122,7 +123,8 @@ module Managed_folder = struct
     |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

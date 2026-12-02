@@ -191,7 +191,7 @@ val update :
   zone:string ->
   parent_name:string ->
   reservation_slot:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_reservation_slots.Reservation_slot.t ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op

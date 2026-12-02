@@ -32,7 +32,7 @@ module Workload_identity_pool_managed_identity : sig
         (** Optional. A description of the managed identity. Cannot exceed 256 characters. *)
     disabled : bool option;
         (** Optional. Whether the managed identity is disabled. If disabled, credentials may no longer be issued for the identity, however existing credentials will still be accepted until they expire. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. Time after which the managed identity will be permanently purged and cannot be recovered. *)
     name : string option;
         (** Identifier. The resource name of the managed identity. *)
@@ -46,7 +46,7 @@ module Workload_identity_pool_managed_identity : sig
   val make :
     ?description:string ->
     ?disabled:bool ->
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?name:string ->
     ?state:Workload_identity_pool_managed_identity_state.t ->
     unit ->

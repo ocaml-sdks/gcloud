@@ -26,7 +26,7 @@ end
 
 module Instant_snapshot_group_resource_status = struct
   type t = {
-    consistency_membership_resolution_time : string option;
+    consistency_membership_resolution_time : Ptime.t option;
     source_info : Instant_snapshot_group_source_info.t option;
   }
 
@@ -35,7 +35,7 @@ module Instant_snapshot_group_resource_status = struct
       (fun consistency_membership_resolution_time source_info ->
         { consistency_membership_resolution_time; source_info })
     |> Jsont.Object.mem "consistencyMembershipResolutionTime"
-         (Jsont.option Jsont.string)
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.consistency_membership_resolution_time)
     |> Jsont.Object.mem "sourceInfo"

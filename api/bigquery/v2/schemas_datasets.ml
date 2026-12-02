@@ -298,13 +298,13 @@ end
 
 module Replica = struct
   type t = {
-    backfill_completion_time : string option;
-    creation_time : string option;
+    backfill_completion_time : Ptime.t option;
+    creation_time : Ptime.t option;
     failover_reservation_uri : string option;
     id : string option;
     location : string option;
-    primary_assignment_completion_time : string option;
-    primary_assignment_time : string option;
+    primary_assignment_completion_time : Ptime.t option;
+    primary_assignment_time : Ptime.t option;
     replica_options : Replica_options.t option;
     replica_state : Replica_replica_state.t option;
   }
@@ -333,10 +333,12 @@ module Replica = struct
           replica_options;
           replica_state;
         })
-    |> Jsont.Object.mem "backfillCompletionTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "backfillCompletionTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.backfill_completion_time)
-    |> Jsont.Object.mem "creationTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "creationTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.creation_time)
     |> Jsont.Object.mem "failoverReservationUri" (Jsont.option Jsont.string)
@@ -349,10 +351,11 @@ module Replica = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.location)
     |> Jsont.Object.mem "primaryAssignmentCompletionTime"
-         (Jsont.option Jsont.string)
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.primary_assignment_completion_time)
-    |> Jsont.Object.mem "primaryAssignmentTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "primaryAssignmentTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.primary_assignment_time)
     |> Jsont.Object.mem "replicaOptions" (Jsont.option Replica_options.jsont)
@@ -820,12 +823,13 @@ module Dataset_list = struct
 end
 
 module Undelete_dataset_request = struct
-  type t = { deletion_time : string option }
+  type t = { deletion_time : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Undelete_dataset_request" (fun deletion_time ->
         { deletion_time })
-    |> Jsont.Object.mem "deletionTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deletionTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deletion_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

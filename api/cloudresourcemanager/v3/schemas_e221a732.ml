@@ -53,14 +53,14 @@ end
 
 module Boundary = struct
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
     display_name : string option;
     etag : string option;
     management_project : string option;
     name : string option;
     resource_filter : Resource_filter.t option;
     state : Boundary_state.t option;
-    update_time : string option;
+    update_time : Ptime.t option;
   }
 
   let jsont =
@@ -85,7 +85,8 @@ module Boundary = struct
           state;
           update_time;
         })
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
@@ -106,7 +107,8 @@ module Boundary = struct
     |> Jsont.Object.mem "state" (Jsont.option Boundary_state.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

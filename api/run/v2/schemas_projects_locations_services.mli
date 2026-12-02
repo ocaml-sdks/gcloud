@@ -258,7 +258,7 @@ module Revision_template : sig
     encryption_key_revocation_action :
       Revision_template_encryption_key_revocation_action.t;
         (** Optional. The action to take if the encryption key is revoked. *)
-    encryption_key_shutdown_duration : string option;
+    encryption_key_shutdown_duration : Ptime.Span.t option;
         (** Optional. If encryption_key_revocation_action is SHUTDOWN, the duration before shutting down all instances. The minimum increment is 1 hour. *)
     execution_environment : Revision_template_execution_environment.t;
         (** Optional. The sandbox environment to host this Revision. *)
@@ -283,7 +283,7 @@ module Revision_template : sig
     service_mesh : Schemas_1b456f2a.Service_mesh.t option;
         (** Optional. Enables service mesh connectivity. *)
     session_affinity : bool;  (** Optional. Enable session affinity. *)
-    timeout : string option;
+    timeout : Ptime.Span.t option;
         (** Optional. Max allowed time for an instance to respond to a request. *)
     volumes : Schemas_21b6faff.Volume.t list;
         (** Optional. A list of Volumes to make available to containers. *)
@@ -306,7 +306,7 @@ module Revision_template : sig
     ?encryption_key:string ->
     ?encryption_key_revocation_action:
       Revision_template_encryption_key_revocation_action.t ->
-    ?encryption_key_shutdown_duration:string ->
+    ?encryption_key_shutdown_duration:Ptime.Span.t ->
     ?execution_environment:Revision_template_execution_environment.t ->
     ?gpu_zonal_redundancy_disabled:bool ->
     ?health_check_disabled:bool ->
@@ -319,7 +319,7 @@ module Revision_template : sig
     ?service_account:string ->
     ?service_mesh:Schemas_1b456f2a.Service_mesh.t ->
     ?session_affinity:bool ->
-    ?timeout:string ->
+    ?timeout:Ptime.Span.t ->
     ?volumes:Schemas_21b6faff.Volume.t list ->
     ?vpc_access:Schemas_21b6faff.Vpc_access.t ->
     ?workload_identity_config:Schemas_4693eaa8.Workload_identity_config.t ->
@@ -446,20 +446,20 @@ module Service : sig
         (** Arbitrary version identifier for the API client. *)
     conditions : Schemas_21b6faff.Condition.t list;
         (** Output only. The Conditions of all other associated sub-resources. They contain additional diagnostics information in case the Service does not reach its Serving state. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
-    create_time : string option;  (** Output only. The creation time. *)
+    create_time : Ptime.t option;  (** Output only. The creation time. *)
     creator : string;
         (** Output only. Email address of the authenticated creator. *)
     custom_audiences : string list;
         (** One or more custom audiences that you want this service to support. Specify each custom audience as the full URL in a string. The custom audiences are encoded in the token and used to authenticate requests. For more information, see https://cloud.google.com/run/docs/configuring/custom-audiences. *)
     default_uri_disabled : bool;
         (** Optional. Disables public resolution of the default URI of this service. *)
-    delete_time : string option;
+    delete_time : Ptime.t option;
         (** Output only. The deletion time. It is only populated as a response to a Delete request. *)
     description : string;
         (** User-provided description of the Service. This field currently has a 512-character limit. *)
     etag : string;
         (** Optional. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. *)
-    expire_time : string option;
+    expire_time : Ptime.t option;
         (** Output only. For a deleted resource, the time after which it will be permanently deleted. *)
     functional_type : Service_functional_type.t;
         (** Optional. The functional type of the Service. *)
@@ -505,7 +505,7 @@ module Service : sig
         (** Output only. Detailed status information for corresponding traffic targets. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
     uid : string;
         (** Output only. Server assigned unique identifier for the trigger. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. *)
-    update_time : string option;  (** Output only. The last-modified time. *)
+    update_time : Ptime.t option;  (** Output only. The last-modified time. *)
     uri : string;
         (** Output only. The main URI in which this Service is serving traffic. *)
     urls : string list;
@@ -522,14 +522,14 @@ module Service : sig
     ?client:string ->
     ?client_version:string ->
     ?conditions:Schemas_21b6faff.Condition.t list ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?creator:string ->
     ?custom_audiences:string list ->
     ?default_uri_disabled:bool ->
-    ?delete_time:string ->
+    ?delete_time:Ptime.t ->
     ?description:string ->
     ?etag:string ->
-    ?expire_time:string ->
+    ?expire_time:Ptime.t ->
     ?functional_type:Service_functional_type.t ->
     ?generation:int64 ->
     ?iap_enabled:bool ->
@@ -553,7 +553,7 @@ module Service : sig
     ?traffic:Traffic_target.t list ->
     ?traffic_statuses:Traffic_target_status.t list ->
     ?uid:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     ?uri:string ->
     ?urls:string list ->
     unit ->

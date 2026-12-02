@@ -358,7 +358,7 @@ end
 module Destination_table_properties = struct
   type t = {
     description : string option;
-    expiration_time : string option;
+    expiration_time : Ptime.t option;
     friendly_name : string option;
     labels : string Gcloud_runtime.String_map.t option;
   }
@@ -370,7 +370,8 @@ module Destination_table_properties = struct
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "expirationTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expirationTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expiration_time)
     |> Jsont.Object.mem "friendlyName" (Jsont.option Jsont.string)
@@ -1207,11 +1208,11 @@ module Incremental_result_stats = struct
   type t = {
     disabled_reason : Incremental_result_stats_disabled_reason.t option;
     disabled_reason_details : string option;
-    first_incremental_row_time : string option;
+    first_incremental_row_time : Ptime.t option;
     incremental_row_count : int64 option;
-    last_incremental_row_time : string option;
-    result_set_last_modify_time : string option;
-    result_set_last_replace_time : string option;
+    last_incremental_row_time : Ptime.t option;
+    result_set_last_modify_time : Ptime.t option;
+    result_set_last_replace_time : Ptime.t option;
   }
 
   let jsont =
@@ -1241,20 +1242,24 @@ module Incremental_result_stats = struct
     |> Jsont.Object.mem "disabledReasonDetails" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled_reason_details)
-    |> Jsont.Object.mem "firstIncrementalRowTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "firstIncrementalRowTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.first_incremental_row_time)
     |> Jsont.Object.mem "incrementalRowCount"
          (Jsont.option Gcloud_runtime.int64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.incremental_row_count)
-    |> Jsont.Object.mem "lastIncrementalRowTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "lastIncrementalRowTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_incremental_row_time)
-    |> Jsont.Object.mem "resultSetLastModifyTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "resultSetLastModifyTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result_set_last_modify_time)
-    |> Jsont.Object.mem "resultSetLastReplaceTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "resultSetLastReplaceTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result_set_last_replace_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1485,7 +1490,7 @@ module Job_configuration_table_copy = struct
     create_disposition : string option;
     destination_encryption_configuration :
       Schemas_3602571c.Encryption_configuration.t option;
-    destination_expiration_time : string option;
+    destination_expiration_time : Ptime.t option;
     destination_table : Schemas_3602571c.Table_reference.t option;
     operation_type : Job_configuration_table_copy_operation_type.t option;
     source_table : Schemas_3602571c.Table_reference.t option;
@@ -1522,7 +1527,8 @@ module Job_configuration_table_copy = struct
          (Jsont.option Schemas_3602571c.Encryption_configuration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destination_encryption_configuration)
-    |> Jsont.Object.mem "destinationExpirationTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "destinationExpirationTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destination_expiration_time)
     |> Jsont.Object.mem "destinationTable"
@@ -3327,7 +3333,7 @@ module Table_metadata_cache_usage = struct
   type t = {
     explanation : string option;
     pruning_stats : Pruning_stats.t option;
-    staleness : string option;
+    staleness : Ptime.Span.t option;
     table_reference : Schemas_3602571c.Table_reference.t option;
     table_type : string option;
     unused_reason : Table_metadata_cache_usage_unused_reason.t option;
@@ -3357,7 +3363,8 @@ module Table_metadata_cache_usage = struct
     |> Jsont.Object.mem "pruningStats" (Jsont.option Pruning_stats.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pruning_stats)
-    |> Jsont.Object.mem "staleness" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "staleness"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.staleness)
     |> Jsont.Object.mem "tableReference"
@@ -3762,7 +3769,7 @@ end
 
 module Metadata_cache_staleness_insight = struct
   type t = {
-    avg_previous_staleness_ms : string option;
+    avg_previous_staleness_ms : Ptime.Span.t option;
     staleness_percentage_increase : float option;
   }
 
@@ -3770,7 +3777,8 @@ module Metadata_cache_staleness_insight = struct
     Jsont.Object.map ~kind:"Metadata_cache_staleness_insight"
       (fun avg_previous_staleness_ms staleness_percentage_increase ->
         { avg_previous_staleness_ms; staleness_percentage_increase })
-    |> Jsont.Object.mem "avgPreviousStalenessMs" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "avgPreviousStalenessMs"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.avg_previous_staleness_ms)
     |> Jsont.Object.mem "stalenessPercentageIncrease"

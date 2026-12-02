@@ -27,7 +27,7 @@ end
 @canonical Gcloud_logging_v2.Index_config *)
 module Index_config : sig
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. The timestamp when the index was last modified.This is used to return the timestamp, and will be ignored if supplied during update. *)
     field_path : string;
         (** Required. The LogEntry field path to index.Note that some paths are automatically indexed, and other paths are not eligible for indexing. See indexing documentation( https://docs.cloud.google.com/logging/docs/analyze/custom-index) for details.For example: jsonPayload.request.status *)
@@ -39,7 +39,7 @@ module Index_config : sig
   (** JSON codec. *)
 
   val make :
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?field_path:string ->
     ?type_:Index_config_type.t ->
     unit ->
@@ -83,7 +83,7 @@ module Log_bucket : sig
         (** Optional. Whether log analytics is enabled for this bucket.Once enabled, log analytics features cannot be disabled. *)
     cmek_settings : Schemas_8b329916.Cmek_settings.t option;
         (** Optional. The CMEK settings of the log bucket. If present, new log entries written to this log bucket are encrypted using the CMEK key provided in this configuration. If a log bucket has CMEK settings, the CMEK settings cannot be disabled later by updating the log bucket. Changing the KMS key is allowed. *)
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. The creation timestamp of the bucket. This is not set for any of the default buckets. *)
     description : string;  (** Optional. Describes this bucket. *)
     index_configs : Index_config.t list;
@@ -98,7 +98,7 @@ module Log_bucket : sig
         (** Optional. Log entry field paths that are denied access in this bucket.The following fields and their children are eligible: textPayload, jsonPayload, protoPayload, httpRequest, labels, sourceLocation.Restricting a repeated field will restrict all values. Adding a parent will block all child fields. (e.g. foo.bar will block foo.bar.baz) *)
     retention_days : int;
         (** Optional. Logs will be retained by default for this amount of time, after which they will automatically be deleted. The minimum retention period is 1 day. If this value is set to zero at bucket creation time, the default time of 30 days will be used. *)
-    update_time : string option;
+    update_time : Ptime.t option;
         (** Output only. The last update timestamp of the bucket. *)
   }
 
@@ -108,7 +108,7 @@ module Log_bucket : sig
   val make :
     ?analytics_enabled:bool ->
     ?cmek_settings:Schemas_8b329916.Cmek_settings.t ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?description:string ->
     ?index_configs:Index_config.t list ->
     ?lifecycle_state:Log_bucket_lifecycle_state.t ->
@@ -116,7 +116,7 @@ module Log_bucket : sig
     ?name:string ->
     ?restricted_fields:string list ->
     ?retention_days:int ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

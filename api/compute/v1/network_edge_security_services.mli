@@ -194,7 +194,7 @@ val patch :
   network_edge_security_service:string ->
   ?paths:string list ->
   ?request_id:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_network_edge_security_services.Network_edge_security_service.t ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op

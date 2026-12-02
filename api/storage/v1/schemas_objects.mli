@@ -11,15 +11,15 @@ module Bulk_restore_objects_request : sig
         (** If false (default), the restore will not overwrite live objects with the same name at the destination. This means some deleted objects may be skipped. If true, live objects will be overwritten resulting in a noncurrent object (if versioning is enabled). If versioning is not enabled, overwriting the object will result in a soft-deleted object. In either case, if a noncurrent object already exists with the same name, a live version can be written without issue. *)
     copy_source_acl : bool option;
         (** If true, copies the source object's ACL; otherwise, uses the bucket's default object ACL. The default is false. *)
-    created_after_time : string option;
+    created_after_time : Ptime.t option;
         (** Restores only the objects that were created after this time. *)
-    created_before_time : string option;
+    created_before_time : Ptime.t option;
         (** Restores only the objects that were created before this time. *)
     match_globs : string list option;
         (** Restores only the objects matching any of the specified glob(s). If this parameter is not specified, all objects will be restored within the specified time range. *)
-    soft_deleted_after_time : string option;
+    soft_deleted_after_time : Ptime.t option;
         (** Restores only the objects that were soft-deleted after this time. *)
-    soft_deleted_before_time : string option;
+    soft_deleted_before_time : Ptime.t option;
         (** Restores only the objects that were soft-deleted before this time. *)
   }
 
@@ -29,11 +29,11 @@ module Bulk_restore_objects_request : sig
   val make :
     ?allow_overwrite:bool ->
     ?copy_source_acl:bool ->
-    ?created_after_time:string ->
-    ?created_before_time:string ->
+    ?created_after_time:Ptime.t ->
+    ?created_before_time:Ptime.t ->
     ?match_globs:string list ->
-    ?soft_deleted_after_time:string ->
-    ?soft_deleted_before_time:string ->
+    ?soft_deleted_after_time:Ptime.t ->
+    ?soft_deleted_before_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -44,11 +44,11 @@ end
 @canonical Gcloud_storage_v1.Object_custom_context_payload *)
 module Object_custom_context_payload : sig
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
         (** The time at which the object context was created in RFC 3339 format. *)
     extended_data_type_url : string option;
         (** The type URL of the object context's extended data. *)
-    update_time : string option;
+    update_time : Ptime.t option;
         (** The time at which the object context was last updated in RFC 3339 format. *)
     value : string option;  (** The value of the object context. *)
   }
@@ -57,9 +57,9 @@ module Object_custom_context_payload : sig
   (** JSON codec. *)
 
   val make :
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?extended_data_type_url:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     ?value:string ->
     unit ->
     t
@@ -124,14 +124,14 @@ module Object_retention : sig
   type t = {
     mode : string option;
         (** The bucket's object retention mode, can only be Unlocked or Locked. *)
-    retain_until_time : string option;
+    retain_until_time : Ptime.t option;
         (** A time in RFC 3339 format until which object retention protects this object. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?mode:string -> ?retain_until_time:string -> unit -> t
+  val make : ?mode:string -> ?retain_until_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -176,7 +176,7 @@ module Object : sig
         (** User-defined or system-defined object contexts. Each object context is a key-payload pair, where the key provides the identification and the payload holds the associated value and additional metadata. *)
     crc32c : string option;
         (** CRC32c checksum, as described in RFC 4960, Appendix B; encoded using base64 in big-endian byte order. For more information about using the CRC32c checksum, see {{:https://cloud.google.com/storage/docs/data-validation} Data Validation and Change Detection}. *)
-    custom_time : string option;
+    custom_time : Ptime.t option;
         (** A timestamp in RFC 3339 format specified by the user for an object. *)
     customer_encryption : Object_customer_encryption.t option;
         (** Metadata of customer-supplied encryption key, if the object is encrypted by such a key. *)
@@ -185,7 +185,7 @@ module Object : sig
         (** Whether an object is under event-based hold. Event-based hold is a way to retain objects until an event occurs, which is signified by the hold's release (i.e. this value is set to false). After being released (set to false), such objects will be subject to bucket-level retention (if any). One sample use case of this flag is for banks to hold loan documents for at least 3 years after loan is paid in full. Here, bucket-level retention is 3 years and the event is the loan being paid in full. In this example, these objects will be held intact for any number of years until the event has occurred (event-based hold on the object is released) and then 3 more years after that. That means retention duration of the objects begins from the moment event-based hold transitioned from true to false. *)
     generation : int64 option;
         (** The content generation of this object. Used for object versioning. *)
-    hard_delete_time : string option;
+    hard_delete_time : Ptime.t option;
         (** This is the time (in the future) when the soft-deleted object will no longer be restorable. It is equal to the soft delete time plus the current soft delete retention duration of the bucket. *)
     id : string option;
         (** The ID of the object, including the bucket name, object name, and generation number. *)
@@ -208,24 +208,24 @@ module Object : sig
         (** Restore token used to differentiate deleted objects with the same name and generation. This field is only returned for deleted objects in hierarchical namespace buckets. *)
     retention : Object_retention.t option;
         (** A collection of object level retention parameters. *)
-    retention_expiration_time : string option;
+    retention_expiration_time : Ptime.t option;
         (** A server-determined value that specifies the earliest time that the object's retention period expires. This value is in RFC 3339 format. Note 1: This field is not provided for objects with an active event-based hold, since retention expiration is unknown until the hold is removed. Note 2: This value can be provided even when temporary hold is set (so that the user can reason about policy without having to first unset the temporary hold). *)
     self_link : string option;  (** The link to this object. *)
     size : int64 option;  (** Content-Length of the data in bytes. *)
-    soft_delete_time : string option;
+    soft_delete_time : Ptime.t option;
         (** The time at which the object became soft-deleted in RFC 3339 format. *)
     storage_class : string option;  (** Storage class of the object. *)
     temporary_hold : bool option;
         (** Whether an object is under temporary hold. While this flag is set to true, the object is protected against deletion and overwrites. A common use case of this flag is regulatory investigations where objects need to be retained while the investigation is ongoing. Note that unlike event-based hold, temporary hold does not impact retention expiration time of an object. *)
-    time_created : string option;
+    time_created : Ptime.t option;
         (** The creation time of the object in RFC 3339 format. *)
-    time_deleted : string option;
+    time_deleted : Ptime.t option;
         (** The time at which the object became noncurrent in RFC 3339 format. Will be returned if and only if this version of the object has been deleted. *)
-    time_finalized : string option;
+    time_finalized : Ptime.t option;
         (** The time when the object was finalized. *)
-    time_storage_class_updated : string option;
+    time_storage_class_updated : Ptime.t option;
         (** The time at which the object's storage class was last changed. When the object is initially created, it will be set to timeCreated. *)
-    updated : string option;
+    updated : Ptime.t option;
         (** The modification time of the object metadata in RFC 3339 format. Set initially to object creation time and then updated whenever any metadata of the object changes. This includes changes made by a requester, such as modifying custom metadata, as well as changes made by Cloud Storage on behalf of a requester, such as changing the storage class based on an Object Lifecycle Configuration. *)
     zonal_availability_info : Object_zonal_availability_info.t option;
         (** Information about the object's availability in Rapid Cache Ultra (RCU) zonal caches. This field will only populate once the object is loaded into the cache. *)
@@ -245,12 +245,12 @@ module Object : sig
     ?content_type:string ->
     ?contexts:Object_contexts.t ->
     ?crc32c:string ->
-    ?custom_time:string ->
+    ?custom_time:Ptime.t ->
     ?customer_encryption:Object_customer_encryption.t ->
     ?etag:string ->
     ?event_based_hold:bool ->
     ?generation:int64 ->
-    ?hard_delete_time:string ->
+    ?hard_delete_time:Ptime.t ->
     ?id:string ->
     ?kind:string ->
     ?kms_key_name:string ->
@@ -262,17 +262,17 @@ module Object : sig
     ?owner:Object_owner.t ->
     ?restore_token:string ->
     ?retention:Object_retention.t ->
-    ?retention_expiration_time:string ->
+    ?retention_expiration_time:Ptime.t ->
     ?self_link:string ->
     ?size:int64 ->
-    ?soft_delete_time:string ->
+    ?soft_delete_time:Ptime.t ->
     ?storage_class:string ->
     ?temporary_hold:bool ->
-    ?time_created:string ->
-    ?time_deleted:string ->
-    ?time_finalized:string ->
-    ?time_storage_class_updated:string ->
-    ?updated:string ->
+    ?time_created:Ptime.t ->
+    ?time_deleted:Ptime.t ->
+    ?time_finalized:Ptime.t ->
+    ?time_storage_class_updated:Ptime.t ->
+    ?updated:Ptime.t ->
     ?zonal_availability_info:Object_zonal_availability_info.t ->
     unit ->
     t
@@ -354,7 +354,7 @@ end
 @canonical Gcloud_storage_v1.Object_full_context *)
 module Object_full_context : sig
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
         (** The time at which the object context was created. This value is in RFC 3339 format. *)
     extended_data : Jsont.json Gcloud_runtime.String_map.t option;
         (** The extended data of the object context. *)
@@ -362,7 +362,7 @@ module Object_full_context : sig
     kind : string option;
         (** The kind of item this is. For ObjectFullContext, this is always storage#objectFullContext. Default: [storage#objectFullContext]. *)
     type_ : string option;  (** The type of the object context. *)
-    update_time : string option;
+    update_time : Ptime.t option;
         (** The time at which the object context was last updated. This value is in RFC 3339 format. *)
     value : string option;  (** The value of the object context. *)
   }
@@ -371,12 +371,12 @@ module Object_full_context : sig
   (** JSON codec. *)
 
   val make :
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?extended_data:Jsont.json Gcloud_runtime.String_map.t ->
     ?key:string ->
     ?kind:string ->
     ?type_:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     ?value:string ->
     unit ->
     t

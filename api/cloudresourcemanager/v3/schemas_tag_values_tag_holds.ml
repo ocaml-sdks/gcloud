@@ -4,7 +4,7 @@
 
 module Tag_hold = struct
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
     help_link : string;
     holder : string;
     name : string;
@@ -15,7 +15,8 @@ module Tag_hold = struct
     Jsont.Object.map ~kind:"Tag_hold"
       (fun create_time help_link holder name origin ->
         { create_time; help_link; holder; name; origin })
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "helpLink"

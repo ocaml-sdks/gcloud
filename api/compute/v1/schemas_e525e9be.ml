@@ -822,7 +822,7 @@ struct
       Instance_group_manager_status_accelerator_topology_accelerator_topology_state_details_error
       .t
       option;
-    timestamp : string option;
+    timestamp : Ptime.t option;
   }
 
   let jsont =
@@ -836,7 +836,8 @@ struct
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timestamp"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -992,7 +993,7 @@ struct
       Instance_group_manager_status_bulk_instance_operation_last_progress_check_error
       .t
       option;
-    timestamp : string option;
+    timestamp : Ptime.t option;
   }
 
   let jsont =
@@ -1006,7 +1007,8 @@ struct
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timestamp"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2266,18 +2268,20 @@ end
 
 module Managed_instance_scheduling = struct
   type t = {
-    graceful_shutdown_timestamp : string option;
-    termination_timestamp : string option;
+    graceful_shutdown_timestamp : Ptime.t option;
+    termination_timestamp : Ptime.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Managed_instance_scheduling"
       (fun graceful_shutdown_timestamp termination_timestamp ->
         { graceful_shutdown_timestamp; termination_timestamp })
-    |> Jsont.Object.mem "gracefulShutdownTimestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "gracefulShutdownTimestamp"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.graceful_shutdown_timestamp)
-    |> Jsont.Object.mem "terminationTimestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "terminationTimestamp"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.termination_timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2289,7 +2293,7 @@ end
 module Managed_instance_shutdown_details = struct
   type t = {
     max_duration : Schemas_8d29f933.Duration.t option;
-    request_timestamp : string option;
+    request_timestamp : Ptime.t option;
   }
 
   let jsont =
@@ -2300,7 +2304,8 @@ module Managed_instance_shutdown_details = struct
          (Jsont.option Schemas_8d29f933.Duration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_duration)
-    |> Jsont.Object.mem "requestTimestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "requestTimestamp"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.request_timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

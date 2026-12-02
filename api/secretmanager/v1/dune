@@ -3,6 +3,6 @@
 (library
  (name gcloud_secretmanager_v1)
  (public_name gcloud-api.secretmanager.v1)
- (libraries gcloud.runtime jsont)
+ (libraries gcloud.runtime jsont ptime)
  (flags
   (:standard -w -a)))

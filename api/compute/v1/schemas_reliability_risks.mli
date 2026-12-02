@@ -9,7 +9,7 @@ module Risk_details_global_dns_insight : sig
   type t = {
     project_default_is_global_dns : bool option;
         (** Indicates whether the project's default DNS setting is global DNS. *)
-    query_observation_window : string option;
+    query_observation_window : Ptime.Span.t option;
         (** The observation window for the query counts. *)
     risky_query_count : int64 option;
         (** The number of queries that are risky. This is always less than or equal to total_query_count. *)
@@ -22,7 +22,7 @@ module Risk_details_global_dns_insight : sig
 
   val make :
     ?project_default_is_global_dns:bool ->
-    ?query_observation_window:string ->
+    ?query_observation_window:Ptime.Span.t ->
     ?risky_query_count:int64 ->
     ?total_query_count:int64 ->
     unit ->
@@ -76,11 +76,11 @@ end
 @canonical Gcloud_compute_v1.Risk_details *)
 module Risk_details : sig
   type t = {
-    duration : string option;
+    duration : Ptime.Span.t option;
         (** The duration of the risk since it was detected. *)
     global_dns_insight : Risk_details_global_dns_insight.t option;
         (** Insight details for global DNS risk. *)
-    last_update_timestamp : string option;
+    last_update_timestamp : Ptime.t option;
         (** The last time the risk was updated. *)
     severity : Risk_details_severity.t option;  (** The severity of the risk. *)
     type_ : Risk_details_type.t option;  (** The type of risk. *)
@@ -90,9 +90,9 @@ module Risk_details : sig
   (** JSON codec. *)
 
   val make :
-    ?duration:string ->
+    ?duration:Ptime.Span.t ->
     ?global_dns_insight:Risk_details_global_dns_insight.t ->
-    ?last_update_timestamp:string ->
+    ?last_update_timestamp:Ptime.t ->
     ?severity:Risk_details_severity.t ->
     ?type_:Risk_details_type.t ->
     unit ->

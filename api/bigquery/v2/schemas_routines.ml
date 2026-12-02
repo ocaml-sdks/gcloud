@@ -251,9 +251,9 @@ end
 
 module Routine_build_status = struct
   type t = {
-    build_duration : string option;
+    build_duration : Ptime.Span.t option;
     build_state : Routine_build_status_build_state.t option;
-    build_state_update_time : string option;
+    build_state_update_time : Ptime.t option;
     error_result : Schemas_b4653649.Error_proto.t option;
     image_size_bytes : int64 option;
     installed_packages : Installed_package.t list option;
@@ -277,14 +277,16 @@ module Routine_build_status = struct
           image_size_bytes;
           installed_packages;
         })
-    |> Jsont.Object.mem "buildDuration" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "buildDuration"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.build_duration)
     |> Jsont.Object.mem "buildState"
          (Jsont.option Routine_build_status_build_state.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.build_state)
-    |> Jsont.Object.mem "buildStateUpdateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "buildStateUpdateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.build_state_update_time)
     |> Jsont.Object.mem "errorResult"

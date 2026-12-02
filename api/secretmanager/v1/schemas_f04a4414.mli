@@ -146,11 +146,11 @@ module Secret_version : sig
   type t = {
     client_specified_payload_checksum : bool;
         (** Output only. True if payload checksum specified in SecretPayload object has been received by SecretManagerService on SecretManagerService.AddSecretVersion. *)
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. The time at which the SecretVersion was created. *)
     customer_managed_encryption : Customer_managed_encryption_status.t option;
         (** Output only. The customer-managed encryption status of the SecretVersion. Only populated if customer-managed encryption is used and Secret is a regionalized secret. *)
-    destroy_time : string option;
+    destroy_time : Ptime.t option;
         (** Output only. The time this SecretVersion was destroyed. Only present if state is DESTROYED. *)
     etag : string;
         (** Output only. Etag of the currently stored SecretVersion. *)
@@ -158,7 +158,7 @@ module Secret_version : sig
         (** Output only. The resource name of the SecretVersion in the format [projects/*/secrets/*/versions/*]. SecretVersion IDs in a Secret start at 1 and are incremented for each subsequent version of the secret. *)
     replication_status : Replication_status.t option;
         (** The replication status of the SecretVersion. *)
-    scheduled_destroy_time : string option;
+    scheduled_destroy_time : Ptime.t option;
         (** Optional. Output only. Scheduled destroy time for secret version. This is a part of the Delayed secret version destroy feature. For a Secret with a valid version destroy TTL, when a secert version is destroyed, version is moved to disabled state and it is scheduled for destruction Version is destroyed only after the scheduled_destroy_time. *)
     state : Secret_version_state.t;
         (** Output only. The current state of the SecretVersion. *)
@@ -169,13 +169,13 @@ module Secret_version : sig
 
   val make :
     ?client_specified_payload_checksum:bool ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?customer_managed_encryption:Customer_managed_encryption_status.t ->
-    ?destroy_time:string ->
+    ?destroy_time:Ptime.t ->
     ?etag:string ->
     ?name:string ->
     ?replication_status:Replication_status.t ->
-    ?scheduled_destroy_time:string ->
+    ?scheduled_destroy_time:Ptime.t ->
     ?state:Secret_version_state.t ->
     unit ->
     t

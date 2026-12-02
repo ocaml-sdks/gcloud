@@ -18,7 +18,7 @@ end
 @canonical Gcloud_cloudresourcemanager_v3.Lien *)
 module Lien : sig
   type t = {
-    create_time : string option;  (** The creation time of this Lien. *)
+    create_time : Ptime.t option;  (** The creation time of this Lien. *)
     name : string option;
         (** A system-generated unique identifier for this Lien. Example: [liens/1234abcd] *)
     origin : string option;
@@ -35,7 +35,7 @@ module Lien : sig
   (** JSON codec. *)
 
   val make :
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?name:string ->
     ?origin:string ->
     ?parent:string ->

@@ -113,14 +113,14 @@ module Patch_service_account_request : sig
   type t = {
     service_account : Service_account.t option;
         (** An IAM service account. A service account is an account for an application or a virtual machine (VM) instance, not a person. You can use a service account to call Google APIs. To learn more, read the {{:https://cloud.google.com/iam/help/service-accounts/overview} overview of service accounts}. When you create a service account, you specify the project ID that owns the service account, as well as a name that must be unique within the project. IAM uses these values to create an email address that identifies the service account. // *)
-    update_mask : string option;
+    update_mask : string list option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?service_account:Service_account.t -> ?update_mask:string -> unit -> t
+    ?service_account:Service_account.t -> ?update_mask:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

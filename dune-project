@@ -15,7 +15,7 @@
  (synopsis "Google Cloud APIs from OCaml: runtime, credentials, media")
  (description "Gcloud_runtime (what generated code calls: operations, Google's errors and their details, pages, long-running operations), Gcloud_auth (application default credentials, over any runner) and Gcloud_media (uploads and downloads). Run operations with gcloud-lwt, gcloud-eio or gcloud-async.")
  (depends (ocaml (>= 5.1)) dune (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0))
-  openapi-runtime))
+  (ptime (>= 1.1.0)) openapi-runtime))
 
 (package
  (name gcloud-lwt)
@@ -53,7 +53,8 @@
  (name gcloud-api)
  (synopsis "Bindings to Google APIs, generated from their Discovery documents")
  (description "One library per API version (gcloud-api.storage.v1, gcloud-api.pubsub.v1, ...): operations as values, run with gcloud-lwt, gcloud-eio or gcloud-async.")
- (depends (ocaml (>= 5.1)) dune (jsont (>= 0.4.0)) (gcloud (= :version))
+ (depends (ocaml (>= 5.1)) dune (jsont (>= 0.4.0)) (ptime (>= 1.1.0))
+  (gcloud (= :version))
   (bytesrw (and (>= 0.1.0) :with-test))
   (openapi-runtime :with-test)
   (gcloud-lwt (and (= :version) :with-test))

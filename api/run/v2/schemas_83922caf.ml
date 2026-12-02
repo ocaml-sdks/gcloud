@@ -75,7 +75,7 @@ module Task_template = struct
     node_selector : Schemas_21b6faff.Node_selector.t option;
     sandboxes : Schemas_21b6faff.Sandbox_configuration.t option;
     service_account : string;
-    timeout : string option;
+    timeout : Ptime.Span.t option;
     volumes : Schemas_21b6faff.Volume.t list;
     vpc_access : Schemas_21b6faff.Vpc_access.t option;
     workload_identity_config :
@@ -154,7 +154,8 @@ module Task_template = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.service_account)
-    |> Jsont.Object.mem "timeout" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timeout"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.mem "volumes"
@@ -200,13 +201,13 @@ module Execution = struct
     cancelled_count : int;
     client : string;
     client_version : string;
-    completion_time : string option;
+    completion_time : Ptime.t option;
     conditions : Schemas_21b6faff.Condition.t list;
-    create_time : string option;
+    create_time : Ptime.t option;
     creator : string;
-    delete_time : string option;
+    delete_time : Ptime.t option;
     etag : string;
-    expire_time : string option;
+    expire_time : Ptime.t option;
     failed_count : int;
     generation : int64;
     job : string;
@@ -220,12 +221,12 @@ module Execution = struct
     retried_count : int;
     running_count : int;
     satisfies_pzs : bool;
-    start_time : string option;
+    start_time : Ptime.t option;
     succeeded_count : int;
     task_count : int;
     template : Task_template.t option;
     uid : string;
-    update_time : string option;
+    update_time : Ptime.t option;
   }
 
   let jsont =
@@ -315,7 +316,8 @@ module Execution = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.client_version)
-    |> Jsont.Object.mem "completionTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "completionTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.completion_time)
     |> Jsont.Object.mem "conditions"
@@ -324,7 +326,8 @@ module Execution = struct
          ~dec_absent:[]
          ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.conditions)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "creator"
@@ -332,7 +335,8 @@ module Execution = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "deleteTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleteTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_time)
     |> Jsont.Object.mem "etag"
@@ -340,7 +344,8 @@ module Execution = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expireTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "failedCount"
@@ -411,7 +416,8 @@ module Execution = struct
          ~dec_absent:false
          ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.satisfies_pzs)
-    |> Jsont.Object.mem "startTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "startTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.mem "succeededCount"
@@ -432,7 +438,8 @@ module Execution = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

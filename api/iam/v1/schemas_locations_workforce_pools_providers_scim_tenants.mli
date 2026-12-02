@@ -61,7 +61,7 @@ module Workforce_pool_provider_scim_tenant : sig
         (** Optional. Gemini Enterprise and Looker only. The display name of the SCIM tenant. Cannot exceed 32 characters. *)
     name : string option;
         (** Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Tenant. Format: [locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}] *)
-    purge_time : string option;
+    purge_time : Ptime.t option;
         (** Output only. Gemini Enterprise and Looker only. The timestamp that represents the time when the SCIM tenant is purged. *)
     service_agent : string option;
         (** Output only. Service Agent created by SCIM Tenant API. SCIM tokens created under this tenant will be attached to this service agent. *)
@@ -78,7 +78,7 @@ module Workforce_pool_provider_scim_tenant : sig
     ?description:string ->
     ?display_name:string ->
     ?name:string ->
-    ?purge_time:string ->
+    ?purge_time:Ptime.t ->
     ?service_agent:string ->
     ?state:Workforce_pool_provider_scim_tenant_state.t ->
     unit ->

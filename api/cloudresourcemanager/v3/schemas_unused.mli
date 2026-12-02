@@ -154,7 +154,7 @@ end
 @canonical Gcloud_cloudresourcemanager_v3.Create_project_metadata *)
 module Create_project_metadata : sig
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Creation time of the project creation workflow. *)
     gettable : bool;
         (** True if the project can be retrieved using [GetProject]. No other operations on the project are guaranteed to work until the project creation is complete. *)
@@ -164,7 +164,7 @@ module Create_project_metadata : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?create_time:string -> ?gettable:bool -> ?ready:bool -> unit -> t
+  val make : ?create_time:Ptime.t -> ?gettable:bool -> ?ready:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -475,7 +475,7 @@ end
 @canonical Gcloud_cloudresourcemanager_v3.Project_creation_status *)
 module Project_creation_status : sig
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Creation time of the project creation workflow. *)
     gettable : bool option;
         (** True if the project can be retrieved using GetProject. No other operations on the project are guaranteed to work until the project creation is complete. *)
@@ -486,7 +486,7 @@ module Project_creation_status : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?create_time:string -> ?gettable:bool -> ?ready:bool -> unit -> t
+  val make : ?create_time:Ptime.t -> ?gettable:bool -> ?ready:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

@@ -44,8 +44,8 @@ end
 module Project = struct
   type t = {
     configured_capabilities : string list option;
-    create_time : string option;
-    delete_time : string option;
+    create_time : Ptime.t option;
+    delete_time : Ptime.t option;
     display_name : string;
     etag : string;
     is_management_project : bool option;
@@ -56,7 +56,7 @@ module Project = struct
     project_id : string;
     state : Project_state.t;
     tags : string Gcloud_runtime.String_map.t option;
-    update_time : string option;
+    update_time : Ptime.t option;
   }
 
   let jsont =
@@ -97,10 +97,12 @@ module Project = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.configured_capabilities)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "deleteTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleteTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_time)
     |> Jsont.Object.mem "displayName"
@@ -151,7 +153,8 @@ module Project = struct
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

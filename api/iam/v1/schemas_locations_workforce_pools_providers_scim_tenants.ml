@@ -29,7 +29,7 @@ module Workforce_pool_provider_scim_tenant = struct
     description : string option;
     display_name : string option;
     name : string option;
-    purge_time : string option;
+    purge_time : Ptime.t option;
     service_agent : string option;
     state : Workforce_pool_provider_scim_tenant_state.t option;
   }
@@ -72,7 +72,8 @@ module Workforce_pool_provider_scim_tenant = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "purgeTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "purgeTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.purge_time)
     |> Jsont.Object.mem "serviceAgent" (Jsont.option Jsont.string)

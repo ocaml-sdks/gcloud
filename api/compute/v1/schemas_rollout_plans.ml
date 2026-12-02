@@ -70,7 +70,7 @@ module Rollout_plan_wave_orchestration_options_delay = struct
   type t = {
     delimiter :
       Rollout_plan_wave_orchestration_options_delay_delimiter.t option;
-    duration : string option;
+    duration : Ptime.Span.t option;
     type_ : Rollout_plan_wave_orchestration_options_delay_type.t option;
   }
 
@@ -82,7 +82,8 @@ module Rollout_plan_wave_orchestration_options_delay = struct
             Rollout_plan_wave_orchestration_options_delay_delimiter.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delimiter)
-    |> Jsont.Object.mem "duration" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "duration"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.duration)
     |> Jsont.Object.mem "type"
@@ -202,13 +203,14 @@ module Rollout_plan_wave_selector = struct
 end
 
 module Rollout_plan_wave_validation_time_based_validation_metadata = struct
-  type t = { wait_duration : string option }
+  type t = { wait_duration : Ptime.Span.t option }
 
   let jsont =
     Jsont.Object.map
       ~kind:"Rollout_plan_wave_validation_time_based_validation_metadata"
       (fun wait_duration -> { wait_duration })
-    |> Jsont.Object.mem "waitDuration" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "waitDuration"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wait_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

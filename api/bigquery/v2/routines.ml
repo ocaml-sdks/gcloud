@@ -30,7 +30,10 @@ let get ~project_id ~dataset_id ~routine_id ?read_mask () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Gcloud_runtime.Query.opt "readMask" Stdlib.Fun.id read_mask ])
+         [
+           Gcloud_runtime.Query.opt "readMask"
+             Gcloud_runtime.field_mask_to_string read_mask;
+         ])
     ~response:(Gcloud_runtime.Json Schemas_routines.Routine.jsont) ()
 
 let get_iam_policy ~resource ~body () =
@@ -80,7 +83,8 @@ let list ~project_id ~dataset_id ?filter ?max_results ?page_token ?read_mask ()
            Gcloud_runtime.Query.opt "maxResults" Stdlib.string_of_int
              max_results;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
-           Gcloud_runtime.Query.opt "readMask" Stdlib.Fun.id read_mask;
+           Gcloud_runtime.Query.opt "readMask"
+             Gcloud_runtime.field_mask_to_string read_mask;
          ])
     ~paging:Gcloud_runtime.Page.query
     ~response:

@@ -123,7 +123,7 @@ val test_iam_permissions :
 
 val update_boundary_config :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_1ac54506.Boundary_config.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op

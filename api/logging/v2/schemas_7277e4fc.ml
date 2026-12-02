@@ -4,7 +4,7 @@
 
 module Recent_query = struct
   type t = {
-    last_run_time : string option;
+    last_run_time : Ptime.t option;
     logging_query : Schemas_4ae6cbc8.Logging_query.t option;
     name : string option;
     ops_analytics_query : Schemas_4ae6cbc8.Ops_analytics_query.t option;
@@ -14,7 +14,8 @@ module Recent_query = struct
     Jsont.Object.map ~kind:"Recent_query"
       (fun last_run_time logging_query name ops_analytics_query ->
         { last_run_time; logging_query; name; ops_analytics_query })
-    |> Jsont.Object.mem "lastRunTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "lastRunTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_run_time)
     |> Jsont.Object.mem "loggingQuery"

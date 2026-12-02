@@ -4,14 +4,14 @@
 
 module Tag_value = struct
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
     description : string;
     etag : string;
     name : string;
     namespaced_name : string;
     parent : string;
     short_name : string;
-    update_time : string option;
+    update_time : Ptime.t option;
   }
 
   let jsont =
@@ -36,7 +36,8 @@ module Tag_value = struct
           short_name;
           update_time;
         })
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "description"
@@ -69,7 +70,8 @@ module Tag_value = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.short_name)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

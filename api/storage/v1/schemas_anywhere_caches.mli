@@ -13,7 +13,7 @@ module Anywhere_cache : sig
         (** The ID of the Anywhere cache instance. *)
     bucket : string option;
         (** The name of the bucket containing this cache instance. *)
-    create_time : string option;
+    create_time : Ptime.t option;
         (** The creation time of the cache instance in RFC 3339 format. *)
     id : string option;
         (** The ID of the resource, including the project number, bucket name and anywhere cache ID. *)
@@ -25,10 +25,10 @@ module Anywhere_cache : sig
         (** True if the cache instance has an active Update long-running operation. *)
     self_link : string option;  (** The link to this cache instance. *)
     state : string option;  (** The current state of the cache instance. *)
-    ttl : string option;
+    ttl : Ptime.Span.t option;
         [@ocaml.doc
           "The TTL of all cache entries in whole seconds. e.g., \"7200s\"."]
-    update_time : string option;
+    update_time : Ptime.t option;
         (** The modification time of the cache instance metadata in RFC 3339 format. *)
     zone : string option;
         (** The zone in which the cache instance is running. For example, us-central1-a. *)
@@ -41,15 +41,15 @@ module Anywhere_cache : sig
     ?admission_policy:string ->
     ?anywhere_cache_id:string ->
     ?bucket:string ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?id:string ->
     ?ingest_on_write:bool ->
     ?kind:string ->
     ?pending_update:bool ->
     ?self_link:string ->
     ?state:string ->
-    ?ttl:string ->
-    ?update_time:string ->
+    ?ttl:Ptime.Span.t ->
+    ?update_time:Ptime.t ->
     ?zone:string ->
     unit ->
     t

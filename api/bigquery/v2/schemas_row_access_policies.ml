@@ -22,11 +22,11 @@ end
 
 module Row_access_policy = struct
   type t = {
-    creation_time : string option;
+    creation_time : Ptime.t option;
     etag : string option;
     filter_predicate : string option;
     grantees : string list option;
-    last_modified_time : string option;
+    last_modified_time : Ptime.t option;
     row_access_policy_reference :
       Schemas_2f4c339e.Row_access_policy_reference.t option;
   }
@@ -49,7 +49,8 @@ module Row_access_policy = struct
           last_modified_time;
           row_access_policy_reference;
         })
-    |> Jsont.Object.mem "creationTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "creationTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.creation_time)
     |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
@@ -62,7 +63,8 @@ module Row_access_policy = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.grantees)
-    |> Jsont.Object.mem "lastModifiedTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "lastModifiedTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified_time)
     |> Jsont.Object.mem "rowAccessPolicyReference"

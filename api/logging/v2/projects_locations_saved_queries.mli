@@ -125,7 +125,7 @@ val list :
 
 val patch :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_6a8b1694.Saved_query.t ->
   unit ->
   Schemas_6a8b1694.Saved_query.t Gcloud_runtime.op

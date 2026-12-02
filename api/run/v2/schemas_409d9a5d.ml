@@ -208,7 +208,7 @@ module Policy = struct
 end
 
 module Set_iam_policy_request = struct
-  type t = { policy : Policy.t option; update_mask : string option }
+  type t = { policy : Policy.t option; update_mask : string list option }
 
   let jsont =
     Jsont.Object.map ~kind:"Set_iam_policy_request" (fun policy update_mask ->
@@ -216,7 +216,8 @@ module Set_iam_policy_request = struct
     |> Jsont.Object.mem "policy" (Jsont.option Policy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policy)
-    |> Jsont.Object.mem "updateMask" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateMask"
+         (Gcloud_runtime.optional Gcloud_runtime.field_mask)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_mask)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -144,13 +144,13 @@ end
 module Secret_version = struct
   type t = {
     client_specified_payload_checksum : bool;
-    create_time : string option;
+    create_time : Ptime.t option;
     customer_managed_encryption : Customer_managed_encryption_status.t option;
-    destroy_time : string option;
+    destroy_time : Ptime.t option;
     etag : string;
     name : string;
     replication_status : Replication_status.t option;
-    scheduled_destroy_time : string option;
+    scheduled_destroy_time : Ptime.t option;
     state : Secret_version_state.t;
   }
 
@@ -183,14 +183,16 @@ module Secret_version = struct
          ~dec_absent:false
          ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.client_specified_payload_checksum)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "customerManagedEncryption"
          (Jsont.option Customer_managed_encryption_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.customer_managed_encryption)
-    |> Jsont.Object.mem "destroyTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "destroyTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destroy_time)
     |> Jsont.Object.mem "etag"
@@ -207,7 +209,8 @@ module Secret_version = struct
          (Jsont.option Replication_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.replication_status)
-    |> Jsont.Object.mem "scheduledDestroyTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "scheduledDestroyTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scheduled_destroy_time)
     |> Jsont.Object.mem "state"

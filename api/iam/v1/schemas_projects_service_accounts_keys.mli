@@ -259,9 +259,9 @@ module Service_account_key : sig
         (** The output format for the private key. Only provided in [CreateServiceAccountKey] responses, not in [GetServiceAccountKey] or [ListServiceAccountKey] responses. Google never exposes system-managed private keys, and never retains user-managed private keys. *)
     public_key_data : string;
         (** The public key data. Only provided in [GetServiceAccountKey] responses. *)
-    valid_after_time : string option;
+    valid_after_time : Ptime.t option;
         (** The key can be used after this timestamp. *)
-    valid_before_time : string option;
+    valid_before_time : Ptime.t option;
         (** The key can be used before this timestamp. For system-managed key pairs, this timestamp is the end time for the private key signing operation. The public key could still be used for verification for a few hours after this time. *)
   }
 
@@ -279,8 +279,8 @@ module Service_account_key : sig
     ?private_key_data:string ->
     ?private_key_type:Service_account_key_private_key_type.t ->
     ?public_key_data:string ->
-    ?valid_after_time:string ->
-    ?valid_before_time:string ->
+    ?valid_after_time:Ptime.t ->
+    ?valid_before_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

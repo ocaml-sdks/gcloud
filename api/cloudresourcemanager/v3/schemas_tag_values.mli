@@ -7,7 +7,7 @@
 @canonical Gcloud_cloudresourcemanager_v3.Tag_value *)
 module Tag_value : sig
   type t = {
-    create_time : string option;  (** Output only. Creation time. *)
+    create_time : Ptime.t option;  (** Output only. Creation time. *)
     description : string;
         (** Optional. User-assigned description of the TagValue. Must not exceed 256 characters. Read-write. *)
     etag : string;
@@ -20,21 +20,21 @@ module Tag_value : sig
         (** Immutable. The resource name of the new TagValue's parent TagKey. Must be of the form [tagKeys/{tag_key_id}]. *)
     short_name : string;
         (** Required. Immutable. User-assigned short name for TagValue. The short name should be unique for TagValues within the same parent TagKey. The short name must be 256 characters or less, beginning and ending with an alphanumeric character (\[a-z0-9A-Z\]) with dashes (-), underscores (_), dots (.), and alphanumerics between. *)
-    update_time : string option;  (** Output only. Update time. *)
+    update_time : Ptime.t option;  (** Output only. Update time. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?description:string ->
     ?etag:string ->
     ?name:string ->
     ?namespaced_name:string ->
     ?parent:string ->
     ?short_name:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

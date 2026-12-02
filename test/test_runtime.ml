@@ -211,3 +211,87 @@ let () =
     [
       (429, []); (503, []); (503, [ ("retry-after", "5") ]); (409, []); (400, []);
     ]
+
+(* Time types (PLAN 6.7): round trips, precision, malformed values; in
+   bodies and query parameters. *)
+let () =
+  print_endline "== durations";
+  List.iter
+    (fun s ->
+      match Gcloud_runtime.duration_of_string s with
+      | Ok d ->
+          let days, ps = Ptime.Span.to_d_ps d in
+          Printf.printf "  %s -> %s (%d d, %Ld ps)\n" s
+            (Gcloud_runtime.duration_to_string d)
+            days ps
+      | Error e -> Printf.printf "  %s -> error: %s\n" s e)
+    [
+      "3.5s";
+      "0s";
+      "-0.5s";
+      "1.000000001s";
+      "-1.000001s";
+      "315576000000s";
+      "315576000000.000000001s";
+      "86400.25s";
+      "1.0000000001s";
+      "3.s";
+      ".5s";
+      "3.5";
+      "+3s";
+      "1e3s";
+      "";
+    ];
+  let span = Ptime.Span.of_float_s 1.2345678912 |> Option.get in
+  Printf.printf "  finer than a nanosecond: %s\n"
+    (Gcloud_runtime.duration_to_string span);
+  print_endline "== field masks";
+  List.iter
+    (fun s ->
+      match Gcloud_runtime.field_mask_of_string s with
+      | Ok l ->
+          Printf.printf "  %S -> [%s] -> %S\n" s (String.concat "; " l)
+            (Gcloud_runtime.field_mask_to_string l)
+      | Error e -> Printf.printf "  %S -> error: %s\n" s e)
+    [ "name,labels.env"; "description"; ""; "a,,b"; "a, b"; "a," ];
+  print_endline "== timestamps";
+  List.iter
+    (fun s ->
+      match Gcloud_runtime.date_time_of_string s with
+      | Ok t ->
+          Printf.printf "  %s -> %s\n" s (Gcloud_runtime.date_time_to_string t)
+      | Error e -> Printf.printf "  %s -> error: %s\n" s e)
+    [
+      "2026-12-02T10:15:40.120Z";
+      "2026-12-02T10:15:40.123456789+01:00";
+      "2026-12-02T10:15:40.1234567891Z";
+      "2026-12-02";
+      "02/12/2026";
+    ];
+  print_endline "== in a body (Pub/Sub's subscription), read back";
+  let module Ps = Gcloud_pubsub_v1 in
+  let body =
+    {|{"name":"projects/p/subscriptions/s","topic":"projects/p/topics/t","messageRetentionDuration":"604800s","expirationPolicy":{"ttl":"2678400.5s"},"bigqueryConfig":{"table":"p.d.t"}}|}
+  in
+  (match Gcloud_runtime.decode_json Ps.Subscription.jsont body with
+  | Ok s ->
+      Printf.printf "  retention %s, ttl %s\n  %s\n"
+        (Option.fold ~none:"-" ~some:Gcloud_runtime.duration_to_string
+           s.message_retention_duration)
+        (Option.fold ~none:"-" ~some:Gcloud_runtime.duration_to_string
+           (Option.bind s.expiration_policy (fun p -> p.ttl)))
+        (Result.get_ok (Jsont_bytesrw.encode_string Ps.Subscription.jsont s))
+  | Error e -> print_endline e);
+  (match
+     Gcloud_runtime.decode_json Ps.Subscription.jsont
+       {|{"messageRetentionDuration":"a week"}|}
+   with
+  | Ok _ -> print_endline "  a malformed duration: decoded?!"
+  | Error e -> Printf.printf "  a malformed duration: %s\n" e);
+  print_endline "== in query parameters";
+  let module Run = Gcloud_run_v2 in
+  request
+    (Run.Projects.Locations.Services.patch
+       ~name:"projects/p/locations/l/services/s"
+       ~update_mask:[ "description"; "template.scaling" ]
+       ~body:(Run.Service.make ()) ())

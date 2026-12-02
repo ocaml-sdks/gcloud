@@ -122,7 +122,7 @@ val list :
 
 val patch :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   ?validate_only:bool ->
   body:Schemas_tag_keys.Tag_key.t ->
   unit ->

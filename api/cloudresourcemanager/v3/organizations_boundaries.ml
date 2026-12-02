@@ -85,7 +85,10 @@ let patch ~name ?update_mask ~body () =
          [ "/v3/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
     ~query:
       (Stdlib.List.concat
-         [ Gcloud_runtime.Query.opt "updateMask" Stdlib.Fun.id update_mask ])
+         [
+           Gcloud_runtime.Query.opt "updateMask"
+             Gcloud_runtime.field_mask_to_string update_mask;
+         ])
     ~body:(Gcloud_runtime.Json_body (Schemas_e221a732.Boundary.jsont, body))
     ~response:
       (Gcloud_runtime.Json

@@ -58,7 +58,7 @@ module Link : sig
   type t = {
     bigquery_dataset : Big_query_dataset.t option;
         (** Optional. The information of a BigQuery Dataset. When a link is created, a BigQuery dataset is created along with it, in the same project as the LogBucket it's linked to. This dataset will also have BigQuery Views corresponding to the LogViews in the bucket. *)
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. The creation timestamp of the link. *)
     description : string;
         (** Optional. Describes this link.The maximum length of the description is 8000 characters. *)
@@ -82,7 +82,7 @@ module Link : sig
 
   val make :
     ?bigquery_dataset:Big_query_dataset.t ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?description:string ->
     ?lifecycle_state:Link_lifecycle_state.t ->
     ?name:string ->

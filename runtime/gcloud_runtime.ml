@@ -34,6 +34,120 @@ let with_headers headers (op : _ op) =
       @ headers;
   }
 
+(* Formats (PLAN 6.7): date-time and date are Openapi_runtime's;
+   google-duration and google-fieldmask, protobuf's JSON mapping of
+   Duration and FieldMask, are here. *)
+
+(* A Duration: seconds with up to 9 fractional digits and the suffix s,
+   negative or not ("-3.5s"), within protobuf's range (10,000 years). *)
+let max_duration_s = 315_576_000_000L
+let ps_per_s = 1_000_000_000_000L
+
+let duration_of_string s =
+  let fail () =
+    Stdlib.Error
+      (Printf.sprintf "%S is not a duration (seconds, as \"3.5s\")" s)
+  in
+  let n = String.length s in
+  let digits t = t <> "" && String.for_all (fun c -> c >= '0' && c <= '9') t in
+  if n < 2 || s.[n - 1] <> 's' then fail ()
+  else
+    let body = String.sub s 0 (n - 1) in
+    let neg = body <> "" && body.[0] = '-' in
+    let body =
+      if neg then String.sub body 1 (String.length body - 1) else body
+    in
+    let whole, frac =
+      match String.index_opt body '.' with
+      | Some i ->
+          ( String.sub body 0 i,
+            String.sub body (i + 1) (String.length body - i - 1) )
+      | None -> (body, "")
+    in
+    if
+      (not (digits whole))
+      || String.length whole > 12
+      || (frac <> "" && not (digits frac))
+      || String.length frac > 9
+      || (String.contains body '.' && frac = "")
+    then fail ()
+    else
+      let secs = Int64.of_string whole in
+      let nanos =
+        if frac = "" then 0
+        else
+          int_of_string frac
+          * int_of_string ("1" ^ String.make (9 - String.length frac) '0')
+      in
+      if
+        Int64.compare secs max_duration_s > 0
+        || (secs = max_duration_s && nanos > 0)
+      then fail ()
+      else
+        let d = Int64.to_int (Int64.div secs 86400L)
+        and ps =
+          Int64.add
+            (Int64.mul (Int64.rem secs 86400L) ps_per_s)
+            (Int64.mul (Int64.of_int nanos) 1000L)
+        in
+        match Ptime.Span.of_d_ps (d, ps) with
+        | Some span -> Ok (if neg then Ptime.Span.neg span else span)
+        | None -> fail ()
+
+(* As protobuf writes it: 0, 3, 6 or 9 fractional digits (finer than a
+   nanosecond is truncated). *)
+let duration_to_string span =
+  let neg = Ptime.Span.compare span Ptime.Span.zero < 0 in
+  let d, ps = Ptime.Span.to_d_ps (if neg then Ptime.Span.neg span else span) in
+  let secs =
+    Int64.add (Int64.mul (Int64.of_int d) 86400L) (Int64.div ps ps_per_s)
+  in
+  let nanos = Int64.to_int (Int64.div (Int64.rem ps ps_per_s) 1000L) in
+  let frac =
+    if nanos = 0 then ""
+    else if nanos mod 1_000_000 = 0 then
+      Printf.sprintf ".%03d" (nanos / 1_000_000)
+    else if nanos mod 1000 = 0 then Printf.sprintf ".%06d" (nanos / 1000)
+    else Printf.sprintf ".%09d" nanos
+  in
+  Printf.sprintf "%s%Ld%ss" (if neg then "-" else "") secs frac
+
+(* A FieldMask: paths separated by commas ("name,labels.env"); an empty
+   string is no path. *)
+let field_mask_of_string s =
+  if s = "" then Ok []
+  else
+    let paths = String.split_on_char ',' s in
+    if
+      List.exists
+        (fun p ->
+          p = ""
+          || String.exists
+               (function ' ' | '\t' | '\n' | '\r' -> true | _ -> false)
+               p)
+        paths
+    then
+      Stdlib.Error
+        (Printf.sprintf "%S is not a field mask (paths separated by commas)" s)
+    else Ok paths
+
+let field_mask_to_string = String.concat ","
+
+let of_string ~kind ~enc of_string =
+  Jsont.map ~kind
+    ~dec:(fun s ->
+      match of_string s with
+      | Ok v -> v
+      | Stdlib.Error e -> Jsont.Error.msg Jsont.Meta.none e)
+    ~enc Jsont.string
+
+let duration =
+  of_string ~kind:"google-duration" ~enc:duration_to_string duration_of_string
+
+let field_mask =
+  of_string ~kind:"google-fieldmask" ~enc:field_mask_to_string
+    field_mask_of_string
+
 type error_item = {
   domain : string option;
   reason : string option;
@@ -175,7 +289,7 @@ module J = struct
 end
 
 (* A google.protobuf.Duration in JSON ("1.5s"), in seconds. *)
-let duration = function
+let duration_seconds = function
   | Jsont.String (s, _) ->
       let s = String.trim s in
       let n = String.length s in
@@ -273,7 +387,7 @@ module Details = struct
             metadata = J.map "metadata" j;
           }
     | "google.rpc.RetryInfo" -> (
-        match Option.bind (J.mem "retryDelay" j) duration with
+        match Option.bind (J.mem "retryDelay" j) duration_seconds with
         | Some d -> Retry_info d
         | None -> Other j)
     | "google.rpc.QuotaFailure" ->

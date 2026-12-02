@@ -62,7 +62,7 @@ end
 @canonical Gcloud_cloudresourcemanager_v3.Boundary *)
 module Boundary : sig
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. The creation time of the Boundary. *)
     display_name : string option;
         (** Optional. Human-readable display name of the Boundary. When present it must be between 4 to 30 characters. Allowed characters are: lowercase and uppercase letters, numbers, hyphen, single-quote, double-quote, space, and exclamation point. Example: [My Production Boundary] *)
@@ -76,7 +76,7 @@ module Boundary : sig
         (** Optional. The filter defining the criteria for descendant projects to be included in the Boundary. Descendant projects are dynamically included in the Boundary based on this filter. *)
     state : Boundary_state.t option;
         (** Output only. The lifecycle state of the Boundary. *)
-    update_time : string option;
+    update_time : Ptime.t option;
         (** Output only. The most recent time this Boundary was modified. *)
   }
 
@@ -84,14 +84,14 @@ module Boundary : sig
   (** JSON codec. *)
 
   val make :
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?display_name:string ->
     ?etag:string ->
     ?management_project:string ->
     ?name:string ->
     ?resource_filter:Resource_filter.t ->
     ?state:Boundary_state.t ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

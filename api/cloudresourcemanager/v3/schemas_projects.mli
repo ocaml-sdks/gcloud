@@ -53,8 +53,8 @@ module Project : sig
   type t = {
     configured_capabilities : string list option;
         (** Output only. If this project is a Management Project, list of capabilities configured on the parent folder. Note, presence of any capability implies that this is a Management Project. Example: [folders/123/capabilities/app-management]. OUTPUT ONLY. *)
-    create_time : string option;  (** Output only. Creation time. *)
-    delete_time : string option;
+    create_time : Ptime.t option;  (** Output only. Creation time. *)
+    delete_time : Ptime.t option;
         (** Output only. The time at which this resource was requested for deletion. *)
     display_name : string;
         (** Optional. A user-assigned display name of the project. When present it must be between 4 to 30 characters. Allowed characters are: lowercase and uppercase letters, numbers, hyphen, single-quote, double-quote, space, and exclamation point. Example: [My Project] *)
@@ -93,7 +93,7 @@ module Project : sig
            For example: \"123/environment\" : \"production\", \
            \"123/costCenter\" : \"marketing\" Note: Currently this field is in \
            Preview."]
-    update_time : string option;
+    update_time : Ptime.t option;
         (** Output only. The most recent time this resource was modified. *)
   }
 
@@ -102,8 +102,8 @@ module Project : sig
 
   val make :
     ?configured_capabilities:string list ->
-    ?create_time:string ->
-    ?delete_time:string ->
+    ?create_time:Ptime.t ->
+    ?delete_time:Ptime.t ->
     ?display_name:string ->
     ?etag:string ->
     ?is_management_project:bool ->
@@ -114,7 +114,7 @@ module Project : sig
     ?project_id:string ->
     ?state:Project_state.t ->
     ?tags:string Gcloud_runtime.String_map.t ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

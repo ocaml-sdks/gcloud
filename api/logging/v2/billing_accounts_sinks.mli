@@ -132,7 +132,7 @@ val patch :
   sink_name:string ->
   ?custom_writer_identity:string ->
   ?unique_writer_identity:bool ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_44d5ff57.Log_sink.t ->
   unit ->
   Schemas_44d5ff57.Log_sink.t Gcloud_runtime.op
@@ -184,7 +184,7 @@ val update :
   sink_name:string ->
   ?custom_writer_identity:string ->
   ?unique_writer_identity:bool ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_44d5ff57.Log_sink.t ->
   unit ->
   Schemas_44d5ff57.Log_sink.t Gcloud_runtime.op

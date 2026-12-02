@@ -52,7 +52,7 @@ module Log_sink : sig
   type t = {
     bigquery_options : Big_query_options.t option;
         (** Optional. Options that affect sinks exporting data to BigQuery. *)
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. The creation timestamp of the sink.This field may not be present for older sinks. *)
     description : string;
         (** Optional. A description of this sink.The maximum length of the description is 8000 characters. *)
@@ -127,7 +127,7 @@ module Log_sink : sig
            \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/sinks/\\[SINK_NAME\\] \
            \"folders/\\[FOLDER_ID\\]/sinks/\\[SINK_NAME\\] For example: \
            projects/my_project/sinks/SINK_NAME"]
-    update_time : string option;
+    update_time : Ptime.t option;
         (** Output only. The last update timestamp of the sink.This field may not be present for older sinks. *)
     writer_identity : string;
         (** Output only. An IAM identity—a service account or group—under which Cloud Logging writes the exported log entries to the sink's destination. This field is either set by specifying custom_writer_identity or set automatically by sinks.create and sinks.update based on the value of unique_writer_identity in those methods.Until you grant this identity write-access to the destination, log entry exports from this sink will fail. For more information, see Manage access to projects, folders, and organizations (https://docs.cloud.google.com/iam/docs/granting-roles-to-service-accounts#granting_access_to_a_service_account_for_a_resource). Consult the destination service's documentation to determine the appropriate IAM roles to assign to the identity.Sinks that have a destination that is a log bucket in the same project as the sink cannot have a writer_identity and no additional permissions are required. *)
@@ -138,7 +138,7 @@ module Log_sink : sig
 
   val make :
     ?bigquery_options:Big_query_options.t ->
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?description:string ->
     ?destination:string ->
     ?disabled:bool ->
@@ -149,7 +149,7 @@ module Log_sink : sig
     ?name:string ->
     ?output_version_format:Log_sink_output_version_format.t ->
     ?resource_name:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     ?writer_identity:string ->
     unit ->
     t

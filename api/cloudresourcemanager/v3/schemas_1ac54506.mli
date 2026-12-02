@@ -13,7 +13,7 @@ module Boundary_config : sig
         (** Identifier. The unique resource name of the BoundaryConfig. Format: - [organizations/{organization}/boundaryConfig] - [folders/{folder}/boundaryConfig] Example: [folders/123456789/boundaryConfig] *)
     tag_key : string option;
         (** Optional. The namespaced name of the tag key. Format: [{parent_id}/{tag_key_short_name}] Example: [123456789012/env] (where 123456789012 is the organization ID). *)
-    update_time : string option;
+    update_time : Ptime.t option;
         (** Output only. The most recent time this BoundaryConfig was modified. *)
   }
 
@@ -24,7 +24,7 @@ module Boundary_config : sig
     ?etag:string ->
     ?name:string ->
     ?tag_key:string ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

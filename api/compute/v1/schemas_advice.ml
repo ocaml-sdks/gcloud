@@ -270,10 +270,10 @@ end
 
 module Flexible_time_range = struct
   type t = {
-    max_duration : string option;
-    min_duration : string option;
-    start_time_not_earlier_than : string option;
-    start_time_not_later_than : string option;
+    max_duration : Ptime.Span.t option;
+    min_duration : Ptime.Span.t option;
+    start_time_not_earlier_than : Ptime.t option;
+    start_time_not_later_than : Ptime.t option;
   }
 
   let jsont =
@@ -290,16 +290,20 @@ module Flexible_time_range = struct
           start_time_not_earlier_than;
           start_time_not_later_than;
         })
-    |> Jsont.Object.mem "maxDuration" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "maxDuration"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_duration)
-    |> Jsont.Object.mem "minDuration" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "minDuration"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_duration)
-    |> Jsont.Object.mem "startTimeNotEarlierThan" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "startTimeNotEarlierThan"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time_not_earlier_than)
-    |> Jsont.Object.mem "startTimeNotLaterThan" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "startTimeNotLaterThan"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time_not_later_than)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -441,7 +445,7 @@ end
 
 module Future_resources_recommendation = struct
   type t = {
-    end_time : string option;
+    end_time : Ptime.t option;
     location : string option;
     other_locations :
       Future_resources_recommendation_other_location.t
@@ -450,7 +454,7 @@ module Future_resources_recommendation = struct
     recommendation_id : string option;
     recommendation_type :
       Future_resources_recommendation_recommendation_type.t option;
-    start_time : string option;
+    start_time : Ptime.t option;
   }
 
   let jsont =
@@ -471,7 +475,8 @@ module Future_resources_recommendation = struct
           recommendation_type;
           start_time;
         })
-    |> Jsont.Object.mem "endTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "endTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_time)
     |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
@@ -490,7 +495,8 @@ module Future_resources_recommendation = struct
          (Jsont.option Future_resources_recommendation_recommendation_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.recommendation_type)
-    |> Jsont.Object.mem "startTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "startTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -843,13 +849,17 @@ module Capacity_advice_request = struct
 end
 
 module Capacity_advice_response_recommendation_scores = struct
-  type t = { estimated_uptime : string option; obtainability : float option }
+  type t = {
+    estimated_uptime : Ptime.Span.t option;
+    obtainability : float option;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Capacity_advice_response_recommendation_scores"
       (fun estimated_uptime obtainability ->
         { estimated_uptime; obtainability })
-    |> Jsont.Object.mem "estimatedUptime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "estimatedUptime"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.estimated_uptime)
     |> Jsont.Object.mem "obtainability" (Jsont.option Jsont.number)
@@ -1150,15 +1160,17 @@ module Capacity_history_request = struct
 end
 
 module Interval = struct
-  type t = { end_time : string option; start_time : string option }
+  type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Interval" (fun end_time start_time ->
         { end_time; start_time })
-    |> Jsont.Object.mem "endTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "endTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "startTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "startTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

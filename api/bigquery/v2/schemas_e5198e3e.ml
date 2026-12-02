@@ -2069,7 +2069,7 @@ module Training_options = struct
     dropout : float option;
     early_stop : bool option;
     enable_global_explain : bool option;
-    endpoint_idle_ttl : string option;
+    endpoint_idle_ttl : Ptime.Span.t option;
     feedback_type : Training_options_feedback_type.t option;
     fit_intercept : bool option;
     forecast_limit_lower_bound : float option;
@@ -2451,7 +2451,8 @@ module Training_options = struct
     |> Jsont.Object.mem "enableGlobalExplain" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enable_global_explain)
-    |> Jsont.Object.mem "endpointIdleTtl" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "endpointIdleTtl"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.endpoint_idle_ttl)
     |> Jsont.Object.mem "feedbackType"

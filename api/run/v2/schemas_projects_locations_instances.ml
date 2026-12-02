@@ -135,17 +135,17 @@ module Instance = struct
     conditions : Schemas_21b6faff.Condition.t list;
     container_statuses : Schemas_01bd76a9.Container_status.t list;
     containers : Schemas_21b6faff.Container.t list;
-    create_time : string option;
+    create_time : Ptime.t option;
     creator : string;
     default_uri_disabled : bool;
-    delete_time : string option;
+    delete_time : Ptime.t option;
     description : string;
     encryption_key : string;
     encryption_key_revocation_action :
       Instance_encryption_key_revocation_action.t;
-    encryption_key_shutdown_duration : string option;
+    encryption_key_shutdown_duration : Ptime.Span.t option;
     etag : string;
-    expire_time : string option;
+    expire_time : Ptime.t option;
     generation : int64;
     gpu_zonal_redundancy_disabled : bool option;
     iap_enabled : bool;
@@ -166,7 +166,7 @@ module Instance = struct
     ssh_enabled : bool option;
     terminal_condition : Schemas_21b6faff.Condition.t option;
     uid : string;
-    update_time : string option;
+    update_time : Ptime.t option;
     urls : string list;
     volumes : Schemas_21b6faff.Volume.t list;
     vpc_access : Schemas_21b6faff.Vpc_access.t option;
@@ -298,7 +298,8 @@ module Instance = struct
          ~dec_absent:[]
          ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.containers)
-    |> Jsont.Object.mem "createTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "creator"
@@ -311,7 +312,8 @@ module Instance = struct
          ~dec_absent:false
          ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.default_uri_disabled)
-    |> Jsont.Object.mem "deleteTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleteTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_time)
     |> Jsont.Object.mem "description"
@@ -338,7 +340,7 @@ module Instance = struct
              .ENCRYPTION_KEY_REVOCATION_ACTION_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.encryption_key_revocation_action)
     |> Jsont.Object.mem "encryptionKeyShutdownDuration"
-         (Jsont.option Jsont.string)
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.encryption_key_shutdown_duration)
     |> Jsont.Object.mem "etag"
@@ -346,7 +348,8 @@ module Instance = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "expireTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expireTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "generation"
@@ -448,7 +451,8 @@ module Instance = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "updateTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.mem "urls"

@@ -100,7 +100,7 @@ val list :
 
 val patch :
   name:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_f57f222b.Log_exclusion.t ->
   unit ->
   Schemas_f57f222b.Log_exclusion.t Gcloud_runtime.op

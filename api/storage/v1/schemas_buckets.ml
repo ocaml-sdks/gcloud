@@ -6,8 +6,8 @@ module Bucket_autoclass = struct
   type t = {
     enabled : bool option;
     terminal_storage_class : string option;
-    terminal_storage_class_update_time : string option;
-    toggle_time : string option;
+    terminal_storage_class_update_time : Ptime.t option;
+    toggle_time : Ptime.t option;
   }
 
   let jsont =
@@ -31,10 +31,11 @@ module Bucket_autoclass = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.terminal_storage_class)
     |> Jsont.Object.mem "terminalStorageClassUpdateTime"
-         (Jsont.option Jsont.string)
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.terminal_storage_class_update_time)
-    |> Jsont.Object.mem "toggleTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "toggleTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.toggle_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -135,7 +136,7 @@ end
 
 module Bucket_encryption_customer_managed_encryption_enforcement_config = struct
   type t = {
-    effective_time : string option;
+    effective_time : Ptime.t option;
     restriction_mode :
       Bucket_encryption_customer_managed_encryption_enforcement_config_restriction_mode
       .t
@@ -147,7 +148,8 @@ module Bucket_encryption_customer_managed_encryption_enforcement_config = struct
       ~kind:"Bucket_encryption_customer_managed_encryption_enforcement_config"
       (fun effective_time restriction_mode ->
         { effective_time; restriction_mode })
-    |> Jsont.Object.mem "effectiveTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "effectiveTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.effective_time)
     |> Jsont.Object.mem "restrictionMode"
@@ -187,7 +189,7 @@ end
 module Bucket_encryption_customer_supplied_encryption_enforcement_config =
 struct
   type t = {
-    effective_time : string option;
+    effective_time : Ptime.t option;
     restriction_mode :
       Bucket_encryption_customer_supplied_encryption_enforcement_config_restriction_mode
       .t
@@ -199,7 +201,8 @@ struct
       ~kind:"Bucket_encryption_customer_supplied_encryption_enforcement_config"
       (fun effective_time restriction_mode ->
         { effective_time; restriction_mode })
-    |> Jsont.Object.mem "effectiveTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "effectiveTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.effective_time)
     |> Jsont.Object.mem "restrictionMode"
@@ -238,7 +241,7 @@ end
 
 module Bucket_encryption_google_managed_encryption_enforcement_config = struct
   type t = {
-    effective_time : string option;
+    effective_time : Ptime.t option;
     restriction_mode :
       Bucket_encryption_google_managed_encryption_enforcement_config_restriction_mode
       .t
@@ -250,7 +253,8 @@ module Bucket_encryption_google_managed_encryption_enforcement_config = struct
       ~kind:"Bucket_encryption_google_managed_encryption_enforcement_config"
       (fun effective_time restriction_mode ->
         { effective_time; restriction_mode })
-    |> Jsont.Object.mem "effectiveTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "effectiveTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.effective_time)
     |> Jsont.Object.mem "restrictionMode"
@@ -338,7 +342,7 @@ module Bucket_hierarchical_namespace = struct
 end
 
 module Bucket_iam_configuration_bucket_policy_only = struct
-  type t = { enabled : bool option; locked_time : string option }
+  type t = { enabled : bool option; locked_time : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Bucket_iam_configuration_bucket_policy_only"
@@ -346,7 +350,8 @@ module Bucket_iam_configuration_bucket_policy_only = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "lockedTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "lockedTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.locked_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -355,7 +360,7 @@ module Bucket_iam_configuration_bucket_policy_only = struct
 end
 
 module Bucket_iam_configuration_uniform_bucket_level_access = struct
-  type t = { enabled : bool option; locked_time : string option }
+  type t = { enabled : bool option; locked_time : Ptime.t option }
 
   let jsont =
     Jsont.Object.map
@@ -364,7 +369,8 @@ module Bucket_iam_configuration_uniform_bucket_level_access = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "lockedTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "lockedTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.locked_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -530,8 +536,8 @@ end
 module Bucket_lifecycle_rule_item_condition = struct
   type t = {
     age : int option;
-    created_before : string option;
-    custom_time_before : string option;
+    created_before : Ptime.date option;
+    custom_time_before : Ptime.date option;
     days_since_custom_time : int option;
     days_since_noncurrent_time : int option;
     is_live : bool option;
@@ -539,7 +545,7 @@ module Bucket_lifecycle_rule_item_condition = struct
     matches_prefix : string list option;
     matches_storage_class : string list option;
     matches_suffix : string list option;
-    noncurrent_time_before : string option;
+    noncurrent_time_before : Ptime.date option;
     num_newer_versions : int option;
     size_above_bytes : int64 option;
     size_below_bytes : int64 option;
@@ -582,10 +588,12 @@ module Bucket_lifecycle_rule_item_condition = struct
     |> Jsont.Object.mem "age" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.age)
-    |> Jsont.Object.mem "createdBefore" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createdBefore"
+         (Gcloud_runtime.optional Gcloud_runtime.date)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_before)
-    |> Jsont.Object.mem "customTimeBefore" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "customTimeBefore"
+         (Gcloud_runtime.optional Gcloud_runtime.date)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_time_before)
     |> Jsont.Object.mem "daysSinceCustomTime" (Jsont.option Jsont.int)
@@ -612,7 +620,8 @@ module Bucket_lifecycle_rule_item_condition = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.matches_suffix)
-    |> Jsont.Object.mem "noncurrentTimeBefore" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "noncurrentTimeBefore"
+         (Gcloud_runtime.optional Gcloud_runtime.date)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.noncurrent_time_before)
     |> Jsont.Object.mem "numNewerVersions" (Jsont.option Jsont.int)
@@ -735,7 +744,7 @@ end
 
 module Bucket_retention_policy = struct
   type t = {
-    effective_time : string option;
+    effective_time : Ptime.t option;
     is_locked : bool option;
     retention_period : int64 option;
   }
@@ -744,7 +753,8 @@ module Bucket_retention_policy = struct
     Jsont.Object.map ~kind:"Bucket_retention_policy"
       (fun effective_time is_locked retention_period ->
         { effective_time; is_locked; retention_period })
-    |> Jsont.Object.mem "effectiveTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "effectiveTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.effective_time)
     |> Jsont.Object.mem "isLocked" (Jsont.option Jsont.bool)
@@ -761,12 +771,13 @@ module Bucket_retention_policy = struct
 end
 
 module Bucket_soft_delete_policy_hard_delete_pause = struct
-  type t = { effective_time : string option; enabled : bool option }
+  type t = { effective_time : Ptime.t option; enabled : bool option }
 
   let jsont =
     Jsont.Object.map ~kind:"Bucket_soft_delete_policy_hard_delete_pause"
       (fun effective_time enabled -> { effective_time; enabled })
-    |> Jsont.Object.mem "effectiveTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "effectiveTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.effective_time)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -779,7 +790,7 @@ end
 
 module Bucket_soft_delete_policy = struct
   type t = {
-    effective_time : string option;
+    effective_time : Ptime.t option;
     hard_delete_pause : Bucket_soft_delete_policy_hard_delete_pause.t option;
     retention_duration_seconds : int64 option;
   }
@@ -788,7 +799,8 @@ module Bucket_soft_delete_policy = struct
     Jsont.Object.map ~kind:"Bucket_soft_delete_policy"
       (fun effective_time hard_delete_pause retention_duration_seconds ->
         { effective_time; hard_delete_pause; retention_duration_seconds })
-    |> Jsont.Object.mem "effectiveTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "effectiveTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.effective_time)
     |> Jsont.Object.mem "hardDeletePause"
@@ -849,7 +861,7 @@ module Bucket = struct
     encryption : Bucket_encryption.t option;
     etag : string option;
     generation : int64 option;
-    hard_delete_time : string option;
+    hard_delete_time : Ptime.t option;
     hierarchical_namespace : Bucket_hierarchical_namespace.t option;
     iam_configuration : Bucket_iam_configuration.t option;
     id : string option;
@@ -871,10 +883,10 @@ module Bucket = struct
     satisfies_pzs : bool option;
     self_link : string option;
     soft_delete_policy : Bucket_soft_delete_policy.t option;
-    soft_delete_time : string option;
+    soft_delete_time : Ptime.t option;
     storage_class : string option;
-    time_created : string option;
-    updated : string option;
+    time_created : Ptime.t option;
+    updated : Ptime.t option;
     versioning : Bucket_versioning.t option;
     website : Bucket_website.t option;
   }
@@ -997,7 +1009,8 @@ module Bucket = struct
     |> Jsont.Object.mem "generation" (Jsont.option Gcloud_runtime.int64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.generation)
-    |> Jsont.Object.mem "hardDeleteTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "hardDeleteTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hard_delete_time)
     |> Jsont.Object.mem "hierarchicalNamespace"
@@ -1071,16 +1084,19 @@ module Bucket = struct
          (Jsont.option Bucket_soft_delete_policy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.soft_delete_policy)
-    |> Jsont.Object.mem "softDeleteTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "softDeleteTime"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.soft_delete_time)
     |> Jsont.Object.mem "storageClass" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.storage_class)
-    |> Jsont.Object.mem "timeCreated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timeCreated"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time_created)
-    |> Jsont.Object.mem "updated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated"
+         (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.mem "versioning" (Jsont.option Bucket_versioning.jsont)

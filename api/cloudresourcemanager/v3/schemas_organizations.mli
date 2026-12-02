@@ -29,9 +29,9 @@ end
 @canonical Gcloud_cloudresourcemanager_v3.Organization *)
 module Organization : sig
   type t = {
-    create_time : string option;
+    create_time : Ptime.t option;
         (** Output only. Timestamp when the Organization was created. *)
-    delete_time : string option;
+    delete_time : Ptime.t option;
         (** Output only. Timestamp when the Organization was requested for deletion. *)
     directory_customer_id : string option;
         (** Immutable. The G Suite / Workspace customer id used in the Directory API. *)
@@ -52,7 +52,7 @@ module Organization : sig
            \"organizations/1234\"."]
     state : Organization_state.t;
         (** Output only. The organization's current lifecycle state. *)
-    update_time : string option;
+    update_time : Ptime.t option;
         (** Output only. Timestamp when the Organization was last modified. *)
   }
 
@@ -60,14 +60,14 @@ module Organization : sig
   (** JSON codec. *)
 
   val make :
-    ?create_time:string ->
-    ?delete_time:string ->
+    ?create_time:Ptime.t ->
+    ?delete_time:Ptime.t ->
     ?directory_customer_id:string ->
     ?display_name:string ->
     ?etag:string ->
     ?name:string ->
     ?state:Organization_state.t ->
-    ?update_time:string ->
+    ?update_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

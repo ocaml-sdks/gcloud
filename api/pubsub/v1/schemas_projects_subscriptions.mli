@@ -310,7 +310,7 @@ module Cloud_storage_config : sig
            naming requirements}. Must not end in \"/\"."]
     max_bytes : int64;
         (** Optional. The maximum bytes that can be written to a Cloud Storage file before a new file is created. Min 1 KB, max 10 GiB. The max_bytes limit may be exceeded in cases where messages are larger than the limit. *)
-    max_duration : string option;
+    max_duration : Ptime.Span.t option;
         (** Optional. The maximum duration that can elapse before a new Cloud Storage file is created. Min 1 minute, max 10 minutes, default 5 minutes. May not exceed the subscription's acknowledgment deadline. *)
     max_messages : int64;
         (** Optional. The maximum number of messages that can be written to a Cloud Storage file before a new file is created. Min 1000 messages. *)
@@ -332,7 +332,7 @@ module Cloud_storage_config : sig
     ?filename_prefix:string ->
     ?filename_suffix:string ->
     ?max_bytes:int64 ->
-    ?max_duration:string ->
+    ?max_duration:Ptime.Span.t ->
     ?max_messages:int64 ->
     ?service_account_email:string ->
     ?state:Cloud_storage_config_state.t ->
@@ -377,7 +377,7 @@ end
 @canonical Gcloud_pubsub_v1.Expiration_policy *)
 module Expiration_policy : sig
   type t = {
-    ttl : string option;
+    ttl : Ptime.Span.t option;
         [@ocaml.doc
           "Optional. Specifies the \"time-to-live\" duration for an associated \
            resource. The resource expires if it is not active for a period of \
@@ -390,7 +390,7 @@ module Expiration_policy : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?ttl:string -> unit -> t
+  val make : ?ttl:Ptime.Span.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -491,16 +491,17 @@ end
 @canonical Gcloud_pubsub_v1.Retry_policy *)
 module Retry_policy : sig
   type t = {
-    maximum_backoff : string option;
+    maximum_backoff : Ptime.Span.t option;
         (** Optional. The maximum delay between consecutive deliveries of a given message. Value should be between 0 and 600 seconds. Defaults to 600 seconds. *)
-    minimum_backoff : string option;
+    minimum_backoff : Ptime.Span.t option;
         (** Optional. The minimum delay between consecutive deliveries of a given message. Value should be between 0 and 600 seconds. Defaults to 10 seconds. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?maximum_backoff:string -> ?minimum_backoff:string -> unit -> t
+  val make :
+    ?maximum_backoff:Ptime.Span.t -> ?minimum_backoff:Ptime.Span.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -554,7 +555,7 @@ module Subscription : sig
         (** Optional. An expression written in the Pub/Sub {{:https://cloud.google.com/pubsub/docs/filtering} filter language}. If non-empty, then only [PubsubMessage]s whose [attributes] field matches the filter are delivered on this subscription. If empty, then no messages are filtered out. *)
     labels : string Gcloud_runtime.String_map.t;
         (** Optional. See {{:https://cloud.google.com/pubsub/docs/labels} Creating and managing labels}. *)
-    message_retention_duration : string option;
+    message_retention_duration : Ptime.Span.t option;
         (** Optional. How long to retain unacknowledged messages in the subscription's backlog, from the moment a message is published. If [retain_acked_messages] is true, then this also configures the retention of acknowledged messages, and thus configures how far back in time a [Seek] can be done. Defaults to 7 days. Cannot be more than 31 days or less than 10 minutes. *)
     message_transforms : Schemas_5ec9d213.Message_transform.t list;
         (** Optional. Transforms to be applied to messages before they are delivered to subscribers. Transforms are applied in the order specified. *)
@@ -584,7 +585,7 @@ module Subscription : sig
            for more information on using tags with Pub/Sub resources."]
     topic : string;
         (** Required. The name of the topic from which this subscription is receiving messages. Format is [projects/{project}/topics/{topic}]. The value of this field will be [_deleted-topic_] if the topic has been deleted. *)
-    topic_message_retention_duration : string option;
+    topic_message_retention_duration : Ptime.Span.t option;
         (** Output only. Indicates the minimum duration for which a message is retained after it is published to the subscription's topic. If this field is set, messages published to the subscription's topic in the last [topic_message_retention_duration] are always available to subscribers. See the [message_retention_duration] field in [Topic]. This field is set only in responses from the server; it is ignored if it is set in any requests. *)
   }
 
@@ -604,7 +605,7 @@ module Subscription : sig
     ?expiration_policy:Expiration_policy.t ->
     ?filter:string ->
     ?labels:string Gcloud_runtime.String_map.t ->
-    ?message_retention_duration:string ->
+    ?message_retention_duration:Ptime.Span.t ->
     ?message_transforms:Schemas_5ec9d213.Message_transform.t list ->
     ?name:string ->
     ?push_config:Push_config.t ->
@@ -613,7 +614,7 @@ module Subscription : sig
     ?state:Subscription_state.t ->
     ?tags:string Gcloud_runtime.String_map.t ->
     ?topic:string ->
-    ?topic_message_retention_duration:string ->
+    ?topic_message_retention_duration:Ptime.Span.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -739,14 +740,14 @@ module Seek_request : sig
   type t = {
     snapshot : string option;
         (** Optional. The snapshot to seek to. The snapshot's topic must be the same as that of the provided subscription. Format is [projects/{project}/snapshots/{snap}]. *)
-    time : string option;
+    time : Ptime.t option;
         (** Optional. The time to seek to. Messages retained in the subscription that were published before this time are marked as acknowledged, and messages retained in the subscription that were published after this time are marked as unacknowledged. Note that this operation affects only those messages retained in the subscription (configured by the combination of [message_retention_duration] and [retain_acked_messages]). For example, if [time] corresponds to a point before the message retention window (or to a point before the system's notion of the subscription creation time), only retained messages will be marked as unacknowledged, and already-expunged messages will not be restored. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?snapshot:string -> ?time:string -> unit -> t
+  val make : ?snapshot:string -> ?time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -768,13 +769,14 @@ module Update_subscription_request : sig
   type t = {
     subscription : Subscription.t option;
         (** Required. The updated subscription object. *)
-    update_mask : string option;
+    update_mask : string list option;
         (** Required. Indicates which fields in the provided subscription to update. Must be specified and non-empty. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?subscription:Subscription.t -> ?update_mask:string -> unit -> t
+  val make :
+    ?subscription:Subscription.t -> ?update_mask:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

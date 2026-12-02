@@ -159,7 +159,7 @@ end
 module Patch_service_account_request = struct
   type t = {
     service_account : Service_account.t option;
-    update_mask : string option;
+    update_mask : string list option;
   }
 
   let jsont =
@@ -168,7 +168,8 @@ module Patch_service_account_request = struct
     |> Jsont.Object.mem "serviceAccount" (Jsont.option Service_account.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.service_account)
-    |> Jsont.Object.mem "updateMask" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updateMask"
+         (Gcloud_runtime.optional Gcloud_runtime.field_mask)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_mask)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -400,7 +400,7 @@ val update :
   reservation:string ->
   ?paths:string list ->
   ?request_id:string ->
-  ?update_mask:string ->
+  ?update_mask:string list ->
   body:Schemas_c7e463f5.Reservation.t ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op

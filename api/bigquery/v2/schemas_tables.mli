@@ -188,7 +188,7 @@ end
 module Bqml_training_run : sig
   type t = {
     iteration_results : Bqml_iteration_result.t list option;  (** Deprecated. *)
-    start_time : string option;  (** Deprecated. *)
+    start_time : Ptime.t option;  (** Deprecated. *)
     state : string option;  (** Deprecated. *)
     training_options : Bqml_training_run_training_options.t option;
         (** Deprecated. *)
@@ -199,7 +199,7 @@ module Bqml_training_run : sig
 
   val make :
     ?iteration_results:Bqml_iteration_result.t list ->
-    ?start_time:string ->
+    ?start_time:Ptime.t ->
     ?state:string ->
     ?training_options:Bqml_training_run_training_options.t ->
     unit ->
@@ -214,7 +214,7 @@ module Clone_definition : sig
   type t = {
     base_table_reference : Schemas_3602571c.Table_reference.t option;
         (** Required. Reference describing the ID of the table that was cloned. *)
-    clone_time : string option;
+    clone_time : Ptime.t option;
         (** Required. The time at which the base table was cloned. This value is reported in the JSON response using RFC3339 format. *)
   }
 
@@ -223,7 +223,7 @@ module Clone_definition : sig
 
   val make :
     ?base_table_reference:Schemas_3602571c.Table_reference.t ->
-    ?clone_time:string ->
+    ?clone_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -466,7 +466,7 @@ module Materialized_view_status : sig
   type t = {
     last_refresh_status : Schemas_b4653649.Error_proto.t option;
         (** Output only. Error result of the last automatic refresh. If present, indicates that the last automatic refresh was unsuccessful. *)
-    refresh_watermark : string option;
+    refresh_watermark : Ptime.t option;
         (** Output only. Refresh watermark of materialized view. The base tables' data were collected into the materialized view cache until this time. *)
   }
 
@@ -475,7 +475,7 @@ module Materialized_view_status : sig
 
   val make :
     ?last_refresh_status:Schemas_b4653649.Error_proto.t ->
-    ?refresh_watermark:string ->
+    ?refresh_watermark:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -604,7 +604,7 @@ module Snapshot_definition : sig
   type t = {
     base_table_reference : Schemas_3602571c.Table_reference.t option;
         (** Required. Reference describing the ID of the table that was snapshot. *)
-    snapshot_time : string option;
+    snapshot_time : Ptime.t option;
         (** Required. The time at which the base table was snapshot. This value is reported in the JSON response using RFC3339 format. *)
   }
 
@@ -613,7 +613,7 @@ module Snapshot_definition : sig
 
   val make :
     ?base_table_reference:Schemas_3602571c.Table_reference.t ->
-    ?snapshot_time:string ->
+    ?snapshot_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

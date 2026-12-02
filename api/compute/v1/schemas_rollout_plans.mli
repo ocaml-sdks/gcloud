@@ -82,7 +82,7 @@ module Rollout_plan_wave_orchestration_options_delay : sig
         (** Optional. Controls whether the delay should only be added between batches of projects corresponding to different locations, or also between batches of projects corresponding to the same location.
 
 Must be set to DELIMITER_UNSPECIFIED if no delay is to be added. *)
-    duration : string option;
+    duration : Ptime.Span.t option;
         (** Optional. The duration of the delay, if any, to be added between batches of projects. A zero duration corresponds to no delay. *)
     type_ : Rollout_plan_wave_orchestration_options_delay_type.t option;
         (** Optional. Controls whether the specified duration is to be added at the end of each batch, or if the total processing time for each batch will be padded if needed to meet the specified duration.
@@ -95,7 +95,7 @@ Must be set to TYPE_UNSPECIFIED if no delay is to be added. *)
 
   val make :
     ?delimiter:Rollout_plan_wave_orchestration_options_delay_delimiter.t ->
-    ?duration:string ->
+    ?duration:Ptime.Span.t ->
     ?type_:Rollout_plan_wave_orchestration_options_delay_type.t ->
     unit ->
     t
@@ -194,14 +194,14 @@ end
 
 module Rollout_plan_wave_validation_time_based_validation_metadata : sig
   type t = {
-    wait_duration : string option;
+    wait_duration : Ptime.Span.t option;
         (** Optional. The duration that the system waits in between waves. This wait starts after all changes in the wave are rolled out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?wait_duration:string -> unit -> t
+  val make : ?wait_duration:Ptime.Span.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc

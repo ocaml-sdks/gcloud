@@ -25,8 +25,8 @@ hello\r\n
 
 == response headers
   size 1000, crc32c yZRlqg==, md5 XrY7u+Ae7tCTyyK7j1rNww==, generation 17
-== session URIs in logs (pending upstream's Log.redact)
-  4 events, upload_id in 2
+== session URIs in logs
+  4 events, the session id in 0, upload_id=REDACTED in 2
 == simple upload
   POST /upload/storage/v1/b/b/o?name=simple&uploadType=media (1000 bytes)
   -> simple: 1000 bytes, crc32c Px5yAA==; stored data equal
@@ -167,7 +167,10 @@ hello\r\n
   GET /storage/v1/b/b/o/obj2?alt=media (0 bytes)
   GET /storage/v1/b/b/o/obj2?alt=media (0 bytes)
 == download, transcoded and cut (review-gen 2)
-  whole: 50000 bytes, DIFFERENT
+  whole: 307200 bytes, equal
+  GET /storage/v1/b/b/o/obj2?alt=media (0 bytes)
+  GET /storage/v1/b/b/o/obj2?alt=media&generation=1020 [range: bytes=50000-] (0 bytes)
+  without retries: transport error
   GET /storage/v1/b/b/o/obj2?alt=media (0 bytes)
 == download, a 206 shorter than the range asked (review-gen 6)
   bytes 1000-2999: 2000 bytes, equal

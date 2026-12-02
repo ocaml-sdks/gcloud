@@ -352,10 +352,10 @@ module type S = sig
       invalidated meanwhile), the token is kept, and no refresh is tried
       for [cooldown] (default 15) seconds; likewise when a refresh brings a
       token already within the margin. A token already expired when it
-      arrives is an error ([Invalid_credentials]), as is a malformed
-      [expires_in] (not a finite number of seconds, at least 0, or a string
-      of digits). [project_id] is called once (default:
-      none). [describe] says where the credentials come from,
+      arrives is an error ([Invalid_credentials]); so is a token response
+      with a malformed [expires_in] (not a finite number of seconds, at
+      least 0, or a string of digits). [project_id] is called until it
+      gives a project (default: none). [describe] says where the credentials come from,
       for messages. *)
 
   val static : ?quota_project:string -> string -> credentials
@@ -530,7 +530,9 @@ module type S = sig
       [source]'s token. [delegates]: the chain of service accounts
       ([projects/-/serviceAccounts/EMAIL]); [lifetime] in seconds (default
       3600; at most 3600 unless an organisation policy allows 12 h);
-      [scopes] defaults to {!Gcloud_auth.cloud_platform_scope}. *)
+      [scopes] defaults to {!Gcloud_auth.cloud_platform_scope}. If IAM
+      Credentials refuses [source]'s token (401), it is renewed and the
+      call made once more. *)
 
   val impersonated_id_token :
     http ->

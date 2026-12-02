@@ -494,7 +494,11 @@ let ini_core_project s =
   List.find_map
     (fun line ->
       let line = String.trim line in
-      if String.length line >= 2 && line.[0] = '[' then (
+      if
+        String.length line >= 2
+        && line.[0] = '['
+        && String.ends_with ~suffix:"]" line
+      then (
         section := String.trim (String.sub line 1 (String.length line - 2));
         None)
       else
@@ -903,9 +907,7 @@ let refused ~url (r : Gcloud_runtime.raw) =
         | Some (Jsont.String (e, _)), d ->
             Some (Some e, Option.value ~default:"" d)
         | Some (Jsont.Object _ as e), _ ->
-            Some
-              ( (match str e "status" with Some s -> Some s | None -> None),
-                Option.value ~default:"" (str e "message") )
+            Some (str e "status", Option.value ~default:"" (str e "message"))
         | _ -> None)
     | Error _ -> None
   in
@@ -1095,8 +1097,10 @@ module Make (Io : IO) = struct
             match !cached with
             | Some p -> return p
             | None ->
+                (* Not found (a metadata server failing for a moment) is
+                   asked again. *)
                 let* p = f () in
-                cached := Some p;
+                if p <> None then cached := Some p;
                 return p)
     in
     {
@@ -1455,15 +1459,27 @@ module Make (Io : IO) = struct
         | Error e -> Error e)
   end
 
-  (* With [source]'s token, as the Authorization header. *)
-  let with_source source f =
-    let* t = token source in
-    match t with Error e -> return (Error e) | Ok t -> f (headers source t)
-
+  (* The source token refused (401): renewed, and the call made once
+     more, as for API requests. *)
   let iam_call http ~source url body decode =
-    with_source source (fun headers ->
-        let* r = post_json http ~headers url body in
-        return (answer ~url decode r))
+    let once () =
+      let* t = token source in
+      match t with
+      | Error e -> return (Error e)
+      | Ok t ->
+          let* r = post_json http ~headers:(headers source t) url body in
+          return (Ok (t, r))
+    in
+    let* r = once () in
+    match r with
+    | Error e -> return (Error e)
+    | Ok (t, Ok { status = 401; _ }) when source.refreshable -> (
+        source.drop t;
+        let* r = once () in
+        match r with
+        | Error e -> return (Error e)
+        | Ok (_, r) -> return (answer ~url decode r))
+    | Ok (_, r) -> return (answer ~url decode r)
 
   let impersonated http ~source ?(delegates = []) ?(lifetime = 3600)
       ?(scopes = [ cloud_platform_scope ])
@@ -1838,7 +1854,6 @@ module Make (Io : IO) = struct
                 return (Result.to_option r)
           in
           (* Scopes only if asked for: the instance's otherwise. *)
-          let scopes = scopes in
           return
             (Ok
                (credentials ?quota_project ~project_id ~now:http.now

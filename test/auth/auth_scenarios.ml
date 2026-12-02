@@ -793,6 +793,24 @@ module Make (R : RUNNER) = struct
               target))
     in
     Printf.printf "  requests: %d\n" (count ());
+    print_endline "-- the source token refused (review-auth 12)";
+    handle (fun r ->
+        if F.header r "authorization" = Some "Bearer source-1" then
+          F.json ~status:401 {|{"error":{"code":401,"message":"expired"}}|}
+        else iam_handler r);
+    let n = ref 0 in
+    let source =
+      creds (fun () ->
+          incr n;
+          return
+            (Ok
+               {
+                 Gcloud_auth.token = Printf.sprintf "source-%d" !n;
+                 expiry = Some (t0 +. 3600.);
+               }))
+    in
+    let* () = get "access token" (creds (Auth.impersonated h ~source target)) in
+    Printf.printf "  requests: %d, source tokens: %d\n" (count ()) !n;
     return ()
 
   let write_file name contents =
@@ -1049,6 +1067,43 @@ module Make (R : RUNNER) = struct
     in
     let* () = show_creds "metadata server" r in
     requests ();
+    print_endline "-- the project id not found at first (review-auth 12)";
+    let fail = ref true in
+    handle (fun r ->
+        if r.target = "/computeMetadata/v1/project/project-id" && !fail then (
+          fail := false;
+          {
+            F.status = 404;
+            headers = [ ("Metadata-Flavor", "Google") ];
+            body = "";
+          })
+        else metadata_handler next r);
+    let* r =
+      Auth.default h
+        ~getenv:
+          (env
+             [
+               ("HOME", !tmp ^ "/home");
+               ("GCE_METADATA_HOST", fake ());
+               ("GCE_METADATA_IP", fake ());
+             ])
+        ~read_file:no_dmi ()
+    in
+    (match r with Error e -> print_endline (pp_auth_error e) | Ok _ -> ());
+    let* p1 =
+      match r with Ok c -> Auth.project_id c | Error _ -> return None
+    in
+    let* p2 =
+      match r with Ok c -> Auth.project_id c | Error _ -> return None
+    in
+    let* p3 =
+      match r with Ok c -> Auth.project_id c | Error _ -> return None
+    in
+    Printf.printf "project: %s, then %s, then %s\n"
+      (Option.value ~default:"-" p1)
+      (Option.value ~default:"-" p2)
+      (Option.value ~default:"-" p3);
+    F.clear (srv ());
     return ()
 
   (* Federation files naming other hosts than Google's (review-auth 1):

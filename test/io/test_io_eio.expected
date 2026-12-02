@@ -80,5 +80,8 @@ insert, wait: op-3, target i
 insert, failed: error: operation op-3 failed: HTTP 403: Quota 'CPUS' exceeded. (QUOTA_EXCEEDED)
 == operations, not a match of the pattern
 rename, wait: error: Invalid_argument: Gcloud_runtime.Operation: the name "elsewhere/op" does not match "projects/_/buckets/{bucket}/operations/{operationId}"
+== operations, deadlines
+run, wait ~deadline:0.3: Operation_timeout projects/p/locations/l/operations/op1, waited at least the deadline: true, at most 1s: true; returned within 1s: true
+compute, wait ~deadline:0.5: Operation_timeout op-4, waited at least the deadline: true, at most 1.2s: true; returned within 1.2s: true
 == Eio: a wait cancelled
 cancelled: true, polled before: true, after: 0

@@ -41,6 +41,7 @@ end
 
 val run :
   ?timeout:float ->
+  ?retry:Openapi_runtime.Retry.t ->
   ?idempotent:bool ->
   Client.t ->
   'a Gcloud_runtime.op ->

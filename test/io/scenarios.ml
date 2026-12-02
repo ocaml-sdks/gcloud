@@ -575,11 +575,72 @@ module Make (R : RUNNER) = struct
         in
         R.wait ~backoff:fast client op)
 
+  (* A wait's deadline bounds the wait, with Compute's blocking wait method
+     too, and Operation_timeout says how long it waited (review-auth 8). *)
+  let deadlines server client =
+    pr "== operations, deadlines";
+    let timeout what ~deadline ~at_most f =
+      let t0 = Unix.gettimeofday () in
+      let* r =
+        R.catch
+          (fun () -> R.bind (f ()) (fun _ -> R.return "ok?!"))
+          (function
+            | G.Error (G.Operation_timeout { name; waited }) ->
+                R.return
+                  (Printf.sprintf
+                     "Operation_timeout %s, waited at least the deadline: %b, \
+                      at most %gs: %b"
+                     name (waited >= deadline) at_most (waited <= at_most))
+            | G.Error e -> R.return (Format.asprintf "error: %a" G.pp_error e)
+            | e -> R.return (Printexc.to_string e))
+      in
+      pr "%s: %s; returned within %gs: %b" what r at_most
+        (Unix.gettimeofday () -. t0 <= at_most);
+      R.return ()
+    in
+    serve_operation server ~name:run_op [ op_json run_op false ];
+    let* () =
+      timeout "run, wait ~deadline:0.3" ~deadline:0.3 ~at_most:1. (fun () ->
+          let* op =
+            R.run client
+              (Run.Projects.Locations.Services.delete ~name:service_name ())
+          in
+          R.wait ~deadline:0.3 ~backoff:fast client op)
+    in
+    F.clear server;
+    (* The wait method answers after 1.5 s (Compute's after up to 2 min). *)
+    let self =
+      "https://www.googleapis.com/compute/v1/projects/p/zones/z/operations/op-4"
+    in
+    F.set_handler server (fun r ->
+        if String.ends_with ~suffix:"/wait" (path_of r.target) then
+          Unix.sleepf 1.5;
+        F.json
+          (Printf.sprintf
+             {|{"kind":"compute#operation","name":"op-4","status":"RUNNING","selfLink":"%s"}|}
+             self));
+    let* () =
+      timeout "compute, wait ~deadline:0.5" ~deadline:0.5 ~at_most:1.2
+        (fun () ->
+          let* op =
+            R.run client
+              (C.Instances.insert ~project:"p" ~zone:"z"
+                 ~body:(C.Instance.make ~name:"i" ())
+                 ())
+          in
+          R.wait ~deadline:0.5 client op)
+    in
+    (* The server finishes the request it was in. *)
+    Unix.sleepf 1.5;
+    F.clear server;
+    R.return ()
+
   let main server =
     let client = R.client ~base_url:(F.base_url server) in
     let* () = pages server client in
     let* () = retries server client in
     let* () = operations server client in
+    let* () = deadlines server client in
     F.clear server;
     R.return ()
 end

@@ -76,8 +76,8 @@ module Client = struct
     match c.credentials with Provider p -> Some p | Static _ -> None
 end
 
-let run ?timeout ?idempotent (client : Client.t) op =
-  let send op = R.Client.run ?timeout ?idempotent client.runner op in
+let run ?timeout ?retry ?idempotent (client : Client.t) op =
+  let send op = R.Client.run ?timeout ?retry ?idempotent client.runner op in
   match client.credentials with
   | Static auth -> (
       let op = Gcloud_runtime.authorize auth op in
@@ -218,7 +218,7 @@ module Media = struct
     let bind x f = f x
     let fail = raise
     let catch = Io.catch
-    let run = run
+    let run ?timeout ?idempotent c op = run ?timeout ?idempotent c op
     let sleep (c : client) d = R.sleep c.conn d
     let now (c : client) = R.now c.conn
     let retry_policy (c : Client.t) = (R.Client.config c.runner).retry

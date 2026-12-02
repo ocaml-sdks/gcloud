@@ -1,5 +1,5 @@
 (* Google Discovery documents rewritten into the OpenAPI 3.0 form the
-   generator (cloudflare_gen's Normalise and Emit) reads, as Openapi31 does
+   generator (openapi-gen's Normalise and Emit) reads, as Openapi31 does
    for OpenAPI 3.1. What OpenAPI cannot say travels in x-google-*
    extensions, read by Profile_google.
 
@@ -274,7 +274,7 @@ let split_name n =
                   (String.length n - String.length k) )
           | None -> ("", drop_underscores (String.split_on_char '_' n))))
 
-let module_name = Cloudflare_gen.Normalise.module_name
+let module_name = Openapi_gen.Normalise.module_name
 
 (* Modules the generated code refers to by name, which a schema's module
    must not hide. *)
@@ -774,7 +774,7 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
   let resources =
     List.map
       (fun (r, _) ->
-        String.capitalize_ascii (Cloudflare_gen.Normalise.value_name r))
+        String.capitalize_ascii (Openapi_gen.Normalise.value_name r))
       (assoc "resources" doc)
   in
   let renamed, is_taken, take = names ~resources (List.map fst originals) in

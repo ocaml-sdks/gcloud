@@ -1,5 +1,7 @@
+module R = Openapi_lwt.Make (Gcloud_runtime.Api)
+
 module Io = struct
-  include Cloudflare_lwt.Io
+  include R.Io
 
   let protect = Lwt.protected
 
@@ -16,16 +18,14 @@ let result p =
   Lwt.catch
     (fun () -> Lwt.map Result.ok p)
     (function
-      | Cloudflare_runtime.Error e -> Lwt.return (Error e) | e -> Lwt.fail e)
+      | Openapi_runtime.Error e -> Lwt.return (Error e) | e -> Lwt.fail e)
 
-let http ?timeout ?log ?user_agent ?(now = Unix.gettimeofday) () =
+let http ?timeout ?log ?user_agent ?(now = R.now) () =
   Auth.make_http ~now ~run:(fun ~timeout:t ~retry op ->
       let timeout = match t with Some _ -> t | None -> timeout in
       result
-        (Cloudflare_lwt.run ?timeout ~retry ?log
-           ~auth:
-             (Gcloud_runtime.runner_auth ?user_agent Gcloud_runtime.Anonymous)
-           op))
+        (R.run ?timeout ~retry ?log ?user_agent
+           ~auth:(Openapi_runtime.Headers []) op))
 
 module Client = struct
   type credentials =
@@ -33,32 +33,27 @@ module Client = struct
     | Provider of Auth.credentials
 
   type t = {
-    runner : Cloudflare_lwt.Client.t;
+    runner : R.Client.t;
     credentials : credentials;
     quota_project : string option;
-    retry : Cloudflare_runtime.Retry.t;
   }
 
-  let make ?base_url ?timeout ?(retry = Gcloud_runtime.retry) ?log ?user_agent
-      ?quota_project auth =
+  let make ?base_url ?timeout ?retry ?log ?user_agent ?quota_project auth =
     {
       runner =
-        Cloudflare_lwt.Client.make ?base_url ?timeout ~retry ?log
-          (Gcloud_runtime.runner_auth ?user_agent auth);
+        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
+          (Gcloud_runtime.runner_auth auth);
       credentials = Static auth;
       quota_project;
-      retry;
     }
 
-  let of_credentials ?base_url ?timeout ?(retry = Gcloud_runtime.retry) ?log
-      ?user_agent c =
+  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent c =
     {
       runner =
-        Cloudflare_lwt.Client.make ?base_url ?timeout ~retry ?log
-          (Gcloud_runtime.runner_auth ?user_agent Gcloud_runtime.Anonymous);
+        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
+          (Openapi_runtime.Headers []);
       credentials = Provider c;
       quota_project = None;
-      retry;
     }
 
   let default ?base_url ?timeout ?retry ?log ?user_agent ?scopes ?quota_project
@@ -77,8 +72,7 @@ module Client = struct
 end
 
 let run ?timeout ?idempotent (client : Client.t) op =
-  let retry = Gcloud_runtime.retry_for ?idempotent client.retry op in
-  let send op = Cloudflare_lwt.Client.run ?timeout ~retry client.runner op in
+  let send op = R.Client.run ?timeout ?idempotent client.runner op in
   match client.credentials with
   | Static auth ->
       let op = Gcloud_runtime.authorize auth op in
@@ -91,7 +85,7 @@ let run ?timeout ?idempotent (client : Client.t) op =
       Lwt.catch
         (fun () -> send op)
         (function
-          | Cloudflare_runtime.Error e ->
+          | Openapi_runtime.Error e ->
               Lwt.fail (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e))
           | e -> Lwt.fail e)
   | Provider c ->
@@ -110,8 +104,8 @@ module H = Gcloud_runtime.Helpers (struct
   let fail = Lwt.fail
   let catch = Lwt.catch
   let run = run
-  let sleep _ d = Cloudflare_lwt.sleep d
-  let now _ = Cloudflare_lwt.now ()
+  let sleep _ d = R.sleep d
+  let now _ = R.now ()
 end)
 
 let fold_pages = H.fold_pages
@@ -144,7 +138,7 @@ end
 
 let runner_errors f =
   Lwt.catch f (function
-    | Cloudflare_runtime.Error e ->
+    | Openapi_runtime.Error e ->
         Lwt.fail (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e))
     | e -> Lwt.fail e)
 
@@ -179,37 +173,33 @@ module Media = struct
     let fail = Lwt.fail
     let catch = Lwt.catch
     let run = run
-    let sleep _ d = Cloudflare_lwt.sleep d
-    let now _ = Cloudflare_lwt.now ()
-    let retry_policy (c : Client.t) = c.retry
+    let sleep _ d = R.sleep d
+    let now _ = R.now ()
+    let retry_policy (c : Client.t) = (R.Client.config c.runner).retry
 
     (* To the session URI as given (no base URL override), without API key;
-       without credentials at all unless asked. *)
+       without credentials at all unless asked. One attempt: the protocol
+       retries (after asking the server what it has). *)
     let exchange ?timeout ~credentials (client : Client.t) op =
-      let config = Cloudflare_lwt.Client.config client.runner in
+      let config = R.Client.config client.runner in
       let auth =
         match config.auth with
-        | Cloudflare_runtime.Headers h when not credentials ->
-            Cloudflare_runtime.Headers
-              (List.filter
-                 (fun (k, _) -> String.lowercase_ascii k <> "authorization")
-                 h)
+        | Openapi_runtime.Token _ when not credentials ->
+            Openapi_runtime.Headers []
         | a -> a
       in
-      let runner =
-        Cloudflare_lwt.Client.of_config { config with base_url = None; auth }
-      in
+      let runner = R.Client.of_config { config with base_url = None; auth } in
       let send op =
-        Lwt.bind
-          (Cloudflare_lwt.Client.exchange ?timeout
-             ~retry:Cloudflare_runtime.Retry.none runner op)
+        Lwt.bind (R.Client.exchange ?timeout ~retry:R.no_retry runner op)
           (fun (r : Gcloud_runtime.raw) ->
             (* So that a provider renews its token. *)
             if r.status = 401 && credentials then
               Lwt.fail
-                (Cloudflare_runtime.Error
-                   (Cloudflare_runtime.Retry.failure ~headers:r.headers
-                      ~status:r.status r.body))
+                (Openapi_runtime.Error
+                   (fst
+                      (Openapi_runtime.Retry.failure
+                         ~rules:Gcloud_runtime.retry_rules ~now:(R.now ())
+                         ~headers:r.headers ~status:r.status r.body)))
             else Lwt.return r)
       in
       match client.credentials with
@@ -227,10 +217,9 @@ module Media = struct
     let with_body ?timeout (client : Client.t) op f =
       Lwt.bind
         (authorised client
-           (Cloudflare_lwt.Client.download ?timeout
-              ~retry:Cloudflare_runtime.Retry.none client.runner)
+           (R.Client.download ?timeout ~retry:R.no_retry client.runner)
            op)
-        (fun (d : Cloudflare_lwt.download) ->
+        (fun (d : R.download) ->
           let read () = runner_errors (fun () -> Lwt_stream.get d.body) in
           Lwt.finalize
             (fun () -> f d.status (lowercase d.headers) read)

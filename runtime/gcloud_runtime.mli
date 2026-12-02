@@ -4,7 +4,8 @@
     runner executes ([Gcloud_lwt], [Gcloud_eio]). Each operation carries
     its API's root URL ([base_url]), so one client serves every API. This
     module is [Openapi_runtime] (what generated code needs), with Google's
-    credentials and errors. *)
+    credentials and errors, and {!module-Api}, the API the runners are
+    instantiated with. *)
 
 include module type of struct
   include Openapi_runtime
@@ -26,9 +27,9 @@ type auth =
 val authorize : auth -> 'a op -> 'a op
 (** The operation with the credentials' query parameter ([key]), if any. *)
 
-val runner_auth : ?user_agent:string -> auth -> Cloudflare_runtime.auth
-(** The headers of the credentials ([Authorization]) and the [User-Agent]
-    ({!val-user_agent}, after [user_agent] if given), for the runners. *)
+val runner_auth : auth -> Openapi_runtime.auth
+(** The credentials as the runners take them: a bearer token, or no header
+    (an API key is a query parameter, {!authorize}). *)
 
 val with_headers : (string * string) list -> 'a op -> 'a op
 (** The operation with these headers added, replacing any of the same name
@@ -180,11 +181,12 @@ val of_status : Jsont.json -> api_error
 type error =
   | Api of api_error  (** The API answered with an error. *)
   | Auth of auth_error  (** No access token could be obtained. *)
-  | Other of Cloudflare_runtime.error
+  | Other of Openapi_runtime.error
       (** Anything else the runner reports: a transport failure or timeout,
           an undecodable response, an error status whose body is not
-          Google's; or a response this library cannot follow (a next page
-          token equal to the one just sent). *)
+          Google's (a rate limit whose body is Google's is [Api]); or a
+          response this library cannot follow (a next page token equal to
+          the one just sent). *)
   | Operation_failed of { name : string; error : api_error }
       (** A long-running operation ended with an error: its
           [google.rpc.Status] (see {!of_status}; [CANCELLED], 499, once
@@ -197,41 +199,44 @@ type error =
 exception Error of error
 (** How [Gcloud_lwt] and [Gcloud_eio] report failures. *)
 
-val of_runner_error : Cloudflare_runtime.error -> error
-(** Google's error, from the body kept by the runner's error. *)
+val of_runner_error : Openapi_runtime.error -> error
+(** Google's error, from the body kept by the runner's error (inside a
+    [Rate_limited] too). *)
 
 val pp_api_error : Format.formatter -> api_error -> unit
 val pp_error : Format.formatter -> error -> unit
 
-(** {1 Runner settings} *)
-
-val retry : Cloudflare_runtime.Retry.t
-(** For idempotent requests ({!retry_for}): retries on transport errors and
-    on statuses 408, 429 and 5xx (not 409, which Google uses for
-    conflicts), 2 retries, waiting what [Retry-After] asks, else what a
-    [RetryInfo] detail of the error asks (up to 60 s; beyond, no retry),
-    else exponential backoff with jitter. *)
-
-val idempotent : 'a op -> bool
-(** Whether a request may be sent twice with the effect of once, by its
-    HTTP method (RFC 9110): [GET], [PUT] and [DELETE] are; [POST] and
-    [PATCH] are not. Google's [POST] methods include reads
-    ([:batchGet], [:testIamPermissions]) and Storage's [PATCH] with
-    [ifMetagenerationMatch] is idempotent: such calls pass
-    [~idempotent:true] to the runner. *)
-
-val retry_for :
-  ?idempotent:bool ->
-  Cloudflare_runtime.Retry.t ->
-  'a op ->
-  Cloudflare_runtime.Retry.t
-(** The policy for one request: [policy] if it is idempotent ([idempotent],
-    default {!val-idempotent}), else no retry at all (the runners retry
-    transport errors and timeouts whatever the status policy, and a
-    request that timed out may have been executed). *)
+(** {1 The API, for the runners} *)
 
 val user_agent : string
 (** ["gcloud-ocaml/VERSION (OCaml VERSION)"]. *)
+
+val classify :
+  now:float ->
+  status:int ->
+  headers:(string * string) list ->
+  string ->
+  Retry.verdict
+(** Which failed responses are retried ({!Openapi_runtime.Retry.val-classify}):
+    rate limits (429) whatever the method; 408 and 5xx only for idempotent
+    requests; not 409, which Google uses for conflicts. The delay is
+    [Retry-After], else what a [RetryInfo] detail of the error asks (up to
+    the policy's [max_retry_after], 60 s by default; beyond, no retry),
+    else exponential backoff with jitter. *)
+
+val retry_rules : Retry.rules
+(** {!classify}; idempotent requests are those whose method is ([GET],
+    [PUT], [DELETE]: RFC 9110), unless the call says otherwise
+    ([~idempotent]): Google's [POST] methods include reads ([:batchGet],
+    [:testIamPermissions]), and Storage's [PATCH] with
+    [ifMetagenerationMatch] is idempotent. *)
+
+module Api : API
+(** Google's APIs for the runners ([Openapi_lwt.Make (Api)], ...): no
+    default base URL (each operation has its API's root URL), the
+    {!val-user_agent}, {!retry_rules}, no pacing, and logs on stderr with
+    [GCLOUD_LOG=debug] (every request) or [info] (retries and failures).
+    Logs show URLs, an API key included. *)
 
 (** {1 Pages}
 

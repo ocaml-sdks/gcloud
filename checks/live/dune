@@ -10,7 +10,7 @@
   gcloud-api.discovery.v1
   gcloud-api.storage.v1
   gcloud-api.pubsub.v1
-  cloudflare-api-lwt-curl
+  openapi-lwt-curl
   lwt
   lwt.unix))
 

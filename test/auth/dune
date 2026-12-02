@@ -33,8 +33,7 @@
   fake_server
   gcloud.runtime
   gcloud-lwt
-  cloudflare-api.runtime
-  cloudflare-api-lwt-curl
+  openapi-lwt-curl
   lwt
   lwt.unix))
 
@@ -48,6 +47,5 @@
   fake_server
   gcloud.runtime
   gcloud-eio
-  cloudflare-api.runtime
   eio
   eio_main))

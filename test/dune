@@ -4,9 +4,4 @@
 (test
  (name test_runtime)
  (package gcloud-api)
- (libraries
-  gcloud.runtime
-  cloudflare-api.runtime
-  gcloud-api.storage.v1
-  gcloud-api.pubsub.v1
-  jsont))
+ (libraries gcloud.runtime gcloud-api.storage.v1 gcloud-api.pubsub.v1 jsont))

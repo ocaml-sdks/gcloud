@@ -1,7 +1,8 @@
 open Async_kernel
+module R = Openapi_async.Make (Gcloud_runtime.Api)
 
 module Io = struct
-  include Cloudflare_async.Io
+  include R.Io
 
   (* Deferreds cannot be cancelled. *)
   let protect x = x
@@ -18,55 +19,43 @@ module Auth = Gcloud_auth.Make (Io)
 let result f =
   Deferred.map (Monitor.try_with ~extract_exn:true f) ~f:(function
     | Ok v -> Ok v
-    | Error (Cloudflare_runtime.Error e) -> Error e
+    | Error (Openapi_runtime.Error e) -> Error e
     | Error e -> raise e)
 
-let http ?timeout ?log ?user_agent ?(now = Unix.gettimeofday) () =
+let http ?timeout ?log ?user_agent ?(now = R.now) () =
   Auth.make_http ~now ~run:(fun ~timeout:t ~retry op ->
       let timeout = match t with Some _ -> t | None -> timeout in
       result (fun () ->
-          Cloudflare_async.run ?timeout ~retry ?log
-            ~auth:
-              (Gcloud_runtime.runner_auth ?user_agent Gcloud_runtime.Anonymous)
-            op))
+          R.run ?timeout ~retry ?log ?user_agent
+            ~auth:(Openapi_runtime.Headers []) op))
 
 module Client = struct
   type credentials =
     | Static of Gcloud_runtime.auth
     | Provider of Auth.credentials
 
-  type t = {
-    runner : Cloudflare_async.Client.t;
-    credentials : credentials;
-    retry : Cloudflare_runtime.Retry.t;
-  }
+  type t = { runner : R.Client.t; credentials : credentials }
 
-  let make ?base_url ?timeout ?(retry = Gcloud_runtime.retry) ?log ?user_agent
-      auth =
+  let make ?base_url ?timeout ?retry ?log ?user_agent auth =
     {
       runner =
-        Cloudflare_async.Client.make ?base_url ?timeout ~retry ?log
-          (Gcloud_runtime.runner_auth ?user_agent auth);
+        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
+          (Gcloud_runtime.runner_auth auth);
       credentials = Static auth;
-      retry;
     }
 
-  let of_credentials ?base_url ?timeout ?(retry = Gcloud_runtime.retry) ?log
-      ?user_agent c =
+  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent c =
     {
       runner =
-        Cloudflare_async.Client.make ?base_url ?timeout ~retry ?log
-          (Gcloud_runtime.runner_auth ?user_agent Gcloud_runtime.Anonymous);
+        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
+          (Openapi_runtime.Headers []);
       credentials = Provider c;
-      retry;
     }
 end
 
 let run ?timeout ?idempotent (client : Client.t) op =
-  let retry = Gcloud_runtime.retry_for ?idempotent client.retry op in
   let send op =
-    result (fun () ->
-        Cloudflare_async.Client.run ?timeout ~retry client.runner op)
+    result (fun () -> R.Client.run ?timeout ?idempotent client.runner op)
   in
   let finish = function
     | Ok v -> v
@@ -92,8 +81,8 @@ module H = Gcloud_runtime.Helpers (struct
   let fail = Io.fail
   let catch = Io.catch
   let run = run
-  let sleep _ d = Clock_ns.after (Core.Time_ns.Span.of_sec d)
-  let now _ = Unix.gettimeofday ()
+  let sleep _ d = R.sleep d
+  let now _ = R.now ()
 end)
 
 let fold_pages = H.fold_pages
@@ -144,37 +133,33 @@ module Media = struct
     let fail = Io.fail
     let catch = Io.catch
     let run = run
-    let sleep _ d = Clock_ns.after (Core.Time_ns.Span.of_sec d)
-    let now _ = Unix.gettimeofday ()
-    let retry_policy (c : Client.t) = c.retry
+    let sleep _ d = R.sleep d
+    let now _ = R.now ()
+    let retry_policy (c : Client.t) = (R.Client.config c.runner).retry
 
     (* To the session URI as given (no base URL override), without API key;
-       without credentials at all unless asked. *)
+       without credentials at all unless asked. One attempt: the protocol
+       retries (after asking the server what it has). *)
     let exchange ?timeout ~credentials (client : Client.t) op =
-      let config = Cloudflare_async.Client.config client.runner in
+      let config = R.Client.config client.runner in
       let auth =
         match config.auth with
-        | Cloudflare_runtime.Headers h when not credentials ->
-            Cloudflare_runtime.Headers
-              (List.filter
-                 (fun (k, _) -> String.lowercase_ascii k <> "authorization")
-                 h)
+        | Openapi_runtime.Token _ when not credentials ->
+            Openapi_runtime.Headers []
         | a -> a
       in
-      let runner =
-        Cloudflare_async.Client.of_config { config with base_url = None; auth }
-      in
+      let runner = R.Client.of_config { config with base_url = None; auth } in
       let send op =
-        Deferred.map
-          (Cloudflare_async.Client.exchange ?timeout
-             ~retry:Cloudflare_runtime.Retry.none runner op)
+        Deferred.map (R.Client.exchange ?timeout ~retry:R.no_retry runner op)
           ~f:(fun (r : Gcloud_runtime.raw) ->
             (* So that a provider renews its token. *)
             if r.status = 401 && credentials then
               raise
-                (Cloudflare_runtime.Error
-                   (Cloudflare_runtime.Retry.failure ~headers:r.headers
-                      ~status:r.status r.body))
+                (Openapi_runtime.Error
+                   (fst
+                      (Openapi_runtime.Retry.failure
+                         ~rules:Gcloud_runtime.retry_rules ~now:(R.now ())
+                         ~headers:r.headers ~status:r.status r.body)))
             else r)
       in
       match client.credentials with
@@ -184,10 +169,9 @@ module Media = struct
     let with_body ?timeout (client : Client.t) op f =
       Deferred.bind
         (authorised client
-           (Cloudflare_async.Client.download ?timeout
-              ~retry:Cloudflare_runtime.Retry.none client.runner)
+           (R.Client.download ?timeout ~retry:R.no_retry client.runner)
            op)
-        ~f:(fun (d : Cloudflare_async.download) ->
+        ~f:(fun (d : R.download) ->
           let read () =
             Deferred.bind (Pipe.read d.body) ~f:(function
               | `Ok s -> return (Some s)

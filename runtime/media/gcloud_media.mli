@@ -189,13 +189,14 @@ module type RUNNER = sig
     client ->
     'a Gcloud_runtime.op ->
     'a io
-  (** The runner's [run]: fails with {!Gcloud_runtime.Error}. *)
+  (** The runner's [run]: fails with [Gcloud_runtime.Error]. *)
 
   val sleep : client -> float -> unit io
   val now : client -> float
 
-  val retry_policy : client -> Cloudflare_runtime.Retry.t
-  (** The client's retry policy (statuses, backoff, attempts). *)
+  val retry_policy : client -> Openapi_runtime.Retry.t
+  (** The client's retry policy (backoff, attempts); which statuses are
+      retried is {!Gcloud_runtime.classify}'s. *)
 
   val exchange :
     ?timeout:float ->
@@ -207,7 +208,7 @@ module type RUNNER = sig
       operation's own base URL (a session URI: no base URL override). With
       [credentials], the client's [Authorization] and quota project (not an
       API key), and a 401 renews the token once. Fails with
-      {!Gcloud_runtime.Error} without a response. *)
+      [Gcloud_runtime.Error] without a response. *)
 
   val with_body :
     ?timeout:float ->
@@ -218,9 +219,9 @@ module type RUNNER = sig
   (** [with_body client op f]: one attempt (no retry), authorised as
       [run]; [f status headers read] with a 2xx response (header names in
       lowercase), [read ()] giving the body's next bytes ([None] at its
-      end, failing with {!Gcloud_runtime.Error} if the transfer breaks
+      end, failing with [Gcloud_runtime.Error] if the transfer breaks
       off). The transfer is released when [f]'s result is determined.
-      Other statuses fail with {!Gcloud_runtime.Error}. *)
+      Other statuses fail with [Gcloud_runtime.Error]. *)
 end
 
 (** The protocols over a runner. *)
@@ -278,9 +279,10 @@ module type S = sig
       8 MiB; a positive multiple of 256 KiB, else [Invalid_argument]),
       and return the method's response. The chunk being sent is held in
       memory: when the server commits less than was sent, the rest is sent
-      again. On a transport error, a timeout or a retryable status (the
-      client's retry policy: 408, 429, 5xx), it waits (backoff, or
-      [Retry-After]), asks the server what it has, and goes on from there;
+      again. On a transport error, a timeout or a retryable status (408,
+      429, 5xx: {!Gcloud_runtime.classify}), it waits (backoff, or the
+      server's delay: [Retry-After], [RetryInfo]; with the client's retry
+      policy), asks the server what it has, and goes on from there;
       the count of attempts restarts when the server makes progress. A
       final response lost on the way is found by that query. [progress]
       is called with the committed offset after each chunk. With
@@ -307,7 +309,7 @@ module type S = sig
 
   val download_to :
     ?range:int64 * int64 option ->
-    ?retry:Cloudflare_runtime.Retry.t ->
+    ?retry:Openapi_runtime.Retry.t ->
     ?timeout:float ->
     ?on_head:(media -> unit io) ->
     client ->

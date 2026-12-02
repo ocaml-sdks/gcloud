@@ -1,9 +1,9 @@
 (** Run Google API operations with Lwt.
 
-    A thin layer over [Cloudflare_lwt] (link one of its backends, e.g.
-    [cloudflare-api-lwt-curl]): the client holds Google credentials, and
-    failures are {!Gcloud_runtime.Error}. Retries follow
-    {!Gcloud_runtime.retry}. *)
+    A thin layer over [Openapi_lwt.Make (Gcloud_runtime.Api)] (link one of
+    its backends, e.g. [openapi-lwt-curl]): the client holds Google
+    credentials, and failures are [Gcloud_runtime.Error]. Retries follow
+    the client's policy and {!Gcloud_runtime.retry_rules}. *)
 
 (** {1 Credentials} *)
 
@@ -17,14 +17,14 @@ module Auth : Gcloud_auth.S with type 'a io = 'a Lwt.t
 
 val http :
   ?timeout:float ->
-  ?log:(Cloudflare_runtime.Log.event -> unit) ->
+  ?log:(Openapi_runtime.Log.event -> unit) ->
   ?user_agent:string ->
   ?now:(unit -> float) ->
   unit ->
   Auth.http
-(** How providers reach token endpoints: [Cloudflare_lwt.run], with
-    [timeout] per attempt (default 60 s) and [now] (default
-    [Unix.gettimeofday]). *)
+(** How providers reach token endpoints: the runner's [run], with
+    [timeout] per attempt (default 60 s) and [now] (default: the backend's
+    clock). *)
 
 (** {1 Clients} *)
 
@@ -34,8 +34,8 @@ module Client : sig
   val make :
     ?base_url:string ->
     ?timeout:float ->
-    ?retry:Cloudflare_runtime.Retry.t ->
-    ?log:(Cloudflare_runtime.Log.event -> unit) ->
+    ?retry:Openapi_runtime.Retry.t ->
+    ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
     ?quota_project:string ->
     Gcloud_runtime.auth ->
@@ -43,15 +43,16 @@ module Client : sig
   (** [base_url] replaces the root URL of every operation (e.g. an emulator's,
       [http://localhost:8085/]). [timeout]: per attempt, in seconds (default
       60). [user_agent] is prepended to {!Gcloud_runtime.user_agent}.
-      [quota_project] is sent as [x-goog-user-project]. Logs ([log], or
-      [CLOUDFLARE_LOG=debug|info] by default) report URLs, API key
-      included. *)
+      [quota_project] is sent as [x-goog-user-project]. [retry]: the policy
+      (default {!Openapi_runtime.Retry.default}: 2 retries); what is retried
+      is {!Gcloud_runtime.retry_rules}'s. Logs ([log], or
+      [GCLOUD_LOG=debug|info] by default) report URLs, API key included. *)
 
   val of_credentials :
     ?base_url:string ->
     ?timeout:float ->
-    ?retry:Cloudflare_runtime.Retry.t ->
-    ?log:(Cloudflare_runtime.Log.event -> unit) ->
+    ?retry:Openapi_runtime.Retry.t ->
+    ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
     Auth.credentials ->
     t
@@ -62,8 +63,8 @@ module Client : sig
   val default :
     ?base_url:string ->
     ?timeout:float ->
-    ?retry:Cloudflare_runtime.Retry.t ->
-    ?log:(Cloudflare_runtime.Log.event -> unit) ->
+    ?retry:Openapi_runtime.Retry.t ->
+    ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
     ?scopes:string list ->
     ?quota_project:string ->
@@ -85,10 +86,11 @@ val run :
   'a Gcloud_runtime.op ->
   'a Lwt.t
 (** Send the request and decode the response; fails with
-    {!Gcloud_runtime.Error}. [timeout]: per attempt (default: the
-    client's). Requests are retried with the client's policy if they are
-    idempotent ([idempotent], default {!Gcloud_runtime.idempotent}), else
-    not at all ({!Gcloud_runtime.retry_for}). *)
+    [Gcloud_runtime.Error]. [timeout]: per attempt (default: the
+    client's). Requests are retried with the client's policy: rate limits
+    whatever the method, other failures only if the request is idempotent
+    ([idempotent]; default: the operation's, else by method, see
+    {!Gcloud_runtime.retry_rules}). *)
 
 (** {1 Pages} *)
 
@@ -159,7 +161,7 @@ end
     Uploads and downloads of media methods ({!Gcloud_media}): e.g.
     [Media.upload client (Objects.insert_media ~bucket ~name ()) (String
     data)], [Media.download client (Objects.get_media ~bucket ~object_ ())].
-    Failures are {!Gcloud_runtime.Error}. *)
+    Failures are [Gcloud_runtime.Error]. *)
 
 module Media : sig
   (** @inline *)
@@ -171,7 +173,7 @@ module Media : sig
 
   val download :
     ?range:int64 * int64 option ->
-    ?retry:Cloudflare_runtime.Retry.t ->
+    ?retry:Openapi_runtime.Retry.t ->
     ?timeout:float ->
     Client.t ->
     Gcloud_media.download ->
@@ -184,7 +186,7 @@ module Media : sig
 
   val download_string :
     ?range:int64 * int64 option ->
-    ?retry:Cloudflare_runtime.Retry.t ->
+    ?retry:Openapi_runtime.Retry.t ->
     ?timeout:float ->
     Client.t ->
     Gcloud_media.download ->

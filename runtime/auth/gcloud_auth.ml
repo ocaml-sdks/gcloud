@@ -564,7 +564,7 @@ let parse_rfc3339 s =
 (* Providers *)
 
 module type IO = sig
-  include Cloudflare_runtime.IO
+  include Openapi_runtime.IO
 
   val protect : 'a t -> 'a t
 
@@ -581,7 +581,7 @@ module type S = sig
     send :
       ?timeout:float ->
       ?attempts:int ->
-      Cloudflare_runtime.http_request ->
+      Openapi_runtime.http_request ->
       (Gcloud_runtime.raw, string) result io;
     now : unit -> float;
   }
@@ -590,9 +590,9 @@ module type S = sig
     now:(unit -> float) ->
     run:
       (timeout:float option ->
-      retry:Cloudflare_runtime.Retry.t ->
+      retry:Openapi_runtime.Retry.t ->
       Gcloud_runtime.raw Gcloud_runtime.op ->
-      (Gcloud_runtime.raw, Cloudflare_runtime.error) result io) ->
+      (Gcloud_runtime.raw, Openapi_runtime.error) result io) ->
     http
 
   type provider = unit -> (token, error) result io
@@ -621,7 +621,7 @@ module type S = sig
 
   val authorize :
     credentials ->
-    ((string * string) list -> ('a, Cloudflare_runtime.error) result io) ->
+    ((string * string) list -> ('a, Openapi_runtime.error) result io) ->
     ('a, Gcloud_runtime.error) result io
 
   val authorized_user :
@@ -803,9 +803,10 @@ let refused ~url (r : Gcloud_runtime.raw) =
   in
   Refused { url; status = r.status; error; message }
 
-let status_of_error : Cloudflare_runtime.error -> int option = function
+let rec status_of_error : Openapi_runtime.error -> int option = function
   | Api { status; _ } | Status { status; _ } | Unexpected { status; _ } ->
       Some status
+  | Rate_limited { error; _ } -> status_of_error error
   | Transport _ | Runtime _ -> None
 
 module Make (Io : IO) = struct
@@ -818,13 +819,13 @@ module Make (Io : IO) = struct
     send :
       ?timeout:float ->
       ?attempts:int ->
-      Cloudflare_runtime.http_request ->
+      Openapi_runtime.http_request ->
       (Gcloud_runtime.raw, string) result Io.t;
     now : unit -> float;
   }
 
   let make_http ~now ~run =
-    let send ?timeout ?(attempts = 3) (r : Cloudflare_runtime.http_request) =
+    let send ?timeout ?(attempts = 3) (r : Openapi_runtime.http_request) =
       let meth =
         match r.meth with
         | "POST" -> `POST
@@ -845,26 +846,26 @@ module Make (Io : IO) = struct
             Openapi_runtime.Raw_body { content_type; data })
           r.body
       in
+      (* Token requests are safe to repeat: retried after a 5xx or a
+         transport error whatever their method. *)
       let op =
         Openapi_runtime.make ~meth ~base_url:r.url ~path:""
           ~headers:(List.filter (fun h -> not (is_ct h)) r.headers)
-          ?body ~response:Openapi_runtime.Raw ()
+          ?body ~idempotent:true ~response:Openapi_runtime.Raw ()
       in
       let retry =
-        Cloudflare_runtime.Retry.make
-          ~max_retries:(max 0 (attempts - 1))
-          ~retryable:Gcloud_runtime.retry.retryable ()
+        Openapi_runtime.Retry.make ~max_retries:(max 0 (attempts - 1)) ()
       in
       let* r = run ~timeout ~retry op in
-      return
-        (match r with
-        | Ok raw -> Ok raw
-        | Error (Cloudflare_runtime.Status { status; body; _ })
-        | Error (Unexpected { status; body; _ }) ->
+      let rec response : Openapi_runtime.error -> _ = function
+        | Status { status; body; _ } | Unexpected { status; body; _ } ->
             Ok { Gcloud_runtime.status; headers = []; body }
-        | Error (Api { status; _ }) ->
+        | Api { status; _ } ->
             Ok { Gcloud_runtime.status; headers = []; body = "" }
-        | Error (Transport m | Runtime m) -> Error m)
+        | Rate_limited { error; _ } -> response error
+        | Transport m | Runtime m -> Error m
+      in
+      return (match r with Ok raw -> Ok raw | Error e -> response e)
     in
     { send; now }
 

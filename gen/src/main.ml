@@ -7,8 +7,8 @@
    the result types of long-running operations and the presence of members
    (gen/annotations, API.VERSION.json). Prints what was not generated. *)
 
-module N = Cloudflare_gen.Normalise
-module E = Cloudflare_gen.Emit
+module N = Openapi_gen.Normalise
+module E = Openapi_gen.Emit
 
 let write dir f s =
   Out_channel.with_open_bin (Filename.concat dir f) (fun oc ->
@@ -115,7 +115,7 @@ let entry_deps (e : N.entry) =
   | N.Parts p -> fields [] (List.map fst p.parts)
   | N.Enum _ | N.Opaque _ -> []
 
-let schema_units ~(profile : Cloudflare_gen.Profile.t) ~lib ~classes outdir
+let schema_units ~(profile : Openapi_gen.Profile.t) ~lib ~classes outdir
     (entries : N.entry list) =
   E.rt := profile.runtime;
   (E.canonical := fun m -> Some (String.capitalize_ascii lib ^ "." ^ m));
@@ -378,7 +378,7 @@ type media = {
 }
 
 let media ~entries (g : Discovery.group) (ops : N.op list) =
-  let code = Cloudflare_gen.Markdown_odoc.code_span in
+  let code = Openapi_gen.Markdown_odoc.code_span in
   let mli = Buffer.create 4096 and ml = Buffer.create 4096 in
   let taken = ref (List.map (fun (op : N.op) -> op.fn) ops) in
   let variants = ref [] and not_generated = ref [] in
@@ -696,7 +696,7 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
       ~operation_names:Profile_google.operation_names json
   in
   let profile = Profile_google.for_api ~lib:(String.capitalize_ascii lib) d in
-  let code = Cloudflare_gen.Markdown_odoc.code_span in
+  let code = Openapi_gen.Markdown_odoc.code_span in
   (* The schemas, once. *)
   let names = List.map fst d.schemas in
   let entries, _, _ =

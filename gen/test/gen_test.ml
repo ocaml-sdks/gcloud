@@ -9,9 +9,17 @@ module Ex = Gcloud_example_v1
 module Items = Ex.Projects.Items
 module Locations = Ex.Projects.Locations
 
+(* As a runner sends it: to the base URL given, else the operation's. *)
+let to_http ?base_url ~auth (op : _ Gcloud_runtime.op) =
+  Openapi_runtime.to_http ~auth
+    ~base_url:
+      (Option.get
+         (Openapi_runtime.request_base_url ?override:base_url ~default:None op))
+    op
+
 let request ?base_url ?(auth = Gcloud_runtime.Anonymous) op =
   let r =
-    Cloudflare_runtime.to_http ?base_url
+    to_http ?base_url
       ~auth:(Gcloud_runtime.runner_auth auth)
       (Gcloud_runtime.authorize auth op)
   in
@@ -298,9 +306,7 @@ module Sync = struct
 
   let send op =
     let r =
-      Cloudflare_runtime.to_http
-        ~auth:(Gcloud_runtime.runner_auth Gcloud_runtime.Anonymous)
-        op
+      to_http ~auth:(Gcloud_runtime.runner_auth Gcloud_runtime.Anonymous) op
     in
     Printf.printf "%s %s\n" r.meth r.url;
     List.iter
@@ -323,13 +329,13 @@ module Sync = struct
 
   let run ?timeout:_ ?idempotent:_ () op =
     let status, headers, body = send op in
-    match Cloudflare_runtime.of_http ~headers op ~status body with
+    match Openapi_runtime.of_http ~headers op ~status body with
     | Ok v -> v
     | Error e -> raise (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e))
 
   let sleep () _ = ()
   let now () = 0.
-  let retry_policy () = Gcloud_runtime.retry
+  let retry_policy () = Openapi_runtime.Retry.default
 
   let exchange ?timeout:_ ~credentials:_ () op =
     let status, headers, body = send op in

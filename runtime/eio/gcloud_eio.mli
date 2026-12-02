@@ -1,10 +1,11 @@
 (** Run Google API operations with Eio (natively).
 
-    A thin layer over [Cloudflare_eio] (cohttp-eio, TLS from tls-eio): the
-    client holds Google credentials and a connection context, and failures
-    raise {!Gcloud_runtime.Error}. Retries follow {!Gcloud_runtime.retry}. *)
+    A thin layer over [Openapi_eio.Make (Gcloud_runtime.Api)] (cohttp-eio,
+    TLS from tls-eio): the client holds Google credentials and a connection
+    context, and failures raise [Gcloud_runtime.Error]. Retries as
+    [Gcloud_lwt]'s. *)
 
-type conn = Cloudflare_eio.t
+type conn = Openapi_eio.t
 (** The network, clock and TLS configuration. *)
 
 val conn :
@@ -13,7 +14,7 @@ val conn :
   clock:_ Eio.Time.clock ->
   unit ->
   conn
-(** [Cloudflare_eio.make]: [authenticator] defaults to the system's CA
+(** [Openapi_eio.make]: [authenticator] defaults to the system's CA
     certificates. *)
 
 (** {1 Credentials} *)
@@ -26,14 +27,14 @@ module Auth : Gcloud_auth.S with type 'a io = 'a
 
 val http :
   ?timeout:float ->
-  ?log:(Cloudflare_runtime.Log.event -> unit) ->
+  ?log:(Openapi_runtime.Log.event -> unit) ->
   ?user_agent:string ->
   ?now:(unit -> float) ->
   conn ->
   Auth.http
-(** How providers reach token endpoints: [Cloudflare_eio.run], with
-    [timeout] per attempt (default 60 s) and [now] (default
-    [Unix.gettimeofday]). *)
+(** How providers reach token endpoints: the runner's [run], with
+    [timeout] per attempt (default 60 s) and [now] (default: the
+    context's clock). *)
 
 (** {1 Clients} *)
 
@@ -43,8 +44,8 @@ module Client : sig
   val make :
     ?base_url:string ->
     ?timeout:float ->
-    ?retry:Cloudflare_runtime.Retry.t ->
-    ?log:(Cloudflare_runtime.Log.event -> unit) ->
+    ?retry:Openapi_runtime.Retry.t ->
+    ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
     ?quota_project:string ->
     Gcloud_runtime.auth ->
@@ -55,8 +56,8 @@ module Client : sig
   val of_credentials :
     ?base_url:string ->
     ?timeout:float ->
-    ?retry:Cloudflare_runtime.Retry.t ->
-    ?log:(Cloudflare_runtime.Log.event -> unit) ->
+    ?retry:Openapi_runtime.Retry.t ->
+    ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
     Auth.credentials ->
     conn ->
@@ -66,8 +67,8 @@ module Client : sig
   val default :
     ?base_url:string ->
     ?timeout:float ->
-    ?retry:Cloudflare_runtime.Retry.t ->
-    ?log:(Cloudflare_runtime.Log.event -> unit) ->
+    ?retry:Openapi_runtime.Retry.t ->
+    ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
     ?scopes:string list ->
     ?quota_project:string ->
@@ -83,7 +84,7 @@ end
 val run :
   ?timeout:float -> ?idempotent:bool -> Client.t -> 'a Gcloud_runtime.op -> 'a
 (** Send the request and decode the response; raises
-    {!Gcloud_runtime.Error}. Retries as [Gcloud_lwt.run]. *)
+    [Gcloud_runtime.Error]. Retries as [Gcloud_lwt.run]. *)
 
 (** {1 Pages} *)
 
@@ -136,7 +137,7 @@ end
 
     Uploads and downloads of media methods ({!Gcloud_media}): e.g.
     [Media.upload client (Objects.insert_media ~bucket ~name ()) (String
-    data)]. Failures raise {!Gcloud_runtime.Error}. *)
+    data)]. Failures raise [Gcloud_runtime.Error]. *)
 
 module Media : sig
   (** @inline *)
@@ -148,7 +149,7 @@ module Media : sig
 
   val download :
     ?range:int64 * int64 option ->
-    ?retry:Cloudflare_runtime.Retry.t ->
+    ?retry:Openapi_runtime.Retry.t ->
     ?timeout:float ->
     Client.t ->
     Gcloud_media.download ->
@@ -162,7 +163,7 @@ module Media : sig
 
   val download_into :
     ?range:int64 * int64 option ->
-    ?retry:Cloudflare_runtime.Retry.t ->
+    ?retry:Openapi_runtime.Retry.t ->
     ?timeout:float ->
     Client.t ->
     Gcloud_media.download ->
@@ -172,7 +173,7 @@ module Media : sig
 
   val download_string :
     ?range:int64 * int64 option ->
-    ?retry:Cloudflare_runtime.Retry.t ->
+    ?retry:Openapi_runtime.Retry.t ->
     ?timeout:float ->
     Client.t ->
     Gcloud_media.download ->

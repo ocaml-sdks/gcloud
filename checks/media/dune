@@ -8,11 +8,7 @@
 (library
  (name media_scenarios_live)
  (modules media_scenarios_live)
- (libraries
-  gcloud.media
-  gcloud.runtime
-  cloudflare-api.runtime
-  gcloud-api.storage.v1))
+ (libraries gcloud.media gcloud.runtime gcloud-api.storage.v1))
 
 (executable
  (name live_lwt)
@@ -21,7 +17,7 @@
   media_scenarios_live
   gcloud.runtime
   gcloud-lwt
-  cloudflare-api-lwt-curl
+  openapi-lwt-curl
   lwt
   lwt.unix))
 

@@ -1,9 +1,11 @@
-type conn = Cloudflare_eio.t
+module R = Openapi_eio.Make (Gcloud_runtime.Api)
 
-let conn = Cloudflare_eio.make
+type conn = Openapi_eio.t
+
+let conn = R.make
 
 module Io = struct
-  include Cloudflare_eio.Io
+  include R.Io
 
   let protect x = x
 
@@ -17,16 +19,15 @@ end
 
 module Auth = Gcloud_auth.Make (Io)
 
-let result f = try Ok (f ()) with Cloudflare_runtime.Error e -> Error e
+let result f = try Ok (f ()) with Openapi_runtime.Error e -> Error e
 
-let http ?timeout ?log ?user_agent ?(now = Unix.gettimeofday) conn =
+let http ?timeout ?log ?user_agent ?now conn =
+  let now = match now with Some f -> f | None -> fun () -> R.now conn in
   Auth.make_http ~now ~run:(fun ~timeout:t ~retry op ->
       let timeout = match t with Some _ -> t | None -> timeout in
       result (fun () ->
-          Cloudflare_eio.run ?timeout ~retry ?log
-            ~auth:
-              (Gcloud_runtime.runner_auth ?user_agent Gcloud_runtime.Anonymous)
-            conn op))
+          R.run ?timeout ~retry ?log ?user_agent
+            ~auth:(Openapi_runtime.Headers []) conn op))
 
 module Client = struct
   type credentials =
@@ -34,36 +35,30 @@ module Client = struct
     | Provider of Auth.credentials
 
   type t = {
-    runner : Cloudflare_eio.Client.t;
+    runner : R.Client.t;
     credentials : credentials;
     quota_project : string option;
-    retry : Cloudflare_runtime.Retry.t;
     conn : conn;
   }
 
-  let make ?base_url ?timeout ?(retry = Gcloud_runtime.retry) ?log ?user_agent
-      ?quota_project auth conn =
+  let make ?base_url ?timeout ?retry ?log ?user_agent ?quota_project auth conn =
     {
       runner =
-        Cloudflare_eio.Client.make ?base_url ?timeout ~retry ?log
-          (Gcloud_runtime.runner_auth ?user_agent auth)
+        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
+          (Gcloud_runtime.runner_auth auth)
           conn;
       credentials = Static auth;
       quota_project;
-      retry;
       conn;
     }
 
-  let of_credentials ?base_url ?timeout ?(retry = Gcloud_runtime.retry) ?log
-      ?user_agent c conn =
+  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent c conn =
     {
       runner =
-        Cloudflare_eio.Client.make ?base_url ?timeout ~retry ?log
-          (Gcloud_runtime.runner_auth ?user_agent Gcloud_runtime.Anonymous)
-          conn;
+        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
+          (Openapi_runtime.Headers []) conn;
       credentials = Provider c;
       quota_project = None;
-      retry;
       conn;
     }
 
@@ -82,8 +77,7 @@ module Client = struct
 end
 
 let run ?timeout ?idempotent (client : Client.t) op =
-  let retry = Gcloud_runtime.retry_for ?idempotent client.retry op in
-  let send op = Cloudflare_eio.Client.run ?timeout ~retry client.runner op in
+  let send op = R.Client.run ?timeout ?idempotent client.runner op in
   match client.credentials with
   | Static auth -> (
       let op = Gcloud_runtime.authorize auth op in
@@ -94,7 +88,7 @@ let run ?timeout ?idempotent (client : Client.t) op =
         | None -> op
       in
       try send op
-      with Cloudflare_runtime.Error e ->
+      with Openapi_runtime.Error e ->
         raise (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e)))
   | Provider c -> (
       match
@@ -113,8 +107,8 @@ module H = Gcloud_runtime.Helpers (struct
   let fail = raise
   let catch = Io.catch
   let run = run
-  let sleep (c : client) d = Cloudflare_eio.sleep c.conn d
-  let now (c : client) = Cloudflare_eio.now c.conn
+  let sleep (c : client) d = R.sleep c.conn d
+  let now (c : client) = R.now c.conn
 end)
 
 let fold_pages = H.fold_pages
@@ -145,7 +139,7 @@ end
 
 let runner_errors f =
   try f ()
-  with Cloudflare_runtime.Error e ->
+  with Openapi_runtime.Error e ->
     raise (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e))
 
 (* [send op] with the client's credentials, as [run] sends requests. *)
@@ -224,39 +218,36 @@ module Media = struct
     let fail = raise
     let catch = Io.catch
     let run = run
-    let sleep (c : client) d = Cloudflare_eio.sleep c.conn d
-    let now (c : client) = Cloudflare_eio.now c.conn
-    let retry_policy (c : Client.t) = c.retry
+    let sleep (c : client) d = R.sleep c.conn d
+    let now (c : client) = R.now c.conn
+    let retry_policy (c : Client.t) = (R.Client.config c.runner).retry
 
     (* To the session URI as given (no base URL override), without API key;
-       without credentials at all unless asked. *)
+       without credentials at all unless asked. One attempt: the protocol
+       retries (after asking the server what it has). *)
     let exchange ?timeout ~credentials (client : Client.t) op =
-      let config = Cloudflare_eio.Client.config client.runner in
+      let config = R.Client.config client.runner in
       let auth =
         match config.auth with
-        | Cloudflare_runtime.Headers h when not credentials ->
-            Cloudflare_runtime.Headers
-              (List.filter
-                 (fun (k, _) -> String.lowercase_ascii k <> "authorization")
-                 h)
+        | Openapi_runtime.Token _ when not credentials ->
+            Openapi_runtime.Headers []
         | a -> a
       in
       let runner =
-        Cloudflare_eio.Client.of_config
-          { config with base_url = None; auth }
-          client.conn
+        R.Client.of_config { config with base_url = None; auth } client.conn
       in
       let send op =
         let (r : Gcloud_runtime.raw) =
-          Cloudflare_eio.Client.exchange ?timeout
-            ~retry:Cloudflare_runtime.Retry.none runner op
+          R.Client.exchange ?timeout ~retry:R.no_retry runner op
         in
         (* So that a provider renews its token. *)
         if r.status = 401 && credentials then
           raise
-            (Cloudflare_runtime.Error
-               (Cloudflare_runtime.Retry.failure ~headers:r.headers
-                  ~status:r.status r.body))
+            (Openapi_runtime.Error
+               (fst
+                  (Openapi_runtime.Retry.failure
+                     ~rules:Gcloud_runtime.retry_rules ~now:(R.now client.conn)
+                     ~headers:r.headers ~status:r.status r.body)))
         else r
       in
       match client.credentials with
@@ -274,9 +265,8 @@ module Media = struct
     let with_body ?timeout (client : Client.t) op f =
       authorised client
         (fun op ->
-          Cloudflare_eio.Client.download ?timeout
-            ~retry:Cloudflare_runtime.Retry.none client.runner op
-            (fun (d : Cloudflare_eio.download) ->
+          R.Client.download ?timeout ~retry:R.no_retry client.runner op
+            (fun (d : R.download) ->
               let read = read_flow d.body in
               f d.status
                 (List.map

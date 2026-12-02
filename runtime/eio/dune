@@ -1,15 +1,7 @@
-; Eio: Cloudflare_eio's runner (cohttp-eio, tls-eio), and Gcloud_auth over
+; Eio: Openapi_eio's runner (cohttp-eio, tls-eio), and Gcloud_auth over
 ; Eio.
 
 (library
  (name gcloud_eio)
  (public_name gcloud-eio)
- (libraries
-  gcloud.runtime
-  gcloud.auth
-  gcloud.media
-  cloudflare-api.runtime
-  cloudflare-api-eio
-  eio
-  unix
-  x509))
+ (libraries gcloud.runtime gcloud.auth gcloud.media openapi-eio eio x509))

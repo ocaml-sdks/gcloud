@@ -243,7 +243,7 @@ val parse_rfc3339 : string -> float option
 
 (** What a runner provides. *)
 module type IO = sig
-  include Cloudflare_runtime.IO
+  include Openapi_runtime.IO
 
   val protect : 'a t -> 'a t
   (** A waiter on a shared computation whose cancellation does not cancel
@@ -268,10 +268,11 @@ module type S = sig
     send :
       ?timeout:float ->
       ?attempts:int ->
-      Cloudflare_runtime.http_request ->
+      Openapi_runtime.http_request ->
       (Gcloud_runtime.raw, string) result io;
         (** Perform a request (default: the runner's timeout, 3 attempts on
-            408, 429 and 5xx), returning any response, or [Error] when there
+            408, 429 and 5xx, as an idempotent request whatever its
+            method), returning any response, or [Error] when there
             is none. Header names are in lowercase in 2xx responses; error
             responses have none. *)
     now : unit -> float;  (** Seconds since the epoch. *)
@@ -283,9 +284,9 @@ module type S = sig
     now:(unit -> float) ->
     run:
       (timeout:float option ->
-      retry:Cloudflare_runtime.Retry.t ->
+      retry:Openapi_runtime.Retry.t ->
       Gcloud_runtime.raw Gcloud_runtime.op ->
-      (Gcloud_runtime.raw, Cloudflare_runtime.error) result io) ->
+      (Gcloud_runtime.raw, Openapi_runtime.error) result io) ->
     http
   (** An {!type-http} from a runner's [run] of a raw operation. *)
 
@@ -339,7 +340,7 @@ module type S = sig
 
   val authorize :
     credentials ->
-    ((string * string) list -> ('a, Cloudflare_runtime.error) result io) ->
+    ((string * string) list -> ('a, Openapi_runtime.error) result io) ->
     ('a, Gcloud_runtime.error) result io
   (** [authorize c send]: [send] with the credentials' {!headers}. If it is
       refused with 401, the token is {!invalidate}d and [send] is tried once

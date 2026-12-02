@@ -1,6 +1,6 @@
-(* Google's APIs on top of Openapi_runtime: credentials and errors. The
-   runners are Cloudflare_runtime's, used with Headers credentials; their
-   errors keep the body, which is decoded here. *)
+(* Google's APIs on top of Openapi_runtime: credentials, errors, and the
+   API the runners are instantiated with ([Api]). The runners' errors keep
+   the body, which is decoded here. *)
 
 include Openapi_runtime
 
@@ -19,18 +19,9 @@ let authorize auth (op : _ op) =
   | Api_key k -> { op with query = op.query @ [ ("key", k) ] }
   | Anonymous | Bearer _ -> op
 
-(* The runner sends a User-Agent of its own unless the credentials' headers
-   have one. *)
-let runner_auth ?user_agent:app auth =
-  let ua =
-    match app with Some a -> a ^ " " ^ user_agent | None -> user_agent
-  in
-  Cloudflare_runtime.Headers
-    (("User-Agent", ua)
-    ::
-    (match auth with
-    | Bearer t -> [ ("Authorization", "Bearer " ^ t) ]
-    | Anonymous | Api_key _ -> []))
+let runner_auth = function
+  | Bearer t -> Openapi_runtime.Token t
+  | Anonymous | Api_key _ -> Openapi_runtime.Headers []
 
 let with_headers headers (op : _ op) =
   let names = List.map (fun (k, _) -> String.lowercase_ascii k) headers in
@@ -372,23 +363,25 @@ end
 type error =
   | Api of api_error
   | Auth of auth_error
-  | Other of Cloudflare_runtime.error
+  | Other of Openapi_runtime.error
   | Operation_failed of { name : string; error : api_error }
   | Operation_timeout of { name : string; waited : float }
 
 exception Error of error
 
-let of_runner_error (e : Cloudflare_runtime.error) =
-  let decode ~status body =
-    match decode_json api_error_jsont body with
-    | Ok a -> Api (if a.code = 0 then { a with code = status } else a)
-    | Error _ -> Other e
+(* A rate limit (429) is Google's error too: the runner's Rate_limited
+   only wraps it. *)
+let of_runner_error (e : Openapi_runtime.error) =
+  let rec api : Openapi_runtime.error -> api_error option = function
+    | (Status { status; body; _ } | Unexpected { status; body; _ })
+      when status >= 400 -> (
+        match decode_json api_error_jsont body with
+        | Ok a -> Some (if a.code = 0 then { a with code = status } else a)
+        | Error _ -> None)
+    | Rate_limited { error; _ } -> api error
+    | _ -> None
   in
-  match e with
-  | (Status { status; body; _ } | Unexpected { status; body; _ })
-    when status >= 400 ->
-      decode ~status body
-  | _ -> Other e
+  match api e with Some a -> Api a | None -> Other e
 
 let pp_api_error ppf e =
   Format.fprintf ppf "HTTP %d%s: %s" e.code
@@ -399,7 +392,7 @@ let pp_api_error ppf e =
 let pp_error ppf = function
   | Api e -> pp_api_error ppf e
   | Auth e -> pp_auth_error ppf e
-  | Other e -> Cloudflare_runtime.pp_error ppf e
+  | Other e -> Openapi_runtime.pp_error ppf e
   | Operation_failed { name; error } ->
       Format.fprintf ppf "operation %s failed: %a" name pp_api_error error
   | Operation_timeout { name; waited } ->
@@ -445,24 +438,41 @@ let of_status j =
     errors = [];
   }
 
-(* Retries *)
+(* Retries: Openapi_runtime's classification (409 is a conflict, not
+   retried), with the delay of a RetryInfo detail when there is no
+   Retry-After. *)
 
-let retry_info_delay ~status:_ body =
+let retry_info_delay body =
   match decode_json api_error_jsont body with
   | Ok e -> Details.retry_delay e
   | Error _ -> None
 
-let retry =
-  Cloudflare_runtime.Retry.make
-    ~retryable:(fun s -> s = 408 || s = 429 || (s >= 500 && s <= 599))
-    ~body_delay:retry_info_delay ()
+let classify ~now ~status ~headers body : Retry.verdict =
+  match Retry.classify ~now ~status ~headers body with
+  | Retry ({ delay = None; _ } as r) ->
+      Retry { r with delay = retry_info_delay body }
+  | Rate_limit ({ delay = None; _ } as r) ->
+      Rate_limit { r with delay = retry_info_delay body }
+  | v -> v
 
-let idempotent (op : _ op) =
-  match op.meth with `GET | `PUT | `DELETE -> true | `POST | `PATCH -> false
+let retry_rules = { Retry.default_rules with classify }
 
-let retry_for ?idempotent:i (policy : Cloudflare_runtime.Retry.t) op =
-  if Option.value i ~default:(idempotent op) then policy
-  else { policy with max_retries = 0 }
+module Api = struct
+  let google_user_agent = user_agent
+  let google_retry_rules = retry_rules
+
+  (* GCLOUD_LOG; no credentials from the environment (Gcloud_auth's
+     application default credentials are the clients'). *)
+  include Env_api (struct
+    let name = "GCLOUD"
+    let base_url = None
+    let credentials = []
+    let headers = []
+  end)
+
+  let user_agent = google_user_agent
+  let retry_rules = google_retry_rules
+end
 
 (* Pages *)
 

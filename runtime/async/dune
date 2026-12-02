@@ -1,4 +1,4 @@
-; Async: Cloudflare_async's runner (libcurl), and Gcloud_auth over Async.
+; Async: Openapi_async's runner (libcurl), and Gcloud_auth over Async.
 ; Optional: built only where Async is installed.
 
 (library
@@ -9,8 +9,6 @@
   gcloud.runtime
   gcloud.auth
   gcloud.media
-  cloudflare-api.runtime
-  cloudflare-api-async
+  openapi-async
   async_kernel
-  core
-  unix))
+  core))

@@ -32,7 +32,7 @@
   gcloud.runtime
   gcloud-lwt
   gcloud-api.run.v2
-  cloudflare-api-lwt-curl
+  openapi-lwt-curl
   lwt
   lwt.unix))
 

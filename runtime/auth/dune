@@ -5,9 +5,4 @@
 (library
  (name gcloud_auth)
  (public_name gcloud.auth)
- (libraries
-  gcloud.runtime
-  cloudflare-api.openapi-runtime
-  cloudflare-api.runtime
-  jsont
-  jsont.bytesrw))
+ (libraries gcloud.runtime openapi-runtime jsont jsont.bytesrw))

@@ -129,6 +129,8 @@ let () =
          [compute]\n\
          zone = z\n" );
       ("/c/configurations/config_default", "[compute]\nproject = not-core\n");
+      (* Not a section header: still [core] (review-auth 12). *)
+      ("/c/configurations/config_odd", "[core]\n[not a header\nproject = odd\n");
     ]
   in
   let read_file f =
@@ -145,7 +147,8 @@ let () =
   project
     [ ("CLOUDSDK_CONFIG", "/c"); ("CLOUDSDK_ACTIVE_CONFIG_NAME", "default") ];
   project [ ("CLOUDSDK_CONFIG", "/c"); ("CLOUDSDK_CORE_PROJECT", "from-env") ];
-  project [ ("CLOUDSDK_CONFIG", "/nothing") ]
+  project [ ("CLOUDSDK_CONFIG", "/nothing") ];
+  project [ ("CLOUDSDK_CONFIG", "/c"); ("CLOUDSDK_ACTIVE_CONFIG_NAME", "odd") ]
 
 let () =
   print_endline "== dates";

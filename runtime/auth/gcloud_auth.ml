@@ -57,6 +57,20 @@ let num j name =
   | Some (Jsont.String (s, _)) -> float_of_string_opt (String.trim s)
   | _ -> None
 
+(* A number of seconds ([expires_in]): a finite number, not negative, or
+   a string of digits (the Python library's [int ()]); absent or [null]:
+   [None]. *)
+let seconds j name =
+  let digit c = c >= '0' && c <= '9' in
+  match mem name j with
+  | None | Some (Jsont.Null _) -> Ok None
+  | Some (Jsont.Number (f, _)) when Float.is_finite f && f >= 0. -> Ok (Some f)
+  | Some (Jsont.String (s, _))
+    when let s = String.trim s in
+         s <> "" && String.length s <= 15 && String.for_all digit s ->
+      Ok (Some (float_of_string (String.trim s)))
+  | Some _ -> Error ("a malformed " ^ name ^ " in the response")
+
 let strings j name =
   match mem name j with
   | Some (Jsont.Array (l, _)) ->
@@ -513,7 +527,9 @@ module Jwt = struct
             Result.to_option (parse_json s))
     | _ -> None
 
-  let expiry jwt = Option.bind (claims jwt) (fun c -> num c "exp")
+  let expiry jwt =
+    Option.bind (claims jwt) (fun c ->
+        Option.join (Result.to_option (seconds c "exp")))
 end
 
 (* Dates *)
@@ -894,6 +910,11 @@ module Make (Io : IO) = struct
     let current = ref None and pending = ref None in
     (* No refresh before this time, while the current token is valid. *)
     let quiet_until = ref neg_infinity in
+    (* The refreshes completed, and the last one's result: who waited for
+       the lock during a refresh takes its result (direct-style I/O
+       serialises callers) rather than refresh again. A cancelled refresh
+       does not complete. *)
+    let generation = ref 0 and last = ref None in
     let lock = Io.mutex () in
     let within m (t : token) =
       match t.expiry with None -> false | Some e -> now () >= e -. m
@@ -905,7 +926,6 @@ module Make (Io : IO) = struct
       | _ -> None
     in
     let refresh () =
-      let stale = !current in
       let finished = ref false in
       let p =
         let* r =
@@ -916,19 +936,29 @@ module Make (Io : IO) = struct
         in
         finished := true;
         pending := None;
-        match (r, stale) with
-        | Ok t, _ ->
-            current := Some t;
-            (* A token already within the margin (a metadata server may hand
-               back the one it has) would otherwise be refreshed on every
-               call. *)
-            quiet_until :=
-              if within margin t then now () +. cooldown else neg_infinity;
-            return (Ok t)
-        | Error _, Some s when not (within 0. s) ->
-            quiet_until := now () +. cooldown;
-            return (Ok s)
-        | (Error _ as e), _ -> return e
+        (* The current token, unless invalidated meanwhile. *)
+        let r =
+          match (r, !current) with
+          | Ok t, _ when within 0. t ->
+              Error
+                (Invalid_credentials
+                   (describe ^ ": the token received has already expired"))
+          | Ok t, _ ->
+              current := Some t;
+              (* A token already within the margin (a metadata server may
+                 hand back the one it has) would otherwise be refreshed on
+                 every call. *)
+              quiet_until :=
+                if within margin t then now () +. cooldown else neg_infinity;
+              Ok t
+          | Error _, Some s when not (within 0. s) ->
+              quiet_until := now () +. cooldown;
+              Ok s
+          | (Error _ as e), _ -> e
+        in
+        incr generation;
+        last := Some r;
+        return r
       in
       (* With promise-based I/O the refresh is still running: concurrent
          callers share it. With direct-style I/O it is over. *)
@@ -942,11 +972,13 @@ module Make (Io : IO) = struct
           match !pending with
           | Some p -> Io.protect p
           | None ->
+              let g = !generation in
               Io.with_lock lock (fun () ->
-                  match (usable (), !pending) with
-                  | Some t, _ -> return (Ok t)
-                  | None, Some p -> Io.protect p
-                  | None, None -> refresh ()))
+                  match (usable (), !pending, !last) with
+                  | Some t, _, _ -> return (Ok t)
+                  | None, Some p, _ -> Io.protect p
+                  | None, None, Some r when !generation <> g -> return r
+                  | None, None, _ -> refresh ()))
     in
     let drop (t : token) =
       match !current with
@@ -1063,10 +1095,12 @@ module Make (Io : IO) = struct
 
   (* An OAuth token response. [expires_in] may be required (STS). *)
   let oauth_token http ?(require_expiry = false) ?(field = "access_token") j =
-    match (str_nonempty j field, num j "expires_in") with
+    match (str_nonempty j field, seconds j "expires_in") with
     | None, _ -> Error ("no " ^ field ^ " in the response")
-    | Some _, None when require_expiry -> Error "no expires_in in the response"
-    | Some token, e ->
+    | Some _, Error m -> Error m
+    | Some _, Ok None when require_expiry ->
+        Error "no expires_in in the response"
+    | Some token, Ok e ->
         Ok { token; expiry = Option.map (fun s -> http.now () +. s) e }
 
   let not_default_universe what = function

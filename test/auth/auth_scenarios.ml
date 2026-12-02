@@ -398,6 +398,72 @@ module Make (R : RUNNER) = struct
           token_json "user-new"));
     let* rs = calls () in
     summary rs;
+    print_endline "no token, the refresh failing (review-auth 2):";
+    let c = creds (Auth.authorized_user (http ()) user) in
+    handle (fun r ->
+        if String.starts_with ~prefix:"/api" r.target then
+          { F.status = 200; headers = []; body = "ok" }
+        else (
+          Unix.sleepf 0.2;
+          oauth_error "invalid_grant" "Bad Request"));
+    let* rs =
+      all (List.init n (fun _ () -> call c ~base:("http://" ^ fake ())))
+    in
+    summary rs;
+    return ()
+
+  (* The cache when the provider misbehaves. *)
+  let cache () =
+    print_endline "== token cache";
+    clock := t0;
+    print_endline "-- invalidated during a failing refresh (review-auth 6)";
+    let c = ref None and n = ref 0 in
+    let provider () =
+      incr n;
+      if !n = 1 then
+        return (Ok { Gcloud_auth.token = "t1"; expiry = Some (t0 +. 3600.) })
+      else (
+        (* A 401 elsewhere drops the token while this refresh runs. *)
+        Auth.invalidate (Option.get !c) { token = "t1"; expiry = None };
+        return (Error (Gcloud_auth.Unreachable { url = "u"; message = "down" })))
+    in
+    c := Some (creds provider);
+    let c = Option.get !c in
+    let* () = get "first" c in
+    clock := t0 +. 3600. -. 200.;
+    let* () = get "within the margin, refresh failing" c in
+    clock := t0;
+    print_endline "-- odd expires_in (review-auth 7)";
+    let odd v =
+      handle (fun _ ->
+          F.json (Printf.sprintf {|{"access_token":"odd","expires_in":%s}|} v));
+      get ("expires_in " ^ v) (creds (Auth.authorized_user (http ()) user))
+    in
+    let* () =
+      List.fold_left
+        (fun acc v ->
+          let* () = acc in
+          odd v)
+        (return ())
+        [
+          {|"nan"|};
+          {|"inf"|};
+          "1e400";
+          {|"0x10"|};
+          "-5";
+          {|" 60 "|};
+          "0";
+          "1.5";
+        ]
+    in
+    F.clear (srv ());
+    print_endline "-- expired on arrival";
+    handle (fun _ -> token_json ~expires_in:0 "dead");
+    let c = creds (Auth.authorized_user (http ()) user) in
+    let* () = get "first" c in
+    let* () = get "again" c in
+    let* () = get "again" c in
+    Printf.printf "  requests: %d\n" (count ());
     return ()
 
   let metadata_env ?(extra = []) () =
@@ -1022,6 +1088,7 @@ module Make (R : RUNNER) = struct
         user_credentials;
         retry_on_401;
         concurrency;
+        cache;
         metadata;
         user_id_token_and_workforce;
         service_account;

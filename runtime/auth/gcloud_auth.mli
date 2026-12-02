@@ -310,12 +310,17 @@ module type S = sig
     provider ->
     credentials
   (** Cache [provider]'s token: renewed [margin] (default {!Gcloud_auth.refresh_margin})
-      seconds before its expiry, with a single refresh in flight. If a
-      refresh fails while the token has not expired, the token is kept, and
-      no refresh is tried for [cooldown] (default 15) seconds; likewise when
-      a refresh brings a token already within the margin. [project_id] is
-      called once (default: none). [describe] says where the credentials come
-      from, for messages. *)
+      seconds before its expiry, with a single refresh in flight, whose
+      result (a failure too) goes to every caller waiting for it. If a
+      refresh fails while the token has not expired (and was not
+      invalidated meanwhile), the token is kept, and no refresh is tried
+      for [cooldown] (default 15) seconds; likewise when a refresh brings a
+      token already within the margin. A token already expired when it
+      arrives is an error ([Invalid_credentials]), as is a malformed
+      [expires_in] (not a finite number of seconds, at least 0, or a string
+      of digits). [project_id] is called once (default:
+      none). [describe] says where the credentials come from,
+      for messages. *)
 
   val static : ?quota_project:string -> string -> credentials
   (** A fixed access token, never renewed (e.g. from

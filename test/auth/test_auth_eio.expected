@@ -82,6 +82,26 @@ within the margin:
   token: user-3, expires at t0+11100
 all refused with 401 once:
   20/20 ok; token requests: 1; API requests: 40
+no token, the refresh failing (review-auth 2):
+  0/20 ok; token requests: 1; API requests: 0
+== token cache
+-- invalidated during a failing refresh (review-auth 6)
+first: t1, expires at t0+3600
+within the margin, refresh failing: error: u: down
+-- odd expires_in (review-auth 7)
+expires_in "nan": error: https://oauth2.googleapis.com/token: a malformed expires_in in the response
+expires_in "inf": error: https://oauth2.googleapis.com/token: a malformed expires_in in the response
+expires_in 1e400: error: https://oauth2.googleapis.com/token: a malformed expires_in in the response
+expires_in "0x10": error: https://oauth2.googleapis.com/token: a malformed expires_in in the response
+expires_in -5: error: https://oauth2.googleapis.com/token: a malformed expires_in in the response
+expires_in " 60 ": odd, expires at t0+60
+expires_in 0: error: invalid credentials: test: the token received has already expired
+expires_in 1.5: odd, expires at t0+2
+-- expired on arrival
+first: error: invalid credentials: test: the token received has already expired
+again: error: invalid credentials: test: the token received has already expired
+again: error: invalid credentials: test: the token received has already expired
+  requests: 3
 == metadata server
 detected: true
   > GET /
@@ -260,3 +280,5 @@ URL source: sts-1, expires at t0+3600
     requested_token_type = urn:ietf:params:oauth:token-type:access_token
     subject_token = {"access_token":"source-user","expires_in":3600,"token_type":"Bearer"}
     subject_token_type = urn:ietf:params:oauth:token-type:jwt
+== Eio: a refresh cancelled midway
+first: cancelled; second: t2; then: t2; refreshes: 2

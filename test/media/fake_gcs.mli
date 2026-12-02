@@ -1,7 +1,13 @@
 (** A local stand-in for Cloud Storage's media endpoints, in tests: simple,
     multipart and resumable uploads, and [alt=media] downloads with
     ranges, as observed live (dev/notes/media.md), with faults injected on
-    request. One connection at a time, each closed after its response, on
+    request. Also, for the service layer (test/services/storage), the JSON
+    API's buckets (insert, get, list, patch, delete), objects (get, patch,
+    delete, copyTo, rewriteTo by steps, compose, list with prefixes,
+    delimiters, offsets and versions, pages), preconditions on all of
+    them, versioning, a [crc32c] in the metadata checked, and IAM
+    Credentials' signBlob (the "signature" is the MD5 of the base64
+    payload). One connection at a time, each closed after its response, on
     an ephemeral port of 127.0.0.1, in a domain of its own. *)
 
 type t
@@ -41,6 +47,9 @@ type fault =
   | Short_206 of int
       (** A ranged download: at most [n] bytes, the [Content-Range]
           saying so. *)
+  | Api_fail of int
+      (** A request of the JSON API (metadata, not media): answer this
+          status, do nothing. *)
 
 val inject : t -> fault -> unit
 
@@ -70,4 +79,11 @@ val put_object :
   t -> bucket:string -> name:string -> ?content_type:string -> string -> unit
 
 val object_data : t -> bucket:string -> name:string -> string option
+
 val object_count : t -> int
+(** Live objects. *)
+
+val noncurrent_count : t -> int
+(** Noncurrent versions (in versioned buckets). *)
+
+val bucket_count : t -> int

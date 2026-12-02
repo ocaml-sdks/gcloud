@@ -50,7 +50,7 @@ let insert ~bucket ~body () =
                ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
                ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
                ~cancel_body:false ())
-            Schemas_anywhere_caches.Anywhere_cache.jsont))
+            Jsont.json))
     ()
 
 let list ~bucket ?page_size ?page_token () =
@@ -117,5 +117,5 @@ let update ~bucket ~anywhere_cache_id ~body () =
                ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
                ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
                ~cancel_body:false ())
-            Schemas_anywhere_caches.Anywhere_cache.jsont))
+            Jsont.json))
     ()

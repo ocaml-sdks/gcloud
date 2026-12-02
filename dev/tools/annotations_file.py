@@ -33,6 +33,9 @@ def _dump(v, indent, path):
 
 
 def save(path, data):
-    with open(path, 'w') as f:
+    """Atomically: a run stopped midway leaves the old file."""
+    tmp = path + '.tmp'
+    with open(tmp, 'w') as f:
         f.write(_dump(data, 0, []))
         f.write('\n')
+    os.replace(tmp, path)

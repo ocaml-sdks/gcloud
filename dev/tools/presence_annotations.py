@@ -42,7 +42,11 @@ reported and its old entry kept, unless accepted with --accept (all, or
 SCHEMA.MEMBER names, comma-separated). The members not matched are listed
 too ("unmatched"), so that one matched later as plain is such a change. Other changes (new members, one
 option class for another, oneof names, enum zeros) are written and
-reported. Exit status 3 if a change was kept back."""
+reported. Exit status 3 if a change was kept back; 4 if a document of LIST
+is missing or protoc fails (the other versions are written).
+
+Presence: proto3's (optional fields), proto2's (every singular field) and
+editions' (the field_presence feature, EXPLICIT by default)."""
 import collections
 import glob
 import json
@@ -151,7 +155,22 @@ def compile_files(files):
 
 def messages(fds):
     msgs, enums, pkg_of = {}, {}, {}
+    F = descriptor_pb2.FeatureSet
     for fd in fds.file:
+        syntax = fd.syntax or 'proto2'
+
+        # Whether a singular field has presence: proto3, if optional;
+        # proto2, always; editions, unless its field_presence is IMPLICIT.
+        def explicit(f, m_features):
+            if syntax == 'proto3':
+                return f.proto3_optional
+            if syntax == 'proto2':
+                return True
+            for feats in (f.options.features, m_features, fd.options.features):
+                if feats.HasField('field_presence'):
+                    return feats.field_presence != F.IMPLICIT
+            return True
+
         def enum(prefix, e):
             enums[prefix + '.' + e.name] = [(v.name, v.number) for v in e.value]
 
@@ -163,7 +182,11 @@ def messages(fds):
                     'name': f.name, 'json': f.json_name,
                     'repeated': f.label == descriptor_pb2.FieldDescriptorProto.LABEL_REPEATED,
                     'type': TYPES[f.type], 'type_name': f.type_name.lstrip('.'),
-                    'optional': f.proto3_optional,
+                    'optional': (f.proto3_optional if syntax == 'proto3' else
+                                 (f.label != descriptor_pb2.FieldDescriptorProto.LABEL_REPEATED
+                                  and f.type != descriptor_pb2.FieldDescriptorProto.TYPE_MESSAGE
+                                  and not f.HasField('oneof_index')
+                                  and explicit(f, m.options.features))),
                     'oneof': (m.oneof_decl[f.oneof_index].name
                               if f.HasField('oneof_index') and not f.proto3_optional else None),
                 })
@@ -371,6 +394,7 @@ def main():
             with open(p) as f:
                 d = json.load(f)
         except ValueError:
+            print('%s: not JSON, ignored' % p)
             continue
         if isinstance(d, dict) and 'name' in d and 'version' in d:
             docs[(d['name'], d['version'])] = d
@@ -385,15 +409,20 @@ def main():
                     wanted.append(tuple(line.split()[:2]))
     sha = commit()
     total = collections.Counter()
-    kept_all = []
+    kept_all, failed = [], []
     for name, version in wanted:
         api = name + ':' + version
         doc = docs.get((name, version))
         if doc is None:
-            print('%s: no document' % api)
+            print('%s: FAILED: no document' % api)
+            failed.append(api)
             continue
         section, stats = annotate(doc)
         path = os.path.join(out_dir, name + '.' + version + '.json')
+        if section is None and stats == 'protoc failed':
+            print('%s: FAILED: protoc failed' % api)
+            failed.append(api)
+            continue
         if section is None:
             print('%s: not annotated (%s)' % (api, stats))
             total['not annotated'] += 1
@@ -419,6 +448,9 @@ def main():
         }
         annotations_file.save(path, data)
     print('total: %s' % dict(total))
+    if failed:
+        print('FAILED: %s' % ' '.join(failed))
+        sys.exit(4)
     if kept_all:
         sys.exit(3)
 

@@ -141,7 +141,7 @@ val rename :
   ?if_source_metageneration_match:int64 ->
   ?if_source_metageneration_not_match:int64 ->
   unit ->
-  Schemas_folders.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
+  Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Renames a source folder to a destination folder. Only applicable to buckets with hierarchical namespace enabled.
 
 {b Request:} [POST /storage/v1/b/{bucket}/folders/{sourceFolder}/renameTo/folders/{destinationFolder}]
@@ -150,7 +150,7 @@ val rename :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
 
-{b Long-running operation:} its result is a {!Gcloud_storage_v1.Folder.t} (from [gen/annotations]): wait for it with [Gcloud_lwt.Operation.wait].
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with [Gcloud_lwt.Operation.wait].
 
 @param bucket Name of the bucket in which the folders are in.
 

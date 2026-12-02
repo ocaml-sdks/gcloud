@@ -155,5 +155,5 @@ let rename ~bucket ~source_folder ~destination_folder
                ~get:"/storage/v1/b/{bucket}/operations/{operationId}"
                ~cancel:"/storage/v1/b/{bucket}/operations/{operationId}/cancel"
                ~cancel_body:false ())
-            Schemas_folders.Folder.jsont))
+            Jsont.json))
     ()

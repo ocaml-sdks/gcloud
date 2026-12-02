@@ -102,6 +102,5 @@
   gcloud_example_v1
   gcloud.runtime
   gcloud.media
-  cloudflare-api.runtime
   jsont
   jsont.bytesrw))

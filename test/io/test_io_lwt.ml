@@ -1,6 +1,7 @@
 (* Scenarios with Gcloud_lwt (curl backend), and cancelling a wait. *)
 
-let retry = { Gcloud_runtime.retry with initial_delay = 0.01; max_delay = 0.01 }
+let retry =
+  { Openapi_runtime.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
 
 module S = Scenarios.Make (struct
   type 'a io = 'a Lwt.t

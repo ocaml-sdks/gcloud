@@ -5,10 +5,10 @@
    parameters keep their slashes, and some string formats have types of
    their own. *)
 
-module Profile = Cloudflare_gen.Profile
+module Profile = Openapi_gen.Profile
 
 let str = Profile.str
-let code = Cloudflare_gen.Markdown_odoc.code_span
+let code = Openapi_gen.Markdown_odoc.code_span
 let rt = "Gcloud_runtime"
 
 (* The types of string formats (PLAN 6.7). [google-datetime],
@@ -139,7 +139,7 @@ let docs ?lib o =
              ([google.protobuf.Empty]): " ^ wait ^ ".";
           ]
       | Some (`String t), _ ->
-          let m = Cloudflare_gen.Normalise.module_name t in
+          let m = Openapi_gen.Normalise.module_name t in
           [
             Printf.sprintf
               "{b Long-running operation:} its result is a %s (from \

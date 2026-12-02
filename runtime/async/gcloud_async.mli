@@ -1,14 +1,15 @@
 (** Run Google API operations with Async: a thin layer over
-    [Cloudflare_async] (libcurl), with {!Gcloud_auth} over Async. Compiled,
+    [Openapi_async.Make (Gcloud_runtime.Api)] (libcurl), with {!Gcloud_auth}
+    over Async. Compiled,
     not tested (the tests run Lwt and Eio). Failures raise
-    {!Gcloud_runtime.Error} to the current monitor. *)
+    [Gcloud_runtime.Error] to the current monitor. *)
 
 module Io : Gcloud_auth.IO with type 'a t = 'a Async_kernel.Deferred.t
 module Auth : Gcloud_auth.S with type 'a io = 'a Async_kernel.Deferred.t
 
 val http :
   ?timeout:float ->
-  ?log:(Cloudflare_runtime.Log.event -> unit) ->
+  ?log:(Openapi_runtime.Log.event -> unit) ->
   ?user_agent:string ->
   ?now:(unit -> float) ->
   unit ->
@@ -21,8 +22,8 @@ module Client : sig
   val make :
     ?base_url:string ->
     ?timeout:float ->
-    ?retry:Cloudflare_runtime.Retry.t ->
-    ?log:(Cloudflare_runtime.Log.event -> unit) ->
+    ?retry:Openapi_runtime.Retry.t ->
+    ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
     Gcloud_runtime.auth ->
     t
@@ -30,8 +31,8 @@ module Client : sig
   val of_credentials :
     ?base_url:string ->
     ?timeout:float ->
-    ?retry:Cloudflare_runtime.Retry.t ->
-    ?log:(Cloudflare_runtime.Log.event -> unit) ->
+    ?retry:Openapi_runtime.Retry.t ->
+    ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
     Auth.credentials ->
     t
@@ -95,7 +96,7 @@ end
 (** {1 Media}
 
     Uploads and downloads of media methods ({!Gcloud_media}). Failures are
-    {!Gcloud_runtime.Error}. *)
+    [Gcloud_runtime.Error]. *)
 
 module Media : sig
   (** @inline *)
@@ -110,7 +111,7 @@ module Media : sig
 
   val download :
     ?range:int64 * int64 option ->
-    ?retry:Cloudflare_runtime.Retry.t ->
+    ?retry:Openapi_runtime.Retry.t ->
     ?timeout:float ->
     Client.t ->
     Gcloud_media.download ->
@@ -124,7 +125,7 @@ module Media : sig
 
   val download_string :
     ?range:int64 * int64 option ->
-    ?retry:Cloudflare_runtime.Retry.t ->
+    ?retry:Openapi_runtime.Retry.t ->
     ?timeout:float ->
     Client.t ->
     Gcloud_media.download ->

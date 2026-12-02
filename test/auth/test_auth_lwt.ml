@@ -8,7 +8,7 @@ module S = Auth_scenarios.Make (struct
 
   let call c ~base =
     let client =
-      Gcloud_lwt.Client.of_credentials ~retry:Cloudflare_runtime.Retry.none c
+      Gcloud_lwt.Client.of_credentials ~retry:Openapi_runtime.Retry.none c
     in
     Lwt.catch
       (fun () ->

@@ -10,7 +10,7 @@
   gcloud.auth
   gcloud-auth-service-account
   gcloud-lwt
-  cloudflare-api-lwt-curl
+  openapi-lwt-curl
   lwt
   lwt.unix
   unix))
@@ -18,7 +18,7 @@
 (library
  (name live_scenarios)
  (modules live_scenarios)
- (libraries gcloud.runtime gcloud.auth cloudflare-api.runtime jsont unix))
+ (libraries gcloud.runtime gcloud.auth jsont unix))
 
 (executables
  (names live_lwt live_eio)
@@ -30,7 +30,7 @@
   gcloud-auth-service-account
   gcloud-lwt
   gcloud-eio
-  cloudflare-api-lwt-curl
+  openapi-lwt-curl
   lwt
   lwt.unix
   eio

@@ -5,41 +5,42 @@
 (authors "Jérôme Vouillon")
 (maintainers "Jérôme Vouillon <jerome.vouillon@gmail.com>")
 
-; As the Cloudflare project's: the runtime and credentials in one package,
-; a package per runner, and what needs more dependencies apart. The
-; cloudflare-api* packages are the vendored ones (vendor/cloudflare).
+; As openapi-gen's: the runtime and credentials in one package, a package
+; per runner, and what needs more dependencies apart. The openapi-*
+; packages are the vendored ones (vendor/openapi-gen, branch
+; gcloud-support).
 
 (package
  (name gcloud)
  (synopsis "Google Cloud APIs from OCaml: runtime, credentials, media")
  (description "Gcloud_runtime (what generated code calls: operations, Google's errors and their details, pages, long-running operations), Gcloud_auth (application default credentials, over any runner) and Gcloud_media (uploads and downloads). Run operations with gcloud-lwt, gcloud-eio or gcloud-async.")
  (depends (ocaml (>= 5.1)) dune (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0))
-  cloudflare-api))
+  openapi-runtime))
 
 (package
  (name gcloud-lwt)
  (synopsis "Run Google API operations with Lwt")
- (description "Cloudflare_lwt's runner (a dune virtual library: link a backend, e.g. cloudflare-api-lwt-curl) with Google's credentials, pages, operations and media.")
- (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) cloudflare-api
-  cloudflare-api-lwt (lwt (>= 5.7.0))
-  (cloudflare-api-lwt-curl :with-test)
+ (description "Openapi_lwt's runner (a dune virtual library: link a backend, e.g. openapi-lwt-curl) with Google's credentials, pages, operations and media.")
+ (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) openapi-runtime
+  openapi-lwt (lwt (>= 5.7.0))
+  (openapi-lwt-curl :with-test)
   (gcloud-auth-service-account (and (= :version) :with-test))))
 
 (package
  (name gcloud-eio)
  (synopsis "Run Google API operations with Eio")
- (description "Cloudflare_eio's runner (cohttp-eio, tls-eio) with Google's credentials, pages, operations and media.")
- (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) cloudflare-api
-  cloudflare-api-eio (eio (>= 1.0)) x509
+ (description "Openapi_eio's runner (cohttp-eio, tls-eio) with Google's credentials, pages, operations and media.")
+ (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) openapi-runtime
+  openapi-eio (eio (>= 1.0)) x509
   (eio_main :with-test)
   (gcloud-auth-service-account (and (= :version) :with-test))))
 
 (package
  (name gcloud-async)
  (synopsis "Run Google API operations with Async")
- (description "Cloudflare_async's runner (libcurl in Async's thread pool) with Google's credentials, pages, operations and media.")
- (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) cloudflare-api
-  cloudflare-api-async (async_kernel (>= v0.16)) (core (>= v0.16))))
+ (description "Openapi_async's runner (libcurl in Async's thread pool) with Google's credentials, pages, operations and media.")
+ (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) openapi-runtime
+  openapi-async (async_kernel (>= v0.16)) (core (>= v0.16))))
 
 (package
  (name gcloud-auth-service-account)
@@ -54,16 +55,17 @@
  (description "One library per API version (gcloud-api.storage.v1, gcloud-api.pubsub.v1, ...): operations as values, run with gcloud-lwt, gcloud-eio or gcloud-async.")
  (depends (ocaml (>= 5.1)) dune (jsont (>= 0.4.0)) (gcloud (= :version))
   (bytesrw (and (>= 0.1.0) :with-test))
-  (cloudflare-api :with-test)
+  (openapi-runtime :with-test)
   (gcloud-lwt (and (= :version) :with-test))
   (gcloud-eio (and (= :version) :with-test))
-  (cloudflare-api-lwt-curl :with-test)
+  (openapi-lwt-curl :with-test)
+  (openapi-lwt-cohttp :with-test)
   (lwt (and (>= 5.7.0) :with-test)) (eio (and (>= 1.0) :with-test))
   (eio_main :with-test)))
 
 (package
  (name gcloud-gen)
  (synopsis "Generator of the gcloud-api bindings, from Discovery documents (development tool)")
- (depends (ocaml (>= 5.1)) dune (yojson (>= 2.0.0)) cloudflare-gen
-  (gcloud (and (= :version) :with-test)) (cloudflare-api :with-test)
+ (depends (ocaml (>= 5.1)) dune (yojson (>= 2.0.0)) openapi-gen
+  (gcloud (and (= :version) :with-test)) (openapi-runtime :with-test)
   (jsont (and (>= 0.4.0) :with-test)) (bytesrw (and (>= 0.1.0) :with-test))))

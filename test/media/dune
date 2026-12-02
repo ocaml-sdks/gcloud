@@ -12,12 +12,7 @@
  (name media_scenarios)
  (wrapped false)
  (modules scenarios)
- (libraries
-  fake_gcs
-  gcloud.media
-  gcloud.runtime
-  cloudflare-api.runtime
-  gcloud-api.storage.v1))
+ (libraries fake_gcs gcloud.media gcloud.runtime gcloud-api.storage.v1))
 
 (library
  (name media_lwt)
@@ -28,13 +23,13 @@
  (name test_media_lwt)
  (modules test_media_lwt)
  (package gcloud-api)
- (libraries media_lwt cloudflare-api-lwt-curl))
+ (libraries media_lwt openapi-lwt-curl))
 
 (test
  (name test_media_cohttp)
  (modules test_media_cohttp)
  (package gcloud-api)
- (libraries media_lwt cloudflare-api-lwt-cohttp))
+ (libraries media_lwt openapi-lwt-cohttp))
 
 (test
  (name test_media_eio)

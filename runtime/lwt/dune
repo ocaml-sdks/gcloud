@@ -1,14 +1,7 @@
-; Lwt: Cloudflare_lwt's runner (a virtual library: link a backend, e.g.
-; cloudflare-api-lwt-curl), and Gcloud_auth over Lwt.
+; Lwt: Openapi_lwt's runner (a virtual library: link a backend, e.g.
+; openapi-lwt-curl), and Gcloud_auth over Lwt.
 
 (library
  (name gcloud_lwt)
  (public_name gcloud-lwt)
- (libraries
-  gcloud.runtime
-  gcloud.auth
-  gcloud.media
-  cloudflare-api.runtime
-  cloudflare-api-lwt
-  lwt
-  unix))
+ (libraries gcloud.runtime gcloud.auth gcloud.media openapi-lwt lwt))

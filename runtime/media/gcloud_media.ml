@@ -2,7 +2,7 @@
    protocol details and their sources are in dev/notes/media.md. *)
 
 module G = Gcloud_runtime
-module C = Cloudflare_runtime
+module C = Openapi_runtime
 
 module Crc32c = struct
   (* Unsigned, in an int32. Computed with native ints where they have 32
@@ -223,7 +223,14 @@ let unexpected ?(status = 0) ?(body = "") reason =
 let http_error (r : G.raw) =
   G.Error
     (G.of_runner_error
-       (C.Retry.failure ~headers:r.headers ~status:r.status r.body))
+       (fst
+          (C.Retry.failure ~rules:G.retry_rules ~now:0. ~headers:r.headers
+             ~status:r.status r.body)))
+
+(* Whether the API's rules retry a status ([G.classify]: 408, 429, 5xx;
+   the protocols' requests are idempotent). *)
+let retryable_status status =
+  G.classify ~now:0. ~status ~headers:[] "" <> C.Retry.Fail
 
 (* Sessions *)
 
@@ -407,15 +414,15 @@ module Make (R : RUNNER) = struct
   let return = R.return
 
   (* A failure worth retrying: no response, or a retryable status. *)
-  let retryable (policy : C.Retry.t) = function
-    | G.Error (G.Other (C.Transport _)) -> true
-    | G.Error (G.Api { code; _ }) -> policy.retryable code
+  let retryable = function
+    | G.Error (G.Other (C.Transport _ | C.Rate_limited _)) -> true
+    | G.Error (G.Api { code; _ }) -> retryable_status code
     | G.Error
         (G.Other
            ( C.Status { status; _ }
            | C.Unexpected { status; _ }
            | C.Api { status; _ } )) ->
-        status >= 400 && policy.retryable status
+        status >= 400 && retryable_status status
     | _ -> false
 
   let error_status = function
@@ -774,11 +781,16 @@ module Make (R : RUNNER) = struct
                   else
                     (* Nothing committed: as a failed attempt. *)
                     retry attempt (unexpected ~status:308 "no progress") None)
-          | st when policy.retryable st ->
-              retry attempt (http_error r)
-                (C.Retry.retry_after ~now:(R.now client) r.headers)
-          | _ -> R.fail (http_error r))
-      | Error e when retryable policy e -> retry attempt e None
+          | st -> (
+              (* The server's delay: Retry-After, else RetryInfo. *)
+              match
+                G.classify ~now:(R.now client) ~status:st ~headers:r.headers
+                  r.body
+              with
+              | Retry { delay; _ } | Rate_limit { delay; _ } ->
+                  retry attempt (http_error r) delay
+              | Fail -> R.fail (http_error r)))
+      | Error e when retryable e -> retry attempt e None
       | Error e -> R.fail e
     and retry attempt error retry_after =
       match C.Retry.delay policy ~attempt ~retry_after with
@@ -794,7 +806,7 @@ module Make (R : RUNNER) = struct
           | Ok (Done r) ->
               (* The final response was lost. *)
               finish s.upload ~computed:(if !eof then !crc else None) r
-          | Error e when retryable policy e -> retry (attempt + 1) e None
+          | Error e when retryable e -> retry (attempt + 1) e None
           | Error e -> R.fail e)
     in
     loop 1
@@ -965,7 +977,7 @@ module Make (R : RUNNER) = struct
           match last with
           | None -> return ()
           | Some _ -> R.fail e)
-      | Error e when retryable policy e -> (
+      | Error e when retryable e -> (
           let n = if !pos > before then 1 else n in
           match C.Retry.delay policy ~attempt:n ~retry_after:None with
           | Some delay ->

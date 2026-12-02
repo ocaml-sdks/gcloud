@@ -4,4 +4,4 @@
 
 (executable
  (name doccheck)
- (libraries cloudflare-gen.lib yojson str))
+ (libraries openapi-gen yojson str))

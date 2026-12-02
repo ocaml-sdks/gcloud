@@ -10,13 +10,13 @@ let () =
   let n = ref 0 in
   let add s =
     match
-      Cloudflare_gen.Markdown_odoc.convert
+      Openapi_gen.Markdown_odoc.convert
         (Str.global_replace list_item "\\1 \\2" s)
     with
     | None -> ()
     | Some d ->
         incr n;
-        if Cloudflare_gen.Markdown_odoc.comment_safe d then
+        if Openapi_gen.Markdown_odoc.comment_safe d then
           Printf.fprintf out "val d%d : unit\n(** %s *)\n\n" !n d
         else Printf.fprintf out "val d%d : unit [@@ocaml.doc %S]\n\n" !n d
   in

@@ -11,12 +11,10 @@ module type RUNNER = sig
   val name : string
 
   val http :
-    log:(Cloudflare_runtime.Log.event -> unit) ->
-    now:(unit -> float) ->
-    Auth.http
+    log:(Openapi_runtime.Log.event -> unit) -> now:(unit -> float) -> Auth.http
 
   val call :
-    log:(Cloudflare_runtime.Log.event -> unit) ->
+    log:(Openapi_runtime.Log.event -> unit) ->
     Auth.credentials ->
     Jsont.json Gcloud_runtime.op ->
     (Jsont.json, Gcloud_runtime.error) result Io.t
@@ -90,7 +88,7 @@ module Make (R : RUNNER) = struct
     List.length
       (List.filter
          (function
-           | Cloudflare_runtime.Log.Request { url; attempt; _ } ->
+           | Openapi_runtime.Log.Request { url; attempt; _ } ->
                String.starts_with ~prefix url && ((not first) || attempt = 1)
            | _ -> false)
          !events)
@@ -101,7 +99,7 @@ module Make (R : RUNNER) = struct
     List.iter
       (function
         (* Error statuses: the Failure or Retry event that follows. *)
-        | Cloudflare_runtime.Log.Response { meth; url; attempt; status; _ }
+        | Openapi_runtime.Log.Response { meth; url; attempt; status; _ }
           when status < 300 ->
             Printf.printf "    %s %s (attempt %d): %d\n" meth url attempt status
         | Failure { meth; url; attempt; error } ->
@@ -109,7 +107,7 @@ module Make (R : RUNNER) = struct
               (describe_error (Gcloud_runtime.of_runner_error error))
         | Retry { meth; url; attempt; _ } ->
             Printf.printf "    %s %s (attempt %d): retried\n" meth url attempt
-        | Request _ | Response _ -> ())
+        | Request _ | Response _ | Redirect _ -> ())
       (List.rev !events)
 
   let section s = Printf.printf "\n== %s (%s)\n%!" s name

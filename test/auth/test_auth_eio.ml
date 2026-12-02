@@ -10,7 +10,7 @@ module S = Auth_scenarios.Make (struct
 
   let call c ~base =
     let client =
-      Gcloud_eio.Client.of_credentials ~retry:Cloudflare_runtime.Retry.none c
+      Gcloud_eio.Client.of_credentials ~retry:Openapi_runtime.Retry.none c
         (Option.get !conn)
     in
     try

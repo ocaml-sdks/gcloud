@@ -4,11 +4,11 @@
 module S = Gcloud_storage_v1
 module P = Gcloud_pubsub_v1
 
-(* An error response, through the runners' decoding (Cloudflare_runtime) and
+(* An error response, through the runners' decoding (Openapi_runtime) and
    Gcloud_runtime's. *)
 let error ~status body =
   let op = S.Buckets.get ~bucket:"b" () in
-  match Cloudflare_runtime.of_http op ~status body with
+  match Openapi_runtime.of_http op ~status body with
   | Ok _ -> print_endline "ok?!"
   | Error e -> (
       match Gcloud_runtime.of_runner_error e with
@@ -19,10 +19,17 @@ let error ~status body =
             (List.length a.details) (List.length a.errors)
       | e -> Format.printf "%a@." Gcloud_runtime.pp_error e)
 
+(* As the runners send it, with Gcloud_runtime.Api's settings. *)
 let request ?base_url ?(auth = Gcloud_runtime.Anonymous) ?user_agent op =
+  let base_url =
+    Option.get
+      (Openapi_runtime.request_base_url ?override:base_url
+         ~default:Gcloud_runtime.Api.base_url op)
+  in
   let r =
-    Cloudflare_runtime.to_http ?base_url
-      ~auth:(Gcloud_runtime.runner_auth ?user_agent auth)
+    Openapi_runtime.to_http ~base_url ~agent:Gcloud_runtime.Api.user_agent
+      ?user_agent
+      ~auth:(Gcloud_runtime.runner_auth auth)
       (Gcloud_runtime.authorize auth op)
   in
   Printf.printf "%s %s\n" r.meth r.url;
@@ -150,14 +157,30 @@ let () =
       Printf.printf "  %d: %d %s\n" code e.code (Option.get e.status))
     [ 1; 3; 5; 6; 7; 8; 9; 14; 16; 99 ];
   print_endline "== idempotent methods";
+  let module Retry = Openapi_runtime.Retry in
+  let rules = Gcloud_runtime.retry_rules in
+  let verdict status = Gcloud_runtime.classify ~now:0. ~status ~headers:[] "" in
+  (* Whether the first attempt's failure with this status is retried. *)
+  let retried ~idempotent status =
+    Retry.decide Retry.default rules ~idempotent ~attempt:1 (verdict status)
+    <> None
+  in
   List.iter
     (fun (what, op) ->
-      let r = Gcloud_runtime.retry_for Gcloud_runtime.retry op in
-      Printf.printf "  %s: idempotent %b, retries %d; forced: %d\n" what
-        (Gcloud_runtime.idempotent op)
-        r.max_retries
-        (Gcloud_runtime.retry_for ~idempotent:true Gcloud_runtime.retry op)
-          .max_retries)
+      let idempotent ?idempotent () =
+        snd
+          (Retry.prepare ~rules ?idempotent op
+             (Openapi_runtime.to_http ~base_url:"https://x" ~auth:(Headers [])
+                op))
+      in
+      let i = idempotent () in
+      Printf.printf
+        "  %s: idempotent %b; 503 retried %b, 429 %b, 409 %b; forced: %b\n" what
+        i
+        (retried ~idempotent:i 503)
+        (retried ~idempotent:i 429)
+        (retried ~idempotent:i 409)
+        (idempotent ~idempotent:true ()))
     [
       ("GET", Gcloud_runtime.make ~meth:`GET ~path:"/" ~response:Empty ());
       ("PUT", Gcloud_runtime.make ~meth:`PUT ~path:"/" ~response:Empty ());
@@ -165,8 +188,26 @@ let () =
       ("POST", Gcloud_runtime.make ~meth:`POST ~path:"/" ~response:Empty ());
       ("PATCH", Gcloud_runtime.make ~meth:`PATCH ~path:"/" ~response:Empty ());
     ];
-  print_endline "== RetryInfo as the runners' body delay";
-  Printf.printf "  %s\n"
-    (Option.fold ~none:"-" ~some:string_of_float
-       (Gcloud_runtime.retry.body_delay ~status:429
-          {|{"error":{"code":429,"details":[{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"2s"}]}}|}))
+  print_endline "== RetryInfo as the delay (Gcloud_runtime.classify)";
+  let body status =
+    Printf.sprintf
+      {|{"error":{"code":%d,"details":[{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"2s"}]}}|}
+      status
+  in
+  List.iter
+    (fun (status, headers) ->
+      Printf.printf "  %d%s: %s\n" status
+        (if headers = [] then "" else " with Retry-After")
+        (match
+           Gcloud_runtime.classify ~now:0. ~status ~headers (body status)
+         with
+        | Fail -> "not retried"
+        | Retry { delay; _ } ->
+            "retried after "
+            ^ Option.fold ~none:"backoff" ~some:string_of_float delay
+        | Rate_limit { delay; _ } ->
+            "rate limit, after "
+            ^ Option.fold ~none:"backoff" ~some:string_of_float delay))
+    [
+      (429, []); (503, []); (503, [ ("retry-after", "5") ]); (409, []); (400, []);
+    ]

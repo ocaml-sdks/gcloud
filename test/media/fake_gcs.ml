@@ -17,12 +17,30 @@ type fault =
   | Gzip_stored
   | Gzip_as_stored of { good_hash : bool }
   | Short_206 of int
+  | Api_fail of int
 
 type obj = {
   data : string;
   generation : int;
   content_type : string;
   metadata : (string * string) list;
+  metageneration : int;
+  fields : (string * string) list;
+      (* Other members, by their JSON name: cacheControl, storageClass... *)
+  components : int option;
+  deleted : bool; (* Noncurrent. *)
+}
+
+type bucket_state = {
+  b_name : string;
+  project : string;
+  location : string;
+  b_storage_class : string;
+  uniform : bool;
+  mutable labels : (string * string) list;
+  mutable versioning : bool;
+  mutable soft_delete : string option;
+  mutable b_metageneration : int;
 }
 
 type session_state = Open | Complete of string | Gone of int
@@ -32,6 +50,9 @@ type session = {
   name : string;
   s_content_type : string;
   s_metadata : (string * string) list;
+  s_fields : (string * string) list;
+  s_crc : string option;
+  s_query : (string * string) list;
   received : Buffer.t;
   mutable state : session_state;
 }
@@ -49,6 +70,8 @@ type t = {
   port : int;
   lock : Mutex.t;
   objects : (string * string, obj) Hashtbl.t;
+  noncurrent : (string * string, obj list) Hashtbl.t;
+  buckets : (string, bucket_state) Hashtbl.t;
   sessions : (string, session) Hashtbl.t;
   mutable faults : fault list;
   mutable no_308 : bool;
@@ -227,20 +250,38 @@ let crc s = Gcloud_media.Crc32c.(to_base64 (string s))
 let md5 s = Gcloud_runtime.base64_encode (Digest.string s)
 let json_string s = Jsont_bytesrw.encode_string Jsont.string s |> Result.get_ok
 
+(* Fixed times, so that outputs are stable. *)
+let created = "2026-12-03T10:00:00.000Z"
+let updated m = Printf.sprintf "2026-12-03T10:%02d:00.000Z" (m mod 60)
+
+let json_map m =
+  "{"
+  ^ String.concat ","
+      (List.map (fun (k, v) -> json_string k ^ ":" ^ json_string v) m)
+  ^ "}"
+
 let object_json ?(wrong_crc = false) ~bucket ~name o =
   Printf.sprintf
-    {|{"kind":"storage#object","bucket":%s,"name":%s,"size":"%d","generation":"%d","contentType":%s,"crc32c":%s,"md5Hash":%s%s}|}
+    {|{"kind":"storage#object","bucket":%s,"name":%s,"size":"%d","generation":"%d","contentType":%s,"crc32c":%s%s%s,"metageneration":"%d","timeCreated":%s,"updated":%s%s%s%s%s}|}
     (json_string bucket) (json_string name) (String.length o.data) o.generation
     (json_string o.content_type)
     (json_string (if wrong_crc then "AAAAAA==" else crc o.data))
-    (json_string (md5 o.data))
-    (match o.metadata with
-    | [] -> ""
-    | m ->
-        ",\"metadata\":{"
-        ^ String.concat ","
-            (List.map (fun (k, v) -> json_string k ^ ":" ^ json_string v) m)
-        ^ "}")
+    (match o.components with
+    | None -> ",\"md5Hash\":" ^ json_string (md5 o.data)
+    | Some _ -> "")
+    (match o.metadata with [] -> "" | m -> ",\"metadata\":" ^ json_map m)
+    o.metageneration (json_string created)
+    (json_string (updated o.metageneration))
+    (if List.mem_assoc "storageClass" o.fields then ""
+     else ",\"storageClass\":\"STANDARD\"")
+    (String.concat ""
+       (List.map
+          (fun (k, v) -> "," ^ json_string k ^ ":" ^ json_string v)
+          o.fields))
+    (match o.components with
+    | Some n -> Printf.sprintf ",\"componentCount\":%d" n
+    | None -> "")
+    (if o.deleted then ",\"timeDeleted\":" ^ json_string created else "")
 
 let json_response ?(status = 200) body =
   Respond (status, [ ("Content-Type", "application/json; charset=UTF-8") ], body)
@@ -251,35 +292,131 @@ let error status message =
        {|{"error":{"code":%d,"message":%s,"errors":[{"reason":"x","message":%s}]}}|}
        status (json_string message) (json_string message))
 
-(* Metadata: name, contentType and metadata members. *)
-let parse_metadata s =
-  let mem k = function
-    | Jsont.Object (ms, _) ->
-        List.find_map (fun ((n, _), v) -> if n = k then Some v else None) ms
+(* A JSON object's members. *)
+let json_members s =
+  match Jsont_bytesrw.decode_string Jsont.json s with
+  | Ok (Jsont.Object (ms, _)) -> List.map (fun ((n, _), v) -> (n, v)) ms
+  | _ -> []
+
+let string_members = function
+  | Jsont.Object (ms, _) ->
+      List.filter_map
+        (fun ((n, _), v) ->
+          match v with Jsont.String (s, _) -> Some (n, s) | _ -> None)
+        ms
+  | _ -> []
+
+(* The members kept in [fields]. *)
+let field_names =
+  [
+    "cacheControl";
+    "contentEncoding";
+    "contentDisposition";
+    "contentLanguage";
+    "storageClass";
+  ]
+
+type meta = {
+  m_name : string option;
+  m_type : string option;
+  m_metadata : (string * string) list;
+  m_fields : (string * string) list;
+  m_crc : string option;
+}
+
+let parse_meta s =
+  let ms = json_members s in
+  let str k =
+    match List.assoc_opt k ms with
+    | Some (Jsont.String (s, _)) -> Some s
     | _ -> None
   in
-  match Jsont_bytesrw.decode_string Jsont.json s with
-  | Error _ -> (None, None, [])
-  | Ok j ->
-      let str k =
-        match mem k j with Some (Jsont.String (s, _)) -> Some s | _ -> None
-      in
-      let md =
-        match mem "metadata" j with
-        | Some (Jsont.Object (ms, _)) ->
-            List.filter_map
-              (fun ((n, _), v) ->
-                match v with Jsont.String (s, _) -> Some (n, s) | _ -> None)
-              ms
-        | _ -> []
-      in
-      (str "name", str "contentType", md)
+  {
+    m_name = str "name";
+    m_type = str "contentType";
+    m_metadata =
+      (match List.assoc_opt "metadata" ms with
+      | Some j -> string_members j
+      | None -> []);
+    m_fields =
+      List.filter_map
+        (fun k -> Option.map (fun v -> (k, v)) (str k))
+        field_names;
+    m_crc = str "crc32c";
+  }
 
-let store t ~bucket ~name ~content_type ~metadata data =
+let versioned t bucket =
+  match Hashtbl.find_opt t.buckets bucket with
+  | Some b -> b.versioning
+  | None -> false
+
+let noncurrent t key =
+  Option.value ~default:[] (Hashtbl.find_opt t.noncurrent key)
+
+let retire t ((bucket, _) as key) o =
+  if versioned t bucket then
+    Hashtbl.replace t.noncurrent key
+      (noncurrent t key @ [ { o with deleted = true } ])
+
+let store t ~bucket ~name ~content_type ~metadata ?(fields = []) ?components
+    data =
   t.next_generation <- t.next_generation + 1;
-  let o = { data; generation = t.next_generation; content_type; metadata } in
+  let o =
+    {
+      data;
+      generation = t.next_generation;
+      content_type;
+      metadata;
+      metageneration = 1;
+      fields;
+      components;
+      deleted = false;
+    }
+  in
+  Option.iter
+    (retire t (bucket, name))
+    (Hashtbl.find_opt t.objects (bucket, name));
   Hashtbl.replace t.objects (bucket, name) o;
   o
+
+(* The version [generation] (live or not), else the live one. *)
+let find t ~bucket ~name generation =
+  let live = Hashtbl.find_opt t.objects (bucket, name) in
+  match generation with
+  | None -> live
+  | Some g -> (
+      match live with
+      | Some o when string_of_int o.generation = g -> Some o
+      | _ ->
+          List.find_opt
+            (fun o -> string_of_int o.generation = g)
+            (noncurrent t (bucket, name)))
+
+(* Preconditions ([prefix]: "" or "Source") on the live version. *)
+let precondition_fails ?(prefix = "") (live : obj option) query =
+  let p k =
+    Option.bind (List.assoc_opt ("if" ^ prefix ^ k) query) int_of_string_opt
+  in
+  let gen = Option.map (fun o -> o.generation) live
+  and meta = Option.map (fun o -> o.metageneration) live in
+  (match p "GenerationMatch" with
+    | Some 0 -> live <> None
+    | Some g -> gen <> Some g
+    | None -> false)
+  || (match p "GenerationNotMatch" with
+    | Some 0 -> live = None
+    | Some g -> gen = None || gen = Some g
+    | None -> false)
+  || (match p "MetagenerationMatch" with
+    | Some m -> meta <> Some m
+    | None -> false)
+  ||
+  match p "MetagenerationNotMatch" with
+  | Some m -> meta = None || meta = Some m
+  | None -> false
+
+let precondition_error =
+  error 412 "At least one of the pre-conditions you specified did not hold."
 
 (* multipart/related: the metadata part, then the media part. *)
 let parse_multipart ~content_type body =
@@ -354,15 +491,29 @@ let incomplete t req (s : session) =
   else Respond (308, range, "")
 
 let complete t (s : session) =
-  let o =
-    store t ~bucket:s.bucket ~name:s.name ~content_type:s.s_content_type
-      ~metadata:s.s_metadata
-      (Buffer.contents s.received)
-  in
-  let wrong_crc = take_fault t (( = ) Wrong_crc) <> None in
-  let body = object_json ~wrong_crc ~bucket:s.bucket ~name:s.name o in
-  s.state <- Complete body;
-  json_response body
+  let data = Buffer.contents s.received in
+  match s.s_crc with
+  | Some c when c <> crc data ->
+      s.state <- Gone 400;
+      error 400
+        (Printf.sprintf
+           "Provided CRC32C \"%s\" doesn't match calculated CRC32C \"%s\"." c
+           (crc data))
+  | _
+    when precondition_fails
+           (Hashtbl.find_opt t.objects (s.bucket, s.name))
+           s.s_query ->
+      s.state <- Gone 412;
+      precondition_error
+  | _ ->
+      let o =
+        store t ~bucket:s.bucket ~name:s.name ~content_type:s.s_content_type
+          ~metadata:s.s_metadata ~fields:s.s_fields data
+      in
+      let wrong_crc = take_fault t (( = ) Wrong_crc) <> None in
+      let body = object_json ~wrong_crc ~bucket:s.bucket ~name:s.name o in
+      s.state <- Complete body;
+      json_response body
 
 let chunk t req (s : session) =
   match (s.state, range_of req) with
@@ -422,13 +573,18 @@ let chunk t req (s : session) =
             else incomplete t req s)
 
 let download t req ~bucket ~name ~query =
-  match Hashtbl.find_opt t.objects (bucket, name) with
-  | None -> error 404 "No such object"
+  let live = Hashtbl.find_opt t.objects (bucket, name) in
+  let generation = List.assoc_opt "generation" query in
+  match find t ~bucket ~name generation with
+  | None ->
+      error 404
+        (match (generation, live) with
+        | Some _, Some _ -> "No such object (generation)"
+        | _ -> "No such object")
   | Some o -> (
-      match List.assoc_opt "generation" query with
-      | Some g when g <> string_of_int o.generation ->
-          error 404 "No such object (generation)"
-      | _ -> (
+      match () with
+      | () when precondition_fails live query -> precondition_error
+      | () -> (
           (* How the object is served, then what happens to the body:
              one fault of each kind per request. *)
           let encoding =
@@ -539,11 +695,483 @@ let download t req ~bucket ~name ~query =
               in
               cut status headers body))
 
+(* The JSON API (metadata): buckets, objects, copies, rewrites,
+   compositions, listings with prefixes and versions, preconditions; and
+   IAM Credentials' signBlob. *)
+
+let rec json_get j = function
+  | [] -> Some j
+  | k :: rest -> (
+      match j with
+      | Jsont.Object (ms, _) ->
+          Option.bind
+            (List.find_map
+               (fun ((n, _), v) -> if n = k then Some v else None)
+               ms)
+            (fun v -> json_get v rest)
+      | _ -> None)
+
+let json_str j path =
+  match json_get j path with Some (Jsont.String (s, _)) -> Some s | _ -> None
+
+let json_bool j path =
+  match json_get j path with Some (Jsont.Bool (b, _)) -> Some b | _ -> None
+
+let json_parse s =
+  match Jsont_bytesrw.decode_string Jsont.json s with
+  | Ok j -> j
+  | Error _ -> Jsont.Null ((), Jsont.Meta.none)
+
+(* A map patched: [null] removes a key. *)
+let patch_map current = function
+  | Some (Jsont.Object (ms, _)) ->
+      List.fold_left
+        (fun acc ((k, _), v) ->
+          match v with
+          | Jsont.Null _ -> List.remove_assoc k acc
+          | Jsont.String (s, _) -> (k, s) :: List.remove_assoc k acc
+          | _ -> acc)
+        current ms
+      |> List.sort compare
+  | _ -> current
+
+let bucket_json b =
+  Printf.sprintf
+    {|{"kind":"storage#bucket","name":%s,"location":%s,"locationType":"multi-region","storageClass":%s,"timeCreated":%s,"updated":%s,"metageneration":"%d","labels":%s,"versioning":{"enabled":%b},"iamConfiguration":{"uniformBucketLevelAccess":{"enabled":%b}}%s}|}
+    (json_string b.b_name) (json_string b.location)
+    (json_string b.b_storage_class)
+    (json_string created)
+    (json_string (updated b.b_metageneration))
+    b.b_metageneration (json_map b.labels) b.versioning b.uniform
+    (match b.soft_delete with
+    | Some s ->
+        Printf.sprintf {|,"softDeletePolicy":{"retentionDurationSeconds":%s}|}
+          (json_string s)
+    | None -> "")
+
+let page_of query items =
+  let offset =
+    Option.value ~default:0
+      (Option.bind (List.assoc_opt "pageToken" query) int_of_string_opt)
+  and max =
+    Option.value ~default:1000
+      (Option.bind (List.assoc_opt "maxResults" query) int_of_string_opt)
+  in
+  let n = List.length items in
+  let page = List.filteri (fun i _ -> i >= offset && i < offset + max) items in
+  let next =
+    if offset + max < n then Some (string_of_int (offset + max)) else None
+  in
+  (page, next)
+
+let next_member = function
+  | Some n -> Printf.sprintf {|,"nextPageToken":%s|} (json_string n)
+  | None -> ""
+
+let list_buckets t query =
+  let project = Option.value ~default:"" (List.assoc_opt "project" query)
+  and prefix = Option.value ~default:"" (List.assoc_opt "prefix" query) in
+  let all =
+    Hashtbl.fold
+      (fun _ b acc ->
+        if b.project = project && String.starts_with ~prefix b.b_name then
+          b :: acc
+        else acc)
+      t.buckets []
+    |> List.sort (fun a b -> compare a.b_name b.b_name)
+  in
+  let page, next = page_of query all in
+  json_response
+    (Printf.sprintf {|{"kind":"storage#buckets","items":[%s]%s}|}
+       (String.concat "," (List.map bucket_json page))
+       (next_member next))
+
+let list_objects t ~bucket query =
+  let q k = List.assoc_opt k query in
+  let prefix = Option.value ~default:"" (q "prefix") in
+  let versions = q "versions" = Some "true" in
+  let trailing = q "includeTrailingDelimiter" = Some "true" in
+  let in_range n =
+    String.starts_with ~prefix n
+    && (match q "startOffset" with Some s -> n >= s | None -> true)
+    && match q "endOffset" with Some e -> n < e | None -> true
+  in
+  let objects =
+    Hashtbl.fold
+      (fun (b, n) o acc ->
+        if b = bucket && in_range n then (n, o) :: acc else acc)
+      t.objects []
+    @
+    if versions then
+      Hashtbl.fold
+        (fun (b, n) l acc ->
+          if b = bucket && in_range n then List.map (fun o -> (n, o)) l @ acc
+          else acc)
+        t.noncurrent []
+    else []
+  in
+  let objects =
+    List.sort
+      (fun (n, (o : obj)) (n', (o' : obj)) ->
+        compare (n, o.generation) (n', o'.generation))
+      objects
+  in
+  (* Entries: an object, or a prefix (once). *)
+  let entries =
+    List.concat_map
+      (fun (n, o) ->
+        match q "delimiter" with
+        | Some d when d <> "" -> (
+            let rest =
+              String.sub n (String.length prefix)
+                (String.length n - String.length prefix)
+            in
+            let rec find i =
+              if i + String.length d > String.length rest then None
+              else if String.sub rest i (String.length d) = d then Some i
+              else find (i + 1)
+            in
+            match find 0 with
+            | None -> [ `O (n, o) ]
+            | Some i ->
+                let p = prefix ^ String.sub rest 0 (i + String.length d) in
+                if trailing && p = n then [ `P p; `O (n, o) ] else [ `P p ])
+        | _ -> [ `O (n, o) ])
+      objects
+  in
+  let name = function `O (n, _) -> n | `P p -> p in
+  let entries =
+    List.sort_uniq
+      (fun a b ->
+        match (a, b) with
+        | `P p, `P p' -> compare p p'
+        | `O (n, (o : obj)), `O (n', (o' : obj)) ->
+            compare (n, o.generation) (n', o'.generation)
+        | _ -> (
+            match compare (name a) (name b) with
+            | 0 -> ( match a with `O _ -> -1 | `P _ -> 1)
+            | c -> c))
+      entries
+  in
+  if q "matchGlob" <> None then error 400 "matchGlob: not in the fake"
+  else
+    let page, next = page_of query entries in
+    let items =
+      List.filter_map
+        (function
+          | `O (n, o) -> Some (object_json ~bucket ~name:n o) | `P _ -> None)
+        page
+    and prefixes =
+      List.filter_map
+        (function `P p -> Some (json_string p) | `O _ -> None)
+        page
+    in
+    json_response
+      (Printf.sprintf {|{"kind":"storage#objects"%s%s%s}|}
+         (if items = [] then ""
+          else ",\"items\":[" ^ String.concat "," items ^ "]")
+         (if prefixes = [] then ""
+          else ",\"prefixes\":[" ^ String.concat "," prefixes ^ "]")
+         (next_member next))
+
+let insert_bucket t req query =
+  let j = json_parse req.body in
+  match (json_str j [ "name" ], List.assoc_opt "project" query) with
+  | None, _ -> error 400 "Required: name"
+  | _, None -> error 400 "Required: project"
+  | Some name, Some project ->
+      if Hashtbl.mem t.buckets name then
+        error 409
+          "Your previous request to create the named bucket succeeded and you \
+           already own it."
+      else
+        let b =
+          {
+            b_name = name;
+            project;
+            location = Option.value ~default:"US" (json_str j [ "location" ]);
+            b_storage_class =
+              Option.value ~default:"STANDARD" (json_str j [ "storageClass" ]);
+            uniform =
+              Option.value ~default:true
+                (json_bool j
+                   [ "iamConfiguration"; "uniformBucketLevelAccess"; "enabled" ]);
+            labels = patch_map [] (json_get j [ "labels" ]);
+            versioning =
+              Option.value ~default:false
+                (json_bool j [ "versioning"; "enabled" ]);
+            soft_delete =
+              Some
+                (Option.value ~default:"604800"
+                   (json_str j
+                      [ "softDeletePolicy"; "retentionDurationSeconds" ]));
+            b_metageneration = 1;
+          }
+        in
+        Hashtbl.replace t.buckets name b;
+        json_response (bucket_json b)
+
+let bucket_route t req query bucket =
+  match (req.meth, Hashtbl.find_opt t.buckets bucket) with
+  | _, None -> error 404 "The specified bucket does not exist."
+  | "GET", Some b -> json_response (bucket_json b)
+  | "PATCH", Some b -> (
+      match
+        Option.bind
+          (List.assoc_opt "ifMetagenerationMatch" query)
+          int_of_string_opt
+      with
+      | Some m when m <> b.b_metageneration -> precondition_error
+      | _ ->
+          let j = json_parse req.body in
+          b.labels <- patch_map b.labels (json_get j [ "labels" ]);
+          Option.iter
+            (fun v -> b.versioning <- v)
+            (json_bool j [ "versioning"; "enabled" ]);
+          Option.iter
+            (fun s -> b.soft_delete <- Some s)
+            (json_str j [ "softDeletePolicy"; "retentionDurationSeconds" ]);
+          b.b_metageneration <- b.b_metageneration + 1;
+          json_response (bucket_json b))
+  | "DELETE", Some _ ->
+      let used =
+        Hashtbl.fold (fun (b, _) _ acc -> acc || b = bucket) t.objects false
+        || Hashtbl.fold
+             (fun (b, _) l acc -> acc || (b = bucket && l <> []))
+             t.noncurrent false
+      in
+      if used then error 409 "The bucket you tried to delete is not empty."
+      else (
+        Hashtbl.remove t.buckets bucket;
+        Respond (204, [], ""))
+  | _ -> error 405 "method"
+
+(* The metadata of a request body applied to [o] (members absent: kept;
+   null: removed). *)
+let patch_object (o : obj) j =
+  let fields =
+    List.fold_left
+      (fun acc k ->
+        match json_get j [ k ] with
+        | Some (Jsont.Null _) -> List.remove_assoc k acc
+        | Some (Jsont.String (s, _)) -> (k, s) :: List.remove_assoc k acc
+        | _ -> acc)
+      o.fields field_names
+    |> List.sort compare
+  in
+  {
+    o with
+    content_type =
+      (match json_get j [ "contentType" ] with
+      | Some (Jsont.String (s, _)) -> s
+      | Some (Jsont.Null _) -> ""
+      | _ -> o.content_type);
+    metadata = patch_map o.metadata (json_get j [ "metadata" ]);
+    fields;
+  }
+
+let object_route t req query ~bucket ~name =
+  let live = Hashtbl.find_opt t.objects (bucket, name) in
+  let generation = List.assoc_opt "generation" query in
+  match (req.meth, find t ~bucket ~name generation) with
+  | _, None -> error 404 ("No such object: " ^ bucket ^ "/" ^ name)
+  | _, Some _ when precondition_fails live query -> precondition_error
+  | "GET", Some o -> json_response (object_json ~bucket ~name o)
+  | "PATCH", Some o ->
+      let o' =
+        patch_object
+          { o with metageneration = o.metageneration + 1 }
+          (json_parse req.body)
+      in
+      if match live with Some l -> l == o | None -> false then
+        Hashtbl.replace t.objects (bucket, name) o'
+      else
+        Hashtbl.replace t.noncurrent (bucket, name)
+          (List.map
+             (fun x -> if x == o then o' else x)
+             (noncurrent t (bucket, name)));
+      json_response (object_json ~bucket ~name o')
+  | "DELETE", Some o ->
+      if match live with Some l -> l == o | None -> false then (
+        Hashtbl.remove t.objects (bucket, name);
+        if generation = None then retire t (bucket, name) o)
+      else
+        Hashtbl.replace t.noncurrent (bucket, name)
+          (List.filter (fun x -> x != o) (noncurrent t (bucket, name)));
+      Respond (204, [], "")
+  | _ -> error 405 "method"
+
+(* copyTo and rewriteTo: the source's data and metadata, those of the
+   body over them. A rewrite with maxBytesRewrittenPerCall goes by steps
+   of that many bytes, the token holding the offset reached. *)
+let copy t req query ~rewrite ~src_bucket ~src_name ~bucket ~name =
+  let src =
+    find t ~bucket:src_bucket ~name:src_name
+      (List.assoc_opt "sourceGeneration" query)
+  in
+  match src with
+  | None -> error 404 ("No such object: " ^ src_bucket ^ "/" ^ src_name)
+  | Some _
+    when precondition_fails ~prefix:"Source"
+           (Hashtbl.find_opt t.objects (src_bucket, src_name))
+           query ->
+      precondition_error
+  | Some _
+    when precondition_fails (Hashtbl.find_opt t.objects (bucket, name)) query ->
+      precondition_error
+  | Some o -> (
+      let size = String.length o.data in
+      let reached =
+        match
+          ( Option.bind
+              (List.assoc_opt "maxBytesRewrittenPerCall" query)
+              int_of_string_opt,
+            List.assoc_opt "rewriteToken" query )
+        with
+        | Some step, token when rewrite ->
+            let from =
+              match token with
+              | Some tok -> (
+                  try Scanf.sscanf tok "rw:%d" Fun.id with _ -> -1)
+              | None -> 0
+            in
+            if from < 0 then Error (error 400 "Invalid rewrite token.")
+            else Ok (min size (from + step))
+        | _ -> Ok size
+      in
+      match reached with
+      | Error e -> e
+      | Ok n when n < size ->
+          json_response
+            (Printf.sprintf
+               {|{"kind":"storage#rewriteResponse","totalBytesRewritten":"%d","objectSize":"%d","done":false,"rewriteToken":"rw:%d"}|}
+               n size n)
+      | Ok _ ->
+          let o' = patch_object o (json_parse req.body) in
+          let stored =
+            store t ~bucket ~name ~content_type:o'.content_type
+              ~metadata:o'.metadata ~fields:o'.fields ?components:o.components
+              o.data
+          in
+          let body = object_json ~bucket ~name stored in
+          if rewrite then
+            json_response
+              (Printf.sprintf
+                 {|{"kind":"storage#rewriteResponse","totalBytesRewritten":"%d","objectSize":"%d","done":true,"resource":%s}|}
+                 size size body)
+          else json_response body)
+
+let compose t req query ~bucket ~name =
+  let j = json_parse req.body in
+  let sources =
+    match json_get j [ "sourceObjects" ] with
+    | Some (Jsont.Array (l, _)) ->
+        List.map
+          (fun s -> (json_str s [ "name" ], json_str s [ "generation" ]))
+          l
+    | _ -> []
+  in
+  let found =
+    List.map
+      (function Some n, g -> find t ~bucket ~name:n g | None, _ -> None)
+      sources
+  in
+  if sources = [] || List.length sources > 32 then
+    error 400 "1 to 32 source objects"
+  else if List.mem None found then error 404 "No such object (compose source)"
+  else if precondition_fails (Hashtbl.find_opt t.objects (bucket, name)) query
+  then precondition_error
+  else
+    let found = List.filter_map Fun.id found in
+    let d =
+      Option.value
+        ~default:(Jsont.Null ((), Jsont.Meta.none))
+        (json_get j [ "destination" ])
+    in
+    let m =
+      parse_meta (Jsont_bytesrw.encode_string Jsont.json d |> Result.get_ok)
+    in
+    let o =
+      store t ~bucket ~name
+        ~content_type:
+          (Option.value ~default:"application/octet-stream" m.m_type)
+        ~metadata:m.m_metadata ~fields:m.m_fields
+        ~components:
+          (List.fold_left
+             (fun n (o : obj) -> n + Option.value ~default:1 o.components)
+             0 found)
+        (String.concat "" (List.map (fun (o : obj) -> o.data) found))
+    in
+    json_response (object_json ~bucket ~name o)
+
+(* signBlob: the "signature" is the MD5 of the payload as sent (base64). *)
+let sign_blob req =
+  match json_str (json_parse req.body) [ "payload" ] with
+  | None -> error 400 "Required: payload"
+  | Some p ->
+      json_response
+        (Printf.sprintf {|{"keyId":"fake-key","signedBlob":%s}|}
+           (json_string (Gcloud_runtime.base64_encode (Digest.string p))))
+
+let api t req ~path ~query =
+  match take_fault t (function Api_fail _ -> true | _ -> false) with
+  | Some (Api_fail st) -> error st "injected"
+  | _ -> (
+      match (req.meth, segments path) with
+      | "POST", [ "storage"; "v1"; "b" ] -> insert_bucket t req query
+      | "GET", [ "storage"; "v1"; "b" ] -> list_buckets t query
+      | _, [ "storage"; "v1"; "b"; bucket ] -> bucket_route t req query bucket
+      | "GET", [ "storage"; "v1"; "b"; bucket; "o" ] ->
+          list_objects t ~bucket query
+      | "POST", [ "storage"; "v1"; "b"; bucket; "o"; name; "compose" ] ->
+          compose t req query ~bucket ~name:(pct_decode name)
+      | ( "POST",
+          [
+            "storage";
+            "v1";
+            "b";
+            sb;
+            "o";
+            so;
+            (("copyTo" | "rewriteTo") as op);
+            "b";
+            db;
+            "o";
+            dn;
+          ] ) ->
+          copy t req query ~rewrite:(op = "rewriteTo") ~src_bucket:sb
+            ~src_name:(pct_decode so) ~bucket:db ~name:(pct_decode dn)
+      | _, [ "storage"; "v1"; "b"; bucket; "o"; name ] ->
+          object_route t req query ~bucket ~name:(pct_decode name)
+      | "POST", [ "v1"; "projects"; "-"; "serviceAccounts"; a ]
+        when String.ends_with ~suffix:":signBlob" a ->
+          sign_blob req
+      | _ -> error 404 ("no route: " ^ req.meth ^ " " ^ path))
+
 let handle t base req =
   let path, query = split_target req.target in
   let ct =
     Option.value ~default:"application/octet-stream"
       (List.assoc_opt "content-type" req.headers)
+  in
+  let stored ~bucket ~name ~content_type ~(m : meta) data =
+    match m.m_crc with
+    | Some c when c <> crc data ->
+        error 400
+          (Printf.sprintf
+             "Provided CRC32C \"%s\" doesn't match calculated CRC32C \"%s\"." c
+             (crc data))
+    | _
+      when precondition_fails (Hashtbl.find_opt t.objects (bucket, name)) query
+      ->
+        precondition_error
+    | _ ->
+        let o =
+          store t ~bucket ~name ~content_type ~metadata:m.m_metadata
+            ~fields:m.m_fields data
+        in
+        let wrong_crc = take_fault t (( = ) Wrong_crc) <> None in
+        json_response (object_json ~wrong_crc ~bucket ~name o)
   in
   match (req.meth, segments path, List.assoc_opt "upload_id" query) with
   | _, _, Some id -> (
@@ -566,65 +1194,67 @@ let handle t base req =
           match List.assoc_opt "name" query with
           | None -> error 400 "Required: name"
           | Some name ->
-              let o =
-                store t ~bucket ~name ~content_type:ct ~metadata:[] req.body
-              in
-              let wrong_crc = take_fault t (( = ) Wrong_crc) <> None in
-              json_response (object_json ~wrong_crc ~bucket ~name o))
+              stored ~bucket ~name ~content_type:ct ~m:(parse_meta "") req.body)
       | Some "multipart" -> (
           match parse_multipart ~content_type:ct req.body with
           | None -> error 400 "bad multipart body"
           | Some ((_, meta), (mct, data)) -> (
-              let mname, mtype, md = parse_metadata meta in
-              match (List.assoc_opt "name" query, mname) with
+              let m = parse_meta meta in
+              match (List.assoc_opt "name" query, m.m_name) with
               | None, None -> error 400 "Required: name"
               | Some name, _ | None, Some name ->
                   let content_type =
-                    match (mtype, mct) with
+                    match (m.m_type, mct) with
                     | Some c, _ | None, Some c -> c
                     | None, None -> "application/octet-stream"
                   in
-                  let o =
-                    store t ~bucket ~name ~content_type ~metadata:md data
-                  in
-                  let wrong_crc = take_fault t (( = ) Wrong_crc) <> None in
-                  json_response (object_json ~wrong_crc ~bucket ~name o)))
+                  stored ~bucket ~name ~content_type ~m data))
       | Some "resumable" -> (
-          let mname, mtype, md = parse_metadata req.body in
-          match (List.assoc_opt "name" query, mname) with
+          let m = parse_meta req.body in
+          match (List.assoc_opt "name" query, m.m_name) with
           | None, None -> error 400 "Required: name"
           | Some name, _ | None, Some name ->
-              t.next_id <- t.next_id + 1;
-              let id = Printf.sprintf "session%d" t.next_id in
-              let content_type =
-                match
-                  (mtype, List.assoc_opt "x-upload-content-type" req.headers)
-                with
-                | Some c, _ | None, Some c -> c
-                | None, None -> "application/octet-stream"
-              in
-              Hashtbl.replace t.sessions id
-                {
-                  bucket;
-                  name;
-                  s_content_type = content_type;
-                  s_metadata = md;
-                  received = Buffer.create 65536;
-                  state = Open;
-                };
-              Respond
-                ( 200,
-                  [
-                    ( "Location",
-                      Printf.sprintf "%s%s?uploadType=resumable&upload_id=%s"
-                        base path id );
-                  ],
-                  "" ))
+              if
+                precondition_fails
+                  (Hashtbl.find_opt t.objects (bucket, name))
+                  query
+              then precondition_error
+              else (
+                t.next_id <- t.next_id + 1;
+                let id = Printf.sprintf "session%d" t.next_id in
+                let content_type =
+                  match
+                    ( m.m_type,
+                      List.assoc_opt "x-upload-content-type" req.headers )
+                  with
+                  | Some c, _ | None, Some c -> c
+                  | None, None -> "application/octet-stream"
+                in
+                Hashtbl.replace t.sessions id
+                  {
+                    bucket;
+                    name;
+                    s_content_type = content_type;
+                    s_metadata = m.m_metadata;
+                    s_fields = m.m_fields;
+                    s_crc = m.m_crc;
+                    s_query = query;
+                    received = Buffer.create 65536;
+                    state = Open;
+                  };
+                Respond
+                  ( 200,
+                    [
+                      ( "Location",
+                        Printf.sprintf "%s%s?uploadType=resumable&upload_id=%s"
+                          base path id );
+                    ],
+                    "" )))
       | _ -> error 400 "uploadType")
   | "GET", [ "storage"; "v1"; "b"; bucket; "o"; name ], None
     when List.assoc_opt "alt" query = Some "media" ->
       download t req ~bucket ~name:(pct_decode name) ~query
-  | _ -> error 404 ("no route: " ^ req.meth ^ " " ^ path)
+  | _ -> api t req ~path ~query
 
 let base_url t = Printf.sprintf "http://127.0.0.1:%d" t.port
 
@@ -654,6 +1284,8 @@ let start () =
       port;
       lock = Mutex.create ();
       objects = Hashtbl.create 16;
+      noncurrent = Hashtbl.create 16;
+      buckets = Hashtbl.create 16;
       sessions = Hashtbl.create 16;
       faults = [];
       no_308 = true;
@@ -710,3 +1342,9 @@ let object_data t ~bucket ~name =
       Option.map (fun o -> o.data) (Hashtbl.find_opt t.objects (bucket, name)))
 
 let object_count t = locked t (fun () -> Hashtbl.length t.objects)
+
+let noncurrent_count t =
+  locked t (fun () ->
+      Hashtbl.fold (fun _ l n -> n + List.length l) t.noncurrent 0)
+
+let bucket_count t = locked t (fun () -> Hashtbl.length t.buckets)

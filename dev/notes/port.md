@@ -11,7 +11,7 @@ below was run unless it says otherwise.
 
 | Before | Now |
 |---|---|
-| `vendor/cloudflare` → `~/tmp/cloudflare-gcloud` | `vendor/openapi-gen` → `~/tmp/openapi-gen-gcloud` (branch `gcloud-support` of `openapi-gen`) |
+| `vendor/cloudflare` → `~/tmp/cloudflare-gcloud` | `vendor/openapi-gen` → `~/tmp/openapi-gen-gcloud` (branch `gcloud-support` of `openapi-gen`; since 2026-12-02 evening, upstream `main` at `92e35c2`, detached: below) |
 | `cloudflare-gen.lib` (`Cloudflare_gen`) | `openapi-gen` (`Openapi_gen`) |
 | `cloudflare-api.openapi-runtime`, `cloudflare-api.runtime` | `openapi-runtime` (`Openapi_runtime`: errors, credentials, retries, logs, settings are there now) |
 | `Cloudflare_lwt`, `Cloudflare_eio`, `Cloudflare_async` | `Openapi_lwt.Make (Gcloud_runtime.Api)`, `Openapi_eio.Make (...)`, `Openapi_async.Make (...)` |
@@ -38,7 +38,37 @@ hardening and `log_redact`, integers: `int64`, `Uint32`, `unix_time`,
 - `3213653` `checks/js`: a js_of_ocaml smoke test.
 - the docs (this note, README, PLAN), and `checks/js` made optional.
 
-## The openapi-gen branch (`gcloud-support`, worktree `~/tmp/openapi-gen-gcloud`)
+## Upstream main, pinned (2026-12-02, later)
+
+Upstream merged the 8 commits of `gcloud-support` into its `main`
+(`df9a98b`..`7ba301f`, then `0630c70`), and the external review's fixes
+since (`92e35c2`, CI green). `~/tmp/openapi-gen-gcloud` is now a detached
+checkout of `92e35c2` (`vendor/OPENAPI_GEN_VERSION`; the branch
+`gcloud-support` is left as it was); no fork. Checked with `git
+range-diff 28d2fc7..gcloud-support 98c1ced..7ba301f`: only the first
+commit's runners differ (the log redaction wrapper kept with `api_op`),
+`Profile.t` has `integer`, the 64-bit codecs read as
+`Openapi_runtime.int64` does (messages changed). What gcloud needed:
+
+- `75343c2` (`0630c70`): `Profile_google.integer = `Int`; one expected
+  message (`"..." is not uint64`).
+- `63c11a6` (`92e35c2`): `Emit` lost its global state; `main.ml` builds an
+  `Emit.env` (runtime `Gcloud_runtime`, no `@canonical` paths, as the refs
+  were when groups were emitted) and passes it. `api/` regenerates
+  byte for byte; unit digests unchanged (`main.ml` gives `Shared.plan` its
+  groups sorted already). `exception Error` in `Openapi_eio.S` and
+  `Openapi_async.S`, the multipart boundary prefix, redirects only to
+  http(s), uploads failing on a short or failing source: no change needed
+  (tests and live checks unchanged). `Openapi_runtime.upload_content_type`
+  checks the runners' `upload`; `Gcloud_media` sends its own
+  multipart/related body through `exchange`, so its check of the media
+  part's content type stays.
+- Then, on top: `log_redact` (`59e5222`), `Uint32` (`f8183e7`), the
+  credential files' universe and metadata URLs (`5a4d51c`), Google's 403s
+  (`cac014a`), `Gcloud_runtime.path_reserved` (`842348e`):
+  `dev/notes/review.md`, "On openapi-gen's main".
+
+## The openapi-gen branch (`gcloud-support`, worktree `~/tmp/openapi-gen-gcloud`, until 2026-12-02)
 
 One commit per feature, on `28d2fc7`, not pushed. Each keeps `dune
 build`, `dune runtest` (upstream's expected outputs unchanged but where
@@ -374,19 +404,9 @@ retries, redirects, pacing, dates, and ptime), `Firewalls.list` 5.15 MB
 
 ## What is left
 
-- The branch upstream (review by the openapi-gen session), then a pin
-  instead of the symlink.
-- Rebasing on `openapi-gen`'s new `main` (`98c1ced`). A trial rebase
-  stops at the first commit with conflicts in 7 files (the runners' `Make`
-  now wraps loggers in `redact`, beside `api_op`; `Profile.t`'s new
-  `integer` field beside `base_url`; `openapi_runtime.mli`, CHANGES,
-  docs); the later commits touch `profile.ml`, `normalise.ml`, `emit.ml`
-  and `openapi_runtime.ml` too. Then for gcloud: `Profile_google` gets
-  `integer = `Int` and maps `uint32` to `Uint32.t` (592 members, values
-  from 2^31 not decodable as `int` under js_of_ocaml), uses upstream's
-  `int64` if it is `int64_string`'s equivalent, and `Api` keeps
-  `Log.default_redact` (`key`, `access_token`, `upload_id`...; Google's
-  `upload_id` in session URIs is in it); regenerate, retest, live checks.
+- Done (2026-12-02): the branch is upstream; the pin is a commit of
+  upstream `main` (above). A release to depend on instead of the
+  checkout is upstream's to cut.
 - `Rate_limited`'s reset time is lost when a 429 becomes `Api`.
-- Google's 403 `rateLimitExceeded` / `userRateLimitExceeded` (older APIs)
-  are not rate limits for `Retry.classify`; not retried, as before.
+- Google's 403 rate limits: done (`cac014a`). `int64_string` is kept
+  (upstream's `int64` writes numbers; Google wants strings).

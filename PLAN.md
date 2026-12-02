@@ -350,6 +350,10 @@ base64 codecs, the library mode's shared schemas as a library function). The run
 `Openapi_*.Make (Gcloud_runtime.Api)`; `Gcloud_runtime` builds on `Openapi_runtime`'s errors,
 credentials and retry rules. To do: get the branch upstream, then pin a release.
 
+Done (2026-12-02, later): upstream merged the branch; `vendor/openapi-gen` is upstream `main`
+at the commit in `vendor/OPENAPI_GEN_VERSION` (`92e35c2`), detached, with no fork
+(`dev/notes/port.md`, "Upstream main, pinned"). Left: a release of openapi-gen to depend on.
+
 Earlier recommendation: (c). Google is the "second API that needs the runners" the note was waiting for,
 and its needs (credential providers, nested groups, new primitives, streamed uploads) should be
 known before the shared packages are cut.

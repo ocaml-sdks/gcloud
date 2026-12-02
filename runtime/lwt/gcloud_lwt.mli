@@ -103,10 +103,10 @@ val run :
     ([idempotent]; default: the operation's, else by method, see
     {!Gcloud_runtime.retry_rules}). *)
 
-module Runner :
-  Gcloud_runtime.RUNNER with type 'a io = 'a Lwt.t and type client = Client.t
 (** {!run}, [sleep] and [now] (the backend's timer and clock), for code written once over
     the runners ({!Gcloud_runtime.Helpers}, the service layers). *)
+module Runner :
+  Gcloud_runtime.RUNNER with type 'a io = 'a Lwt.t and type client = Client.t
 
 (** {1 Pages} *)
 

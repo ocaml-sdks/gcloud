@@ -4,10 +4,7 @@
 
     Methods: {!val-cancel}, {!val-delete}, {!val-get}, {!val-get_query_results}, {!val-insert}, {!val-list}, {!val-query}.
 
-    Not generated:
-    {ul
-     {- insert (media upload) ([POST /upload/bigquery/v2/projects/{+projectId}/jobs]): media upload (resumable, simple) not generated; the metadata-only request is.}
-    } *)
+    Media upload and download: {!val-insert_media}. *)
 
 (** {1 Types} *)
 
@@ -247,3 +244,26 @@ val query :
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
 
 @param project_id Required. Project ID of the query request. Pattern: [^[^/]+$]. *)
+
+(** {2 Media upload and download}
+
+    Variants of the methods above sending or receiving data (media) rather than metadata. *)
+
+val insert_media :
+  project_id:string ->
+  ?body:Schemas_8.Job.t ->
+  unit ->
+  Schemas_8.Job.t Gcloud_media.upload
+(** Upload variant of {!val-insert}: the data, and the metadata if [body] is given. Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+
+{b Media upload:} simple and multipart ([POST /upload/bigquery/v2/projects/{projectId}/jobs]); resumable ([POST /resumable/upload/bigquery/v2/projects/{projectId}/jobs]).
+
+{b Media types:} [*/*].
+
+{b Method:} [bigquery.jobs.insert].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_only], [https://www.googleapis.com/auth/devstorage.read_write].
+
+@param project_id Project ID of project that will be billed for the job. Pattern: [^[^/]+$].
+
+@param body The metadata (optional): the first part of a multipart upload, or what starts a resumable one. *)

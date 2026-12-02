@@ -839,3 +839,69 @@ let view_full_context ~bucket ~object_ ~context_key ?generation ?user_project ()
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
     ~response:(Gcloud_runtime.Json Schemas_15.Object_full_context.jsont) ()
+
+let get_media ~bucket ~object_ ?generation ?if_generation_match
+    ?if_generation_not_match ?if_metageneration_match
+    ?if_metageneration_not_match ?projection ?restore_token ?soft_deleted
+    ?user_project () =
+  Gcloud_media.download ~pin:Gcloud_media.storage_generation
+    (get ~bucket ~object_ ?generation ?if_generation_match
+       ?if_generation_not_match ?if_metageneration_match
+       ?if_metageneration_not_match ?projection ?restore_token ?soft_deleted
+       ?user_project ())
+
+let insert_media ~bucket ?content_encoding ?if_generation_match
+    ?if_generation_not_match ?if_metageneration_match
+    ?if_metageneration_not_match ?kms_key_name ?name ?predefined_acl ?projection
+    ?user_project ?body () =
+  Gcloud_media.upload
+    ~simple_path:
+      (Stdlib.String.concat ""
+         [
+           "/upload/storage/v1/b/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
+           "/o";
+         ])
+    ~resumable_path:
+      (Stdlib.String.concat ""
+         [
+           "/resumable/upload/storage/v1/b/";
+           Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
+           "/o";
+         ])
+    ~accept:[ "*/*" ] ~crc32c_header:true
+    (Gcloud_runtime.make ~meth:`POST
+       ?body:
+         (Stdlib.Option.map
+            (fun b -> Gcloud_runtime.Json_body (Schemas_15.Object.jsont, b))
+            body)
+       ~base_url:"https://storage.googleapis.com/"
+       ~path:
+         (Stdlib.String.concat ""
+            [
+              "/storage/v1/b/";
+              Gcloud_runtime.path_segment (Stdlib.Fun.id bucket);
+              "/o";
+            ])
+       ~query:
+         (Stdlib.List.concat
+            [
+              Gcloud_runtime.Query.opt "contentEncoding" Stdlib.Fun.id
+                content_encoding;
+              Gcloud_runtime.Query.opt "ifGenerationMatch"
+                Stdlib.Int64.to_string if_generation_match;
+              Gcloud_runtime.Query.opt "ifGenerationNotMatch"
+                Stdlib.Int64.to_string if_generation_not_match;
+              Gcloud_runtime.Query.opt "ifMetagenerationMatch"
+                Stdlib.Int64.to_string if_metageneration_match;
+              Gcloud_runtime.Query.opt "ifMetagenerationNotMatch"
+                Stdlib.Int64.to_string if_metageneration_not_match;
+              Gcloud_runtime.Query.opt "kmsKeyName" Stdlib.Fun.id kms_key_name;
+              Gcloud_runtime.Query.opt "name" Stdlib.Fun.id name;
+              Gcloud_runtime.Query.opt "predefinedAcl" Predefined_acl.to_string
+                predefined_acl;
+              Gcloud_runtime.Query.opt "projection" Insert_projection.to_string
+                projection;
+              Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
+            ])
+       ~response:(Gcloud_runtime.Json Schemas_15.Object.jsont) ())

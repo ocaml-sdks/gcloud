@@ -1,8 +1,9 @@
 (* The library generated from discovery.json: the generator's report, parts
    of generated interfaces (docs of enums, deprecation, pages, parameters),
    requests (reserved expansion, query parameters and their enums, int64 in
-   queries, base URLs, credentials, Empty responses), and values decoded
-   and encoded back (int64, uint64, bytes, enums, recursion, presence). *)
+   queries, base URLs, credentials, Empty responses), values decoded and
+   encoded back (int64, uint64, bytes, enums, recursion, presence), and
+   the requests of media uploads and downloads. *)
 
 module Ex = Gcloud_example_v1
 module Items = Ex.Projects.Items
@@ -263,3 +264,141 @@ let () =
         ~severity:Ex.Presence_severity.DEFAULT ~tags:[] ();
       Ex.Presence.make ~severity:Ex.Presence_severity.DEBUG ~note:"" ~limit:0 ();
     ]
+
+(* Media variants, run by Gcloud_media's protocols over a runner that
+   prints each request (multipart boundaries masked) and answers it at
+   once: a session URI to a resumable upload's start, else [answer]. *)
+module Sync = struct
+  type 'a io = 'a
+  type client = unit
+
+  let return x = x
+  let bind x f = f x
+  let fail = raise
+  let catch f h = try f () with e -> h e
+
+  let mask s =
+    let p = "gcloud_ocaml_" in
+    let n = String.length p + 24 in
+    let b = Buffer.create (String.length s) in
+    let rec go i =
+      if i >= String.length s then ()
+      else if i + n <= String.length s && String.sub s i (String.length p) = p
+      then (
+        Buffer.add_string b "BOUNDARY";
+        go (i + n))
+      else (
+        Buffer.add_char b s.[i];
+        go (i + 1))
+    in
+    go 0;
+    Buffer.contents b
+
+  let answer = ref {|{"name":"x"}|}
+
+  let send op =
+    let r =
+      Cloudflare_runtime.to_http
+        ~auth:(Gcloud_runtime.runner_auth Gcloud_runtime.Anonymous)
+        op
+    in
+    Printf.printf "%s %s\n" r.meth r.url;
+    List.iter
+      (fun (k, v) ->
+        if k <> "User-Agent" then Printf.printf "  %s: %s\n" k (mask v))
+      r.headers;
+    Option.iter (fun b -> Printf.printf "  %S\n" (mask b)) r.body;
+    let contains s sub =
+      let n = String.length sub in
+      let rec at i =
+        i + n <= String.length s && (String.sub s i n = sub || at (i + 1))
+      in
+      at 0
+    in
+    if contains r.url "uploadType=resumable" then
+      ( 200,
+        [ ("location", "https://example.googleapis.com/upload/s?upload_id=u") ],
+        "" )
+    else (200, [], !answer)
+
+  let run ?timeout:_ ?idempotent:_ () op =
+    let status, headers, body = send op in
+    match Cloudflare_runtime.of_http ~headers op ~status body with
+    | Ok v -> v
+    | Error e -> raise (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e))
+
+  let sleep () _ = ()
+  let now () = 0.
+  let retry_policy () = Gcloud_runtime.retry
+
+  let exchange ?timeout:_ ~credentials:_ () op =
+    let status, headers, body = send op in
+    { Gcloud_runtime.status; headers; body }
+
+  let with_body ?timeout:_ () op f =
+    let status, headers, body = send op in
+    let left = ref (Some body) in
+    f status headers (fun () ->
+        let b = !left in
+        left := None;
+        b)
+end
+
+module M = Gcloud_media.Make (Sync)
+
+let () =
+  print_endline "== media: files.mli";
+  section "files.mli" "(** {2 Media upload and download}" "(* end *)";
+  print_endline "== media: files.ml";
+  section "files.ml" "let insert_media" "(* end *)";
+  let file (f : Ex.File.t) = Option.value ~default:"-" f.name in
+  let describe name u =
+    Printf.printf "%s: resumable %b, accept [%s], max_size %s\n" name
+      (Gcloud_media.resumable u)
+      (String.concat "; " (Gcloud_media.accept u))
+      (Option.fold ~none:"none" ~some:Int64.to_string (Gcloud_media.max_size u))
+  in
+  print_endline "== media: uploads";
+  let insert = Ex.Files.insert_media ~bucket:"b" ~name:"x" in
+  describe "insert" (insert ());
+  print_endline (file (M.upload () (insert ()) (String "data")));
+  print_endline
+    (file
+       (M.upload ~content_type:"text/plain" ()
+          (insert ~body:(Ex.File.make ~name:"x" ()) ())
+          (String "data")));
+  let update ?body () =
+    Ex.Files.update_media ~bucket:"b" ~file:"d/e" ?body ()
+  in
+  describe "update" (update ());
+  print_endline
+    (file
+       (M.upload ~protocol:`Resumable ~content_type:"text/plain" ()
+          (update ~body:(Ex.File.make ~name:"d/e" ()) ())
+          (String "data")));
+  (match M.upload () (update ()) (String (String.make 1025 'a')) with
+  | _ -> print_endline "1025 bytes: sent"
+  | exception Invalid_argument m -> print_endline ("1025 bytes: " ^ m));
+  (* No metadata: the request's body is the data. *)
+  let attach = Ex.Files.attach_media ~bucket:"b" ~file:"f" in
+  describe "attach" (attach ());
+  print_endline
+    (file (M.upload () (attach ~kind:Ex.Files.Kind.LARGE ()) (String "data")));
+  print_endline
+    (file (M.upload ~protocol:`Resumable () (attach ()) (String "data")));
+  (* No response: unit. *)
+  let stamp = Ex.Files.stamp_media ~bucket:"b" ~file:"f" in
+  describe "stamp" (stamp ());
+  Sync.answer := "";
+  let () : unit =
+    M.upload ~content_type:"image/png" () (stamp ()) (String "data")
+  in
+  print_endline "== media: downloads";
+  Sync.answer := "bytes";
+  let download d =
+    let media = M.download_to () d (fun s -> print_endline ("  data: " ^ s)) in
+    Printf.printf "  status %d\n" media.status
+  in
+  download (Ex.Files.get_media ~bucket:"b" ~file:"d/e" ());
+  download
+    (Ex.Files.export_media ~bucket:"b" ~file:"f" ~mime_type:"text/csv" ())

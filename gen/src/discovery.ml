@@ -27,8 +27,8 @@
      or answering the empty message (google.protobuf.Empty), answers 204.
    - The global parameters (alt, fields, key, quotaUser...) are left out:
      they are client settings.
-   - Media variants (uploads, [alt=media] downloads) are not generated:
-     they are reported as skipped. *)
+   - Media uploads and downloads ([mediaUpload], [supportsMediaDownload])
+     travel in each method's [extra]; the driver writes their variants. *)
 
 type json = Yojson.Safe.t
 
@@ -44,7 +44,6 @@ type skipped = {
   meth : string;
   path : string;
   reason : string;
-  variant : bool;  (** a media variant of a method that is generated *)
 }
 
 (* Where a paginated method's items and page tokens are: the member of the
@@ -99,10 +98,24 @@ type group = {
   extras : (string * extra) list;  (** by method name *)
 }
 
-(* What a method's response is besides its schema. *)
+(* What a method's response is besides its schema, and its media
+   variants. *)
 and extra = {
+  id : string;  (** the method's id: storage.objects.insert *)
   page : pages option;  (** paginated, resolved or not *)
   operation : operation option;  (** a long-running operation *)
+  upload : upload option;  (** [mediaUpload] *)
+  download : bool;  (** [supportsMediaDownload] *)
+}
+
+(* A method's [mediaUpload]: its paths (templates from the root URL, as
+   in the document; [simple] is "" if absent), the media types it accepts
+   and its maxSize. *)
+and upload = {
+  simple : string;
+  resumable : string option;
+  accept : string list;
+  max_size : string option;
 }
 
 (* The proto3 presence of a member matched to a proto field
@@ -121,8 +134,7 @@ type t = {
       (** OpenAPI schemas, shared by the groups, by their new names *)
   renamed : (string * string) list;  (** Discovery name, new name *)
   groups : group list;
-  skipped : skipped list;
-      (** methods, or media variants of methods, not generated *)
+  skipped : skipped list;  (** methods not generated *)
   pages : (string * pages) list;  (** by method id, paginated methods only *)
   poller : poller option;  (** if the API has standard operations *)
   status_operation : status_operation option;
@@ -266,7 +278,7 @@ let module_name = Cloudflare_gen.Normalise.module_name
 
 (* Modules the generated code refers to by name, which a schema's module
    must not hide. *)
-let reserved = [ "Gcloud_runtime"; "Lazy" ]
+let reserved = [ "Gcloud_runtime"; "Gcloud_media"; "Lazy" ]
 
 (* Camel case of a member or parameter name: max_results, maxResults:
    MaxResults. *)
@@ -893,12 +905,44 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
         let http = Option.value ~default:"" (str "httpMethod" m) in
         let raw_path = Option.value ~default:"" (str "path" m) in
         let id = Option.value ~default:mname (str "id" m) in
-        let skip ?(name = mname) ?(path = fst (path ~service_path raw_path))
-            ?(variant = false) reason =
+        let skip reason =
           skipped :=
-            { group; name; meth = http; path; reason; variant } :: !skipped
+            {
+              group;
+              name = mname;
+              meth = http;
+              path = fst (path ~service_path raw_path);
+              reason;
+            }
+            :: !skipped
         in
-        if not (List.mem http methods) then skip ("HTTP method " ^ http)
+        let upload =
+          Option.bind (member "mediaUpload" m) (fun u ->
+              let protocol k =
+                Option.bind (member "protocols" u) (fun p ->
+                    Option.bind (member k p) (str "path"))
+              in
+              Some
+                {
+                  simple = Option.value ~default:"" (protocol "simple");
+                  resumable = protocol "resumable";
+                  accept =
+                    (match member "accept" u with
+                    | Some (`List l) ->
+                        List.filter_map
+                          (function `String s -> Some s | _ -> None)
+                          l
+                    | _ -> []);
+                  max_size = str "maxSize" u;
+                })
+        in
+        let download = member "supportsMediaDownload" m = Some (`Bool true) in
+        if not (List.mem http methods) then (
+          skip ("HTTP method " ^ http);
+          (* Its media variants are reported as not generated. *)
+          extras :=
+            (mname, { id; page = None; operation = None; upload; download })
+            :: !extras)
         else
           let p, reserved = path ~service_path raw_path in
           let params = assoc "parameters" m in
@@ -942,7 +986,8 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
                      | None -> Untyped))
             | _ -> None
           in
-          extras := (mname, { page; operation }) :: !extras;
+          extras :=
+            (mname, { id; page; operation; upload; download }) :: !extras;
           Option.iter (fun pg -> all_pages := (id, pg) :: !all_pages) page;
           let response =
             match Option.bind (member "response" m) (str "$ref") with
@@ -1061,29 +1106,9 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
                 (fun r -> roots := rename r :: !roots)
                 (Option.bind (member k m) (str "$ref")))
             [ "request"; "response" ];
-          (match operation with
+          match operation with
           | Some (Standard (Typed t)) -> roots := t :: !roots
-          | _ -> ());
-          (match member "mediaUpload" m with
-          | Some u ->
-              let protocols = assoc "protocols" u in
-              let path =
-                Option.bind (List.assoc_opt "simple" protocols) (str "path")
-              in
-              let protocols = List.map fst protocols in
-              skip ~variant:true
-                ~name:(mname ^ " (media upload)")
-                ?path
-                (Printf.sprintf
-                   "media upload (%s) not generated; the metadata-only request \
-                    is"
-                   (String.concat ", " protocols))
-          | None -> ());
-          if member "supportsMediaDownload" m = Some (`Bool true) then
-            skip ~variant:true
-              ~name:(mname ^ " (media download)")
-              "media download (alt=media) not generated; the metadata request \
-               is")
+          | _ -> ())
       ms;
     {
       group;

@@ -215,3 +215,35 @@ let query ~project_id ~body () =
          ])
     ~body:(Gcloud_runtime.Json_body (Schemas_8.Query_request.jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_8.Query_response.jsont) ()
+
+let insert_media ~project_id ?body () =
+  Gcloud_media.upload
+    ~simple_path:
+      (Stdlib.String.concat ""
+         [
+           "/upload/bigquery/v2/projects/";
+           Gcloud_runtime.path_reserved (Stdlib.Fun.id project_id);
+           "/jobs";
+         ])
+    ~resumable_path:
+      (Stdlib.String.concat ""
+         [
+           "/resumable/upload/bigquery/v2/projects/";
+           Gcloud_runtime.path_reserved (Stdlib.Fun.id project_id);
+           "/jobs";
+         ])
+    ~accept:[ "*/*" ]
+    (Gcloud_runtime.make ~meth:`POST
+       ?body:
+         (Stdlib.Option.map
+            (fun b -> Gcloud_runtime.Json_body (Schemas_8.Job.jsont, b))
+            body)
+       ~base_url:"https://bigquery.googleapis.com/"
+       ~path:
+         (Stdlib.String.concat ""
+            [
+              "/bigquery/v2/projects/";
+              Gcloud_runtime.path_reserved (Stdlib.Fun.id project_id);
+              "/jobs";
+            ])
+       ~response:(Gcloud_runtime.Json Schemas_8.Job.jsont) ())

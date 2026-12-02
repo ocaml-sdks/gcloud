@@ -16,7 +16,7 @@ otherwise:
 | Resumable: 308 + `Range`, short commits, status query, lost final response, unknown length, cancel, expired sessions, resuming from another process | done; offline (fault injection) and live (except expiry and faults, offline only) |
 | Transcoding of gzip objects | done; offline and live (served decompressed, ranges ignored, hash not checked) |
 | Async | compiled (`test/media/compile_async.ml` instantiates the scenarios), not run |
-| Generator | not wired (another agent owns `gen/`); the emission spec is below, Storage's two methods written by hand (`test/media/storage_media.ml`) |
+| Generator | wired 2026-12-02 (below, "Generator"): every media method of the 523 documents has its variant; `test/media` and `checks/media` use Storage's generated ones |
 | Another enabled API with media upload | none: of the enabled APIs (Storage, Pub/Sub, Secret Manager, Service Usage, Logging), only Storage has media methods; how the others differ is counted below |
 
 ## Design
@@ -215,6 +215,9 @@ ID, a secret like the session URI. The checks print neither (the runners'
 logs carry URLs, not headers; the checks mask `upload_id`).
 
 ## Emission (for the generator)
+
+The spec as written before the generator was wired; what was done differs
+in two points (see "Generator").
 
 The generator keeps emitting the metadata request of each media method as
 it does now. It adds a `NAME_media` function for each method with
@@ -426,7 +429,84 @@ this task. Both runners: "all checks passed", 0 buckets left.
 - `Gcloud_lwt.Media.download`: a stream left unread holds its producer
   until the transfer's idle timeout.
 
-## For the README
+## Generator (2026-12-02)
+
+Everything below was run.
+
+- **Where.** In the driver only (`gen/src/main.ml`, `media`), no change to
+  the vendored generator. `Discovery` keeps each method's `mediaUpload`
+  and `supportsMediaDownload` in its `extra`, also for a method it skips
+  (HTTP method), so that its variant is reported. The variants are
+  appended to the resource's module, after its operations, under
+  "Media upload and download", and listed in its header.
+- **Upload.** The metadata request is the one `Emit.emit_op` writes for
+  the method with the body removed, plus `?body:(Option.map ...)`: the
+  same query and header code, enums included. Response: the method's,
+  `Custom_response` included (`checks.media.upload` and
+  `firebaseappdistribution.media.upload` answer an `Operation.t`, so
+  their type is `X Gcloud_runtime.Operation.t Gcloud_media.upload`).
+  Paths: `Emit.path_code` on the media template, `{+x}` reserved as in it.
+- **Download.** `Gcloud_media.download [~pin] (NAME args ())`, calling
+  the generated function.
+- **Differences from the spec.** `~path` is the method's own path, not
+  `""`: `Gcloud_media.upload_op` is then the method's metadata request,
+  as its doc says (the hand-written `Storage_media` did the same). The
+  name is `NAME_media` with a trailing `_` of `NAME` dropped.
+- **Profile table** (`Profile_google`): `media_crc32c_header`
+  (`storage.objects.insert`), `media_pins` (`storage.objects.get`:
+  `Gcloud_media.storage_generation`).
+- **`maxSize`:** digits, or `KB`/`MB`/`GB`/`TB` (powers of 1024); all 36
+  are digits. Not understood: the variant is not generated, with the
+  reason.
+- **Not generated, with a reason** in the header and the report: the
+  method not generated, `NAME_media` taken, a non-JSON body, a media path
+  not absolute or with an undeclared variable, no simple path, `maxSize`
+  not understood. None occurs in the 523 documents.
+- **Docs:** each variant says which protocols it has (and their paths),
+  that a non-resumable upload holds the data in memory, the accepted media
+  types, the maximum size, Storage's CRC32C header, whether a resumed
+  download is pinned, and repeats the method's parameters. `dune build
+  @doc`: 0 warnings.
+- **Report line:** `media variants: U uploads, D downloads, N not
+  generated` replaces `N media variants not generated`.
+- **Library:** `gcloud.media` in the `dune` of an API with variants.
+
+Counts (generation only of all 523 documents with
+`gcloud-scratch/presence/ann311`; output not kept): 523 generated, **71 uploads and 36
+downloads** (107, every media method), 0 not generated; the 311 preferred:
+54 and 23. In `api/` (12 versions, `gen/gen-api.sh` twice, identical):
+Storage `objects.insert_media` and `get_media`, BigQuery
+`jobs.insert_media`, Run `projects.locations.sourceUploads.upload_media`;
+the "Not generated" lists of the media variants are gone from their
+headers.
+
+Compiled (`.cma` and `.cmxa`): the 311 preferred versions and the 11
+other documents with media methods (agentregistry v1alpha, aiplatform
+v1beta1, artifactregistry v1beta2, chromewebstore v1.1, cloudsupport
+v2beta, dfareporting v3.5, displayvideo v2 to v4, drive v2, health
+v4beta): 322 generated, 0 failed, every media method among them (71 and
+36), 25 min wall at a load of 50 to 60 on 8 cores. Not compiled: the 201
+other documents, which have no media method (the machine was loaded). The
+run used `gcloud-scratch/presence/scripts/genall_par.sh` (dev/genall.sh
+with generation in parallel), not `dev/genall.sh`, whose sequential
+generation, niced, did 27 documents in 20 min. Scratch output not kept.
+
+`gen/test`: uploads with and without resumable (`insert`, `update`),
+`maxSize` in bytes and in KB, not understood (`archive`), without request
+body (`attach`), without response (`stamp`, `unit Gcloud_media.upload`),
+initiated with PUT (`update`); downloads with and without response type
+(`get`, `export`), and one of a method not generated (`watch`, HEAD). The
+generated interface and code are printed, and the requests made through
+`Gcloud_media.Make` over a synchronous runner that prints them.
+
+`test/media/storage_media.ml` deleted: `test/media` and `checks/media` use
+`Gcloud_storage_v1.Objects.insert_media` and `get_media`. The offline
+expected outputs are unchanged. Live (`checks/media`, both runners,
+project `project-b50a3004-66ba-4b4d-83b`): all checks passed, 0 buckets
+left (live and soft-deleted), output as before but for bucket names and
+generations.
+
+## For the README (in README.md since 2026-12-02)
 
 > **Uploads and downloads.** Media methods have a `_media` variant
 > returning a `Gcloud_media.upload` or `Gcloud_media.download`, run by

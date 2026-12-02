@@ -14,3 +14,31 @@ let upload ~parent ~body () =
     ~body:
       (Gcloud_runtime.Json_body (Schemas_22.Upload_source_request.jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_22.Upload_source_response.jsont) ()
+
+let upload_media ~parent ?body () =
+  Gcloud_media.upload
+    ~simple_path:
+      (Stdlib.String.concat ""
+         [
+           "/upload/v2/";
+           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+           ":uploadSource";
+         ])
+    ~accept:[ "*/*" ] ~max_size:262144000L
+    (Gcloud_runtime.make ~meth:`POST
+       ?body:
+         (Stdlib.Option.map
+            (fun b ->
+              Gcloud_runtime.Json_body
+                (Schemas_22.Upload_source_request.jsont, b))
+            body)
+       ~base_url:"https://run.googleapis.com/"
+       ~path:
+         (Stdlib.String.concat ""
+            [
+              "/v2/";
+              Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+              ":uploadSource";
+            ])
+       ~response:(Gcloud_runtime.Json Schemas_22.Upload_source_response.jsont)
+       ())

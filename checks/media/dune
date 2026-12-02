@@ -9,7 +9,6 @@
  (name media_scenarios_live)
  (modules media_scenarios_live)
  (libraries
-  media_storage
   gcloud.media
   gcloud.runtime
   cloudflare-api.runtime

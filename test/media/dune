@@ -9,18 +9,11 @@
  (libraries gcloud.media gcloud.runtime jsont jsont.bytesrw unix))
 
 (library
- (name media_storage)
- (wrapped false)
- (modules storage_media)
- (libraries gcloud.media gcloud.runtime gcloud-api.storage.v1))
-
-(library
  (name media_scenarios)
  (wrapped false)
  (modules scenarios)
  (libraries
   fake_gcs
-  media_storage
   gcloud.media
   gcloud.runtime
   cloudflare-api.runtime

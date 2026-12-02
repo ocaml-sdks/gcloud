@@ -70,8 +70,8 @@ module Make (R : RUNNER) = struct
 
   let ( let* ) = R.bind
   let return = R.return
-  let insert = Storage_media.insert_media ~bucket
-  let get name = Storage_media.get_media ~bucket ~object_:name ()
+  let insert = Gcloud_storage_v1.Objects.insert_media ~bucket
+  let get name = Gcloud_storage_v1.Objects.get_media ~bucket ~object_:name ()
 
   let check server name sent (o : Gcloud_storage_v1.Object.t) =
     let stored = Fake_gcs.object_data server ~bucket ~name in

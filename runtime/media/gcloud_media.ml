@@ -421,7 +421,8 @@ module Make (R : RUNNER) = struct
   (* A failure worth retrying: no response, or a retryable status. *)
   let retryable = function
     | G.Error (G.Other (C.Transport _ | C.Rate_limited _)) -> true
-    | G.Error (G.Api { code; _ }) -> retryable_status code
+    | G.Error (G.Api ({ code; _ } as a)) ->
+        retryable_status code || G.rate_limited_403 a
     | G.Error
         (G.Other
            ( C.Status { status; _ }

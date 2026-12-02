@@ -212,6 +212,56 @@ let () =
             ^ Option.fold ~none:"backoff" ~some:string_of_float delay))
     [
       (429, []); (503, []); (503, [ ("retry-after", "5") ]); (409, []); (400, []);
+    ];
+  (* A 403 is PERMISSION_DENIED but for Google's rate limits in the older
+     form: upstream's GitHub signs (Retry-After, x-ratelimit-remaining: 0,
+     "abuse detection") do not make it one. *)
+  print_endline "== 403 (Gcloud_runtime.classify)";
+  let denied =
+    {|{"error":{"code":403,"message":"Permission 'pubsub.topics.get' denied on resource (or it may not exist).","status":"PERMISSION_DENIED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"IAM_PERMISSION_DENIED","domain":"iam.googleapis.com"}]}}|}
+  and older reason =
+    Printf.sprintf
+      {|{"error":{"code":403,"message":"m","errors":[{"domain":"usageLimits","reason":"%s","message":"m"}]}}|}
+      reason
+  in
+  List.iter
+    (fun (what, headers, body) ->
+      Printf.printf "  %s: %s\n" what
+        (match Gcloud_runtime.classify ~now:0. ~status:403 ~headers body with
+        | Fail -> "not retried"
+        | Retry _ -> "retried"
+        | Rate_limit { delay; _ } ->
+            "rate limit, after "
+            ^ Option.fold ~none:"backoff" ~some:string_of_float delay))
+    [
+      ("PERMISSION_DENIED", [], denied);
+      ("PERMISSION_DENIED, Retry-After", [ ("retry-after", "1") ], denied);
+      ( "PERMISSION_DENIED, x-ratelimit-remaining: 0",
+        [ ("x-ratelimit-remaining", "0"); ("x-ratelimit-reset", "5") ],
+        denied );
+      ( "PERMISSION_DENIED, \"abuse detection\" in its message",
+        [],
+        {|{"error":{"code":403,"message":"Blocked by abuse detection","status":"PERMISSION_DENIED"}}|}
+      );
+      ("no body", [], "");
+      ("not JSON", [ ("retry-after", "1") ], "<html>Forbidden</html>");
+      ("forbidden", [], older "forbidden");
+      ("rateLimitExceeded", [], older "rateLimitExceeded");
+      ( "rateLimitExceeded, Retry-After",
+        [ ("retry-after", "3") ],
+        older "rateLimitExceeded" );
+      ("userRateLimitExceeded", [], older "userRateLimitExceeded");
+      ("apiLimitExceeded", [], older "apiLimitExceeded");
+      ("quotaExceeded", [], older "quotaExceeded");
+      ("dailyLimitExceeded", [], older "dailyLimitExceeded");
+      ( "rateLimitExceeded, second item",
+        [],
+        {|{"error":{"code":403,"message":"m","errors":[{"reason":"forbidden"},{"reason":"rateLimitExceeded"}]}}|}
+      );
+      ( "rateLimitExceeded and RetryInfo",
+        [],
+        {|{"error":{"code":403,"message":"m","errors":[{"reason":"rateLimitExceeded"}],"details":[{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"2s"}]}}|}
+      );
     ]
 
 (* Time types (PLAN 6.7): round trips, precision, malformed values; in

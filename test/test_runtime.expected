@@ -52,6 +52,22 @@ GET https://pubsub.googleapis.com/v1/projects/p/topics?pageSize=10&key=AIza
   503 with Retry-After: retried after 5.
   409: not retried
   400: not retried
+== 403 (Gcloud_runtime.classify)
+  PERMISSION_DENIED: not retried
+  PERMISSION_DENIED, Retry-After: not retried
+  PERMISSION_DENIED, x-ratelimit-remaining: 0: not retried
+  PERMISSION_DENIED, "abuse detection" in its message: not retried
+  no body: not retried
+  not JSON: not retried
+  forbidden: not retried
+  rateLimitExceeded: rate limit, after backoff
+  rateLimitExceeded, Retry-After: rate limit, after 3.
+  userRateLimitExceeded: rate limit, after backoff
+  apiLimitExceeded: rate limit, after backoff
+  quotaExceeded: not retried
+  dailyLimitExceeded: not retried
+  rateLimitExceeded, second item: rate limit, after backoff
+  rateLimitExceeded and RetryInfo: rate limit, after 2.
 == durations
   3.5s -> 3.500s (0 d, 3500000000000 ps)
   0s -> 0s (0 d, 0 ps)

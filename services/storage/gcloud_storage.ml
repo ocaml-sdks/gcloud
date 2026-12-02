@@ -1235,10 +1235,34 @@ module Make (R : RUNNER) = struct
         ?if_source_generation_match ?if_source_metageneration_match
         ?max_bytes_per_call ?token ?progress ?user_project client ~src_bucket
         ~src_name ~bucket ~name () =
-      let body =
-        V1.Object.make ?storage_class ?content_type
-          ?metadata:(Option.map string_map metadata)
-          ()
+      let* body, src_generation =
+        if storage_class = None && content_type = None && metadata = None then
+          return (V1.Object.make (), src_generation)
+        else
+          (* A body replaces all of the source's metadata (checked live):
+             send the source's, changed. *)
+          let* (s : V1.Object.t) =
+            R.run ~idempotent:true client
+              (O.get ~bucket:src_bucket ~object_:src_name
+                 ?generation:src_generation
+                 ?if_generation_match:if_source_generation_match
+                 ?if_metageneration_match:if_source_metageneration_match
+                 ?user_project ())
+          in
+          let or_source v s = match v with Some _ -> v | None -> s in
+          return
+            ( V1.Object.make ?storage_class ?cache_control:s.cache_control
+                ?content_disposition:s.content_disposition
+                ?content_encoding:s.content_encoding
+                ?content_language:s.content_language
+                ?content_type:(or_source content_type s.content_type)
+                ?custom_time:s.custom_time
+                ?metadata:
+                  (match metadata with
+                  | Some m -> Some (string_map m)
+                  | None -> s.metadata)
+                (),
+              or_source src_generation s.generation )
       in
       let rec loop token =
         let* (r : V1.Rewrite_response.t) =

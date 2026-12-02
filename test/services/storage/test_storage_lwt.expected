@@ -41,7 +41,7 @@
   a wrong crc32c answered: checksum mismatch
   a corrupt download: checksum mismatch
 == streams
-    POST /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable {"name":"big"}
+    POST /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable {"metadata":{"kind":"big"},"name":"big"}
     PUT /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable&upload_id=session1 (262144 bytes)
     PUT /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable&upload_id=session1 (262144 bytes)
     PUT /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable&upload_id=session1 (75712 bytes)
@@ -58,11 +58,12 @@
   bk-2/copy.txt: gen 1007 meta 1, 12 bytes, text/markdown, crc32c aZmkHw==, md5 yes, class STANDARD, updated 2026-12-03T10:01:00-00:00, metadata k=v,n=1
   copy of a missing object: HTTP 404 (No such object: bk-1/none) [not found]
   copy, the destination exists: HTTP 412 (At least one of the pre-conditions you specified did not hold.) [precondition failed]
-    POST /storage/v1/b/bk-1/o/big/rewriteTo/b/bk-2/o/big-nearline?maxBytesRewrittenPerCall=262144 {"storageClass":"NEARLINE"}
-    POST /storage/v1/b/bk-1/o/big/rewriteTo/b/bk-2/o/big-nearline?maxBytesRewrittenPerCall=262144&rewriteToken=rw:262144 {"storageClass":"NEARLINE"}
-    POST /storage/v1/b/bk-1/o/big/rewriteTo/b/bk-2/o/big-nearline?maxBytesRewrittenPerCall=262144&rewriteToken=rw:524288 {"storageClass":"NEARLINE"}
+    GET /storage/v1/b/bk-1/o/big (0 bytes)
+    POST /storage/v1/b/bk-1/o/big/rewriteTo/b/bk-2/o/big-nearline?maxBytesRewrittenPerCall=262144&sourceGeneration=1005 {"contentType":"application/octet-stream","metadata":{"kind":"big"},"storageClass":"NEARLINE"}
+    POST /storage/v1/b/bk-1/o/big/rewriteTo/b/bk-2/o/big-nearline?maxBytesRewrittenPerCall=262144&rewriteToken=rw:262144&sourceGeneration=1005 {"contentType":"application/octet-stream","metadata":{"kind":"big"},"storageClass":"NEARLINE"}
+    POST /storage/v1/b/bk-1/o/big/rewriteTo/b/bk-2/o/big-nearline?maxBytesRewrittenPerCall=262144&rewriteToken=rw:524288&sourceGeneration=1005 {"contentType":"application/octet-stream","metadata":{"kind":"big"},"storageClass":"NEARLINE"}
   progress: 262144/600000 (rw:262144), 524288/600000 (rw:524288)
-  bk-2/big-nearline: gen 1008 meta 1, 600000 bytes, application/octet-stream, crc32c kMYz+A==, md5 yes, class NEARLINE, updated 2026-12-03T10:01:00-00:00
+  bk-2/big-nearline: gen 1008 meta 1, 600000 bytes, application/octet-stream, crc32c kMYz+A==, md5 yes, class NEARLINE, updated 2026-12-03T10:01:00-00:00, metadata kind=big
   same data true
     POST /storage/v1/b/bk-1/o/big/rewriteTo/b/bk-2/o/big-2?maxBytesRewrittenPerCall=262144&rewriteToken=rw:524288 {}
   from a token: 600000 bytes

@@ -306,7 +306,9 @@ module Make (R : RUNNER) = struct
     let d = data 600_000 in
     let progress = ref [] in
     let* o =
-      St.Objects.put ~resumable_threshold:(256 * kib) ~chunk_size:(256 * kib)
+      St.Objects.put
+        ~metadata:[ ("kind", "big") ]
+        ~resumable_threshold:(256 * kib) ~chunk_size:(256 * kib)
         ~progress:(fun n -> progress := n :: !progress)
         c ~bucket ~name:"big"
         (R.stream (List.init 6 (fun i -> String.sub d (i * 100_000) 100_000)))

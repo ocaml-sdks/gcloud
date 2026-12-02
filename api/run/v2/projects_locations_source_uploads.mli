@@ -4,10 +4,7 @@
 
     Methods: {!val-upload}.
 
-    Not generated:
-    {ul
-     {- upload (media upload) ([POST /upload/v2/{+parent}:uploadSource]): media upload (simple) not generated; the metadata-only request is.}
-    } *)
+    Media upload and download: {!val-upload_media}. *)
 
 (** {1 Operations}
 
@@ -27,3 +24,28 @@ val upload :
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
 
 @param parent Required. The project and location in which the source archive should be uploaded to, specified in the format [projects/*/locations/*]. Pattern: [^projects/[^/]+/locations/[^/]+$]. *)
+
+(** {2 Media upload and download}
+
+    Variants of the methods above sending or receiving data (media) rather than metadata. *)
+
+val upload_media :
+  parent:string ->
+  ?body:Schemas_22.Upload_source_request.t ->
+  unit ->
+  Schemas_22.Upload_source_response.t Gcloud_media.upload
+(** Upload variant of {!val-upload}: the data, and the metadata if [body] is given. Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+
+{b Media upload:} simple and multipart ([POST /upload/v2/{parent}:uploadSource]), not resumable: the data is held in memory.
+
+{b Media types:} [*/*].
+
+{b At most:} 250 MiB (262144000 bytes).
+
+{b Method:} [run.projects.locations.sourceUploads.upload].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
+
+@param parent Required. The project and location in which the source archive should be uploaded to, specified in the format [projects/*/locations/*]. Pattern: [^projects/[^/]+/locations/[^/]+$].
+
+@param body The metadata (optional): the first part of a multipart upload, or what starts a resumable one. *)

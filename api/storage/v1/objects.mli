@@ -4,11 +4,7 @@
 
     Methods: {!val-bulk_restore}, {!val-compose}, {!val-copy}, {!val-delete}, {!val-get}, {!val-get_iam_policy}, {!val-insert}, {!val-list}, {!val-move}, {!val-patch}, {!val-restore}, {!val-rewrite}, {!val-set_iam_policy}, {!val-test_iam_permissions}, {!val-update}, {!val-view_full_context}.
 
-    Not generated:
-    {ul
-     {- get (media download) ([GET /storage/v1/b/{bucket}/o/{object}]): media download (alt=media) not generated; the metadata request is.}
-     {- insert (media upload) ([POST /upload/storage/v1/b/{bucket}/o]): media upload (resumable, simple) not generated; the metadata-only request is.}
-    } *)
+    Media upload and download: {!val-get_media}, {!val-insert_media}. *)
 
 (** {1 Types} *)
 
@@ -986,3 +982,102 @@ val view_full_context :
 @param generation If present, selects a specific revision of this object (as opposed to the latest version, the default).
 
 @param user_project The project to be billed for this request. Required for Requester Pays buckets. *)
+
+(** {2 Media upload and download}
+
+    Variants of the methods above sending or receiving data (media) rather than metadata. *)
+
+val get_media :
+  bucket:string ->
+  object_:string ->
+  ?generation:int64 ->
+  ?if_generation_match:int64 ->
+  ?if_generation_not_match:int64 ->
+  ?if_metageneration_match:int64 ->
+  ?if_metageneration_not_match:int64 ->
+  ?projection:Get_projection.t ->
+  ?restore_token:string ->
+  ?soft_deleted:bool ->
+  ?user_project:string ->
+  unit ->
+  Gcloud_media.download
+(** Download variant of {!val-get}: the data instead of the metadata. Run it with [Gcloud_lwt.Media.download] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+
+{b Media download:} [GET /storage/v1/b/{bucket}/o/{object}?alt=media]. A transfer broken off is resumed from the next byte, on the generation first served.
+
+{b Method:} [storage.objects.get].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_only], [https://www.googleapis.com/auth/devstorage.read_write].
+
+@param bucket Name of the bucket in which the object resides.
+
+@param object_ Name of the object. For information about how to URL encode object names to be path safe, see {{:https://cloud.google.com/storage/docs/request-endpoints#encoding} Encoding URI Path Parts}.
+
+@param generation If present, selects a specific revision of this object (as opposed to the latest version, the default).
+
+@param if_generation_match Makes the operation conditional on whether the object's current generation matches the given value. Setting to 0 makes the operation succeed only if there are no live versions of the object.
+
+@param if_generation_not_match Makes the operation conditional on whether the object's current generation does not match the given value. If no live object exists, the precondition fails. Setting to 0 makes the operation succeed only if there is a live version of the object.
+
+@param if_metageneration_match Makes the operation conditional on whether the object's current metageneration matches the given value.
+
+@param if_metageneration_not_match Makes the operation conditional on whether the object's current metageneration does not match the given value.
+
+@param projection Set of properties to return. Defaults to noAcl.
+
+@param restore_token Restore token used to differentiate soft-deleted objects with the same name and generation. Only applicable for hierarchical namespace buckets and if softDeleted is set to true. This parameter is optional, and is only required in the rare case when there are multiple soft-deleted objects with the same name and generation.
+
+@param soft_deleted If true, only soft-deleted object versions will be listed. The default is false. For more information, see {{:https://cloud.google.com/storage/docs/soft-delete} Soft Delete}.
+
+@param user_project The project to be billed for this request. Required for Requester Pays buckets. *)
+
+val insert_media :
+  bucket:string ->
+  ?content_encoding:string ->
+  ?if_generation_match:int64 ->
+  ?if_generation_not_match:int64 ->
+  ?if_metageneration_match:int64 ->
+  ?if_metageneration_not_match:int64 ->
+  ?kms_key_name:string ->
+  ?name:string ->
+  ?predefined_acl:Predefined_acl.t ->
+  ?projection:Insert_projection.t ->
+  ?user_project:string ->
+  ?body:Schemas_15.Object.t ->
+  unit ->
+  Schemas_15.Object.t Gcloud_media.upload
+(** Upload variant of {!val-insert}: the data, and the metadata if [body] is given. Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+
+{b Media upload:} simple and multipart ([POST /upload/storage/v1/b/{bucket}/o]); resumable ([POST /resumable/upload/storage/v1/b/{bucket}/o]).
+
+{b Media types:} [*/*].
+
+{b CRC32C:} the last chunk of a resumable upload carries the CRC32C of the whole data ([X-Goog-Hash]), which the server checks.
+
+{b Method:} [storage.objects.insert].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
+
+@param bucket Name of the bucket in which to store the new object. Overrides the provided object metadata's bucket value, if any.
+
+@param content_encoding If set, sets the contentEncoding property of the final object to this value. Setting this parameter is equivalent to setting the contentEncoding metadata property. This can be useful when uploading an object with uploadType=media to indicate the encoding of the content being uploaded.
+
+@param if_generation_match Makes the operation conditional on whether the object's current generation matches the given value. Setting to 0 makes the operation succeed only if there are no live versions of the object.
+
+@param if_generation_not_match Makes the operation conditional on whether the object's current generation does not match the given value. If no live object exists, the precondition fails. Setting to 0 makes the operation succeed only if there is a live version of the object.
+
+@param if_metageneration_match Makes the operation conditional on whether the object's current metageneration matches the given value.
+
+@param if_metageneration_not_match Makes the operation conditional on whether the object's current metageneration does not match the given value.
+
+@param kms_key_name Resource name of the Cloud KMS key, of the form projects/my-project/locations/global/keyRings/my-kr/cryptoKeys/my-key, that will be used to encrypt the object. Overrides the object metadata's kms_key_name value, if any.
+
+@param name Name of the object. Required when the object metadata is not otherwise provided. Overrides the object metadata's name value, if any. For information about how to URL encode object names to be path safe, see {{:https://cloud.google.com/storage/docs/request-endpoints#encoding} Encoding URI Path Parts}.
+
+@param predefined_acl Apply a predefined set of access controls to this object.
+
+@param projection Set of properties to return. Defaults to noAcl, unless the object resource specifies the acl property, when it defaults to full.
+
+@param user_project The project to be billed for this request. Required for Requester Pays buckets.
+
+@param body The metadata (optional): the first part of a multipart upload, or what starts a resumable one. *)

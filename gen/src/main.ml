@@ -328,6 +328,357 @@ let custom_responses ~(d : Discovery.t) ~homes ~entries (g : Discovery.group)
       | _ -> op)
     ops
 
+(* Media variants (dev/notes/media.md, "Emission"): NAME_media for each
+   method with mediaUpload (a Gcloud_media.upload, its metadata request
+   written as the method's with the body optional) and for each with
+   supportsMediaDownload (a Gcloud_media.download of the method's request).
+   They are driver-written, after the group's operations. *)
+
+(* maxSize: bytes, or a number of KB, MB, GB or TB (powers of 1024, as
+   Google's Python client reads them). *)
+let max_size s =
+  let digits t = t <> "" && String.for_all (fun c -> c >= '0' && c <= '9') t in
+  let n = String.length s in
+  if digits s then Int64.of_string_opt s
+  else
+    let shift =
+      if n > 2 then
+        List.assoc_opt
+          (String.sub s (n - 2) 2)
+          [ ("KB", 10); ("MB", 20); ("GB", 30); ("TB", 40) ]
+      else None
+    in
+    match shift with
+    | Some k when digits (String.sub s 0 (n - 2)) ->
+        Option.bind
+          (Int64.of_string_opt (String.sub s 0 (n - 2)))
+          (fun v ->
+            if v <= Int64.shift_right Int64.max_int k then
+              Some (Int64.shift_left v k)
+            else None)
+    | _ -> None
+
+let size_doc n =
+  match
+    List.find_opt
+      (fun (k, _) ->
+        let u = Int64.shift_left 1L k in
+        n >= u && Int64.rem n u = 0L)
+      [ (40, "TiB"); (30, "GiB"); (20, "MiB"); (10, "KiB") ]
+  with
+  | Some (k, u) ->
+      Printf.sprintf "%Ld %s (%Ld bytes)" (Int64.shift_right n k) u n
+  | None -> Printf.sprintf "%Ld bytes" n
+
+type media = {
+  mli : string;
+  ml : string;
+  variants : (string * [ `Upload | `Download ]) list;  (** generated *)
+  not_generated : N.skipped list;
+}
+
+let media ~entries (g : Discovery.group) (ops : N.op list) =
+  let code = Cloudflare_gen.Markdown_odoc.code_span in
+  let mli = Buffer.create 4096 and ml = Buffer.create 4096 in
+  let taken = ref (List.map (fun (op : N.op) -> op.fn) ops) in
+  let variants = ref [] and not_generated = ref [] in
+  let runners what =
+    Printf.sprintf
+      "Run it with [Gcloud_lwt.Media.%s] (or [Gcloud_eio.Media], \
+       [Gcloud_async.Media])."
+      what
+  in
+  let emit (mname, (x : Discovery.extra)) =
+    let fn = N.value_name mname in
+    let op = List.find_opt (fun (op : N.op) -> op.fn = fn) ops in
+    let kinds =
+      (match x.upload with Some u -> [ `Upload u ] | None -> [])
+      @ if x.download then [ `Download ] else []
+    in
+    List.iter
+      (fun kind ->
+        let what =
+          match kind with `Upload _ -> "upload" | `Download -> "download"
+        in
+        let base =
+          if String.ends_with ~suffix:"_" fn then
+            String.sub fn 0 (String.length fn - 1)
+          else fn
+        in
+        let name = base ^ "_media" in
+        let fail ?(meth = "") ?(path = "") reason =
+          not_generated :=
+            {
+              N.sk_fn = Printf.sprintf "%s (media %s)" mname what;
+              sk_meth = meth;
+              sk_path = path;
+              reason;
+            }
+            :: !not_generated
+        in
+        match op with
+        | None -> fail "the method is not generated"
+        | Some op -> (
+            let fail = fail ~meth:op.meth in
+            let path_params = List.filter (fun p -> p.N.loc = Path) op.params
+            and query_params = List.filter (fun p -> p.N.loc = Query) op.params
+            and header_params =
+              List.filter (fun p -> p.N.loc = Header) op.params
+            in
+            let ordered = path_params @ query_params @ header_params in
+            let arg (p : N.param) =
+              Printf.sprintf "%s%s:%s"
+                (if p.prequired then "" else "?")
+                p.label (E.ty_s p.pty)
+            in
+            let pat (p : N.param) =
+              (if p.prequired then "~" else "?") ^ p.label
+            in
+            let param_docs =
+              List.filter_map
+                (fun (p : N.param) ->
+                  Option.map
+                    (Printf.sprintf "@param %s %s" p.label)
+                    (E.md p.pdoc))
+                op.params
+            in
+            let doc ?body paragraphs =
+              E.item_doc ~indent:""
+                (E.join_paragraphs
+                   (paragraphs @ op.extra_docs
+                   @ (if op.deprecated then [ "@deprecated" ] else [])
+                   @ param_docs @ Option.to_list body))
+            in
+            let request p = code (String.uppercase_ascii op.meth ^ " " ^ p) in
+            let body_ty =
+              match op.body with
+              | None -> Ok None
+              | Some (Json_body t) -> Ok (Some t)
+              | Some _ -> Error "a request body that is not JSON"
+            in
+            match (kind, body_ty) with
+            | _ when List.mem name !taken ->
+                fail ~path:op.path (name ^ " is taken")
+            | _, Error why -> fail ~path:op.path why
+            | `Upload (u : Discovery.upload), Ok body_ty -> (
+                (* A media path as the generator's: {+x} as {x}, its
+                   parameters reserved or not as there. *)
+                let template p =
+                  let p, reserved = Discovery.path ~service_path:"" p in
+                  match
+                    E.path_code entries
+                      {
+                        op with
+                        path = p;
+                        params =
+                          List.map
+                            (fun (q : N.param) ->
+                              if q.loc = Path then
+                                {
+                                  q with
+                                  reserved = List.mem q.wire_name reserved;
+                                }
+                              else q)
+                            op.params;
+                      }
+                  with
+                  | c -> Ok (p, c)
+                  | exception Failure why -> Error why
+                in
+                let absolute p = String.length p > 0 && p.[0] = '/' in
+                let resumable =
+                  match u.resumable with
+                  | None -> Ok None
+                  | Some p when absolute p ->
+                      Result.map Option.some (template p)
+                  | Some p -> Error ("resumable path not absolute: " ^ p)
+                in
+                let size =
+                  match u.max_size with
+                  | None -> Ok None
+                  | Some s -> (
+                      match max_size s with
+                      | Some n -> Ok (Some n)
+                      | None ->
+                          Error (Printf.sprintf "maxSize %S not understood" s))
+                in
+                match
+                  ( (if u.simple = "" then Error "no simple upload path"
+                     else if absolute u.simple then template u.simple
+                     else Error ("simple path not absolute: " ^ u.simple)),
+                    resumable,
+                    size )
+                with
+                | Error why, _, _ | _, Error why, _ | _, _, Error why ->
+                    fail ~path:u.simple why
+                | Ok (simple, simple_code), Ok resumable, Ok size ->
+                    taken := name :: !taken;
+                    variants := (name, `Upload) :: !variants;
+                    let crc32c =
+                      List.mem x.id Profile_google.media_crc32c_header
+                    in
+                    let before, after =
+                      doc
+                        ?body:
+                          (Option.map
+                             (fun _ ->
+                               "@param body The metadata (optional): the first \
+                                part of a multipart upload, or what starts a \
+                                resumable one.")
+                             body_ty)
+                        ([
+                           Printf.sprintf
+                             "Upload variant of {!val-%s}: the data%s. %s" fn
+                             (if body_ty = None then
+                                " (the method takes no metadata)"
+                              else ", and the metadata if [body] is given")
+                             (runners "upload");
+                           Printf.sprintf "{b Media upload:} %s (%s)%s."
+                             (if body_ty = None then "simple"
+                              else "simple and multipart")
+                             (request simple)
+                             (match resumable with
+                             | Some (p, _) ->
+                                 Printf.sprintf "; resumable (%s)" (request p)
+                             | None ->
+                                 ", not resumable: the data is held in memory");
+                         ]
+                        @ (match u.accept with
+                          | [] -> []
+                          | l ->
+                              [
+                                "{b Media types:} "
+                                ^ String.concat ", " (List.map code l)
+                                ^ ".";
+                              ])
+                        @ (match size with
+                          | Some n -> [ "{b At most:} " ^ size_doc n ^ "." ]
+                          | None -> [])
+                        @
+                        if crc32c then
+                          [
+                            "{b CRC32C:} the last chunk of a resumable upload \
+                             carries the CRC32C of the whole data \
+                             ([X-Goog-Hash]), which the server checks.";
+                          ]
+                        else [])
+                    in
+                    Buffer.add_string mli before;
+                    Printf.bprintf mli
+                      "val %s :\n  %s ->\n  %s Gcloud_media.upload%s\n\n" name
+                      (String.concat " ->\n  "
+                         (List.map arg ordered
+                         @ (match body_ty with
+                           | Some t -> [ "?body:" ^ E.ty_s t ]
+                           | None -> [])
+                         @ [ "unit" ]))
+                      (let t = E.response_ty op.response in
+                       if String.contains t ' ' then "(" ^ t ^ ")" else t)
+                      after;
+                    (* The metadata request: the method's, without its
+                       body, then given the optional one. *)
+                    let b = Buffer.create 1024 in
+                    E.emit_op entries (Buffer.create 1024) b
+                      { op with body = None; fn = "_" };
+                    let make =
+                      let s = Buffer.contents b in
+                      let i = String.index s '\n' + 1 in
+                      String.trim (String.sub s i (String.length s - i))
+                    in
+                    let make =
+                      match body_ty with
+                      | None -> make
+                      | Some t ->
+                          let i = String.index make '\n' in
+                          Printf.sprintf
+                            "%s\n\
+                            \    ?body:(Stdlib.Option.map (fun b -> \
+                             %s.Json_body (%s, b)) body)%s"
+                            (String.sub make 0 i) !E.rt (E.codec t)
+                            (String.sub make i (String.length make - i))
+                    in
+                    Printf.bprintf ml
+                      "let %s %s =\n\
+                      \  Gcloud_media.upload\n\
+                      \    ~simple_path:(%s)\n\
+                       %s%s%s%s    (%s)\n\n"
+                      name
+                      (String.concat " "
+                         (List.map pat ordered
+                         @ (if body_ty = None then [] else [ "?body" ])
+                         @ [ "()" ]))
+                      simple_code
+                      (match resumable with
+                      | Some (_, c) ->
+                          Printf.sprintf "    ~resumable_path:(%s)\n" c
+                      | None -> "")
+                      (match u.accept with
+                      | [] -> ""
+                      | l ->
+                          Printf.sprintf "    ~accept:[ %s ]\n"
+                            (String.concat "; "
+                               (List.map (Printf.sprintf "%S") l)))
+                      (match size with
+                      | Some n -> Printf.sprintf "    ~max_size:%LdL\n" n
+                      | None -> "")
+                      (if crc32c then "    ~crc32c_header:true\n" else "")
+                      make)
+            | `Download, Ok body_ty ->
+                taken := name :: !taken;
+                variants := (name, `Download) :: !variants;
+                let pin = List.assoc_opt x.id Profile_google.media_pins in
+                let before, after =
+                  doc
+                    [
+                      Printf.sprintf
+                        "Download variant of {!val-%s}: the data instead of \
+                         the metadata. %s"
+                        fn (runners "download");
+                      Printf.sprintf
+                        "{b Media download:} %s. A transfer broken off is \
+                         resumed from the next byte%s."
+                        (request (op.path ^ "?alt=media"))
+                        (match pin with
+                        | Some (_, what) -> ", on " ^ what
+                        | None ->
+                            ", without a pin to a version of the data: if it \
+                             changes meanwhile, the bytes may mix two versions");
+                    ]
+                in
+                Buffer.add_string mli before;
+                Printf.bprintf mli
+                  "val %s :\n  %s ->\n  Gcloud_media.download%s\n\n" name
+                  (String.concat " ->\n  "
+                     (List.map arg ordered
+                     @ (match body_ty with
+                       | Some t -> [ "body:" ^ E.ty_s t ]
+                       | None -> [])
+                     @ [ "unit" ]))
+                  after;
+                let args =
+                  String.concat " "
+                    (List.map pat ordered
+                    @ (if body_ty = None then [] else [ "~body" ])
+                    @ [ "()" ])
+                in
+                Printf.bprintf ml
+                  "let %s %s =\n  Gcloud_media.download%s\n    (%s %s)\n\n" name
+                  args
+                  (match pin with Some (c, _) -> " ~pin:" ^ c | None -> "")
+                  fn args))
+      kinds
+  in
+  List.iter emit
+    (List.filter
+       (fun (_, (x : Discovery.extra)) -> x.upload <> None || x.download)
+       g.extras);
+  {
+    mli = Buffer.contents mli;
+    ml = Buffer.contents ml;
+    variants = List.rev !variants;
+    not_generated = List.rev !not_generated;
+  }
+
 let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
     public_name =
   let json = Yojson.Safe.from_file file in
@@ -414,7 +765,9 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
   in
   let used = ref (String.capitalize_ascii lib :: chunks)
   and ops = ref 0
-  and skipped = ref 0 in
+  and skipped = ref 0
+  and variants = ref []
+  and variants_not = ref [] in
   (* Each group (dotted resource path) as a flat module first. *)
   let modules =
     List.map
@@ -458,6 +811,7 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
         in
         let gops = custom_responses ~d ~homes ~entries:shared_entries g gops in
         let gskipped = List.concat_map (fun (_, _, s) -> s) runs in
+        let gmedia = media ~entries g gops in
         let front =
           List.map
             (fun (s : Discovery.skipped) ->
@@ -479,18 +833,30 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
             ("\n\n    Methods: "
             ^ String.concat ", "
                 (List.map (fun (op : N.op) -> "{!val-" ^ op.fn ^ "}") gops)
-            ^ ".")
-            (match gskipped @ front with
+            ^ "."
+            ^
+            match gmedia.variants with
+            | [] -> ""
+            | l ->
+                "\n\n    Media upload and download: "
+                ^ String.concat ", "
+                    (List.map (fun (v, _) -> "{!val-" ^ v ^ "}") l)
+                ^ ".")
+            (match gskipped @ front @ gmedia.not_generated with
             | [] -> ""
             | l ->
                 "\n\n    Not generated:\n    {ul\n"
                 ^ String.concat ""
                     (List.map
                        (fun (s : N.skipped) ->
-                         Printf.sprintf "     {- %s (%s): %s.}\n" s.sk_fn
-                           (code
-                              (String.uppercase_ascii s.sk_meth
-                              ^ " " ^ s.sk_path))
+                         Printf.sprintf "     {- %s%s: %s.}\n" s.sk_fn
+                           (if s.sk_meth = "" && s.sk_path = "" then ""
+                            else
+                              " ("
+                              ^ code
+                                  (String.uppercase_ascii s.sk_meth
+                                  ^ " " ^ s.sk_path)
+                              ^ ")")
                            s.reason)
                        l)
                 ^ "    }")
@@ -499,10 +865,23 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
           E.generate ~profile:gprofile ~header ~title:group ~group
             (entries, gops, gskipped @ front)
         in
+        let mli, ml =
+          if gmedia.variants = [] then (mli, ml)
+          else
+            ( mli
+              ^ "(** {2 Media upload and download}\n\n\
+                \    Variants of the methods above sending or receiving data \
+                 (media) rather than metadata. *)\n\n" ^ gmedia.mli,
+              ml ^ gmedia.ml )
+        in
         let f = String.lowercase_ascii m in
         write outdir (f ^ ".mli") mli;
         write outdir (f ^ ".ml") ml;
         ops := !ops + List.length gops;
+        variants := !variants @ gmedia.variants;
+        variants_not :=
+          !variants_not
+          @ List.map (fun (s : N.skipped) -> (group, s)) gmedia.not_generated;
         skipped := !skipped + List.length gskipped;
         List.iter
           (fun (s : N.skipped) ->
@@ -531,6 +910,11 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
   (match d.poller with
   | Some (No_poll why) -> Printf.printf "  operations not pollable: %s\n" why
   | _ -> ());
+  List.iter
+    (fun (group, (s : N.skipped)) ->
+      Printf.printf "  media variant not generated %s.%s: %s\n" group s.sk_fn
+        s.reason)
+    !variants_not;
   List.iter
     (fun (m, why) -> Printf.printf "  presence not applied %s: %s\n" m why)
     d.presence_ignored;
@@ -612,12 +996,13 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
           (library\n\
          \ (name %s)\n\
          \ (public_name %s)\n\
-         \ (libraries %s jsont)\n\
+         \ (libraries %s%s jsont)\n\
          \ (flags\n\
          \  (:standard -w -a)))\n"
-         lib public_name profile.runtime_library);
-  let variants, methods =
-    List.partition (fun (s : Discovery.skipped) -> s.variant) d.skipped
+         lib public_name profile.runtime_library
+         (if !variants = [] then "" else " gcloud.media"));
+  let uploads =
+    List.length (List.filter (fun (_, k) -> k = `Upload) !variants)
   in
   let resolved =
     List.length
@@ -627,12 +1012,15 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
   in
   Printf.printf
     "%s:%s: %d schemas (%d renamed), %d types, %d resources, %d methods \
-     generated, %d skipped, %d media variants not generated, %d paginated (%d \
-     resolved), %d of %d members plain\n"
+     generated, %d skipped, media variants: %d uploads, %d downloads, %d not \
+     generated, %d paginated (%d resolved), %d of %d members plain\n"
     d.name d.version (List.length d.schemas) (List.length d.renamed)
     (List.length entries) (List.length modules) !ops
-    (!skipped + List.length methods)
-    (List.length variants) (List.length d.pages) resolved d.plain d.members
+    (!skipped + List.length d.skipped)
+    uploads
+    (List.length !variants - uploads)
+    (List.length !variants_not)
+    (List.length d.pages) resolved d.plain d.members
 
 let () =
   let annotations_dir = ref None in

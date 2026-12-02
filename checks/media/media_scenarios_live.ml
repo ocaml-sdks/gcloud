@@ -169,8 +169,8 @@ module Make (R : RUNNER) = struct
         | _ -> ())
       (List.rev (R.events ()))
 
-  let insert = Storage_media.insert_media ~bucket
-  let get name = Storage_media.get_media ~bucket ~object_:name ()
+  let insert = S.Objects.insert_media ~bucket
+  let get name = S.Objects.get_media ~bucket ~object_:name ()
 
   let uploaded name sent (o : S.Object.t) =
     on_cleanup ("object " ^ name) (fun () ->
@@ -388,13 +388,13 @@ module Make (R : RUNNER) = struct
       let* () =
         expect_error "ifGenerationMatch=1" (fun () ->
             M.download_to R.client
-              (Storage_media.get_media ~bucket ~object_:"big"
+              (S.Objects.get_media ~bucket ~object_:"big"
                  ~if_generation_match:1L ()) (fun _ -> return ()))
       in
       let* () =
         expect_error "generation=1" (fun () ->
             M.download_to R.client
-              (Storage_media.get_media ~bucket ~object_:"big" ~generation:1L ())
+              (S.Objects.get_media ~bucket ~object_:"big" ~generation:1L ())
               (fun _ -> return ()))
       in
       pr "== a gzip object (decompressive transcoding)";

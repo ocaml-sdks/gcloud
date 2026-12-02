@@ -1,7 +1,7 @@
 ; The front end and generator on a small synthetic Discovery document
 ; (discovery.json): nested resources (one without methods), reserved
 ; expansion, request lines shared by two resources and by two methods of one
-; resource, skipped methods and media variants, a recursive schema, maps,
+; resource, skipped methods, a recursive schema, maps,
 ; any, int64, uint64 and bytes as strings, prefixed schema names (and their
 ; collisions), inline enums and objects, parameter enums (shared and not),
 ; enum and member docs, deprecation, Empty responses, pagination (rule and
@@ -13,8 +13,13 @@
 ; pageToken (pages.json), items that are lists, a token in bytes (not
 ; typed), members of every proto3 presence class (annotations/: plain
 ; scalars, enums, lists and maps; options for the others, for a mismatched
-; annotation and for a member without one). The generated library is compiled, and gen_test prints the
-; generator's report, requests, and values decoded and encoded back.
+; annotation and for a member without one); media variants (uploads with
+; and without resumable, maxSize in bytes and in KB, not understood, without
+; request body, without response, initiated with PUT; downloads with and
+; without response type; one of a method not generated). The generated
+; library is compiled, and gen_test prints the generator's report, requests
+; (media ones through Gcloud_media's protocols), and values decoded and
+; encoded back.
 
 (rule
  (targets
@@ -78,7 +83,7 @@
  (modules :standard \ gen_test)
  (flags
   (:standard -w -a))
- (libraries gcloud.runtime jsont))
+ (libraries gcloud.runtime gcloud.media jsont))
 
 (test
  (name gen_test)
@@ -90,11 +95,13 @@
   schemas_7.mli
   schemas_12.mli
   files.mli
+  files.ml
   projects_items.mli
   projects_locations.mli)
  (libraries
   gcloud_example_v1
   gcloud.runtime
+  gcloud.media
   cloudflare-api.runtime
   jsont
   jsont.bytesrw))

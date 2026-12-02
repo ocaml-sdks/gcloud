@@ -1299,6 +1299,169 @@
             }
           }
         },
+        "update": {
+          "id": "example.files.update",
+          "path": "b/{bucket}/f/{+file}",
+          "httpMethod": "PUT",
+          "description": "Replaces a file's data and metadata.",
+          "parameters": {
+            "bucket": {
+              "type": "string",
+              "location": "path",
+              "required": true
+            },
+            "file": {
+              "type": "string",
+              "location": "path",
+              "required": true
+            }
+          },
+          "parameterOrder": [
+            "bucket",
+            "file"
+          ],
+          "request": {
+            "$ref": "File"
+          },
+          "response": {
+            "$ref": "File"
+          },
+          "supportsMediaUpload": true,
+          "mediaUpload": {
+            "accept": [
+              "text/*",
+              "image/png"
+            ],
+            "maxSize": "1KB",
+            "protocols": {
+              "simple": {
+                "multipart": true,
+                "path": "/upload/b/{bucket}/f/{+file}"
+              },
+              "resumable": {
+                "multipart": true,
+                "path": "/resumable/upload/b/{bucket}/f/{+file}"
+              }
+            }
+          }
+        },
+        "attach": {
+          "id": "example.files.attach",
+          "path": "b/{bucket}/f/{file}:attach",
+          "httpMethod": "POST",
+          "parameters": {
+            "bucket": {
+              "type": "string",
+              "location": "path",
+              "required": true
+            },
+            "file": {
+              "type": "string",
+              "location": "path",
+              "required": true
+            },
+            "kind": {
+              "type": "string",
+              "location": "query",
+              "enum": [
+                "SMALL",
+                "LARGE"
+              ],
+              "enumDescriptions": [
+                "Small.",
+                "Large."
+              ]
+            }
+          },
+          "parameterOrder": [
+            "bucket",
+            "file"
+          ],
+          "response": {
+            "$ref": "File"
+          },
+          "supportsMediaUpload": true,
+          "mediaUpload": {
+            "accept": [
+              "application/octet-stream"
+            ],
+            "maxSize": "2048",
+            "protocols": {
+              "simple": {
+                "multipart": true,
+                "path": "/upload/b/{bucket}/f/{file}:attach"
+              },
+              "resumable": {
+                "multipart": true,
+                "path": "/resumable/upload/b/{bucket}/f/{file}:attach"
+              }
+            }
+          }
+        },
+        "stamp": {
+          "id": "example.files.stamp",
+          "path": "b/{bucket}/f/{file}:stamp",
+          "httpMethod": "POST",
+          "parameters": {
+            "bucket": {
+              "type": "string",
+              "location": "path",
+              "required": true
+            },
+            "file": {
+              "type": "string",
+              "location": "path",
+              "required": true
+            }
+          },
+          "parameterOrder": [
+            "bucket",
+            "file"
+          ],
+          "request": {
+            "$ref": "File"
+          },
+          "supportsMediaUpload": true,
+          "mediaUpload": {
+            "accept": [
+              "image/*"
+            ],
+            "protocols": {
+              "simple": {
+                "multipart": true,
+                "path": "/upload/b/{bucket}/f/{file}:stamp"
+              }
+            }
+          }
+        },
+        "archive": {
+          "id": "example.files.archive",
+          "path": "b/{bucket}/f:archive",
+          "httpMethod": "POST",
+          "parameters": {
+            "bucket": {
+              "type": "string",
+              "location": "path",
+              "required": true
+            }
+          },
+          "parameterOrder": [
+            "bucket"
+          ],
+          "response": {
+            "$ref": "File"
+          },
+          "supportsMediaUpload": true,
+          "mediaUpload": {
+            "maxSize": "lots",
+            "protocols": {
+              "simple": {
+                "multipart": true,
+                "path": "/upload/b/{bucket}/f:archive"
+              }
+            }
+          }
+        },
         "copy": {
           "id": "example.files.copy",
           "path": "b/{bucket}/f",
@@ -1342,6 +1505,34 @@
           },
           "supportsMediaDownload": true
         },
+        "export": {
+          "id": "example.files.export",
+          "path": "b/{bucket}/f/{file}:export",
+          "httpMethod": "GET",
+          "parameters": {
+            "bucket": {
+              "type": "string",
+              "location": "path",
+              "required": true
+            },
+            "file": {
+              "type": "string",
+              "location": "path",
+              "required": true
+            },
+            "mimeType": {
+              "type": "string",
+              "location": "query",
+              "required": true
+            }
+          },
+          "parameterOrder": [
+            "bucket",
+            "file",
+            "mimeType"
+          ],
+          "supportsMediaDownload": true
+        },
         "watch": {
           "id": "example.files.watch",
           "path": "b/{bucket}/f",
@@ -1355,7 +1546,8 @@
           },
           "parameterOrder": [
             "bucket"
-          ]
+          ],
+          "supportsMediaDownload": true
         },
         "list": {
           "id": "example.files.list",

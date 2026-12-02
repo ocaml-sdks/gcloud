@@ -83,6 +83,18 @@ let presence_excluded =
     ("container", "REST-first API (PLAN 6.6)");
   ]
 
+(* Media variants (dev/notes/media.md), by method id: the uploads whose
+   last chunk carries the CRC32C of the whole data ([X-Goog-Hash]), which
+   the server checks; and the downloads resumed on the version first served
+   (a [Gcloud_media.pin], as code, and what it pins, for docs). *)
+let media_crc32c_header = [ "storage.objects.insert" ]
+
+let media_pins =
+  [
+    ( "storage.objects.get",
+      ("Gcloud_media.storage_generation", "the generation first served") );
+  ]
+
 (* Paragraphs added to a method's docs. [lib]: the library's main module,
    through which docs refer to its schemas. *)
 let docs ?lib o =

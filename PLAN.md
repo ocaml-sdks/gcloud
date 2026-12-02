@@ -424,6 +424,18 @@ APIs look different.
 
 ### 6.7 Time, 64-bit integers, bytes
 
+Decided (2026-12-02): `ptime`.
+- `google-datetime` and `date-time`: `Ptime.t` (RFC 3339, nanoseconds kept).
+- `google-duration`: `Ptime.Span.t` (`"3.5s"` on the wire).
+- `date`: `Ptime.date`. `google-fieldmask`: `string list`.
+- `int64`/`uint64`: `int64`; `byte`: decoded bytes (done in Phase 1).
+- Through the profile's `formats` hook; the codecs are written as a module that can move to
+  `openapi-runtime`, since `openapi-gen`'s default profile may map `date-time` to `Ptime.t` too
+  (leaning, not decided).
+- A malformed value fails decoding. Re-encoding gives the same instant, not the same bytes.
+
+The questions as first asked:
+
 - `google-datetime`: `Ptime.t` (a dependency), or a string with conversion functions?
 - `google-duration`: `Ptime.Span.t`, or seconds as a float, or the string?
 - `int64` and `uint64`: `int64` (`uint64` values above `Int64.max_int` wrap), or `int` on 64-bit

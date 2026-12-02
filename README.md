@@ -5,8 +5,9 @@ OpenAPI generator, runtime and runners of the Cloudflare bindings
 (`~/tmp/cloudflare`). Phases 0 to 2 of `PLAN.md` (one thin slice, the
 generator on every Discovery document, application default credentials)
 and the first half of Phase 3 (pages, long-running operations, errors and
-retries). Decisions and open problems: `dev/notes/phase0.md`,
-`phase1.md`, `auth.md`, `phase3.md`; sizes: `dev/notes/size.md`.
+retries), with media upload and download. Decisions and open problems:
+`dev/notes/phase0.md`, `phase1.md`, `auth.md`, `phase3.md`, `media.md`;
+sizes: `dev/notes/size.md`.
 
 ## What exists
 
@@ -38,16 +39,23 @@ retries). Decisions and open problems: `dev/notes/phase0.md`,
     credentials, written once over the runners' I/O.
   - `auth/service_account/`: RS256 for service-account keys
     (`gcloud-auth-service-account`: mirage-crypto-pk, x509).
+  - `media/`: `Gcloud_media` (`gcloud.media`), media uploads and
+    downloads: what generated code describes, and the protocols, written
+    once over a runner (each runner's `Media` module).
 - `test/`: `Gcloud_runtime` offline (errors and their details,
   credentials, URLs); `test/auth/`: credentials against a local fake of
   the token endpoints, metadata server, IAM Credentials and STS;
   `test/io/`: pages, operations and retries against a local fake of the
-  APIs; each with Lwt and Eio.
+  APIs; `test/media/`: uploads and downloads against a local fake of Cloud
+  Storage's media endpoints, with faults; each with Lwt and Eio.
 - `checks/live/`: anonymous live checks (Discovery API, a public bucket).
 - `checks/live_api/`: live checks with credentials, creating and deleting
   `gcloud-ocaml-check-*` resources in `GCLOUD_CHECK_PROJECT` (Pub/Sub,
   Secret Manager, Storage, Cloud Run, Logging read only, presence,
   errors).
+- `checks/media/`: live uploads and downloads with credentials, in a
+  `gcloud-ocaml-check-media-*` bucket of `GCLOUD_CHECK_PROJECT`, deleted at
+  the end.
 - `checks/auth/`: which application default credentials this machine has.
 - `vendor/cloudflare`: a symlink to the `gcloud-support` worktree of the
   Cloudflare repository, built as a vendored directory (only what is used).
@@ -107,6 +115,29 @@ let* folder =
 in
 ```
 
+## Uploads and downloads
+
+Media methods have a `_media` variant returning a `Gcloud_media.upload` or
+`Gcloud_media.download`, run by each runner's `Media` module:
+
+```ocaml
+let* obj = Gcloud_lwt.Media.upload client
+    (Gcloud_storage_v1.Objects.insert_media ~bucket ~name:"a.bin" ()) (String data) in
+let* media, body = Gcloud_lwt.Media.download client
+    (Gcloud_storage_v1.Objects.get_media ~bucket ~object_:"a.bin" ())
+```
+
+Uploads choose simple, multipart or resumable uploads by size (the
+metadata, if any, is the optional `body`). Resumable sessions recover from
+failures from what the server has committed, and can be resumed by another
+process from `Gcloud_media.session_uri`. Downloads stream (Lwt stream, Eio
+flow, Async pipe), take ranges, and resume after a broken transfer (on the
+same generation for Storage). CRC32C is checked both ways when the server
+reports one. The variants' docs give the protocols, media types and
+maximum size of each. In the 12 committed versions: Storage
+`objects.insert` and `objects.get`, BigQuery `jobs.insert`, Cloud Run
+`sourceUploads.upload`; details: `dev/notes/media.md`.
+
 ## Authentication
 
 Application default credentials (ADC), as Google's libraries find them:
@@ -152,10 +183,8 @@ As the Cloudflare project's (`dune-project`; the `cloudflare-api*` and
 | `gcloud-gen` | `gcloud-gen` (executable) | cloudflare-gen, yojson |
 
 Tests are in the package of what they exercise: `test/auth` in
-`gcloud-auth-service-account`, `gcloud-lwt` and `gcloud-eio`; `test/` and
-`test/io` in `gcloud-api`; `gen/test` in `gcloud-gen`. `test/media` (in
-progress) is still in `gcloud` but links `gcloud-lwt`, `gcloud-eio` and
-`gcloud-api.storage.v1`: it belongs in `gcloud-api`.
+`gcloud-auth-service-account`, `gcloud-lwt` and `gcloud-eio`; `test/`,
+`test/io` and `test/media` in `gcloud-api`; `gen/test` in `gcloud-gen`.
 
 ## Building and testing
 
@@ -166,6 +195,8 @@ dune test                                  # gen/test and test/
 ./_build/default/checks/live/live_eio.exe
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/live_api/live_lwt.exe  # creates and deletes
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/live_api/live_eio.exe  # resources in p
+GCLOUD_CHECK_PROJECT=p ./_build/default/checks/media/live_lwt.exe     # a bucket in p, ~4 MiB
+GCLOUD_CHECK_PROJECT=p ./_build/default/checks/media/live_eio.exe
 ./_build/default/checks/auth/auth_check.exe # prints the ADC source; no token
 ```
 

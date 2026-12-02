@@ -1,15 +1,15 @@
 == generator report
-  not generated files.insert (media upload) (POST /upload/b/{bucket}/f): media upload (simple) not generated; the metadata-only request is
-  not generated files.get (media download) (GET /b/{bucket}/f/{file}): media download (alt=media) not generated; the metadata request is
   not generated files.watch (HEAD /b/{bucket}/f): HTTP method HEAD
   pages unresolved example.projects.items.aggregatedList: arrays: unreachables
   pages unresolved example.projects.items.keywords: nextPageToken in bytes
   pages unresolved example.projects.items.notes.list: no pageToken parameter or request member
   pages unresolved example.projects.locations.listOdd: arrays: a, b
   operation result example.projects.items.restore: NoSuchSchema not in the document
+  media variant not generated files.archive (media upload): maxSize "lots" not understood
+  media variant not generated files.watch (media download): the method is not generated
   presence not applied Presence.mode: enum: value 0 is MODE_UNSPECIFIED, Discovery's first MODE_A
   presence not applied Presence.wrong: repeated, but not of that shape in Discovery
-example:v1: 35 schemas (8 renamed), 35 types, 6 resources, 28 methods generated, 1 skipped, 2 media variants not generated, 11 paginated (7 resolved), 12 of 87 members plain
+example:v1: 35 schemas (8 renamed), 35 types, 6 resources, 33 methods generated, 1 skipped, media variants: 4 uploads, 2 downloads, 2 not generated, 11 paginated (7 resolved), 12 of 87 members plain
 == schemas_6.mli: Widget_kind
 module Widget_kind : sig
   type t =
@@ -332,3 +332,211 @@ make, zero values given or not:
 {}
 {}
 {"severity":"DEBUG","note":"","limit":0}
+== media: files.mli
+(** {2 Media upload and download}
+
+    Variants of the methods above sending or receiving data (media) rather than metadata. *)
+
+(** Upload variant of {!val-insert}: the data, and the metadata if [body] is given. Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+
+{b Media upload:} simple and multipart ([POST /upload/b/{bucket}/f]), not resumable: the data is held in memory.
+
+{b Media types:} [*/*].
+
+{b Method:} [example.files.insert].
+
+@param body The metadata (optional): the first part of a multipart upload, or what starts a resumable one. *)
+val insert_media :
+  bucket:string ->
+  ?name:string ->
+  ?body:Schemas_10.File.t ->
+  unit ->
+  Schemas_10.File.t Gcloud_media.upload
+
+(** Upload variant of {!val-update}: the data, and the metadata if [body] is given. Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+
+{b Media upload:} simple and multipart ([PUT /upload/b/{bucket}/f/{file}]); resumable ([PUT /resumable/upload/b/{bucket}/f/{file}]).
+
+{b Media types:} [text/*], [image/png].
+
+{b At most:} 1 KiB (1024 bytes).
+
+{b Method:} [example.files.update].
+
+@param body The metadata (optional): the first part of a multipart upload, or what starts a resumable one. *)
+val update_media :
+  bucket:string ->
+  file:string ->
+  ?body:Schemas_10.File.t ->
+  unit ->
+  Schemas_10.File.t Gcloud_media.upload
+
+(** Upload variant of {!val-attach}: the data (the method takes no metadata). Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+
+{b Media upload:} simple ([POST /upload/b/{bucket}/f/{file}:attach]); resumable ([POST /resumable/upload/b/{bucket}/f/{file}:attach]).
+
+{b Media types:} [application/octet-stream].
+
+{b At most:} 2 KiB (2048 bytes).
+
+{b Method:} [example.files.attach]. *)
+val attach_media :
+  bucket:string ->
+  file:string ->
+  ?kind:Kind.t ->
+  unit ->
+  Schemas_10.File.t Gcloud_media.upload
+
+(** Upload variant of {!val-stamp}: the data, and the metadata if [body] is given. Run it with [Gcloud_lwt.Media.upload] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+
+{b Media upload:} simple and multipart ([POST /upload/b/{bucket}/f/{file}:stamp]), not resumable: the data is held in memory.
+
+{b Media types:} [image/*].
+
+{b Method:} [example.files.stamp].
+
+@param body The metadata (optional): the first part of a multipart upload, or what starts a resumable one. *)
+val stamp_media :
+  bucket:string ->
+  file:string ->
+  ?body:Schemas_10.File.t ->
+  unit ->
+  unit Gcloud_media.upload
+
+(** Download variant of {!val-get}: the data instead of the metadata. Run it with [Gcloud_lwt.Media.download] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+
+{b Media download:} [GET /b/{bucket}/f/{file}?alt=media]. A transfer broken off is resumed from the next byte, without a pin to a version of the data: if it changes meanwhile, the bytes may mix two versions.
+
+{b Method:} [example.files.get]. *)
+val get_media :
+  bucket:string ->
+  file:string ->
+  unit ->
+  Gcloud_media.download
+
+(** Download variant of {!val-export}: the data instead of the metadata. Run it with [Gcloud_lwt.Media.download] (or [Gcloud_eio.Media], [Gcloud_async.Media]).
+
+{b Media download:} [GET /b/{bucket}/f/{file}:export?alt=media]. A transfer broken off is resumed from the next byte, without a pin to a version of the data: if it changes meanwhile, the bytes may mix two versions.
+
+{b Method:} [example.files.export]. *)
+val export_media :
+  bucket:string ->
+  file:string ->
+  mime_type:string ->
+  unit ->
+  Gcloud_media.download
+
+
+== media: files.ml
+let insert_media ~bucket ?name ?body () =
+  Gcloud_media.upload
+    ~simple_path:(Stdlib.String.concat "" [ "/upload/b/"; Gcloud_runtime.path_segment (Stdlib.Fun.id bucket); "/f" ])
+    ~accept:[ "*/*" ]
+    (Gcloud_runtime.make ~meth:`POST
+    ?body:(Stdlib.Option.map (fun b -> Gcloud_runtime.Json_body (Schemas_10.File.jsont, b)) body)
+    ~base_url:"https://example.googleapis.com/"
+    ~path:(Stdlib.String.concat "" [ "/b/"; Gcloud_runtime.path_segment (Stdlib.Fun.id bucket); "/f" ])
+    ~query:(Stdlib.List.concat [
+      Gcloud_runtime.Query.opt "name" Stdlib.Fun.id name;
+    ])
+    ~response:(Gcloud_runtime.Json Schemas_10.File.jsont)
+    ())
+
+let update_media ~bucket ~file ?body () =
+  Gcloud_media.upload
+    ~simple_path:(Stdlib.String.concat "" [ "/upload/b/"; Gcloud_runtime.path_segment (Stdlib.Fun.id bucket); "/f/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id file) ])
+    ~resumable_path:(Stdlib.String.concat "" [ "/resumable/upload/b/"; Gcloud_runtime.path_segment (Stdlib.Fun.id bucket); "/f/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id file) ])
+    ~accept:[ "text/*"; "image/png" ]
+    ~max_size:1024L
+    (Gcloud_runtime.make ~meth:`PUT
+    ?body:(Stdlib.Option.map (fun b -> Gcloud_runtime.Json_body (Schemas_10.File.jsont, b)) body)
+    ~base_url:"https://example.googleapis.com/"
+    ~path:(Stdlib.String.concat "" [ "/b/"; Gcloud_runtime.path_segment (Stdlib.Fun.id bucket); "/f/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id file) ])
+    ~response:(Gcloud_runtime.Json Schemas_10.File.jsont)
+    ())
+
+let attach_media ~bucket ~file ?kind () =
+  Gcloud_media.upload
+    ~simple_path:(Stdlib.String.concat "" [ "/upload/b/"; Gcloud_runtime.path_segment (Stdlib.Fun.id bucket); "/f/"; Gcloud_runtime.path_segment (Stdlib.Fun.id file); ":attach" ])
+    ~resumable_path:(Stdlib.String.concat "" [ "/resumable/upload/b/"; Gcloud_runtime.path_segment (Stdlib.Fun.id bucket); "/f/"; Gcloud_runtime.path_segment (Stdlib.Fun.id file); ":attach" ])
+    ~accept:[ "application/octet-stream" ]
+    ~max_size:2048L
+    (Gcloud_runtime.make ~meth:`POST
+    ~base_url:"https://example.googleapis.com/"
+    ~path:(Stdlib.String.concat "" [ "/b/"; Gcloud_runtime.path_segment (Stdlib.Fun.id bucket); "/f/"; Gcloud_runtime.path_segment (Stdlib.Fun.id file); ":attach" ])
+    ~query:(Stdlib.List.concat [
+      Gcloud_runtime.Query.opt "kind" Kind.to_string kind;
+    ])
+    ~response:(Gcloud_runtime.Json Schemas_10.File.jsont)
+    ())
+
+let stamp_media ~bucket ~file ?body () =
+  Gcloud_media.upload
+    ~simple_path:(Stdlib.String.concat "" [ "/upload/b/"; Gcloud_runtime.path_segment (Stdlib.Fun.id bucket); "/f/"; Gcloud_runtime.path_segment (Stdlib.Fun.id file); ":stamp" ])
+    ~accept:[ "image/*" ]
+    (Gcloud_runtime.make ~meth:`POST
+    ?body:(Stdlib.Option.map (fun b -> Gcloud_runtime.Json_body (Schemas_10.File.jsont, b)) body)
+    ~base_url:"https://example.googleapis.com/"
+    ~path:(Stdlib.String.concat "" [ "/b/"; Gcloud_runtime.path_segment (Stdlib.Fun.id bucket); "/f/"; Gcloud_runtime.path_segment (Stdlib.Fun.id file); ":stamp" ])
+    ~response:Gcloud_runtime.Empty
+    ())
+
+let get_media ~bucket ~file () =
+  Gcloud_media.download
+    (get ~bucket ~file ())
+
+let export_media ~bucket ~file ~mime_type () =
+  Gcloud_media.download
+    (export ~bucket ~file ~mime_type ())
+
+
+== media: uploads
+insert: resumable false, accept [*/*], max_size none
+POST https://example.googleapis.com/upload/b/b/f?name=x&uploadType=media
+  Content-Type: application/octet-stream
+  "data"
+x
+POST https://example.googleapis.com/upload/b/b/f?name=x&uploadType=multipart
+  Content-Type: multipart/related; boundary=BOUNDARY
+  "--BOUNDARY\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"x\"}\r\n--BOUNDARY\r\nContent-Type: text/plain\r\n\r\ndata\r\n--BOUNDARY--\r\n"
+x
+update: resumable true, accept [text/*; image/png], max_size 1024
+PUT https://example.googleapis.com/resumable/upload/b/b/f/d/e?uploadType=resumable
+  Content-Type: application/json; charset=UTF-8
+  X-Upload-Content-Type: text/plain
+  X-Upload-Content-Length: 4
+  "{\"name\":\"d/e\"}"
+PUT https://example.googleapis.com/upload/s?upload_id=u
+  Content-Type: text/plain
+  X-GUploader-No-308: yes
+  Content-Range: bytes 0-3/4
+  "data"
+x
+1025 bytes: Gcloud_media: 1025 bytes exceed the method's maximum size (1024)
+attach: resumable true, accept [application/octet-stream], max_size 2048
+POST https://example.googleapis.com/upload/b/b/f/f:attach?kind=LARGE&uploadType=media
+  Content-Type: application/octet-stream
+  "data"
+x
+POST https://example.googleapis.com/resumable/upload/b/b/f/f:attach?uploadType=resumable
+  Content-Type: application/json
+  X-Upload-Content-Type: application/octet-stream
+  X-Upload-Content-Length: 4
+  ""
+PUT https://example.googleapis.com/upload/s?upload_id=u
+  Content-Type: application/octet-stream
+  X-GUploader-No-308: yes
+  Content-Range: bytes 0-3/4
+  "data"
+x
+stamp: resumable false, accept [image/*], max_size none
+POST https://example.googleapis.com/upload/b/b/f/f:stamp?uploadType=media
+  Content-Type: image/png
+  "data"
+== media: downloads
+GET https://example.googleapis.com/b/b/f/d%2Fe?alt=media
+  data: bytes
+  status 200
+GET https://example.googleapis.com/b/b/f/f:export?mimeType=text%2Fcsv&alt=media
+  data: bytes
+  status 200

@@ -139,6 +139,16 @@ module Make (R : RUNNER) = struct
     pr "destroyed: %s" (state v);
     let* v = R.get_version ~project ~version:"1" c "s1" in
     pr "get_version 1: %s" (state v);
+    (* Review 2, nit: a destroy whose answer is lost is retried; the retry
+       finds the version destroyed (FAILED_PRECONDITION). *)
+    let* _ = R.add_version ~project c "s1" "to destroy" in
+    Fake_secretmanager.(fake.lose <- Some "destroy");
+    let* r = attempt (fun () -> R.destroy_version ~project c "s1" "latest") in
+    pr "destroyed, the answer lost: %s"
+      (match r with Ok v -> state v | Error _ as r -> describe r);
+    let* r = attempt (fun () -> R.destroy_version ~project c "s1" "1") in
+    pr "destroying a destroyed version: %s"
+      (match r with Ok v -> state v | Error _ as r -> describe r);
     let* v = R.get_version ~project c "s1" in
     pr "get_version latest: %s" v.name;
     let* n = R.fold_versions ~project c "s1" (fun n _ -> R.return (n + 1)) 0 in

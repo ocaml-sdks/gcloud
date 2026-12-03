@@ -257,7 +257,10 @@ module type S = sig
     string ->
     V1.Secret_version.t io
   (** Destroy its data, irrevocably (or schedule it, if the secret has a
-      [version_destroy_ttl]: the version is then disabled until then). *)
+      [version_destroy_ttl]: the version is then disabled until then).
+      Retried; a version found destroyed (or scheduled) is returned, read
+      back: a retry whose first attempt went through, or a version destroyed
+      before. *)
 
   val fold_versions :
     ?project:string ->

@@ -36,6 +36,10 @@ module type RUNNER = sig
   val cached_client : base_url:string -> Gcloud_runtime.auth -> client
   (** As [client_with], with an in-memory cache ([Client.make ~cache]). *)
 
+  val project_of :
+    ?project:string -> ?quota_project:string -> unit -> string option io
+  (** [Client.project] of an anonymous client made with these. *)
+
   val fold_pages :
     client ->
     ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc io) ->
@@ -853,8 +857,29 @@ module Make (R : RUNNER) = struct
     shown ();
     R.return ()
 
+  (* Client.project, without credentials: the explicit one, the
+     environment's, the quota project. *)
+  let projects () =
+    pr "== Client.project";
+    let show what r =
+      pr "%s: %s" what (Option.value ~default:"none" r);
+      R.return ()
+    in
+    Unix.putenv "GCLOUD_PROJECT" "";
+    Unix.putenv "GOOGLE_CLOUD_PROJECT" "env-p";
+    let* r = R.project_of ~project:"p" ~quota_project:"q" () in
+    let* () = show "~project, GOOGLE_CLOUD_PROJECT, ~quota_project" r in
+    let* r = R.project_of ~quota_project:"q" () in
+    let* () = show "GOOGLE_CLOUD_PROJECT, ~quota_project" r in
+    Unix.putenv "GOOGLE_CLOUD_PROJECT" "";
+    let* r = R.project_of ~quota_project:"q" () in
+    let* () = show "~quota_project" r in
+    let* r = R.project_of () in
+    show "nothing" r
+
   let main server =
     let client = R.client ~base_url:(F.base_url server) in
+    let* () = projects () in
     let* () = per_call server in
     let* () = secrets server in
     let* () = plain_http server in

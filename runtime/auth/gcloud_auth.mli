@@ -256,6 +256,11 @@ val adc_source :
     a reason to look further), else the well-known file if it exists, else
     the metadata server. *)
 
+val env_project : ?getenv:(string -> string option) -> unit -> string option
+(** [GOOGLE_CLOUD_PROJECT], else [GCLOUD_PROJECT] (empty values ignored):
+    the project the environment names, as credentials read it
+    ({!S.project_id}). *)
+
 val gcloud_project :
   ?getenv:(string -> string option) ->
   ?read_file:(string -> (string, string) result) ->

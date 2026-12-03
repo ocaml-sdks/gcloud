@@ -4,13 +4,7 @@ include Gcloud_storage.Make (struct
   include Gcloud_async.Runner
   module Media = Gcloud_async.Media
 
-  let default_project c =
-    match Gcloud_async.Client.credentials c with
-    | None -> Deferred.return None
-    | Some cr ->
-        Deferred.map (Gcloud_async.Auth.project_id cr) ~f:(function
-          | Some p -> Some p
-          | None -> Gcloud_async.Auth.quota_project cr)
+  let default_project = Gcloud_async.Client.project
 end)
 
 let to_pipe s =

@@ -26,6 +26,7 @@ module Client : sig
     ?user_agent:string ->
     ?cache:Openapi_runtime.Cache.t ->
     ?quota_project:string ->
+    ?project:string ->
     ?allow_http:bool ->
     Gcloud_runtime.auth ->
     t
@@ -38,6 +39,7 @@ module Client : sig
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
     ?cache:Openapi_runtime.Cache.t ->
+    ?project:string ->
     ?allow_http:bool ->
     Auth.credentials ->
     t
@@ -55,6 +57,7 @@ module Client : sig
     ?universe_domain:string ->
     ?scopes:string list ->
     ?quota_project:string ->
+    ?project:string ->
     ?signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->
     unit ->
     t Async_kernel.Deferred.t
@@ -62,6 +65,9 @@ module Client : sig
 
   val credentials : t -> Auth.credentials option
   (** The credentials of {!of_credentials} and {!default}. *)
+
+  val project : t -> string option Async_kernel.Deferred.t
+  (** As [Gcloud_lwt.Client.project]. *)
 end
 
 val run :

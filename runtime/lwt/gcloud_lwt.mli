@@ -39,6 +39,7 @@ module Client : sig
     ?user_agent:string ->
     ?cache:Openapi_runtime.Cache.t ->
     ?quota_project:string ->
+    ?project:string ->
     ?allow_http:bool ->
     Gcloud_runtime.auth ->
     t
@@ -70,6 +71,7 @@ module Client : sig
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
     ?cache:Openapi_runtime.Cache.t ->
+    ?project:string ->
     ?allow_http:bool ->
     Auth.credentials ->
     t
@@ -89,6 +91,7 @@ module Client : sig
     ?universe_domain:string ->
     ?scopes:string list ->
     ?quota_project:string ->
+    ?project:string ->
     ?signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->
     unit ->
     t Lwt.t
@@ -98,6 +101,17 @@ module Client : sig
 
   val credentials : t -> Auth.credentials option
   (** The credentials of {!of_credentials} and {!default}. *)
+
+  val project : t -> string option Lwt.t
+  (** The project to use when a call names none (the service layers'
+      default project): the client's [project], else, for credentials
+      ({!of_credentials}, {!default}), their project id
+      ({!Auth.project_id}: [GOOGLE_CLOUD_PROJECT] or [GCLOUD_PROJECT], a
+      service-account key's [project_id], gcloud's configuration for its
+      well-known file, the metadata server), else their quota project; for
+      {!make}'s, [GOOGLE_CLOUD_PROJECT] or [GCLOUD_PROJECT]
+      ({!Gcloud_auth.env_project}), else its [quota_project]. [None]
+      without any. No request but the metadata server's (once, cached). *)
 end
 
 val run :

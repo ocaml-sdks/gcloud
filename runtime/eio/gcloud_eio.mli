@@ -49,6 +49,7 @@ module Client : sig
     ?user_agent:string ->
     ?cache:Openapi_runtime.Cache.t ->
     ?quota_project:string ->
+    ?project:string ->
     ?allow_http:bool ->
     Gcloud_runtime.auth ->
     conn ->
@@ -62,6 +63,7 @@ module Client : sig
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
     ?cache:Openapi_runtime.Cache.t ->
+    ?project:string ->
     ?allow_http:bool ->
     Auth.credentials ->
     conn ->
@@ -80,6 +82,7 @@ module Client : sig
     ?universe_domain:string ->
     ?scopes:string list ->
     ?quota_project:string ->
+    ?project:string ->
     ?signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->
     conn ->
     t
@@ -87,6 +90,9 @@ module Client : sig
       without credentials. *)
 
   val credentials : t -> Auth.credentials option
+
+  val project : t -> string option
+  (** As [Gcloud_lwt.Client.project]. *)
 end
 
 val run :

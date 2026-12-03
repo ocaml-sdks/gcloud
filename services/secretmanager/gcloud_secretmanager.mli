@@ -86,9 +86,9 @@ module type RUNNER = sig
   include Gcloud_runtime.RUNNER
 
   val default_project : client -> string option io
-  (** The project of names given without one: the credentials' project
-      ([Auth.project_id]), else their quota project; [None] for clients
-      without credentials (anonymous, an emulator's). *)
+  (** The project of names given without one: the instances give the
+      client's ([Gcloud_lwt.Client.project] and the like: its [~project],
+      else the credentials', else their quota project). *)
 end
 
 module type S = sig

@@ -36,21 +36,23 @@ module Client = struct
     runner : R.Client.t;
     credentials : credentials;
     quota_project : string option;
+    project : string option;
     allow_http : bool;
   }
 
   let make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?quota_project
-      ?(allow_http = false) auth =
+      ?project ?(allow_http = false) auth =
     {
       runner =
         R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
           (Gcloud_runtime.runner_auth auth);
       credentials = Static auth;
       quota_project;
+      project;
       allow_http;
     }
 
-  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache
+  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache ?project
       ?(allow_http = false) c =
     {
       runner =
@@ -58,11 +60,13 @@ module Client = struct
           (Openapi_runtime.Headers []);
       credentials = Provider c;
       quota_project = None;
+      project;
       allow_http;
     }
 
   let default ?base_url ?timeout ?retry ?log ?user_agent ?cache ?allow_http
-      ?trust_urls ?universe_domain ?scopes ?quota_project ?signer_of_pem () =
+      ?trust_urls ?universe_domain ?scopes ?quota_project ?project
+      ?signer_of_pem () =
     Lwt.bind
       (Auth.default (http ?log ?user_agent ()) ?trust_urls ?universe_domain
          ?scopes ?quota_project ?signer_of_pem ())
@@ -70,11 +74,26 @@ module Client = struct
         | Ok c ->
             Lwt.return
               (of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache
-                 ?allow_http c)
+                 ?project ?allow_http c)
         | Error e -> Lwt.fail (Gcloud_runtime.Error (Gcloud_runtime.Auth e)))
 
   let credentials c =
     match c.credentials with Provider p -> Some p | Static _ -> None
+
+  (* The explicit project, the credentials' (environment, key file, gcloud's
+     configuration, metadata server: Gcloud_auth), else the quota
+     project. *)
+  let project c =
+    match (c.project, c.credentials) with
+    | Some p, _ -> Lwt.return (Some p)
+    | None, Provider cr ->
+        Lwt.map
+          (function Some p -> Some p | None -> Auth.quota_project cr)
+          (Auth.project_id cr)
+    | None, Static _ -> (
+        match Gcloud_auth.env_project () with
+        | Some p -> Lwt.return (Some p)
+        | None -> Lwt.return c.quota_project)
 end
 
 (* No credentials over plain http to another machine, unless allowed. *)

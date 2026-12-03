@@ -214,7 +214,8 @@ module type RUNNER = sig
   include Gcloud_runtime.RUNNER
 
   val project_id : client -> string option io
-  (** The client's default project, if it knows one. *)
+  (** The client's default project, if it knows one: the instances give
+      [Gcloud_lwt.Client.project] and the like. *)
 
   type switch
   (** Where background work runs: [unit] (Lwt, Async), an [Eio.Switch.t]. *)
@@ -236,7 +237,7 @@ module type S = sig
 
   val v : ?project:string -> client -> t
   (** [project]: else the runner's ({!Gcloud_logging.RUNNER.project_id}: the
-      credentials' project, from [GOOGLE_CLOUD_PROJECT], gcloud's
+      client's [~project], else the credentials' project, from [GOOGLE_CLOUD_PROJECT], gcloud's
       configuration or the metadata server, else their quota project). *)
 
   val client : t -> client

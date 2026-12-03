@@ -11,7 +11,8 @@ BigQuery's REST API (`gcloud-api.bigquery.v2`). Written once as a functor
 ## What it offers
 
 - **A handle**: `v ?project ?location client`. The project (billed for
-  queries) defaults to the credentials' project, else their quota project;
+  queries) defaults to the client's (`Gcloud_lwt.Client.project`: its
+  `~project`, else the credentials' project, else their quota project);
   every operation also takes `~project`.
 - **Queries**: `query` runs `jobs.query`, then, if the job is not done
   within `timeout` (10 s, waited on the server), polls

@@ -38,12 +38,13 @@ module Client = struct
     runner : R.Client.t;
     credentials : credentials;
     quota_project : string option;
+    project : string option;
     allow_http : bool;
     conn : conn;
   }
 
   let make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?quota_project
-      ?(allow_http = false) auth conn =
+      ?project ?(allow_http = false) auth conn =
     {
       allow_http;
       runner =
@@ -52,10 +53,11 @@ module Client = struct
           conn;
       credentials = Static auth;
       quota_project;
+      project;
       conn;
     }
 
-  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache
+  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache ?project
       ?(allow_http = false) c conn =
     {
       allow_http;
@@ -64,11 +66,13 @@ module Client = struct
           (Openapi_runtime.Headers []) conn;
       credentials = Provider c;
       quota_project = None;
+      project;
       conn;
     }
 
   let default ?base_url ?timeout ?retry ?log ?user_agent ?cache ?allow_http
-      ?trust_urls ?universe_domain ?scopes ?quota_project ?signer_of_pem conn =
+      ?trust_urls ?universe_domain ?scopes ?quota_project ?project
+      ?signer_of_pem conn =
     match
       Auth.default
         (http ?log ?user_agent conn)
@@ -76,11 +80,26 @@ module Client = struct
     with
     | Ok c ->
         of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache
-          ?allow_http c conn
+          ?project ?allow_http c conn
     | Error e -> raise (Gcloud_runtime.Error (Gcloud_runtime.Auth e))
 
   let credentials c =
     match c.credentials with Provider p -> Some p | Static _ -> None
+
+  (* The explicit project, the credentials' (environment, key file, gcloud's
+     configuration, metadata server: Gcloud_auth), else the quota
+     project. *)
+  let project c =
+    match (c.project, c.credentials) with
+    | Some p, _ -> Some p
+    | None, Provider cr -> (
+        match Auth.project_id cr with
+        | Some p -> Some p
+        | None -> Auth.quota_project cr)
+    | None, Static _ -> (
+        match Gcloud_auth.env_project () with
+        | Some p -> Some p
+        | None -> c.quota_project)
 end
 
 (* No credentials over plain http to another machine, unless allowed. *)

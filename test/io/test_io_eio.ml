@@ -33,6 +33,11 @@ let () =
         let run_with ?headers ?on_response c op =
           Gcloud_eio.run ?headers ?on_response c op
 
+        let project_of ?project ?quota_project () =
+          Gcloud_eio.Client.project
+            (Gcloud_eio.Client.make ?project ?quota_project
+               Gcloud_runtime.Anonymous conn)
+
         let cached_client ~base_url auth =
           Gcloud_eio.Client.make ~base_url ~timeout:10.
             ~retry:Openapi_runtime.Retry.none

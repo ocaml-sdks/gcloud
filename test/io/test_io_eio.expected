@@ -1,3 +1,8 @@
+== Client.project
+~project, GOOGLE_CLOUD_PROJECT, ~quota_project: p
+GOOGLE_CLOUD_PROJECT, ~quota_project: env-p
+~quota_project: q
+nothing: none
 == per-call headers, responses, a cache
 headers, on_response: projects/p/topics/t, statuses 200
   > GET x-check: 1, if-none-match: -, authorization: no

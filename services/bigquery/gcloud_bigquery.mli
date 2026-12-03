@@ -435,7 +435,8 @@ module type RUNNER = sig
   module Media : Gcloud_media.S with type 'a io = 'a io and type client = client
 
   val project_id : client -> string option io
-  (** The client's default project, if it knows one. *)
+  (** The client's default project, if it knows one: the instances give
+      [Gcloud_lwt.Client.project] and the like. *)
 end
 
 module type S = sig
@@ -447,9 +448,10 @@ module type S = sig
 
   val v : ?project:string -> ?location:string -> client -> t
   (** [project]: the default project (billed for queries, owner of datasets
-      and jobs), else the runner's ({!Gcloud_bigquery.RUNNER.project_id}: the credentials'
-      project, from [GOOGLE_CLOUD_PROJECT], gcloud's configuration or the
-      metadata server, else their quota project); [location]: of new
+      and jobs), else the runner's ({!Gcloud_bigquery.RUNNER.project_id}:
+      the client's [~project], else the credentials' project, from
+      [GOOGLE_CLOUD_PROJECT], gcloud's configuration or the metadata
+      server, else their quota project); [location]: of new
       datasets and jobs (default: BigQuery's, [US]). *)
 
   val client : t -> client

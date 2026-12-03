@@ -597,7 +597,7 @@ by name, located, the client elsewhere: https://byname.europe-west1.rep.googleap
 by name, global: https://byname.googleapis.com/
 by name, global, the client in europe-west1: https://byname.googleapis.com/
 by name, locations/global: https://byname.googleapis.com/
-by name, a location without endpoint: https://byname.googleapis.com/
+by name, a location without endpoint: Invalid_argument the resource name's location: https://byname.googleapis.com/ lists no regional endpoint for mars-north1 (it has: europe-west1)
 universe example.goog: https://example.europe-west1.rep.example.goog/
 universe googleapis.com: https://example.googleapis.com/
 universe, another host: http://localhost:8085/

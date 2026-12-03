@@ -142,3 +142,10 @@ PATCH https://run.googleapis.com/v2/projects/p/locations/l/services/s?updateMask
   "a b?c#d[e]f" -> a%20b%3Fc%23d%5Be%5Df
   "x!$&'()*,;=:y" -> x!$&'()*,;=:y
   "caf\195\169" -> caf%C3%A9
+== Endpoint.resolve
+  Pub/Sub, client in europe-west1: https://pubsub.europe-west1.rep.googleapis.com/
+  Pub/Sub, client in mars-1: Invalid_argument: the client's ~location: https://pubsub.googleapis.com/ lists no regional endpoint for mars-1
+  IAM Credentials (no regional endpoint), client in europe-west1: https://iamcredentials.googleapis.com/
+  Secret Manager, a regional secret in europe-west1: https://secretmanager.europe-west1.rep.googleapis.com/
+  Secret Manager, a global secret, client in us-east1: https://secretmanager.googleapis.com/
+  Secret Manager, a secret in mars-1 (no endpoint listed): Invalid_argument: the resource name's location: https://secretmanager.googleapis.com/ lists no regional endpoint for mars-1

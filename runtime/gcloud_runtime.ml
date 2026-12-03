@@ -398,14 +398,26 @@ module Endpoint = struct
         if a.by_name then
           (* Its global resources are on the global endpoint only (Secret
              Manager: live), whatever the client's location. *)
-          match
-            Option.bind (location_of_path op.path) (url ~kind:Regional a)
-          with
-          | Some u -> { op with base_url = Some u }
+          match location_of_path op.path with
           | None -> op
+          | Some l -> (
+              (* Its regional resources are on their regional endpoint
+                 only: the global one would answer an error (review 2,
+                 finding 8). *)
+              match url ~kind:Regional a l with
+              | Some u -> { op with base_url = Some u }
+              | None ->
+                  no_endpoint ~what:"the resource name's location"
+                    ~kind:Regional a l)
         else
           match location with
           | None -> op
+          | Some _ when locations ~kind:Regional a = [] ->
+              (* No regional endpoint at all (IAM Credentials, STS's
+                 global... ): nothing to choose; a Storage client in a
+                 location signs URLs through IAM Credentials (review 2,
+                 finding 7). *)
+              op
           | Some l -> (
               match url ~kind:Regional a l with
               | Some u -> { op with base_url = Some u }

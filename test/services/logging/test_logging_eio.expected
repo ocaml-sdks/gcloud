@@ -1,7 +1,7 @@
 == Eio: entries.write
   > POST /v2/entries:write {"entries":[{"severity":"INFO","textPayload":"hello"},{"jsonPayload":{"k":"v"},"logName":"projects/p/logs/other%2Flog","trace":"t1"}],"labels":{"l":"1"},"logName":"projects/p/logs/app","resource":{"labels":{"project_id":"p"},"type":"global"}}
 == Eio: the writer: count, delay, flush, close
-  after 4 entries and 0.1 s: 1 writes
+  after 4 entries and 0.3 s: 1 writes
   after the delay: 2 writes
   after flush: 3 writes
   > write [1 2 3]

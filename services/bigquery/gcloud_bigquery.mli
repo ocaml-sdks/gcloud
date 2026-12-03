@@ -10,10 +10,11 @@
     Everything here goes through the REST API ([jobs.query],
     [jobs.getQueryResults], [tabledata.list]: rows as JSON). The BigQuery
     Storage Read and Write APIs are gRPC only and out of scope: large
-    results are read page by page as JSON, about an order of magnitude
-    slower than the Storage Read API's parallel Arrow streams (the official
-    clients switch to it above a few pages), and loading is by
-    [insertAll] or load jobs, not the Storage Write API.
+    results are read page by page as JSON, one request at a time, where
+    the Storage Read API streams them in parallel as Arrow or Avro (the
+    official clients use it for large results; the difference was not
+    measured here), and loading is by [insertAll] or load jobs, not the
+    Storage Write API.
 
     Failures are [Gcloud_runtime.Error] (API errors, timeouts), except a
     job that ends with an error: {!Gcloud_bigquery.exception-Job_failed}. *)
@@ -145,7 +146,11 @@ module Value : sig
       FLOAT64 as a number ([NaN] and infinities as strings), BYTES in
       base64, TIMESTAMP in RFC 3339 (microseconds, [Z]), DATE, TIME,
       DATETIME, INTERVAL as their text, a RANGE as [{"start","end"}],
-      arrays and structs as JSON arrays and objects, NULL as [null]. *)
+      arrays and structs as JSON arrays and objects, NULL as [null].
+      Checked live through [insertAll] for INT64, STRING, FLOAT64,
+      TIMESTAMP, ARRAY and STRUCT columns (and DATE, TIMESTAMP, NUMERIC...
+      as parameters, which use their own text forms, {!Param.to_raw}); the
+      other forms are BigQuery's documented ones, not checked. *)
 
   val time_of_string : string -> (time, string) result
   (** [HH:MM:SS], with up to 9 fractional digits. *)
@@ -402,8 +407,8 @@ type estimate = {
 
 type insert_row = { insert_id : string option; json : Jsont.json }
 (** A row of [insertAll]: a JSON object whose members are columns, and an
-    insert id with which BigQuery drops duplicates (best effort, for about
-    a minute). *)
+    insert id with which BigQuery drops duplicates (best effort, for a
+    short while: BigQuery's documentation; not measured here). *)
 
 val insert_row : ?insert_id:string -> (string * Value.t) list -> insert_row
 (** A row from values ({!Value.to_json}). *)
@@ -514,7 +519,12 @@ module type S = sig
   val all_rows : t -> page -> Row.t list io
   (** The rows of this page and the following ones, all in memory. *)
 
-  (** {2 Datasets} *)
+  (** {2 Datasets}
+
+      Reads ([get_dataset], [list_datasets]) and [delete_dataset] are
+      retried after transport errors, 408 and 5xx (GET, DELETE); a retried
+      deletion can then answer 404 although the first attempt succeeded.
+      [create_dataset] is not retried (POST). *)
 
   val create_dataset :
     ?project:string ->
@@ -546,7 +556,10 @@ module type S = sig
   (** [delete_contents] (default [false]): its tables too, else a dataset
       that is not empty is not deleted (400). *)
 
-  (** {2 Tables} *)
+  (** {2 Tables}
+
+      Retries as for datasets: reads and [delete_table] are retried,
+      [create_table] is not. *)
 
   val create_table :
     ?project:string ->
@@ -645,7 +658,9 @@ module type S = sig
   (** {2 Jobs}
 
       Extract and copy jobs (and anything else) are started with the
-      generated [Gcloud_bigquery_v2.Jobs.insert] and waited for here. *)
+      generated [Gcloud_bigquery_v2.Jobs.insert] and waited for here.
+      [get_job] and {!wait_job}'s polls are retried (GET); [cancel_job] is
+      retried too (cancelling twice is harmless). *)
 
   val job_ref : V2.Job.t -> job_ref
   (** Raises [Invalid_argument] if the job has no reference. *)

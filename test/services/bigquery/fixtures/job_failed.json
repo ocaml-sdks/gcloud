@@ -9,8 +9,8 @@
       "query": "SELECT ERROR('boom') AS x",
       "destinationTable": {
         "projectId": "my-project",
-        "datasetId": "_388361098b2492d770fb716ccb3988897056fd77",
-        "tableId": "anon335ddfbb4f48a7eb3fdef9c1d285cfa8a1c1b7cde2c3d5d70cb397bb4c985929"
+        "datasetId": "_0123456789abcdef",
+        "tableId": "anon0123456789abcdef"
       },
       "writeDisposition": "WRITE_TRUNCATE",
       "priority": "INTERACTIVE",

@@ -145,9 +145,9 @@ ones; `Bq.Runner` is what the instance was made from.
 
 - **REST only.** The BigQuery Storage Read and Write APIs are gRPC only
   and not here. Large results are read page by page as JSON through
-  `jobs.getQueryResults` or `tabledata.list`, one page at a time: about
-  an order of magnitude slower than the Storage Read API's parallel Arrow
-  streams, which the official clients switch to beyond a few pages. Use
+  `jobs.getQueryResults` or `tabledata.list`, one page at a time, where
+  the Storage Read API streams them in parallel as Arrow or Avro (the
+  official clients use it for large results; not measured here). Use
   an export job to Cloud Storage for big extracts. Loading is by
   `insertAll` or load jobs, not the Storage Write API (no exactly-once
   streams).

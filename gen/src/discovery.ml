@@ -665,6 +665,15 @@ let pages ~schema_of ?override (m : json) =
    item followed by a paragraph: the text goes back on the item's line. *)
 let list_item = Str.regexp "^\\([ \t]*[-*]\\)[ \t]*\n[ \t]*\\([^ \t\n]\\)"
 
+(* A code span of backslashes only (`\`): in odoc, [\] escapes the closing
+   bracket, and there is no escape for a final backslash; a space after it
+   reads the same. *)
+let backslashes = Str.regexp "\\([^`]\\|^\\)`\\(\\\\+\\)`"
+
+let fix_doc d =
+  Str.global_replace backslashes "\\1`\\2 `"
+    (Str.global_replace list_item "\\1 \\2" d)
+
 let rec fix_docs (j : json) : json =
   match j with
   | `Assoc kv ->
@@ -672,15 +681,13 @@ let rec fix_docs (j : json) : json =
         (List.map
            (fun (k, v) ->
              match (k, v) with
-             | "description", `String d ->
-                 (k, `String (Str.global_replace list_item "\\1 \\2" d))
+             | "description", `String d -> (k, `String (fix_doc d))
              | "enumDescriptions", `List l ->
                  ( k,
                    `List
                      (List.map
                         (function
-                          | `String d ->
-                              `String (Str.global_replace list_item "\\1 \\2" d)
+                          | `String d -> `String (fix_doc d)
                           | x -> x)
                         l) )
              | _ -> (k, fix_docs v))

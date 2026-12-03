@@ -12,3 +12,11 @@ iamcredentials v1
 sts v1
 cloudresourcemanager v3
 logging v2
+firestore v1
+datastore v1
+cloudkms v1
+cloudtasks v2
+cloudscheduler v1
+cloudfunctions v2
+monitoring v3
+artifactregistry v1

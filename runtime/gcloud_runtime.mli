@@ -98,7 +98,7 @@ val check_plain_http :
     Each API has a global root URL ([https://secretmanager.googleapis.com/]),
     which its operations carry; 78 APIs also list regional or locational
     endpoints in their Discovery documents. A generated library describes
-    its API with an {!Endpoint.api} ([Gcloud_secretmanager_v1.endpoints]),
+    its API with an {!Endpoint.type-api} ([Gcloud_secretmanager_v1.endpoints]),
     registered when its operations' modules are initialised, so that the
     runners find it from an operation's root URL. *)
 module Endpoint : sig

@@ -497,3 +497,47 @@ unit removed; 4.14 set and js links checked).
    read-only paths from the generator); the port should do the same, or
    the task replacing gcloud's patches by upstream's brings finding 9
    back.
+
+## Checks (2026-12-03, code of 7c677ea, openapi-gen 07887a9)
+
+Every command under a cgroup limit (6G builds, 2G programs, 8G the
+all-documents run, no swap) and a timeout.
+
+OCaml 5.4 (dune 3.24): in a fresh build directory, `DUNE_CACHE=disabled`:
+`dune build @default @runtest` (46 test outputs; peak RSS 381 MB, the
+compilers), `dune build @doc` (0 warnings), `@fmt`; `gen/gen-api.sh` twice
+(the same md5 of every file of `api/`, `dune-project` and the API opam
+files, as committed); `opam lint` (30 files). Each package alone (`dune
+build -p P @install @runtest`, release profile) in a clean clone, against
+openapi-gen cloned at `07887a9` and the packages before it installed in a
+prefix: 30 of 30. All documents (`gcloud-scratch/fix2/scripts/genall_par.sh`,
+the generator of 7c677ea, `gen/annotations`): 523 of 523 generated, the
+usual 322 compiled, 0 failed (8.5 min; tree deleted). The 45 test programs
+one by one: all pass, the largest at 107 MB.
+
+OCaml 4.14 (`4.14.2` switch, dune 3.25; nothing installed there): the 4.14
+set in the workspace (`--build-dir _build_414 --only-packages`, cache
+disabled), `@install @runtest`: 24 test outputs, the Logs, loop and names
+tests among them; each package alone as above against a 4.14 prefix
+(openapi-runtime, openapi-gen, openapi-lwt, -curl, -cohttp at `07887a9`):
+26 of 26; the checks' Lwt executables built.
+
+Live, project of the brief, user credentials, both runners on 5.4:
+`checks/auth/auth_check`, `checks/live`, `checks/auth/live_{lwt,eio}`
+(impersonation and key sections skipped: not set), `checks/services/*`
+(storage with Async too; 0 failures each), `checks/media` (all passed),
+`checks/live_api` (0 failures), js_of_ocaml under node (`smoke`, `gzip`,
+`storage_js`, `signing_js`: 28 vectors). These binaries were rebuilt
+while the run went on: the first ones (auth, live, storage, Pub/Sub with
+Lwt) are of `7c5f326`, the rest of `7c677ea` (in between: the project
+check of Pub/Sub's listings and Logging's `list_logs`, tests, docs). On
+4.14, Lwt, code of 7c677ea: `auth_check`, `checks/live`,
+`checks/auth/live_lwt`, `checks/services/*` (0 failures each),
+`checks/media` (all passed). No `gcloud-ocaml-check-*` resource left
+(topics, subscriptions, snapshots, secrets global and regional, buckets
+live and soft-deleted, Run services, datasets, logs).
+Eio over TLS with `Logs` at Debug, one request: the token and the body in
+`tls.tracing`'s hexdumps (counts only).
+
+Not run: the workflows on GitHub (`opam-alone` and the fence written, not
+run); OCaml 5.1; the cohttp backend live; `live.yml`.

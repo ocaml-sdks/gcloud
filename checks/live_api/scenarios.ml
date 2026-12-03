@@ -699,6 +699,78 @@ module Make (R : RUNNER) = struct
     in
     check "storage: label patched"
       (Option.bind b.labels (G.String_map.find_opt "phase") = Some "3");
+    (* Merge-patch removals (G.with_nulls): a label, a scalar, the
+       lifecycle, sent as null, beside a label set. *)
+    let* (b : S.Bucket.t) =
+      R.run
+        (S.Buckets.patch ~bucket:b1
+           ~body:
+             (S.Bucket.make
+                ~labels:(G.String_map.singleton "env" "check")
+                ~default_event_based_hold:true
+                ~lifecycle:
+                  (S.Bucket_lifecycle.make
+                     ~rule:
+                       [
+                         S.Bucket_lifecycle_rule_item.make
+                           ~action:
+                             (S.Bucket_lifecycle_rule_item_action.make
+                                ~type_:"Delete" ())
+                           ~condition:
+                             (S.Bucket_lifecycle_rule_item_condition.make
+                                ~age:30 ())
+                           ();
+                       ]
+                     ())
+                ())
+           ())
+    in
+    let labels (b : S.Bucket.t) =
+      String.concat ","
+        (List.map
+           (fun (k, v) -> k ^ "=" ^ v)
+           (G.String_map.bindings
+              (Option.value ~default:G.String_map.empty b.labels)))
+    in
+    let describe (b : S.Bucket.t) =
+      Printf.sprintf
+        "labels %s, default event-based hold %s, lifecycle rules %d" (labels b)
+        (match b.default_event_based_hold with
+        | Some h -> string_of_bool h
+        | None -> "absent")
+        (match b.lifecycle with
+        | Some { rule = Some l } -> List.length l
+        | _ -> 0)
+    in
+    pr "storage: set: %s" (describe b);
+    let* (b : S.Bucket.t) =
+      R.run
+        (G.with_nulls
+           [
+             [ "labels"; "phase" ]; [ "defaultEventBasedHold" ]; [ "lifecycle" ];
+           ]
+           (S.Buckets.patch ~bucket:b1
+              ~body:
+                (S.Bucket.make ~labels:(G.String_map.singleton "team" "a") ())
+              ()))
+    in
+    pr "storage: after nulls: %s" (describe b);
+    check "storage: a label removed, one set, the lifecycle cleared"
+      (labels b = "env=check,team=a"
+      &&
+      match b.lifecycle with
+      | Some { rule = Some (_ :: _) } -> false
+      | _ -> true);
+    (* defaultEventBasedHold sent as null is ignored (live, 2026-12-03): it
+       is cleared with false. *)
+    let* (b : S.Bucket.t) =
+      R.run
+        (S.Buckets.patch ~bucket:b1
+           ~body:(S.Bucket.make ~default_event_based_hold:false ())
+           ())
+    in
+    check "storage: default event-based hold cleared with false"
+      (b.default_event_based_hold <> Some true);
     let* () =
       expect_error "storage: 409, a bucket created twice" (fun () -> insert b1)
     in

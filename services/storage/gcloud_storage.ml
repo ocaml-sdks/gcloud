@@ -931,19 +931,18 @@ module Make (R : RUNNER) = struct
                  "Gcloud_storage: no project (none in the credentials): give \
                   ~project"))
 
-  (* JSON bodies with nulls (removals), which the generated types cannot
-     express. *)
-  module J = struct
-    let mem k v = Jsont.Json.mem (Jsont.Json.name k) v
-    let obj l = Jsont.Json.object' l
-    let string = Jsont.Json.string
-    let null () = Jsont.Json.null ()
-    let removable = function "" -> null () | s -> string s
-    let opt k f = function None -> [] | Some v -> [ mem k (f v) ]
-
-    let body json (op : _ G.op) : _ G.op =
-      { op with body = Some (G.Json_body (Jsont.json, json)) }
-  end
+  (* Entries set ([Some]) and removed ([None], sent as null by
+     Gcloud_runtime.with_nulls): the map of those set ([None] if none), the
+     keys of those removed. *)
+  let split_removals = function
+    | None -> (None, [])
+    | Some l ->
+        let set =
+          List.filter_map (fun (k, v) -> Option.map (fun v -> (k, v)) v) l
+        and removed =
+          List.filter_map (fun (k, v) -> if v = None then Some k else None) l
+        in
+        ((if set = [] then None else Some (string_map set)), removed)
 
   let span_seconds s = Int64.of_float (Float.round (Ptime.Span.to_float_s s))
 
@@ -1015,38 +1014,29 @@ module Make (R : RUNNER) = struct
 
     let update ?labels ?versioning ?soft_delete_retention
         ?if_metageneration_match ?user_project client name =
-      let json =
-        J.obj
-          (J.opt "labels"
-             (fun l ->
-               J.obj
-                 (List.map
-                    (fun (k, v) ->
-                      J.mem k
-                        (match v with
-                        | Some v -> J.string v
-                        | None -> J.null ()))
-                    l))
-             labels
-          @ J.opt "versioning"
-              (fun b -> J.obj [ J.mem "enabled" (Jsont.Json.bool b) ])
-              versioning
-          @ J.opt "softDeletePolicy"
-              (fun s ->
-                J.obj
-                  [
-                    J.mem "retentionDurationSeconds"
-                      (J.string (Int64.to_string (span_seconds s)));
-                  ])
-              soft_delete_retention)
+      let set, removed = split_removals labels in
+      let body =
+        V1.Bucket.make ?labels:set
+          ?versioning:
+            (Option.map
+               (fun enabled -> V1.Bucket_versioning.make ~enabled ())
+               versioning)
+          ?soft_delete_policy:
+            (Option.map
+               (fun s ->
+                 V1.Bucket_soft_delete_policy.make
+                   ~retention_duration_seconds:(span_seconds s) ())
+               soft_delete_retention)
+          ()
       in
       map bucket_of_raw
         (R.run
            ~idempotent:(if_metageneration_match <> None)
            client
-           (J.body json
-              (B.patch ~bucket:name ?if_metageneration_match ?user_project
-                 ~body:(V1.Bucket.make ()) ())))
+           (G.with_nulls
+              (List.map (fun k -> [ "labels"; k ]) removed)
+              (B.patch ~bucket:name ?if_metageneration_match ?user_project ~body
+                 ())))
 
     let delete_objects ?user_project client name =
       let objects =
@@ -1213,33 +1203,31 @@ module Make (R : RUNNER) = struct
         ?content_language ?cache_control ?metadata ?generation
         ?if_generation_match ?if_metageneration_match ?user_project client
         ~bucket ~name () =
-      let json =
-        J.obj
-          (J.opt "contentType" J.removable content_type
-          @ J.opt "contentEncoding" J.removable content_encoding
-          @ J.opt "contentDisposition" J.removable content_disposition
-          @ J.opt "contentLanguage" J.removable content_language
-          @ J.opt "cacheControl" J.removable cache_control
-          @ J.opt "metadata"
-              (fun l ->
-                J.obj
-                  (List.map
-                     (fun (k, v) ->
-                       J.mem k
-                         (match v with
-                         | Some v -> J.string v
-                         | None -> J.null ()))
-                     l))
-              metadata)
+      (* "" removes a member: sent as null. *)
+      let member k v =
+        match v with Some "" -> (None, [ [ k ] ]) | v -> (v, [])
+      in
+      let content_type, n1 = member "contentType" content_type in
+      let content_encoding, n2 = member "contentEncoding" content_encoding in
+      let content_disposition, n3 =
+        member "contentDisposition" content_disposition
+      in
+      let content_language, n4 = member "contentLanguage" content_language in
+      let cache_control, n5 = member "cacheControl" cache_control in
+      let metadata, removed = split_removals metadata in
+      let body =
+        V1.Object.make ?content_type ?content_encoding ?content_disposition
+          ?content_language ?cache_control ?metadata ()
       in
       map obj_of_raw
         (R.run
            ~idempotent:(if_metageneration_match <> None)
            client
-           (J.body json
+           (G.with_nulls
+              (n1 @ n2 @ n3 @ n4 @ n5
+              @ List.map (fun k -> [ "metadata"; k ]) removed)
               (O.patch ~bucket ~object_:name ?generation ?if_generation_match
-                 ?if_metageneration_match ?user_project
-                 ~body:(V1.Object.make ()) ())))
+                 ?if_metageneration_match ?user_project ~body ())))
 
     let delete ?generation ?if_generation_match ?if_metageneration_match
         ?user_project client ~bucket ~name =

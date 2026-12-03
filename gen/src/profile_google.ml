@@ -109,6 +109,19 @@ let docs ?lib o =
   (match str "operationId" o with
     | Some id -> [ "{b Method:} " ^ code id ^ "." ]
     | None -> [])
+  (* The REST-first APIs' patches are merge patches: null removes. *)
+  @ (match str "operationId" o with
+    | Some id
+      when String.ends_with ~suffix:".patch" id
+           && List.mem_assoc
+                (List.hd (String.split_on_char '.' id))
+                presence_excluded ->
+        [
+          "{b Removing members:} a merge patch: a member, or a map's entry, \
+           sent as [null] is removed (some scalars are cleared with their \
+           zero value instead); see [Gcloud_runtime.with_nulls].";
+        ]
+    | _ -> [])
   @ (match Profile.strings "x-google-scopes" o with
     | [] -> []
     | l ->

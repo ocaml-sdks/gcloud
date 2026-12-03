@@ -229,10 +229,7 @@ module Job : sig
     functional_type : Job_functional_type.t;
         (** Optional. The functional type of the Job. *)
     generation : int64;
-        [@ocaml.doc
-          "Output only. A number that monotonically increases every time the \
-           user modifies the desired state. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Output only. A number that monotonically increases every time the user modifies the desired state. *)
     labels : string Gcloud_runtime.String_map.t;
         (** Unstructured key value map that can be used to organize and categorize objects. User-provided labels are shared with Google's billing system, so they can be used to filter, or break down billing charges by team, component, environment, state, etc. For more information, visit https://cloud.google.com/resource-manager/docs/creating-managing-labels or https://cloud.google.com/run/docs/configuring/labels. Cloud Run API v2 does not support labels with [run.googleapis.com], [cloud.googleapis.com], [serving.knative.dev], or [autoscaling.knative.dev] namespaces, and they will be rejected. All system labels in v1 now have a corresponding field in v2 Job. *)
     last_modifier : string;
@@ -249,11 +246,7 @@ module Job : sig
            projects/\\{project\\}/locations/\\{location\\}/jobs/\\{job\\} \
            Absent or null in a response: [\"\"], as an empty value."]
     observed_generation : int64;
-        [@ocaml.doc
-          "Output only. The generation of this Job. See comments in \
-           [reconciling] for additional information on reconciliation process \
-           in Cloud Run. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Output only. The generation of this Job. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
     reconciling : bool;
         (** Output only. Returns true if the Job is currently being acted upon by the system to bring it into the desired state. When a new Job is created, or an existing one is updated, Cloud Run will asynchronously perform all necessary steps to bring the Job to the desired state. This process is called reconciliation. While reconciliation is in process, [observed_generation] and [latest_succeeded_execution], will have transient values that might mismatch the intended state: Once reconciliation is over (and this field is false), there are two possible outcomes: reconciliation succeeded and the state matches the Job, or there was an error, and reconciliation failed. This state can be found in [terminal_condition.state]. If reconciliation succeeded, the following fields will match: [observed_generation] and [generation], [latest_succeeded_execution] and [latest_created_execution]. If reconciliation failed, [observed_generation] and [latest_succeeded_execution] will have the state of the last succeeded execution or empty for newly created Job. Additional information on the failure can be found in [terminal_condition] and [conditions]. *)
     run_execution_token : string option;

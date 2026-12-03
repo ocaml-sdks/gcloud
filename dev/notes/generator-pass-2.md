@@ -232,7 +232,9 @@ without credentials.
   `""`, and absence too (`~dec_absent`); a malformed base64 value is a
   decoding error, not `""` (`Openapi_runtime.base64` raises on a bad
   character; the Storage note said "malformed": it is absent or null).
-  Generated docs of plain string and bytes members now say so.
+  Generated docs of plain string and bytes members now say so (607
+  members in `api/`; not the 64-bit integers, strings in JSON whose zero
+  is `0L`: a first version noted them too, fixed before the check).
 - **`uint32` parameters**: `int` (`?max_results:int`), checked when the
   request is made (`Gcloud_runtime.uint32_int_to_string`:
   `Invalid_argument` outside [0, 2^32-1]); members stay

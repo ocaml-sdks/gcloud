@@ -349,19 +349,11 @@ module Cloud_storage_config : sig
            naming requirements}. Must not end in \"/\". Absent or null in a \
            response: [\"\"], as an empty value."]
     max_bytes : int64;
-        [@ocaml.doc
-          "Optional. The maximum bytes that can be written to a Cloud Storage \
-           file before a new file is created. Min 1 KB, max 10 GiB. The \
-           max_bytes limit may be exceeded in cases where messages are larger \
-           than the limit. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Optional. The maximum bytes that can be written to a Cloud Storage file before a new file is created. Min 1 KB, max 10 GiB. The max_bytes limit may be exceeded in cases where messages are larger than the limit. *)
     max_duration : Ptime.Span.t option;
         (** Optional. The maximum duration that can elapse before a new Cloud Storage file is created. Min 1 minute, max 10 minutes, default 5 minutes. May not exceed the subscription's acknowledgment deadline. *)
     max_messages : int64;
-        [@ocaml.doc
-          "Optional. The maximum number of messages that can be written to a \
-           Cloud Storage file before a new file is created. Min 1000 messages. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. The maximum number of messages that can be written to a Cloud Storage file before a new file is created. Min 1000 messages. *)
     service_account_email : string;
         [@ocaml.doc
           "Optional. The service account to use to write to Cloud Storage. The \

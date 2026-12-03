@@ -379,10 +379,7 @@ module Source_location : sig
            language. For example: qual.if.ied.Class.method (Java), \
            dir/package.func (Go), function (Python). Absent or null in a \
            response: [\"\"], as an empty value."]
-    line : int64;
-        [@ocaml.doc
-          "Line within the source file. Absent or null in a response: [\"\"], \
-           as an empty value."]
+    line : int64;  (** Line within the source file. *)
   }
 
   val jsont : t Jsont.t
@@ -485,9 +482,7 @@ module Request_log : sig
     line : Log_line.t list;
         (** A list of log lines emitted by the application while serving this request. *)
     mega_cycles : int64;
-        [@ocaml.doc
-          "Number of CPU megacycles used to process request. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Number of CPU megacycles used to process request. *)
     method_ : string;
         [@ocaml.doc
           "Request method. Example: \"GET\", \"HEAD\", \"PUT\", \"POST\", \
@@ -526,10 +521,7 @@ module Request_log : sig
            the resource would be \"/app?name=val\". The fragment identifier, \
            which is identified by the # character, is not included. Absent or \
            null in a response: [\"\"], as an empty value."]
-    response_size : int64;
-        [@ocaml.doc
-          "Size in bytes sent back to client by request. Absent or null in a \
-           response: [\"\"], as an empty value."]
+    response_size : int64;  (** Size in bytes sent back to client by request. *)
     source_reference : Source_reference.t list;
         (** Source code for the application that handled this request. There can be more than one source reference per deployed application if source code is distributed among multiple repositories. *)
     span_id : string option;

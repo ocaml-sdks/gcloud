@@ -797,10 +797,12 @@ let mark_plain ~presence ~ignored name (original : json) (lifted : json) =
                                   match
                                     ( List.assoc_opt "type" pk,
                                       List.assoc_opt "enum" pk,
+                                      List.assoc_opt "format" pk,
                                       List.assoc_opt "description" pk )
                                   with
                                   | ( Some (`String "string"),
                                       None,
+                                      (None | Some (`String "byte")),
                                       Some (`String d) ) ->
                                       let note =
                                         "Absent or null in a response: `\"\"`, \

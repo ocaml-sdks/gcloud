@@ -518,10 +518,7 @@ end
 module Git_source_dependency : sig
   type t = {
     depth : int64;
-        [@ocaml.doc
-          "Optional. How much history should be fetched for the build (default \
-           1, -1 for all history). Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Optional. How much history should be fetched for the build (default 1, -1 for all history). *)
     dest_path : string;
         [@ocaml.doc
           "Required. Where should the files be placed on the worker. Absent or \
@@ -928,8 +925,7 @@ module Build_options : sig
            minimum disk size that will be allocated for the build -- the build \
            may run with a larger disk than requested. At present, the maximum \
            disk size is 4000GB; builds that request more than the maximum are \
-           rejected with an error. Absent or null in a response: [\"\"], as an \
-           empty value."]
+           rejected with an error."]
     dynamic_substitutions : bool;
         (** Option to specify whether or not to apply bash style string operations to the substitutions. NOTE: this is always enabled for triggered builds and cannot be overridden in the build configuration file. *)
     enable_structured_logging : bool;
@@ -1364,10 +1360,7 @@ module Results : sig
     npm_packages : Uploaded_npm_package.t list;
         (** Npm packages uploaded to Artifact Registry at the end of the build. *)
     num_artifacts : int64;
-        [@ocaml.doc
-          "Number of non-container artifacts uploaded to Cloud Storage. Only \
-           populated when artifacts are uploaded to Cloud Storage. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Number of non-container artifacts uploaded to Cloud Storage. Only populated when artifacts are uploaded to Cloud Storage. *)
     python_packages : Uploaded_python_package.t list;
         (** Python artifacts uploaded to Artifact Registry at the end of the build. *)
     resource_usage : Build_resource_usage.t option;
@@ -1588,10 +1581,7 @@ module Storage_source_devtools_cloudbuild_v1 : sig
            Bucket Name Requirements}). Absent or null in a response: [\"\"], \
            as an empty value."]
     generation : int64;
-        [@ocaml.doc
-          "Optional. Cloud Storage generation for the object. If the \
-           generation is omitted, the latest generation will be used. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Optional. Cloud Storage generation for the object. If the generation is omitted, the latest generation will be used. *)
     object_ : string;
         [@ocaml.doc
           "Required. Cloud Storage object containing the source. This object \
@@ -1627,10 +1617,7 @@ module Storage_source_manifest : sig
            Bucket Name Requirements}). Absent or null in a response: [\"\"], \
            as an empty value."]
     generation : int64;
-        [@ocaml.doc
-          "Cloud Storage generation for the object. If the generation is \
-           omitted, the latest generation will be used. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Cloud Storage generation for the object. If the generation is omitted, the latest generation will be used. *)
     object_ : string;
         [@ocaml.doc
           "Required. Cloud Storage object containing the source manifest. This \

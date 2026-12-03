@@ -132,10 +132,7 @@ end
 @canonical Gcloud_logging_v2.Copy_log_entries_response *)
 module Copy_log_entries_response : sig
   type t = {
-    log_entries_copied_count : int64;
-        [@ocaml.doc
-          "Number of log entries copied. Absent or null in a response: [\"\"], \
-           as an empty value."]
+    log_entries_copied_count : int64;  (** Number of log entries copied. *)
   }
 
   val jsont : t Jsont.t
@@ -151,10 +148,7 @@ end
 module Http_request : sig
   type t = {
     cache_fill_bytes : int64;
-        [@ocaml.doc
-          "The number of HTTP response bytes inserted into cache. Set only \
-           when a cache fill was attempted. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The number of HTTP response bytes inserted into cache. Set only when a cache fill was attempted. *)
     cache_hit : bool;
         (** Whether or not an entity was served from cache (with or without validation). *)
     cache_lookup : bool;  (** Whether or not a cache lookup was attempted. *)
@@ -183,10 +177,7 @@ module Http_request : sig
           "The request method. Examples: \"GET\", \"HEAD\", \"PUT\", \"POST\". \
            Absent or null in a response: [\"\"], as an empty value."]
     request_size : int64;
-        [@ocaml.doc
-          "The size of the HTTP request message in bytes, including the \
-           request headers and the request body. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The size of the HTTP request message in bytes, including the request headers and the request body. *)
     request_url : string;
         [@ocaml.doc
           "The scheme (http, https), the host name, the path and the query \
@@ -194,10 +185,7 @@ module Http_request : sig
            \"http://example.com/some/info?color=red\". Absent or null in a \
            response: [\"\"], as an empty value."]
     response_size : int64;
-        [@ocaml.doc
-          "The size of the HTTP response message sent back to the client, in \
-           bytes, including the response headers and the response body. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** The size of the HTTP response message sent back to the client, in bytes, including the response headers and the response body. *)
     server_ip : string;
         [@ocaml.doc
           "The IP address (IPv4 or IPv6) of the origin server that the request \
@@ -478,10 +466,7 @@ module Log_entry_source_location : sig
            dir/package.func (Go), function (Python). Absent or null in a \
            response: [\"\"], as an empty value."]
     line : int64;
-        [@ocaml.doc
-          "Optional. Line within the source file. 1-based; 0 indicates no line \
-           number available. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Optional. Line within the source file. 1-based; 0 indicates no line number available. *)
   }
 
   val jsont : t Jsont.t

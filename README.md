@@ -156,9 +156,10 @@ in
   `endpoint "europe-west1"`, `locations`; `Gcloud_runtime.Endpoint`). The
   runners send a Secret Manager request naming a location
   (`projects/P/locations/L/...`) to that location's regional endpoint (the
-  global one refuses it); a client made with `~location:"europe-west1"`
-  sends every other request to its API's regional endpoint there, and
-  refuses (`Invalid_argument`) requests of APIs that list none;
+  global one refuses it), and its other requests to the global endpoint;
+  a client made with `~location:"europe-west1"` sends the requests of
+  other APIs to their regional endpoint there, and refuses
+  (`Invalid_argument`) requests of APIs that list none;
   `Gcloud_runtime.Endpoint.at` chooses one per operation (regional or
   locational). `~universe_domain` moves `*.googleapis.com` hosts to another
   universe. mTLS endpoints are not supported. Details and live answers:

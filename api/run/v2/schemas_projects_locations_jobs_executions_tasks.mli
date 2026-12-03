@@ -85,10 +85,7 @@ module Task : sig
     expire_time : Ptime.t option;
         (** Output only. For a deleted resource, the time after which it will be permamently deleted. It is only populated as a response to a Delete request. *)
     generation : int64;
-        [@ocaml.doc
-          "Output only. A number that monotonically increases every time the \
-           user modifies the desired state. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Output only. A number that monotonically increases every time the user modifies the desired state. *)
     gpu_zonal_redundancy_disabled : bool option;
         (** Optional. Output only. True if GPU zonal redundancy is disabled on this task. *)
     index : int;
@@ -115,11 +112,7 @@ module Task : sig
     node_selector : Schemas_21b6faff.Node_selector.t option;
         (** Output only. The node selector for the task. *)
     observed_generation : int64;
-        [@ocaml.doc
-          "Output only. The generation of this Task. See comments in \
-           [Job.reconciling] for additional information on reconciliation \
-           process in Cloud Run. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Output only. The generation of this Task. See comments in [Job.reconciling] for additional information on reconciliation process in Cloud Run. *)
     reconciling : bool;
         (** Output only. Indicates whether the resource's reconciliation is still in progress. See comments in [Job.reconciling] for additional information on reconciliation process in Cloud Run. *)
     retried : int;

@@ -262,3 +262,45 @@ without credentials.
   parameter needs them: `maxResults`, BigQuery's `timeoutMs`). 215
   parameters change in `api/` (Compute 203 `?max_results`, Storage 3,
   BigQuery 9 incl. `?timeout_ms`); 2,033 in 28 of the 523 documents.
+
+## Upstream (openapi-gen)
+
+1. `{!Gcloud_runtime.Error}` (as `port.md` problem 4): a front end's
+   runtime includes `Openapi_runtime` and has its own `exception Error`;
+   odoc (3.2.1) keeps both in the include's expansion even when the
+   compiler's signature drops the shadowed one (shadowing in odoc covers
+   types, values, modules, classes; not exceptions). Wanted: the runners'
+   part (`error`, `exception Error`, `Retry`, `Log`, `Config`, `API`) in
+   a module of its own, or odoc's shadowing for exceptions.
+2. `Retry.forbidden_rate_limits` (`e185029`, after the pin) replaces
+   `github_classify`: gcloud uses neither; staying on `f7cace6`.
+3. A profile hook for parameter-only formats would replace the front
+   end's renaming of `uint32` to `uint32-parameter` (`Discovery.parameter`).
+4. `Cache.key` digests headers with MD5 (`Digest`): fine against
+   accidents; say in the docs that it is not meant against chosen
+   collisions (a shared store across users).
+
+## Checks (2026-12-03, final code)
+
+- `dune build`, `dune test --force` (Lwt, Eio, Async suites, the five
+  service layers' tests), `dune build @doc` (0 warnings), `gen/gen-api.sh`
+  twice: identical (md5 of every file), `git status api` clean.
+- All documents (`gcloud-scratch/gen2/scripts/genall_par.sh`, a copy of
+  `port/scripts/genall_par.sh` pointed at this tree; generator of
+  `3323230`, annotations `presence/ann311`): 523 of 523 generated (31,176
+  methods, 0 skipped, 71 uploads, 36 downloads), 322 of 322 compiled (the
+  311 preferred and the 11 others with media methods), 0 failed; 13 min
+  wall. Build tree deleted.
+- Live, both runners unless said: `checks/live`, `checks/auth/live_{lwt,eio}`
+  (impersonation and key sections skipped: not set), `checks/live_api`
+  (0 failures; names, log names, endpoints, merge patches as above),
+  `checks/media` (all passed; again with `GCLOUD_CHECK_LOCATION=europe-west1`),
+  `checks/js/smoke` and `gzip` (node), `checks/services/storage` (Lwt, Eio,
+  Async, js, signing vectors), `secretmanager`, `bigquery`, `logging`,
+  `pubsub` (0 failures each). Not run: the Async runner against
+  endpoints and `~location` (same code as Lwt's), universe rewriting
+  (offline only), the cache against Google (offline only).
+- Left in the project afterwards: no `gcloud-ocaml-check-` topic,
+  subscription, snapshot, secret (global, europe-west1), bucket (live or
+  soft-deleted), Run service (europe-west1) or log, no
+  `gcloud_ocaml_check_` dataset (`gen2/scripts/leftovers.sh`).

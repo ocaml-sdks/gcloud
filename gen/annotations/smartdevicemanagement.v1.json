@@ -1,0 +1,72 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of smartdevicemanagement:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.home.enterprise.sdm.v1"
+    ],
+    "schemas": {
+      "GoogleHomeEnterpriseSdmV1Device": {
+        "message": "google.home.enterprise.sdm.v1.Device",
+        "members": {
+          "traits": {"class": "message", "wkt": "Struct"},
+          "parentRelations": {"class": "repeated"},
+          "type": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleHomeEnterpriseSdmV1ExecuteDeviceCommandRequest": {
+        "message": "google.home.enterprise.sdm.v1.ExecuteDeviceCommandRequest",
+        "members": {
+          "params": {"class": "message", "wkt": "Struct"},
+          "command": {"class": "scalar"}
+        }
+      },
+      "GoogleHomeEnterpriseSdmV1ExecuteDeviceCommandResponse": {
+        "message": "google.home.enterprise.sdm.v1.ExecuteDeviceCommandResponse",
+        "members": {
+          "results": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "GoogleHomeEnterpriseSdmV1ListDevicesResponse": {
+        "message": "google.home.enterprise.sdm.v1.ListDevicesResponse",
+        "members": {
+          "devices": {"class": "repeated"}
+        }
+      },
+      "GoogleHomeEnterpriseSdmV1ListRoomsResponse": {
+        "message": "google.home.enterprise.sdm.v1.ListRoomsResponse",
+        "members": {
+          "rooms": {"class": "repeated"}
+        }
+      },
+      "GoogleHomeEnterpriseSdmV1ListStructuresResponse": {
+        "message": "google.home.enterprise.sdm.v1.ListStructuresResponse",
+        "members": {
+          "structures": {"class": "repeated"}
+        }
+      },
+      "GoogleHomeEnterpriseSdmV1ParentRelation": {
+        "message": "google.home.enterprise.sdm.v1.ParentRelation",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "parent": {"class": "scalar"}
+        }
+      },
+      "GoogleHomeEnterpriseSdmV1Room": {
+        "message": "google.home.enterprise.sdm.v1.Room",
+        "members": {
+          "name": {"class": "scalar"},
+          "traits": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "GoogleHomeEnterpriseSdmV1Structure": {
+        "message": "google.home.enterprise.sdm.v1.Structure",
+        "members": {
+          "traits": {"class": "message", "wkt": "Struct"},
+          "name": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,492 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of jobs:v4 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.talent.v4"
+    ],
+    "schemas": {
+      "ApplicationInfo": {
+        "message": "google.cloud.talent.v4.Job.ApplicationInfo",
+        "members": {
+          "instruction": {"class": "scalar"},
+          "uris": {"class": "repeated"},
+          "emails": {"class": "repeated"}
+        }
+      },
+      "BatchCreateJobsRequest": {
+        "message": "google.cloud.talent.v4.BatchCreateJobsRequest",
+        "members": {
+          "jobs": {"class": "repeated"}
+        }
+      },
+      "BatchCreateJobsResponse": {
+        "message": "google.cloud.talent.v4.BatchCreateJobsResponse",
+        "members": {
+          "jobResults": {"class": "repeated"}
+        }
+      },
+      "BatchDeleteJobsRequest": {
+        "message": "google.cloud.talent.v4.BatchDeleteJobsRequest",
+        "members": {
+          "names": {"class": "repeated"}
+        }
+      },
+      "BatchDeleteJobsResponse": {
+        "message": "google.cloud.talent.v4.BatchDeleteJobsResponse",
+        "members": {
+          "jobResults": {"class": "repeated"}
+        }
+      },
+      "BatchOperationMetadata": {
+        "message": "google.cloud.talent.v4.BatchOperationMetadata",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "failureCount": {"class": "scalar"},
+          "totalCount": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "stateDescription": {"class": "scalar"},
+          "successCount": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "BatchUpdateJobsRequest": {
+        "message": "google.cloud.talent.v4.BatchUpdateJobsRequest",
+        "members": {
+          "jobs": {"class": "repeated"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "BatchUpdateJobsResponse": {
+        "message": "google.cloud.talent.v4.BatchUpdateJobsResponse",
+        "members": {
+          "jobResults": {"class": "repeated"}
+        }
+      },
+      "ClientEvent": {
+        "message": "google.cloud.talent.v4.ClientEvent",
+        "members": {
+          "eventNotes": {"class": "scalar"},
+          "jobEvent": {"class": "oneof", "oneof": "event"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "eventId": {"class": "scalar"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "CommuteFilter": {
+        "message": "google.cloud.talent.v4.CommuteFilter",
+        "members": {
+          "commuteMethod": {"class": "enum", "zero": "COMMUTE_METHOD_UNSPECIFIED"},
+          "allowImpreciseAddresses": {"class": "scalar"},
+          "travelDuration": {"class": "message", "wkt": "Duration"},
+          "startCoordinates": {"class": "message"},
+          "departureTime": {"class": "oneof", "oneof": "traffic_option"},
+          "roadTraffic": {"class": "oneof", "oneof": "traffic_option", "zero": "ROAD_TRAFFIC_UNSPECIFIED"}
+        }
+      },
+      "CommuteInfo": {
+        "message": "google.cloud.talent.v4.SearchJobsResponse.CommuteInfo",
+        "members": {
+          "travelDuration": {"class": "message", "wkt": "Duration"},
+          "jobLocation": {"class": "message"}
+        }
+      },
+      "Company": {
+        "message": "google.cloud.talent.v4.Company",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "headquartersAddress": {"class": "scalar"},
+          "careerSiteUri": {"class": "scalar"},
+          "size": {"class": "enum", "zero": "COMPANY_SIZE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "keywordSearchableJobCustomAttributes": {"class": "repeated"},
+          "suspended": {"class": "scalar"},
+          "derivedInfo": {"class": "message"},
+          "imageUri": {"class": "scalar"},
+          "externalId": {"class": "scalar"},
+          "eeoText": {"class": "scalar"},
+          "websiteUri": {"class": "scalar"},
+          "hiringAgency": {"class": "scalar"}
+        }
+      },
+      "CompanyDerivedInfo": {
+        "message": "google.cloud.talent.v4.Company.DerivedInfo",
+        "members": {
+          "headquartersLocation": {"class": "message"}
+        }
+      },
+      "CompensationEntry": {
+        "message": "google.cloud.talent.v4.CompensationInfo.CompensationEntry",
+        "members": {
+          "unit": {"class": "enum", "zero": "COMPENSATION_UNIT_UNSPECIFIED"},
+          "range": {"class": "oneof", "oneof": "compensation_amount"},
+          "description": {"class": "scalar"},
+          "amount": {"class": "oneof", "oneof": "compensation_amount"},
+          "expectedUnitsPerYear": {"class": "message", "wrapper": "DoubleValue"},
+          "type": {"class": "enum", "zero": "COMPENSATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "CompensationFilter": {
+        "message": "google.cloud.talent.v4.CompensationFilter",
+        "members": {
+          "includeJobsWithUnspecifiedCompensationRange": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "FILTER_TYPE_UNSPECIFIED"},
+          "units": {"class": "repeated"},
+          "range": {"class": "message"}
+        }
+      },
+      "CompensationInfo": {
+        "message": "google.cloud.talent.v4.CompensationInfo",
+        "members": {
+          "annualizedBaseCompensationRange": {"class": "message"},
+          "annualizedTotalCompensationRange": {"class": "message"},
+          "entries": {"class": "repeated"}
+        }
+      },
+      "CompensationRange": {
+        "message": "google.cloud.talent.v4.CompensationInfo.CompensationRange",
+        "members": {
+          "maxCompensation": {"class": "message"},
+          "minCompensation": {"class": "message"}
+        }
+      },
+      "CompleteQueryResponse": {
+        "message": "google.cloud.talent.v4.CompleteQueryResponse",
+        "members": {
+          "completionResults": {"class": "repeated"},
+          "metadata": {"class": "message"}
+        }
+      },
+      "CompletionResult": {
+        "message": "google.cloud.talent.v4.CompleteQueryResponse.CompletionResult",
+        "members": {
+          "suggestion": {"class": "scalar"},
+          "imageUri": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "COMPLETION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "CustomAttribute": {
+        "message": "google.cloud.talent.v4.CustomAttribute",
+        "members": {
+          "stringValues": {"class": "repeated"},
+          "longValues": {"class": "repeated"},
+          "filterable": {"class": "scalar"},
+          "keywordSearchable": {"class": "scalar"}
+        }
+      },
+      "CustomRankingInfo": {
+        "message": "google.cloud.talent.v4.SearchJobsRequest.CustomRankingInfo",
+        "members": {
+          "importanceLevel": {"class": "enum", "zero": "IMPORTANCE_LEVEL_UNSPECIFIED"},
+          "rankingExpression": {"class": "scalar"}
+        }
+      },
+      "DeviceInfo": {
+        "message": "google.cloud.talent.v4.DeviceInfo",
+        "members": {
+          "deviceType": {"class": "enum", "zero": "DEVICE_TYPE_UNSPECIFIED"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "HistogramQuery": {
+        "message": "google.cloud.talent.v4.HistogramQuery",
+        "members": {
+          "histogramQuery": {"class": "scalar"}
+        }
+      },
+      "HistogramQueryResult": {
+        "message": "google.cloud.talent.v4.HistogramQueryResult",
+        "members": {
+          "histogramQuery": {"class": "scalar"},
+          "histogram": {"class": "map"}
+        }
+      },
+      "Job": {
+        "message": "google.cloud.talent.v4.Job",
+        "members": {
+          "description": {"class": "scalar"},
+          "department": {"class": "scalar"},
+          "visibility": {"class": "enum", "zero": "VISIBILITY_UNSPECIFIED"},
+          "jobBenefits": {"class": "repeated"},
+          "company": {"class": "scalar"},
+          "postingCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "degreeTypes": {"class": "repeated"},
+          "companyDisplayName": {"class": "scalar"},
+          "derivedInfo": {"class": "message"},
+          "languageCode": {"class": "scalar"},
+          "employmentTypes": {"class": "repeated"},
+          "promotionValue": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "postingPublishTime": {"class": "message", "wkt": "Timestamp"},
+          "postingUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "postingExpireTime": {"class": "message", "wkt": "Timestamp"},
+          "applicationInfo": {"class": "message"},
+          "qualifications": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "postingRegion": {"class": "enum", "zero": "POSTING_REGION_UNSPECIFIED"},
+          "jobEndTime": {"class": "message", "wkt": "Timestamp"},
+          "processingOptions": {"class": "message"},
+          "jobStartTime": {"class": "message", "wkt": "Timestamp"},
+          "compensationInfo": {"class": "message"},
+          "customAttributes": {"class": "map"},
+          "responsibilities": {"class": "scalar"},
+          "requisitionId": {"class": "scalar"},
+          "addresses": {"class": "repeated"},
+          "incentives": {"class": "scalar"},
+          "jobLevel": {"class": "enum", "zero": "JOB_LEVEL_UNSPECIFIED"}
+        }
+      },
+      "JobDerivedInfo": {
+        "message": "google.cloud.talent.v4.Job.DerivedInfo",
+        "members": {
+          "jobCategories": {"class": "repeated"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "JobEvent": {
+        "message": "google.cloud.talent.v4.JobEvent",
+        "members": {
+          "jobs": {"class": "repeated"},
+          "type": {"class": "enum", "zero": "JOB_EVENT_TYPE_UNSPECIFIED"}
+        }
+      },
+      "JobQuery": {
+        "message": "google.cloud.talent.v4.JobQuery",
+        "members": {
+          "commuteFilter": {"class": "message"},
+          "companyDisplayNames": {"class": "repeated"},
+          "companies": {"class": "repeated"},
+          "query": {"class": "scalar"},
+          "languageCodes": {"class": "repeated"},
+          "excludedJobs": {"class": "repeated"},
+          "publishTimeRange": {"class": "message"},
+          "employmentTypes": {"class": "repeated"},
+          "compensationFilter": {"class": "message"},
+          "jobCategories": {"class": "repeated"},
+          "disableSpellCheck": {"class": "scalar"},
+          "customAttributeFilter": {"class": "scalar"},
+          "queryLanguageCode": {"class": "scalar"},
+          "locationFilters": {"class": "repeated"}
+        }
+      },
+      "JobResult": {
+        "message": "google.cloud.talent.v4.JobResult",
+        "members": {
+          "job": {"class": "message"},
+          "status": {"class": "message"}
+        }
+      },
+      "LatLng": {
+        "message": "google.type.LatLng",
+        "members": {
+          "latitude": {"class": "scalar"},
+          "longitude": {"class": "scalar"}
+        }
+      },
+      "ListCompaniesResponse": {
+        "message": "google.cloud.talent.v4.ListCompaniesResponse",
+        "members": {
+          "companies": {"class": "repeated"},
+          "metadata": {"class": "message"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListJobsResponse": {
+        "message": "google.cloud.talent.v4.ListJobsResponse",
+        "members": {
+          "metadata": {"class": "message"},
+          "jobs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListTenantsResponse": {
+        "message": "google.cloud.talent.v4.ListTenantsResponse",
+        "members": {
+          "metadata": {"class": "message"},
+          "nextPageToken": {"class": "scalar"},
+          "tenants": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.talent.v4.Location",
+        "members": {
+          "latLng": {"class": "message"},
+          "radiusMiles": {"class": "scalar"},
+          "locationType": {"class": "enum", "zero": "LOCATION_TYPE_UNSPECIFIED"},
+          "postalAddress": {"class": "message"}
+        }
+      },
+      "LocationFilter": {
+        "message": "google.cloud.talent.v4.LocationFilter",
+        "members": {
+          "distanceInMiles": {"class": "scalar"},
+          "address": {"class": "scalar"},
+          "regionCode": {"class": "scalar"},
+          "telecommutePreference": {"class": "enum", "zero": "TELECOMMUTE_PREFERENCE_UNSPECIFIED"},
+          "latLng": {"class": "message"}
+        }
+      },
+      "MatchingJob": {
+        "message": "google.cloud.talent.v4.SearchJobsResponse.MatchingJob",
+        "members": {
+          "jobSummary": {"class": "scalar"},
+          "jobTitleSnippet": {"class": "scalar"},
+          "searchTextSnippet": {"class": "scalar"},
+          "job": {"class": "message"},
+          "commuteInfo": {"class": "message"}
+        }
+      },
+      "Money": {
+        "message": "google.type.Money",
+        "members": {
+          "nanos": {"class": "scalar"},
+          "currencyCode": {"class": "scalar"},
+          "units": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "PostalAddress": {
+        "message": "google.type.PostalAddress",
+        "members": {
+          "sortingCode": {"class": "scalar"},
+          "addressLines": {"class": "repeated"},
+          "recipients": {"class": "repeated"},
+          "locality": {"class": "scalar"},
+          "revision": {"class": "scalar"},
+          "postalCode": {"class": "scalar"},
+          "administrativeArea": {"class": "scalar"},
+          "regionCode": {"class": "scalar"},
+          "organization": {"class": "scalar"},
+          "sublocality": {"class": "scalar"},
+          "languageCode": {"class": "scalar"}
+        }
+      },
+      "ProcessingOptions": {
+        "message": "google.cloud.talent.v4.Job.ProcessingOptions",
+        "members": {
+          "htmlSanitization": {"class": "enum", "zero": "HTML_SANITIZATION_UNSPECIFIED"},
+          "disableStreetAddressResolution": {"class": "scalar"}
+        }
+      },
+      "RequestMetadata": {
+        "message": "google.cloud.talent.v4.RequestMetadata",
+        "members": {
+          "deviceInfo": {"class": "message"},
+          "userId": {"class": "scalar"},
+          "domain": {"class": "scalar"},
+          "sessionId": {"class": "scalar"},
+          "allowMissingIds": {"class": "scalar"}
+        }
+      },
+      "ResponseMetadata": {
+        "message": "google.cloud.talent.v4.ResponseMetadata",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "SearchJobsRequest": {
+        "message": "google.cloud.talent.v4.SearchJobsRequest",
+        "members": {
+          "histogramQueries": {"class": "repeated"},
+          "jobView": {"class": "enum", "zero": "JOB_VIEW_UNSPECIFIED"},
+          "customRankingInfo": {"class": "message"},
+          "requestMetadata": {"class": "message"},
+          "orderBy": {"class": "scalar"},
+          "diversificationLevel": {"class": "enum", "zero": "DIVERSIFICATION_LEVEL_UNSPECIFIED"},
+          "pageToken": {"class": "scalar"},
+          "jobQuery": {"class": "message"},
+          "maxPageSize": {"class": "scalar"},
+          "disableKeywordMatch": {"class": "scalar"},
+          "relevanceThreshold": {"class": "enum", "zero": "RELEVANCE_THRESHOLD_UNSPECIFIED"},
+          "enableBroadening": {"class": "scalar"},
+          "searchMode": {"class": "enum", "zero": "SEARCH_MODE_UNSPECIFIED"},
+          "keywordMatchMode": {"class": "enum", "zero": "KEYWORD_MATCH_MODE_UNSPECIFIED"},
+          "offset": {"class": "scalar"}
+        }
+      },
+      "SearchJobsResponse": {
+        "message": "google.cloud.talent.v4.SearchJobsResponse",
+        "members": {
+          "totalSize": {"class": "scalar"},
+          "broadenedQueryJobsCount": {"class": "scalar"},
+          "histogramQueryResults": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "spellCorrection": {"class": "message"},
+          "matchingJobs": {"class": "repeated"},
+          "locationFilters": {"class": "repeated"},
+          "metadata": {"class": "message"}
+        }
+      },
+      "SpellingCorrection": {
+        "message": "google.cloud.talent.v4.SpellingCorrection",
+        "members": {
+          "corrected": {"class": "scalar"},
+          "correctedText": {"class": "scalar"},
+          "correctedHtml": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "Tenant": {
+        "message": "google.cloud.talent.v4.Tenant",
+        "members": {
+          "name": {"class": "scalar"},
+          "externalId": {"class": "scalar"}
+        }
+      },
+      "TimeOfDay": {
+        "message": "google.type.TimeOfDay",
+        "members": {
+          "hours": {"class": "scalar"},
+          "nanos": {"class": "scalar"},
+          "minutes": {"class": "scalar"},
+          "seconds": {"class": "scalar"}
+        }
+      },
+      "TimestampRange": {
+        "message": "google.cloud.talent.v4.TimestampRange",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of jobs:v4, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "jobs.projects.tenants.jobs.batchCreate": {
+      "response": "BatchCreateJobsResponse",
+      "metadata": "BatchOperationMetadata",
+      "rpc": "google.cloud.talent.v4.JobService/BatchCreateJobs",
+      "match": "path"
+    },
+    "jobs.projects.tenants.jobs.batchDelete": {
+      "response": "BatchDeleteJobsResponse",
+      "metadata": "BatchOperationMetadata",
+      "rpc": "google.cloud.talent.v4.JobService/BatchDeleteJobs",
+      "match": "path"
+    },
+    "jobs.projects.tenants.jobs.batchUpdate": {
+      "response": "BatchUpdateJobsResponse",
+      "metadata": "BatchOperationMetadata",
+      "rpc": "google.cloud.talent.v4.JobService/BatchUpdateJobs",
+      "match": "path"
+    }
+  }
+}

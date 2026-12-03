@@ -1,0 +1,410 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of recommendationengine:v1beta1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.recommendationengine.v1beta1"
+    ],
+    "schemas": {
+      "GoogleApiHttpBody": {
+        "message": "google.api.HttpBody",
+        "members": {
+          "contentType": {"class": "scalar"},
+          "extensions": {"class": "repeated"},
+          "data": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1alphaRejoinCatalogResponse": {
+        "message": null,
+        "unmatched": ["rejoinedUserEventsCount"]
+      },
+      "GoogleCloudRecommendationengineV1alphaTuningMetadata": {
+        "message": null,
+        "unmatched": ["recommendationModel"]
+      },
+      "GoogleCloudRecommendationengineV1beta1BigQuerySource": {
+        "message": null,
+        "unmatched": ["dataSchema", "datasetId", "gcsStagingDir", "projectId", "tableId"]
+      },
+      "GoogleCloudRecommendationengineV1beta1Catalog": {
+        "message": null,
+        "unmatched": ["catalogItemLevelConfig", "defaultEventStoreId", "displayName", "name"]
+      },
+      "GoogleCloudRecommendationengineV1beta1CatalogInlineSource": {
+        "message": "google.cloud.recommendationengine.v1beta1.CatalogInlineSource",
+        "members": {
+          "catalogItems": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1CatalogItem": {
+        "message": "google.cloud.recommendationengine.v1beta1.CatalogItem",
+        "members": {
+          "productMetadata": {"class": "oneof", "oneof": "recommendation_type"},
+          "itemAttributes": {"class": "message"},
+          "itemGroupId": {"class": "scalar"},
+          "tags": {"class": "repeated"},
+          "title": {"class": "scalar"},
+          "categoryHierarchies": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "languageCode": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1CatalogItemCategoryHierarchy": {
+        "message": "google.cloud.recommendationengine.v1beta1.CatalogItem.CategoryHierarchy",
+        "members": {
+          "categories": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1CatalogItemLevelConfig": {
+        "message": null,
+        "unmatched": ["eventItemLevel", "predictItemLevel"]
+      },
+      "GoogleCloudRecommendationengineV1beta1CreatePredictionApiKeyRegistrationRequest": {
+        "message": "google.cloud.recommendationengine.v1beta1.CreatePredictionApiKeyRegistrationRequest",
+        "members": {
+          "predictionApiKeyRegistration": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1EventDetail": {
+        "message": "google.cloud.recommendationengine.v1beta1.EventDetail",
+        "members": {
+          "eventAttributes": {"class": "message"},
+          "recommendationToken": {"class": "scalar"},
+          "experimentIds": {"class": "repeated"},
+          "uri": {"class": "scalar"},
+          "referrerUri": {"class": "scalar"},
+          "pageViewId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1FeatureMap": {
+        "message": "google.cloud.recommendationengine.v1beta1.FeatureMap",
+        "members": {
+          "categoricalFeatures": {"class": "map"},
+          "numericalFeatures": {"class": "map"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1FeatureMapFloatList": {
+        "message": "google.cloud.recommendationengine.v1beta1.FeatureMap.FloatList",
+        "members": {
+          "value": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1FeatureMapStringList": {
+        "message": "google.cloud.recommendationengine.v1beta1.FeatureMap.StringList",
+        "members": {
+          "value": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1GcsSource": {
+        "message": "google.cloud.recommendationengine.v1beta1.GcsSource",
+        "members": {
+          "inputUris": {"class": "repeated"}
+        },
+        "unmatched": ["jsonSchema"]
+      },
+      "GoogleCloudRecommendationengineV1beta1Image": {
+        "message": "google.cloud.recommendationengine.v1beta1.Image",
+        "members": {
+          "height": {"class": "scalar"},
+          "width": {"class": "scalar"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1ImportCatalogItemsRequest": {
+        "message": "google.cloud.recommendationengine.v1beta1.ImportCatalogItemsRequest",
+        "members": {
+          "errorsConfig": {"class": "message"},
+          "requestId": {"class": "scalar"},
+          "inputConfig": {"class": "message"}
+        },
+        "unmatched": ["updateMask"]
+      },
+      "GoogleCloudRecommendationengineV1beta1ImportCatalogItemsResponse": {
+        "message": "google.cloud.recommendationengine.v1beta1.ImportCatalogItemsResponse",
+        "members": {
+          "errorSamples": {"class": "repeated"},
+          "errorsConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1ImportErrorsConfig": {
+        "message": "google.cloud.recommendationengine.v1beta1.ImportErrorsConfig",
+        "members": {
+          "gcsPrefix": {"class": "oneof", "oneof": "destination"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1ImportMetadata": {
+        "message": "google.cloud.recommendationengine.v1beta1.ImportMetadata",
+        "members": {
+          "successCount": {"class": "scalar"},
+          "failureCount": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "requestId": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "operationName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1ImportUserEventsRequest": {
+        "message": "google.cloud.recommendationengine.v1beta1.ImportUserEventsRequest",
+        "members": {
+          "inputConfig": {"class": "message"},
+          "requestId": {"class": "scalar"},
+          "errorsConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1ImportUserEventsResponse": {
+        "message": "google.cloud.recommendationengine.v1beta1.ImportUserEventsResponse",
+        "members": {
+          "errorSamples": {"class": "repeated"},
+          "importSummary": {"class": "message"},
+          "errorsConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1InputConfig": {
+        "message": "google.cloud.recommendationengine.v1beta1.InputConfig",
+        "members": {
+          "catalogInlineSource": {"class": "oneof", "oneof": "source"},
+          "gcsSource": {"class": "oneof", "oneof": "source"},
+          "userEventInlineSource": {"class": "oneof", "oneof": "source"}
+        },
+        "unmatched": ["bigQuerySource"]
+      },
+      "GoogleCloudRecommendationengineV1beta1ListCatalogItemsResponse": {
+        "message": "google.cloud.recommendationengine.v1beta1.ListCatalogItemsResponse",
+        "members": {
+          "catalogItems": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1ListCatalogsResponse": {
+        "message": null,
+        "unmatched": ["catalogs", "nextPageToken"]
+      },
+      "GoogleCloudRecommendationengineV1beta1ListPredictionApiKeyRegistrationsResponse": {
+        "message": "google.cloud.recommendationengine.v1beta1.ListPredictionApiKeyRegistrationsResponse",
+        "members": {
+          "predictionApiKeyRegistrations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1ListUserEventsResponse": {
+        "message": "google.cloud.recommendationengine.v1beta1.ListUserEventsResponse",
+        "members": {
+          "userEvents": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1PredictRequest": {
+        "message": "google.cloud.recommendationengine.v1beta1.PredictRequest",
+        "members": {
+          "userEvent": {"class": "message"},
+          "dryRun": {"class": "scalar"},
+          "filter": {"class": "scalar"},
+          "pageToken": {"class": "scalar"},
+          "pageSize": {"class": "scalar"},
+          "params": {"class": "map"},
+          "labels": {"class": "map"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1PredictResponse": {
+        "message": "google.cloud.recommendationengine.v1beta1.PredictResponse",
+        "members": {
+          "itemsMissingInCatalog": {"class": "repeated"},
+          "recommendationToken": {"class": "scalar"},
+          "results": {"class": "repeated"},
+          "metadata": {"class": "map"},
+          "nextPageToken": {"class": "scalar"},
+          "dryRun": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1PredictResponsePredictionResult": {
+        "message": "google.cloud.recommendationengine.v1beta1.PredictResponse.PredictionResult",
+        "members": {
+          "id": {"class": "scalar"},
+          "itemMetadata": {"class": "map"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1PredictionApiKeyRegistration": {
+        "message": "google.cloud.recommendationengine.v1beta1.PredictionApiKeyRegistration",
+        "members": {
+          "apiKey": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1ProductCatalogItem": {
+        "message": "google.cloud.recommendationengine.v1beta1.ProductCatalogItem",
+        "members": {
+          "canonicalProductUri": {"class": "scalar"},
+          "availableQuantity": {"class": "scalar"},
+          "priceRange": {"class": "oneof", "oneof": "price"},
+          "stockState": {"class": "enum", "zero": "STOCK_STATE_UNSPECIFIED"},
+          "currencyCode": {"class": "scalar"},
+          "exactPrice": {"class": "oneof", "oneof": "price"},
+          "images": {"class": "repeated"},
+          "costs": {"class": "map"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1ProductCatalogItemExactPrice": {
+        "message": "google.cloud.recommendationengine.v1beta1.ProductCatalogItem.ExactPrice",
+        "members": {
+          "originalPrice": {"class": "scalar"},
+          "displayPrice": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1ProductCatalogItemPriceRange": {
+        "message": "google.cloud.recommendationengine.v1beta1.ProductCatalogItem.PriceRange",
+        "members": {
+          "min": {"class": "scalar"},
+          "max": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1ProductDetail": {
+        "message": "google.cloud.recommendationengine.v1beta1.ProductDetail",
+        "members": {
+          "availableQuantity": {"class": "scalar"},
+          "currencyCode": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "quantity": {"class": "scalar"},
+          "originalPrice": {"class": "scalar"},
+          "itemAttributes": {"class": "message"},
+          "stockState": {"class": "enum", "zero": "STOCK_STATE_UNSPECIFIED"},
+          "displayPrice": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1ProductEventDetail": {
+        "message": "google.cloud.recommendationengine.v1beta1.ProductEventDetail",
+        "members": {
+          "pageCategories": {"class": "repeated"},
+          "cartId": {"class": "scalar"},
+          "searchQuery": {"class": "scalar"},
+          "productDetails": {"class": "repeated"},
+          "purchaseTransaction": {"class": "message"},
+          "listId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1PurchaseTransaction": {
+        "message": "google.cloud.recommendationengine.v1beta1.PurchaseTransaction",
+        "members": {
+          "currencyCode": {"class": "scalar"},
+          "taxes": {"class": "map"},
+          "costs": {"class": "map"},
+          "id": {"class": "scalar"},
+          "revenue": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1PurgeUserEventsMetadata": {
+        "message": "google.cloud.recommendationengine.v1beta1.PurgeUserEventsMetadata",
+        "members": {
+          "operationName": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1PurgeUserEventsRequest": {
+        "message": "google.cloud.recommendationengine.v1beta1.PurgeUserEventsRequest",
+        "members": {
+          "filter": {"class": "scalar"},
+          "force": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1PurgeUserEventsResponse": {
+        "message": "google.cloud.recommendationengine.v1beta1.PurgeUserEventsResponse",
+        "members": {
+          "purgedEventsCount": {"class": "scalar"},
+          "userEventsSample": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1RejoinUserEventsRequest": {
+        "message": null,
+        "unmatched": ["userEventRejoinScope"]
+      },
+      "GoogleCloudRecommendationengineV1beta1RejoinUserEventsResponse": {
+        "message": null,
+        "unmatched": ["rejoinedUserEventsCount"]
+      },
+      "GoogleCloudRecommendationengineV1beta1UserEvent": {
+        "message": "google.cloud.recommendationengine.v1beta1.UserEvent",
+        "members": {
+          "eventDetail": {"class": "message"},
+          "userInfo": {"class": "message"},
+          "eventSource": {"class": "enum", "zero": "EVENT_SOURCE_UNSPECIFIED"},
+          "productEventDetail": {"class": "message"},
+          "eventType": {"class": "scalar"},
+          "eventTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1UserEventImportSummary": {
+        "message": "google.cloud.recommendationengine.v1beta1.UserEventImportSummary",
+        "members": {
+          "joinedEventsCount": {"class": "scalar"},
+          "unjoinedEventsCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1UserEventInlineSource": {
+        "message": "google.cloud.recommendationengine.v1beta1.UserEventInlineSource",
+        "members": {
+          "userEvents": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecommendationengineV1beta1UserInfo": {
+        "message": "google.cloud.recommendationengine.v1beta1.UserInfo",
+        "members": {
+          "userId": {"class": "scalar"},
+          "visitorId": {"class": "scalar"},
+          "directUserRequest": {"class": "scalar"},
+          "ipAddress": {"class": "scalar"},
+          "userAgent": {"class": "scalar"}
+        }
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of recommendationengine:v1beta1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "recommendationengine.projects.locations.catalogs.catalogItems.import": {
+      "response": "GoogleCloudRecommendationengineV1beta1ImportCatalogItemsResponse",
+      "metadata": "GoogleCloudRecommendationengineV1beta1ImportMetadata",
+      "rpc": "google.cloud.recommendationengine.v1beta1.CatalogService/ImportCatalogItems",
+      "match": "path"
+    },
+    "recommendationengine.projects.locations.catalogs.eventStores.userEvents.import": {
+      "response": "GoogleCloudRecommendationengineV1beta1ImportUserEventsResponse",
+      "metadata": "GoogleCloudRecommendationengineV1beta1ImportMetadata",
+      "rpc": "google.cloud.recommendationengine.v1beta1.UserEventService/ImportUserEvents",
+      "match": "path"
+    },
+    "recommendationengine.projects.locations.catalogs.eventStores.userEvents.purge": {
+      "response": "GoogleCloudRecommendationengineV1beta1PurgeUserEventsResponse",
+      "metadata": "GoogleCloudRecommendationengineV1beta1PurgeUserEventsMetadata",
+      "rpc": "google.cloud.recommendationengine.v1beta1.UserEventService/PurgeUserEvents",
+      "match": "path"
+    },
+    "recommendationengine.projects.locations.catalogs.eventStores.userEvents.rejoin": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

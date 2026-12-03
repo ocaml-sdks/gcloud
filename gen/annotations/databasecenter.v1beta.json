@@ -1,0 +1,548 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of databasecenter:v1beta matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.databasecenter.v1beta"
+    ],
+    "schemas": {
+      "AdditionalDetail": {
+        "message": "google.cloud.databasecenter.v1beta.AdditionalDetail",
+        "members": {
+          "resourceSuspensionInfo": {"class": "oneof", "oneof": "detail"},
+          "sccInfo": {"class": "oneof", "oneof": "detail"},
+          "recommendationInfo": {"class": "oneof", "oneof": "detail"},
+          "shortBackupRetentionInfo": {"class": "oneof", "oneof": "detail"},
+          "signalType": {"class": "enum", "zero": "SIGNAL_TYPE_UNSPECIFIED"},
+          "maintenanceRecommendationInfo": {"class": "oneof", "oneof": "detail"},
+          "signalEventTime": {"class": "message", "wkt": "Timestamp"},
+          "automatedBackupPolicyInfo": {"class": "oneof", "oneof": "detail"},
+          "signalSource": {"class": "enum", "zero": "SIGNAL_SOURCE_UNSPECIFIED"},
+          "outdatedMinorVersionInfo": {"class": "oneof", "oneof": "detail"},
+          "backupRunInfo": {"class": "oneof", "oneof": "detail"},
+          "inefficientQueryInfo": {"class": "oneof", "oneof": "detail"},
+          "deletionProtectionInfo": {"class": "oneof", "oneof": "detail"}
+        }
+      },
+      "Affiliation": {
+        "message": "google.cloud.databasecenter.v1beta.Affiliation",
+        "members": {
+          "resourceId": {"class": "scalar"},
+          "lineages": {"class": "repeated"},
+          "fullResourceName": {"class": "scalar"}
+        }
+      },
+      "AggregateFleetResponse": {
+        "message": "google.cloud.databasecenter.v1beta.AggregateFleetResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "rows": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "resourceGroupsTotalCount": {"class": "scalar"},
+          "resourceTotalCount": {"class": "scalar"}
+        },
+        "unmatched": ["totalSize"]
+      },
+      "AggregateFleetRow": {
+        "message": "google.cloud.databasecenter.v1beta.AggregateFleetRow",
+        "members": {
+          "dimension": {"class": "repeated"},
+          "deltaDetails": {"class": "optional"},
+          "resourceGroupsCount": {"class": "scalar"},
+          "resourcesCount": {"class": "scalar"}
+        }
+      },
+      "AggregateIssueStatsRequest": {
+        "message": "google.cloud.databasecenter.v1beta.AggregateIssueStatsRequest",
+        "members": {
+          "filter": {"class": "scalar"},
+          "baselineDate": {"class": "optional"},
+          "signalTypeGroups": {"class": "repeated"},
+          "parent": {"class": "scalar"}
+        }
+      },
+      "AggregateIssueStatsResponse": {
+        "message": "google.cloud.databasecenter.v1beta.AggregateIssueStatsResponse",
+        "members": {
+          "totalResourcesCount": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "issueGroupStats": {"class": "repeated"},
+          "totalResourceGroupsCount": {"class": "scalar"}
+        }
+      },
+      "AggregateQueryStatsRequest": {
+        "message": "google.cloud.databasecenter.v1beta.AggregateQueryStatsRequest",
+        "members": {
+          "pageSize": {"class": "scalar"},
+          "orderBy": {"class": "scalar"},
+          "filter": {"class": "scalar"},
+          "pageToken": {"class": "scalar"}
+        }
+      },
+      "AggregateQueryStatsResponse": {
+        "message": "google.cloud.databasecenter.v1beta.AggregateQueryStatsResponse",
+        "members": {
+          "queryStats": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "AutomatedBackupPolicyInfo": {
+        "message": "google.cloud.databasecenter.v1beta.AutomatedBackupPolicyInfo",
+        "members": {
+          "subResource": {"class": "message"},
+          "isEnabled": {"class": "scalar"}
+        }
+      },
+      "BackupDRConfig": {
+        "message": "google.cloud.databasecenter.v1beta.BackupDRConfig",
+        "members": {
+          "backupdrManaged": {"class": "optional"}
+        }
+      },
+      "BackupRunInfo": {
+        "message": "google.cloud.databasecenter.v1beta.BackupRunInfo",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "operationErrorType": {"class": "enum", "zero": "OPERATION_ERROR_TYPE_UNSPECIFIED"},
+          "errorMessage": {"class": "scalar"},
+          "subResource": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "DatabaseResource": {
+        "message": "google.cloud.databasecenter.v1beta.DatabaseResource",
+        "members": {
+          "edition": {"class": "enum", "zero": "EDITION_UNSPECIFIED"},
+          "metrics": {"class": "message"},
+          "backupdrConfig": {"class": "message"},
+          "fullResourceName": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "affiliations": {"class": "repeated"},
+          "signalGroups": {"class": "repeated"},
+          "resourceCategory": {"class": "enum", "zero": "RESOURCE_CATEGORY_UNSPECIFIED"},
+          "childResources": {"class": "repeated"},
+          "product": {"class": "message"},
+          "machineConfig": {"class": "message"},
+          "tags": {"class": "repeated"},
+          "subResourceType": {"class": "enum", "zero": "SUB_RESOURCE_TYPE_UNSPECIFIED"},
+          "resourceType": {"class": "scalar"},
+          "maintenanceInfo": {"class": "message"},
+          "resourceName": {"class": "scalar"},
+          "container": {"class": "scalar"},
+          "labels": {"class": "repeated"}
+        }
+      },
+      "DatabaseResourceGroup": {
+        "message": "google.cloud.databasecenter.v1beta.DatabaseResourceGroup",
+        "members": {
+          "rootResources": {"class": "repeated"},
+          "signalGroups": {"class": "repeated"}
+        }
+      },
+      "DatabaseResourceIssue": {
+        "message": "google.cloud.databasecenter.v1beta.DatabaseResourceIssue",
+        "members": {
+          "resource": {"class": "message"},
+          "signal": {"class": "message"}
+        }
+      },
+      "Date": {
+        "message": "google.type.Date",
+        "members": {
+          "day": {"class": "scalar"},
+          "month": {"class": "scalar"},
+          "year": {"class": "scalar"}
+        }
+      },
+      "DeletionProtectionInfo": {
+        "message": "google.cloud.databasecenter.v1beta.DeletionProtectionInfo",
+        "members": {
+          "subResource": {"class": "message"},
+          "deletionProtectionEnabled": {"class": "scalar"}
+        }
+      },
+      "DeltaDetails": {
+        "message": "google.cloud.databasecenter.v1beta.DeltaDetails",
+        "members": {
+          "increasedResources": {"class": "repeated"},
+          "decreasedResources": {"class": "repeated"}
+        }
+      },
+      "Dimension": {
+        "message": "google.cloud.databasecenter.v1beta.Dimension",
+        "members": {
+          "location": {"class": "oneof", "oneof": "dimension"},
+          "productType": {"class": "oneof", "oneof": "dimension", "zero": "PRODUCT_TYPE_UNSPECIFIED"},
+          "hasMaintenanceSchedule": {"class": "oneof", "oneof": "dimension"},
+          "productVersion": {"class": "oneof", "oneof": "dimension"},
+          "hasDenyMaintenanceSchedules": {"class": "oneof", "oneof": "dimension"},
+          "tagInherited": {"class": "oneof", "oneof": "dimension"},
+          "tagSource": {"class": "oneof", "oneof": "dimension"},
+          "tagKey": {"class": "oneof", "oneof": "dimension"},
+          "productEngine": {"class": "oneof", "oneof": "dimension", "zero": "ENGINE_UNSPECIFIED"},
+          "edition": {"class": "oneof", "oneof": "dimension", "zero": "EDITION_UNSPECIFIED"},
+          "tagValue": {"class": "oneof", "oneof": "dimension"},
+          "labelKey": {"class": "oneof", "oneof": "dimension"},
+          "container": {"class": "oneof", "oneof": "dimension"},
+          "resourceCategory": {"class": "oneof", "oneof": "dimension", "zero": "RESOURCE_CATEGORY_UNSPECIFIED"},
+          "labelSource": {"class": "oneof", "oneof": "dimension"},
+          "subResourceType": {"class": "oneof", "oneof": "dimension", "zero": "SUB_RESOURCE_TYPE_UNSPECIFIED"},
+          "resourceType": {"class": "oneof", "oneof": "dimension"},
+          "managementType": {"class": "oneof", "oneof": "dimension", "zero": "MANAGEMENT_TYPE_UNSPECIFIED"},
+          "labelValue": {"class": "oneof", "oneof": "dimension"}
+        }
+      },
+      "InefficientQueryInfo": {
+        "message": "google.cloud.databasecenter.v1beta.InefficientQueryInfo",
+        "members": {
+          "impactedQueriesCount": {"class": "scalar"},
+          "storageCostBytes": {"class": "scalar"},
+          "table": {"class": "scalar"},
+          "database": {"class": "scalar"},
+          "sqlIndexStatement": {"class": "scalar"}
+        }
+      },
+      "IssueCount": {
+        "message": "google.cloud.databasecenter.v1beta.IssueCount",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "issueCount": {"class": "scalar"}
+        }
+      },
+      "IssueGroupStats": {
+        "message": "google.cloud.databasecenter.v1beta.IssueGroupStats",
+        "members": {
+          "resourcesCount": {"class": "scalar"},
+          "healthyResourceGroupsCount": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "issueStats": {"class": "repeated"},
+          "healthyResourcesCount": {"class": "scalar"},
+          "resourceGroupsCount": {"class": "scalar"}
+        }
+      },
+      "IssueStats": {
+        "message": "google.cloud.databasecenter.v1beta.IssueStats",
+        "members": {
+          "deltaDetails": {"class": "optional"},
+          "resourceCount": {"class": "scalar"},
+          "issueSeverity": {"class": "optional", "zero": "ISSUE_SEVERITY_UNSPECIFIED"},
+          "signalType": {"class": "enum", "zero": "SIGNAL_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Label": {
+        "message": "google.cloud.databasecenter.v1beta.Label",
+        "members": {
+          "key": {"class": "scalar"},
+          "value": {"class": "scalar"},
+          "source": {"class": "scalar"}
+        }
+      },
+      "Lineage": {
+        "message": "google.cloud.databasecenter.v1beta.Affiliation.Lineage",
+        "members": {
+          "processFqn": {"class": "scalar"},
+          "targetFqn": {"class": "scalar"},
+          "processType": {"class": "enum", "zero": "PROCESS_TYPE_UNSPECIFIED"},
+          "sourceFqn": {"class": "scalar"}
+        }
+      },
+      "MachineConfig": {
+        "message": "google.cloud.databasecenter.v1beta.MachineConfig",
+        "members": {
+          "baselineSlotCount": {"class": "optional"},
+          "shardCount": {"class": "optional"},
+          "vcpuCount": {"class": "optional"},
+          "memorySizeBytes": {"class": "scalar"},
+          "maxReservationSlotCount": {"class": "optional"}
+        }
+      },
+      "MaintenanceInfo": {
+        "message": "google.cloud.databasecenter.v1beta.MaintenanceInfo",
+        "members": {
+          "upcomingMaintenance": {"class": "message"},
+          "previousMaintenanceVersion": {"class": "scalar"},
+          "currentVersionReleaseDate": {"class": "message"},
+          "denyMaintenanceSchedules": {"class": "repeated"},
+          "state": {"class": "enum", "zero": "MAINTENANCE_STATE_UNSPECIFIED"},
+          "possibleFailureReasons": {"class": "repeated"},
+          "maintenanceSchedule": {"class": "message"},
+          "maintenanceVersion": {"class": "scalar"}
+        }
+      },
+      "MaintenanceRecommendationInfo": {
+        "message": "google.cloud.databasecenter.v1beta.MaintenanceRecommendationInfo",
+        "members": {
+          "resourceMaintenanceSchedules": {"class": "repeated"}
+        }
+      },
+      "MetricData": {
+        "message": "google.cloud.databasecenter.v1beta.MetricData",
+        "members": {
+          "value": {"class": "message"},
+          "observationTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Metrics": {
+        "message": "google.cloud.databasecenter.v1beta.Metrics",
+        "members": {
+          "currentMemoryUsedBytes": {"class": "optional"},
+          "peakStorageUtilization": {"class": "optional"},
+          "p95CpuUtilization": {"class": "optional"},
+          "p99CpuUtilization": {"class": "optional"},
+          "processingUnitCount": {"class": "optional"},
+          "currentStorageUsedBytes": {"class": "optional"},
+          "nodeCount": {"class": "optional"},
+          "peakMemoryUtilization": {"class": "optional"},
+          "peakNumberConnections": {"class": "optional"}
+        }
+      },
+      "OutdatedMinorVersionInfo": {
+        "message": "google.cloud.databasecenter.v1beta.OutdatedMinorVersionInfo",
+        "members": {
+          "recommendedMinorVersion": {"class": "scalar"}
+        }
+      },
+      "Product": {
+        "message": "google.cloud.databasecenter.v1beta.Product",
+        "members": {
+          "minorVersion": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "engine": {"class": "enum", "zero": "ENGINE_UNSPECIFIED"},
+          "type": {"class": "enum", "zero": "PRODUCT_TYPE_UNSPECIFIED"}
+        }
+      },
+      "QueryDatabaseResourceGroupsRequest": {
+        "message": "google.cloud.databasecenter.v1beta.QueryDatabaseResourceGroupsRequest",
+        "members": {
+          "pageToken": {"class": "scalar"},
+          "orderBy": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "filter": {"class": "scalar"},
+          "signalTypeGroups": {"class": "repeated"},
+          "signalFilters": {"class": "repeated"},
+          "pageSize": {"class": "scalar"}
+        },
+        "unmatched": ["signalProductsFilters"]
+      },
+      "QueryDatabaseResourceGroupsResponse": {
+        "message": "google.cloud.databasecenter.v1beta.QueryDatabaseResourceGroupsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "resourceGroups": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        },
+        "unmatched": ["totalSize"]
+      },
+      "QueryIssuesRequest": {
+        "message": "google.cloud.databasecenter.v1beta.QueryIssuesRequest",
+        "members": {
+          "pageToken": {"class": "scalar"},
+          "pageSize": {"class": "scalar"},
+          "orderBy": {"class": "scalar"},
+          "signalProductsFilters": {"class": "repeated"},
+          "parent": {"class": "scalar"},
+          "filter": {"class": "scalar"}
+        }
+      },
+      "QueryIssuesResponse": {
+        "message": "google.cloud.databasecenter.v1beta.QueryIssuesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "resourceIssues": {"class": "repeated"}
+        }
+      },
+      "QueryMetrics": {
+        "message": "google.cloud.databasecenter.v1beta.QueryMetrics",
+        "members": {
+          "metricsWindow": {"class": "enum", "zero": "METRICS_WINDOW_UNSPECIFIED"},
+          "avgCpuTime": {"class": "message", "wkt": "Duration"},
+          "totalCpuTime": {"class": "message", "wkt": "Duration"},
+          "rowsProcessed": {"class": "scalar"},
+          "executionCount": {"class": "scalar"}
+        }
+      },
+      "QueryProductsResponse": {
+        "message": "google.cloud.databasecenter.v1beta.QueryProductsResponse",
+        "members": {
+          "products": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "QueryStats": {
+        "message": "google.cloud.databasecenter.v1beta.QueryStats",
+        "members": {
+          "resourceType": {"class": "scalar"},
+          "inefficientQueryInfo": {"class": "message"},
+          "normalizedQuery": {"class": "scalar"},
+          "resourceIds": {"class": "repeated"},
+          "queryHash": {"class": "scalar"},
+          "queryMetrics": {"class": "message"}
+        }
+      },
+      "QueryStatsInfo": {
+        "message": "google.cloud.databasecenter.v1beta.QueryStatsInfo",
+        "members": {
+          "aggregatedQueryStats": {"class": "message"},
+          "queryStats": {"class": "repeated"}
+        }
+      },
+      "RecommendationInfo": {
+        "message": "google.cloud.databasecenter.v1beta.RecommendationInfo",
+        "members": {
+          "recommenderSubtype": {"class": "scalar"},
+          "recommenderId": {"class": "scalar"},
+          "recommender": {"class": "scalar"}
+        }
+      },
+      "RegulatoryStandard": {
+        "message": "google.cloud.databasecenter.v1beta.RegulatoryStandard",
+        "members": {
+          "version": {"class": "scalar"},
+          "standard": {"class": "scalar"}
+        }
+      },
+      "ResourceDetails": {
+        "message": "google.cloud.databasecenter.v1beta.ResourceDetails",
+        "members": {
+          "product": {"class": "message"},
+          "container": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "fullResourceName": {"class": "scalar"}
+        }
+      },
+      "ResourceId": {
+        "message": "google.cloud.databasecenter.v1beta.ResourceId",
+        "members": {
+          "fullResourceName": {"class": "scalar"},
+          "resourceType": {"class": "scalar"},
+          "product": {"class": "message"}
+        }
+      },
+      "ResourceMaintenanceDenySchedule": {
+        "message": "google.cloud.databasecenter.v1beta.ResourceMaintenanceDenySchedule",
+        "members": {
+          "startDate": {"class": "message"},
+          "time": {"class": "message"},
+          "endDate": {"class": "message"}
+        }
+      },
+      "ResourceMaintenanceSchedule": {
+        "message": "google.cloud.databasecenter.v1beta.ResourceMaintenanceSchedule",
+        "members": {
+          "startTime": {"class": "message"},
+          "day": {"class": "enum", "zero": "DAY_OF_WEEK_UNSPECIFIED"},
+          "phase": {"class": "enum", "zero": "PHASE_UNSPECIFIED"}
+        }
+      },
+      "ResourceSuspensionInfo": {
+        "message": "google.cloud.databasecenter.v1beta.ResourceSuspensionInfo",
+        "members": {
+          "suspensionReason": {"class": "enum", "zero": "SUSPENSION_REASON_UNSPECIFIED"},
+          "resourceSuspended": {"class": "scalar"}
+        }
+      },
+      "RetentionSettingsInfo": {
+        "message": "google.cloud.databasecenter.v1beta.RetentionSettingsInfo",
+        "members": {
+          "quantityBasedRetention": {"class": "oneof", "wrapper": "Int32Value", "oneof": "retention"},
+          "timestampBasedRetentionTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "retention"},
+          "subResource": {"class": "message"},
+          "durationBasedRetention": {"class": "oneof", "wkt": "Duration", "oneof": "retention"}
+        }
+      },
+      "SCCInfo": {
+        "message": "google.cloud.databasecenter.v1beta.SCCInfo",
+        "members": {
+          "externalUri": {"class": "scalar"},
+          "regulatoryStandards": {"class": "repeated"},
+          "category": {"class": "scalar"},
+          "signal": {"class": "scalar"}
+        }
+      },
+      "Signal": {
+        "message": "google.cloud.databasecenter.v1beta.Signal",
+        "members": {
+          "additionalDetails": {"class": "repeated"},
+          "signalType": {"class": "enum", "zero": "SIGNAL_TYPE_UNSPECIFIED"},
+          "issueSeverity": {"class": "enum", "zero": "ISSUE_SEVERITY_UNSPECIFIED"},
+          "signalStatus": {"class": "enum", "zero": "SIGNAL_STATUS_UNSPECIFIED"},
+          "issueCreateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "SignalFilter": {
+        "message": "google.cloud.databasecenter.v1beta.SignalFilter",
+        "members": {
+          "signalType": {"class": "enum", "zero": "SIGNAL_TYPE_UNSPECIFIED"},
+          "signalStatus": {"class": "enum", "zero": "SIGNAL_STATUS_UNSPECIFIED"}
+        }
+      },
+      "SignalGroup": {
+        "message": "google.cloud.databasecenter.v1beta.SignalGroup",
+        "members": {
+          "issueCount": {"class": "scalar"},
+          "signals": {"class": "repeated"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "SignalProductsFilters": {
+        "message": "google.cloud.databasecenter.v1beta.SignalProductsFilters",
+        "members": {
+          "signalType": {"class": "enum", "zero": "SIGNAL_TYPE_UNSPECIFIED"},
+          "products": {"class": "repeated"}
+        }
+      },
+      "SignalTypeGroup": {
+        "message": "google.cloud.databasecenter.v1beta.SignalTypeGroup",
+        "members": {
+          "signalTypes": {"class": "repeated"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "SubResource": {
+        "message": "google.cloud.databasecenter.v1beta.SubResource",
+        "members": {
+          "product": {"class": "message"},
+          "fullResourceName": {"class": "scalar"},
+          "resourceType": {"class": "scalar"},
+          "container": {"class": "scalar"}
+        }
+      },
+      "Tag": {
+        "message": "google.cloud.databasecenter.v1beta.Tag",
+        "members": {
+          "key": {"class": "scalar"},
+          "source": {"class": "scalar"},
+          "inherited": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "TimeOfDay": {
+        "message": "google.type.TimeOfDay",
+        "members": {
+          "hours": {"class": "scalar"},
+          "nanos": {"class": "scalar"},
+          "seconds": {"class": "scalar"},
+          "minutes": {"class": "scalar"}
+        }
+      },
+      "TypedValue": {
+        "message": "google.cloud.databasecenter.v1beta.TypedValue",
+        "members": {
+          "int64Value": {"class": "oneof", "oneof": "value"},
+          "doubleValue": {"class": "oneof", "oneof": "value"}
+        }
+      },
+      "UpcomingMaintenance": {
+        "message": "google.cloud.databasecenter.v1beta.UpcomingMaintenance",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      }
+    }
+  }
+}

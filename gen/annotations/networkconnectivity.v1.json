@@ -1,0 +1,1237 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of networkconnectivity:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.networkconnectivity.v1"
+    ],
+    "schemas": {
+      "AcceptHubSpokeRequest": {
+        "message": "google.cloud.networkconnectivity.v1.AcceptHubSpokeRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "spokeUri": {"class": "scalar"}
+        }
+      },
+      "AcceptHubSpokeResponse": {
+        "message": "google.cloud.networkconnectivity.v1.AcceptHubSpokeResponse",
+        "members": {
+          "spoke": {"class": "message"}
+        }
+      },
+      "AcceptSpokeUpdateRequest": {
+        "message": "google.cloud.networkconnectivity.v1.AcceptSpokeUpdateRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "spokeUri": {"class": "scalar"},
+          "spokeEtag": {"class": "scalar"}
+        }
+      },
+      "AllocationOptions": {
+        "message": "google.cloud.networkconnectivity.v1.InternalRange.AllocationOptions",
+        "members": {
+          "allocationStrategy": {"class": "enum", "zero": "ALLOCATION_STRATEGY_UNSPECIFIED"},
+          "firstAvailableRangesLookupSize": {"class": "scalar"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "exemptedMembers": {"class": "repeated"},
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"}
+        }
+      },
+      "AutoAccept": {
+        "message": "google.cloud.networkconnectivity.v1.AutoAccept",
+        "members": {
+          "autoAcceptProjects": {"class": "repeated"}
+        }
+      },
+      "AutoCreatedSubnetworkInfo": {
+        "message": null,
+        "unmatched": ["delinked", "internalRange", "internalRangeRef", "subnetwork", "subnetworkRef"]
+      },
+      "AutomatedDnsCreationSpec": {
+        "message": null,
+        "unmatched": ["dnsSuffix", "hostname", "ttl"]
+      },
+      "AutomatedDnsRecord": {
+        "message": null,
+        "unmatched": ["consumerNetwork", "createTime", "creationMode", "currentConfig", "description", "dnsSuffix", "dnsZone", "etag", "fqdn", "hostname", "labels", "name", "originalConfig", "recordType", "serviceClass", "state", "stateDetails", "updateTime"]
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "CheckConsumerConfigRequest": {
+        "message": null,
+        "unmatched": ["consumerNetwork", "endpointProject", "requestedIpVersion", "serviceClass"]
+      },
+      "CheckConsumerConfigResponse": {
+        "message": null,
+        "unmatched": ["errors"]
+      },
+      "Config": {
+        "message": null,
+        "unmatched": ["rrdatas", "ttl"]
+      },
+      "ConsumerPscConfig": {
+        "message": "google.cloud.networkconnectivity.v1.ServiceConnectionMap.ConsumerPscConfig",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "project": {"class": "scalar"},
+          "network": {"class": "scalar"},
+          "consumerInstanceProject": {"class": "scalar"},
+          "disableGlobalAccess": {"class": "scalar"},
+          "ipVersion": {"class": "optional", "zero": "IP_VERSION_UNSPECIFIED"},
+          "producerInstanceId": {"class": "scalar"},
+          "producerInstanceMetadata": {"class": "map"},
+          "serviceAttachmentIpAddressMap": {"class": "map"}
+        }
+      },
+      "ConsumerPscConnection": {
+        "message": "google.cloud.networkconnectivity.v1.ServiceConnectionMap.ConsumerPscConnection",
+        "members": {
+          "ipVersion": {"class": "optional", "zero": "IP_VERSION_UNSPECIFIED"},
+          "selectedSubnetwork": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "serviceAttachmentUri": {"class": "scalar"},
+          "errorType": {"class": "enum", "zero": "CONNECTION_ERROR_TYPE_UNSPECIFIED"},
+          "producerInstanceId": {"class": "scalar"},
+          "pscConnectionId": {"class": "scalar"},
+          "forwardingRule": {"class": "scalar"},
+          "ip": {"class": "scalar"},
+          "network": {"class": "scalar"},
+          "error": {"class": "message"},
+          "errorInfo": {"class": "message"},
+          "project": {"class": "scalar"},
+          "gceOperation": {"class": "scalar"},
+          "producerInstanceMetadata": {"class": "map"}
+        },
+        "unmatched": ["dnsAutomationStatus"]
+      },
+      "Destination": {
+        "message": "google.cloud.networkconnectivity.v1.Destination",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "stateTimeline": {"class": "message"},
+          "uid": {"class": "scalar"},
+          "endpoints": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "ipPrefix": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "DestinationEndpoint": {
+        "message": "google.cloud.networkconnectivity.v1.Destination.DestinationEndpoint",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "csp": {"class": "scalar"},
+          "asn": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "DnsAutomationStatus": {
+        "message": null,
+        "unmatched": ["error", "fqdn", "state"]
+      },
+      "ExportPscConfig": {
+        "message": "google.cloud.networkconnectivity.v1.Hub.ExportPscConfig",
+        "members": {
+          "publishedServicesAndRegionalGoogleApis": {"class": "optional"},
+          "globalGoogleApis": {"class": "optional"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "Filter": {
+        "message": "google.cloud.networkconnectivity.v1.PolicyBasedRoute.Filter",
+        "members": {
+          "ipProtocol": {"class": "scalar"},
+          "srcRange": {"class": "scalar"},
+          "destRange": {"class": "scalar"},
+          "protocolVersion": {"class": "enum", "zero": "PROTOCOL_VERSION_UNSPECIFIED"}
+        }
+      },
+      "Gateway": {
+        "message": "google.cloud.networkconnectivity.v1.Gateway",
+        "members": {
+          "cloudRouters": {"class": "repeated"},
+          "ipRangeReservations": {"class": "repeated"},
+          "sacAttachment": {"class": "scalar"},
+          "capacity": {"class": "enum", "zero": "GATEWAY_CAPACITY_UNSPECIFIED"}
+        }
+      },
+      "GatewayAdvertisedRoute": {
+        "message": "google.cloud.networkconnectivity.v1.GatewayAdvertisedRoute",
+        "members": {
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "recipient": {"class": "enum", "zero": "RECIPIENT_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "priority": {"class": "optional"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "ipRange": {"class": "scalar"},
+          "uniqueId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"}
+        }
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleRpcErrorInfo": {
+        "message": "google.rpc.ErrorInfo",
+        "members": {
+          "metadata": {"class": "map"},
+          "reason": {"class": "scalar"},
+          "domain": {"class": "scalar"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "Group": {
+        "message": "google.cloud.networkconnectivity.v1.Group",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "autoAccept": {"class": "message"},
+          "uid": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "description": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "routeTable": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Hub": {
+        "message": "google.cloud.networkconnectivity.v1.Hub",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "spokeSummary": {"class": "message"},
+          "description": {"class": "scalar"},
+          "uniqueId": {"class": "scalar"},
+          "presetTopology": {"class": "enum", "zero": "PRESET_TOPOLOGY_UNSPECIFIED"},
+          "exportPsc": {"class": "optional"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "policyMode": {"class": "enum", "zero": "POLICY_MODE_UNSPECIFIED"},
+          "routeTables": {"class": "repeated"},
+          "routingVpcs": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "exportPscConfig": {"class": "message"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "HubStatusEntry": {
+        "message": "google.cloud.networkconnectivity.v1.HubStatusEntry",
+        "members": {
+          "groupBy": {"class": "scalar"},
+          "pscPropagationStatus": {"class": "message"},
+          "count": {"class": "scalar"}
+        }
+      },
+      "InterconnectAttachment": {
+        "message": "google.cloud.networkconnectivity.v1.PolicyBasedRoute.InterconnectAttachment",
+        "members": {
+          "region": {"class": "scalar"}
+        }
+      },
+      "InternalRange": {
+        "message": "google.cloud.networkconnectivity.v1.InternalRange",
+        "members": {
+          "peering": {"class": "enum", "zero": "PEERING_UNSPECIFIED"},
+          "users": {"class": "repeated"},
+          "allocationOptions": {"class": "message"},
+          "labels": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "targetCidrRange": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "usage": {"class": "enum", "zero": "USAGE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "prefixLength": {"class": "scalar"},
+          "ipCidrRange": {"class": "scalar"},
+          "network": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "overlaps": {"class": "repeated"},
+          "excludeCidrRanges": {"class": "repeated"},
+          "immutable": {"class": "scalar"},
+          "migration": {"class": "message"}
+        },
+        "unmatched": ["purpose", "rangeStatus"]
+      },
+      "IpRangeReservation": {
+        "message": "google.cloud.networkconnectivity.v1.Gateway.IpRangeReservation",
+        "members": {
+          "ipRange": {"class": "scalar"}
+        }
+      },
+      "LinkedInterconnectAttachments": {
+        "message": "google.cloud.networkconnectivity.v1.LinkedInterconnectAttachments",
+        "members": {
+          "includeExportRanges": {"class": "repeated"},
+          "siteToSiteDataTransfer": {"class": "scalar"},
+          "proposedIncludeExportRanges": {"class": "repeated"},
+          "proposedExcludeImportRanges": {"class": "repeated"},
+          "proposedExcludeExportRanges": {"class": "repeated"},
+          "excludeImportRanges": {"class": "repeated"},
+          "excludeExportRanges": {"class": "repeated"},
+          "uris": {"class": "repeated"},
+          "proposedIncludeImportRanges": {"class": "repeated"},
+          "vpcNetwork": {"class": "scalar"},
+          "includeImportRanges": {"class": "repeated"}
+        }
+      },
+      "LinkedProducerVpcNetwork": {
+        "message": "google.cloud.networkconnectivity.v1.LinkedProducerVpcNetwork",
+        "members": {
+          "peering": {"class": "scalar"},
+          "includeExportRanges": {"class": "repeated"},
+          "serviceConsumerVpcSpoke": {"class": "scalar"},
+          "producerNetwork": {"class": "scalar"},
+          "proposedExcludeExportRanges": {"class": "repeated"},
+          "excludeExportRanges": {"class": "repeated"},
+          "network": {"class": "scalar"},
+          "proposedIncludeExportRanges": {"class": "repeated"}
+        }
+      },
+      "LinkedRouterApplianceInstances": {
+        "message": "google.cloud.networkconnectivity.v1.LinkedRouterApplianceInstances",
+        "members": {
+          "includeImportRanges": {"class": "repeated"},
+          "excludeImportRanges": {"class": "repeated"},
+          "excludeExportRanges": {"class": "repeated"},
+          "proposedIncludeImportRanges": {"class": "repeated"},
+          "instances": {"class": "repeated"},
+          "proposedIncludeExportRanges": {"class": "repeated"},
+          "proposedExcludeImportRanges": {"class": "repeated"},
+          "proposedExcludeExportRanges": {"class": "repeated"},
+          "vpcNetwork": {"class": "scalar"},
+          "includeExportRanges": {"class": "repeated"},
+          "siteToSiteDataTransfer": {"class": "scalar"}
+        }
+      },
+      "LinkedVpcNetwork": {
+        "message": "google.cloud.networkconnectivity.v1.LinkedVpcNetwork",
+        "members": {
+          "excludeExportRanges": {"class": "repeated"},
+          "producerVpcSpokes": {"class": "repeated"},
+          "uri": {"class": "scalar"},
+          "proposedExcludeExportRanges": {"class": "repeated"},
+          "includeExportRanges": {"class": "repeated"},
+          "proposedIncludeExportRanges": {"class": "repeated"}
+        }
+      },
+      "LinkedVpnTunnels": {
+        "message": "google.cloud.networkconnectivity.v1.LinkedVpnTunnels",
+        "members": {
+          "excludeImportRanges": {"class": "repeated"},
+          "excludeExportRanges": {"class": "repeated"},
+          "includeImportRanges": {"class": "repeated"},
+          "vpcNetwork": {"class": "scalar"},
+          "proposedExcludeExportRanges": {"class": "repeated"},
+          "siteToSiteDataTransfer": {"class": "scalar"},
+          "proposedExcludeImportRanges": {"class": "repeated"},
+          "uris": {"class": "repeated"},
+          "proposedIncludeExportRanges": {"class": "repeated"},
+          "includeExportRanges": {"class": "repeated"},
+          "proposedIncludeImportRanges": {"class": "repeated"}
+        }
+      },
+      "ListAutomatedDnsRecordsResponse": {
+        "message": null,
+        "unmatched": ["automatedDnsRecords", "nextPageToken", "unreachable"]
+      },
+      "ListDestinationsResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListDestinationsResponse",
+        "members": {
+          "destinations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListGatewayAdvertisedRoutesResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListGatewayAdvertisedRoutesResponse",
+        "members": {
+          "gatewayAdvertisedRoutes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListGroupsResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListGroupsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "groups": {"class": "repeated"}
+        }
+      },
+      "ListHubSpokesResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListHubSpokesResponse",
+        "members": {
+          "spokes": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListHubsResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListHubsResponse",
+        "members": {
+          "hubs": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListInternalRangesResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListInternalRangesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "internalRanges": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListMulticloudDataTransferConfigsResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListMulticloudDataTransferConfigsResponse",
+        "members": {
+          "multicloudDataTransferConfigs": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListMulticloudDataTransferSupportedServicesResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListMulticloudDataTransferSupportedServicesResponse",
+        "members": {
+          "multicloudDataTransferSupportedServices": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListPolicyBasedRoutesResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListPolicyBasedRoutesResponse",
+        "members": {
+          "policyBasedRoutes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListPscAuthorizationPoliciesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "pscAuthorizationPolicies", "unreachable"]
+      },
+      "ListRegionalEndpointsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "regionalEndpoints", "unreachable"]
+      },
+      "ListRemoteTransportProfilesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "remoteTransportProfiles", "unreachable"]
+      },
+      "ListRouteTablesResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListRouteTablesResponse",
+        "members": {
+          "routeTables": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListRoutesResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListRoutesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "routes": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListServiceClassesResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListServiceClassesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "serviceClasses": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListServiceConnectionMapsResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListServiceConnectionMapsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "serviceConnectionMaps": {"class": "repeated"}
+        }
+      },
+      "ListServiceConnectionPoliciesResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListServiceConnectionPoliciesResponse",
+        "members": {
+          "serviceConnectionPolicies": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListServiceConnectionTokensResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListServiceConnectionTokensResponse",
+        "members": {
+          "serviceConnectionTokens": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSpokesResponse": {
+        "message": "google.cloud.networkconnectivity.v1.ListSpokesResponse",
+        "members": {
+          "spokes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListTransportsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "transports", "unreachable"]
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "LocationMetadata": {
+        "message": "google.cloud.networkconnectivity.v1.LocationMetadata",
+        "members": {
+          "locationFeatures": {"class": "repeated"}
+        }
+      },
+      "Migration": {
+        "message": "google.cloud.networkconnectivity.v1.InternalRange.Migration",
+        "members": {
+          "target": {"class": "scalar"},
+          "source": {"class": "scalar"}
+        }
+      },
+      "MulticloudDataTransferConfig": {
+        "message": "google.cloud.networkconnectivity.v1.MulticloudDataTransferConfig",
+        "members": {
+          "etag": {"class": "scalar"},
+          "destinationsCount": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "destinationsActiveCount": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "services": {"class": "map"},
+          "uid": {"class": "scalar"}
+        }
+      },
+      "MulticloudDataTransferSupportedService": {
+        "message": "google.cloud.networkconnectivity.v1.MulticloudDataTransferSupportedService",
+        "members": {
+          "name": {"class": "scalar"},
+          "serviceConfigs": {"class": "repeated"}
+        }
+      },
+      "NextHopInterconnectAttachment": {
+        "message": "google.cloud.networkconnectivity.v1.NextHopInterconnectAttachment",
+        "members": {
+          "vpcNetwork": {"class": "scalar"},
+          "siteToSiteDataTransfer": {"class": "scalar"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "NextHopRouterApplianceInstance": {
+        "message": "google.cloud.networkconnectivity.v1.NextHopRouterApplianceInstance",
+        "members": {
+          "siteToSiteDataTransfer": {"class": "scalar"},
+          "uri": {"class": "scalar"},
+          "vpcNetwork": {"class": "scalar"}
+        }
+      },
+      "NextHopSpoke": {
+        "message": "google.cloud.networkconnectivity.v1.NextHopSpoke",
+        "members": {
+          "siteToSiteDataTransfer": {"class": "scalar"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "NextHopVPNTunnel": {
+        "message": "google.cloud.networkconnectivity.v1.NextHopVPNTunnel",
+        "members": {
+          "siteToSiteDataTransfer": {"class": "scalar"},
+          "vpcNetwork": {"class": "scalar"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "NextHopVpcNetwork": {
+        "message": "google.cloud.networkconnectivity.v1.NextHopVpcNetwork",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.networkconnectivity.v1.OperationMetadata",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedCancellation": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "auditConfigs": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "bindings": {"class": "repeated"}
+        }
+      },
+      "PolicyBasedRoute": {
+        "message": "google.cloud.networkconnectivity.v1.PolicyBasedRoute",
+        "members": {
+          "selfLink": {"class": "scalar"},
+          "interconnectAttachment": {"class": "oneof", "oneof": "target"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "kind": {"class": "scalar"},
+          "priority": {"class": "scalar"},
+          "warnings": {"class": "repeated"},
+          "filter": {"class": "message"},
+          "nextHopOtherRoutes": {"class": "oneof", "oneof": "next_hop", "zero": "OTHER_ROUTES_UNSPECIFIED"},
+          "nextHopIlbIp": {"class": "oneof", "oneof": "next_hop"},
+          "virtualMachine": {"class": "oneof", "oneof": "target"},
+          "network": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ProducerPscConfig": {
+        "message": "google.cloud.networkconnectivity.v1.ServiceConnectionMap.ProducerPscConfig",
+        "members": {
+          "serviceAttachmentUri": {"class": "scalar"}
+        },
+        "unmatched": ["automatedDnsCreationSpec"]
+      },
+      "PscAuthorizationPolicy": {
+        "message": null,
+        "unmatched": ["authorizationMode", "authorizedClientResources", "createTime", "description", "etag", "labels", "name", "targetResourceUri", "uid", "updateTime"]
+      },
+      "PscConfig": {
+        "message": "google.cloud.networkconnectivity.v1.ServiceConnectionPolicy.PscConfig",
+        "members": {
+          "limit": {"class": "optional"},
+          "allowedGoogleProducersResourceHierarchyLevel": {"class": "repeated"},
+          "subnetworks": {"class": "repeated"},
+          "producerInstanceLocation": {"class": "enum", "zero": "PRODUCER_INSTANCE_LOCATION_UNSPECIFIED"}
+        }
+      },
+      "PscConnection": {
+        "message": "google.cloud.networkconnectivity.v1.ServiceConnectionPolicy.PscConnection",
+        "members": {
+          "producerInstanceMetadata": {"class": "map"},
+          "consumerAddress": {"class": "scalar"},
+          "error": {"class": "message"},
+          "serviceClass": {"class": "scalar"},
+          "producerInstanceId": {"class": "scalar"},
+          "consumerTargetProject": {"class": "scalar"},
+          "consumerForwardingRule": {"class": "scalar"},
+          "selectedSubnetwork": {"class": "scalar"},
+          "pscConnectionId": {"class": "scalar"},
+          "errorInfo": {"class": "message"},
+          "errorType": {"class": "enum", "zero": "CONNECTION_ERROR_TYPE_UNSPECIFIED"},
+          "gceOperation": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "ipVersion": {"class": "optional", "zero": "IP_VERSION_UNSPECIFIED"}
+        }
+      },
+      "PscPropagationStatus": {
+        "message": "google.cloud.networkconnectivity.v1.PscPropagationStatus",
+        "members": {
+          "sourceForwardingRule": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "sourceSpoke": {"class": "scalar"},
+          "targetSpoke": {"class": "scalar"},
+          "code": {"class": "enum", "zero": "CODE_UNSPECIFIED"},
+          "targetGroup": {"class": "scalar"},
+          "sourceGroup": {"class": "scalar"}
+        }
+      },
+      "QueryHubStatusResponse": {
+        "message": "google.cloud.networkconnectivity.v1.QueryHubStatusResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "hubStatusEntries": {"class": "repeated"}
+        }
+      },
+      "RegionalEndpoint": {
+        "message": null,
+        "unmatched": ["accessType", "address", "createTime", "description", "ipAddress", "labels", "name", "network", "pscForwardingRule", "subnetwork", "targetGoogleApi", "updateTime"]
+      },
+      "RejectHubSpokeRequest": {
+        "message": "google.cloud.networkconnectivity.v1.RejectHubSpokeRequest",
+        "members": {
+          "spokeUri": {"class": "scalar"},
+          "requestId": {"class": "scalar"},
+          "details": {"class": "scalar"}
+        }
+      },
+      "RejectHubSpokeResponse": {
+        "message": "google.cloud.networkconnectivity.v1.RejectHubSpokeResponse",
+        "members": {
+          "spoke": {"class": "message"}
+        }
+      },
+      "RejectSpokeUpdateRequest": {
+        "message": "google.cloud.networkconnectivity.v1.RejectSpokeUpdateRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "details": {"class": "scalar"},
+          "spokeEtag": {"class": "scalar"},
+          "spokeUri": {"class": "scalar"}
+        }
+      },
+      "RemoteTransportProfile": {
+        "message": null,
+        "unmatched": ["description", "displayName", "flow", "labels", "name", "orderState", "provider", "providerSite", "sla", "supportedBandwidths"]
+      },
+      "Route": {
+        "message": "google.cloud.networkconnectivity.v1.Route",
+        "members": {
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "nextHopRouterApplianceInstance": {"class": "message"},
+          "labels": {"class": "map"},
+          "nextHopVpnTunnel": {"class": "message"},
+          "priority": {"class": "scalar"},
+          "spoke": {"class": "scalar"},
+          "nextHopSpoke": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "uid": {"class": "scalar"},
+          "nextHopInterconnectAttachment": {"class": "message"},
+          "location": {"class": "scalar"},
+          "nextHopVpcNetwork": {"class": "message"},
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "ROUTE_TYPE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "ipCidrRange": {"class": "scalar"}
+        }
+      },
+      "RouteTable": {
+        "message": "google.cloud.networkconnectivity.v1.RouteTable",
+        "members": {
+          "labels": {"class": "map"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"}
+        }
+      },
+      "RouterApplianceInstance": {
+        "message": "google.cloud.networkconnectivity.v1.RouterApplianceInstance",
+        "members": {
+          "ipAddress": {"class": "scalar"},
+          "virtualMachine": {"class": "scalar"}
+        }
+      },
+      "RoutingVPC": {
+        "message": "google.cloud.networkconnectivity.v1.RoutingVPC",
+        "members": {
+          "uri": {"class": "scalar"},
+          "requiredForNewSiteToSiteDataTransferSpokes": {"class": "scalar"}
+        }
+      },
+      "ServiceClass": {
+        "message": "google.cloud.networkconnectivity.v1.ServiceClass",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "serviceClass": {"class": "scalar"},
+          "etag": {"class": "optional"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "ServiceConfig": {
+        "message": "google.cloud.networkconnectivity.v1.ServiceConfig",
+        "members": {
+          "supportEndTime": {"class": "message", "wkt": "Timestamp"},
+          "eligibilityCriteria": {"class": "enum", "zero": "ELIGIBILITY_CRITERIA_UNSPECIFIED"}
+        }
+      },
+      "ServiceConnectionMap": {
+        "message": "google.cloud.networkconnectivity.v1.ServiceConnectionMap",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "infrastructure": {"class": "enum", "zero": "INFRASTRUCTURE_UNSPECIFIED"},
+          "etag": {"class": "optional"},
+          "labels": {"class": "map"},
+          "consumerPscConfigs": {"class": "repeated"},
+          "producerPscConfigs": {"class": "repeated"},
+          "consumerPscConnections": {"class": "repeated"},
+          "serviceClass": {"class": "scalar"},
+          "serviceClassUri": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "token": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ServiceConnectionPolicy": {
+        "message": "google.cloud.networkconnectivity.v1.ServiceConnectionPolicy",
+        "members": {
+          "etag": {"class": "optional"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "pscConnections": {"class": "repeated"},
+          "serviceClass": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "pscConfig": {"class": "message"},
+          "infrastructure": {"class": "enum", "zero": "INFRASTRUCTURE_UNSPECIFIED"},
+          "network": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "description": {"class": "scalar"}
+        },
+        "unmatched": ["autoCreatedSubnetInfo"]
+      },
+      "ServiceConnectionToken": {
+        "message": "google.cloud.networkconnectivity.v1.ServiceConnectionToken",
+        "members": {
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "etag": {"class": "optional"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "token": {"class": "scalar"},
+          "network": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "Spoke": {
+        "message": "google.cloud.networkconnectivity.v1.Spoke",
+        "members": {
+          "linkedInterconnectAttachments": {"class": "message"},
+          "uniqueId": {"class": "scalar"},
+          "linkedProducerVpcNetwork": {"class": "message"},
+          "gateway": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "linkedRouterApplianceInstances": {"class": "message"},
+          "hub": {"class": "scalar"},
+          "spokeType": {"class": "enum", "zero": "SPOKE_TYPE_UNSPECIFIED"},
+          "reasons": {"class": "repeated"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "linkedVpcNetwork": {"class": "message"},
+          "etag": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "fieldPathsPendingUpdate": {"class": "repeated"},
+          "linkedVpnTunnels": {"class": "message"},
+          "name": {"class": "scalar"},
+          "group": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "SpokeStateCount": {
+        "message": "google.cloud.networkconnectivity.v1.SpokeSummary.SpokeStateCount",
+        "members": {
+          "count": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "SpokeStateReasonCount": {
+        "message": "google.cloud.networkconnectivity.v1.SpokeSummary.SpokeStateReasonCount",
+        "members": {
+          "count": {"class": "scalar"},
+          "stateReasonCode": {"class": "enum", "zero": "CODE_UNSPECIFIED"}
+        }
+      },
+      "SpokeSummary": {
+        "message": "google.cloud.networkconnectivity.v1.SpokeSummary",
+        "members": {
+          "spokeStateCounts": {"class": "repeated"},
+          "spokeStateReasonCounts": {"class": "repeated"},
+          "spokeTypeCounts": {"class": "repeated"}
+        }
+      },
+      "SpokeTypeCount": {
+        "message": "google.cloud.networkconnectivity.v1.SpokeSummary.SpokeTypeCount",
+        "members": {
+          "count": {"class": "scalar"},
+          "spokeType": {"class": "enum", "zero": "SPOKE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "StateMetadata": {
+        "message": "google.cloud.networkconnectivity.v1.StateTimeline.StateMetadata",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "effectiveTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "StateReason": {
+        "message": "google.cloud.networkconnectivity.v1.Spoke.StateReason",
+        "members": {
+          "message": {"class": "scalar"},
+          "userDetails": {"class": "scalar"},
+          "code": {"class": "enum", "zero": "CODE_UNSPECIFIED"}
+        }
+      },
+      "StateTimeline": {
+        "message": "google.cloud.networkconnectivity.v1.StateTimeline",
+        "members": {
+          "states": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "Transport": {
+        "message": null,
+        "unmatched": ["advertisedRoutes", "autoAccept", "bandwidth", "createTime", "description", "generatedActivationKey", "hub", "labels", "mtuLimit", "name", "network", "peeringNetwork", "providedActivationKey", "pscRoutingEnabled", "remoteAccountId", "remoteProfile", "stackType", "state", "updateTime"]
+      },
+      "VirtualMachine": {
+        "message": "google.cloud.networkconnectivity.v1.PolicyBasedRoute.VirtualMachine",
+        "members": {
+          "tags": {"class": "repeated"}
+        }
+      },
+      "Warnings": {
+        "message": "google.cloud.networkconnectivity.v1.PolicyBasedRoute.Warnings",
+        "members": {
+          "code": {"class": "enum", "zero": "WARNING_UNSPECIFIED"},
+          "data": {"class": "map"},
+          "warningMessage": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of networkconnectivity:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "networkconnectivity.projects.locations.automatedDnsRecords.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "networkconnectivity.projects.locations.automatedDnsRecords.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "networkconnectivity.projects.locations.global.hubs.acceptSpoke": {
+      "response": "AcceptHubSpokeResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.HubService/AcceptHubSpoke",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.global.hubs.acceptSpokeUpdate": {
+      "response": null,
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.HubService/AcceptSpokeUpdate",
+      "match": "path",
+      "why": "response_type AcceptSpokeUpdateResponse is not a schema of the document"
+    },
+    "networkconnectivity.projects.locations.global.hubs.create": {
+      "response": "Hub",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.HubService/CreateHub",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.global.hubs.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.HubService/DeleteHub",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.global.hubs.groups.patch": {
+      "response": "Group",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.HubService/UpdateGroup",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.global.hubs.patch": {
+      "response": "Hub",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.HubService/UpdateHub",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.global.hubs.rejectSpoke": {
+      "response": "RejectHubSpokeResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.HubService/RejectHubSpoke",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.global.hubs.rejectSpokeUpdate": {
+      "response": null,
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.HubService/RejectSpokeUpdate",
+      "match": "path",
+      "why": "response_type RejectSpokeUpdateResponse is not a schema of the document"
+    },
+    "networkconnectivity.projects.locations.global.policyBasedRoutes.create": {
+      "response": "PolicyBasedRoute",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.PolicyBasedRoutingService/CreatePolicyBasedRoute",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.global.policyBasedRoutes.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.PolicyBasedRoutingService/DeletePolicyBasedRoute",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.internalRanges.create": {
+      "response": "InternalRange",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.InternalRangeService/CreateInternalRange",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.internalRanges.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.InternalRangeService/DeleteInternalRange",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.internalRanges.patch": {
+      "response": "InternalRange",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.InternalRangeService/UpdateInternalRange",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.multicloudDataTransferConfigs.create": {
+      "response": "MulticloudDataTransferConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.DataTransferService/CreateMulticloudDataTransferConfig",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.multicloudDataTransferConfigs.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.DataTransferService/DeleteMulticloudDataTransferConfig",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.multicloudDataTransferConfigs.destinations.create": {
+      "response": "Destination",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.DataTransferService/CreateDestination",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.multicloudDataTransferConfigs.destinations.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.DataTransferService/DeleteDestination",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.multicloudDataTransferConfigs.destinations.patch": {
+      "response": "Destination",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.DataTransferService/UpdateDestination",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.multicloudDataTransferConfigs.patch": {
+      "response": "MulticloudDataTransferConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.DataTransferService/UpdateMulticloudDataTransferConfig",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.pscAuthorizationPolicies.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "networkconnectivity.projects.locations.pscAuthorizationPolicies.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "networkconnectivity.projects.locations.regionalEndpoints.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "networkconnectivity.projects.locations.regionalEndpoints.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "networkconnectivity.projects.locations.serviceClasses.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.CrossNetworkAutomationService/DeleteServiceClass",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.serviceClasses.patch": {
+      "response": "ServiceClass",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.CrossNetworkAutomationService/UpdateServiceClass",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.serviceConnectionMaps.create": {
+      "response": "ServiceConnectionMap",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.CrossNetworkAutomationService/CreateServiceConnectionMap",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.serviceConnectionMaps.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.CrossNetworkAutomationService/DeleteServiceConnectionMap",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.serviceConnectionMaps.patch": {
+      "response": "ServiceConnectionMap",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.CrossNetworkAutomationService/UpdateServiceConnectionMap",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.serviceConnectionPolicies.create": {
+      "response": "ServiceConnectionPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.CrossNetworkAutomationService/CreateServiceConnectionPolicy",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.serviceConnectionPolicies.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.CrossNetworkAutomationService/DeleteServiceConnectionPolicy",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.serviceConnectionPolicies.patch": {
+      "response": "ServiceConnectionPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.CrossNetworkAutomationService/UpdateServiceConnectionPolicy",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.serviceConnectionTokens.create": {
+      "response": "ServiceConnectionToken",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.CrossNetworkAutomationService/CreateServiceConnectionToken",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.serviceConnectionTokens.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.CrossNetworkAutomationService/DeleteServiceConnectionToken",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.spokes.create": {
+      "response": "Spoke",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.HubService/CreateSpoke",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.spokes.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.HubService/DeleteSpoke",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.spokes.gatewayAdvertisedRoutes.create": {
+      "response": "GatewayAdvertisedRoute",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.HubService/CreateGatewayAdvertisedRoute",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.spokes.gatewayAdvertisedRoutes.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.HubService/DeleteGatewayAdvertisedRoute",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.spokes.gatewayAdvertisedRoutes.patch": {
+      "response": "GatewayAdvertisedRoute",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.HubService/UpdateGatewayAdvertisedRoute",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.spokes.patch": {
+      "response": "Spoke",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1.HubService/UpdateSpoke",
+      "match": "path"
+    },
+    "networkconnectivity.projects.locations.transports.create": {
+      "response": null,
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1beta.TransportManager/CreateTransport",
+      "match": "name, other version",
+      "why": "an RPC of google.cloud.networkconnectivity.v1beta, its type not checked live against the document's"
+    },
+    "networkconnectivity.projects.locations.transports.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1beta.TransportManager/DeleteTransport",
+      "match": "name, other version"
+    },
+    "networkconnectivity.projects.locations.transports.patch": {
+      "response": null,
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networkconnectivity.v1beta.TransportManager/UpdateTransport",
+      "match": "name, other version",
+      "why": "an RPC of google.cloud.networkconnectivity.v1beta, its type not checked live against the document's"
+    }
+  }
+}

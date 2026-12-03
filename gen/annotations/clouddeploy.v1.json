@@ -1,0 +1,1562 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of clouddeploy:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.deploy.v1"
+    ],
+    "schemas": {
+      "AdvanceChildRolloutJobRun": {
+        "message": "google.cloud.deploy.v1.AdvanceChildRolloutJobRun",
+        "members": {
+          "rollout": {"class": "scalar"},
+          "rolloutPhaseId": {"class": "scalar"}
+        }
+      },
+      "AdvanceRolloutOperation": {
+        "message": "google.cloud.deploy.v1.AdvanceRolloutOperation",
+        "members": {
+          "sourcePhase": {"class": "scalar"},
+          "wait": {"class": "message", "wkt": "Duration"},
+          "rollout": {"class": "scalar"},
+          "destinationPhase": {"class": "scalar"}
+        }
+      },
+      "AdvanceRolloutRequest": {
+        "message": "google.cloud.deploy.v1.AdvanceRolloutRequest",
+        "members": {
+          "phaseId": {"class": "scalar"},
+          "overrideDeployPolicy": {"class": "repeated"}
+        }
+      },
+      "AdvanceRolloutRule": {
+        "message": "google.cloud.deploy.v1.AdvanceRolloutRule",
+        "members": {
+          "sourcePhases": {"class": "repeated"},
+          "id": {"class": "scalar"},
+          "wait": {"class": "message", "wkt": "Duration"},
+          "condition": {"class": "message"}
+        }
+      },
+      "AlertPolicyCheck": {
+        "message": null,
+        "unmatched": ["alertPolicies", "id", "labels"]
+      },
+      "AlertPolicyCheckStatus": {
+        "message": null,
+        "unmatched": ["alertPolicies", "failedAlertPolicies", "failureMessage", "id", "labels"]
+      },
+      "Analysis": {
+        "message": null,
+        "unmatched": ["customChecks", "duration", "googleCloud"]
+      },
+      "AnalysisJob": {
+        "message": null,
+        "unmatched": ["customChecks", "duration", "googleCloud"]
+      },
+      "AnalysisJobRun": {
+        "message": null,
+        "unmatched": ["alertPolicyAnalyses", "customCheckAnalyses", "failedCheckId"]
+      },
+      "AnthosCluster": {
+        "message": "google.cloud.deploy.v1.AnthosCluster",
+        "members": {
+          "membership": {"class": "scalar"}
+        }
+      },
+      "ApproveRolloutRequest": {
+        "message": "google.cloud.deploy.v1.ApproveRolloutRequest",
+        "members": {
+          "approved": {"class": "scalar"},
+          "overrideDeployPolicy": {"class": "repeated"}
+        }
+      },
+      "AssociatedEntities": {
+        "message": "google.cloud.deploy.v1.AssociatedEntities",
+        "members": {
+          "anthosClusters": {"class": "repeated"},
+          "gkeClusters": {"class": "repeated"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "Automation": {
+        "message": "google.cloud.deploy.v1.Automation",
+        "members": {
+          "suspended": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "rules": {"class": "repeated"},
+          "uid": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "selector": {"class": "message"},
+          "annotations": {"class": "map"},
+          "name": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"}
+        }
+      },
+      "AutomationEvent": {
+        "message": "google.cloud.deploy.v1.AutomationEvent",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "automation": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "pipelineUid": {"class": "scalar"}
+        }
+      },
+      "AutomationResourceSelector": {
+        "message": "google.cloud.deploy.v1.AutomationResourceSelector",
+        "members": {
+          "targets": {"class": "repeated"}
+        }
+      },
+      "AutomationRolloutMetadata": {
+        "message": "google.cloud.deploy.v1.AutomationRolloutMetadata",
+        "members": {
+          "promoteAutomationRun": {"class": "scalar"},
+          "advanceAutomationRuns": {"class": "repeated"},
+          "repairAutomationRuns": {"class": "repeated"}
+        }
+      },
+      "AutomationRule": {
+        "message": "google.cloud.deploy.v1.AutomationRule",
+        "members": {
+          "promoteReleaseRule": {"class": "oneof", "oneof": "rule"},
+          "advanceRolloutRule": {"class": "oneof", "oneof": "rule"},
+          "timedPromoteReleaseRule": {"class": "oneof", "oneof": "rule"},
+          "repairRolloutRule": {"class": "oneof", "oneof": "rule"}
+        }
+      },
+      "AutomationRuleCondition": {
+        "message": "google.cloud.deploy.v1.AutomationRuleCondition",
+        "members": {
+          "targetsPresentCondition": {"class": "message"},
+          "timedPromoteReleaseCondition": {"class": "oneof", "oneof": "rule_type_condition"}
+        }
+      },
+      "AutomationRun": {
+        "message": "google.cloud.deploy.v1.AutomationRun",
+        "members": {
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "promoteReleaseOperation": {"class": "oneof", "oneof": "operation"},
+          "targetId": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "waitUntilTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "policyViolation": {"class": "message"},
+          "etag": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "automationId": {"class": "scalar"},
+          "automationSnapshot": {"class": "message"},
+          "ruleId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "advanceRolloutOperation": {"class": "oneof", "oneof": "operation"},
+          "timedPromoteReleaseOperation": {"class": "oneof", "oneof": "operation"},
+          "repairRolloutOperation": {"class": "oneof", "oneof": "operation"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "stateDescription": {"class": "scalar"}
+        },
+        "unmatched": ["uid"]
+      },
+      "AutomationRunEvent": {
+        "message": "google.cloud.deploy.v1.AutomationRunEvent",
+        "members": {
+          "ruleId": {"class": "scalar"},
+          "automationId": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "message": {"class": "scalar"},
+          "automationRun": {"class": "scalar"},
+          "pipelineUid": {"class": "scalar"},
+          "destinationTargetId": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "BuildArtifact": {
+        "message": "google.cloud.deploy.v1.BuildArtifact",
+        "members": {
+          "tag": {"class": "scalar"},
+          "image": {"class": "scalar"}
+        }
+      },
+      "Canary": {
+        "message": "google.cloud.deploy.v1.Canary",
+        "members": {
+          "customCanaryDeployment": {"class": "oneof", "oneof": "mode"},
+          "canaryDeployment": {"class": "oneof", "oneof": "mode"},
+          "runtimeConfig": {"class": "message"}
+        }
+      },
+      "CanaryDeployment": {
+        "message": "google.cloud.deploy.v1.CanaryDeployment",
+        "members": {
+          "predeploy": {"class": "message"},
+          "postdeploy": {"class": "message"},
+          "verify": {"class": "scalar"},
+          "percentages": {"class": "repeated"}
+        },
+        "unmatched": ["analysis", "verifyConfig"]
+      },
+      "CancelRolloutRequest": {
+        "message": "google.cloud.deploy.v1.CancelRolloutRequest",
+        "members": {
+          "overrideDeployPolicy": {"class": "repeated"}
+        }
+      },
+      "ChildRolloutJobs": {
+        "message": "google.cloud.deploy.v1.ChildRolloutJobs",
+        "members": {
+          "advanceRolloutJobs": {"class": "repeated"},
+          "createRolloutJobs": {"class": "repeated"}
+        }
+      },
+      "CloudRunConfig": {
+        "message": "google.cloud.deploy.v1.CloudRunConfig",
+        "members": {
+          "canaryRevisionTags": {"class": "repeated"},
+          "automaticTrafficControl": {"class": "scalar"},
+          "priorRevisionTags": {"class": "repeated"},
+          "stableRevisionTags": {"class": "repeated"}
+        }
+      },
+      "CloudRunLocation": {
+        "message": "google.cloud.deploy.v1.CloudRunLocation",
+        "members": {
+          "location": {"class": "scalar"}
+        }
+      },
+      "CloudRunMetadata": {
+        "message": "google.cloud.deploy.v1.CloudRunMetadata",
+        "members": {
+          "serviceUrls": {"class": "repeated"},
+          "service": {"class": "scalar"},
+          "revision": {"class": "scalar"},
+          "job": {"class": "scalar"}
+        },
+        "unmatched": ["previousRevision", "workerPool"]
+      },
+      "CloudRunRenderMetadata": {
+        "message": "google.cloud.deploy.v1.CloudRunRenderMetadata",
+        "members": {
+          "service": {"class": "scalar"}
+        },
+        "unmatched": ["job", "revision", "workerPool"]
+      },
+      "Config": {
+        "message": "google.cloud.deploy.v1.Config",
+        "members": {
+          "supportedVersions": {"class": "repeated"},
+          "defaultSkaffoldVersion": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["defaultToolVersions"]
+      },
+      "ContainerTask": {
+        "message": null,
+        "unmatched": ["args", "command", "env", "image"]
+      },
+      "CreateChildRolloutJobRun": {
+        "message": "google.cloud.deploy.v1.CreateChildRolloutJobRun",
+        "members": {
+          "rollout": {"class": "scalar"},
+          "rolloutPhaseId": {"class": "scalar"}
+        }
+      },
+      "CustomCanaryDeployment": {
+        "message": "google.cloud.deploy.v1.CustomCanaryDeployment",
+        "members": {
+          "phaseConfigs": {"class": "repeated"}
+        }
+      },
+      "CustomCheck": {
+        "message": null,
+        "unmatched": ["frequency", "id", "task"]
+      },
+      "CustomCheckStatus": {
+        "message": null,
+        "unmatched": ["failureCause", "failureMessage", "frequency", "id", "latestBuild", "metadata", "task"]
+      },
+      "CustomMetadata": {
+        "message": "google.cloud.deploy.v1.CustomMetadata",
+        "members": {
+          "values": {"class": "map"}
+        }
+      },
+      "CustomTarget": {
+        "message": "google.cloud.deploy.v1.CustomTarget",
+        "members": {
+          "customTargetType": {"class": "scalar"}
+        }
+      },
+      "CustomTargetDeployMetadata": {
+        "message": "google.cloud.deploy.v1.CustomTargetDeployMetadata",
+        "members": {
+          "skipMessage": {"class": "scalar"}
+        }
+      },
+      "CustomTargetSkaffoldActions": {
+        "message": "google.cloud.deploy.v1.CustomTargetSkaffoldActions",
+        "members": {
+          "deployAction": {"class": "scalar"},
+          "renderAction": {"class": "scalar"},
+          "includeSkaffoldModules": {"class": "repeated"}
+        }
+      },
+      "CustomTargetTasks": {
+        "message": null,
+        "unmatched": ["deploy", "render"]
+      },
+      "CustomTargetType": {
+        "message": "google.cloud.deploy.v1.CustomTargetType",
+        "members": {
+          "customTargetTypeId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "annotations": {"class": "map"},
+          "customActions": {"class": "oneof", "oneof": "definition"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        },
+        "unmatched": ["tasks"]
+      },
+      "CustomTargetTypeNotificationEvent": {
+        "message": "google.cloud.deploy.v1.CustomTargetTypeNotificationEvent",
+        "members": {
+          "customTargetTypeUid": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "customTargetType": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "Date": {
+        "message": "google.type.Date",
+        "members": {
+          "year": {"class": "scalar"},
+          "month": {"class": "scalar"},
+          "day": {"class": "scalar"}
+        }
+      },
+      "DefaultPool": {
+        "message": "google.cloud.deploy.v1.DefaultPool",
+        "members": {
+          "serviceAccount": {"class": "scalar"},
+          "artifactStorage": {"class": "scalar"}
+        }
+      },
+      "DeliveryPipeline": {
+        "message": "google.cloud.deploy.v1.DeliveryPipeline",
+        "members": {
+          "serialPipeline": {"class": "oneof", "oneof": "pipeline"},
+          "uid": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "suspended": {"class": "scalar"},
+          "condition": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "annotations": {"class": "map"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "DeliveryPipelineAttribute": {
+        "message": "google.cloud.deploy.v1.DeliveryPipelineAttribute",
+        "members": {
+          "labels": {"class": "map"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "DeliveryPipelineNotificationEvent": {
+        "message": "google.cloud.deploy.v1.DeliveryPipelineNotificationEvent",
+        "members": {
+          "message": {"class": "scalar"},
+          "pipelineUid": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "deliveryPipeline": {"class": "scalar"}
+        }
+      },
+      "DeployArtifact": {
+        "message": "google.cloud.deploy.v1.DeployArtifact",
+        "members": {
+          "manifestPaths": {"class": "repeated"},
+          "artifactUri": {"class": "scalar"}
+        }
+      },
+      "DeployJobRun": {
+        "message": "google.cloud.deploy.v1.DeployJobRun",
+        "members": {
+          "artifact": {"class": "message"},
+          "failureMessage": {"class": "scalar"},
+          "metadata": {"class": "message"},
+          "build": {"class": "scalar"},
+          "failureCause": {"class": "enum", "zero": "FAILURE_CAUSE_UNSPECIFIED"}
+        }
+      },
+      "DeployJobRunMetadata": {
+        "message": "google.cloud.deploy.v1.DeployJobRunMetadata",
+        "members": {
+          "custom": {"class": "message"},
+          "customTarget": {"class": "message"},
+          "cloudRun": {"class": "message"}
+        }
+      },
+      "DeployParameters": {
+        "message": "google.cloud.deploy.v1.DeployParameters",
+        "members": {
+          "matchTargetLabels": {"class": "map"},
+          "values": {"class": "map"}
+        }
+      },
+      "DeployPolicy": {
+        "message": "google.cloud.deploy.v1.DeployPolicy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "suspended": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "selectors": {"class": "repeated"},
+          "annotations": {"class": "map"},
+          "rules": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "DeployPolicyEvaluationEvent": {
+        "message": "google.cloud.deploy.v1.DeployPolicyEvaluationEvent",
+        "members": {
+          "deployPolicy": {"class": "scalar"},
+          "verdict": {"class": "enum", "zero": "POLICY_VERDICT_UNSPECIFIED"},
+          "rule": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "deliveryPipeline": {"class": "scalar"},
+          "overrides": {"class": "repeated"},
+          "deployPolicyUid": {"class": "scalar"},
+          "targetUid": {"class": "scalar"},
+          "ruleType": {"class": "scalar"},
+          "pipelineUid": {"class": "scalar"},
+          "allowed": {"class": "scalar"},
+          "invoker": {"class": "enum", "zero": "INVOKER_UNSPECIFIED"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "DeployPolicyNotificationEvent": {
+        "message": "google.cloud.deploy.v1.DeployPolicyNotificationEvent",
+        "members": {
+          "deployPolicyUid": {"class": "scalar"},
+          "deployPolicy": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "DeployPolicyResourceSelector": {
+        "message": "google.cloud.deploy.v1.DeployPolicyResourceSelector",
+        "members": {
+          "target": {"class": "message"},
+          "deliveryPipeline": {"class": "message"}
+        }
+      },
+      "DeploymentJobs": {
+        "message": "google.cloud.deploy.v1.DeploymentJobs",
+        "members": {
+          "predeployJob": {"class": "message"},
+          "postdeployJob": {"class": "message"},
+          "verifyJob": {"class": "message"},
+          "deployJob": {"class": "message"}
+        },
+        "unmatched": ["analysisJob"]
+      },
+      "ExecutionConfig": {
+        "message": "google.cloud.deploy.v1.ExecutionConfig",
+        "members": {
+          "verbose": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "executionTimeout": {"class": "message", "wkt": "Duration"},
+          "defaultPool": {"class": "oneof", "oneof": "execution_environment"},
+          "artifactStorage": {"class": "scalar"},
+          "usages": {"class": "repeated"},
+          "workerPool": {"class": "scalar"},
+          "privatePool": {"class": "oneof", "oneof": "execution_environment"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "expression": {"class": "scalar"}
+        }
+      },
+      "FailedAlertPolicy": {
+        "message": null,
+        "unmatched": ["alertPolicy", "alerts"]
+      },
+      "GatewayServiceMesh": {
+        "message": "google.cloud.deploy.v1.KubernetesConfig.GatewayServiceMesh",
+        "members": {
+          "routeUpdateWaitTime": {"class": "message", "wkt": "Duration"},
+          "routeDestinations": {"class": "message"},
+          "podSelectorLabel": {"class": "scalar"},
+          "service": {"class": "scalar"},
+          "deployment": {"class": "scalar"},
+          "stableCutbackDuration": {"class": "message", "wkt": "Duration"},
+          "httpRoute": {"class": "scalar"}
+        }
+      },
+      "GkeCluster": {
+        "message": "google.cloud.deploy.v1.GkeCluster",
+        "members": {
+          "proxyUrl": {"class": "scalar"},
+          "cluster": {"class": "scalar"},
+          "internalIp": {"class": "scalar"},
+          "dnsEndpoint": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudAnalysis": {
+        "message": null,
+        "unmatched": ["alertPolicyChecks"]
+      },
+      "IgnoreJobRequest": {
+        "message": "google.cloud.deploy.v1.IgnoreJobRequest",
+        "members": {
+          "overrideDeployPolicy": {"class": "repeated"},
+          "jobId": {"class": "scalar"},
+          "phaseId": {"class": "scalar"}
+        }
+      },
+      "Job": {
+        "message": "google.cloud.deploy.v1.Job",
+        "members": {
+          "id": {"class": "scalar"},
+          "predeployJob": {"class": "oneof", "oneof": "job_type"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "postdeployJob": {"class": "oneof", "oneof": "job_type"},
+          "createChildRolloutJob": {"class": "oneof", "oneof": "job_type"},
+          "deployJob": {"class": "oneof", "oneof": "job_type"},
+          "advanceChildRolloutJob": {"class": "oneof", "oneof": "job_type"},
+          "verifyJob": {"class": "oneof", "oneof": "job_type"},
+          "jobRun": {"class": "scalar"},
+          "skipMessage": {"class": "scalar"}
+        },
+        "unmatched": ["analysisJob"]
+      },
+      "JobRun": {
+        "message": "google.cloud.deploy.v1.JobRun",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "phaseId": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "jobId": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "postdeployJobRun": {"class": "oneof", "oneof": "job_run"},
+          "advanceChildRolloutJobRun": {"class": "oneof", "oneof": "job_run"},
+          "uid": {"class": "scalar"},
+          "createChildRolloutJobRun": {"class": "oneof", "oneof": "job_run"},
+          "deployJobRun": {"class": "oneof", "oneof": "job_run"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "predeployJobRun": {"class": "oneof", "oneof": "job_run"},
+          "verifyJobRun": {"class": "oneof", "oneof": "job_run"}
+        },
+        "unmatched": ["analysisJobRun"]
+      },
+      "JobRunNotificationEvent": {
+        "message": "google.cloud.deploy.v1.JobRunNotificationEvent",
+        "members": {
+          "message": {"class": "scalar"},
+          "targetId": {"class": "scalar"},
+          "releaseUid": {"class": "scalar"},
+          "rolloutUid": {"class": "scalar"},
+          "jobRun": {"class": "scalar"},
+          "rollout": {"class": "scalar"},
+          "pipelineUid": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "release": {"class": "scalar"}
+        }
+      },
+      "KubernetesConfig": {
+        "message": "google.cloud.deploy.v1.KubernetesConfig",
+        "members": {
+          "gatewayServiceMesh": {"class": "oneof", "oneof": "service_definition"},
+          "serviceNetworking": {"class": "oneof", "oneof": "service_definition"}
+        }
+      },
+      "KubernetesRenderMetadata": {
+        "message": null,
+        "unmatched": ["canaryDeployment", "deployment", "kubernetesNamespace"]
+      },
+      "ListAutomationRunsResponse": {
+        "message": "google.cloud.deploy.v1.ListAutomationRunsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "automationRuns": {"class": "repeated"}
+        }
+      },
+      "ListAutomationsResponse": {
+        "message": "google.cloud.deploy.v1.ListAutomationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "automations": {"class": "repeated"}
+        }
+      },
+      "ListCustomTargetTypesResponse": {
+        "message": "google.cloud.deploy.v1.ListCustomTargetTypesResponse",
+        "members": {
+          "customTargetTypes": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDeliveryPipelinesResponse": {
+        "message": "google.cloud.deploy.v1.ListDeliveryPipelinesResponse",
+        "members": {
+          "deliveryPipelines": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDeployPoliciesResponse": {
+        "message": "google.cloud.deploy.v1.ListDeployPoliciesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "deployPolicies": {"class": "repeated"}
+        }
+      },
+      "ListJobRunsResponse": {
+        "message": "google.cloud.deploy.v1.ListJobRunsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "jobRuns": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListReleasesResponse": {
+        "message": "google.cloud.deploy.v1.ListReleasesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "releases": {"class": "repeated"}
+        }
+      },
+      "ListRolloutsResponse": {
+        "message": "google.cloud.deploy.v1.ListRolloutsResponse",
+        "members": {
+          "rollouts": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListTargetsResponse": {
+        "message": "google.cloud.deploy.v1.ListTargetsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "targets": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "displayName": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "Metadata": {
+        "message": "google.cloud.deploy.v1.Metadata",
+        "members": {
+          "automation": {"class": "message"},
+          "cloudRun": {"class": "message"},
+          "custom": {"class": "message"}
+        }
+      },
+      "MultiTarget": {
+        "message": "google.cloud.deploy.v1.MultiTarget",
+        "members": {
+          "targetIds": {"class": "repeated"}
+        }
+      },
+      "OneTimeWindow": {
+        "message": "google.cloud.deploy.v1.OneTimeWindow",
+        "members": {
+          "endDate": {"class": "message"},
+          "endTime": {"class": "message"},
+          "startDate": {"class": "message"},
+          "startTime": {"class": "message"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.deploy.v1.OperationMetadata",
+        "members": {
+          "statusMessage": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedCancellation": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "target": {"class": "scalar"}
+        }
+      },
+      "Phase": {
+        "message": "google.cloud.deploy.v1.Phase",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "deploymentJobs": {"class": "oneof", "oneof": "jobs"},
+          "skipMessage": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "childRolloutJobs": {"class": "oneof", "oneof": "jobs"}
+        }
+      },
+      "PhaseArtifact": {
+        "message": "google.cloud.deploy.v1.TargetArtifact.PhaseArtifact",
+        "members": {
+          "manifestPath": {"class": "scalar"},
+          "jobManifestsPath": {"class": "scalar"},
+          "skaffoldConfigPath": {"class": "scalar"}
+        }
+      },
+      "PhaseConfig": {
+        "message": "google.cloud.deploy.v1.CustomCanaryDeployment.PhaseConfig",
+        "members": {
+          "profiles": {"class": "repeated"},
+          "postdeploy": {"class": "message"},
+          "percentage": {"class": "scalar"},
+          "phaseId": {"class": "scalar"},
+          "predeploy": {"class": "message"},
+          "verify": {"class": "scalar"}
+        },
+        "unmatched": ["analysis", "verifyConfig"]
+      },
+      "PipelineCondition": {
+        "message": "google.cloud.deploy.v1.PipelineCondition",
+        "members": {
+          "targetsPresentCondition": {"class": "message"},
+          "pipelineReadyCondition": {"class": "message"},
+          "targetsTypeCondition": {"class": "message"}
+        }
+      },
+      "PipelineReadyCondition": {
+        "message": "google.cloud.deploy.v1.PipelineReadyCondition",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "status": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "auditConfigs": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "bindings": {"class": "repeated"}
+        }
+      },
+      "PolicyRule": {
+        "message": "google.cloud.deploy.v1.PolicyRule",
+        "members": {
+          "rolloutRestriction": {"class": "oneof", "oneof": "rule"}
+        }
+      },
+      "PolicyViolation": {
+        "message": "google.cloud.deploy.v1.PolicyViolation",
+        "members": {
+          "policyViolationDetails": {"class": "repeated"}
+        }
+      },
+      "PolicyViolationDetails": {
+        "message": "google.cloud.deploy.v1.PolicyViolationDetails",
+        "members": {
+          "policy": {"class": "scalar"},
+          "failureMessage": {"class": "scalar"},
+          "ruleId": {"class": "scalar"}
+        }
+      },
+      "Postdeploy": {
+        "message": "google.cloud.deploy.v1.Postdeploy",
+        "members": {
+          "actions": {"class": "repeated"}
+        },
+        "unmatched": ["tasks"]
+      },
+      "PostdeployJob": {
+        "message": "google.cloud.deploy.v1.PostdeployJob",
+        "members": {
+          "actions": {"class": "repeated"}
+        },
+        "unmatched": ["tasks"]
+      },
+      "PostdeployJobRun": {
+        "message": "google.cloud.deploy.v1.PostdeployJobRun",
+        "members": {
+          "build": {"class": "scalar"},
+          "failureCause": {"class": "enum", "zero": "FAILURE_CAUSE_UNSPECIFIED"},
+          "failureMessage": {"class": "scalar"}
+        },
+        "unmatched": ["metadata"]
+      },
+      "PostdeployJobRunMetadata": {
+        "message": null,
+        "unmatched": ["custom"]
+      },
+      "Predeploy": {
+        "message": "google.cloud.deploy.v1.Predeploy",
+        "members": {
+          "actions": {"class": "repeated"}
+        },
+        "unmatched": ["tasks"]
+      },
+      "PredeployJob": {
+        "message": "google.cloud.deploy.v1.PredeployJob",
+        "members": {
+          "actions": {"class": "repeated"}
+        },
+        "unmatched": ["tasks"]
+      },
+      "PredeployJobRun": {
+        "message": "google.cloud.deploy.v1.PredeployJobRun",
+        "members": {
+          "failureCause": {"class": "enum", "zero": "FAILURE_CAUSE_UNSPECIFIED"},
+          "build": {"class": "scalar"},
+          "failureMessage": {"class": "scalar"}
+        },
+        "unmatched": ["metadata"]
+      },
+      "PredeployJobRunMetadata": {
+        "message": null,
+        "unmatched": ["custom"]
+      },
+      "PrivatePool": {
+        "message": "google.cloud.deploy.v1.PrivatePool",
+        "members": {
+          "artifactStorage": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "workerPool": {"class": "scalar"}
+        }
+      },
+      "PromoteReleaseOperation": {
+        "message": "google.cloud.deploy.v1.PromoteReleaseOperation",
+        "members": {
+          "rollout": {"class": "scalar"},
+          "targetId": {"class": "scalar"},
+          "wait": {"class": "message", "wkt": "Duration"},
+          "phase": {"class": "scalar"}
+        }
+      },
+      "PromoteReleaseRule": {
+        "message": "google.cloud.deploy.v1.PromoteReleaseRule",
+        "members": {
+          "destinationTargetId": {"class": "scalar"},
+          "condition": {"class": "message"},
+          "id": {"class": "scalar"},
+          "destinationPhase": {"class": "scalar"},
+          "wait": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "Release": {
+        "message": "google.cloud.deploy.v1.Release",
+        "members": {
+          "customTargetTypeSnapshots": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "skaffoldConfigPath": {"class": "scalar"},
+          "condition": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deliveryPipelineSnapshot": {"class": "message"},
+          "etag": {"class": "scalar"},
+          "targetArtifacts": {"class": "map"},
+          "labels": {"class": "map"},
+          "skaffoldVersion": {"class": "scalar"},
+          "renderEndTime": {"class": "message", "wkt": "Timestamp"},
+          "deployParameters": {"class": "map"},
+          "uid": {"class": "scalar"},
+          "buildArtifacts": {"class": "repeated"},
+          "skaffoldConfigUri": {"class": "scalar"},
+          "targetRenders": {"class": "map"},
+          "name": {"class": "scalar"},
+          "renderStartTime": {"class": "message", "wkt": "Timestamp"},
+          "abandoned": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "renderState": {"class": "enum", "zero": "RENDER_STATE_UNSPECIFIED"},
+          "targetSnapshots": {"class": "repeated"}
+        },
+        "unmatched": ["toolVersions"]
+      },
+      "ReleaseCondition": {
+        "message": "google.cloud.deploy.v1.Release.ReleaseCondition",
+        "members": {
+          "skaffoldSupportedCondition": {"class": "message"},
+          "releaseReadyCondition": {"class": "message"}
+        },
+        "unmatched": ["dockerVersionSupportedCondition", "helmVersionSupportedCondition", "kptVersionSupportedCondition", "kubectlVersionSupportedCondition", "kustomizeVersionSupportedCondition", "skaffoldVersionSupportedCondition"]
+      },
+      "ReleaseNotificationEvent": {
+        "message": "google.cloud.deploy.v1.ReleaseNotificationEvent",
+        "members": {
+          "release": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "pipelineUid": {"class": "scalar"},
+          "releaseUid": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "ReleaseReadyCondition": {
+        "message": "google.cloud.deploy.v1.Release.ReleaseReadyCondition",
+        "members": {
+          "status": {"class": "scalar"}
+        }
+      },
+      "ReleaseRenderEvent": {
+        "message": "google.cloud.deploy.v1.ReleaseRenderEvent",
+        "members": {
+          "release": {"class": "scalar"},
+          "pipelineUid": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "message": {"class": "scalar"},
+          "releaseRenderState": {"class": "enum", "zero": "RENDER_STATE_UNSPECIFIED"}
+        }
+      },
+      "RenderMetadata": {
+        "message": "google.cloud.deploy.v1.RenderMetadata",
+        "members": {
+          "custom": {"class": "message"},
+          "cloudRun": {"class": "message"}
+        },
+        "unmatched": ["kubernetes"]
+      },
+      "RepairPhase": {
+        "message": "google.cloud.deploy.v1.RepairPhase",
+        "members": {
+          "retry": {"class": "oneof", "oneof": "repair_phase"},
+          "rollback": {"class": "oneof", "oneof": "repair_phase"}
+        }
+      },
+      "RepairPhaseConfig": {
+        "message": "google.cloud.deploy.v1.RepairPhaseConfig",
+        "members": {
+          "rollback": {"class": "oneof", "oneof": "repair_phase"},
+          "retry": {"class": "oneof", "oneof": "repair_phase"}
+        }
+      },
+      "RepairRolloutOperation": {
+        "message": "google.cloud.deploy.v1.RepairRolloutOperation",
+        "members": {
+          "repairPhases": {"class": "repeated"},
+          "phaseId": {"class": "scalar"},
+          "rollout": {"class": "scalar"},
+          "jobId": {"class": "scalar"},
+          "currentRepairPhaseIndex": {"class": "scalar"}
+        }
+      },
+      "RepairRolloutRule": {
+        "message": "google.cloud.deploy.v1.RepairRolloutRule",
+        "members": {
+          "condition": {"class": "message"},
+          "repairPhases": {"class": "repeated"},
+          "jobs": {"class": "repeated"},
+          "id": {"class": "scalar"},
+          "phases": {"class": "repeated"}
+        }
+      },
+      "Retry": {
+        "message": "google.cloud.deploy.v1.Retry",
+        "members": {
+          "attempts": {"class": "scalar"},
+          "backoffMode": {"class": "enum", "zero": "BACKOFF_MODE_UNSPECIFIED"},
+          "wait": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "RetryAttempt": {
+        "message": "google.cloud.deploy.v1.RetryAttempt",
+        "members": {
+          "state": {"class": "enum", "zero": "REPAIR_STATE_UNSPECIFIED"},
+          "attempt": {"class": "scalar"},
+          "stateDesc": {"class": "scalar"},
+          "wait": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "RetryJobRequest": {
+        "message": "google.cloud.deploy.v1.RetryJobRequest",
+        "members": {
+          "phaseId": {"class": "scalar"},
+          "overrideDeployPolicy": {"class": "repeated"},
+          "jobId": {"class": "scalar"}
+        }
+      },
+      "RetryPhase": {
+        "message": "google.cloud.deploy.v1.RetryPhase",
+        "members": {
+          "backoffMode": {"class": "enum", "zero": "BACKOFF_MODE_UNSPECIFIED"},
+          "attempts": {"class": "repeated"},
+          "totalAttempts": {"class": "scalar"}
+        }
+      },
+      "Rollback": {
+        "message": "google.cloud.deploy.v1.Rollback",
+        "members": {
+          "destinationPhase": {"class": "scalar"},
+          "disableRollbackIfRolloutPending": {"class": "scalar"}
+        }
+      },
+      "RollbackAttempt": {
+        "message": "google.cloud.deploy.v1.RollbackAttempt",
+        "members": {
+          "stateDesc": {"class": "scalar"},
+          "disableRollbackIfRolloutPending": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "REPAIR_STATE_UNSPECIFIED"},
+          "destinationPhase": {"class": "scalar"},
+          "rolloutId": {"class": "scalar"}
+        }
+      },
+      "RollbackTargetConfig": {
+        "message": "google.cloud.deploy.v1.RollbackTargetConfig",
+        "members": {
+          "rollout": {"class": "message"},
+          "startingPhaseId": {"class": "scalar"}
+        }
+      },
+      "RollbackTargetRequest": {
+        "message": "google.cloud.deploy.v1.RollbackTargetRequest",
+        "members": {
+          "validateOnly": {"class": "scalar"},
+          "rollbackConfig": {"class": "message"},
+          "releaseId": {"class": "scalar"},
+          "targetId": {"class": "scalar"},
+          "rolloutToRollBack": {"class": "scalar"},
+          "overrideDeployPolicy": {"class": "repeated"},
+          "rolloutId": {"class": "scalar"}
+        }
+      },
+      "RollbackTargetResponse": {
+        "message": "google.cloud.deploy.v1.RollbackTargetResponse",
+        "members": {
+          "rollbackConfig": {"class": "message"}
+        }
+      },
+      "Rollout": {
+        "message": "google.cloud.deploy.v1.Rollout",
+        "members": {
+          "rollbackOfRollout": {"class": "scalar"},
+          "activeRepairAutomationRun": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "name": {"class": "scalar"},
+          "deployStartTime": {"class": "message", "wkt": "Timestamp"},
+          "failureReason": {"class": "scalar"},
+          "deployFailureCause": {"class": "enum", "zero": "FAILURE_CAUSE_UNSPECIFIED"},
+          "deployEndTime": {"class": "message", "wkt": "Timestamp"},
+          "controllerRollout": {"class": "scalar"},
+          "rolledBackByRollouts": {"class": "repeated"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "enqueueTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "approvalState": {"class": "enum", "zero": "APPROVAL_STATE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "approveTime": {"class": "message", "wkt": "Timestamp"},
+          "metadata": {"class": "message"},
+          "deployingBuild": {"class": "scalar"},
+          "phases": {"class": "repeated"},
+          "targetId": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "RolloutNotificationEvent": {
+        "message": "google.cloud.deploy.v1.RolloutNotificationEvent",
+        "members": {
+          "release": {"class": "scalar"},
+          "rolloutUid": {"class": "scalar"},
+          "releaseUid": {"class": "scalar"},
+          "targetId": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "rollout": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "pipelineUid": {"class": "scalar"}
+        }
+      },
+      "RolloutRestriction": {
+        "message": "google.cloud.deploy.v1.RolloutRestriction",
+        "members": {
+          "id": {"class": "scalar"},
+          "invokers": {"class": "repeated"},
+          "actions": {"class": "repeated"},
+          "timeWindows": {"class": "message"}
+        }
+      },
+      "RolloutUpdateEvent": {
+        "message": "google.cloud.deploy.v1.RolloutUpdateEvent",
+        "members": {
+          "message": {"class": "scalar"},
+          "rollout": {"class": "scalar"},
+          "rolloutUpdateType": {"class": "enum", "zero": "ROLLOUT_UPDATE_TYPE_UNSPECIFIED"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "targetId": {"class": "scalar"},
+          "pipelineUid": {"class": "scalar"},
+          "releaseUid": {"class": "scalar"},
+          "release": {"class": "scalar"}
+        }
+      },
+      "RouteDestinations": {
+        "message": "google.cloud.deploy.v1.KubernetesConfig.GatewayServiceMesh.RouteDestinations",
+        "members": {
+          "destinationIds": {"class": "repeated"},
+          "propagateService": {"class": "scalar"}
+        }
+      },
+      "RuntimeConfig": {
+        "message": "google.cloud.deploy.v1.RuntimeConfig",
+        "members": {
+          "cloudRun": {"class": "oneof", "oneof": "runtime_config"},
+          "kubernetes": {"class": "oneof", "oneof": "runtime_config"}
+        }
+      },
+      "SerialPipeline": {
+        "message": "google.cloud.deploy.v1.SerialPipeline",
+        "members": {
+          "stages": {"class": "repeated"}
+        }
+      },
+      "ServiceNetworking": {
+        "message": "google.cloud.deploy.v1.KubernetesConfig.ServiceNetworking",
+        "members": {
+          "service": {"class": "scalar"},
+          "disablePodOverprovisioning": {"class": "scalar"},
+          "deployment": {"class": "scalar"},
+          "podSelectorLabel": {"class": "scalar"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "policy": {"class": "message"}
+        }
+      },
+      "SkaffoldGCBRepoSource": {
+        "message": "google.cloud.deploy.v1.SkaffoldModules.SkaffoldGCBRepoSource",
+        "members": {
+          "ref": {"class": "scalar"},
+          "repository": {"class": "scalar"},
+          "path": {"class": "scalar"}
+        }
+      },
+      "SkaffoldGCSSource": {
+        "message": "google.cloud.deploy.v1.SkaffoldModules.SkaffoldGCSSource",
+        "members": {
+          "source": {"class": "scalar"},
+          "path": {"class": "scalar"}
+        }
+      },
+      "SkaffoldGitSource": {
+        "message": "google.cloud.deploy.v1.SkaffoldModules.SkaffoldGitSource",
+        "members": {
+          "path": {"class": "scalar"},
+          "repo": {"class": "scalar"},
+          "ref": {"class": "scalar"}
+        }
+      },
+      "SkaffoldModules": {
+        "message": "google.cloud.deploy.v1.SkaffoldModules",
+        "members": {
+          "googleCloudBuildRepo": {"class": "oneof", "oneof": "source"},
+          "git": {"class": "oneof", "oneof": "source"},
+          "configs": {"class": "repeated"},
+          "googleCloudStorage": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "SkaffoldSupportedCondition": {
+        "message": "google.cloud.deploy.v1.Release.SkaffoldSupportedCondition",
+        "members": {
+          "status": {"class": "scalar"},
+          "maintenanceModeTime": {"class": "message", "wkt": "Timestamp"},
+          "skaffoldSupportState": {"class": "enum", "zero": "SKAFFOLD_SUPPORT_STATE_UNSPECIFIED"},
+          "supportExpirationTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "SkaffoldVersion": {
+        "message": "google.cloud.deploy.v1.SkaffoldVersion",
+        "members": {
+          "supportExpirationTime": {"class": "message", "wkt": "Timestamp"},
+          "version": {"class": "scalar"},
+          "maintenanceModeTime": {"class": "message", "wkt": "Timestamp"},
+          "supportEndDate": {"class": "message"}
+        }
+      },
+      "Stage": {
+        "message": "google.cloud.deploy.v1.Stage",
+        "members": {
+          "deployParameters": {"class": "repeated"},
+          "targetId": {"class": "scalar"},
+          "profiles": {"class": "repeated"},
+          "strategy": {"class": "message"}
+        }
+      },
+      "Standard": {
+        "message": "google.cloud.deploy.v1.Standard",
+        "members": {
+          "postdeploy": {"class": "message"},
+          "predeploy": {"class": "message"},
+          "verify": {"class": "scalar"}
+        },
+        "unmatched": ["analysis", "verifyConfig"]
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "Strategy": {
+        "message": "google.cloud.deploy.v1.Strategy",
+        "members": {
+          "canary": {"class": "oneof", "oneof": "deployment_strategy"},
+          "standard": {"class": "oneof", "oneof": "deployment_strategy"}
+        }
+      },
+      "Target": {
+        "message": "google.cloud.deploy.v1.Target",
+        "members": {
+          "description": {"class": "scalar"},
+          "anthosCluster": {"class": "oneof", "oneof": "deployment_target"},
+          "labels": {"class": "map"},
+          "uid": {"class": "scalar"},
+          "deployParameters": {"class": "map"},
+          "name": {"class": "scalar"},
+          "customTarget": {"class": "oneof", "oneof": "deployment_target"},
+          "etag": {"class": "scalar"},
+          "executionConfigs": {"class": "repeated"},
+          "associatedEntities": {"class": "map"},
+          "multiTarget": {"class": "oneof", "oneof": "deployment_target"},
+          "requireApproval": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "gke": {"class": "oneof", "oneof": "deployment_target"},
+          "run": {"class": "oneof", "oneof": "deployment_target"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "targetId": {"class": "scalar"}
+        }
+      },
+      "TargetArtifact": {
+        "message": "google.cloud.deploy.v1.TargetArtifact",
+        "members": {
+          "skaffoldConfigPath": {"class": "scalar"},
+          "artifactUri": {"class": "oneof", "oneof": "uri"},
+          "phaseArtifacts": {"class": "map"},
+          "manifestPath": {"class": "scalar"}
+        }
+      },
+      "TargetAttribute": {
+        "message": "google.cloud.deploy.v1.TargetAttribute",
+        "members": {
+          "labels": {"class": "map"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "TargetNotificationEvent": {
+        "message": "google.cloud.deploy.v1.TargetNotificationEvent",
+        "members": {
+          "message": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "target": {"class": "scalar"}
+        }
+      },
+      "TargetRender": {
+        "message": "google.cloud.deploy.v1.Release.TargetRender",
+        "members": {
+          "renderingState": {"class": "enum", "zero": "TARGET_RENDER_STATE_UNSPECIFIED"},
+          "metadata": {"class": "message"},
+          "failureMessage": {"class": "scalar"},
+          "failureCause": {"class": "enum", "zero": "FAILURE_CAUSE_UNSPECIFIED"},
+          "renderingBuild": {"class": "scalar"}
+        }
+      },
+      "Targets": {
+        "message": "google.cloud.deploy.v1.TimedPromoteReleaseCondition.Targets",
+        "members": {
+          "sourceTargetId": {"class": "scalar"},
+          "destinationTargetId": {"class": "scalar"}
+        }
+      },
+      "TargetsPresentCondition": {
+        "message": "google.cloud.deploy.v1.TargetsPresentCondition",
+        "members": {
+          "status": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "missingTargets": {"class": "repeated"}
+        }
+      },
+      "TargetsTypeCondition": {
+        "message": "google.cloud.deploy.v1.TargetsTypeCondition",
+        "members": {
+          "status": {"class": "scalar"},
+          "errorDetails": {"class": "scalar"}
+        }
+      },
+      "Task": {
+        "message": null,
+        "unmatched": ["container"]
+      },
+      "TerminateJobRunRequest": {
+        "message": "google.cloud.deploy.v1.TerminateJobRunRequest",
+        "members": {
+          "overrideDeployPolicy": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TimeOfDay": {
+        "message": "google.type.TimeOfDay",
+        "members": {
+          "minutes": {"class": "scalar"},
+          "seconds": {"class": "scalar"},
+          "hours": {"class": "scalar"},
+          "nanos": {"class": "scalar"}
+        }
+      },
+      "TimeWindows": {
+        "message": "google.cloud.deploy.v1.TimeWindows",
+        "members": {
+          "oneTimeWindows": {"class": "repeated"},
+          "timeZone": {"class": "scalar"},
+          "weeklyWindows": {"class": "repeated"}
+        }
+      },
+      "TimedPromoteReleaseCondition": {
+        "message": "google.cloud.deploy.v1.TimedPromoteReleaseCondition",
+        "members": {
+          "nextPromotionTime": {"class": "message", "wkt": "Timestamp"},
+          "targetsList": {"class": "repeated"}
+        }
+      },
+      "TimedPromoteReleaseOperation": {
+        "message": "google.cloud.deploy.v1.TimedPromoteReleaseOperation",
+        "members": {
+          "release": {"class": "scalar"},
+          "targetId": {"class": "scalar"},
+          "phase": {"class": "scalar"}
+        }
+      },
+      "TimedPromoteReleaseRule": {
+        "message": "google.cloud.deploy.v1.TimedPromoteReleaseRule",
+        "members": {
+          "condition": {"class": "message"},
+          "destinationPhase": {"class": "scalar"},
+          "destinationTargetId": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "schedule": {"class": "scalar"},
+          "timeZone": {"class": "scalar"}
+        }
+      },
+      "ToolVersionSupportedCondition": {
+        "message": null,
+        "unmatched": ["maintenanceModeTime", "status", "supportExpirationTime", "toolVersionSupportState"]
+      },
+      "ToolVersions": {
+        "message": null,
+        "unmatched": ["docker", "helm", "kpt", "kubectl", "kustomize", "skaffold"]
+      },
+      "Verify": {
+        "message": null,
+        "unmatched": ["tasks"]
+      },
+      "VerifyJob": {
+        "message": null,
+        "unmatched": ["tasks"]
+      },
+      "VerifyJobRun": {
+        "message": "google.cloud.deploy.v1.VerifyJobRun",
+        "members": {
+          "eventLogPath": {"class": "scalar"},
+          "failureCause": {"class": "enum", "zero": "FAILURE_CAUSE_UNSPECIFIED"},
+          "build": {"class": "scalar"},
+          "failureMessage": {"class": "scalar"},
+          "artifactUri": {"class": "scalar"}
+        },
+        "unmatched": ["metadata"]
+      },
+      "VerifyJobRunMetadata": {
+        "message": null,
+        "unmatched": ["custom"]
+      },
+      "WeeklyWindow": {
+        "message": "google.cloud.deploy.v1.WeeklyWindow",
+        "members": {
+          "startTime": {"class": "message"},
+          "daysOfWeek": {"class": "repeated"},
+          "endTime": {"class": "message"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of clouddeploy:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "clouddeploy.projects.locations.customTargetTypes.create": {
+      "response": "CustomTargetType",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/CreateCustomTargetType",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.customTargetTypes.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/DeleteCustomTargetType",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.customTargetTypes.patch": {
+      "response": "CustomTargetType",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/UpdateCustomTargetType",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.deliveryPipelines.automations.create": {
+      "response": "Automation",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/CreateAutomation",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.deliveryPipelines.automations.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/DeleteAutomation",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.deliveryPipelines.automations.patch": {
+      "response": "Automation",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/UpdateAutomation",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.deliveryPipelines.create": {
+      "response": "DeliveryPipeline",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/CreateDeliveryPipeline",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.deliveryPipelines.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/DeleteDeliveryPipeline",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.deliveryPipelines.patch": {
+      "response": "DeliveryPipeline",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/UpdateDeliveryPipeline",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.deliveryPipelines.releases.create": {
+      "response": "Release",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/CreateRelease",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.deliveryPipelines.releases.rollouts.create": {
+      "response": "Rollout",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/CreateRollout",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.deployPolicies.create": {
+      "response": "DeployPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/CreateDeployPolicy",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.deployPolicies.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/DeleteDeployPolicy",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.deployPolicies.patch": {
+      "response": "DeployPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/UpdateDeployPolicy",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.targets.create": {
+      "response": "Target",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/CreateTarget",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.targets.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/DeleteTarget",
+      "match": "path"
+    },
+    "clouddeploy.projects.locations.targets.patch": {
+      "response": "Target",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.deploy.v1.CloudDeploy/UpdateTarget",
+      "match": "path"
+    }
+  }
+}

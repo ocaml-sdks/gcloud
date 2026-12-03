@@ -1,0 +1,311 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of bigquerydatatransfer:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.bigquery.datatransfer.v1"
+    ],
+    "schemas": {
+      "CheckValidCredsResponse": {
+        "message": "google.cloud.bigquery.datatransfer.v1.CheckValidCredsResponse",
+        "members": {
+          "hasValidCreds": {"class": "scalar"}
+        }
+      },
+      "DataSource": {
+        "message": "google.cloud.bigquery.datatransfer.v1.DataSource",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "scopes": {"class": "repeated"},
+          "supportsCustomSchedule": {"class": "scalar"},
+          "minimumScheduleInterval": {"class": "message", "wkt": "Duration"},
+          "description": {"class": "scalar"},
+          "clientId": {"class": "scalar"},
+          "parameters": {"class": "repeated"},
+          "manualRunsDisabled": {"class": "scalar"},
+          "helpUrl": {"class": "scalar"},
+          "supportsMultipleTransfers": {"class": "scalar"},
+          "defaultDataRefreshWindowDays": {"class": "scalar"},
+          "updateDeadlineSeconds": {"class": "scalar"},
+          "transferType": {"class": "enum", "zero": "TRANSFER_TYPE_UNSPECIFIED"},
+          "dataSourceId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "dataRefreshType": {"class": "enum", "zero": "DATA_REFRESH_TYPE_UNSPECIFIED"},
+          "defaultSchedule": {"class": "scalar"},
+          "authorizationType": {"class": "enum", "zero": "AUTHORIZATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "DataSourceParameter": {
+        "message": "google.cloud.bigquery.datatransfer.v1.DataSourceParameter",
+        "members": {
+          "validationHelpUrl": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "maxValue": {"class": "message", "wrapper": "DoubleValue"},
+          "allowedValues": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "immutable": {"class": "scalar"},
+          "deprecated": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "recurse": {"class": "scalar"},
+          "validationDescription": {"class": "scalar"},
+          "minValue": {"class": "message", "wrapper": "DoubleValue"},
+          "fields": {"class": "repeated"},
+          "repeated": {"class": "scalar"},
+          "validationRegex": {"class": "scalar"},
+          "required": {"class": "scalar"},
+          "paramId": {"class": "scalar"}
+        },
+        "unmatched": ["maxListSize", "secretManagerAllowed"]
+      },
+      "DataplexConfiguration": {
+        "message": null,
+        "unmatched": ["entryGroup"]
+      },
+      "EmailPreferences": {
+        "message": "google.cloud.bigquery.datatransfer.v1.EmailPreferences",
+        "members": {
+          "enableFailureEmail": {"class": "scalar"}
+        }
+      },
+      "EncryptionConfiguration": {
+        "message": "google.cloud.bigquery.datatransfer.v1.EncryptionConfiguration",
+        "members": {
+          "kmsKeyName": {"class": "message", "wrapper": "StringValue"}
+        }
+      },
+      "EnrollDataSourcesRequest": {
+        "message": "google.cloud.bigquery.datatransfer.v1.EnrollDataSourcesRequest",
+        "members": {
+          "dataSourceIds": {"class": "repeated"}
+        }
+      },
+      "EventDrivenSchedule": {
+        "message": "google.cloud.bigquery.datatransfer.v1.EventDrivenSchedule",
+        "members": {
+          "pubsubSubscription": {"class": "scalar"}
+        }
+      },
+      "HierarchyDetail": {
+        "message": null,
+        "unmatched": ["partitionDetail", "tableDetail"]
+      },
+      "ListDataSourcesResponse": {
+        "message": "google.cloud.bigquery.datatransfer.v1.ListDataSourcesResponse",
+        "members": {
+          "dataSources": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListTransferConfigsResponse": {
+        "message": "google.cloud.bigquery.datatransfer.v1.ListTransferConfigsResponse",
+        "members": {
+          "transferConfigs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListTransferLogsResponse": {
+        "message": "google.cloud.bigquery.datatransfer.v1.ListTransferLogsResponse",
+        "members": {
+          "transferMessages": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListTransferResourcesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "transferResources"]
+      },
+      "ListTransferRunsResponse": {
+        "message": "google.cloud.bigquery.datatransfer.v1.ListTransferRunsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "transferRuns": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "labels": {"class": "map"},
+          "locationId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "MetadataDestination": {
+        "message": null,
+        "unmatched": ["dataplexConfiguration"]
+      },
+      "ParameterConfig": {
+        "message": null,
+        "unmatched": ["secretManagerManagedParams"]
+      },
+      "PartitionDetail": {
+        "message": null,
+        "unmatched": ["table"]
+      },
+      "ScheduleOptions": {
+        "message": "google.cloud.bigquery.datatransfer.v1.ScheduleOptions",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "disableAutoScheduling": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ScheduleOptionsV2": {
+        "message": "google.cloud.bigquery.datatransfer.v1.ScheduleOptionsV2",
+        "members": {
+          "timeBasedSchedule": {"class": "oneof", "oneof": "schedule"},
+          "manualSchedule": {"class": "oneof", "oneof": "schedule"},
+          "eventDrivenSchedule": {"class": "oneof", "oneof": "schedule"}
+        }
+      },
+      "ScheduleTransferRunsRequest": {
+        "message": "google.cloud.bigquery.datatransfer.v1.ScheduleTransferRunsRequest",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ScheduleTransferRunsResponse": {
+        "message": "google.cloud.bigquery.datatransfer.v1.ScheduleTransferRunsResponse",
+        "members": {
+          "runs": {"class": "repeated"}
+        }
+      },
+      "StartManualTransferRunsRequest": {
+        "message": "google.cloud.bigquery.datatransfer.v1.StartManualTransferRunsRequest",
+        "members": {
+          "requestedTimeRange": {"class": "oneof", "oneof": "time"},
+          "requestedRunTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "time"}
+        }
+      },
+      "StartManualTransferRunsResponse": {
+        "message": "google.cloud.bigquery.datatransfer.v1.StartManualTransferRunsResponse",
+        "members": {
+          "runs": {"class": "repeated"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "TableDetail": {
+        "message": null,
+        "unmatched": ["partitionCount"]
+      },
+      "TimeBasedSchedule": {
+        "message": "google.cloud.bigquery.datatransfer.v1.TimeBasedSchedule",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "schedule": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "TimeRange": {
+        "message": "google.cloud.bigquery.datatransfer.v1.StartManualTransferRunsRequest.TimeRange",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "TransferConfig": {
+        "message": "google.cloud.bigquery.datatransfer.v1.TransferConfig",
+        "members": {
+          "datasetRegion": {"class": "scalar"},
+          "destinationDatasetId": {"class": "oneof", "oneof": "destination"},
+          "scheduleOptionsV2": {"class": "message"},
+          "disabled": {"class": "scalar"},
+          "params": {"class": "message", "wkt": "Struct"},
+          "state": {"class": "enum", "zero": "TRANSFER_STATE_UNSPECIFIED"},
+          "dataRefreshWindowDays": {"class": "scalar"},
+          "dataSourceId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "ownerInfo": {"class": "optional"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "notificationPubsubTopic": {"class": "scalar"},
+          "encryptionConfiguration": {"class": "message"},
+          "emailPreferences": {"class": "message"},
+          "schedule": {"class": "scalar"},
+          "scheduleOptions": {"class": "message"},
+          "error": {"class": "message"},
+          "nextRunTime": {"class": "message", "wkt": "Timestamp"},
+          "userId": {"class": "scalar"}
+        },
+        "unmatched": ["managedTableType", "metadataDestination", "paramConfig"]
+      },
+      "TransferMessage": {
+        "message": "google.cloud.bigquery.datatransfer.v1.TransferMessage",
+        "members": {
+          "severity": {"class": "enum", "zero": "MESSAGE_SEVERITY_UNSPECIFIED"},
+          "messageTime": {"class": "message", "wkt": "Timestamp"},
+          "messageText": {"class": "scalar"}
+        }
+      },
+      "TransferResource": {
+        "message": null,
+        "unmatched": ["destination", "hierarchyDetail", "lastSuccessfulRun", "latestRun", "latestStatusDetail", "name", "type", "updateTime"]
+      },
+      "TransferResourceStatusDetail": {
+        "message": null,
+        "unmatched": ["completedPercentage", "error", "state", "summary"]
+      },
+      "TransferRun": {
+        "message": "google.cloud.bigquery.datatransfer.v1.TransferRun",
+        "members": {
+          "scheduleTime": {"class": "message", "wkt": "Timestamp"},
+          "emailPreferences": {"class": "message"},
+          "schedule": {"class": "scalar"},
+          "dataSourceId": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "TRANSFER_STATE_UNSPECIFIED"},
+          "userId": {"class": "scalar"},
+          "errorStatus": {"class": "message"},
+          "destinationDatasetId": {"class": "oneof", "oneof": "destination"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "params": {"class": "message", "wkt": "Struct"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "notificationPubsubTopic": {"class": "scalar"},
+          "runTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["parameterConfig"]
+      },
+      "TransferRunBrief": {
+        "message": null,
+        "unmatched": ["run", "startTime"]
+      },
+      "TransferStatusMetric": {
+        "message": null,
+        "unmatched": ["completed", "failed", "pending", "total", "unit"]
+      },
+      "TransferStatusSummary": {
+        "message": null,
+        "unmatched": ["metrics", "progressUnit"]
+      },
+      "UnenrollDataSourcesRequest": {
+        "message": "google.cloud.bigquery.datatransfer.v1.UnenrollDataSourcesRequest",
+        "members": {
+          "dataSourceIds": {"class": "repeated"}
+        }
+      },
+      "UserInfo": {
+        "message": "google.cloud.bigquery.datatransfer.v1.UserInfo",
+        "members": {
+          "email": {"class": "optional"}
+        }
+      }
+    }
+  }
+}

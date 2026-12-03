@@ -1,0 +1,279 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of meet:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.apps.meet.v2"
+    ],
+    "schemas": {
+      "ActiveConference": {
+        "message": "google.apps.meet.v2.ActiveConference",
+        "members": {
+          "conferenceRecord": {"class": "scalar"}
+        }
+      },
+      "AnonymousUser": {
+        "message": "google.apps.meet.v2.AnonymousUser",
+        "members": {
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "ArtifactConfig": {
+        "message": "google.apps.meet.v2.SpaceConfig.ArtifactConfig",
+        "members": {
+          "recordingConfig": {"class": "message"},
+          "transcriptionConfig": {"class": "message"},
+          "smartNotesConfig": {"class": "message"}
+        }
+      },
+      "BatchUpdateMembersRequest": {
+        "message": "google.apps.meet.v2.BatchUpdateMembersRequest",
+        "members": {
+          "requests": {"class": "repeated"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "BatchUpdateMembersResponse": {
+        "message": "google.apps.meet.v2.BatchUpdateMembersResponse",
+        "members": {
+          "members": {"class": "repeated"}
+        }
+      },
+      "ConferenceRecord": {
+        "message": "google.apps.meet.v2.ConferenceRecord",
+        "members": {
+          "space": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "DocsDestination": {
+        "message": "google.apps.meet.v2.DocsDestination",
+        "members": {
+          "exportUri": {"class": "scalar"},
+          "document": {"class": "scalar"}
+        }
+      },
+      "DriveDestination": {
+        "message": "google.apps.meet.v2.DriveDestination",
+        "members": {
+          "file": {"class": "scalar"},
+          "exportUri": {"class": "scalar"}
+        }
+      },
+      "GatewaySipAccess": {
+        "message": "google.apps.meet.v2.Space.GatewaySipAccess",
+        "members": {
+          "sipAccessCode": {"class": "scalar"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "ListConferenceRecordsResponse": {
+        "message": "google.apps.meet.v2.ListConferenceRecordsResponse",
+        "members": {
+          "conferenceRecords": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListMembersResponse": {
+        "message": "google.apps.meet.v2.ListMembersResponse",
+        "members": {
+          "members": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListParticipantSessionsResponse": {
+        "message": "google.apps.meet.v2.ListParticipantSessionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "participantSessions": {"class": "repeated"}
+        }
+      },
+      "ListParticipantsResponse": {
+        "message": "google.apps.meet.v2.ListParticipantsResponse",
+        "members": {
+          "participants": {"class": "repeated"},
+          "totalSize": {"class": "scalar"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListRecordingsResponse": {
+        "message": "google.apps.meet.v2.ListRecordingsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "recordings": {"class": "repeated"}
+        }
+      },
+      "ListSmartNotesResponse": {
+        "message": "google.apps.meet.v2.ListSmartNotesResponse",
+        "members": {
+          "smartNotes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListTranscriptEntriesResponse": {
+        "message": "google.apps.meet.v2.ListTranscriptEntriesResponse",
+        "members": {
+          "transcriptEntries": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListTranscriptsResponse": {
+        "message": "google.apps.meet.v2.ListTranscriptsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "transcripts": {"class": "repeated"}
+        }
+      },
+      "Member": {
+        "message": "google.apps.meet.v2.Member",
+        "members": {
+          "name": {"class": "scalar"},
+          "email": {"class": "scalar"},
+          "role": {"class": "enum", "zero": "ROLE_UNSPECIFIED"}
+        }
+      },
+      "ModerationRestrictions": {
+        "message": "google.apps.meet.v2.SpaceConfig.ModerationRestrictions",
+        "members": {
+          "presentRestriction": {"class": "enum", "zero": "RESTRICTION_TYPE_UNSPECIFIED"},
+          "chatRestriction": {"class": "enum", "zero": "RESTRICTION_TYPE_UNSPECIFIED"},
+          "reactionRestriction": {"class": "enum", "zero": "RESTRICTION_TYPE_UNSPECIFIED"},
+          "defaultJoinAsViewerType": {"class": "enum", "zero": "DEFAULT_JOIN_AS_VIEWER_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Participant": {
+        "message": "google.apps.meet.v2.Participant",
+        "members": {
+          "earliestStartTime": {"class": "message", "wkt": "Timestamp"},
+          "signedinUser": {"class": "oneof", "oneof": "user"},
+          "name": {"class": "scalar"},
+          "latestEndTime": {"class": "message", "wkt": "Timestamp"},
+          "anonymousUser": {"class": "oneof", "oneof": "user"},
+          "phoneUser": {"class": "oneof", "oneof": "user"}
+        }
+      },
+      "ParticipantSession": {
+        "message": "google.apps.meet.v2.ParticipantSession",
+        "members": {
+          "name": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "PhoneAccess": {
+        "message": "google.apps.meet.v2.Space.PhoneAccess",
+        "members": {
+          "pin": {"class": "scalar"},
+          "phoneNumber": {"class": "scalar"},
+          "regionCode": {"class": "scalar"},
+          "languageCode": {"class": "scalar"}
+        }
+      },
+      "PhoneUser": {
+        "message": "google.apps.meet.v2.PhoneUser",
+        "members": {
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "Recording": {
+        "message": "google.apps.meet.v2.Recording",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "driveDestination": {"class": "oneof", "oneof": "destination"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "RecordingConfig": {
+        "message": "google.apps.meet.v2.SpaceConfig.ArtifactConfig.RecordingConfig",
+        "members": {
+          "autoRecordingGeneration": {"class": "enum", "zero": "AUTO_GENERATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "SignedinUser": {
+        "message": "google.apps.meet.v2.SignedinUser",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "user": {"class": "scalar"}
+        }
+      },
+      "SmartNote": {
+        "message": "google.apps.meet.v2.SmartNote",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "docsDestination": {"class": "oneof", "oneof": "destination"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "SmartNotesConfig": {
+        "message": "google.apps.meet.v2.SpaceConfig.ArtifactConfig.SmartNotesConfig",
+        "members": {
+          "autoSmartNotesGeneration": {"class": "enum", "zero": "AUTO_GENERATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Space": {
+        "message": "google.apps.meet.v2.Space",
+        "members": {
+          "phoneAccess": {"class": "repeated"},
+          "config": {"class": "message"},
+          "meetingUri": {"class": "scalar"},
+          "meetingCode": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "activeConference": {"class": "message"},
+          "gatewaySipAccess": {"class": "repeated"}
+        }
+      },
+      "SpaceConfig": {
+        "message": "google.apps.meet.v2.SpaceConfig",
+        "members": {
+          "entryPointAccess": {"class": "enum", "zero": "ENTRY_POINT_ACCESS_UNSPECIFIED"},
+          "accessType": {"class": "enum", "zero": "ACCESS_TYPE_UNSPECIFIED"},
+          "moderation": {"class": "enum", "zero": "MODERATION_UNSPECIFIED"},
+          "artifactConfig": {"class": "message"},
+          "moderationRestrictions": {"class": "message"},
+          "attendanceReportGenerationType": {"class": "enum", "zero": "ATTENDANCE_REPORT_GENERATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Transcript": {
+        "message": "google.apps.meet.v2.Transcript",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "docsDestination": {"class": "oneof", "oneof": "destination"}
+        }
+      },
+      "TranscriptEntry": {
+        "message": "google.apps.meet.v2.TranscriptEntry",
+        "members": {
+          "name": {"class": "scalar"},
+          "text": {"class": "scalar"},
+          "languageCode": {"class": "scalar"},
+          "participant": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "TranscriptionConfig": {
+        "message": "google.apps.meet.v2.SpaceConfig.ArtifactConfig.TranscriptionConfig",
+        "members": {
+          "autoTranscriptionGeneration": {"class": "enum", "zero": "AUTO_GENERATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "UpdateMemberRequest": {
+        "message": "google.apps.meet.v2.UpdateMemberRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "member": {"class": "message"}
+        }
+      }
+    }
+  }
+}

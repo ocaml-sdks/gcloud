@@ -1,0 +1,400 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of tpu:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.tpu.v2"
+    ],
+    "schemas": {
+      "AcceleratorConfig": {
+        "message": "google.cloud.tpu.v2.AcceleratorConfig",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "topology": {"class": "scalar"}
+        }
+      },
+      "AcceleratorType": {
+        "message": "google.cloud.tpu.v2.AcceleratorType",
+        "members": {
+          "name": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "acceleratorConfigs": {"class": "repeated"}
+        }
+      },
+      "AccessConfig": {
+        "message": "google.cloud.tpu.v2.AccessConfig",
+        "members": {
+          "externalIp": {"class": "scalar"}
+        }
+      },
+      "AttachedDisk": {
+        "message": "google.cloud.tpu.v2.AttachedDisk",
+        "members": {
+          "mode": {"class": "enum", "zero": "DISK_MODE_UNSPECIFIED"},
+          "sourceDisk": {"class": "scalar"}
+        }
+      },
+      "BootDiskConfig": {
+        "message": null,
+        "unmatched": ["customerEncryptionKey"]
+      },
+      "CustomerEncryptionKey": {
+        "message": null,
+        "unmatched": ["kmsKeyName"]
+      },
+      "FailedData": {
+        "message": "google.cloud.tpu.v2.QueuedResourceState.FailedData",
+        "members": {
+          "error": {"class": "message"}
+        }
+      },
+      "GenerateServiceIdentityResponse": {
+        "message": "google.cloud.tpu.v2.GenerateServiceIdentityResponse",
+        "members": {
+          "identity": {"class": "message"}
+        }
+      },
+      "GetGuestAttributesRequest": {
+        "message": "google.cloud.tpu.v2.GetGuestAttributesRequest",
+        "members": {
+          "queryPath": {"class": "scalar"},
+          "workerIds": {"class": "repeated"}
+        }
+      },
+      "GetGuestAttributesResponse": {
+        "message": "google.cloud.tpu.v2.GetGuestAttributesResponse",
+        "members": {
+          "guestAttributes": {"class": "repeated"}
+        }
+      },
+      "Guaranteed": {
+        "message": "google.cloud.tpu.v2.QueuedResource.Guaranteed",
+        "members": {
+          "minDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "GuestAttributes": {
+        "message": "google.cloud.tpu.v2.GuestAttributes",
+        "members": {
+          "queryValue": {"class": "message"},
+          "queryPath": {"class": "scalar"}
+        }
+      },
+      "GuestAttributesEntry": {
+        "message": "google.cloud.tpu.v2.GuestAttributesEntry",
+        "members": {
+          "namespace": {"class": "scalar"},
+          "value": {"class": "scalar"},
+          "key": {"class": "scalar"}
+        }
+      },
+      "GuestAttributesValue": {
+        "message": "google.cloud.tpu.v2.GuestAttributesValue",
+        "members": {
+          "items": {"class": "repeated"}
+        }
+      },
+      "Interval": {
+        "message": "google.type.Interval",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ListAcceleratorTypesResponse": {
+        "message": "google.cloud.tpu.v2.ListAcceleratorTypesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "acceleratorTypes": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListNodesResponse": {
+        "message": "google.cloud.tpu.v2.ListNodesResponse",
+        "members": {
+          "nodes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListQueuedResourcesResponse": {
+        "message": "google.cloud.tpu.v2.ListQueuedResourcesResponse",
+        "members": {
+          "queuedResources": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListRuntimeVersionsResponse": {
+        "message": "google.cloud.tpu.v2.ListRuntimeVersionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "runtimeVersions": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "MultisliceParams": {
+        "message": "google.cloud.tpu.v2.QueuedResource.Tpu.NodeSpec.MultisliceParams",
+        "members": {
+          "nodeIdPrefix": {"class": "scalar"},
+          "nodeCount": {"class": "scalar"}
+        }
+      },
+      "NetworkConfig": {
+        "message": "google.cloud.tpu.v2.NetworkConfig",
+        "members": {
+          "subnetwork": {"class": "scalar"},
+          "queueCount": {"class": "scalar"},
+          "enableExternalIps": {"class": "scalar"},
+          "network": {"class": "scalar"},
+          "canIpForward": {"class": "scalar"}
+        }
+      },
+      "NetworkEndpoint": {
+        "message": "google.cloud.tpu.v2.NetworkEndpoint",
+        "members": {
+          "accessConfig": {"class": "message"},
+          "ipAddress": {"class": "scalar"},
+          "port": {"class": "scalar"}
+        }
+      },
+      "Node": {
+        "message": "google.cloud.tpu.v2.Node",
+        "members": {
+          "name": {"class": "scalar"},
+          "metadata": {"class": "map"},
+          "description": {"class": "scalar"},
+          "networkConfigs": {"class": "repeated"},
+          "networkConfig": {"class": "message"},
+          "schedulingConfig": {"class": "message"},
+          "health": {"class": "enum", "zero": "HEALTH_UNSPECIFIED"},
+          "apiVersion": {"class": "enum", "zero": "API_VERSION_UNSPECIFIED"},
+          "shieldedInstanceConfig": {"class": "message"},
+          "multisliceNode": {"class": "scalar"},
+          "networkEndpoints": {"class": "repeated"},
+          "dataDisks": {"class": "repeated"},
+          "cidrBlock": {"class": "scalar"},
+          "runtimeVersion": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "healthDescription": {"class": "scalar"},
+          "tags": {"class": "repeated"},
+          "id": {"class": "scalar"},
+          "acceleratorConfig": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "queuedResource": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "symptoms": {"class": "repeated"},
+          "serviceAccount": {"class": "message"},
+          "acceleratorType": {"class": "scalar"}
+        },
+        "unmatched": ["bootDiskConfig", "protectionTier", "upcomingMaintenance"]
+      },
+      "NodeSpec": {
+        "message": "google.cloud.tpu.v2.QueuedResource.Tpu.NodeSpec",
+        "members": {
+          "nodeId": {"class": "oneof", "oneof": "name_strategy"},
+          "parent": {"class": "scalar"},
+          "multisliceParams": {"class": "oneof", "oneof": "name_strategy"},
+          "node": {"class": "message"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.tpu.v2.OperationMetadata",
+        "members": {
+          "cancelRequested": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "statusDetail": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "verb": {"class": "scalar"}
+        }
+      },
+      "QueuedResource": {
+        "message": "google.cloud.tpu.v2.QueuedResource",
+        "members": {
+          "reservationName": {"class": "scalar"},
+          "tpu": {"class": "oneof", "oneof": "resource"},
+          "guaranteed": {"class": "oneof", "oneof": "tier"},
+          "state": {"class": "message"},
+          "queueingPolicy": {"class": "message"},
+          "name": {"class": "scalar"},
+          "spot": {"class": "oneof", "oneof": "tier"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "QueuedResourceState": {
+        "message": "google.cloud.tpu.v2.QueuedResourceState",
+        "members": {
+          "provisioningData": {"class": "oneof", "oneof": "state_data"},
+          "deletingData": {"class": "oneof", "oneof": "state_data"},
+          "suspendedData": {"class": "oneof", "oneof": "state_data"},
+          "creatingData": {"class": "oneof", "oneof": "state_data"},
+          "failedData": {"class": "oneof", "oneof": "state_data"},
+          "stateInitiator": {"class": "enum", "zero": "STATE_INITIATOR_UNSPECIFIED"},
+          "activeData": {"class": "oneof", "oneof": "state_data"},
+          "suspendingData": {"class": "oneof", "oneof": "state_data"},
+          "acceptedData": {"class": "oneof", "oneof": "state_data"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "QueueingPolicy": {
+        "message": "google.cloud.tpu.v2.QueuedResource.QueueingPolicy",
+        "members": {
+          "validAfterDuration": {"class": "oneof", "wkt": "Duration", "oneof": "start_timing_constraints"},
+          "validInterval": {"class": "oneof", "oneof": "start_timing_constraints"},
+          "validUntilTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "start_timing_constraints"},
+          "validAfterTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "start_timing_constraints"},
+          "validUntilDuration": {"class": "oneof", "wkt": "Duration", "oneof": "start_timing_constraints"}
+        }
+      },
+      "RuntimeVersion": {
+        "message": "google.cloud.tpu.v2.RuntimeVersion",
+        "members": {
+          "name": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "SchedulingConfig": {
+        "message": "google.cloud.tpu.v2.SchedulingConfig",
+        "members": {
+          "reserved": {"class": "scalar"},
+          "preemptible": {"class": "scalar"},
+          "spot": {"class": "scalar"}
+        }
+      },
+      "ServiceAccount": {
+        "message": "google.cloud.tpu.v2.ServiceAccount",
+        "members": {
+          "email": {"class": "scalar"},
+          "scope": {"class": "repeated"}
+        }
+      },
+      "ServiceIdentity": {
+        "message": "google.cloud.tpu.v2.ServiceIdentity",
+        "members": {
+          "email": {"class": "scalar"}
+        }
+      },
+      "ShieldedInstanceConfig": {
+        "message": "google.cloud.tpu.v2.ShieldedInstanceConfig",
+        "members": {
+          "enableSecureBoot": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "Symptom": {
+        "message": "google.cloud.tpu.v2.Symptom",
+        "members": {
+          "workerId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "symptomType": {"class": "enum", "zero": "SYMPTOM_TYPE_UNSPECIFIED"},
+          "details": {"class": "scalar"}
+        }
+      },
+      "Tpu": {
+        "message": "google.cloud.tpu.v2.QueuedResource.Tpu",
+        "members": {
+          "nodeSpec": {"class": "repeated"}
+        }
+      },
+      "UpcomingMaintenance": {
+        "message": null,
+        "unmatched": ["canReschedule", "latestWindowStartTime", "maintenanceStatus", "type", "windowEndTime", "windowStartTime"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of tpu:v2, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "tpu.projects.locations.nodes.create": {
+      "response": "Node",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.tpu.v2.Tpu/CreateNode",
+      "match": "path"
+    },
+    "tpu.projects.locations.nodes.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.tpu.v2.Tpu/DeleteNode",
+      "match": "path"
+    },
+    "tpu.projects.locations.nodes.patch": {
+      "response": "Node",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.tpu.v2.Tpu/UpdateNode",
+      "match": "path"
+    },
+    "tpu.projects.locations.nodes.start": {
+      "response": "Node",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.tpu.v2.Tpu/StartNode",
+      "match": "path"
+    },
+    "tpu.projects.locations.nodes.stop": {
+      "response": "Node",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.tpu.v2.Tpu/StopNode",
+      "match": "path"
+    },
+    "tpu.projects.locations.queuedResources.create": {
+      "response": "QueuedResource",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.tpu.v2.Tpu/CreateQueuedResource",
+      "match": "path"
+    },
+    "tpu.projects.locations.queuedResources.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.tpu.v2.Tpu/DeleteQueuedResource",
+      "match": "path"
+    },
+    "tpu.projects.locations.queuedResources.reset": {
+      "response": "QueuedResource",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.tpu.v2.Tpu/ResetQueuedResource",
+      "match": "path"
+    }
+  }
+}

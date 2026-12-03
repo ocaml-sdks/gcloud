@@ -1,0 +1,1362 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of datastream:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.datastream.v1"
+    ],
+    "schemas": {
+      "BackfillAllStrategy": {
+        "message": "google.cloud.datastream.v1.Stream.BackfillAllStrategy",
+        "members": {
+          "spannerExcludedObjects": {"class": "oneof", "oneof": "excluded_objects"},
+          "saasExcludedObjects": {"class": "oneof", "oneof": "excluded_objects"},
+          "mysqlExcludedObjects": {"class": "oneof", "oneof": "excluded_objects"},
+          "oracleExcludedObjects": {"class": "oneof", "oneof": "excluded_objects"},
+          "mongodbExcludedObjects": {"class": "oneof", "oneof": "excluded_objects"},
+          "postgresqlExcludedObjects": {"class": "oneof", "oneof": "excluded_objects"},
+          "salesforceExcludedObjects": {"class": "oneof", "oneof": "excluded_objects"},
+          "sqlServerExcludedObjects": {"class": "oneof", "oneof": "excluded_objects"}
+        }
+      },
+      "BackfillJob": {
+        "message": "google.cloud.datastream.v1.BackfillJob",
+        "members": {
+          "trigger": {"class": "enum", "zero": "TRIGGER_UNSPECIFIED"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "lastStartTime": {"class": "message", "wkt": "Timestamp"},
+          "errors": {"class": "repeated"},
+          "lastEndTime": {"class": "message", "wkt": "Timestamp"},
+          "eventFilter": {"class": "message"}
+        }
+      },
+      "BadRequest": {
+        "message": null,
+        "unmatched": ["fieldViolations"]
+      },
+      "BigQueryClustering": {
+        "message": "google.cloud.datastream.v1.BigQueryClustering",
+        "members": {
+          "columns": {"class": "repeated"}
+        }
+      },
+      "BigQueryDestinationConfig": {
+        "message": "google.cloud.datastream.v1.BigQueryDestinationConfig",
+        "members": {
+          "singleTargetDataset": {"class": "oneof", "oneof": "dataset_config"},
+          "merge": {"class": "oneof", "oneof": "write_mode"},
+          "blmtConfig": {"class": "message"},
+          "dataFreshness": {"class": "message", "wkt": "Duration"},
+          "sourceHierarchyDatasets": {"class": "oneof", "oneof": "dataset_config"},
+          "appendOnly": {"class": "oneof", "oneof": "write_mode"}
+        }
+      },
+      "BigQueryPartitioning": {
+        "message": "google.cloud.datastream.v1.BigQueryPartitioning",
+        "members": {
+          "requirePartitionFilter": {"class": "scalar"},
+          "integerRangePartition": {"class": "oneof", "oneof": "partitioning"},
+          "timeUnitPartition": {"class": "oneof", "oneof": "partitioning"},
+          "ingestionTimePartition": {"class": "oneof", "oneof": "partitioning"}
+        }
+      },
+      "BinaryLogParser": {
+        "message": "google.cloud.datastream.v1.OracleSourceConfig.BinaryLogParser",
+        "members": {
+          "oracleAsmLogFileAccess": {"class": "oneof", "oneof": "log_file_access"},
+          "logFileDirectories": {"class": "oneof", "oneof": "log_file_access"}
+        }
+      },
+      "BlmtConfig": {
+        "message": "google.cloud.datastream.v1.BigQueryDestinationConfig.BlmtConfig",
+        "members": {
+          "fileFormat": {"class": "enum", "zero": "FILE_FORMAT_UNSPECIFIED"},
+          "connectionName": {"class": "scalar"},
+          "rootPath": {"class": "scalar"},
+          "tableFormat": {"class": "enum", "zero": "TABLE_FORMAT_UNSPECIFIED"},
+          "bucket": {"class": "scalar"}
+        }
+      },
+      "CdcStrategy": {
+        "message": "google.cloud.datastream.v1.CdcStrategy",
+        "members": {
+          "mostRecentStartPosition": {"class": "oneof", "oneof": "start_position"},
+          "specificStartPosition": {"class": "oneof", "oneof": "start_position"},
+          "nextAvailableStartPosition": {"class": "oneof", "oneof": "start_position"}
+        }
+      },
+      "ConnectionProfile": {
+        "message": "google.cloud.datastream.v1.ConnectionProfile",
+        "members": {
+          "name": {"class": "scalar"},
+          "sqlServerProfile": {"class": "oneof", "oneof": "profile"},
+          "salesforceProfile": {"class": "oneof", "oneof": "profile"},
+          "bigqueryProfile": {"class": "oneof", "oneof": "profile"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "satisfiesPzs": {"class": "optional"},
+          "forwardSshConnectivity": {"class": "oneof", "oneof": "connectivity"},
+          "salesforceMarketingCloudProfile": {"class": "oneof", "oneof": "profile"},
+          "postgresqlProfile": {"class": "oneof", "oneof": "profile"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "gcsProfile": {"class": "oneof", "oneof": "profile"},
+          "dataverseProfile": {"class": "oneof", "oneof": "profile"},
+          "staticServiceIpConnectivity": {"class": "oneof", "oneof": "connectivity"},
+          "oracleProfile": {"class": "oneof", "oneof": "profile"},
+          "workdayProfile": {"class": "oneof", "oneof": "profile"},
+          "satisfiesPzi": {"class": "optional"},
+          "mongodbProfile": {"class": "oneof", "oneof": "profile"},
+          "spannerProfile": {"class": "oneof", "oneof": "profile"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "privateConnectivity": {"class": "oneof", "oneof": "connectivity"},
+          "mysqlProfile": {"class": "oneof", "oneof": "profile"},
+          "serviceNowProfile": {"class": "oneof", "oneof": "profile"}
+        }
+      },
+      "CustomizationRule": {
+        "message": "google.cloud.datastream.v1.Stream.RuleSet.CustomizationRule",
+        "members": {
+          "bigqueryPartitioning": {"class": "oneof", "oneof": "rule"},
+          "bigqueryClustering": {"class": "oneof", "oneof": "rule"}
+        }
+      },
+      "DatasetTemplate": {
+        "message": "google.cloud.datastream.v1.BigQueryDestinationConfig.SourceHierarchyDatasets.DatasetTemplate",
+        "members": {
+          "kmsKeyName": {"class": "scalar"},
+          "datasetIdPrefix": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "DataverseProfile": {
+        "message": "google.cloud.datastream.v1.DataverseProfile",
+        "members": {
+          "tenantId": {"class": "scalar"},
+          "oauthClientCredentials": {"class": "message"},
+          "environmentUrl": {"class": "scalar"}
+        }
+      },
+      "DataverseSourceConfig": {
+        "message": "google.cloud.datastream.v1.DataverseSourceConfig",
+        "members": {
+          "pollingInterval": {"class": "message", "wkt": "Duration"},
+          "includeObjects": {"class": "message"},
+          "excludeObjects": {"class": "message"}
+        }
+      },
+      "DebugInfo": {
+        "message": null,
+        "unmatched": ["detail", "stackEntries"]
+      },
+      "DestinationConfig": {
+        "message": "google.cloud.datastream.v1.DestinationConfig",
+        "members": {
+          "gcsDestinationConfig": {"class": "oneof", "oneof": "destination_stream_config"},
+          "destinationConnectionProfile": {"class": "scalar"},
+          "bigqueryDestinationConfig": {"class": "oneof", "oneof": "destination_stream_config"}
+        }
+      },
+      "DiscoverConnectionProfileRequest": {
+        "message": "google.cloud.datastream.v1.DiscoverConnectionProfileRequest",
+        "members": {
+          "fullHierarchy": {"class": "oneof", "oneof": "hierarchy"},
+          "connectionProfile": {"class": "oneof", "oneof": "target"},
+          "sqlServerRdbms": {"class": "oneof", "oneof": "data_object"},
+          "connectionProfileName": {"class": "oneof", "oneof": "target"},
+          "salesforceOrg": {"class": "oneof", "oneof": "data_object"},
+          "postgresqlRdbms": {"class": "oneof", "oneof": "data_object"},
+          "hierarchyDepth": {"class": "oneof", "oneof": "hierarchy"},
+          "mysqlRdbms": {"class": "oneof", "oneof": "data_object"},
+          "sourceCatalog": {"class": "oneof", "oneof": "data_object"},
+          "spannerDatabase": {"class": "oneof", "oneof": "data_object"},
+          "mongodbCluster": {"class": "oneof", "oneof": "data_object"},
+          "oracleRdbms": {"class": "oneof", "oneof": "data_object"}
+        }
+      },
+      "DiscoverConnectionProfileResponse": {
+        "message": "google.cloud.datastream.v1.DiscoverConnectionProfileResponse",
+        "members": {
+          "sqlServerRdbms": {"class": "oneof", "oneof": "data_object"},
+          "mysqlRdbms": {"class": "oneof", "oneof": "data_object"},
+          "spannerDatabase": {"class": "oneof", "oneof": "data_object"},
+          "sourceCatalog": {"class": "oneof", "oneof": "data_object"},
+          "oracleRdbms": {"class": "oneof", "oneof": "data_object"},
+          "mongodbCluster": {"class": "oneof", "oneof": "data_object"},
+          "postgresqlRdbms": {"class": "oneof", "oneof": "data_object"},
+          "salesforceOrg": {"class": "oneof", "oneof": "data_object"}
+        }
+      },
+      "EncryptionAndServerValidation": {
+        "message": "google.cloud.datastream.v1.SqlServerSslConfig.EncryptionAndServerValidation",
+        "members": {
+          "serverCertificateHostname": {"class": "optional"},
+          "caCertificate": {"class": "scalar"}
+        }
+      },
+      "Error": {
+        "message": "google.cloud.datastream.v1.Error",
+        "members": {
+          "details": {"class": "map"},
+          "errorTime": {"class": "message", "wkt": "Timestamp"},
+          "message": {"class": "scalar"},
+          "errorUuid": {"class": "scalar"},
+          "reason": {"class": "scalar"}
+        }
+      },
+      "ErrorInfo": {
+        "message": null,
+        "unmatched": ["domain", "metadata", "reason"]
+      },
+      "EventFilter": {
+        "message": "google.cloud.datastream.v1.EventFilter",
+        "members": {
+          "sqlWhereClause": {"class": "oneof", "oneof": "filter"}
+        }
+      },
+      "FetchStaticIpsResponse": {
+        "message": "google.cloud.datastream.v1.FetchStaticIpsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "staticIps": {"class": "repeated"}
+        }
+      },
+      "FieldViolation": {
+        "message": null,
+        "unmatched": ["description", "field", "localizedMessage", "reason"]
+      },
+      "ForwardSshTunnelConnectivity": {
+        "message": "google.cloud.datastream.v1.ForwardSshTunnelConnectivity",
+        "members": {
+          "privateKey": {"class": "oneof", "oneof": "authentication_method"},
+          "hostname": {"class": "scalar"},
+          "port": {"class": "scalar"},
+          "username": {"class": "scalar"},
+          "password": {"class": "oneof", "oneof": "authentication_method"}
+        }
+      },
+      "GcsDestinationConfig": {
+        "message": "google.cloud.datastream.v1.GcsDestinationConfig",
+        "members": {
+          "fileRotationInterval": {"class": "message", "wkt": "Duration"},
+          "avroFileFormat": {"class": "oneof", "oneof": "file_format"},
+          "jsonFileFormat": {"class": "oneof", "oneof": "file_format"},
+          "path": {"class": "scalar"},
+          "fileRotationMb": {"class": "scalar"}
+        }
+      },
+      "GcsProfile": {
+        "message": "google.cloud.datastream.v1.GcsProfile",
+        "members": {
+          "bucket": {"class": "scalar"},
+          "rootPath": {"class": "scalar"}
+        }
+      },
+      "Help": {
+        "message": null,
+        "unmatched": ["links"]
+      },
+      "HostAddress": {
+        "message": "google.cloud.datastream.v1.HostAddress",
+        "members": {
+          "port": {"class": "scalar"},
+          "hostname": {"class": "scalar"}
+        }
+      },
+      "IngestionTimePartition": {
+        "message": "google.cloud.datastream.v1.IngestionTimePartition",
+        "members": {
+          "partitioningTimeGranularity": {"class": "enum", "zero": "PARTITIONING_TIME_GRANULARITY_UNSPECIFIED"}
+        }
+      },
+      "IntegerRangePartition": {
+        "message": "google.cloud.datastream.v1.IntegerRangePartition",
+        "members": {
+          "start": {"class": "scalar"},
+          "interval": {"class": "scalar"},
+          "end": {"class": "scalar"},
+          "column": {"class": "scalar"}
+        }
+      },
+      "JsonFileFormat": {
+        "message": "google.cloud.datastream.v1.JsonFileFormat",
+        "members": {
+          "compression": {"class": "enum", "zero": "JSON_COMPRESSION_UNSPECIFIED"},
+          "schemaFileFormat": {"class": "enum", "zero": "SCHEMA_FILE_FORMAT_UNSPECIFIED"}
+        }
+      },
+      "Link": {
+        "message": null,
+        "unmatched": ["description", "url"]
+      },
+      "ListConnectionProfilesResponse": {
+        "message": "google.cloud.datastream.v1.ListConnectionProfilesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "connectionProfiles": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListPrivateConnectionsResponse": {
+        "message": "google.cloud.datastream.v1.ListPrivateConnectionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "privateConnections": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListRoutesResponse": {
+        "message": "google.cloud.datastream.v1.ListRoutesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "routes": {"class": "repeated"}
+        }
+      },
+      "ListStreamObjectsResponse": {
+        "message": "google.cloud.datastream.v1.ListStreamObjectsResponse",
+        "members": {
+          "streamObjects": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListStreamsResponse": {
+        "message": "google.cloud.datastream.v1.ListStreamsResponse",
+        "members": {
+          "streams": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "LocalizedMessage": {
+        "message": null,
+        "unmatched": ["locale", "message"]
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "locationId": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "LogFileDirectories": {
+        "message": "google.cloud.datastream.v1.OracleSourceConfig.BinaryLogParser.LogFileDirectories",
+        "members": {
+          "onlineLogDirectory": {"class": "scalar"},
+          "archivedLogDirectory": {"class": "scalar"}
+        }
+      },
+      "LookupStreamObjectRequest": {
+        "message": "google.cloud.datastream.v1.LookupStreamObjectRequest",
+        "members": {
+          "sourceObjectIdentifier": {"class": "message"}
+        }
+      },
+      "MongodbChangeStreamPosition": {
+        "message": "google.cloud.datastream.v1.MongodbChangeStreamPosition",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "MongodbCluster": {
+        "message": "google.cloud.datastream.v1.MongodbCluster",
+        "members": {
+          "databases": {"class": "repeated"}
+        }
+      },
+      "MongodbCollection": {
+        "message": "google.cloud.datastream.v1.MongodbCollection",
+        "members": {
+          "collection": {"class": "scalar"},
+          "fields": {"class": "repeated"}
+        }
+      },
+      "MongodbDatabase": {
+        "message": "google.cloud.datastream.v1.MongodbDatabase",
+        "members": {
+          "collections": {"class": "repeated"},
+          "database": {"class": "scalar"}
+        }
+      },
+      "MongodbField": {
+        "message": "google.cloud.datastream.v1.MongodbField",
+        "members": {
+          "field": {"class": "scalar"}
+        }
+      },
+      "MongodbObjectIdentifier": {
+        "message": "google.cloud.datastream.v1.SourceObjectIdentifier.MongodbObjectIdentifier",
+        "members": {
+          "database": {"class": "scalar"},
+          "collection": {"class": "scalar"}
+        }
+      },
+      "MongodbProfile": {
+        "message": "google.cloud.datastream.v1.MongodbProfile",
+        "members": {
+          "secretManagerStoredPassword": {"class": "scalar"},
+          "username": {"class": "scalar"},
+          "hostAddresses": {"class": "repeated"},
+          "additionalOptions": {"class": "map"},
+          "password": {"class": "scalar"},
+          "standardConnectionFormat": {"class": "oneof", "oneof": "mongodb_connection_format"},
+          "replicaSet": {"class": "scalar"},
+          "srvConnectionFormat": {"class": "oneof", "oneof": "mongodb_connection_format"},
+          "sslConfig": {"class": "message"}
+        }
+      },
+      "MongodbSourceConfig": {
+        "message": "google.cloud.datastream.v1.MongodbSourceConfig",
+        "members": {
+          "includeObjects": {"class": "message"},
+          "jsonMode": {"class": "enum", "zero": "MONGODB_JSON_MODE_UNSPECIFIED"},
+          "excludeObjects": {"class": "message"},
+          "maxConcurrentBackfillTasks": {"class": "scalar"}
+        }
+      },
+      "MongodbSslConfig": {
+        "message": "google.cloud.datastream.v1.MongodbSslConfig",
+        "members": {
+          "secretManagerStoredClientKey": {"class": "scalar"},
+          "clientCertificateSet": {"class": "scalar"},
+          "clientCertificate": {"class": "scalar"},
+          "clientKeySet": {"class": "scalar"},
+          "caCertificate": {"class": "scalar"},
+          "clientKey": {"class": "scalar"},
+          "caCertificateSet": {"class": "scalar"}
+        }
+      },
+      "MysqlColumn": {
+        "message": "google.cloud.datastream.v1.MysqlColumn",
+        "members": {
+          "column": {"class": "scalar"},
+          "scale": {"class": "scalar"},
+          "length": {"class": "scalar"},
+          "primaryKey": {"class": "scalar"},
+          "dataType": {"class": "scalar"},
+          "ordinalPosition": {"class": "scalar"},
+          "precision": {"class": "scalar"},
+          "nullable": {"class": "scalar"},
+          "collation": {"class": "scalar"}
+        }
+      },
+      "MysqlDatabase": {
+        "message": "google.cloud.datastream.v1.MysqlDatabase",
+        "members": {
+          "mysqlTables": {"class": "repeated"},
+          "database": {"class": "scalar"}
+        }
+      },
+      "MysqlGtidPosition": {
+        "message": "google.cloud.datastream.v1.MysqlGtidPosition",
+        "members": {
+          "gtidSet": {"class": "scalar"}
+        }
+      },
+      "MysqlLogPosition": {
+        "message": "google.cloud.datastream.v1.MysqlLogPosition",
+        "members": {
+          "logFile": {"class": "scalar"},
+          "logPosition": {"class": "optional"}
+        }
+      },
+      "MysqlObjectIdentifier": {
+        "message": "google.cloud.datastream.v1.SourceObjectIdentifier.MysqlObjectIdentifier",
+        "members": {
+          "table": {"class": "scalar"},
+          "database": {"class": "scalar"}
+        }
+      },
+      "MysqlProfile": {
+        "message": "google.cloud.datastream.v1.MysqlProfile",
+        "members": {
+          "password": {"class": "scalar"},
+          "secretManagerStoredPassword": {"class": "scalar"},
+          "hostname": {"class": "scalar"},
+          "username": {"class": "scalar"},
+          "sslConfig": {"class": "message"},
+          "port": {"class": "scalar"}
+        }
+      },
+      "MysqlRdbms": {
+        "message": "google.cloud.datastream.v1.MysqlRdbms",
+        "members": {
+          "mysqlDatabases": {"class": "repeated"}
+        }
+      },
+      "MysqlSourceConfig": {
+        "message": "google.cloud.datastream.v1.MysqlSourceConfig",
+        "members": {
+          "includeObjects": {"class": "message"},
+          "maxConcurrentBackfillTasks": {"class": "scalar"},
+          "gtid": {"class": "oneof", "oneof": "cdc_method"},
+          "excludeObjects": {"class": "message"},
+          "maxConcurrentCdcTasks": {"class": "scalar"},
+          "binaryLogPosition": {"class": "oneof", "oneof": "cdc_method"}
+        }
+      },
+      "MysqlSslConfig": {
+        "message": "google.cloud.datastream.v1.MysqlSslConfig",
+        "members": {
+          "caCertificate": {"class": "scalar"},
+          "caCertificateSet": {"class": "scalar"},
+          "clientCertificate": {"class": "scalar"},
+          "clientKey": {"class": "scalar"},
+          "clientKeySet": {"class": "scalar"},
+          "clientCertificateSet": {"class": "scalar"}
+        }
+      },
+      "MysqlTable": {
+        "message": "google.cloud.datastream.v1.MysqlTable",
+        "members": {
+          "mysqlColumns": {"class": "repeated"},
+          "table": {"class": "scalar"}
+        }
+      },
+      "Oauth2ClientCredentials": {
+        "message": "google.cloud.datastream.v1.SalesforceProfile.Oauth2ClientCredentials",
+        "members": {
+          "clientId": {"class": "scalar"},
+          "clientSecret": {"class": "scalar"},
+          "secretManagerStoredClientSecret": {"class": "scalar"}
+        }
+      },
+      "OauthClientCredentials": {
+        "message": "google.cloud.datastream.v1.OauthClientCredentials",
+        "members": {
+          "clientId": {"class": "scalar"},
+          "clientSecret": {"class": "message"}
+        }
+      },
+      "OauthRefreshTokenCredentials": {
+        "message": "google.cloud.datastream.v1.OauthRefreshTokenCredentials",
+        "members": {
+          "oauthClientCredentials": {"class": "message"},
+          "refreshToken": {"class": "message"}
+        }
+      },
+      "ObjectFilter": {
+        "message": "google.cloud.datastream.v1.Stream.RuleSet.ObjectFilter",
+        "members": {
+          "sourceObjectIdentifier": {"class": "oneof", "oneof": "filter_type"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.datastream.v1.OperationMetadata",
+        "members": {
+          "apiVersion": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "statusMessage": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "validationResult": {"class": "message"},
+          "requestedCancellation": {"class": "scalar"}
+        }
+      },
+      "OracleAsmConfig": {
+        "message": "google.cloud.datastream.v1.OracleAsmConfig",
+        "members": {
+          "hostname": {"class": "scalar"},
+          "connectionAttributes": {"class": "map"},
+          "secretManagerStoredPassword": {"class": "scalar"},
+          "asmService": {"class": "scalar"},
+          "username": {"class": "scalar"},
+          "password": {"class": "scalar"},
+          "port": {"class": "scalar"},
+          "oracleSslConfig": {"class": "message"}
+        }
+      },
+      "OracleColumn": {
+        "message": "google.cloud.datastream.v1.OracleColumn",
+        "members": {
+          "precision": {"class": "scalar"},
+          "scale": {"class": "scalar"},
+          "dataType": {"class": "scalar"},
+          "column": {"class": "scalar"},
+          "length": {"class": "scalar"},
+          "encoding": {"class": "scalar"},
+          "ordinalPosition": {"class": "scalar"},
+          "nullable": {"class": "scalar"},
+          "primaryKey": {"class": "scalar"}
+        }
+      },
+      "OracleObjectIdentifier": {
+        "message": "google.cloud.datastream.v1.SourceObjectIdentifier.OracleObjectIdentifier",
+        "members": {
+          "table": {"class": "scalar"},
+          "schema": {"class": "scalar"}
+        }
+      },
+      "OracleProfile": {
+        "message": "google.cloud.datastream.v1.OracleProfile",
+        "members": {
+          "secretManagerStoredPassword": {"class": "scalar"},
+          "oracleSslConfig": {"class": "message"},
+          "connectionAttributes": {"class": "map"},
+          "databaseService": {"class": "scalar"},
+          "password": {"class": "scalar"},
+          "username": {"class": "scalar"},
+          "oracleAsmConfig": {"class": "message"},
+          "port": {"class": "scalar"},
+          "hostname": {"class": "scalar"}
+        }
+      },
+      "OracleRdbms": {
+        "message": "google.cloud.datastream.v1.OracleRdbms",
+        "members": {
+          "oracleSchemas": {"class": "repeated"}
+        }
+      },
+      "OracleSchema": {
+        "message": "google.cloud.datastream.v1.OracleSchema",
+        "members": {
+          "schema": {"class": "scalar"},
+          "oracleTables": {"class": "repeated"}
+        }
+      },
+      "OracleScnPosition": {
+        "message": "google.cloud.datastream.v1.OracleScnPosition",
+        "members": {
+          "scn": {"class": "scalar"}
+        }
+      },
+      "OracleSourceConfig": {
+        "message": "google.cloud.datastream.v1.OracleSourceConfig",
+        "members": {
+          "streamLargeObjects": {"class": "oneof", "oneof": "large_objects_handling"},
+          "maxConcurrentBackfillTasks": {"class": "scalar"},
+          "includeObjects": {"class": "message"},
+          "logMiner": {"class": "oneof", "oneof": "cdc_method"},
+          "binaryLogParser": {"class": "oneof", "oneof": "cdc_method"},
+          "maxConcurrentCdcTasks": {"class": "scalar"},
+          "dropLargeObjects": {"class": "oneof", "oneof": "large_objects_handling"},
+          "excludeObjects": {"class": "message"}
+        }
+      },
+      "OracleSslConfig": {
+        "message": "google.cloud.datastream.v1.OracleSslConfig",
+        "members": {
+          "caCertificateSet": {"class": "scalar"},
+          "serverCertificateDistinguishedName": {"class": "scalar"},
+          "caCertificate": {"class": "scalar"}
+        }
+      },
+      "OracleTable": {
+        "message": "google.cloud.datastream.v1.OracleTable",
+        "members": {
+          "table": {"class": "scalar"},
+          "oracleColumns": {"class": "repeated"}
+        }
+      },
+      "PostgresqlColumn": {
+        "message": "google.cloud.datastream.v1.PostgresqlColumn",
+        "members": {
+          "length": {"class": "scalar"},
+          "primaryKey": {"class": "scalar"},
+          "column": {"class": "scalar"},
+          "nullable": {"class": "scalar"},
+          "scale": {"class": "scalar"},
+          "precision": {"class": "scalar"},
+          "ordinalPosition": {"class": "scalar"},
+          "dataType": {"class": "scalar"}
+        }
+      },
+      "PostgresqlObjectIdentifier": {
+        "message": "google.cloud.datastream.v1.SourceObjectIdentifier.PostgresqlObjectIdentifier",
+        "members": {
+          "schema": {"class": "scalar"},
+          "table": {"class": "scalar"}
+        }
+      },
+      "PostgresqlProfile": {
+        "message": "google.cloud.datastream.v1.PostgresqlProfile",
+        "members": {
+          "username": {"class": "scalar"},
+          "hostname": {"class": "scalar"},
+          "sslConfig": {"class": "message"},
+          "secretManagerStoredPassword": {"class": "scalar"},
+          "port": {"class": "scalar"},
+          "password": {"class": "scalar"},
+          "database": {"class": "scalar"}
+        }
+      },
+      "PostgresqlRdbms": {
+        "message": "google.cloud.datastream.v1.PostgresqlRdbms",
+        "members": {
+          "postgresqlSchemas": {"class": "repeated"}
+        }
+      },
+      "PostgresqlSchema": {
+        "message": "google.cloud.datastream.v1.PostgresqlSchema",
+        "members": {
+          "schema": {"class": "scalar"},
+          "postgresqlTables": {"class": "repeated"}
+        }
+      },
+      "PostgresqlSourceConfig": {
+        "message": "google.cloud.datastream.v1.PostgresqlSourceConfig",
+        "members": {
+          "maxConcurrentBackfillTasks": {"class": "scalar"},
+          "publication": {"class": "scalar"},
+          "excludeObjects": {"class": "message"},
+          "replicationSlot": {"class": "scalar"},
+          "includeObjects": {"class": "message"}
+        }
+      },
+      "PostgresqlSslConfig": {
+        "message": "google.cloud.datastream.v1.PostgresqlSslConfig",
+        "members": {
+          "serverVerification": {"class": "oneof", "oneof": "encryption_setting"},
+          "serverAndClientVerification": {"class": "oneof", "oneof": "encryption_setting"}
+        }
+      },
+      "PostgresqlTable": {
+        "message": "google.cloud.datastream.v1.PostgresqlTable",
+        "members": {
+          "postgresqlColumns": {"class": "repeated"},
+          "table": {"class": "scalar"}
+        }
+      },
+      "PreconditionFailure": {
+        "message": null,
+        "unmatched": ["violations"]
+      },
+      "PreconditionFailureViolation": {
+        "message": null,
+        "unmatched": ["description", "subject", "type"]
+      },
+      "PrivateConnection": {
+        "message": "google.cloud.datastream.v1.PrivateConnection",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "pscInterfaceConfig": {"class": "message"},
+          "satisfiesPzs": {"class": "optional"},
+          "vpcPeeringConfig": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "error": {"class": "message"},
+          "satisfiesPzi": {"class": "optional"}
+        }
+      },
+      "PrivateConnectivity": {
+        "message": "google.cloud.datastream.v1.PrivateConnectivity",
+        "members": {
+          "privateConnection": {"class": "scalar"}
+        }
+      },
+      "PscInterfaceConfig": {
+        "message": "google.cloud.datastream.v1.PscInterfaceConfig",
+        "members": {
+          "networkAttachment": {"class": "scalar"}
+        }
+      },
+      "QuotaFailure": {
+        "message": null,
+        "unmatched": ["violations"]
+      },
+      "QuotaFailureViolation": {
+        "message": null,
+        "unmatched": ["apiService", "description", "futureQuotaValue", "quotaDimensions", "quotaId", "quotaMetric", "quotaValue", "subject"]
+      },
+      "RequestInfo": {
+        "message": null,
+        "unmatched": ["requestId", "servingData"]
+      },
+      "ResourceInfo": {
+        "message": null,
+        "unmatched": ["description", "owner", "resourceName", "resourceType"]
+      },
+      "RetryInfo": {
+        "message": null,
+        "unmatched": ["retryDelay"]
+      },
+      "Route": {
+        "message": "google.cloud.datastream.v1.Route",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "destinationAddress": {"class": "scalar"},
+          "destinationPort": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "RuleSet": {
+        "message": "google.cloud.datastream.v1.Stream.RuleSet",
+        "members": {
+          "objectFilter": {"class": "message"},
+          "customizationRules": {"class": "repeated"}
+        }
+      },
+      "RunStreamRequest": {
+        "message": "google.cloud.datastream.v1.RunStreamRequest",
+        "members": {
+          "force": {"class": "scalar"},
+          "cdcStrategy": {"class": "message"}
+        }
+      },
+      "SalesforceField": {
+        "message": "google.cloud.datastream.v1.SalesforceField",
+        "members": {
+          "dataType": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "nillable": {"class": "scalar"}
+        }
+      },
+      "SalesforceMarketingCloudProfile": {
+        "message": "google.cloud.datastream.v1.SalesforceMarketingCloudProfile",
+        "members": {
+          "subdomain": {"class": "scalar"},
+          "oauthClientCredentials": {"class": "message"}
+        }
+      },
+      "SalesforceMarketingCloudSourceConfig": {
+        "message": "google.cloud.datastream.v1.SalesforceMarketingCloudSourceConfig",
+        "members": {
+          "fullRefreshPollingInterval": {"class": "message", "wkt": "Duration"},
+          "pollingInterval": {"class": "message", "wkt": "Duration"},
+          "includeObjects": {"class": "message"},
+          "excludeObjects": {"class": "message"}
+        }
+      },
+      "SalesforceObject": {
+        "message": "google.cloud.datastream.v1.SalesforceObject",
+        "members": {
+          "objectName": {"class": "scalar"},
+          "fields": {"class": "repeated"}
+        }
+      },
+      "SalesforceObjectIdentifier": {
+        "message": "google.cloud.datastream.v1.SourceObjectIdentifier.SalesforceObjectIdentifier",
+        "members": {
+          "objectName": {"class": "scalar"}
+        }
+      },
+      "SalesforceOrg": {
+        "message": "google.cloud.datastream.v1.SalesforceOrg",
+        "members": {
+          "objects": {"class": "repeated"}
+        }
+      },
+      "SalesforceProfile": {
+        "message": "google.cloud.datastream.v1.SalesforceProfile",
+        "members": {
+          "oauth2ClientCredentials": {"class": "oneof", "oneof": "credentials"},
+          "domain": {"class": "scalar"},
+          "userCredentials": {"class": "oneof", "oneof": "credentials"}
+        }
+      },
+      "SalesforceSourceConfig": {
+        "message": "google.cloud.datastream.v1.SalesforceSourceConfig",
+        "members": {
+          "pollingInterval": {"class": "message", "wkt": "Duration"},
+          "excludeObjects": {"class": "message"},
+          "includeObjects": {"class": "message"}
+        }
+      },
+      "Secret": {
+        "message": "google.cloud.datastream.v1.Secret",
+        "members": {
+          "secretVersion": {"class": "oneof", "oneof": "value"},
+          "rawValue": {"class": "oneof", "oneof": "value"}
+        }
+      },
+      "ServerAndClientVerification": {
+        "message": "google.cloud.datastream.v1.PostgresqlSslConfig.ServerAndClientVerification",
+        "members": {
+          "clientCertificate": {"class": "scalar"},
+          "serverCertificateHostname": {"class": "scalar"},
+          "clientKey": {"class": "scalar"},
+          "caCertificate": {"class": "scalar"}
+        }
+      },
+      "ServerVerification": {
+        "message": "google.cloud.datastream.v1.PostgresqlSslConfig.ServerVerification",
+        "members": {
+          "serverCertificateHostname": {"class": "scalar"},
+          "caCertificate": {"class": "scalar"}
+        }
+      },
+      "ServiceNowProfile": {
+        "message": "google.cloud.datastream.v1.ServiceNowProfile",
+        "members": {
+          "instance": {"class": "scalar"},
+          "oauthClientCredentials": {"class": "oneof", "oneof": "credentials"},
+          "userPasswordCredentials": {"class": "oneof", "oneof": "credentials"}
+        }
+      },
+      "ServiceNowSourceConfig": {
+        "message": "google.cloud.datastream.v1.ServiceNowSourceConfig",
+        "members": {
+          "includeObjects": {"class": "message"},
+          "excludeObjects": {"class": "message"},
+          "pollingInterval": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "SingleTargetDataset": {
+        "message": "google.cloud.datastream.v1.BigQueryDestinationConfig.SingleTargetDataset",
+        "members": {
+          "datasetId": {"class": "scalar"}
+        }
+      },
+      "SourceCatalog": {
+        "message": "google.cloud.datastream.v1.SourceCatalog",
+        "members": {
+          "objects": {"class": "repeated"}
+        }
+      },
+      "SourceConfig": {
+        "message": "google.cloud.datastream.v1.SourceConfig",
+        "members": {
+          "spannerSourceConfig": {"class": "oneof", "oneof": "source_stream_config"},
+          "serviceNowSourceConfig": {"class": "oneof", "oneof": "source_stream_config"},
+          "mongodbSourceConfig": {"class": "oneof", "oneof": "source_stream_config"},
+          "salesforceMarketingCloudSourceConfig": {"class": "oneof", "oneof": "source_stream_config"},
+          "mysqlSourceConfig": {"class": "oneof", "oneof": "source_stream_config"},
+          "dataverseSourceConfig": {"class": "oneof", "oneof": "source_stream_config"},
+          "oracleSourceConfig": {"class": "oneof", "oneof": "source_stream_config"},
+          "postgresqlSourceConfig": {"class": "oneof", "oneof": "source_stream_config"},
+          "sqlServerSourceConfig": {"class": "oneof", "oneof": "source_stream_config"},
+          "sourceConnectionProfile": {"class": "scalar"},
+          "salesforceSourceConfig": {"class": "oneof", "oneof": "source_stream_config"},
+          "workdaySourceConfig": {"class": "oneof", "oneof": "source_stream_config"}
+        }
+      },
+      "SourceHierarchyDatasets": {
+        "message": "google.cloud.datastream.v1.BigQueryDestinationConfig.SourceHierarchyDatasets",
+        "members": {
+          "datasetTemplate": {"class": "message"},
+          "projectId": {"class": "optional"}
+        }
+      },
+      "SourceObject": {
+        "message": "google.cloud.datastream.v1.SourceObject",
+        "members": {
+          "objectName": {"class": "scalar"},
+          "properties": {"class": "repeated"}
+        }
+      },
+      "SourceObjectIdentifier": {
+        "message": "google.cloud.datastream.v1.SourceObjectIdentifier",
+        "members": {
+          "mongodbIdentifier": {"class": "oneof", "oneof": "source_identifier"},
+          "oracleIdentifier": {"class": "oneof", "oneof": "source_identifier"},
+          "mysqlIdentifier": {"class": "oneof", "oneof": "source_identifier"},
+          "sqlServerIdentifier": {"class": "oneof", "oneof": "source_identifier"},
+          "postgresqlIdentifier": {"class": "oneof", "oneof": "source_identifier"},
+          "salesforceIdentifier": {"class": "oneof", "oneof": "source_identifier"},
+          "spannerIdentifier": {"class": "oneof", "oneof": "source_identifier"}
+        }
+      },
+      "SourceProperty": {
+        "message": "google.cloud.datastream.v1.SourceProperty",
+        "members": {
+          "properties": {"class": "repeated"},
+          "primaryKey": {"class": "scalar"},
+          "propertyName": {"class": "scalar"}
+        }
+      },
+      "SpannerChangeStreamPosition": {
+        "message": "google.cloud.datastream.v1.SpannerChangeStreamPosition",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "SpannerColumn": {
+        "message": "google.cloud.datastream.v1.SpannerColumn",
+        "members": {
+          "isPrimaryKey": {"class": "scalar"},
+          "ordinalPosition": {"class": "scalar"},
+          "column": {"class": "scalar"},
+          "dataType": {"class": "scalar"}
+        }
+      },
+      "SpannerDatabase": {
+        "message": "google.cloud.datastream.v1.SpannerDatabase",
+        "members": {
+          "schemas": {"class": "repeated"}
+        }
+      },
+      "SpannerObjectIdentifier": {
+        "message": "google.cloud.datastream.v1.SourceObjectIdentifier.SpannerObjectIdentifier",
+        "members": {
+          "schema": {"class": "scalar"},
+          "table": {"class": "scalar"}
+        }
+      },
+      "SpannerProfile": {
+        "message": "google.cloud.datastream.v1.SpannerProfile",
+        "members": {
+          "database": {"class": "scalar"},
+          "host": {"class": "scalar"}
+        }
+      },
+      "SpannerSchema": {
+        "message": "google.cloud.datastream.v1.SpannerSchema",
+        "members": {
+          "tables": {"class": "repeated"},
+          "schema": {"class": "scalar"}
+        }
+      },
+      "SpannerSourceConfig": {
+        "message": "google.cloud.datastream.v1.SpannerSourceConfig",
+        "members": {
+          "fgacRole": {"class": "scalar"},
+          "maxConcurrentCdcTasks": {"class": "scalar"},
+          "spannerRpcPriority": {"class": "enum", "zero": "SPANNER_RPC_PRIORITY_UNSPECIFIED"},
+          "includeObjects": {"class": "message"},
+          "maxConcurrentBackfillTasks": {"class": "scalar"},
+          "changeStreamName": {"class": "scalar"},
+          "excludeObjects": {"class": "message"},
+          "backfillDataBoostEnabled": {"class": "scalar"}
+        }
+      },
+      "SpannerTable": {
+        "message": "google.cloud.datastream.v1.SpannerTable",
+        "members": {
+          "table": {"class": "scalar"},
+          "columns": {"class": "repeated"}
+        }
+      },
+      "SpecificStartPosition": {
+        "message": "google.cloud.datastream.v1.CdcStrategy.SpecificStartPosition",
+        "members": {
+          "mysqlLogPosition": {"class": "oneof", "oneof": "position"},
+          "spannerChangeStreamPosition": {"class": "oneof", "oneof": "position"},
+          "oracleScnPosition": {"class": "oneof", "oneof": "position"},
+          "mysqlGtidPosition": {"class": "oneof", "oneof": "position"},
+          "sqlServerLsnPosition": {"class": "oneof", "oneof": "position"},
+          "mongodbChangeStreamPosition": {"class": "oneof", "oneof": "position"}
+        }
+      },
+      "SqlServerChangeTables": {
+        "message": "google.cloud.datastream.v1.SqlServerChangeTables",
+        "members": {
+          "ddlConfig": {"class": "message"}
+        }
+      },
+      "SqlServerColumn": {
+        "message": "google.cloud.datastream.v1.SqlServerColumn",
+        "members": {
+          "dataType": {"class": "scalar"},
+          "column": {"class": "scalar"},
+          "precision": {"class": "scalar"},
+          "length": {"class": "scalar"},
+          "nullable": {"class": "scalar"},
+          "ordinalPosition": {"class": "scalar"},
+          "primaryKey": {"class": "scalar"},
+          "scale": {"class": "scalar"}
+        }
+      },
+      "SqlServerDdlConfig": {
+        "message": "google.cloud.datastream.v1.SqlServerChangeTables.SqlServerDdlConfig",
+        "members": {
+          "autoCreateNewCaptureInstanceOnDdl": {"class": "scalar"},
+          "autoDeleteOldCaptureInstance": {"class": "scalar"}
+        }
+      },
+      "SqlServerLsnPosition": {
+        "message": "google.cloud.datastream.v1.SqlServerLsnPosition",
+        "members": {
+          "lsn": {"class": "scalar"}
+        }
+      },
+      "SqlServerObjectIdentifier": {
+        "message": "google.cloud.datastream.v1.SourceObjectIdentifier.SqlServerObjectIdentifier",
+        "members": {
+          "table": {"class": "scalar"},
+          "schema": {"class": "scalar"}
+        }
+      },
+      "SqlServerProfile": {
+        "message": "google.cloud.datastream.v1.SqlServerProfile",
+        "members": {
+          "sslConfig": {"class": "message"},
+          "username": {"class": "scalar"},
+          "hostname": {"class": "scalar"},
+          "secretManagerStoredPassword": {"class": "scalar"},
+          "port": {"class": "scalar"},
+          "password": {"class": "scalar"},
+          "database": {"class": "scalar"}
+        }
+      },
+      "SqlServerRdbms": {
+        "message": "google.cloud.datastream.v1.SqlServerRdbms",
+        "members": {
+          "schemas": {"class": "repeated"}
+        }
+      },
+      "SqlServerSchema": {
+        "message": "google.cloud.datastream.v1.SqlServerSchema",
+        "members": {
+          "schema": {"class": "scalar"},
+          "tables": {"class": "repeated"}
+        }
+      },
+      "SqlServerSourceConfig": {
+        "message": "google.cloud.datastream.v1.SqlServerSourceConfig",
+        "members": {
+          "transactionLogs": {"class": "oneof", "oneof": "cdc_method"},
+          "maxConcurrentCdcTasks": {"class": "scalar"},
+          "includeObjects": {"class": "message"},
+          "changeTables": {"class": "oneof", "oneof": "cdc_method"},
+          "maxConcurrentBackfillTasks": {"class": "scalar"},
+          "excludeObjects": {"class": "message"}
+        }
+      },
+      "SqlServerSslConfig": {
+        "message": "google.cloud.datastream.v1.SqlServerSslConfig",
+        "members": {
+          "basicEncryption": {"class": "oneof", "oneof": "encryption_setting"},
+          "encryptionNotEnforced": {"class": "oneof", "oneof": "encryption_setting"},
+          "encryptionAndServerValidation": {"class": "oneof", "oneof": "encryption_setting"}
+        }
+      },
+      "SqlServerTable": {
+        "message": "google.cloud.datastream.v1.SqlServerTable",
+        "members": {
+          "table": {"class": "scalar"},
+          "columns": {"class": "repeated"}
+        }
+      },
+      "StandardConnectionFormat": {
+        "message": "google.cloud.datastream.v1.StandardConnectionFormat",
+        "members": {
+          "directConnection": {"class": "scalar"}
+        }
+      },
+      "StartBackfillJobRequest": {
+        "message": "google.cloud.datastream.v1.StartBackfillJobRequest",
+        "members": {
+          "eventFilter": {"class": "message"}
+        }
+      },
+      "StartBackfillJobResponse": {
+        "message": "google.cloud.datastream.v1.StartBackfillJobResponse",
+        "members": {
+          "object": {"class": "message"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "StopBackfillJobResponse": {
+        "message": "google.cloud.datastream.v1.StopBackfillJobResponse",
+        "members": {
+          "object": {"class": "message"}
+        }
+      },
+      "Stream": {
+        "message": "google.cloud.datastream.v1.Stream",
+        "members": {
+          "satisfiesPzi": {"class": "optional"},
+          "ruleSets": {"class": "repeated"},
+          "destinationConfig": {"class": "message"},
+          "lastRecoveryTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "sourceConfig": {"class": "message"},
+          "backfillNone": {"class": "oneof", "oneof": "backfill_strategy"},
+          "displayName": {"class": "scalar"},
+          "satisfiesPzs": {"class": "optional"},
+          "errors": {"class": "repeated"},
+          "backfillAll": {"class": "oneof", "oneof": "backfill_strategy"},
+          "customerManagedEncryptionKey": {"class": "optional"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "StreamObject": {
+        "message": "google.cloud.datastream.v1.StreamObject",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "errors": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "sourceObject": {"class": "message"},
+          "backfillJob": {"class": "message"},
+          "customizationRules": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "TimeUnitPartition": {
+        "message": "google.cloud.datastream.v1.TimeUnitPartition",
+        "members": {
+          "column": {"class": "scalar"},
+          "partitioningTimeGranularity": {"class": "enum", "zero": "PARTITIONING_TIME_GRANULARITY_UNSPECIFIED"}
+        }
+      },
+      "UserCredentials": {
+        "message": "google.cloud.datastream.v1.SalesforceProfile.UserCredentials",
+        "members": {
+          "secretManagerStoredPassword": {"class": "scalar"},
+          "username": {"class": "scalar"},
+          "secretManagerStoredSecurityToken": {"class": "scalar"},
+          "securityToken": {"class": "scalar"},
+          "password": {"class": "scalar"}
+        }
+      },
+      "UserPasswordCredentials": {
+        "message": "google.cloud.datastream.v1.UserPasswordCredentials",
+        "members": {
+          "username": {"class": "scalar"},
+          "password": {"class": "message"}
+        }
+      },
+      "Validation": {
+        "message": "google.cloud.datastream.v1.Validation",
+        "members": {
+          "description": {"class": "scalar"},
+          "code": {"class": "scalar"},
+          "message": {"class": "repeated"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "ValidationMessage": {
+        "message": "google.cloud.datastream.v1.ValidationMessage",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "level": {"class": "enum", "zero": "LEVEL_UNSPECIFIED"},
+          "metadata": {"class": "map"}
+        }
+      },
+      "ValidationResult": {
+        "message": "google.cloud.datastream.v1.ValidationResult",
+        "members": {
+          "validations": {"class": "repeated"}
+        }
+      },
+      "VpcPeeringConfig": {
+        "message": "google.cloud.datastream.v1.VpcPeeringConfig",
+        "members": {
+          "subnet": {"class": "scalar"},
+          "vpc": {"class": "scalar"}
+        }
+      },
+      "WorkdayProfile": {
+        "message": "google.cloud.datastream.v1.WorkdayProfile",
+        "members": {
+          "host": {"class": "scalar"},
+          "tenant": {"class": "scalar"},
+          "oauthRefreshTokenCredentials": {"class": "message"}
+        }
+      },
+      "WorkdaySourceConfig": {
+        "message": "google.cloud.datastream.v1.WorkdaySourceConfig",
+        "members": {
+          "pollingInterval": {"class": "message", "wkt": "Duration"},
+          "excludeObjects": {"class": "message"},
+          "includeObjects": {"class": "message"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of datastream:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "datastream.projects.locations.connectionProfiles.create": {
+      "response": "ConnectionProfile",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.datastream.v1.Datastream/CreateConnectionProfile",
+      "match": "path"
+    },
+    "datastream.projects.locations.connectionProfiles.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.datastream.v1.Datastream/DeleteConnectionProfile",
+      "match": "path"
+    },
+    "datastream.projects.locations.connectionProfiles.patch": {
+      "response": "ConnectionProfile",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.datastream.v1.Datastream/UpdateConnectionProfile",
+      "match": "path"
+    },
+    "datastream.projects.locations.privateConnections.create": {
+      "response": "PrivateConnection",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.datastream.v1.Datastream/CreatePrivateConnection",
+      "match": "path"
+    },
+    "datastream.projects.locations.privateConnections.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.datastream.v1.Datastream/DeletePrivateConnection",
+      "match": "path"
+    },
+    "datastream.projects.locations.privateConnections.routes.create": {
+      "response": "Route",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.datastream.v1.Datastream/CreateRoute",
+      "match": "path"
+    },
+    "datastream.projects.locations.privateConnections.routes.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.datastream.v1.Datastream/DeleteRoute",
+      "match": "path"
+    },
+    "datastream.projects.locations.streams.create": {
+      "response": "Stream",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.datastream.v1.Datastream/CreateStream",
+      "match": "path"
+    },
+    "datastream.projects.locations.streams.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.datastream.v1.Datastream/DeleteStream",
+      "match": "path"
+    },
+    "datastream.projects.locations.streams.patch": {
+      "response": "Stream",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.datastream.v1.Datastream/UpdateStream",
+      "match": "path"
+    },
+    "datastream.projects.locations.streams.run": {
+      "response": "Stream",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.datastream.v1.Datastream/RunStream",
+      "match": "path"
+    }
+  }
+}

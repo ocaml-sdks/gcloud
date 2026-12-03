@@ -1,0 +1,382 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of policysimulator:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.policysimulator.v1"
+    ],
+    "schemas": {
+      "GoogleCloudOrgpolicyV2AlternatePolicySpec": {
+        "message": "google.cloud.orgpolicy.v2.AlternatePolicySpec",
+        "members": {
+          "launch": {"class": "scalar"},
+          "spec": {"class": "message"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2CustomConstraint": {
+        "message": "google.cloud.orgpolicy.v2.CustomConstraint",
+        "members": {
+          "name": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "methodTypes": {"class": "repeated"},
+          "resourceTypes": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "actionType": {"class": "enum", "zero": "ACTION_TYPE_UNSPECIFIED"},
+          "condition": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2Policy": {
+        "message": "google.cloud.orgpolicy.v2.Policy",
+        "members": {
+          "name": {"class": "scalar"},
+          "spec": {"class": "message"},
+          "etag": {"class": "scalar"},
+          "alternate": {"class": "message"},
+          "dryRunSpec": {"class": "message"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2PolicySpec": {
+        "message": "google.cloud.orgpolicy.v2.PolicySpec",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "rules": {"class": "repeated"},
+          "inheritFromParent": {"class": "scalar"},
+          "reset": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2PolicySpecPolicyRule": {
+        "message": "google.cloud.orgpolicy.v2.PolicySpec.PolicyRule",
+        "members": {
+          "values": {"class": "oneof", "oneof": "kind"},
+          "enforce": {"class": "oneof", "oneof": "kind"},
+          "parameters": {"class": "message", "wkt": "Struct"},
+          "denyAll": {"class": "oneof", "oneof": "kind"},
+          "condition": {"class": "message"},
+          "allowAll": {"class": "oneof", "oneof": "kind"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2PolicySpecPolicyRuleStringValues": {
+        "message": "google.cloud.orgpolicy.v2.PolicySpec.PolicyRule.StringValues",
+        "members": {
+          "deniedValues": {"class": "repeated"},
+          "allowedValues": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1AccessStateDiff": {
+        "message": "google.cloud.policysimulator.v1.AccessStateDiff",
+        "members": {
+          "baseline": {"class": "message"},
+          "simulated": {"class": "message"},
+          "accessChange": {"class": "enum", "zero": "ACCESS_CHANGE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1AccessTuple": {
+        "message": "google.cloud.policysimulator.v1.AccessTuple",
+        "members": {
+          "principal": {"class": "scalar"},
+          "fullResourceName": {"class": "scalar"},
+          "permission": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1BindingExplanation": {
+        "message": "google.cloud.policysimulator.v1.BindingExplanation",
+        "members": {
+          "condition": {"class": "message"},
+          "access": {"class": "enum", "zero": "ACCESS_STATE_UNSPECIFIED"},
+          "rolePermission": {"class": "enum", "zero": "ROLE_PERMISSION_UNSPECIFIED"},
+          "memberships": {"class": "map"},
+          "rolePermissionRelevance": {"class": "enum", "zero": "HEURISTIC_RELEVANCE_UNSPECIFIED"},
+          "relevance": {"class": "enum", "zero": "HEURISTIC_RELEVANCE_UNSPECIFIED"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1BindingExplanationAnnotatedMembership": {
+        "message": "google.cloud.policysimulator.v1.BindingExplanation.AnnotatedMembership",
+        "members": {
+          "relevance": {"class": "enum", "zero": "HEURISTIC_RELEVANCE_UNSPECIFIED"},
+          "membership": {"class": "enum", "zero": "MEMBERSHIP_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1ExplainedAccess": {
+        "message": "google.cloud.policysimulator.v1.ExplainedAccess",
+        "members": {
+          "accessState": {"class": "enum", "zero": "ACCESS_STATE_UNSPECIFIED"},
+          "errors": {"class": "repeated"},
+          "policies": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1ExplainedPolicy": {
+        "message": "google.cloud.policysimulator.v1.ExplainedPolicy",
+        "members": {
+          "relevance": {"class": "enum", "zero": "HEURISTIC_RELEVANCE_UNSPECIFIED"},
+          "policy": {"class": "message"},
+          "bindingExplanations": {"class": "repeated"},
+          "access": {"class": "enum", "zero": "ACCESS_STATE_UNSPECIFIED"},
+          "fullResourceName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1ListOrgPolicyViolationsPreviewsResponse": {
+        "message": "google.cloud.policysimulator.v1.ListOrgPolicyViolationsPreviewsResponse",
+        "members": {
+          "orgPolicyViolationsPreviews": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1ListOrgPolicyViolationsResponse": {
+        "message": "google.cloud.policysimulator.v1.ListOrgPolicyViolationsResponse",
+        "members": {
+          "orgPolicyViolations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1ListReplayResultsResponse": {
+        "message": "google.cloud.policysimulator.v1.ListReplayResultsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "replayResults": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1OrgPolicyOverlay": {
+        "message": "google.cloud.policysimulator.v1.OrgPolicyOverlay",
+        "members": {
+          "customConstraints": {"class": "repeated"},
+          "policies": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1OrgPolicyOverlayCustomConstraintOverlay": {
+        "message": "google.cloud.policysimulator.v1.OrgPolicyOverlay.CustomConstraintOverlay",
+        "members": {
+          "customConstraintParent": {"class": "scalar"},
+          "customConstraint": {"class": "message"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1OrgPolicyOverlayPolicyOverlay": {
+        "message": "google.cloud.policysimulator.v1.OrgPolicyOverlay.PolicyOverlay",
+        "members": {
+          "policy": {"class": "message"},
+          "policyParent": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1OrgPolicyViolation": {
+        "message": "google.cloud.policysimulator.v1.OrgPolicyViolation",
+        "members": {
+          "customConstraint": {"class": "message"},
+          "error": {"class": "message"},
+          "name": {"class": "scalar"},
+          "resource": {"class": "message"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1OrgPolicyViolationsPreview": {
+        "message": "google.cloud.policysimulator.v1.OrgPolicyViolationsPreview",
+        "members": {
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "PREVIEW_STATE_UNSPECIFIED"},
+          "violationsCount": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "overlay": {"class": "message"},
+          "resourceCounts": {"class": "message"},
+          "customConstraints": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1OrgPolicyViolationsPreviewResourceCounts": {
+        "message": "google.cloud.policysimulator.v1.OrgPolicyViolationsPreview.ResourceCounts",
+        "members": {
+          "noncompliant": {"class": "scalar"},
+          "scanned": {"class": "scalar"},
+          "unenforced": {"class": "scalar"},
+          "compliant": {"class": "scalar"},
+          "errors": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1Replay": {
+        "message": "google.cloud.policysimulator.v1.Replay",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "resultsSummary": {"class": "message"},
+          "config": {"class": "message"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1ReplayConfig": {
+        "message": "google.cloud.policysimulator.v1.ReplayConfig",
+        "members": {
+          "policyOverlay": {"class": "map"},
+          "logSource": {"class": "enum", "zero": "LOG_SOURCE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1ReplayDiff": {
+        "message": "google.cloud.policysimulator.v1.ReplayDiff",
+        "members": {
+          "accessDiff": {"class": "message"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1ReplayOperationMetadata": {
+        "message": "google.cloud.policysimulator.v1.ReplayOperationMetadata",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1ReplayResult": {
+        "message": "google.cloud.policysimulator.v1.ReplayResult",
+        "members": {
+          "name": {"class": "scalar"},
+          "accessTuple": {"class": "message"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "diff": {"class": "oneof", "oneof": "result"},
+          "lastSeenDate": {"class": "message"},
+          "parent": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1ReplayResultsSummary": {
+        "message": "google.cloud.policysimulator.v1.Replay.ResultsSummary",
+        "members": {
+          "differenceCount": {"class": "scalar"},
+          "unchangedCount": {"class": "scalar"},
+          "errorCount": {"class": "scalar"},
+          "logCount": {"class": "scalar"},
+          "oldestDate": {"class": "message"},
+          "newestDate": {"class": "message"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1ResourceContext": {
+        "message": "google.cloud.policysimulator.v1.ResourceContext",
+        "members": {
+          "ancestors": {"class": "repeated"},
+          "assetType": {"class": "scalar"},
+          "resource": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudPolicysimulatorV1betaCreateOrgPolicyViolationsPreviewOperationMetadata": {
+        "message": null,
+        "unmatched": ["requestTime", "resourcesFound", "resourcesPending", "resourcesScanned", "startTime", "state"]
+      },
+      "GoogleCloudPolicysimulatorV1betaGenerateOrgPolicyViolationsPreviewOperationMetadata": {
+        "message": null,
+        "unmatched": ["requestTime", "resourcesFound", "resourcesPending", "resourcesScanned", "startTime", "state"]
+      },
+      "GoogleCloudPolicysimulatorV1betaOrgPolicyOverlay": {
+        "message": null,
+        "unmatched": ["customConstraints", "policies"]
+      },
+      "GoogleCloudPolicysimulatorV1betaOrgPolicyOverlayCustomConstraintOverlay": {
+        "message": null,
+        "unmatched": ["customConstraint", "customConstraintParent"]
+      },
+      "GoogleCloudPolicysimulatorV1betaOrgPolicyOverlayPolicyOverlay": {
+        "message": null,
+        "unmatched": ["policy", "policyParent"]
+      },
+      "GoogleCloudPolicysimulatorV1betaOrgPolicyViolationsPreview": {
+        "message": null,
+        "unmatched": ["createTime", "customConstraints", "name", "overlay", "resourceCounts", "state", "violationsCount"]
+      },
+      "GoogleCloudPolicysimulatorV1betaOrgPolicyViolationsPreviewResourceCounts": {
+        "message": null,
+        "unmatched": ["compliant", "errors", "noncompliant", "scanned", "unenforced"]
+      },
+      "GoogleIamV1AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"},
+          "members": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "auditConfigs": {"class": "repeated"},
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeDate": {
+        "message": "google.type.Date",
+        "members": {
+          "day": {"class": "scalar"},
+          "month": {"class": "scalar"},
+          "year": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeExpr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of policysimulator:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "policysimulator.folders.locations.replays.create": {
+      "response": "GoogleCloudPolicysimulatorV1Replay",
+      "metadata": "GoogleCloudPolicysimulatorV1ReplayOperationMetadata",
+      "rpc": "google.cloud.policysimulator.v1.Simulator/CreateReplay",
+      "match": "path"
+    },
+    "policysimulator.organizations.locations.orgPolicyViolationsPreviews.create": {
+      "response": "GoogleCloudPolicysimulatorV1OrgPolicyViolationsPreview",
+      "metadata": null,
+      "rpc": "google.cloud.policysimulator.v1.OrgPolicyViolationsPreviewService/CreateOrgPolicyViolationsPreview",
+      "match": "path"
+    },
+    "policysimulator.organizations.locations.replays.create": {
+      "response": "GoogleCloudPolicysimulatorV1Replay",
+      "metadata": "GoogleCloudPolicysimulatorV1ReplayOperationMetadata",
+      "rpc": "google.cloud.policysimulator.v1.Simulator/CreateReplay",
+      "match": "path"
+    },
+    "policysimulator.projects.locations.replays.create": {
+      "response": "GoogleCloudPolicysimulatorV1Replay",
+      "metadata": "GoogleCloudPolicysimulatorV1ReplayOperationMetadata",
+      "rpc": "google.cloud.policysimulator.v1.Simulator/CreateReplay",
+      "match": "path"
+    }
+  }
+}

@@ -1,0 +1,906 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of containeranalysis:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.devtools.containeranalysis.v1"
+    ],
+    "schemas": {
+      "AISkillAnalysisOccurrence": {
+        "message": null,
+        "unmatched": ["findings", "maxSeverity", "perScannerVerdict", "skillName"]
+      },
+      "AliasContext": {
+        "message": null,
+        "unmatched": ["kind", "name"]
+      },
+      "AnalysisCompleted": {
+        "message": null,
+        "unmatched": ["analysisType"]
+      },
+      "Artifact": {
+        "message": null,
+        "unmatched": ["checksum", "id", "names"]
+      },
+      "Assessment": {
+        "message": null,
+        "unmatched": ["cve", "impacts", "justification", "longDescription", "relatedUris", "remediations", "shortDescription", "state", "vulnerabilityId"]
+      },
+      "AttestationNote": {
+        "message": null,
+        "unmatched": ["hint"]
+      },
+      "AttestationOccurrence": {
+        "message": null,
+        "unmatched": ["jwts", "serializedPayload", "signatures"]
+      },
+      "BaseImage": {
+        "message": null,
+        "unmatched": ["layerCount", "name", "registry", "repository"]
+      },
+      "BatchCreateNotesRequest": {
+        "message": null,
+        "unmatched": ["notes"]
+      },
+      "BatchCreateNotesResponse": {
+        "message": null,
+        "unmatched": ["notes"]
+      },
+      "BatchCreateOccurrencesRequest": {
+        "message": null,
+        "unmatched": ["occurrences"]
+      },
+      "BatchCreateOccurrencesResponse": {
+        "message": null,
+        "unmatched": ["occurrences"]
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"}
+        }
+      },
+      "BuildDefinition": {
+        "message": null,
+        "unmatched": ["buildType", "externalParameters", "internalParameters", "resolvedDependencies"]
+      },
+      "BuildMetadata": {
+        "message": null,
+        "unmatched": ["finishedOn", "invocationId", "startedOn"]
+      },
+      "BuildNote": {
+        "message": null,
+        "unmatched": ["builderVersion"]
+      },
+      "BuildOccurrence": {
+        "message": null,
+        "unmatched": ["inTotoSlsaProvenanceV1", "intotoProvenance", "intotoStatement", "provenance", "provenanceBytes"]
+      },
+      "BuildProvenance": {
+        "message": null,
+        "unmatched": ["buildOptions", "builderVersion", "builtArtifacts", "commands", "createTime", "creator", "endTime", "id", "logsUri", "projectId", "sourceProvenance", "startTime", "triggerId"]
+      },
+      "BuildStep": {
+        "message": null,
+        "unmatched": ["allowExitCodes", "allowFailure", "args", "automapSubstitutions", "dir", "entrypoint", "env", "exitCode", "id", "name", "pullTiming", "remoteConfig", "results", "script", "secretEnv", "status", "tasks", "timeout", "timing", "volumes", "waitFor"]
+      },
+      "BuilderConfig": {
+        "message": null,
+        "unmatched": ["id"]
+      },
+      "CISAKnownExploitedVulnerabilities": {
+        "message": null,
+        "unmatched": ["knownRansomwareCampaignUse"]
+      },
+      "CVSS": {
+        "message": null,
+        "unmatched": ["attackComplexity", "attackRequirements", "attackVector", "authentication", "availabilityImpact", "baseScore", "confidentialityImpact", "exploitMaturity", "exploitabilityScore", "impactScore", "integrityImpact", "privilegesRequired", "scope", "subsequentSystemAvailabilityImpact", "subsequentSystemConfidentialityImpact", "subsequentSystemIntegrityImpact", "userInteraction", "vulnerableSystemAvailabilityImpact", "vulnerableSystemConfidentialityImpact", "vulnerableSystemIntegrityImpact"]
+      },
+      "CVSSv3": {
+        "message": null,
+        "unmatched": ["attackComplexity", "attackVector", "availabilityImpact", "baseScore", "confidentialityImpact", "exploitabilityScore", "impactScore", "integrityImpact", "privilegesRequired", "scope", "userInteraction"]
+      },
+      "Category": {
+        "message": null,
+        "unmatched": ["categoryId", "name"]
+      },
+      "CisBenchmark": {
+        "message": null,
+        "unmatched": ["profileLevel", "severity"]
+      },
+      "CitCWorkspace": {
+        "message": null,
+        "unmatched": ["snapshotVersion", "workspaceId"]
+      },
+      "CloudRepoSourceContext": {
+        "message": null,
+        "unmatched": ["aliasContext", "repoId", "revisionId"]
+      },
+      "Command": {
+        "message": null,
+        "unmatched": ["args", "dir", "env", "id", "name", "waitFor"]
+      },
+      "Completeness": {
+        "message": null,
+        "unmatched": ["arguments", "environment", "materials"]
+      },
+      "ComplianceNote": {
+        "message": null,
+        "unmatched": ["cisBenchmark", "description", "impact", "rationale", "remediation", "scanInstructions", "title", "version"]
+      },
+      "ComplianceOccurrence": {
+        "message": null,
+        "unmatched": ["nonComplianceReason", "nonCompliantFiles", "version"]
+      },
+      "ComplianceVersion": {
+        "message": null,
+        "unmatched": ["benchmarkDocument", "cpeUri", "version"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1ApprovalConfig": {
+        "message": null,
+        "unmatched": ["approvalRequired"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1ApprovalResult": {
+        "message": null,
+        "unmatched": ["approvalTime", "approverAccount", "comment", "decision", "url"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1Artifacts": {
+        "message": null,
+        "unmatched": ["genericArtifacts", "goModules", "images", "mavenArtifacts", "npmPackages", "objects", "oci", "pythonPackages"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1ArtifactsArtifactObjects": {
+        "message": null,
+        "unmatched": ["location", "paths", "timing"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1ArtifactsGenericArtifact": {
+        "message": null,
+        "unmatched": ["folder", "registryPath"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1ArtifactsGoModule": {
+        "message": null,
+        "unmatched": ["modulePath", "moduleVersion", "repositoryLocation", "repositoryName", "repositoryProjectId", "sourcePath"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1ArtifactsMavenArtifact": {
+        "message": null,
+        "unmatched": ["artifactId", "deployFolder", "groupId", "path", "repository", "version"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1ArtifactsNpmPackage": {
+        "message": null,
+        "unmatched": ["packagePath", "repository"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1ArtifactsOci": {
+        "message": null,
+        "unmatched": ["file", "registryPath", "tags"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1ArtifactsPythonPackage": {
+        "message": null,
+        "unmatched": ["paths", "repository"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1Build": {
+        "message": null,
+        "unmatched": ["approval", "artifacts", "availableSecrets", "buildTriggerId", "createTime", "dependencies", "failureInfo", "finishTime", "gitConfig", "id", "images", "logUrl", "logsBucket", "name", "options", "projectId", "queueTtl", "results", "secrets", "serviceAccount", "source", "sourceProvenance", "startTime", "status", "statusDetail", "steps", "substitutions", "tags", "timeout", "timing", "warnings"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1BuildApproval": {
+        "message": null,
+        "unmatched": ["config", "result", "state"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1BuildFailureInfo": {
+        "message": null,
+        "unmatched": ["detail", "type"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1BuildOptions": {
+        "message": null,
+        "unmatched": ["automapSubstitutions", "defaultLogsBucketBehavior", "diskSizeGb", "dynamicSubstitutions", "enableStructuredLogging", "env", "logStreamingOption", "logging", "machineType", "pool", "pubsubTopic", "rankedMachineSeries", "requestedVerifyOption", "resolvedWorkerRelease", "secretEnv", "sourceProvenanceHash", "substitutionOption", "volumes", "workerPool", "workerRelease"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1BuildOptionsPoolOption": {
+        "message": null,
+        "unmatched": ["name", "resolvedWorkerRelease", "workerRelease"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1BuildResourceUsage": {
+        "message": null,
+        "unmatched": ["averageCpuUtilization", "averageMemoryUtilization", "peakCpuUtilization", "peakMemoryUtilization", "totalCpuDuration"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1BuildStep": {
+        "message": null,
+        "unmatched": ["allowExitCodes", "allowFailure", "args", "automapSubstitutions", "dir", "entrypoint", "env", "exitCode", "id", "name", "pullTiming", "results", "script", "secretEnv", "status", "timeout", "timing", "volumes", "waitFor"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1BuildStepResults": {
+        "message": null,
+        "unmatched": ["results"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1BuildWarning": {
+        "message": null,
+        "unmatched": ["priority", "text"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1BuiltImage": {
+        "message": null,
+        "unmatched": ["artifactRegistryPackage", "digest", "name", "ociMediaType", "pushTiming"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1ConnectedRepository": {
+        "message": null,
+        "unmatched": ["dir", "repository", "revision"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1Dependency": {
+        "message": null,
+        "unmatched": ["empty", "genericArtifact", "gitSource"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1DependencyGenericArtifactDependency": {
+        "message": null,
+        "unmatched": ["destPath", "resource"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1DependencyGitSourceDependency": {
+        "message": null,
+        "unmatched": ["depth", "destPath", "fetchTags", "recurseSubmodules", "repository", "revision"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1DependencyGitSourceRepository": {
+        "message": null,
+        "unmatched": ["developerConnect", "url"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1DeveloperConnectConfig": {
+        "message": null,
+        "unmatched": ["dir", "gitRepositoryLink", "revision"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1FileHashes": {
+        "message": null,
+        "unmatched": ["fileHash"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1GitConfig": {
+        "message": null,
+        "unmatched": ["http"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1GitConfigHttpConfig": {
+        "message": null,
+        "unmatched": ["proxySecretVersionName"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1GitSource": {
+        "message": null,
+        "unmatched": ["dir", "revision", "url"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1Hash": {
+        "message": null,
+        "unmatched": ["type", "value"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1InlineSecret": {
+        "message": null,
+        "unmatched": ["envMap", "kmsKeyName"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1RepoSource": {
+        "message": null,
+        "unmatched": ["branchName", "commitSha", "dir", "invertRegex", "projectId", "repoName", "substitutions", "tagName"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1Results": {
+        "message": null,
+        "unmatched": ["artifactManifest", "artifactTiming", "buildStepImages", "buildStepOutputs", "buildStepResults", "genericArtifacts", "goModules", "images", "mavenArtifacts", "npmPackages", "numArtifacts", "pythonPackages", "resourceUsage"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1Secret": {
+        "message": null,
+        "unmatched": ["kmsKeyName", "secretEnv"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1SecretManagerSecret": {
+        "message": null,
+        "unmatched": ["env", "versionName"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1Secrets": {
+        "message": null,
+        "unmatched": ["inline", "secretManager"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1Source": {
+        "message": null,
+        "unmatched": ["connectedRepository", "developerConnectConfig", "gitSource", "repoSource", "storageSource", "storageSourceManifest"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1SourceProvenance": {
+        "message": null,
+        "unmatched": ["fileHashes", "resolvedConnectedRepository", "resolvedGitSource", "resolvedRepoSource", "resolvedStorageSource", "resolvedStorageSourceManifest"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1StepResult": {
+        "message": null,
+        "unmatched": ["attestationContent", "attestationType", "name"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1StorageSource": {
+        "message": null,
+        "unmatched": ["bucket", "generation", "object", "sourceFetcher"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1StorageSourceManifest": {
+        "message": null,
+        "unmatched": ["bucket", "generation", "object"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1TimeSpan": {
+        "message": null,
+        "unmatched": ["endTime", "startTime"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1UploadedGenericArtifact": {
+        "message": null,
+        "unmatched": ["artifactFingerprint", "artifactRegistryPackage", "fileHashes", "pushTiming", "uri"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1UploadedGoModule": {
+        "message": null,
+        "unmatched": ["artifactRegistryPackage", "fileHashes", "pushTiming", "uri"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1UploadedMavenArtifact": {
+        "message": null,
+        "unmatched": ["artifactRegistryPackage", "fileHashes", "pushTiming", "uri"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1UploadedNpmPackage": {
+        "message": null,
+        "unmatched": ["artifactRegistryPackage", "fileHashes", "pushTiming", "uri"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1UploadedPythonPackage": {
+        "message": null,
+        "unmatched": ["artifactRegistryPackage", "fileHashes", "pushTiming", "uri"]
+      },
+      "ContaineranalysisGoogleDevtoolsCloudbuildV1Volume": {
+        "message": null,
+        "unmatched": ["name", "path"]
+      },
+      "DSSEAttestationNote": {
+        "message": null,
+        "unmatched": ["hint"]
+      },
+      "DSSEAttestationOccurrence": {
+        "message": null,
+        "unmatched": ["envelope", "statement"]
+      },
+      "DSSEHint": {
+        "message": null,
+        "unmatched": ["humanReadableName"]
+      },
+      "Dependency": {
+        "message": null,
+        "unmatched": ["empty", "genericArtifact", "gitSource", "httpsArtifactDependency", "invokeBlaze", "piperSource"]
+      },
+      "DeploymentNote": {
+        "message": null,
+        "unmatched": ["resourceUri"]
+      },
+      "DeploymentOccurrence": {
+        "message": null,
+        "unmatched": ["address", "config", "deployTime", "platform", "resourceUri", "undeployTime", "userEmail"]
+      },
+      "DepotSource": {
+        "message": null,
+        "unmatched": ["changelist", "overlayBranch"]
+      },
+      "Detail": {
+        "message": null,
+        "unmatched": ["affectedCpeUri", "affectedPackage", "affectedVersionEnd", "affectedVersionStart", "description", "fixedCpeUri", "fixedPackage", "fixedVersion", "isObsolete", "packageType", "severityName", "source", "sourceUpdateTime", "vendor"]
+      },
+      "DeveloperConnectSetupData": {
+        "message": null,
+        "unmatched": ["gitServerIpAddress", "sslCaInfo"]
+      },
+      "Digest": {
+        "message": null,
+        "unmatched": ["algo", "digestBytes"]
+      },
+      "DiscoveryNote": {
+        "message": null,
+        "unmatched": ["analysisKind"]
+      },
+      "DiscoveryOccurrence": {
+        "message": null,
+        "unmatched": ["analysisCompleted", "analysisError", "analysisStatus", "analysisStatusError", "archiveTime", "continuousAnalysis", "cpe", "files", "lastScanTime", "lastVulnerabilityUpdateTime", "sbomStatus"]
+      },
+      "Distribution": {
+        "message": null,
+        "unmatched": ["architecture", "cpeUri", "description", "latestVersion", "maintainer", "url"]
+      },
+      "Envelope": {
+        "message": null,
+        "unmatched": ["payload", "payloadType", "signatures"]
+      },
+      "EnvelopeSignature": {
+        "message": null,
+        "unmatched": ["keyid", "sig"]
+      },
+      "ExploitPredictionScoringSystem": {
+        "message": null,
+        "unmatched": ["percentile", "score"]
+      },
+      "Exploitability": {
+        "message": null,
+        "unmatched": ["signals", "summary"]
+      },
+      "ExploitabilitySignal": {
+        "message": null,
+        "unmatched": ["rationale", "source", "vexJustification", "vexStatus"]
+      },
+      "ExploitabilitySummary": {
+        "message": null,
+        "unmatched": ["rationale", "vexStatus"]
+      },
+      "ExportSBOMRequest": {
+        "message": "google.devtools.containeranalysis.v1.ExportSBOMRequest",
+        "members": {
+          "cloudStorageLocation": {"class": "oneof", "oneof": "target"}
+        }
+      },
+      "ExportSBOMResponse": {
+        "message": "google.devtools.containeranalysis.v1.ExportSBOMResponse",
+        "members": {
+          "discoveryOccurrence": {"class": "scalar"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "title": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "File": {
+        "message": null,
+        "unmatched": ["digest", "name"]
+      },
+      "FileHashes": {
+        "message": null,
+        "unmatched": ["fileHash"]
+      },
+      "Finding": {
+        "message": null,
+        "unmatched": ["category", "details", "location", "scanner", "severity"]
+      },
+      "FindingLocation": {
+        "message": null,
+        "unmatched": ["filePath", "lineNumber"]
+      },
+      "Fingerprint": {
+        "message": null,
+        "unmatched": ["v1Name", "v2Blob", "v2Name"]
+      },
+      "FixableTotalByDigest": {
+        "message": "google.devtools.containeranalysis.v1.VulnerabilityOccurrencesSummary.FixableTotalByDigest",
+        "members": {
+          "resourceUri": {"class": "scalar"},
+          "fixableCount": {"class": "scalar"},
+          "totalCount": {"class": "scalar"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"}
+        }
+      },
+      "GenericArtifactDependency": {
+        "message": null,
+        "unmatched": ["destPath", "resource"]
+      },
+      "GerritSourceContext": {
+        "message": null,
+        "unmatched": ["aliasContext", "gerritProject", "hostUri", "revisionId"]
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "GitSourceContext": {
+        "message": null,
+        "unmatched": ["revisionId", "url"]
+      },
+      "GitSourceDependency": {
+        "message": null,
+        "unmatched": ["depth", "destPath", "fetchTags", "recurseSubmodules", "repository", "revision"]
+      },
+      "GitSourceRepository": {
+        "message": null,
+        "unmatched": ["developerConnect", "developerConnectSetupData", "proxyUrlEnabled", "url"]
+      },
+      "GoogleDevtoolsContaineranalysisV1alpha1OperationMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime"]
+      },
+      "GrafeasV1FileLocation": {
+        "message": null,
+        "unmatched": ["filePath", "layerDetails", "lineNumber"]
+      },
+      "GrafeasV1SlsaProvenanceZeroTwoSlsaBuilder": {
+        "message": null,
+        "unmatched": ["id"]
+      },
+      "GrafeasV1SlsaProvenanceZeroTwoSlsaCompleteness": {
+        "message": null,
+        "unmatched": ["environment", "materials", "parameters"]
+      },
+      "GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSource": {
+        "message": null,
+        "unmatched": ["digest", "entryPoint", "uri"]
+      },
+      "GrafeasV1SlsaProvenanceZeroTwoSlsaInvocation": {
+        "message": null,
+        "unmatched": ["configSource", "environment", "parameters"]
+      },
+      "GrafeasV1SlsaProvenanceZeroTwoSlsaMaterial": {
+        "message": null,
+        "unmatched": ["digest", "uri"]
+      },
+      "GrafeasV1SlsaProvenanceZeroTwoSlsaMetadata": {
+        "message": null,
+        "unmatched": ["buildFinishedOn", "buildInvocationId", "buildStartedOn", "completeness", "reproducible"]
+      },
+      "Hash": {
+        "message": null,
+        "unmatched": ["type", "value"]
+      },
+      "Hint": {
+        "message": null,
+        "unmatched": ["humanReadableName"]
+      },
+      "HttpsArtifactDependency": {
+        "message": null,
+        "unmatched": ["destPath", "uri"]
+      },
+      "Identity": {
+        "message": null,
+        "unmatched": ["revision", "updateId"]
+      },
+      "ImageNote": {
+        "message": null,
+        "unmatched": ["fingerprint", "resourceUrl"]
+      },
+      "ImageOccurrence": {
+        "message": null,
+        "unmatched": ["baseResourceUrl", "distance", "fingerprint", "layerInfo"]
+      },
+      "InTotoProvenance": {
+        "message": null,
+        "unmatched": ["builderConfig", "materials", "metadata", "recipe"]
+      },
+      "InTotoSlsaProvenanceV1": {
+        "message": null,
+        "unmatched": ["_type", "predicate", "predicateType", "subject"]
+      },
+      "InTotoStatement": {
+        "message": null,
+        "unmatched": ["_type", "predicateType", "provenance", "slsaProvenance", "slsaProvenanceZeroTwo", "subject"]
+      },
+      "InvokeBlazeDependency": {
+        "message": null,
+        "unmatched": ["architecture", "command", "destPath", "flags", "piperRevision", "targets"]
+      },
+      "Justification": {
+        "message": null,
+        "unmatched": ["details", "justificationType"]
+      },
+      "Jwt": {
+        "message": null,
+        "unmatched": ["compactJwt"]
+      },
+      "KnowledgeBase": {
+        "message": null,
+        "unmatched": ["name", "url"]
+      },
+      "Layer": {
+        "message": null,
+        "unmatched": ["arguments", "directive"]
+      },
+      "LayerDetails": {
+        "message": null,
+        "unmatched": ["baseImages", "chainId", "command", "diffId", "index"]
+      },
+      "License": {
+        "message": null,
+        "unmatched": ["comments", "expression"]
+      },
+      "ListNoteOccurrencesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "occurrences"]
+      },
+      "ListNotesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "notes", "unreachable"]
+      },
+      "ListOccurrencesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "occurrences", "unreachable"]
+      },
+      "Location": {
+        "message": null,
+        "unmatched": ["cpeUri", "path", "version"]
+      },
+      "MaliciousContentLLMResult": {
+        "message": null,
+        "unmatched": ["maxSeverity", "modelId", "scanStatus", "tokenUsage"]
+      },
+      "MaliciousContentStaticResult": {
+        "message": null,
+        "unmatched": ["maxSeverity", "scanStatus"]
+      },
+      "MalwareScanResult": {
+        "message": null,
+        "unmatched": ["scanStatus", "verdict"]
+      },
+      "Material": {
+        "message": null,
+        "unmatched": ["digest", "uri"]
+      },
+      "Metadata": {
+        "message": null,
+        "unmatched": ["buildFinishedOn", "buildInvocationId", "buildStartedOn", "completeness", "reproducible"]
+      },
+      "NonCompliantFile": {
+        "message": null,
+        "unmatched": ["displayCommand", "path", "reason"]
+      },
+      "Note": {
+        "message": null,
+        "unmatched": ["aiSkillAnalysis", "attestation", "build", "compliance", "createTime", "deployment", "discovery", "dsseAttestation", "expirationTime", "image", "kind", "longDescription", "name", "package", "relatedNoteNames", "relatedUrl", "sbomReference", "secret", "shortDescription", "updateTime", "upgrade", "vulnerability", "vulnerabilityAssessment"]
+      },
+      "Occurrence": {
+        "message": null,
+        "unmatched": ["advisoryPublishTime", "aiSkillAnalysis", "attestation", "build", "compliance", "createTime", "deployment", "discovery", "dsseAttestation", "envelope", "image", "kind", "name", "noteName", "package", "remediation", "resourceUri", "sbomReference", "secret", "updateTime", "upgrade", "vulnerability"]
+      },
+      "OverlayBranchId": {
+        "message": null,
+        "unmatched": ["branchPrefix", "branchSuffix"]
+      },
+      "PackageIssue": {
+        "message": null,
+        "unmatched": ["affectedCpeUri", "affectedPackage", "affectedVersion", "effectiveSeverity", "exploitability", "fileLocation", "fixAvailable", "fixedCpeUri", "fixedPackage", "fixedVersion", "packageType"]
+      },
+      "PackageNote": {
+        "message": null,
+        "unmatched": ["architecture", "cpeUri", "description", "digest", "distribution", "license", "maintainer", "name", "packageType", "url", "version"]
+      },
+      "PackageOccurrence": {
+        "message": null,
+        "unmatched": ["architecture", "cpeUri", "license", "location", "name", "packageType", "version"]
+      },
+      "ParameterDefinition": {
+        "message": null,
+        "unmatched": ["defaultValue", "description"]
+      },
+      "PerScannerVerdict": {
+        "message": null,
+        "unmatched": ["maliciousContentLlmResult", "maliciousContentStaticResult", "malwareScan", "workspacePolicy"]
+      },
+      "PiperRevision": {
+        "message": null,
+        "unmatched": ["citcWorkspace", "depotSource"]
+      },
+      "PiperSourceDependency": {
+        "message": null,
+        "unmatched": ["depotPaths", "piperRevision"]
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "Product": {
+        "message": null,
+        "unmatched": ["genericUri", "id", "name"]
+      },
+      "ProjectRepoId": {
+        "message": null,
+        "unmatched": ["projectId", "repoName"]
+      },
+      "ProvenanceBuilder": {
+        "message": null,
+        "unmatched": ["builderDependencies", "id", "version"]
+      },
+      "Publisher": {
+        "message": null,
+        "unmatched": ["issuingAuthority", "name", "publisherNamespace"]
+      },
+      "Recipe": {
+        "message": null,
+        "unmatched": ["arguments", "definedInMaterial", "entryPoint", "environment", "type"]
+      },
+      "RelatedUrl": {
+        "message": null,
+        "unmatched": ["label", "url"]
+      },
+      "Remediation": {
+        "message": null,
+        "unmatched": ["details", "remediationType", "remediationUri"]
+      },
+      "RepoId": {
+        "message": null,
+        "unmatched": ["projectRepoId", "uid"]
+      },
+      "ResourceDescriptor": {
+        "message": null,
+        "unmatched": ["annotations", "content", "digest", "downloadLocation", "mediaType", "name", "uri"]
+      },
+      "Risk": {
+        "message": null,
+        "unmatched": ["cisaKev", "epss"]
+      },
+      "RunDetails": {
+        "message": null,
+        "unmatched": ["builder", "byproducts", "metadata"]
+      },
+      "SBOMReferenceNote": {
+        "message": null,
+        "unmatched": ["format", "version"]
+      },
+      "SBOMReferenceOccurrence": {
+        "message": null,
+        "unmatched": ["payload", "payloadType", "signatures"]
+      },
+      "SBOMStatus": {
+        "message": null,
+        "unmatched": ["error", "sbomState"]
+      },
+      "SbomReferenceIntotoPayload": {
+        "message": null,
+        "unmatched": ["_type", "predicate", "predicateType", "subject"]
+      },
+      "SbomReferenceIntotoPredicate": {
+        "message": null,
+        "unmatched": ["digest", "location", "mimeType", "referrerId"]
+      },
+      "SecretLocation": {
+        "message": null,
+        "unmatched": ["fileLocation"]
+      },
+      "SecretOccurrence": {
+        "message": null,
+        "unmatched": ["kind", "locations", "statuses"]
+      },
+      "SecretStatus": {
+        "message": null,
+        "unmatched": ["message", "status", "updateTime"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"}
+        }
+      },
+      "Signature": {
+        "message": null,
+        "unmatched": ["publicKeyId", "signature"]
+      },
+      "SlsaBuilder": {
+        "message": null,
+        "unmatched": ["id"]
+      },
+      "SlsaCompleteness": {
+        "message": null,
+        "unmatched": ["arguments", "environment", "materials"]
+      },
+      "SlsaMetadata": {
+        "message": null,
+        "unmatched": ["buildFinishedOn", "buildInvocationId", "buildStartedOn", "completeness", "reproducible"]
+      },
+      "SlsaProvenance": {
+        "message": null,
+        "unmatched": ["builder", "materials", "metadata", "recipe"]
+      },
+      "SlsaProvenanceV1": {
+        "message": null,
+        "unmatched": ["buildDefinition", "runDetails"]
+      },
+      "SlsaProvenanceZeroTwo": {
+        "message": null,
+        "unmatched": ["buildConfig", "buildType", "builder", "invocation", "materials", "metadata"]
+      },
+      "SlsaRecipe": {
+        "message": null,
+        "unmatched": ["arguments", "definedInMaterial", "entryPoint", "environment", "type"]
+      },
+      "Source": {
+        "message": null,
+        "unmatched": ["additionalContexts", "artifactStorageSourceUri", "context", "fileHashes"]
+      },
+      "SourceContext": {
+        "message": null,
+        "unmatched": ["cloudRepo", "gerrit", "git", "labels"]
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "StepResult": {
+        "message": null,
+        "unmatched": ["attestationContentName", "attestationType", "name"]
+      },
+      "Subject": {
+        "message": null,
+        "unmatched": ["digest", "name"]
+      },
+      "Task": {
+        "message": null,
+        "unmatched": ["data", "dependencies", "dir", "envs", "evaluatedParams", "exitCode", "id", "metadata", "params", "remoteConfig", "results", "script", "snapshot", "status"]
+      },
+      "TaskDependency": {
+        "message": null,
+        "unmatched": ["dep", "id", "sha256"]
+      },
+      "TaskMetadata": {
+        "message": null,
+        "unmatched": ["description", "params"]
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TimeSpan": {
+        "message": null,
+        "unmatched": ["endTime", "startTime"]
+      },
+      "TokenUsage": {
+        "message": null,
+        "unmatched": ["cacheCount", "candidateCount", "promptCount", "thinkingCount", "toolUsePromptCount"]
+      },
+      "UpgradeDistribution": {
+        "message": null,
+        "unmatched": ["classification", "cpeUri", "cve", "severity"]
+      },
+      "UpgradeNote": {
+        "message": null,
+        "unmatched": ["distributions", "package", "version", "windowsUpdate"]
+      },
+      "UpgradeOccurrence": {
+        "message": null,
+        "unmatched": ["distribution", "package", "parsedVersion", "windowsUpdate"]
+      },
+      "Version": {
+        "message": null,
+        "unmatched": ["epoch", "fullName", "inclusive", "kind", "name", "revision"]
+      },
+      "VexAssessment": {
+        "message": null,
+        "unmatched": ["cve", "impacts", "justification", "noteName", "relatedUris", "remediations", "state", "vulnerabilityId"]
+      },
+      "Volume": {
+        "message": null,
+        "unmatched": ["name", "path"]
+      },
+      "VulnerabilityAssessmentNote": {
+        "message": null,
+        "unmatched": ["assessment", "languageCode", "longDescription", "product", "publisher", "shortDescription", "title"]
+      },
+      "VulnerabilityNote": {
+        "message": null,
+        "unmatched": ["advisoryPublishTime", "cvssScore", "cvssV2", "cvssV3", "cvssV4", "cvssVersion", "details", "severity", "sourceUpdateTime", "windowsDetails"]
+      },
+      "VulnerabilityOccurrence": {
+        "message": null,
+        "unmatched": ["cvssScore", "cvssV2", "cvssV4", "cvssVersion", "cvssv3", "effectiveSeverity", "exploitability", "extraDetails", "fixAvailable", "longDescription", "packageIssue", "relatedUrls", "risk", "severity", "shortDescription", "type", "vexAssessment"]
+      },
+      "VulnerabilityOccurrencesSummary": {
+        "message": "google.devtools.containeranalysis.v1.VulnerabilityOccurrencesSummary",
+        "members": {
+          "counts": {"class": "repeated"}
+        },
+        "unmatched": ["unreachable"]
+      },
+      "WindowsDetail": {
+        "message": null,
+        "unmatched": ["cpeUri", "description", "fixingKbs", "name"]
+      },
+      "WindowsUpdate": {
+        "message": null,
+        "unmatched": ["categories", "description", "identity", "kbArticleIds", "lastPublishedTimestamp", "supportUrl", "title"]
+      },
+      "WorkspacePolicyResult": {
+        "message": null,
+        "unmatched": ["scanStatus", "verdict"]
+      }
+    }
+  }
+}

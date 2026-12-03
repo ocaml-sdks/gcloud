@@ -1,0 +1,498 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of hypercomputecluster:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.hypercomputecluster.v1"
+    ],
+    "schemas": {
+      "BootDisk": {
+        "message": "google.cloud.hypercomputecluster.v1.BootDisk",
+        "members": {
+          "type": {"class": "scalar"},
+          "sizeGb": {"class": "scalar"}
+        }
+      },
+      "BucketReference": {
+        "message": "google.cloud.hypercomputecluster.v1.BucketReference",
+        "members": {
+          "bucket": {"class": "scalar"}
+        }
+      },
+      "Cluster": {
+        "message": "google.cloud.hypercomputecluster.v1.Cluster",
+        "members": {
+          "labels": {"class": "map"},
+          "storageResources": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "networkResources": {"class": "map"},
+          "computeResources": {"class": "map"},
+          "orchestrator": {"class": "message"}
+        },
+        "unmatched": ["uid"]
+      },
+      "ComputeInstance": {
+        "message": "google.cloud.hypercomputecluster.v1.ComputeInstance",
+        "members": {
+          "instance": {"class": "scalar"}
+        }
+      },
+      "ComputeInstanceSlurmNodeSet": {
+        "message": "google.cloud.hypercomputecluster.v1.ComputeInstanceSlurmNodeSet",
+        "members": {
+          "bootDisk": {"class": "message"},
+          "labels": {"class": "map"},
+          "startupScript": {"class": "scalar"}
+        }
+      },
+      "ComputeResource": {
+        "message": "google.cloud.hypercomputecluster.v1.ComputeResource",
+        "members": {
+          "config": {"class": "message"}
+        }
+      },
+      "ComputeResourceConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.ComputeResourceConfig",
+        "members": {
+          "newSpotInstances": {"class": "oneof", "oneof": "config"},
+          "newReservedInstances": {"class": "oneof", "oneof": "config"},
+          "newFlexStartInstances": {"class": "oneof", "oneof": "config"},
+          "newOnDemandInstances": {"class": "oneof", "oneof": "config"}
+        }
+      },
+      "CreateFilestoreInstance": {
+        "message": "google.cloud.hypercomputecluster.v1.CreateFilestoreInstance",
+        "members": {
+          "filestore": {"class": "scalar"}
+        }
+      },
+      "CreateLustreInstance": {
+        "message": "google.cloud.hypercomputecluster.v1.CreateLustreInstance",
+        "members": {
+          "lustre": {"class": "scalar"}
+        }
+      },
+      "CreateNetwork": {
+        "message": "google.cloud.hypercomputecluster.v1.CreateNetwork",
+        "members": {
+          "network": {"class": "scalar"}
+        }
+      },
+      "CreateNodeset": {
+        "message": "google.cloud.hypercomputecluster.v1.CreateNodeset",
+        "members": {
+          "nodesets": {"class": "repeated"}
+        }
+      },
+      "CreatePartition": {
+        "message": "google.cloud.hypercomputecluster.v1.CreatePartition",
+        "members": {
+          "partitions": {"class": "repeated"}
+        }
+      },
+      "CreateStorageBucket": {
+        "message": "google.cloud.hypercomputecluster.v1.CreateStorageBucket",
+        "members": {
+          "bucket": {"class": "scalar"}
+        }
+      },
+      "DeleteFilestoreInstance": {
+        "message": "google.cloud.hypercomputecluster.v1.DeleteFilestoreInstance",
+        "members": {
+          "filestore": {"class": "scalar"}
+        }
+      },
+      "DeleteLustreInstance": {
+        "message": "google.cloud.hypercomputecluster.v1.DeleteLustreInstance",
+        "members": {
+          "lustre": {"class": "scalar"}
+        }
+      },
+      "DeleteNetwork": {
+        "message": "google.cloud.hypercomputecluster.v1.DeleteNetwork",
+        "members": {
+          "network": {"class": "scalar"}
+        }
+      },
+      "DeleteNodeset": {
+        "message": "google.cloud.hypercomputecluster.v1.DeleteNodeset",
+        "members": {
+          "nodesets": {"class": "repeated"}
+        }
+      },
+      "DeletePartition": {
+        "message": "google.cloud.hypercomputecluster.v1.DeletePartition",
+        "members": {
+          "partitions": {"class": "repeated"}
+        }
+      },
+      "DeleteStorageBucket": {
+        "message": "google.cloud.hypercomputecluster.v1.DeleteStorageBucket",
+        "members": {
+          "bucket": {"class": "scalar"}
+        }
+      },
+      "ExistingBucketConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.ExistingBucketConfig",
+        "members": {
+          "bucket": {"class": "scalar"}
+        }
+      },
+      "ExistingFilestoreConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.ExistingFilestoreConfig",
+        "members": {
+          "filestore": {"class": "scalar"}
+        }
+      },
+      "ExistingLustreConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.ExistingLustreConfig",
+        "members": {
+          "lustre": {"class": "scalar"}
+        }
+      },
+      "ExistingNetworkConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.ExistingNetworkConfig",
+        "members": {
+          "network": {"class": "scalar"},
+          "subnetwork": {"class": "scalar"}
+        }
+      },
+      "FileShareConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.FileShareConfig",
+        "members": {
+          "fileShare": {"class": "scalar"},
+          "capacityGb": {"class": "scalar"}
+        }
+      },
+      "FilestoreReference": {
+        "message": "google.cloud.hypercomputecluster.v1.FilestoreReference",
+        "members": {
+          "filestore": {"class": "scalar"}
+        }
+      },
+      "GcsAutoclassConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.GcsAutoclassConfig",
+        "members": {
+          "enabled": {"class": "scalar"},
+          "terminalStorageClass": {"class": "enum", "zero": "TERMINAL_STORAGE_CLASS_UNSPECIFIED"}
+        }
+      },
+      "GcsHierarchicalNamespaceConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.GcsHierarchicalNamespaceConfig",
+        "members": {
+          "enabled": {"class": "scalar"}
+        }
+      },
+      "ListClustersResponse": {
+        "message": "google.cloud.hypercomputecluster.v1.ListClustersResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "clusters": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "locationId": {"class": "scalar"}
+        }
+      },
+      "LustreReference": {
+        "message": "google.cloud.hypercomputecluster.v1.LustreReference",
+        "members": {
+          "lustre": {"class": "scalar"}
+        }
+      },
+      "NetworkReference": {
+        "message": "google.cloud.hypercomputecluster.v1.NetworkReference",
+        "members": {
+          "network": {"class": "scalar"},
+          "subnetwork": {"class": "scalar"}
+        }
+      },
+      "NetworkResource": {
+        "message": "google.cloud.hypercomputecluster.v1.NetworkResource",
+        "members": {
+          "config": {"class": "message"},
+          "network": {"class": "oneof", "oneof": "reference"}
+        }
+      },
+      "NetworkResourceConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.NetworkResourceConfig",
+        "members": {
+          "existingNetwork": {"class": "oneof", "oneof": "config"},
+          "newNetwork": {"class": "oneof", "oneof": "config"}
+        }
+      },
+      "NewBucketConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.NewBucketConfig",
+        "members": {
+          "bucket": {"class": "scalar"},
+          "storageClass": {"class": "oneof", "oneof": "option", "zero": "STORAGE_CLASS_UNSPECIFIED"},
+          "autoclass": {"class": "oneof", "oneof": "option"},
+          "hierarchicalNamespace": {"class": "message"}
+        }
+      },
+      "NewFilestoreConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.NewFilestoreConfig",
+        "members": {
+          "protocol": {"class": "enum", "zero": "PROTOCOL_UNSPECIFIED"},
+          "tier": {"class": "enum", "zero": "TIER_UNSPECIFIED"},
+          "filestore": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "fileShares": {"class": "repeated"}
+        }
+      },
+      "NewFlexStartInstancesConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.NewFlexStartInstancesConfig",
+        "members": {
+          "maxDuration": {"class": "message", "wkt": "Duration"},
+          "zone": {"class": "scalar"},
+          "machineType": {"class": "scalar"}
+        }
+      },
+      "NewLustreConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.NewLustreConfig",
+        "members": {
+          "filesystem": {"class": "scalar"},
+          "capacityGb": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "lustre": {"class": "scalar"}
+        },
+        "unmatched": ["perUnitStorageThroughput"]
+      },
+      "NewNetworkConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.NewNetworkConfig",
+        "members": {
+          "network": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "NewOnDemandInstancesConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.NewOnDemandInstancesConfig",
+        "members": {
+          "zone": {"class": "scalar"},
+          "machineType": {"class": "scalar"}
+        }
+      },
+      "NewReservedInstancesConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.NewReservedInstancesConfig",
+        "members": {
+          "reservation": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "NewSpotInstancesConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.NewSpotInstancesConfig",
+        "members": {
+          "zone": {"class": "scalar"},
+          "machineType": {"class": "scalar"},
+          "terminationAction": {"class": "enum", "zero": "TERMINATION_ACTION_UNSPECIFIED"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.hypercomputecluster.v1.OperationMetadata",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedCancellation": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "progress": {"class": "message"},
+          "target": {"class": "scalar"}
+        }
+      },
+      "OperationProgress": {
+        "message": "google.cloud.hypercomputecluster.v1.OperationProgress",
+        "members": {
+          "steps": {"class": "repeated"}
+        }
+      },
+      "OperationStep": {
+        "message": "google.cloud.hypercomputecluster.v1.OperationStep",
+        "members": {
+          "createNetwork": {"class": "oneof", "oneof": "type"},
+          "deletePartition": {"class": "oneof", "oneof": "type"},
+          "deleteNodeset": {"class": "oneof", "oneof": "type"},
+          "updateOrchestrator": {"class": "oneof", "oneof": "type"},
+          "deleteOrchestrator": {"class": "oneof", "oneof": "type"},
+          "deletePrivateServiceAccess": {"class": "oneof", "oneof": "type"},
+          "createOrchestrator": {"class": "oneof", "oneof": "type"},
+          "updateLoginNode": {"class": "oneof", "oneof": "type"},
+          "updatePartition": {"class": "oneof", "oneof": "type"},
+          "createLustreInstance": {"class": "oneof", "oneof": "type"},
+          "createFilestoreInstance": {"class": "oneof", "oneof": "type"},
+          "deleteLustreInstance": {"class": "oneof", "oneof": "type"},
+          "createStorageBucket": {"class": "oneof", "oneof": "type"},
+          "deleteLoginNode": {"class": "oneof", "oneof": "type"},
+          "createPartition": {"class": "oneof", "oneof": "type"},
+          "createNodeset": {"class": "oneof", "oneof": "type"},
+          "updateNodeset": {"class": "oneof", "oneof": "type"},
+          "deleteFilestoreInstance": {"class": "oneof", "oneof": "type"},
+          "checkClusterHealth": {"class": "oneof", "oneof": "type"},
+          "createPrivateServiceAccess": {"class": "oneof", "oneof": "type"},
+          "deleteNetwork": {"class": "oneof", "oneof": "type"},
+          "createLoginNode": {"class": "oneof", "oneof": "type"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "deleteStorageBucket": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "Orchestrator": {
+        "message": "google.cloud.hypercomputecluster.v1.Orchestrator",
+        "members": {
+          "slurm": {"class": "oneof", "oneof": "option"}
+        }
+      },
+      "ServiceAccount": {
+        "message": null,
+        "unmatched": ["email", "scopes"]
+      },
+      "SlurmLoginNodes": {
+        "message": "google.cloud.hypercomputecluster.v1.SlurmLoginNodes",
+        "members": {
+          "storageConfigs": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "startupScript": {"class": "scalar"},
+          "machineType": {"class": "scalar"},
+          "enablePublicIps": {"class": "scalar"},
+          "zone": {"class": "scalar"},
+          "instances": {"class": "repeated"},
+          "count": {"class": "scalar"},
+          "enableOsLogin": {"class": "scalar"},
+          "bootDisk": {"class": "message"}
+        },
+        "unmatched": ["serviceAccount"]
+      },
+      "SlurmNodeSet": {
+        "message": "google.cloud.hypercomputecluster.v1.SlurmNodeSet",
+        "members": {
+          "maxDynamicNodeCount": {"class": "scalar"},
+          "staticNodeCount": {"class": "scalar"},
+          "storageConfigs": {"class": "repeated"},
+          "computeId": {"class": "scalar"},
+          "computeInstance": {"class": "oneof", "oneof": "type"},
+          "id": {"class": "scalar"}
+        },
+        "unmatched": ["serviceAccount"]
+      },
+      "SlurmOrchestrator": {
+        "message": "google.cloud.hypercomputecluster.v1.SlurmOrchestrator",
+        "members": {
+          "defaultPartition": {"class": "scalar"},
+          "loginNodes": {"class": "message"},
+          "nodeSets": {"class": "repeated"},
+          "prologBashScripts": {"class": "repeated"},
+          "partitions": {"class": "repeated"},
+          "epilogBashScripts": {"class": "repeated"}
+        }
+      },
+      "SlurmPartition": {
+        "message": "google.cloud.hypercomputecluster.v1.SlurmPartition",
+        "members": {
+          "nodeSetIds": {"class": "repeated"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "StorageConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.StorageConfig",
+        "members": {
+          "localMount": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "StorageResource": {
+        "message": "google.cloud.hypercomputecluster.v1.StorageResource",
+        "members": {
+          "lustre": {"class": "oneof", "oneof": "reference"},
+          "config": {"class": "message"},
+          "bucket": {"class": "oneof", "oneof": "reference"},
+          "filestore": {"class": "oneof", "oneof": "reference"}
+        }
+      },
+      "StorageResourceConfig": {
+        "message": "google.cloud.hypercomputecluster.v1.StorageResourceConfig",
+        "members": {
+          "existingLustre": {"class": "oneof", "oneof": "config"},
+          "existingBucket": {"class": "oneof", "oneof": "config"},
+          "newBucket": {"class": "oneof", "oneof": "config"},
+          "newFilestore": {"class": "oneof", "oneof": "config"},
+          "existingFilestore": {"class": "oneof", "oneof": "config"},
+          "newLustre": {"class": "oneof", "oneof": "config"}
+        }
+      },
+      "UpdateNodeset": {
+        "message": "google.cloud.hypercomputecluster.v1.UpdateNodeset",
+        "members": {
+          "nodesets": {"class": "repeated"}
+        }
+      },
+      "UpdatePartition": {
+        "message": "google.cloud.hypercomputecluster.v1.UpdatePartition",
+        "members": {
+          "partitions": {"class": "repeated"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of hypercomputecluster:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "hypercomputecluster.projects.locations.clusters.create": {
+      "response": "Cluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.hypercomputecluster.v1.HypercomputeCluster/CreateCluster",
+      "match": "path"
+    },
+    "hypercomputecluster.projects.locations.clusters.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.hypercomputecluster.v1.HypercomputeCluster/DeleteCluster",
+      "match": "path"
+    },
+    "hypercomputecluster.projects.locations.clusters.patch": {
+      "response": "Cluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.hypercomputecluster.v1.HypercomputeCluster/UpdateCluster",
+      "match": "path"
+    }
+  }
+}

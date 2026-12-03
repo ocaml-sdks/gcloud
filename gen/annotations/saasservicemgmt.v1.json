@@ -1,0 +1,478 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of saasservicemgmt:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.saasplatform.saasservicemgmt.v1"
+    ],
+    "schemas": {
+      "Aggregate": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.Aggregate",
+        "members": {
+          "count": {"class": "scalar"},
+          "group": {"class": "scalar"}
+        }
+      },
+      "AppParams": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.AppParams",
+        "members": {
+          "group": {"class": "scalar"},
+          "scope": {"class": "message"}
+        }
+      },
+      "Blueprint": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.Blueprint",
+        "members": {
+          "engine": {"class": "scalar"},
+          "package": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "ComponentRef": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.ComponentRef",
+        "members": {
+          "revision": {"class": "scalar"},
+          "compositeRef": {"class": "message"},
+          "component": {"class": "scalar"}
+        }
+      },
+      "CompositeRef": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.CompositeRef",
+        "members": {
+          "syncOperation": {"class": "scalar"},
+          "revision": {"class": "scalar"},
+          "applicationTemplate": {"class": "scalar"}
+        }
+      },
+      "Decimal": {
+        "message": "google.type.Decimal",
+        "members": {
+          "value": {"class": "scalar"}
+        }
+      },
+      "Dependency": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.Dependency",
+        "members": {
+          "unitKind": {"class": "scalar"},
+          "alias": {"class": "scalar"}
+        }
+      },
+      "DurationLimits": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.DurationLimits",
+        "members": {
+          "unitOperationTimeout": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "ErrorBudget": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.ErrorBudget",
+        "members": {
+          "allowedCount": {"class": "optional"},
+          "allowedPercentage": {"class": "optional"}
+        }
+      },
+      "FromMapping": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.FromMapping",
+        "members": {
+          "dependency": {"class": "scalar"},
+          "outputVariable": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudLocationLocation": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListReleasesResponse": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.ListReleasesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "releases": {"class": "repeated"}
+        }
+      },
+      "ListRolloutKindsResponse": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.ListRolloutKindsResponse",
+        "members": {
+          "rolloutKinds": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListRolloutsResponse": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.ListRolloutsResponse",
+        "members": {
+          "rollouts": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSaasResponse": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.ListSaasResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "saas": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListTenantsResponse": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.ListTenantsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "tenants": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListUnitKindsResponse": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.ListUnitKindsResponse",
+        "members": {
+          "unitKinds": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListUnitOperationsResponse": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.ListUnitOperationsResponse",
+        "members": {
+          "unitOperations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListUnitsResponse": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.ListUnitsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "units": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.Location",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "MaintenanceSettings": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.Unit.MaintenanceSettings",
+        "members": {
+          "pinnedUntilTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Provision": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.Provision",
+        "members": {
+          "release": {"class": "scalar"},
+          "inputVariables": {"class": "repeated"}
+        }
+      },
+      "Release": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.Release",
+        "members": {
+          "applicationTemplateComponent": {"class": "message"},
+          "etag": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "inputVariableDefaults": {"class": "repeated"},
+          "inputVariables": {"class": "repeated"},
+          "annotations": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "blueprint": {"class": "message"},
+          "labels": {"class": "map"},
+          "releaseRequirements": {"class": "message"},
+          "outputVariables": {"class": "repeated"},
+          "unitKind": {"class": "scalar"}
+        }
+      },
+      "ReleaseRequirements": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.Release.ReleaseRequirements",
+        "members": {
+          "upgradeableFromReleases": {"class": "repeated"}
+        }
+      },
+      "Rollout": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.Rollout",
+        "members": {
+          "effectiveUnitFilter": {"class": "scalar"},
+          "rootRollout": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "rolloutOrchestrationStrategy": {"class": "scalar"},
+          "stateTransitionTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "unitFilter": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "ROLLOUT_STATE_UNSPECIFIED"},
+          "annotations": {"class": "map"},
+          "stateMessage": {"class": "scalar"},
+          "control": {"class": "message"},
+          "release": {"class": "scalar"},
+          "parentRollout": {"class": "scalar"},
+          "stats": {"class": "message"},
+          "uid": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "rolloutKind": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "RolloutControl": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.RolloutControl",
+        "members": {
+          "runParams": {"class": "oneof", "oneof": "action_params"},
+          "action": {"class": "enum", "zero": "ROLLOUT_ACTION_UNSPECIFIED"}
+        }
+      },
+      "RolloutKind": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.RolloutKind",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "updateUnitKindStrategy": {"class": "enum", "zero": "UPDATE_UNIT_KIND_STRATEGY_UNSPECIFIED"},
+          "unitKind": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "errorBudget": {"class": "optional"},
+          "rolloutOrchestrationStrategy": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "unitUpdatePacing": {"class": "optional"},
+          "labels": {"class": "map"},
+          "unitFilter": {"class": "scalar"}
+        }
+      },
+      "RolloutStats": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.RolloutStats",
+        "members": {
+          "operationsByState": {"class": "repeated"},
+          "estimatedTotalUnitCount": {"class": "optional"}
+        }
+      },
+      "RunRolloutActionParams": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.RolloutControl.RunRolloutActionParams",
+        "members": {
+          "retryFailedOperations": {"class": "scalar"}
+        }
+      },
+      "Saas": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.Saas",
+        "members": {
+          "blueprintRepo": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "locations": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "annotations": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "conditions": {"class": "repeated"},
+          "applicationTemplate": {"class": "message"},
+          "name": {"class": "scalar"},
+          "error": {"class": "message"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "SaasCondition": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.SaasCondition",
+        "members": {
+          "status": {"class": "enum", "zero": "STATUS_UNSPECIFIED"},
+          "message": {"class": "scalar"},
+          "reason": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "lastTransitionTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Schedule": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.Schedule",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Scope": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.AppParams.Scope",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "Tenant": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.Tenant",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "consumerResource": {"class": "scalar"},
+          "saas": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "uid": {"class": "scalar"}
+        }
+      },
+      "ToMapping": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.ToMapping",
+        "members": {
+          "inputVariable": {"class": "scalar"},
+          "ignoreForLookup": {"class": "scalar"},
+          "dependency": {"class": "scalar"}
+        }
+      },
+      "Unit": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.Unit",
+        "members": {
+          "maintenance": {"class": "message"},
+          "inputVariables": {"class": "repeated"},
+          "dependents": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "dependencies": {"class": "repeated"},
+          "systemManagedState": {"class": "enum", "zero": "SYSTEM_MANAGED_STATE_UNSPECIFIED"},
+          "conditions": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "scheduledOperations": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "systemCleanupAt": {"class": "message", "wkt": "Timestamp"},
+          "release": {"class": "scalar"},
+          "unitKind": {"class": "scalar"},
+          "application": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "state": {"class": "enum", "zero": "UNIT_STATE_UNSPECIFIED"},
+          "ongoingOperations": {"class": "repeated"},
+          "managementMode": {"class": "enum", "zero": "MANAGEMENT_MODE_UNSPECIFIED"},
+          "tenant": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "satisfiesPzi": {"class": "scalar"},
+          "outputVariables": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "pendingOperations": {"class": "repeated"},
+          "satisfiesPzs": {"class": "scalar"}
+        }
+      },
+      "UnitCondition": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.UnitCondition",
+        "members": {
+          "reason": {"class": "scalar"},
+          "lastTransitionTime": {"class": "message", "wkt": "Timestamp"},
+          "status": {"class": "enum", "zero": "STATUS_UNSPECIFIED"},
+          "message": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "UnitDependency": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.UnitDependency",
+        "members": {
+          "alias": {"class": "scalar"},
+          "unit": {"class": "scalar"}
+        }
+      },
+      "UnitKind": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.UnitKind",
+        "members": {
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "appParams": {"class": "message"},
+          "annotations": {"class": "map"},
+          "etag": {"class": "scalar"},
+          "defaultRelease": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "saas": {"class": "scalar"},
+          "outputVariableMappings": {"class": "repeated"},
+          "inputVariableMappings": {"class": "repeated"},
+          "dependencies": {"class": "repeated"},
+          "durationLimits": {"class": "message"},
+          "applicationTemplateComponent": {"class": "message"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "boundaryType": {"class": "enum", "zero": "BOUNDARY_TYPE_UNSPECIFIED"}
+        }
+      },
+      "UnitOperation": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.UnitOperation",
+        "members": {
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "rollout": {"class": "scalar"},
+          "errorCategory": {"class": "enum", "zero": "UNIT_OPERATION_ERROR_CATEGORY_UNSPECIFIED"},
+          "unit": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "UNIT_OPERATION_STATE_UNKNOWN"},
+          "upgrade": {"class": "oneof", "oneof": "unit_operation_type"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deprovision": {"class": "oneof", "oneof": "unit_operation_type"},
+          "name": {"class": "scalar"},
+          "cancel": {"class": "scalar"},
+          "parentUnitOperation": {"class": "scalar"},
+          "provision": {"class": "oneof", "oneof": "unit_operation_type"},
+          "uid": {"class": "scalar"},
+          "durationLimits": {"class": "message"},
+          "engineState": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "conditions": {"class": "repeated"},
+          "schedule": {"class": "message"},
+          "annotations": {"class": "map"}
+        }
+      },
+      "UnitOperationCondition": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.UnitOperationCondition",
+        "members": {
+          "lastTransitionTime": {"class": "message", "wkt": "Timestamp"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "reason": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "status": {"class": "enum", "zero": "STATUS_UNSPECIFIED"}
+        }
+      },
+      "UnitUpdatePacing": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.UnitUpdatePacing",
+        "members": {
+          "maxConcurrentOperationsCount": {"class": "optional"},
+          "maxConcurrentOperationsPercent": {"class": "optional"}
+        }
+      },
+      "UnitVariable": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.UnitVariable",
+        "members": {
+          "value": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "variable": {"class": "scalar"}
+        }
+      },
+      "Upgrade": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.Upgrade",
+        "members": {
+          "inputVariables": {"class": "repeated"},
+          "release": {"class": "scalar"}
+        }
+      },
+      "VariableMapping": {
+        "message": "google.cloud.saasplatform.saasservicemgmt.v1.VariableMapping",
+        "members": {
+          "variable": {"class": "scalar"},
+          "to": {"class": "oneof", "oneof": "mapping_type"},
+          "from": {"class": "oneof", "oneof": "mapping_type"}
+        }
+      }
+    }
+  }
+}

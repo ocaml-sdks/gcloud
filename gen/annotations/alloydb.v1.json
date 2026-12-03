@@ -1,0 +1,1096 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of alloydb:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.alloydb.v1"
+    ],
+    "schemas": {
+      "AuthorizedNetwork": {
+        "message": "google.cloud.alloydb.v1.Instance.InstanceNetworkConfig.AuthorizedNetwork",
+        "members": {
+          "cidrRange": {"class": "scalar"}
+        }
+      },
+      "AutoScalingConfig": {
+        "message": null,
+        "unmatched": ["policy", "schedules"]
+      },
+      "AutomatedBackupPolicy": {
+        "message": "google.cloud.alloydb.v1.AutomatedBackupPolicy",
+        "members": {
+          "location": {"class": "scalar"},
+          "weeklySchedule": {"class": "oneof", "oneof": "schedule"},
+          "encryptionConfig": {"class": "message"},
+          "timeBasedRetention": {"class": "oneof", "oneof": "retention"},
+          "backupWindow": {"class": "message", "wkt": "Duration"},
+          "enabled": {"class": "optional"},
+          "quantityBasedRetention": {"class": "oneof", "oneof": "retention"},
+          "labels": {"class": "map"}
+        }
+      },
+      "Backup": {
+        "message": "google.cloud.alloydb.v1.Backup",
+        "members": {
+          "description": {"class": "scalar"},
+          "clusterName": {"class": "scalar"},
+          "encryptionConfig": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "databaseVersion": {"class": "enum", "zero": "DATABASE_VERSION_UNSPECIFIED"},
+          "satisfiesPzs": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "labels": {"class": "map"},
+          "createCompletionTime": {"class": "message", "wkt": "Timestamp"},
+          "clusterUid": {"class": "scalar"},
+          "sizeBytes": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "expiryTime": {"class": "message", "wkt": "Timestamp"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "tags": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "expiryQuantity": {"class": "message"},
+          "encryptionInfo": {"class": "message"},
+          "uid": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "reconciling": {"class": "scalar"}
+        }
+      },
+      "BackupDrBackupSource": {
+        "message": null,
+        "unmatched": ["backup"]
+      },
+      "BackupDrEnabledWindow": {
+        "message": null,
+        "unmatched": ["automatedBackupPreviouslyEnabled", "backupPlanAssociation", "continuousBackupPreviousRecoveryWindowDays", "continuousBackupPreviouslyEnabled", "continuousBackupPreviouslyEnabledTime", "dataSource", "disabledTime", "enabledTime", "logRetentionPeriod"]
+      },
+      "BackupDrInfo": {
+        "message": null,
+        "unmatched": ["currentWindow", "previousWindows"]
+      },
+      "BackupDrPitrSource": {
+        "message": null,
+        "unmatched": ["dataSource", "pointInTime"]
+      },
+      "BackupSource": {
+        "message": "google.cloud.alloydb.v1.BackupSource",
+        "members": {
+          "backupUid": {"class": "scalar"},
+          "backupName": {"class": "scalar"}
+        }
+      },
+      "ClientConnectionConfig": {
+        "message": "google.cloud.alloydb.v1.Instance.ClientConnectionConfig",
+        "members": {
+          "requireConnectors": {"class": "scalar"},
+          "sslConfig": {"class": "message"}
+        }
+      },
+      "CloudControl2SharedOperationsReconciliationOperationMetadata": {
+        "message": null,
+        "unmatched": ["deleteResource", "exclusiveAction"]
+      },
+      "CloudSQLBackupRunSource": {
+        "message": "google.cloud.alloydb.v1.CloudSQLBackupRunSource",
+        "members": {
+          "backupRunId": {"class": "scalar"},
+          "project": {"class": "scalar"},
+          "instanceId": {"class": "scalar"}
+        }
+      },
+      "Cluster": {
+        "message": "google.cloud.alloydb.v1.Cluster",
+        "members": {
+          "pscConfig": {"class": "message"},
+          "automatedBackupPolicy": {"class": "message"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "sslConfig": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "encryptionConfig": {"class": "message"},
+          "encryptionInfo": {"class": "message"},
+          "etag": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "maintenanceUpdatePolicy": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "migrationSource": {"class": "oneof", "oneof": "source"},
+          "annotations": {"class": "map"},
+          "databaseVersion": {"class": "enum", "zero": "DATABASE_VERSION_UNSPECIFIED"},
+          "cloudsqlBackupRunSource": {"class": "oneof", "oneof": "source"},
+          "backupSource": {"class": "oneof", "oneof": "source"},
+          "continuousBackupInfo": {"class": "message"},
+          "tags": {"class": "map"},
+          "trialMetadata": {"class": "message"},
+          "maintenanceSchedule": {"class": "message"},
+          "network": {"class": "scalar"},
+          "clusterType": {"class": "enum", "zero": "CLUSTER_TYPE_UNSPECIFIED"},
+          "networkConfig": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "initialUser": {"class": "message"},
+          "reconciling": {"class": "scalar"},
+          "dataplexConfig": {"class": "message"},
+          "satisfiesPzs": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "primaryConfig": {"class": "message"},
+          "subscriptionType": {"class": "enum", "zero": "SUBSCRIPTION_TYPE_UNSPECIFIED"},
+          "continuousBackupConfig": {"class": "message"},
+          "secondaryConfig": {"class": "message"},
+          "labels": {"class": "map"}
+        },
+        "unmatched": ["backupdrBackupSource", "backupdrInfo", "maintenanceVersionSelectionPolicy"]
+      },
+      "ClusterUpgradeDetails": {
+        "message": "google.cloud.alloydb.v1.UpgradeClusterResponse.ClusterUpgradeDetails",
+        "members": {
+          "upgradeStatus": {"class": "enum", "zero": "STATUS_UNSPECIFIED"},
+          "databaseVersion": {"class": "enum", "zero": "DATABASE_VERSION_UNSPECIFIED"},
+          "stageInfo": {"class": "repeated"},
+          "instanceUpgradeDetails": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "clusterType": {"class": "enum", "zero": "CLUSTER_TYPE_UNSPECIFIED"}
+        }
+      },
+      "ConnectionInfo": {
+        "message": "google.cloud.alloydb.v1.ConnectionInfo",
+        "members": {
+          "publicIpAddress": {"class": "scalar"},
+          "instanceUid": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "ipAddress": {"class": "scalar"}
+        }
+      },
+      "ConnectionPoolConfig": {
+        "message": "google.cloud.alloydb.v1.Instance.ConnectionPoolConfig",
+        "members": {
+          "poolerCount": {"class": "scalar"},
+          "flags": {"class": "map"},
+          "enabled": {"class": "scalar"}
+        },
+        "unmatched": ["authproxyPoolerCount", "authproxyPoolerScalingType", "poolerScalingType"]
+      },
+      "ConnectionsCount": {
+        "message": null,
+        "unmatched": ["targetCount"]
+      },
+      "ContinuousBackupConfig": {
+        "message": "google.cloud.alloydb.v1.ContinuousBackupConfig",
+        "members": {
+          "enabled": {"class": "optional"},
+          "recoveryWindowDays": {"class": "scalar"},
+          "encryptionConfig": {"class": "message"}
+        }
+      },
+      "ContinuousBackupInfo": {
+        "message": "google.cloud.alloydb.v1.ContinuousBackupInfo",
+        "members": {
+          "schedule": {"class": "repeated"},
+          "enabledTime": {"class": "message", "wkt": "Timestamp"},
+          "earliestRestorableTime": {"class": "message", "wkt": "Timestamp"},
+          "encryptionInfo": {"class": "message"}
+        }
+      },
+      "ContinuousBackupSource": {
+        "message": "google.cloud.alloydb.v1.ContinuousBackupSource",
+        "members": {
+          "pointInTime": {"class": "message", "wkt": "Timestamp"},
+          "cluster": {"class": "scalar"}
+        }
+      },
+      "CpuUtilization": {
+        "message": null,
+        "unmatched": ["utilizationTarget"]
+      },
+      "CsvExportOptions": {
+        "message": "google.cloud.alloydb.v1.ExportClusterRequest.CsvExportOptions",
+        "members": {
+          "fieldDelimiter": {"class": "scalar"},
+          "escapeCharacter": {"class": "scalar"},
+          "selectQuery": {"class": "scalar"},
+          "quoteCharacter": {"class": "scalar"}
+        }
+      },
+      "CsvImportOptions": {
+        "message": "google.cloud.alloydb.v1.ImportClusterRequest.CsvImportOptions",
+        "members": {
+          "quoteCharacter": {"class": "scalar"},
+          "table": {"class": "scalar"},
+          "columns": {"class": "repeated"},
+          "fieldDelimiter": {"class": "scalar"},
+          "escapeCharacter": {"class": "scalar"}
+        }
+      },
+      "DataplexConfig": {
+        "message": "google.cloud.alloydb.v1.Cluster.DataplexConfig",
+        "members": {
+          "enabled": {"class": "scalar"}
+        }
+      },
+      "DenyMaintenancePeriod": {
+        "message": "google.cloud.alloydb.v1.MaintenanceUpdatePolicy.DenyMaintenancePeriod",
+        "members": {
+          "endDate": {"class": "message"},
+          "startDate": {"class": "message"},
+          "time": {"class": "message"}
+        }
+      },
+      "DnsAutomationInfo": {
+        "message": null,
+        "unmatched": ["fullyQualifiedDomainName", "state"]
+      },
+      "EncryptionConfig": {
+        "message": "google.cloud.alloydb.v1.EncryptionConfig",
+        "members": {
+          "kmsKeyName": {"class": "scalar"}
+        }
+      },
+      "EncryptionInfo": {
+        "message": "google.cloud.alloydb.v1.EncryptionInfo",
+        "members": {
+          "kmsKeyVersions": {"class": "repeated"},
+          "encryptionType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "ExportClusterRequest": {
+        "message": "google.cloud.alloydb.v1.ExportClusterRequest",
+        "members": {
+          "csvExportOptions": {"class": "oneof", "oneof": "export_options"},
+          "sqlExportOptions": {"class": "oneof", "oneof": "export_options"},
+          "database": {"class": "scalar"},
+          "gcsDestination": {"class": "oneof", "oneof": "destination"}
+        }
+      },
+      "ExportClusterResponse": {
+        "message": "google.cloud.alloydb.v1.ExportClusterResponse",
+        "members": {
+          "gcsDestination": {"class": "oneof", "oneof": "destination"}
+        }
+      },
+      "FailoverInstanceRequest": {
+        "message": "google.cloud.alloydb.v1.FailoverInstanceRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "validateOnly": {"class": "scalar"}
+        }
+      },
+      "GcsDestination": {
+        "message": "google.cloud.alloydb.v1.GcsDestination",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudLocationListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudLocationLocation": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "labels": {"class": "map"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeDate": {
+        "message": "google.type.Date",
+        "members": {
+          "day": {"class": "scalar"},
+          "year": {"class": "scalar"},
+          "month": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeTimeOfDay": {
+        "message": "google.type.TimeOfDay",
+        "members": {
+          "seconds": {"class": "scalar"},
+          "hours": {"class": "scalar"},
+          "nanos": {"class": "scalar"},
+          "minutes": {"class": "scalar"}
+        }
+      },
+      "ImportClusterRequest": {
+        "message": "google.cloud.alloydb.v1.ImportClusterRequest",
+        "members": {
+          "sqlImportOptions": {"class": "oneof", "oneof": "import_options"},
+          "gcsUri": {"class": "scalar"},
+          "csvImportOptions": {"class": "oneof", "oneof": "import_options"},
+          "database": {"class": "scalar"},
+          "user": {"class": "scalar"}
+        }
+      },
+      "ImportClusterResponse": {
+        "message": "google.cloud.alloydb.v1.ImportClusterResponse",
+        "members": {
+          "bytesDownloaded": {"class": "scalar"}
+        }
+      },
+      "InjectFaultRequest": {
+        "message": "google.cloud.alloydb.v1.InjectFaultRequest",
+        "members": {
+          "validateOnly": {"class": "scalar"},
+          "faultType": {"class": "enum", "zero": "FAULT_TYPE_UNSPECIFIED"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "Instance": {
+        "message": "google.cloud.alloydb.v1.Instance",
+        "members": {
+          "instanceType": {"class": "enum", "zero": "INSTANCE_TYPE_UNSPECIFIED"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "availabilityType": {"class": "enum", "zero": "AVAILABILITY_TYPE_UNSPECIFIED"},
+          "clientConnectionConfig": {"class": "message"},
+          "databaseFlags": {"class": "map"},
+          "outboundPublicIpAddresses": {"class": "repeated"},
+          "activationPolicy": {"class": "enum", "zero": "ACTIVATION_POLICY_UNSPECIFIED"},
+          "observabilityInstanceInfo": {"class": "message"},
+          "publicIpAddress": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "ipAddress": {"class": "scalar"},
+          "gceZone": {"class": "scalar"},
+          "machineConfig": {"class": "message"},
+          "readPoolConfig": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "writableNode": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "pscInstanceConfig": {"class": "message"},
+          "nodes": {"class": "repeated"},
+          "queryInsightsInfo": {"class": "message"},
+          "queryInsightsConfig": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "satisfiesPzs": {"class": "scalar"},
+          "networkConfig": {"class": "message"},
+          "connectionPoolConfig": {"class": "message"},
+          "uid": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "observabilityConfig": {"class": "message"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["dataApiAccess", "maintenanceVersionName", "pscInstanceInfo"]
+      },
+      "InstanceNetworkConfig": {
+        "message": "google.cloud.alloydb.v1.Instance.InstanceNetworkConfig",
+        "members": {
+          "enableOutboundPublicIp": {"class": "scalar"},
+          "allocatedIpRangeOverride": {"class": "scalar"},
+          "enablePublicIp": {"class": "scalar"},
+          "authorizedExternalNetworks": {"class": "repeated"},
+          "network": {"class": "scalar"}
+        }
+      },
+      "InstanceUpgradeDetails": {
+        "message": "google.cloud.alloydb.v1.UpgradeClusterResponse.InstanceUpgradeDetails",
+        "members": {
+          "name": {"class": "scalar"},
+          "upgradeStatus": {"class": "enum", "zero": "STATUS_UNSPECIFIED"},
+          "instanceType": {"class": "enum", "zero": "INSTANCE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "IntegerRestrictions": {
+        "message": "google.cloud.alloydb.v1.SupportedDatabaseFlag.IntegerRestrictions",
+        "members": {
+          "minValue": {"class": "message", "wrapper": "Int64Value"},
+          "maxValue": {"class": "message", "wrapper": "Int64Value"}
+        }
+      },
+      "ListBackupsResponse": {
+        "message": "google.cloud.alloydb.v1.ListBackupsResponse",
+        "members": {
+          "backups": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListClustersResponse": {
+        "message": "google.cloud.alloydb.v1.ListClustersResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "clusters": {"class": "repeated"}
+        }
+      },
+      "ListInstancesResponse": {
+        "message": "google.cloud.alloydb.v1.ListInstancesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "instances": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListSupportedDatabaseFlagsResponse": {
+        "message": "google.cloud.alloydb.v1.ListSupportedDatabaseFlagsResponse",
+        "members": {
+          "supportedDatabaseFlags": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListUsersResponse": {
+        "message": "google.cloud.alloydb.v1.ListUsersResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "users": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "MachineConfig": {
+        "message": "google.cloud.alloydb.v1.Instance.MachineConfig",
+        "members": {
+          "cpuCount": {"class": "scalar"},
+          "machineType": {"class": "scalar"}
+        }
+      },
+      "MaintenanceSchedule": {
+        "message": "google.cloud.alloydb.v1.MaintenanceSchedule",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "MaintenanceUpdatePolicy": {
+        "message": "google.cloud.alloydb.v1.MaintenanceUpdatePolicy",
+        "members": {
+          "maintenanceWindows": {"class": "repeated"},
+          "denyMaintenancePeriods": {"class": "repeated"}
+        }
+      },
+      "MaintenanceWindow": {
+        "message": "google.cloud.alloydb.v1.MaintenanceUpdatePolicy.MaintenanceWindow",
+        "members": {
+          "day": {"class": "enum", "zero": "DAY_OF_WEEK_UNSPECIFIED"},
+          "startTime": {"class": "message"}
+        }
+      },
+      "MigrationSource": {
+        "message": "google.cloud.alloydb.v1.MigrationSource",
+        "members": {
+          "sourceType": {"class": "enum", "zero": "MIGRATION_SOURCE_TYPE_UNSPECIFIED"},
+          "hostPort": {"class": "scalar"},
+          "referenceId": {"class": "scalar"}
+        }
+      },
+      "NetworkConfig": {
+        "message": "google.cloud.alloydb.v1.Cluster.NetworkConfig",
+        "members": {
+          "allocatedIpRange": {"class": "scalar"},
+          "network": {"class": "scalar"}
+        }
+      },
+      "Node": {
+        "message": "google.cloud.alloydb.v1.Instance.Node",
+        "members": {
+          "ip": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "state": {"class": "scalar"},
+          "zoneId": {"class": "scalar"}
+        },
+        "unmatched": ["isHotStandby"]
+      },
+      "ObservabilityInstanceConfig": {
+        "message": "google.cloud.alloydb.v1.Instance.ObservabilityInstanceConfig",
+        "members": {
+          "recordApplicationTags": {"class": "optional"},
+          "trackWaitEventTypes": {"class": "optional"},
+          "trackActiveQueries": {"class": "optional"},
+          "preserveComments": {"class": "optional"},
+          "trackWaitEvents": {"class": "optional"},
+          "maxQueryStringLength": {"class": "optional"},
+          "enabled": {"class": "optional"},
+          "queryPlansPerMinute": {"class": "optional"}
+        }
+      },
+      "ObservabilityInstanceInfo": {
+        "message": "google.cloud.alloydb.v1.Instance.ObservabilityInstanceInfo",
+        "members": {
+          "trackWaitEvents": {"class": "scalar"},
+          "queryPlansPerMinute": {"class": "scalar"},
+          "enabled": {"class": "scalar"},
+          "preserveComments": {"class": "scalar"},
+          "recordApplicationTags": {"class": "scalar"},
+          "trackWaitEventTypes": {"class": "scalar"},
+          "maxQueryStringLength": {"class": "scalar"},
+          "trackActiveQueries": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.alloydb.v1.OperationMetadata",
+        "members": {
+          "requestedCancellation": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "statusMessage": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "upgradeClusterStatus": {"class": "oneof", "oneof": "request_specific"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": null,
+        "unmatched": ["connectionsCount", "coolDownPeriodSec", "cpuUtilization", "enabled", "maxNodeCount"]
+      },
+      "PrimaryConfig": {
+        "message": "google.cloud.alloydb.v1.Cluster.PrimaryConfig",
+        "members": {
+          "secondaryClusterNames": {"class": "repeated"}
+        }
+      },
+      "PromoteClusterRequest": {
+        "message": "google.cloud.alloydb.v1.PromoteClusterRequest",
+        "members": {
+          "validateOnly": {"class": "scalar"},
+          "requestId": {"class": "scalar"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "PscAutoConnectionConfig": {
+        "message": "google.cloud.alloydb.v1.Instance.PscAutoConnectionConfig",
+        "members": {
+          "consumerNetworkStatus": {"class": "scalar"},
+          "status": {"class": "scalar"},
+          "consumerProject": {"class": "scalar"},
+          "consumerNetwork": {"class": "scalar"},
+          "ipAddress": {"class": "scalar"}
+        },
+        "unmatched": ["dnsAutomationInfos", "serviceConnectionPolicy", "serviceConnectionPolicyCreationState"]
+      },
+      "PscConfig": {
+        "message": "google.cloud.alloydb.v1.Cluster.PscConfig",
+        "members": {
+          "pscEnabled": {"class": "scalar"},
+          "serviceOwnedProjectNumber": {"class": "scalar"}
+        }
+      },
+      "PscInstanceConfig": {
+        "message": "google.cloud.alloydb.v1.Instance.PscInstanceConfig",
+        "members": {
+          "allowedConsumerProjects": {"class": "repeated"},
+          "serviceAttachmentLink": {"class": "scalar"},
+          "pscAutoConnections": {"class": "repeated"},
+          "pscInterfaceConfigs": {"class": "repeated"},
+          "pscDnsName": {"class": "scalar"}
+        },
+        "unmatched": ["pscAutoConnectionPolicyState", "pscAutoDnsState"]
+      },
+      "PscInstanceInfo": {
+        "message": null,
+        "unmatched": ["effectivePscAutoConnectionPolicy", "effectivePscAutoDnsEnabled", "pscAutoDnsNames", "serviceConnectionPolicy"]
+      },
+      "PscInterfaceConfig": {
+        "message": "google.cloud.alloydb.v1.Instance.PscInterfaceConfig",
+        "members": {
+          "networkAttachmentResource": {"class": "scalar"}
+        }
+      },
+      "QuantityBasedExpiry": {
+        "message": "google.cloud.alloydb.v1.Backup.QuantityBasedExpiry",
+        "members": {
+          "retentionCount": {"class": "scalar"},
+          "totalRetentionCount": {"class": "scalar"}
+        }
+      },
+      "QuantityBasedRetention": {
+        "message": "google.cloud.alloydb.v1.AutomatedBackupPolicy.QuantityBasedRetention",
+        "members": {
+          "count": {"class": "scalar"}
+        }
+      },
+      "QueryInsightsInstanceConfig": {
+        "message": "google.cloud.alloydb.v1.Instance.QueryInsightsInstanceConfig",
+        "members": {
+          "recordApplicationTags": {"class": "optional"},
+          "queryStringLength": {"class": "scalar"},
+          "queryPlansPerMinute": {"class": "optional"},
+          "recordClientAddress": {"class": "optional"}
+        }
+      },
+      "QueryInsightsInstanceInfo": {
+        "message": "google.cloud.alloydb.v1.Instance.QueryInsightsInstanceInfo",
+        "members": {
+          "recordApplicationTags": {"class": "scalar"},
+          "recordClientAddress": {"class": "scalar"},
+          "queryStringLength": {"class": "scalar"},
+          "queryPlansPerMinute": {"class": "scalar"},
+          "enabled": {"class": "scalar"}
+        }
+      },
+      "ReadPoolConfig": {
+        "message": "google.cloud.alloydb.v1.Instance.ReadPoolConfig",
+        "members": {
+          "nodeCount": {"class": "scalar"}
+        },
+        "unmatched": ["autoScalingConfig"]
+      },
+      "ReadPoolInstancesUpgradeStageStatus": {
+        "message": "google.cloud.alloydb.v1.UpgradeClusterStatus.ReadPoolInstancesUpgradeStageStatus",
+        "members": {
+          "upgradeStats": {"class": "message"}
+        }
+      },
+      "RestartInstanceRequest": {
+        "message": "google.cloud.alloydb.v1.RestartInstanceRequest",
+        "members": {
+          "validateOnly": {"class": "scalar"},
+          "requestId": {"class": "scalar"},
+          "nodeIds": {"class": "repeated"}
+        }
+      },
+      "RestoreClusterRequest": {
+        "message": "google.cloud.alloydb.v1.RestoreClusterRequest",
+        "members": {
+          "backupSource": {"class": "oneof", "oneof": "source"},
+          "continuousBackupSource": {"class": "oneof", "oneof": "source"},
+          "cluster": {"class": "message"},
+          "validateOnly": {"class": "scalar"},
+          "requestId": {"class": "scalar"},
+          "clusterId": {"class": "scalar"}
+        },
+        "unmatched": ["backupdrBackupSource", "backupdrPitrSource"]
+      },
+      "RestoreFromCloudSQLRequest": {
+        "message": "google.cloud.alloydb.v1.RestoreFromCloudSQLRequest",
+        "members": {
+          "clusterId": {"class": "scalar"},
+          "cluster": {"class": "message"},
+          "cloudsqlBackupRunSource": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "Schedule": {
+        "message": null,
+        "unmatched": ["cronExpression", "description", "disabled", "durationSec", "minNodeCount", "name", "timeZone"]
+      },
+      "SecondaryConfig": {
+        "message": "google.cloud.alloydb.v1.Cluster.SecondaryConfig",
+        "members": {
+          "primaryClusterName": {"class": "scalar"}
+        }
+      },
+      "SqlExportOptions": {
+        "message": "google.cloud.alloydb.v1.ExportClusterRequest.SqlExportOptions",
+        "members": {
+          "cleanTargetObjects": {"class": "optional"},
+          "tables": {"class": "repeated"},
+          "ifExistTargetObjects": {"class": "optional"},
+          "schemaOnly": {"class": "optional"}
+        }
+      },
+      "SslConfig": {
+        "message": "google.cloud.alloydb.v1.SslConfig",
+        "members": {
+          "sslMode": {"class": "enum", "zero": "SSL_MODE_UNSPECIFIED"},
+          "caSource": {"class": "enum", "zero": "CA_SOURCE_UNSPECIFIED"}
+        }
+      },
+      "StageInfo": {
+        "message": "google.cloud.alloydb.v1.UpgradeClusterResponse.StageInfo",
+        "members": {
+          "stage": {"class": "enum", "zero": "STAGE_UNSPECIFIED"},
+          "status": {"class": "enum", "zero": "STATUS_UNSPECIFIED"},
+          "logsUrl": {"class": "scalar"}
+        }
+      },
+      "StageStatus": {
+        "message": "google.cloud.alloydb.v1.UpgradeClusterStatus.StageStatus",
+        "members": {
+          "state": {"class": "enum", "zero": "STATUS_UNSPECIFIED"},
+          "stage": {"class": "enum", "zero": "STAGE_UNSPECIFIED"},
+          "readPoolInstancesUpgrade": {"class": "oneof", "oneof": "stage_specific_status"}
+        }
+      },
+      "Stats": {
+        "message": "google.cloud.alloydb.v1.UpgradeClusterStatus.ReadPoolInstancesUpgradeStageStatus.Stats",
+        "members": {
+          "success": {"class": "scalar"},
+          "ongoing": {"class": "scalar"},
+          "notStarted": {"class": "scalar"},
+          "failed": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "StorageDatabasecenterPartnerapiV1mainAvailabilityConfiguration": {
+        "message": null,
+        "unmatched": ["automaticFailoverRoutingConfigured", "availabilityType", "crossRegionReplicaConfigured", "externalReplicaConfigured", "promotableReplicaConfigured"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainBackupConfiguration": {
+        "message": null,
+        "unmatched": ["automatedBackupEnabled", "backupRetentionSettings", "pointInTimeRecoveryEnabled"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainBackupDRConfiguration": {
+        "message": null,
+        "unmatched": ["backupdrManaged"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainBackupDRMetadata": {
+        "message": null,
+        "unmatched": ["backupConfiguration", "backupRun", "backupdrConfiguration", "fullResourceName", "lastRefreshTime", "resourceId"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainBackupRun": {
+        "message": null,
+        "unmatched": ["endTime", "error", "startTime", "status"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainCompliance": {
+        "message": null,
+        "unmatched": ["standard", "version"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainConfigBasedSignalData": {
+        "message": null,
+        "unmatched": ["fullResourceName", "lastRefreshTime", "resourceId", "signalBoolValue", "signalType"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainCustomMetadataData": {
+        "message": null,
+        "unmatched": ["internalResourceMetadata"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainDatabaseResourceFeed": {
+        "message": null,
+        "unmatched": ["backupdrMetadata", "configBasedSignalData", "databaseResourceSignalData", "feedTimestamp", "feedType", "observabilityMetricData", "recommendationSignalData", "resourceHealthSignalData", "resourceId", "resourceMetadata", "skipIngestion"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainDatabaseResourceHealthSignalData": {
+        "message": null,
+        "unmatched": ["additionalMetadata", "compliance", "description", "eventTime", "externalUri", "location", "name", "provider", "resourceContainer", "resourceName", "signalClass", "signalId", "signalSeverity", "signalType", "state"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainDatabaseResourceId": {
+        "message": null,
+        "unmatched": ["provider", "providerDescription", "resourceType", "uniqueId"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainDatabaseResourceMetadata": {
+        "message": null,
+        "unmatched": ["additionalMetadata", "availabilityConfiguration", "backupConfiguration", "backupRun", "backupdrConfiguration", "creationTime", "currentState", "customMetadata", "edition", "entitlements", "expectedState", "gcbdrConfiguration", "id", "instanceType", "internalAdditionalMetadata", "ipAddress", "isDeletionProtectionEnabled", "location", "machineConfiguration", "maintenanceInfo", "modes", "primaryResourceId", "primaryResourceLocation", "product", "resourceContainer", "resourceFlags", "resourceName", "suspensionReason", "tagsSet", "updationTime", "userLabelSet", "zone"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainDatabaseResourceRecommendationSignalData": {
+        "message": null,
+        "unmatched": ["additionalMetadata", "lastRefreshTime", "recommendationState", "recommender", "recommenderId", "recommenderSubtype", "resourceName", "signalType"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainDatabaseResourceSignalData": {
+        "message": null,
+        "unmatched": ["backupRun", "fullResourceName", "lastRefreshTime", "location", "resourceId", "signalBoolValue", "signalMetadataList", "signalState", "signalType"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainEntitlement": {
+        "message": null,
+        "unmatched": ["entitlementState", "type"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainGCBDRConfiguration": {
+        "message": null,
+        "unmatched": ["gcbdrManaged"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainInternalResourceMetadata": {
+        "message": null,
+        "unmatched": ["backupConfiguration", "backupRun", "isDeletionProtectionEnabled", "product", "resourceId", "resourceName"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainIpAddress": {
+        "message": null,
+        "unmatched": ["privateIp", "publicIp"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainMachineConfiguration": {
+        "message": null,
+        "unmatched": ["baselineSlots", "cpuCount", "maxReservationSlots", "memorySizeInBytes", "shardCount", "vcpuCount"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainObservabilityMetricData": {
+        "message": null,
+        "unmatched": ["aggregationType", "metricType", "observationTime", "resourceName", "value"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainOperationError": {
+        "message": null,
+        "unmatched": ["code", "errorType", "message"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainResourceFlags": {
+        "message": null,
+        "unmatched": ["key", "value"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainResourceMaintenanceDenySchedule": {
+        "message": null,
+        "unmatched": ["endDate", "startDate", "time"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainResourceMaintenanceInfo": {
+        "message": null,
+        "unmatched": ["currentVersionReleaseDate", "denyMaintenanceSchedules", "isInstanceStopped", "maintenanceSchedule", "maintenanceState", "maintenanceVersion", "nextAvailableMaintenanceVersions", "upcomingMaintenance"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainResourceMaintenanceSchedule": {
+        "message": null,
+        "unmatched": ["day", "phase", "time"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainRetentionSettings": {
+        "message": null,
+        "unmatched": ["durationBasedRetention", "quantityBasedRetention", "retentionUnit", "timeBasedRetention", "timestampBasedRetentionTime"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainSignalMetadata": {
+        "message": null,
+        "unmatched": ["backupRun", "signalBoolValue"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainTags": {
+        "message": null,
+        "unmatched": ["tags"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainUpcomingMaintenance": {
+        "message": null,
+        "unmatched": ["endTime", "startTime"]
+      },
+      "StorageDatabasecenterPartnerapiV1mainUserLabels": {
+        "message": null,
+        "unmatched": ["labels"]
+      },
+      "StorageDatabasecenterProtoCommonProduct": {
+        "message": null,
+        "unmatched": ["engine", "minorVersion", "type", "version"]
+      },
+      "StorageDatabasecenterProtoCommonTypedValue": {
+        "message": null,
+        "unmatched": ["boolValue", "doubleValue", "int64Value", "stringValue"]
+      },
+      "StringRestrictions": {
+        "message": "google.cloud.alloydb.v1.SupportedDatabaseFlag.StringRestrictions",
+        "members": {
+          "allowedValues": {"class": "repeated"}
+        },
+        "unmatched": ["caseAgnostic"]
+      },
+      "SupportedDatabaseFlag": {
+        "message": "google.cloud.alloydb.v1.SupportedDatabaseFlag",
+        "members": {
+          "requiresDbRestart": {"class": "scalar"},
+          "supportedDbVersions": {"class": "repeated"},
+          "acceptsMultipleValues": {"class": "scalar"},
+          "valueType": {"class": "enum", "zero": "VALUE_TYPE_UNSPECIFIED"},
+          "flagName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "recommendedStringValue": {"class": "oneof", "oneof": "recommended_value"},
+          "stringRestrictions": {"class": "oneof", "oneof": "restrictions"},
+          "integerRestrictions": {"class": "oneof", "oneof": "restrictions"},
+          "recommendedIntegerValue": {"class": "oneof", "wrapper": "Int64Value", "oneof": "recommended_value"},
+          "scope": {"class": "enum", "zero": "SCOPE_UNSPECIFIED"}
+        }
+      },
+      "SwitchoverClusterRequest": {
+        "message": "google.cloud.alloydb.v1.SwitchoverClusterRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "validateOnly": {"class": "scalar"}
+        }
+      },
+      "TimeBasedRetention": {
+        "message": "google.cloud.alloydb.v1.AutomatedBackupPolicy.TimeBasedRetention",
+        "members": {
+          "retentionPeriod": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "TrialMetadata": {
+        "message": "google.cloud.alloydb.v1.Cluster.TrialMetadata",
+        "members": {
+          "graceEndTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "upgradeTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "UpgradeClusterRequest": {
+        "message": "google.cloud.alloydb.v1.UpgradeClusterRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "validateOnly": {"class": "scalar"},
+          "version": {"class": "enum", "zero": "DATABASE_VERSION_UNSPECIFIED"}
+        }
+      },
+      "UpgradeClusterResponse": {
+        "message": "google.cloud.alloydb.v1.UpgradeClusterResponse",
+        "members": {
+          "message": {"class": "scalar"},
+          "clusterUpgradeDetails": {"class": "repeated"},
+          "status": {"class": "enum", "zero": "STATUS_UNSPECIFIED"}
+        }
+      },
+      "UpgradeClusterStatus": {
+        "message": "google.cloud.alloydb.v1.UpgradeClusterStatus",
+        "members": {
+          "stages": {"class": "repeated"},
+          "sourceVersion": {"class": "enum", "zero": "DATABASE_VERSION_UNSPECIFIED"},
+          "state": {"class": "enum", "zero": "STATUS_UNSPECIFIED"},
+          "targetVersion": {"class": "enum", "zero": "DATABASE_VERSION_UNSPECIFIED"},
+          "cancellable": {"class": "scalar"}
+        }
+      },
+      "User": {
+        "message": "google.cloud.alloydb.v1.User",
+        "members": {
+          "name": {"class": "scalar"},
+          "keepExtraRoles": {"class": "scalar"},
+          "password": {"class": "scalar"},
+          "userType": {"class": "enum", "zero": "USER_TYPE_UNSPECIFIED"},
+          "databaseRoles": {"class": "repeated"}
+        }
+      },
+      "UserPassword": {
+        "message": "google.cloud.alloydb.v1.UserPassword",
+        "members": {
+          "user": {"class": "scalar"},
+          "password": {"class": "scalar"}
+        }
+      },
+      "WeeklySchedule": {
+        "message": "google.cloud.alloydb.v1.AutomatedBackupPolicy.WeeklySchedule",
+        "members": {
+          "startTimes": {"class": "repeated"},
+          "daysOfWeek": {"class": "repeated"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of alloydb:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "alloydb.projects.locations.backups.create": {
+      "response": "Backup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/CreateBackup",
+      "match": "path"
+    },
+    "alloydb.projects.locations.backups.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/DeleteBackup",
+      "match": "path"
+    },
+    "alloydb.projects.locations.backups.patch": {
+      "response": "Backup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/UpdateBackup",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.create": {
+      "response": "Cluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/CreateCluster",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.createsecondary": {
+      "response": "Cluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/CreateSecondaryCluster",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/DeleteCluster",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.export": {
+      "response": "ExportClusterResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/ExportCluster",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.import": {
+      "response": "ImportClusterResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/ImportCluster",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.instances.create": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/CreateInstance",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.instances.createsecondary": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/CreateSecondaryInstance",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.instances.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/DeleteInstance",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.instances.failover": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/FailoverInstance",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.instances.injectFault": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/InjectFault",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.instances.patch": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/UpdateInstance",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.instances.restart": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/RestartInstance",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.patch": {
+      "response": "Cluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/UpdateCluster",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.promote": {
+      "response": "Cluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/PromoteCluster",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.restore": {
+      "response": "Cluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/RestoreCluster",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.restoreFromCloudSQL": {
+      "response": "Cluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBCSQLAdmin/RestoreFromCloudSQL",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.switchover": {
+      "response": "Cluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/SwitchoverCluster",
+      "match": "path"
+    },
+    "alloydb.projects.locations.clusters.upgrade": {
+      "response": "UpgradeClusterResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.alloydb.v1.AlloyDBAdmin/UpgradeCluster",
+      "match": "path"
+    }
+  }
+}

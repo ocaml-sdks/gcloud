@@ -1,0 +1,977 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of redis:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.redis.cluster.v1",
+      "google.cloud.redis.v1"
+    ],
+    "schemas": {
+      "AOFConfig": {
+        "message": "google.cloud.redis.cluster.v1.ClusterPersistenceConfig.AOFConfig",
+        "members": {
+          "appendFsync": {"class": "enum", "zero": "APPEND_FSYNC_UNSPECIFIED"}
+        }
+      },
+      "AclPolicy": {
+        "message": "google.cloud.redis.cluster.v1.AclPolicy",
+        "members": {
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "rules": {"class": "repeated"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "clusterAclPolicyAttachments": {"class": "repeated"},
+          "etag": {"class": "optional"}
+        },
+        "unmatched": ["version"]
+      },
+      "AclPolicyInfo": {
+        "message": "google.cloud.redis.cluster.v1.AclPolicyInfo",
+        "members": {
+          "appliedAclPolicyRevision": {"class": "scalar"},
+          "appliedAclPolicyRevisionNumber": {"class": "scalar"},
+          "appliedAclPolicy": {"class": "scalar"},
+          "aclPolicyRevisionStatuses": {"class": "repeated"}
+        }
+      },
+      "AclPolicyRevision": {
+        "message": "google.cloud.redis.cluster.v1.AclPolicyRevision",
+        "members": {
+          "attachedClusters": {"class": "repeated"},
+          "revisionNumber": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "snapshot": {"class": "message"}
+        }
+      },
+      "AclPolicyRevisionStatus": {
+        "message": "google.cloud.redis.cluster.v1.AclPolicyRevisionStatus",
+        "members": {
+          "aclPolicyRevision": {"class": "scalar"},
+          "errorMessage": {"class": "scalar"},
+          "aclPolicyRevisionNumber": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "AclRule": {
+        "message": "google.cloud.redis.cluster.v1.AclRule",
+        "members": {
+          "rule": {"class": "scalar"},
+          "username": {"class": "scalar"}
+        }
+      },
+      "AddAuthTokenRequest": {
+        "message": "google.cloud.redis.cluster.v1.AddAuthTokenRequest",
+        "members": {
+          "authToken": {"class": "message"}
+        }
+      },
+      "AddTokenAuthUserRequest": {
+        "message": "google.cloud.redis.cluster.v1.AddTokenAuthUserRequest",
+        "members": {
+          "tokenAuthUser": {"class": "scalar"}
+        }
+      },
+      "AuthToken": {
+        "message": "google.cloud.redis.cluster.v1.AuthToken",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "token": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "AutomatedBackupConfig": {
+        "message": "google.cloud.redis.cluster.v1.AutomatedBackupConfig",
+        "members": {
+          "retention": {"class": "optional", "wkt": "Duration"},
+          "automatedBackupMode": {"class": "enum", "zero": "AUTOMATED_BACKUP_MODE_UNSPECIFIED"},
+          "fixedFrequencySchedule": {"class": "oneof", "oneof": "schedule"}
+        }
+      },
+      "AvailabilityConfiguration": {
+        "message": null,
+        "unmatched": ["automaticFailoverRoutingConfigured", "availabilityType", "crossRegionReplicaConfigured", "externalReplicaConfigured", "promotableReplicaConfigured"]
+      },
+      "Backup": {
+        "message": "google.cloud.redis.cluster.v1.Backup",
+        "members": {
+          "uid": {"class": "scalar"},
+          "shardCount": {"class": "scalar"},
+          "engineVersion": {"class": "scalar"},
+          "replicaCount": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "nodeType": {"class": "enum", "zero": "NODE_TYPE_UNSPECIFIED"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "backupFiles": {"class": "repeated"},
+          "cluster": {"class": "scalar"},
+          "clusterUid": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "totalSizeBytes": {"class": "scalar"},
+          "encryptionInfo": {"class": "message"},
+          "backupType": {"class": "enum", "zero": "BACKUP_TYPE_UNSPECIFIED"}
+        }
+      },
+      "BackupClusterRequest": {
+        "message": "google.cloud.redis.cluster.v1.BackupClusterRequest",
+        "members": {
+          "backupId": {"class": "optional"},
+          "ttl": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "BackupCollection": {
+        "message": "google.cloud.redis.cluster.v1.BackupCollection",
+        "members": {
+          "cluster": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "clusterUid": {"class": "scalar"},
+          "kmsKey": {"class": "scalar"}
+        },
+        "unmatched": ["createTime", "lastBackupTime", "totalBackupCount", "totalBackupSizeBytes"]
+      },
+      "BackupConfiguration": {
+        "message": null,
+        "unmatched": ["automatedBackupEnabled", "backupRetentionSettings", "pointInTimeRecoveryEnabled"]
+      },
+      "BackupDRConfiguration": {
+        "message": null,
+        "unmatched": ["backupdrManaged"]
+      },
+      "BackupDRMetadata": {
+        "message": null,
+        "unmatched": ["backupConfiguration", "backupRun", "backupdrConfiguration", "fullResourceName", "lastRefreshTime", "resourceId"]
+      },
+      "BackupFile": {
+        "message": "google.cloud.redis.cluster.v1.BackupFile",
+        "members": {
+          "sizeBytes": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "fileName": {"class": "scalar"}
+        }
+      },
+      "BackupRun": {
+        "message": null,
+        "unmatched": ["endTime", "error", "startTime", "status"]
+      },
+      "CertChain": {
+        "message": "google.cloud.redis.cluster.v1.CertificateAuthority.ManagedCertificateAuthority.CertChain",
+        "members": {
+          "certificates": {"class": "repeated"}
+        }
+      },
+      "CertificateAuthority": {
+        "message": "google.cloud.redis.cluster.v1.CertificateAuthority",
+        "members": {
+          "managedServerCa": {"class": "oneof", "oneof": "server_ca"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Cluster": {
+        "message": "google.cloud.redis.cluster.v1.Cluster",
+        "members": {
+          "encryptionInfo": {"class": "message"},
+          "discoveryEndpoints": {"class": "repeated"},
+          "shardCount": {"class": "optional"},
+          "redisConfigs": {"class": "map"},
+          "serverCaPool": {"class": "optional"},
+          "zoneDistributionConfig": {"class": "message"},
+          "transitEncryptionMode": {"class": "enum", "zero": "TRANSIT_ENCRYPTION_MODE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "nodeType": {"class": "enum", "zero": "NODE_TYPE_UNSPECIFIED"},
+          "pscServiceAttachments": {"class": "repeated"},
+          "pscConnections": {"class": "repeated"},
+          "clusterEndpoints": {"class": "repeated"},
+          "backupCollection": {"class": "optional"},
+          "aclPolicy": {"class": "scalar"},
+          "serverCaMode": {"class": "optional", "zero": "SERVER_CA_MODE_UNSPECIFIED"},
+          "asyncClusterEndpointsDeletionEnabled": {"class": "optional"},
+          "crossClusterReplicationConfig": {"class": "message"},
+          "aclPolicyInfo": {"class": "message"},
+          "pscConfigs": {"class": "repeated"},
+          "stateInfo": {"class": "message"},
+          "managedBackupSource": {"class": "oneof", "oneof": "import_sources"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "preciseSizeGb": {"class": "optional"},
+          "maintenanceSchedule": {"class": "optional"},
+          "automatedBackupConfig": {"class": "message"},
+          "maintenancePolicy": {"class": "optional"},
+          "sizeGb": {"class": "optional"},
+          "persistenceConfig": {"class": "message"},
+          "authorizationMode": {"class": "enum", "zero": "AUTH_MODE_UNSPECIFIED"},
+          "gcsSource": {"class": "oneof", "oneof": "import_sources"},
+          "deletionProtectionEnabled": {"class": "optional"},
+          "uid": {"class": "scalar"},
+          "replicaCount": {"class": "optional"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "rotateServerCertificate": {"class": "optional"},
+          "kmsKey": {"class": "optional"}
+        },
+        "unmatched": ["aclPolicyInSync", "allowFewerZonesDeployment", "availableMaintenanceVersions", "effectiveMaintenanceVersion", "labels", "maintenanceVersion", "ondemandMaintenance", "satisfiesPzi", "satisfiesPzs", "simulateMaintenanceEvent"]
+      },
+      "ClusterAclPolicyAttachment": {
+        "message": "google.cloud.redis.cluster.v1.ClusterAclPolicyAttachment",
+        "members": {
+          "aclPolicyRevisionStatuses": {"class": "repeated"},
+          "cluster": {"class": "scalar"}
+        }
+      },
+      "ClusterEndpoint": {
+        "message": "google.cloud.redis.cluster.v1.ClusterEndpoint",
+        "members": {
+          "connections": {"class": "repeated"}
+        }
+      },
+      "ClusterMaintenancePolicy": {
+        "message": "google.cloud.redis.cluster.v1.ClusterMaintenancePolicy",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "weeklyMaintenanceWindow": {"class": "repeated"}
+        }
+      },
+      "ClusterMaintenanceSchedule": {
+        "message": "google.cloud.redis.cluster.v1.ClusterMaintenanceSchedule",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ClusterPersistenceConfig": {
+        "message": "google.cloud.redis.cluster.v1.ClusterPersistenceConfig",
+        "members": {
+          "aofConfig": {"class": "message"},
+          "mode": {"class": "enum", "zero": "PERSISTENCE_MODE_UNSPECIFIED"},
+          "rdbConfig": {"class": "message"}
+        }
+      },
+      "ClusterWeeklyMaintenanceWindow": {
+        "message": "google.cloud.redis.cluster.v1.ClusterWeeklyMaintenanceWindow",
+        "members": {
+          "day": {"class": "enum", "zero": "DAY_OF_WEEK_UNSPECIFIED"},
+          "startTime": {"class": "message"}
+        }
+      },
+      "Compliance": {
+        "message": null,
+        "unmatched": ["standard", "version"]
+      },
+      "ConfigBasedSignalData": {
+        "message": null,
+        "unmatched": ["fullResourceName", "lastRefreshTime", "resourceId", "signalBoolValue", "signalType"]
+      },
+      "ConnectionDetail": {
+        "message": "google.cloud.redis.cluster.v1.ConnectionDetail",
+        "members": {
+          "pscAutoConnection": {"class": "oneof", "oneof": "connection"},
+          "pscConnection": {"class": "oneof", "oneof": "connection"}
+        }
+      },
+      "CrossClusterReplicationConfig": {
+        "message": "google.cloud.redis.cluster.v1.CrossClusterReplicationConfig",
+        "members": {
+          "membership": {"class": "message"},
+          "secondaryClusters": {"class": "repeated"},
+          "clusterRole": {"class": "enum", "zero": "CLUSTER_ROLE_UNSPECIFIED"},
+          "primaryCluster": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CustomMetadataData": {
+        "message": null,
+        "unmatched": ["internalResourceMetadata"]
+      },
+      "DatabaseResourceFeed": {
+        "message": null,
+        "unmatched": ["backupdrMetadata", "configBasedSignalData", "databaseResourceSignalData", "feedTimestamp", "feedType", "observabilityMetricData", "recommendationSignalData", "resourceHealthSignalData", "resourceId", "resourceMetadata", "skipIngestion"]
+      },
+      "DatabaseResourceHealthSignalData": {
+        "message": null,
+        "unmatched": ["additionalMetadata", "compliance", "description", "eventTime", "externalUri", "location", "name", "provider", "resourceContainer", "resourceName", "signalClass", "signalId", "signalSeverity", "signalType", "state"]
+      },
+      "DatabaseResourceId": {
+        "message": null,
+        "unmatched": ["provider", "providerDescription", "resourceType", "uniqueId"]
+      },
+      "DatabaseResourceMetadata": {
+        "message": null,
+        "unmatched": ["additionalMetadata", "availabilityConfiguration", "backupConfiguration", "backupRun", "backupdrConfiguration", "creationTime", "currentState", "customMetadata", "edition", "entitlements", "expectedState", "gcbdrConfiguration", "id", "instanceType", "internalAdditionalMetadata", "ipAddress", "isDeletionProtectionEnabled", "location", "machineConfiguration", "maintenanceInfo", "modes", "primaryResourceId", "primaryResourceLocation", "product", "resourceContainer", "resourceFlags", "resourceName", "suspensionReason", "tagsSet", "updationTime", "userLabelSet", "zone"]
+      },
+      "DatabaseResourceRecommendationSignalData": {
+        "message": null,
+        "unmatched": ["additionalMetadata", "lastRefreshTime", "recommendationState", "recommender", "recommenderId", "recommenderSubtype", "resourceName", "signalType"]
+      },
+      "DatabaseResourceSignalData": {
+        "message": null,
+        "unmatched": ["backupRun", "fullResourceName", "lastRefreshTime", "location", "resourceId", "signalBoolValue", "signalMetadataList", "signalState", "signalType"]
+      },
+      "Date": {
+        "message": null,
+        "unmatched": ["day", "month", "year"]
+      },
+      "DiscoveryEndpoint": {
+        "message": "google.cloud.redis.cluster.v1.DiscoveryEndpoint",
+        "members": {
+          "pscConfig": {"class": "message"},
+          "port": {"class": "scalar"},
+          "address": {"class": "scalar"}
+        }
+      },
+      "EncryptionInfo": {
+        "message": "google.cloud.redis.cluster.v1.EncryptionInfo",
+        "members": {
+          "kmsKeyPrimaryState": {"class": "enum", "zero": "KMS_KEY_STATE_UNSPECIFIED"},
+          "encryptionType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "kmsKeyVersions": {"class": "repeated"},
+          "lastUpdateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Entitlement": {
+        "message": null,
+        "unmatched": ["entitlementState", "type"]
+      },
+      "ExportBackupRequest": {
+        "message": "google.cloud.redis.cluster.v1.ExportBackupRequest",
+        "members": {
+          "gcsBucket": {"class": "oneof", "oneof": "destination"}
+        }
+      },
+      "ExportInstanceRequest": {
+        "message": "google.cloud.redis.v1.ExportInstanceRequest",
+        "members": {
+          "outputConfig": {"class": "message"}
+        }
+      },
+      "FailoverInstanceRequest": {
+        "message": "google.cloud.redis.v1.FailoverInstanceRequest",
+        "members": {
+          "dataProtectionMode": {"class": "enum", "zero": "DATA_PROTECTION_MODE_UNSPECIFIED"}
+        }
+      },
+      "FixedFrequencySchedule": {
+        "message": "google.cloud.redis.cluster.v1.AutomatedBackupConfig.FixedFrequencySchedule",
+        "members": {
+          "startTime": {"class": "optional"}
+        }
+      },
+      "GCBDRConfiguration": {
+        "message": null,
+        "unmatched": ["gcbdrManaged"]
+      },
+      "GcsBackupSource": {
+        "message": "google.cloud.redis.cluster.v1.Cluster.GcsBackupSource",
+        "members": {
+          "uris": {"class": "repeated"}
+        }
+      },
+      "GcsDestination": {
+        "message": "google.cloud.redis.v1.GcsDestination",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GcsSource": {
+        "message": "google.cloud.redis.v1.GcsSource",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRedisV1LocationMetadata": {
+        "message": "google.cloud.redis.v1.LocationMetadata",
+        "members": {
+          "availableZones": {"class": "map"}
+        }
+      },
+      "GoogleCloudRedisV1OperationMetadata": {
+        "message": "google.cloud.redis.v1.OperationMetadata",
+        "members": {
+          "verb": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "cancelRequested": {"class": "scalar"},
+          "statusDetail": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"}
+        }
+      },
+      "ImportInstanceRequest": {
+        "message": "google.cloud.redis.v1.ImportInstanceRequest",
+        "members": {
+          "inputConfig": {"class": "message"}
+        }
+      },
+      "InputConfig": {
+        "message": "google.cloud.redis.v1.InputConfig",
+        "members": {
+          "gcsSource": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "Instance": {
+        "message": "google.cloud.redis.v1.Instance",
+        "members": {
+          "persistenceIamIdentity": {"class": "scalar"},
+          "secondaryIpRange": {"class": "scalar"},
+          "connectMode": {"class": "enum", "zero": "CONNECT_MODE_UNSPECIFIED"},
+          "customerManagedKey": {"class": "scalar"},
+          "alternativeLocationId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "redisVersion": {"class": "scalar"},
+          "readReplicasMode": {"class": "enum", "zero": "READ_REPLICAS_MODE_UNSPECIFIED"},
+          "tier": {"class": "enum", "zero": "TIER_UNSPECIFIED"},
+          "displayName": {"class": "scalar"},
+          "serverCaCerts": {"class": "repeated"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "maintenanceSchedule": {"class": "message"},
+          "currentLocationId": {"class": "scalar"},
+          "replicaCount": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "host": {"class": "scalar"},
+          "redisConfigs": {"class": "map"},
+          "transitEncryptionMode": {"class": "enum", "zero": "TRANSIT_ENCRYPTION_MODE_UNSPECIFIED"},
+          "locationId": {"class": "scalar"},
+          "authorizedNetwork": {"class": "scalar"},
+          "availableMaintenanceVersions": {"class": "repeated"},
+          "readEndpoint": {"class": "scalar"},
+          "authEnabled": {"class": "scalar"},
+          "maintenanceVersion": {"class": "scalar"},
+          "readEndpointPort": {"class": "scalar"},
+          "reservedIpRange": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "suspensionReasons": {"class": "repeated"},
+          "persistenceConfig": {"class": "message"},
+          "port": {"class": "scalar"},
+          "nodes": {"class": "repeated"},
+          "maintenancePolicy": {"class": "message"},
+          "memorySizeGb": {"class": "scalar"}
+        },
+        "unmatched": ["satisfiesPzi", "satisfiesPzs", "tags"]
+      },
+      "InstanceAuthString": {
+        "message": "google.cloud.redis.v1.InstanceAuthString",
+        "members": {
+          "authString": {"class": "scalar"}
+        }
+      },
+      "InternalResourceMetadata": {
+        "message": null,
+        "unmatched": ["backupConfiguration", "backupRun", "isDeletionProtectionEnabled", "product", "resourceId", "resourceName"]
+      },
+      "IpAddress": {
+        "message": null,
+        "unmatched": ["privateIp", "publicIp"]
+      },
+      "ListAclPoliciesResponse": {
+        "message": "google.cloud.redis.cluster.v1.ListAclPoliciesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "aclPolicies": {"class": "repeated"}
+        }
+      },
+      "ListAclPolicyRevisionsResponse": {
+        "message": "google.cloud.redis.cluster.v1.ListAclPolicyRevisionsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "aclPolicyRevisions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListAuthTokensResponse": {
+        "message": "google.cloud.redis.cluster.v1.ListAuthTokensResponse",
+        "members": {
+          "authTokens": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListBackupCollectionsResponse": {
+        "message": "google.cloud.redis.cluster.v1.ListBackupCollectionsResponse",
+        "members": {
+          "backupCollections": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListBackupsResponse": {
+        "message": "google.cloud.redis.cluster.v1.ListBackupsResponse",
+        "members": {
+          "backups": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListClustersResponse": {
+        "message": "google.cloud.redis.cluster.v1.ListClustersResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "clusters": {"class": "repeated"}
+        }
+      },
+      "ListInstancesResponse": {
+        "message": "google.cloud.redis.v1.ListInstancesResponse",
+        "members": {
+          "instances": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListTokenAuthUsersResponse": {
+        "message": "google.cloud.redis.cluster.v1.ListTokenAuthUsersResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "tokenAuthUsers": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"}
+        }
+      },
+      "MachineConfiguration": {
+        "message": null,
+        "unmatched": ["baselineSlots", "cpuCount", "maxReservationSlots", "memorySizeInBytes", "shardCount", "vcpuCount"]
+      },
+      "MaintenancePolicy": {
+        "message": "google.cloud.redis.v1.MaintenancePolicy",
+        "members": {
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "weeklyMaintenanceWindow": {"class": "repeated"}
+        }
+      },
+      "MaintenanceSchedule": {
+        "message": "google.cloud.redis.v1.MaintenanceSchedule",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "canReschedule": {"class": "scalar"},
+          "scheduleDeadlineTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ManagedBackupSource": {
+        "message": "google.cloud.redis.cluster.v1.Cluster.ManagedBackupSource",
+        "members": {
+          "backup": {"class": "scalar"}
+        }
+      },
+      "ManagedCertificateAuthority": {
+        "message": "google.cloud.redis.cluster.v1.CertificateAuthority.ManagedCertificateAuthority",
+        "members": {
+          "caCerts": {"class": "repeated"}
+        }
+      },
+      "Membership": {
+        "message": "google.cloud.redis.cluster.v1.CrossClusterReplicationConfig.Membership",
+        "members": {
+          "primaryCluster": {"class": "message"},
+          "secondaryClusters": {"class": "repeated"}
+        }
+      },
+      "NodeInfo": {
+        "message": "google.cloud.redis.v1.NodeInfo",
+        "members": {
+          "id": {"class": "scalar"},
+          "zone": {"class": "scalar"}
+        }
+      },
+      "ObservabilityMetricData": {
+        "message": null,
+        "unmatched": ["aggregationType", "metricType", "observationTime", "resourceName", "value"]
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OperationError": {
+        "message": null,
+        "unmatched": ["code", "errorType", "message"]
+      },
+      "OperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "createTime", "endTime", "requestedCancellation", "statusMessage", "target", "verb"]
+      },
+      "OutputConfig": {
+        "message": "google.cloud.redis.v1.OutputConfig",
+        "members": {
+          "gcsDestination": {"class": "oneof", "oneof": "destination"}
+        }
+      },
+      "PersistenceConfig": {
+        "message": "google.cloud.redis.v1.PersistenceConfig",
+        "members": {
+          "persistenceMode": {"class": "enum", "zero": "PERSISTENCE_MODE_UNSPECIFIED"},
+          "rdbSnapshotStartTime": {"class": "message", "wkt": "Timestamp"},
+          "rdbNextSnapshotTime": {"class": "message", "wkt": "Timestamp"},
+          "rdbSnapshotPeriod": {"class": "enum", "zero": "SNAPSHOT_PERIOD_UNSPECIFIED"}
+        }
+      },
+      "Product": {
+        "message": null,
+        "unmatched": ["engine", "minorVersion", "type", "version"]
+      },
+      "PscAutoConnection": {
+        "message": "google.cloud.redis.cluster.v1.PscAutoConnection",
+        "members": {
+          "forwardingRule": {"class": "scalar"},
+          "connectionType": {"class": "enum", "zero": "CONNECTION_TYPE_UNSPECIFIED"},
+          "address": {"class": "scalar"},
+          "projectId": {"class": "scalar"},
+          "pscConnectionId": {"class": "scalar"},
+          "network": {"class": "scalar"},
+          "pscConnectionStatus": {"class": "enum", "zero": "PSC_CONNECTION_STATUS_UNSPECIFIED"},
+          "serviceAttachment": {"class": "scalar"}
+        }
+      },
+      "PscConfig": {
+        "message": "google.cloud.redis.cluster.v1.PscConfig",
+        "members": {
+          "network": {"class": "scalar"}
+        }
+      },
+      "PscConnection": {
+        "message": "google.cloud.redis.cluster.v1.PscConnection",
+        "members": {
+          "address": {"class": "scalar"},
+          "network": {"class": "scalar"},
+          "serviceAttachment": {"class": "scalar"},
+          "pscConnectionStatus": {"class": "enum", "zero": "PSC_CONNECTION_STATUS_UNSPECIFIED"},
+          "projectId": {"class": "scalar"},
+          "forwardingRule": {"class": "scalar"},
+          "connectionType": {"class": "enum", "zero": "CONNECTION_TYPE_UNSPECIFIED"},
+          "pscConnectionId": {"class": "scalar"}
+        },
+        "unmatched": ["port"]
+      },
+      "PscServiceAttachment": {
+        "message": "google.cloud.redis.cluster.v1.PscServiceAttachment",
+        "members": {
+          "serviceAttachment": {"class": "scalar"},
+          "connectionType": {"class": "enum", "zero": "CONNECTION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "RDBConfig": {
+        "message": "google.cloud.redis.cluster.v1.ClusterPersistenceConfig.RDBConfig",
+        "members": {
+          "rdbSnapshotStartTime": {"class": "message", "wkt": "Timestamp"},
+          "rdbSnapshotPeriod": {"class": "enum", "zero": "SNAPSHOT_PERIOD_UNSPECIFIED"}
+        }
+      },
+      "ReconciliationOperationMetadata": {
+        "message": null,
+        "unmatched": ["deleteResource", "exclusiveAction"]
+      },
+      "RegionalCertChain": {
+        "message": "google.cloud.redis.cluster.v1.SharedRegionalCertificateAuthority.RegionalManagedCertificateAuthority.RegionalCertChain",
+        "members": {
+          "certificates": {"class": "repeated"}
+        }
+      },
+      "RegionalManagedCertificateAuthority": {
+        "message": "google.cloud.redis.cluster.v1.SharedRegionalCertificateAuthority.RegionalManagedCertificateAuthority",
+        "members": {
+          "caCerts": {"class": "repeated"}
+        }
+      },
+      "RemoteCluster": {
+        "message": "google.cloud.redis.cluster.v1.CrossClusterReplicationConfig.RemoteCluster",
+        "members": {
+          "cluster": {"class": "scalar"},
+          "uid": {"class": "scalar"}
+        }
+      },
+      "RescheduleClusterMaintenanceRequest": {
+        "message": "google.cloud.redis.cluster.v1.RescheduleClusterMaintenanceRequest",
+        "members": {
+          "rescheduleType": {"class": "enum", "zero": "RESCHEDULE_TYPE_UNSPECIFIED"},
+          "scheduleTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "RescheduleMaintenanceRequest": {
+        "message": "google.cloud.redis.v1.RescheduleMaintenanceRequest",
+        "members": {
+          "scheduleTime": {"class": "message", "wkt": "Timestamp"},
+          "rescheduleType": {"class": "enum", "zero": "RESCHEDULE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "ResourceFlags": {
+        "message": null,
+        "unmatched": ["key", "value"]
+      },
+      "ResourceMaintenanceDenySchedule": {
+        "message": null,
+        "unmatched": ["endDate", "startDate", "time"]
+      },
+      "ResourceMaintenanceInfo": {
+        "message": null,
+        "unmatched": ["currentVersionReleaseDate", "denyMaintenanceSchedules", "isInstanceStopped", "maintenanceSchedule", "maintenanceState", "maintenanceVersion", "nextAvailableMaintenanceVersions", "upcomingMaintenance"]
+      },
+      "ResourceMaintenanceSchedule": {
+        "message": null,
+        "unmatched": ["day", "phase", "time"]
+      },
+      "RetentionSettings": {
+        "message": null,
+        "unmatched": ["durationBasedRetention", "quantityBasedRetention", "retentionUnit", "timeBasedRetention", "timestampBasedRetentionTime"]
+      },
+      "SharedRegionalCertificateAuthority": {
+        "message": "google.cloud.redis.cluster.v1.SharedRegionalCertificateAuthority",
+        "members": {
+          "managedServerCa": {"class": "oneof", "oneof": "server_ca"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "SignalMetadata": {
+        "message": null,
+        "unmatched": ["backupRun", "signalBoolValue"]
+      },
+      "StateInfo": {
+        "message": "google.cloud.redis.cluster.v1.Cluster.StateInfo",
+        "members": {
+          "updateInfo": {"class": "oneof", "oneof": "info"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "Tags": {
+        "message": null,
+        "unmatched": ["tags"]
+      },
+      "TimeOfDay": {
+        "message": "google.type.TimeOfDay",
+        "members": {
+          "minutes": {"class": "scalar"},
+          "seconds": {"class": "scalar"},
+          "hours": {"class": "scalar"},
+          "nanos": {"class": "scalar"}
+        }
+      },
+      "TlsCertificate": {
+        "message": "google.cloud.redis.v1.TlsCertificate",
+        "members": {
+          "cert": {"class": "scalar"},
+          "sha1Fingerprint": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "serialNumber": {"class": "scalar"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "TokenAuthUser": {
+        "message": "google.cloud.redis.cluster.v1.TokenAuthUser",
+        "members": {
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "TypedValue": {
+        "message": null,
+        "unmatched": ["boolValue", "doubleValue", "int64Value", "stringValue"]
+      },
+      "UpcomingMaintenance": {
+        "message": null,
+        "unmatched": ["endTime", "startTime"]
+      },
+      "UpdateInfo": {
+        "message": "google.cloud.redis.cluster.v1.Cluster.StateInfo.UpdateInfo",
+        "members": {
+          "targetShardCount": {"class": "optional"},
+          "targetReplicaCount": {"class": "optional"}
+        },
+        "unmatched": ["targetNodeType"]
+      },
+      "UpgradeInstanceRequest": {
+        "message": "google.cloud.redis.v1.UpgradeInstanceRequest",
+        "members": {
+          "redisVersion": {"class": "scalar"}
+        }
+      },
+      "UserLabels": {
+        "message": null,
+        "unmatched": ["labels"]
+      },
+      "WeeklyMaintenanceWindow": {
+        "message": "google.cloud.redis.v1.WeeklyMaintenanceWindow",
+        "members": {
+          "duration": {"class": "message", "wkt": "Duration"},
+          "startTime": {"class": "message"},
+          "day": {"class": "enum", "zero": "DAY_OF_WEEK_UNSPECIFIED"}
+        }
+      },
+      "ZoneDistributionConfig": {
+        "message": "google.cloud.redis.cluster.v1.ZoneDistributionConfig",
+        "members": {
+          "mode": {"class": "enum", "zero": "ZONE_DISTRIBUTION_MODE_UNSPECIFIED"},
+          "activeZones": {"class": "repeated"},
+          "zones": {"class": "repeated"},
+          "zone": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of redis:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "redis.projects.locations.aclPolicies.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.redis.cluster.v1.CloudRedisCluster/DeleteAclPolicy",
+      "match": "path"
+    },
+    "redis.projects.locations.aclPolicies.patch": {
+      "response": "AclPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.redis.cluster.v1.CloudRedisCluster/UpdateAclPolicy",
+      "match": "path"
+    },
+    "redis.projects.locations.backupCollections.backups.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.redis.cluster.v1.CloudRedisCluster/DeleteBackup",
+      "match": "path"
+    },
+    "redis.projects.locations.backupCollections.backups.export": {
+      "response": "Backup",
+      "metadata": null,
+      "rpc": "google.cloud.redis.cluster.v1.CloudRedisCluster/ExportBackup",
+      "match": "path"
+    },
+    "redis.projects.locations.clusters.addTokenAuthUser": {
+      "response": "Cluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.redis.cluster.v1.CloudRedisCluster/AddTokenAuthUser",
+      "match": "path"
+    },
+    "redis.projects.locations.clusters.backup": {
+      "response": "Cluster",
+      "metadata": null,
+      "rpc": "google.cloud.redis.cluster.v1.CloudRedisCluster/BackupCluster",
+      "match": "path"
+    },
+    "redis.projects.locations.clusters.create": {
+      "response": "Cluster",
+      "metadata": null,
+      "rpc": "google.cloud.redis.cluster.v1.CloudRedisCluster/CreateCluster",
+      "match": "path"
+    },
+    "redis.projects.locations.clusters.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.redis.cluster.v1.CloudRedisCluster/DeleteCluster",
+      "match": "path"
+    },
+    "redis.projects.locations.clusters.patch": {
+      "response": "Cluster",
+      "metadata": null,
+      "rpc": "google.cloud.redis.cluster.v1.CloudRedisCluster/UpdateCluster",
+      "match": "path"
+    },
+    "redis.projects.locations.clusters.rescheduleClusterMaintenance": {
+      "response": "Cluster",
+      "metadata": null,
+      "rpc": "google.cloud.redis.cluster.v1.CloudRedisCluster/RescheduleClusterMaintenance",
+      "match": "path"
+    },
+    "redis.projects.locations.clusters.tokenAuthUsers.addAuthToken": {
+      "response": "TokenAuthUser",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.redis.cluster.v1.CloudRedisCluster/AddAuthToken",
+      "match": "path"
+    },
+    "redis.projects.locations.clusters.tokenAuthUsers.authTokens.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.redis.cluster.v1.CloudRedisCluster/DeleteAuthToken",
+      "match": "path"
+    },
+    "redis.projects.locations.clusters.tokenAuthUsers.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.redis.cluster.v1.CloudRedisCluster/DeleteTokenAuthUser",
+      "match": "path"
+    },
+    "redis.projects.locations.instances.create": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.redis.v1.CloudRedis/CreateInstance",
+      "match": "path"
+    },
+    "redis.projects.locations.instances.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.redis.v1.CloudRedis/DeleteInstance",
+      "match": "path"
+    },
+    "redis.projects.locations.instances.export": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.redis.v1.CloudRedis/ExportInstance",
+      "match": "path"
+    },
+    "redis.projects.locations.instances.failover": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.redis.v1.CloudRedis/FailoverInstance",
+      "match": "path"
+    },
+    "redis.projects.locations.instances.import": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.redis.v1.CloudRedis/ImportInstance",
+      "match": "path"
+    },
+    "redis.projects.locations.instances.patch": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.redis.v1.CloudRedis/UpdateInstance",
+      "match": "path"
+    },
+    "redis.projects.locations.instances.rescheduleMaintenance": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.redis.v1.CloudRedis/RescheduleMaintenance",
+      "match": "path"
+    },
+    "redis.projects.locations.instances.upgrade": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.redis.v1.CloudRedis/UpgradeInstance",
+      "match": "path"
+    }
+  }
+}

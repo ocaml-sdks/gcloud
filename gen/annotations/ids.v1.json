@@ -1,0 +1,110 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of ids:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.ids.v1"
+    ],
+    "schemas": {
+      "Endpoint": {
+        "message": "google.cloud.ids.v1.Endpoint",
+        "members": {
+          "name": {"class": "scalar"},
+          "network": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "endpointIp": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "trafficLogs": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "endpointForwardingRule": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"}
+        },
+        "unmatched": ["satisfiesPzi", "satisfiesPzs", "threatExceptions"]
+      },
+      "ListEndpointsResponse": {
+        "message": "google.cloud.ids.v1.ListEndpointsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "endpoints": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "locationId": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.ids.v1.OperationMetadata",
+        "members": {
+          "target": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of ids:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "ids.projects.locations.endpoints.create": {
+      "response": "Endpoint",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ids.v1.IDS/CreateEndpoint",
+      "match": "path"
+    },
+    "ids.projects.locations.endpoints.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ids.v1.IDS/DeleteEndpoint",
+      "match": "path"
+    },
+    "ids.projects.locations.endpoints.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

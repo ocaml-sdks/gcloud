@@ -1,0 +1,186 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of iam:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.iam.v2"
+    ],
+    "schemas": {
+      "CloudControl2SharedOperationsReconciliationOperationMetadata": {
+        "message": null,
+        "unmatched": ["deleteResource", "exclusiveAction"]
+      },
+      "GoogleCloudCommonOperationMetadata": {
+        "message": "google.cloud.common.OperationMetadata",
+        "members": {
+          "target": {"class": "scalar"},
+          "statusDetail": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "cancelRequested": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleIamAdminV1AuditData": {
+        "message": "google.iam.admin.v1.AuditData",
+        "members": {
+          "permissionDelta": {"class": "message"}
+        }
+      },
+      "GoogleIamAdminV1AuditDataPermissionDelta": {
+        "message": "google.iam.admin.v1.AuditData.PermissionDelta",
+        "members": {
+          "removedPermissions": {"class": "repeated"},
+          "addedPermissions": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1BindingDelta": {
+        "message": "google.iam.v1.BindingDelta",
+        "members": {
+          "member": {"class": "scalar"},
+          "action": {"class": "enum", "zero": "ACTION_UNSPECIFIED"},
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1LoggingAuditData": {
+        "message": "google.iam.v1.logging.AuditData",
+        "members": {
+          "policyDelta": {"class": "message"}
+        }
+      },
+      "GoogleIamV1PolicyDelta": {
+        "message": "google.iam.v1.PolicyDelta",
+        "members": {
+          "bindingDeltas": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV2DenyRule": {
+        "message": "google.iam.v2.DenyRule",
+        "members": {
+          "deniedPermissions": {"class": "repeated"},
+          "deniedPrincipals": {"class": "repeated"},
+          "denialCondition": {"class": "message"},
+          "exceptionPrincipals": {"class": "repeated"},
+          "exceptionPermissions": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV2ListPoliciesResponse": {
+        "message": "google.iam.v2.ListPoliciesResponse",
+        "members": {
+          "policies": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV2Policy": {
+        "message": "google.iam.v2.Policy",
+        "members": {
+          "rules": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "kind": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV2PolicyOperationMetadata": {
+        "message": "google.iam.v2.PolicyOperationMetadata",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleIamV2PolicyRule": {
+        "message": "google.iam.v2.PolicyRule",
+        "members": {
+          "description": {"class": "scalar"},
+          "denyRule": {"class": "oneof", "oneof": "kind"}
+        }
+      },
+      "GoogleIamV3OperationMetadata": {
+        "message": "google.iam.v3.OperationMetadata",
+        "members": {
+          "apiVersion": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleIamV3alphaOperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "createTime", "endTime", "requestedCancellation", "statusMessage", "target", "verb"]
+      },
+      "GoogleIamV3betaOperationMetadata": {
+        "message": "google.iam.v3beta.OperationMetadata",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "statusMessage": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV3mainOperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "createTime", "endTime", "requestedCancellation", "statusMessage", "target", "verb"]
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeExpr": {
+        "message": "google.type.Expr",
+        "members": {
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of iam:v2, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "iam.policies.createPolicy": {
+      "response": "GoogleIamV2Policy",
+      "metadata": "GoogleIamV2PolicyOperationMetadata",
+      "rpc": "google.iam.v2.Policies/CreatePolicy",
+      "match": "path"
+    },
+    "iam.policies.delete": {
+      "response": "GoogleIamV2Policy",
+      "metadata": "GoogleIamV2PolicyOperationMetadata",
+      "rpc": "google.iam.v2.Policies/DeletePolicy",
+      "match": "path"
+    },
+    "iam.policies.update": {
+      "response": "GoogleIamV2Policy",
+      "metadata": "GoogleIamV2PolicyOperationMetadata",
+      "rpc": "google.iam.v2.Policies/UpdatePolicy",
+      "match": "path"
+    }
+  }
+}

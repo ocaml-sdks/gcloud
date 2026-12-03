@@ -1,0 +1,1803 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of backupdr:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.backupdr.v1"
+    ],
+    "schemas": {
+      "AbandonBackupRequest": {
+        "message": null,
+        "unmatched": ["requestId"]
+      },
+      "AcceleratorConfig": {
+        "message": "google.cloud.backupdr.v1.AcceleratorConfig",
+        "members": {
+          "acceleratorType": {"class": "optional"},
+          "acceleratorCount": {"class": "optional"}
+        }
+      },
+      "AccessConfig": {
+        "message": "google.cloud.backupdr.v1.AccessConfig",
+        "members": {
+          "publicPtrDomainName": {"class": "optional"},
+          "networkTier": {"class": "optional", "zero": "NETWORK_TIER_UNSPECIFIED"},
+          "externalIpv6": {"class": "optional"},
+          "type": {"class": "optional", "zero": "ACCESS_TYPE_UNSPECIFIED"},
+          "externalIpv6PrefixLength": {"class": "optional"},
+          "name": {"class": "optional"},
+          "setPublicPtr": {"class": "optional"},
+          "natIP": {"class": "optional"}
+        }
+      },
+      "AdvancedMachineFeatures": {
+        "message": "google.cloud.backupdr.v1.AdvancedMachineFeatures",
+        "members": {
+          "enableUefiNetworking": {"class": "optional"},
+          "threadsPerCore": {"class": "optional"},
+          "enableNestedVirtualization": {"class": "optional"},
+          "visibleCoreCount": {"class": "optional"}
+        }
+      },
+      "AliasIpRange": {
+        "message": "google.cloud.backupdr.v1.AliasIpRange",
+        "members": {
+          "ipCidrRange": {"class": "optional"},
+          "subnetworkRangeName": {"class": "optional"}
+        }
+      },
+      "AllocationAffinity": {
+        "message": "google.cloud.backupdr.v1.AllocationAffinity",
+        "members": {
+          "values": {"class": "repeated"},
+          "key": {"class": "optional"},
+          "consumeReservationType": {"class": "optional", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "AlloyDBClusterBackupPlanAssociationProperties": {
+        "message": "google.cloud.backupdr.v1.AlloyDBClusterBackupPlanAssociationProperties",
+        "members": {
+          "clusterUid": {"class": "scalar"}
+        }
+      },
+      "AlloyDBClusterDataSourceProperties": {
+        "message": "google.cloud.backupdr.v1.AlloyDBClusterDataSourceProperties",
+        "members": {
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["clusterUid", "pitrWindows"]
+      },
+      "AlloyDBClusterDataSourceReferenceProperties": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "AlloyDbClusterBackupProperties": {
+        "message": "google.cloud.backupdr.v1.AlloyDbClusterBackupProperties",
+        "members": {
+          "chainId": {"class": "scalar"},
+          "description": {"class": "optional"},
+          "databaseVersion": {"class": "scalar"},
+          "storedBytes": {"class": "scalar"}
+        }
+      },
+      "AlloyDbPitrWindow": {
+        "message": null,
+        "unmatched": ["endTime", "logRetentionDays", "startTime"]
+      },
+      "AppliedAutoProtectionPolicy": {
+        "message": "google.cloud.backupdr.v1.AppliedAutoProtectionPolicy",
+        "members": {
+          "sourceBinding": {"class": "scalar"},
+          "backupPlanDetails": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "criteria": {"class": "message"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "bindingEvaluationSummary": {"class": "message"},
+          "status": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "AttachedDisk": {
+        "message": "google.cloud.backupdr.v1.AttachedDisk",
+        "members": {
+          "license": {"class": "repeated"},
+          "initializeParams": {"class": "optional"},
+          "type": {"class": "optional", "zero": "DISK_TYPE_UNSPECIFIED"},
+          "savedState": {"class": "optional", "zero": "DISK_SAVED_STATE_UNSPECIFIED"},
+          "diskSizeGb": {"class": "optional"},
+          "autoDelete": {"class": "optional"},
+          "diskTypeDeprecated": {"class": "optional", "zero": "DISK_TYPE_UNSPECIFIED"},
+          "source": {"class": "optional"},
+          "kind": {"class": "optional"},
+          "guestOsFeature": {"class": "repeated"},
+          "mode": {"class": "optional", "zero": "DISK_MODE_UNSPECIFIED"},
+          "diskEncryptionKey": {"class": "optional"},
+          "diskType": {"class": "optional"},
+          "deviceName": {"class": "optional"},
+          "boot": {"class": "optional"},
+          "diskInterface": {"class": "optional", "zero": "DISK_INTERFACE_UNSPECIFIED"},
+          "index": {"class": "optional"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "AutoProtectionDetails": {
+        "message": "google.cloud.backupdr.v1.AutoProtectionDetails",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "error": {"class": "message"},
+          "backupPlanAssociation": {"class": "scalar"},
+          "dataSource": {"class": "scalar"}
+        }
+      },
+      "AutoProtectionPolicy": {
+        "message": "google.cloud.backupdr.v1.AutoProtectionPolicy",
+        "members": {
+          "criteria": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "backupPlanDetails": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "bindingSummary": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "policyEvaluationSummary": {"class": "message"}
+        }
+      },
+      "AutoProtectionPolicyBinding": {
+        "message": "google.cloud.backupdr.v1.AutoProtectionPolicyBinding",
+        "members": {
+          "name": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "bindingEvaluationSummary": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "scope": {"class": "scalar"}
+        }
+      },
+      "Backup": {
+        "message": "google.cloud.backupdr.v1.Backup",
+        "members": {
+          "satisfiesPzs": {"class": "optional"},
+          "computeInstanceBackupProperties": {"class": "oneof", "oneof": "backup_properties"},
+          "resourceSizeBytes": {"class": "scalar"},
+          "description": {"class": "optional"},
+          "gcpBackupPlanInfo": {"class": "oneof", "oneof": "plan_info"},
+          "backupApplianceBackupProperties": {"class": "oneof", "oneof": "backup_properties"},
+          "gcpResource": {"class": "oneof", "oneof": "source_resource"},
+          "kmsKeyVersions": {"class": "repeated"},
+          "satisfiesPzi": {"class": "optional"},
+          "labels": {"class": "map"},
+          "etag": {"class": "optional"},
+          "cloudSqlInstanceBackupProperties": {"class": "oneof", "oneof": "backup_properties"},
+          "serviceLocks": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "optional", "wkt": "Timestamp"},
+          "backupType": {"class": "enum", "zero": "BACKUP_TYPE_UNSPECIFIED"},
+          "enforcedRetentionEndTime": {"class": "optional", "wkt": "Timestamp"},
+          "backupApplianceLocks": {"class": "repeated"},
+          "consistencyTime": {"class": "optional", "wkt": "Timestamp"},
+          "createTime": {"class": "optional", "wkt": "Timestamp"},
+          "expireTime": {"class": "optional", "wkt": "Timestamp"},
+          "backupRetentionInheritance": {"class": "optional", "zero": "BACKUP_RETENTION_INHERITANCE_UNSPECIFIED"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "verificationSummary": {"class": "message"},
+          "diskBackupProperties": {"class": "oneof", "oneof": "backup_properties"},
+          "alloyDbBackupProperties": {"class": "oneof", "oneof": "backup_properties"}
+        },
+        "unmatched": ["filestoreInstanceBackupProperties", "netappVolumeBackupProperties"]
+      },
+      "BackupApplianceBackupConfig": {
+        "message": "google.cloud.backupdr.v1.BackupApplianceBackupConfig",
+        "members": {
+          "hostName": {"class": "scalar"},
+          "backupApplianceId": {"class": "scalar"},
+          "slaId": {"class": "scalar"},
+          "slpName": {"class": "scalar"},
+          "backupApplianceName": {"class": "scalar"},
+          "applicationName": {"class": "scalar"},
+          "sltName": {"class": "scalar"}
+        }
+      },
+      "BackupApplianceBackupProperties": {
+        "message": "google.cloud.backupdr.v1.BackupApplianceBackupProperties",
+        "members": {
+          "generationId": {"class": "optional"},
+          "recoveryRangeEndTime": {"class": "optional", "wkt": "Timestamp"},
+          "recoveryRangeStartTime": {"class": "optional", "wkt": "Timestamp"},
+          "finalizeTime": {"class": "optional", "wkt": "Timestamp"}
+        }
+      },
+      "BackupApplianceLockInfo": {
+        "message": "google.cloud.backupdr.v1.BackupApplianceLockInfo",
+        "members": {
+          "jobName": {"class": "oneof", "oneof": "lock_source"},
+          "backupApplianceName": {"class": "scalar"},
+          "slaId": {"class": "oneof", "oneof": "lock_source"},
+          "backupImage": {"class": "oneof", "oneof": "lock_source"},
+          "backupApplianceId": {"class": "scalar"},
+          "lockReason": {"class": "scalar"}
+        }
+      },
+      "BackupConfigDetails": {
+        "message": "google.cloud.backupdr.v1.BackupConfigDetails",
+        "members": {
+          "backupDrTemplateConfig": {"class": "oneof", "oneof": "plan_specific_config"},
+          "backupConfigSourceDisplayName": {"class": "scalar"},
+          "backupVault": {"class": "scalar"},
+          "pitrSettings": {"class": "message"},
+          "backupLocations": {"class": "repeated"},
+          "backupConfigSource": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "applicableResource": {"class": "scalar"},
+          "latestSuccessfulBackupTime": {"class": "message", "wkt": "Timestamp"},
+          "backupDrPlanConfig": {"class": "oneof", "oneof": "plan_specific_config"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "BackupConfigInfo": {
+        "message": "google.cloud.backupdr.v1.BackupConfigInfo",
+        "members": {
+          "lastBackupState": {"class": "enum", "zero": "LAST_BACKUP_STATE_UNSPECIFIED"},
+          "lastSuccessfulBackupConsistencyTime": {"class": "message", "wkt": "Timestamp"},
+          "lastBackupError": {"class": "message"},
+          "gcpBackupConfig": {"class": "oneof", "oneof": "backup_config"},
+          "backupApplianceBackupConfig": {"class": "oneof", "oneof": "backup_config"}
+        }
+      },
+      "BackupDrPlanConfig": {
+        "message": "google.cloud.backupdr.v1.BackupDrPlanConfig",
+        "members": {
+          "backupDrPlanRules": {"class": "repeated"}
+        }
+      },
+      "BackupDrPlanRule": {
+        "message": "google.cloud.backupdr.v1.BackupDrPlanRule",
+        "members": {
+          "ruleId": {"class": "scalar"},
+          "lastSuccessfulBackupTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "BackupDrTemplateConfig": {
+        "message": "google.cloud.backupdr.v1.BackupDrTemplateConfig",
+        "members": {
+          "firstPartyManagementUri": {"class": "scalar"},
+          "thirdPartyManagementUri": {"class": "scalar"}
+        }
+      },
+      "BackupGcpResource": {
+        "message": "google.cloud.backupdr.v1.BackupGcpResource",
+        "members": {
+          "gcpResourcename": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "BackupLocation": {
+        "message": "google.cloud.backupdr.v1.BackupLocation",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "BackupLock": {
+        "message": "google.cloud.backupdr.v1.BackupLock",
+        "members": {
+          "lockUntilTime": {"class": "message", "wkt": "Timestamp"},
+          "serviceLockInfo": {"class": "oneof", "oneof": "ClientLockInfo"},
+          "backupApplianceLockInfo": {"class": "oneof", "oneof": "ClientLockInfo"}
+        }
+      },
+      "BackupPlan": {
+        "message": "google.cloud.backupdr.v1.BackupPlan",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "revisionId": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "backupVault": {"class": "scalar"},
+          "supportedResourceTypes": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "backupRules": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "backupVaultServiceAccount": {"class": "scalar"},
+          "revisionName": {"class": "scalar"},
+          "logRetentionDays": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "resourceType": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["computeInstanceBackupPlanProperties", "diskBackupPlanProperties", "maxCustomOnDemandRetentionDays"]
+      },
+      "BackupPlanAssociation": {
+        "message": "google.cloud.backupdr.v1.BackupPlanAssociation",
+        "members": {
+          "resourceType": {"class": "scalar"},
+          "resource": {"class": "scalar"},
+          "cloudSqlInstanceBackupPlanAssociationProperties": {"class": "oneof", "oneof": "resource_properties"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "backupPlanRevisionId": {"class": "scalar"},
+          "autoProtectionPolicyBinding": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "dataSource": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "alloydbClusterBackupPlanAssociationProperties": {"class": "oneof", "oneof": "resource_properties"},
+          "rulesConfigInfo": {"class": "repeated"},
+          "backupPlan": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "backupPlanRevisionName": {"class": "scalar"}
+        },
+        "unmatched": ["filestoreInstanceBackupPlanAssociationProperties", "netappVolumeBackupPlanAssociationProperties"]
+      },
+      "BackupPlanDetail": {
+        "message": "google.cloud.backupdr.v1.BackupPlanDetail",
+        "members": {
+          "backupPlan": {"class": "scalar"},
+          "resourceType": {"class": "scalar"}
+        }
+      },
+      "BackupPlanRevision": {
+        "message": "google.cloud.backupdr.v1.BackupPlanRevision",
+        "members": {
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "revisionId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "backupPlanSnapshot": {"class": "message"}
+        }
+      },
+      "BackupRule": {
+        "message": "google.cloud.backupdr.v1.BackupRule",
+        "members": {
+          "standardSchedule": {"class": "oneof", "oneof": "backup_schedule_oneof"},
+          "backupRetentionDays": {"class": "scalar"},
+          "ruleId": {"class": "scalar"}
+        }
+      },
+      "BackupSelectionConfig": {
+        "message": "google.cloud.backupdr.v1.BackupSelectionConfig",
+        "members": {
+          "dataSource": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "BackupVault": {
+        "message": "google.cloud.backupdr.v1.BackupVault",
+        "members": {
+          "annotations": {"class": "map"},
+          "createTime": {"class": "optional", "wkt": "Timestamp"},
+          "backupMinimumEnforcedRetentionDuration": {"class": "optional", "wkt": "Duration"},
+          "backupRetentionInheritance": {"class": "optional", "zero": "BACKUP_RETENTION_INHERITANCE_UNSPECIFIED"},
+          "totalStoredBytes": {"class": "scalar"},
+          "backupCount": {"class": "scalar"},
+          "etag": {"class": "optional"},
+          "updateTime": {"class": "optional", "wkt": "Timestamp"},
+          "description": {"class": "optional"},
+          "serviceAccount": {"class": "scalar"},
+          "deletable": {"class": "optional"},
+          "accessRestriction": {"class": "enum", "zero": "ACCESS_RESTRICTION_UNSPECIFIED"},
+          "effectiveTime": {"class": "optional", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "encryptionConfig": {"class": "optional"},
+          "uid": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "BackupWindow": {
+        "message": "google.cloud.backupdr.v1.BackupWindow",
+        "members": {
+          "endHourOfDay": {"class": "scalar"},
+          "startHourOfDay": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "BindingEvaluationSummary": {
+        "message": "google.cloud.backupdr.v1.BindingEvaluationSummary",
+        "members": {
+          "protectedResourceCount": {"class": "scalar"},
+          "failedResourceCount": {"class": "scalar"},
+          "matchingResourceCount": {"class": "scalar"}
+        }
+      },
+      "BindingMatchingResource": {
+        "message": "google.cloud.backupdr.v1.BindingMatchingResource",
+        "members": {
+          "lastEvaluationTime": {"class": "message", "wkt": "Timestamp"},
+          "resource": {"class": "scalar"},
+          "autoProtectionDetails": {"class": "message"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "BindingSummary": {
+        "message": "google.cloud.backupdr.v1.BindingSummary",
+        "members": {
+          "projectCount": {"class": "scalar"}
+        }
+      },
+      "CleanupPhaseInfo": {
+        "message": "google.cloud.backupdr.v1.CleanupPhaseInfo",
+        "members": {
+          "error": {"class": "message"},
+          "cleanupTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "successCleanupRule": {"class": "message"},
+          "failureCleanupRule": {"class": "message"},
+          "cleanupDuration": {"class": "message", "wkt": "Duration"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "phaseState": {"class": "enum", "zero": "PHASE_STATE_UNSPECIFIED"}
+        }
+      },
+      "CloudSqlInstanceBackupPlanAssociationProperties": {
+        "message": "google.cloud.backupdr.v1.CloudSqlInstanceBackupPlanAssociationProperties",
+        "members": {
+          "instanceCreateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CloudSqlInstanceBackupProperties": {
+        "message": "google.cloud.backupdr.v1.CloudSqlInstanceBackupProperties",
+        "members": {
+          "sourceInstance": {"class": "scalar"},
+          "instanceTier": {"class": "scalar"},
+          "instanceCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "databaseInstalledVersion": {"class": "scalar"},
+          "instanceDeleteTime": {"class": "message", "wkt": "Timestamp"},
+          "finalBackup": {"class": "scalar"}
+        }
+      },
+      "CloudSqlInstanceDataSourceProperties": {
+        "message": "google.cloud.backupdr.v1.CloudSqlInstanceDataSourceProperties",
+        "members": {
+          "instanceTier": {"class": "scalar"},
+          "databaseInstalledVersion": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "instanceCreateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CloudSqlInstanceDataSourceReferenceProperties": {
+        "message": "google.cloud.backupdr.v1.CloudSqlInstanceDataSourceReferenceProperties",
+        "members": {
+          "databaseInstalledVersion": {"class": "scalar"},
+          "instanceCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "instanceTier": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "CloudSqlInstanceInitializationConfig": {
+        "message": "google.cloud.backupdr.v1.CloudSqlInstanceInitializationConfig",
+        "members": {
+          "edition": {"class": "enum", "zero": "EDITION_UNSPECIFIED"}
+        }
+      },
+      "ComputeInstanceBackupPlanProperties": {
+        "message": null,
+        "unmatched": ["bootDiskOnly", "diskExclusionLabels", "guestFlush"]
+      },
+      "ComputeInstanceBackupProperties": {
+        "message": "google.cloud.backupdr.v1.ComputeInstanceBackupProperties",
+        "members": {
+          "disk": {"class": "repeated"},
+          "keyRevocationActionType": {"class": "optional", "zero": "KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED"},
+          "description": {"class": "optional"},
+          "machineType": {"class": "optional"},
+          "canIpForward": {"class": "optional"},
+          "guestAccelerator": {"class": "repeated"},
+          "scheduling": {"class": "optional"},
+          "tags": {"class": "optional"},
+          "minCpuPlatform": {"class": "optional"},
+          "sourceInstance": {"class": "optional"},
+          "networkInterface": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "metadata": {"class": "optional"},
+          "serviceAccount": {"class": "repeated"}
+        },
+        "unmatched": ["excludedDisks", "guestFlush", "includedDisks"]
+      },
+      "ComputeInstanceDataSourceProperties": {
+        "message": "google.cloud.backupdr.v1.ComputeInstanceDataSourceProperties",
+        "members": {
+          "totalDiskCount": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "totalDiskSizeGb": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "machineType": {"class": "scalar"}
+        }
+      },
+      "ComputeInstanceRestoreProperties": {
+        "message": "google.cloud.backupdr.v1.ComputeInstanceRestoreProperties",
+        "members": {
+          "name": {"class": "optional"},
+          "machineType": {"class": "optional"},
+          "serviceAccounts": {"class": "repeated"},
+          "tags": {"class": "optional"},
+          "disks": {"class": "repeated"},
+          "scheduling": {"class": "optional"},
+          "keyRevocationActionType": {"class": "optional", "zero": "KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED"},
+          "networkPerformanceConfig": {"class": "optional"},
+          "canIpForward": {"class": "optional"},
+          "confidentialInstanceConfig": {"class": "optional"},
+          "description": {"class": "optional"},
+          "resourcePolicies": {"class": "repeated"},
+          "metadata": {"class": "optional"},
+          "minCpuPlatform": {"class": "optional"},
+          "hostname": {"class": "optional"},
+          "labels": {"class": "map"},
+          "advancedMachineFeatures": {"class": "optional"},
+          "networkInterfaces": {"class": "repeated"},
+          "reservationAffinity": {"class": "optional"},
+          "params": {"class": "optional"},
+          "deletionProtection": {"class": "optional"},
+          "instanceEncryptionKey": {"class": "optional"},
+          "displayDevice": {"class": "optional"},
+          "privateIpv6GoogleAccess": {"class": "optional", "zero": "INSTANCE_PRIVATE_IPV6_GOOGLE_ACCESS_UNSPECIFIED"},
+          "guestAccelerators": {"class": "repeated"}
+        }
+      },
+      "ComputeInstanceTargetEnvironment": {
+        "message": "google.cloud.backupdr.v1.ComputeInstanceTargetEnvironment",
+        "members": {
+          "project": {"class": "scalar"},
+          "zone": {"class": "scalar"}
+        },
+        "unmatched": ["useProjectServiceAccount"]
+      },
+      "ConfidentialInstanceConfig": {
+        "message": "google.cloud.backupdr.v1.ConfidentialInstanceConfig",
+        "members": {
+          "enableConfidentialCompute": {"class": "optional"}
+        }
+      },
+      "Criteria": {
+        "message": "google.cloud.backupdr.v1.Criteria",
+        "members": {
+          "matchingConditions": {"class": "repeated"}
+        }
+      },
+      "CustomerEncryptionKey": {
+        "message": "google.cloud.backupdr.v1.CustomerEncryptionKey",
+        "members": {
+          "rsaEncryptedKey": {"class": "oneof", "oneof": "key"},
+          "rawKey": {"class": "oneof", "oneof": "key"},
+          "kmsKeyServiceAccount": {"class": "optional"},
+          "kmsKeyName": {"class": "oneof", "oneof": "key"}
+        }
+      },
+      "DataSource": {
+        "message": "google.cloud.backupdr.v1.DataSource",
+        "members": {
+          "totalStoredBytes": {"class": "optional"},
+          "createTime": {"class": "optional", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "optional", "wkt": "Timestamp"},
+          "backupCount": {"class": "optional"},
+          "configState": {"class": "enum", "zero": "BACKUP_CONFIG_STATE_UNSPECIFIED"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "backupConfigInfo": {"class": "message"},
+          "backupBlockedByVaultAccessRestriction": {"class": "scalar"},
+          "dataSourceBackupApplianceApplication": {"class": "oneof", "oneof": "source_resource"},
+          "dataSourceGcpResource": {"class": "oneof", "oneof": "source_resource"},
+          "labels": {"class": "map"},
+          "etag": {"class": "optional"}
+        }
+      },
+      "DataSourceBackupApplianceApplication": {
+        "message": "google.cloud.backupdr.v1.DataSourceBackupApplianceApplication",
+        "members": {
+          "applianceId": {"class": "scalar"},
+          "applicationId": {"class": "scalar"},
+          "backupAppliance": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "hostname": {"class": "scalar"},
+          "hostId": {"class": "scalar"},
+          "applicationName": {"class": "scalar"}
+        }
+      },
+      "DataSourceBackupConfigInfo": {
+        "message": "google.cloud.backupdr.v1.DataSourceBackupConfigInfo",
+        "members": {
+          "lastBackupState": {"class": "enum", "zero": "LAST_BACKUP_STATE_UNSPECIFIED"},
+          "lastSuccessfulBackupConsistencyTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "DataSourceGcpResource": {
+        "message": "google.cloud.backupdr.v1.DataSourceGcpResource",
+        "members": {
+          "location": {"class": "scalar"},
+          "gcpResourcename": {"class": "scalar"},
+          "diskDatasourceProperties": {"class": "oneof", "oneof": "gcp_resource_properties"},
+          "computeInstanceDatasourceProperties": {"class": "oneof", "oneof": "gcp_resource_properties"},
+          "type": {"class": "scalar"},
+          "alloyDbClusterDatasourceProperties": {"class": "oneof", "oneof": "gcp_resource_properties"},
+          "cloudSqlInstanceDatasourceProperties": {"class": "oneof", "oneof": "gcp_resource_properties"}
+        },
+        "unmatched": ["filestoreInstanceDatasourceProperties", "netappVolumeDatasourceProperties"]
+      },
+      "DataSourceGcpResourceInfo": {
+        "message": "google.cloud.backupdr.v1.DataSourceGcpResourceInfo",
+        "members": {
+          "type": {"class": "scalar"},
+          "gcpResourcename": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "cloudSqlInstanceProperties": {"class": "oneof", "oneof": "resource_properties"}
+        },
+        "unmatched": ["alloyDbClusterProperties", "filestoreInstanceProperties", "netappVolumeProperties"]
+      },
+      "DataSourceReference": {
+        "message": "google.cloud.backupdr.v1.DataSourceReference",
+        "members": {
+          "dataSourceBackupConfigState": {"class": "enum", "zero": "BACKUP_CONFIG_STATE_UNSPECIFIED"},
+          "dataSource": {"class": "scalar"},
+          "dataSourceBackupCount": {"class": "scalar"},
+          "dataSourceBackupConfigInfo": {"class": "message"},
+          "dataSourceGcpResourceInfo": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "totalStoredBytes": {"class": "optional"}
+        }
+      },
+      "DiskBackupPlanProperties": {
+        "message": null,
+        "unmatched": ["guestFlush"]
+      },
+      "DiskBackupProperties": {
+        "message": "google.cloud.backupdr.v1.DiskBackupProperties",
+        "members": {
+          "guestOsFeature": {"class": "repeated"},
+          "description": {"class": "optional"},
+          "sourceDisk": {"class": "optional"},
+          "architecture": {"class": "optional", "zero": "ARCHITECTURE_UNSPECIFIED"},
+          "sizeGb": {"class": "optional"},
+          "replicaZones": {"class": "repeated"},
+          "type": {"class": "optional"},
+          "zone": {"class": "optional"},
+          "region": {"class": "optional"},
+          "licenses": {"class": "repeated"}
+        },
+        "unmatched": ["accessMode", "enableConfidentialCompute", "guestFlush", "labels", "physicalBlockSizeBytes", "provisionedIops", "provisionedThroughput", "storagePool"]
+      },
+      "DiskDataSourceProperties": {
+        "message": "google.cloud.backupdr.v1.DiskDataSourceProperties",
+        "members": {
+          "description": {"class": "scalar"},
+          "sizeGb": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "DiskExclusionLabels": {
+        "message": null,
+        "unmatched": ["labels"]
+      },
+      "DiskRestoreProperties": {
+        "message": "google.cloud.backupdr.v1.DiskRestoreProperties",
+        "members": {
+          "labels": {"class": "map"},
+          "provisionedThroughput": {"class": "optional"},
+          "resourcePolicy": {"class": "repeated"},
+          "resourceManagerTags": {"class": "map"},
+          "storagePool": {"class": "optional"},
+          "accessMode": {"class": "optional", "zero": "READ_WRITE_SINGLE"},
+          "provisionedIops": {"class": "optional"},
+          "name": {"class": "optional"},
+          "type": {"class": "optional"},
+          "physicalBlockSizeBytes": {"class": "optional"},
+          "guestOsFeature": {"class": "repeated"},
+          "diskEncryptionKey": {"class": "optional"},
+          "sizeGb": {"class": "optional"},
+          "enableConfidentialCompute": {"class": "optional"},
+          "architecture": {"class": "optional", "zero": "ARCHITECTURE_UNSPECIFIED"},
+          "licenses": {"class": "repeated"},
+          "description": {"class": "optional"}
+        },
+        "unmatched": ["instanceBackupSource"]
+      },
+      "DiskTargetEnvironment": {
+        "message": "google.cloud.backupdr.v1.DiskTargetEnvironment",
+        "members": {
+          "zone": {"class": "scalar"},
+          "project": {"class": "scalar"}
+        },
+        "unmatched": ["useProjectServiceAccount"]
+      },
+      "DisplayDevice": {
+        "message": "google.cloud.backupdr.v1.DisplayDevice",
+        "members": {
+          "enableDisplay": {"class": "optional"}
+        }
+      },
+      "EncryptionConfig": {
+        "message": "google.cloud.backupdr.v1.BackupVault.EncryptionConfig",
+        "members": {
+          "kmsKeyName": {"class": "optional"}
+        }
+      },
+      "EndTrialRequest": {
+        "message": null,
+        "unmatched": ["endReason"]
+      },
+      "Entry": {
+        "message": "google.cloud.backupdr.v1.Entry",
+        "members": {
+          "value": {"class": "optional"},
+          "key": {"class": "optional"}
+        }
+      },
+      "ExecutionSummary": {
+        "message": "google.cloud.backupdr.v1.ExecutionSummary",
+        "members": {
+          "lastExecutionState": {"class": "enum", "zero": "EXECUTION_STATE_UNSPECIFIED"},
+          "lastExecution": {"class": "scalar"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "expression": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "FetchAccessTokenRequest": {
+        "message": null,
+        "unmatched": ["generationId"]
+      },
+      "FetchAccessTokenResponse": {
+        "message": null,
+        "unmatched": ["expireTime", "readLocation", "token", "writeLocation"]
+      },
+      "FetchBackupPlanAssociationsForResourceTypeResponse": {
+        "message": "google.cloud.backupdr.v1.FetchBackupPlanAssociationsForResourceTypeResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "backupPlanAssociations": {"class": "repeated"}
+        }
+      },
+      "FetchBackupsForResourceTypeResponse": {
+        "message": "google.cloud.backupdr.v1.FetchBackupsForResourceTypeResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "backups": {"class": "repeated"}
+        }
+      },
+      "FetchDataSourceReferencesForResourceTypeResponse": {
+        "message": "google.cloud.backupdr.v1.FetchDataSourceReferencesForResourceTypeResponse",
+        "members": {
+          "dataSourceReferences": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "FetchMsComplianceMetadataRequest": {
+        "message": null,
+        "unmatched": ["projectId"]
+      },
+      "FetchMsComplianceMetadataResponse": {
+        "message": null,
+        "unmatched": ["isAssuredWorkload"]
+      },
+      "FetchResourceBackupConfigsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "resourceBackupConfigs"]
+      },
+      "FetchUsableBackupVaultsResponse": {
+        "message": "google.cloud.backupdr.v1.FetchUsableBackupVaultsResponse",
+        "members": {
+          "backupVaults": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "FilestoreInstanceBackupPlanAssociationProperties": {
+        "message": null,
+        "unmatched": ["instanceCreateTime"]
+      },
+      "FilestoreInstanceBackupProperties": {
+        "message": null,
+        "unmatched": ["sourceInstance"]
+      },
+      "FilestoreInstanceDataSourceProperties": {
+        "message": null,
+        "unmatched": ["instanceCreateTime", "name"]
+      },
+      "FilestoreInstanceDataSourceReferenceProperties": {
+        "message": null,
+        "unmatched": ["instanceCreateTime", "name"]
+      },
+      "FinalizeBackupRequest": {
+        "message": null,
+        "unmatched": ["backupId", "consistencyTime", "description", "recoveryRangeEndTime", "recoveryRangeStartTime", "requestId", "retentionDuration"]
+      },
+      "GCPBackupPlanInfo": {
+        "message": "google.cloud.backupdr.v1.Backup.GCPBackupPlanInfo",
+        "members": {
+          "backupPlanRuleId": {"class": "scalar"},
+          "backupPlanRevisionId": {"class": "scalar"},
+          "backupPlanRevisionName": {"class": "scalar"},
+          "backupPlan": {"class": "scalar"}
+        }
+      },
+      "GcpBackupConfig": {
+        "message": "google.cloud.backupdr.v1.GcpBackupConfig",
+        "members": {
+          "backupPlanRevisionName": {"class": "scalar"},
+          "autoProtectionPolicyBinding": {"class": "scalar"},
+          "backupPlanRevisionId": {"class": "scalar"},
+          "backupPlanAssociation": {"class": "scalar"},
+          "backupPlanDescription": {"class": "scalar"},
+          "backupPlan": {"class": "scalar"},
+          "backupPlanRules": {"class": "repeated"}
+        }
+      },
+      "GcpResource": {
+        "message": "google.cloud.backupdr.v1.GcpResource",
+        "members": {
+          "type": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "gcpResourcename": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudBackupdrV1OperationMetadata": {
+        "message": "google.cloud.backupdr.v1.OperationMetadata",
+        "members": {
+          "statusMessage": {"class": "scalar"},
+          "additionalInfo": {"class": "map"},
+          "verb": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"}
+        }
+      },
+      "GuestOsFeature": {
+        "message": "google.cloud.backupdr.v1.GuestOsFeature",
+        "members": {
+          "type": {"class": "optional", "zero": "FEATURE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "InitializeParams": {
+        "message": "google.cloud.backupdr.v1.AttachedDisk.InitializeParams",
+        "members": {
+          "replicaZones": {"class": "repeated"},
+          "diskName": {"class": "optional"}
+        }
+      },
+      "InitializeServiceRequest": {
+        "message": "google.cloud.backupdr.v1.InitializeServiceRequest",
+        "members": {
+          "resourceType": {"class": "scalar"},
+          "requestId": {"class": "scalar"},
+          "cloudSqlInstanceInitializationConfig": {"class": "oneof", "oneof": "initialization_config"}
+        },
+        "unmatched": ["backupPlanLocation", "serviceAgentOnly", "validateOnly"]
+      },
+      "InitiateBackupRequest": {
+        "message": null,
+        "unmatched": ["backupId", "requestId"]
+      },
+      "InitiateBackupResponse": {
+        "message": null,
+        "unmatched": ["backup", "baseBackupGenerationId", "newBackupGenerationId"]
+      },
+      "InitiateDeleteAutoProtectionPolicyBindingRequest": {
+        "message": "google.cloud.backupdr.v1.InitiateDeleteAutoProtectionPolicyBindingRequest",
+        "members": {
+          "etag": {"class": "scalar"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "InstanceParams": {
+        "message": "google.cloud.backupdr.v1.InstanceParams",
+        "members": {
+          "resourceManagerTags": {"class": "map"}
+        }
+      },
+      "KeyValuePair": {
+        "message": "google.cloud.backupdr.v1.KeyValuePair",
+        "members": {
+          "key": {"class": "scalar"},
+          "values": {"class": "repeated"}
+        }
+      },
+      "LabelKeyValPair": {
+        "message": null,
+        "unmatched": ["key", "value"]
+      },
+      "ListAppliedAutoProtectionPoliciesResponse": {
+        "message": "google.cloud.backupdr.v1.ListAppliedAutoProtectionPoliciesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "appliedAutoProtectionPolicies": {"class": "repeated"}
+        }
+      },
+      "ListAutoProtectionPoliciesResponse": {
+        "message": "google.cloud.backupdr.v1.ListAutoProtectionPoliciesResponse",
+        "members": {
+          "autoProtectionPolicies": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListAutoProtectionPolicyBindingsResponse": {
+        "message": "google.cloud.backupdr.v1.ListAutoProtectionPolicyBindingsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "autoProtectionPolicyBindings": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListBackupPlanAssociationsResponse": {
+        "message": "google.cloud.backupdr.v1.ListBackupPlanAssociationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "backupPlanAssociations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListBackupPlanRevisionsResponse": {
+        "message": "google.cloud.backupdr.v1.ListBackupPlanRevisionsResponse",
+        "members": {
+          "backupPlanRevisions": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListBackupPlansResponse": {
+        "message": "google.cloud.backupdr.v1.ListBackupPlansResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "backupPlans": {"class": "repeated"}
+        }
+      },
+      "ListBackupVaultsResponse": {
+        "message": "google.cloud.backupdr.v1.ListBackupVaultsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "backupVaults": {"class": "repeated"}
+        }
+      },
+      "ListBackupsResponse": {
+        "message": "google.cloud.backupdr.v1.ListBackupsResponse",
+        "members": {
+          "backups": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListBindingMatchingResourcesResponse": {
+        "message": "google.cloud.backupdr.v1.ListBindingMatchingResourcesResponse",
+        "members": {
+          "matchingResources": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDataSourceReferencesResponse": {
+        "message": "google.cloud.backupdr.v1.ListDataSourceReferencesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "dataSourceReferences": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDataSourcesResponse": {
+        "message": "google.cloud.backupdr.v1.ListDataSourcesResponse",
+        "members": {
+          "dataSources": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListManagementServersResponse": {
+        "message": "google.cloud.backupdr.v1.ListManagementServersResponse",
+        "members": {
+          "managementServers": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListResourceBackupConfigsResponse": {
+        "message": "google.cloud.backupdr.v1.ListResourceBackupConfigsResponse",
+        "members": {
+          "resourceBackupConfigs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListRestoreTemplateExecutionsResponse": {
+        "message": "google.cloud.backupdr.v1.ListRestoreTemplateExecutionsResponse",
+        "members": {
+          "restoreTemplateExecutions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListRestoreTemplatesResponse": {
+        "message": "google.cloud.backupdr.v1.ListRestoreTemplatesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "restoreTemplates": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListRestoreVerificationPlanAssociationsResponse": {
+        "message": "google.cloud.backupdr.v1.ListRestoreVerificationPlanAssociationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "restoreVerificationPlanAssociations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListRestoreVerificationPlansResponse": {
+        "message": "google.cloud.backupdr.v1.ListRestoreVerificationPlansResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "restoreVerificationPlans": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "LocationMetadata": {
+        "message": null,
+        "unmatched": ["unsupportedFeatures"]
+      },
+      "ManagementServer": {
+        "message": "google.cloud.backupdr.v1.ManagementServer",
+        "members": {
+          "state": {"class": "enum", "zero": "INSTANCE_STATE_UNSPECIFIED"},
+          "type": {"class": "enum", "zero": "INSTANCE_TYPE_UNSPECIFIED"},
+          "oauth2ClientId": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "baProxyUri": {"class": "repeated"},
+          "workforceIdentityBasedManagementUri": {"class": "message"},
+          "etag": {"class": "scalar"},
+          "managementUri": {"class": "message"},
+          "satisfiesPzs": {"class": "message", "wrapper": "BoolValue"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "networks": {"class": "repeated"},
+          "satisfiesPzi": {"class": "scalar"},
+          "workforceIdentityBasedOauth2ClientId": {"class": "message"}
+        }
+      },
+      "ManagementURI": {
+        "message": "google.cloud.backupdr.v1.ManagementURI",
+        "members": {
+          "webUi": {"class": "scalar"},
+          "api": {"class": "scalar"}
+        }
+      },
+      "MatchingCondition": {
+        "message": "google.cloud.backupdr.v1.MatchingCondition",
+        "members": {
+          "labelCondition": {"class": "oneof", "oneof": "condition"}
+        }
+      },
+      "Metadata": {
+        "message": "google.cloud.backupdr.v1.Metadata",
+        "members": {
+          "items": {"class": "repeated"}
+        }
+      },
+      "NetAppVolumeBackupPlanAssociationProperties": {
+        "message": null,
+        "unmatched": ["sourceResourceCreateTime"]
+      },
+      "NetAppVolumeBackupProperties": {
+        "message": null,
+        "unmatched": ["sourceResource"]
+      },
+      "NetAppVolumeDataSourceProperties": {
+        "message": null,
+        "unmatched": ["sourceResource", "sourceResourceCreateTime"]
+      },
+      "NetAppVolumeDataSourceReferenceProperties": {
+        "message": null,
+        "unmatched": ["sourceResource", "sourceResourceCreateTime"]
+      },
+      "NetworkConfig": {
+        "message": "google.cloud.backupdr.v1.NetworkConfig",
+        "members": {
+          "peeringMode": {"class": "enum", "zero": "PEERING_MODE_UNSPECIFIED"},
+          "network": {"class": "scalar"}
+        }
+      },
+      "NetworkInterface": {
+        "message": "google.cloud.backupdr.v1.NetworkInterface",
+        "members": {
+          "nicType": {"class": "optional", "zero": "NIC_TYPE_UNSPECIFIED"},
+          "ipv6AccessConfigs": {"class": "repeated"},
+          "subnetwork": {"class": "optional"},
+          "ipv6Address": {"class": "optional"},
+          "networkIP": {"class": "optional"},
+          "internalIpv6PrefixLength": {"class": "optional"},
+          "name": {"class": "optional"},
+          "accessConfigs": {"class": "repeated"},
+          "network": {"class": "optional"},
+          "networkAttachment": {"class": "optional"},
+          "stackType": {"class": "optional", "zero": "STACK_TYPE_UNSPECIFIED"},
+          "queueCount": {"class": "optional"},
+          "ipv6AccessType": {"class": "optional", "zero": "UNSPECIFIED_IPV6_ACCESS_TYPE"},
+          "aliasIpRanges": {"class": "repeated"}
+        }
+      },
+      "NetworkPerformanceConfig": {
+        "message": "google.cloud.backupdr.v1.NetworkPerformanceConfig",
+        "members": {
+          "totalEgressBandwidthTier": {"class": "optional", "zero": "TIER_UNSPECIFIED"}
+        }
+      },
+      "NodeAffinity": {
+        "message": "google.cloud.backupdr.v1.Scheduling.NodeAffinity",
+        "members": {
+          "key": {"class": "optional"},
+          "values": {"class": "repeated"},
+          "operator": {"class": "optional", "zero": "OPERATOR_UNSPECIFIED"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "PitrSettings": {
+        "message": "google.cloud.backupdr.v1.PitrSettings",
+        "members": {
+          "retentionDays": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "auditConfigs": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "bindings": {"class": "repeated"}
+        }
+      },
+      "PolicyEvaluationSummary": {
+        "message": "google.cloud.backupdr.v1.PolicyEvaluationSummary",
+        "members": {
+          "matchingResourceCount": {"class": "scalar"},
+          "protectedResourceCount": {"class": "scalar"},
+          "failedResourceCount": {"class": "scalar"}
+        }
+      },
+      "PostRestoreConfig": {
+        "message": "google.cloud.backupdr.v1.PostRestoreConfig",
+        "members": {
+          "cloudRunJob": {"class": "oneof", "oneof": "post_restore_action"},
+          "timeout": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "PostRestorePhaseInfo": {
+        "message": "google.cloud.backupdr.v1.PostRestorePhaseInfo",
+        "members": {
+          "cloudRunExecution": {"class": "oneof", "oneof": "result"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "error": {"class": "message"},
+          "postRestoreConfig": {"class": "message"},
+          "phaseState": {"class": "enum", "zero": "PHASE_STATE_UNSPECIFIED"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "PreRestoreConfig": {
+        "message": "google.cloud.backupdr.v1.PreRestoreConfig",
+        "members": {
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "cloudRunJob": {"class": "oneof", "oneof": "pre_restore_action"}
+        }
+      },
+      "PreRestorePhaseInfo": {
+        "message": "google.cloud.backupdr.v1.PreRestorePhaseInfo",
+        "members": {
+          "preRestoreConfig": {"class": "message"},
+          "cloudRunExecution": {"class": "oneof", "oneof": "result"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "phaseState": {"class": "enum", "zero": "PHASE_STATE_UNSPECIFIED"},
+          "error": {"class": "message"}
+        }
+      },
+      "PreparePhaseInfo": {
+        "message": "google.cloud.backupdr.v1.PreparePhaseInfo",
+        "members": {
+          "restoreVerificationPlanAssociation": {"class": "scalar"},
+          "phaseState": {"class": "enum", "zero": "PHASE_STATE_UNSPECIFIED"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "backupSelectionConfig": {"class": "message"},
+          "error": {"class": "message"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "isBackupExplicitlyPassed": {"class": "scalar"},
+          "backup": {"class": "scalar"}
+        }
+      },
+      "RegionDiskTargetEnvironment": {
+        "message": "google.cloud.backupdr.v1.RegionDiskTargetEnvironment",
+        "members": {
+          "project": {"class": "scalar"},
+          "region": {"class": "scalar"},
+          "replicaZones": {"class": "repeated"}
+        },
+        "unmatched": ["useProjectServiceAccount"]
+      },
+      "RemoveDataSourceRequest": {
+        "message": null,
+        "unmatched": ["requestId"]
+      },
+      "ResourceBackupConfig": {
+        "message": "google.cloud.backupdr.v1.ResourceBackupConfig",
+        "members": {
+          "targetResourceDisplayName": {"class": "scalar"},
+          "targetResourceLabels": {"class": "map"},
+          "backupConfigured": {"class": "scalar"},
+          "targetResourceType": {"class": "enum", "zero": "RESOURCE_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "targetResource": {"class": "scalar"},
+          "backupConfigsDetails": {"class": "repeated"},
+          "vaulted": {"class": "scalar"},
+          "uid": {"class": "scalar"}
+        }
+      },
+      "RestoreBackupRequest": {
+        "message": "google.cloud.backupdr.v1.RestoreBackupRequest",
+        "members": {
+          "computeInstanceRestoreProperties": {"class": "oneof", "oneof": "instance_properties"},
+          "diskRestoreProperties": {"class": "oneof", "oneof": "instance_properties"},
+          "regionDiskTargetEnvironment": {"class": "oneof", "oneof": "target_environment"},
+          "clearOverridesFieldMask": {"class": "optional", "wkt": "FieldMask"},
+          "requestId": {"class": "scalar"},
+          "diskTargetEnvironment": {"class": "oneof", "oneof": "target_environment"},
+          "computeInstanceTargetEnvironment": {"class": "oneof", "oneof": "target_environment"}
+        }
+      },
+      "RestoreBackupResponse": {
+        "message": "google.cloud.backupdr.v1.RestoreBackupResponse",
+        "members": {
+          "targetResource": {"class": "message"}
+        }
+      },
+      "RestoreDiskFromInstanceOptions": {
+        "message": null,
+        "unmatched": ["bootDisk", "sourceDeviceName"]
+      },
+      "RestorePhaseInfo": {
+        "message": "google.cloud.backupdr.v1.RestorePhaseInfo",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "error": {"class": "message"},
+          "restoreProperties": {"class": "message", "wkt": "Struct"},
+          "restoreResource": {"class": "scalar"},
+          "restoreDuration": {"class": "message", "wkt": "Duration"},
+          "phaseState": {"class": "enum", "zero": "PHASE_STATE_UNSPECIFIED"}
+        }
+      },
+      "RestoreTemplate": {
+        "message": "google.cloud.backupdr.v1.RestoreTemplate",
+        "members": {
+          "resourceType": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "restoreProperties": {"class": "message", "wkt": "Struct"},
+          "executionSummary": {"class": "message"},
+          "postRestoreConfig": {"class": "message"},
+          "verificationConfig": {"class": "message"},
+          "backupSelectionConfig": {"class": "message"},
+          "description": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "etag": {"class": "scalar"},
+          "preRestoreConfig": {"class": "message"}
+        }
+      },
+      "RestoreTemplateExecution": {
+        "message": "google.cloud.backupdr.v1.RestoreTemplateExecution",
+        "members": {
+          "restorePhaseInfo": {"class": "message"},
+          "type": {"class": "enum", "zero": "EXECUTION_TYPE_UNSPECIFIED"},
+          "phase": {"class": "enum", "zero": "EXECUTION_PHASE_UNSPECIFIED"},
+          "preRestorePhaseInfo": {"class": "message"},
+          "cleanupPhaseInfo": {"class": "message"},
+          "state": {"class": "enum", "zero": "EXECUTION_STATE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "postRestorePhaseInfo": {"class": "message"},
+          "name": {"class": "scalar"},
+          "resourceType": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "verificationPhaseInfo": {"class": "message"},
+          "preparePhaseInfo": {"class": "message"}
+        }
+      },
+      "RestoreVerificationCleanupRule": {
+        "message": "google.cloud.backupdr.v1.RestoreVerificationCleanupRule",
+        "members": {
+          "skipCleanup": {"class": "optional"},
+          "cleanupDelay": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "RestoreVerificationPlan": {
+        "message": "google.cloud.backupdr.v1.RestoreVerificationPlan",
+        "members": {
+          "schedule": {"class": "scalar"},
+          "timeZone": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "successCleanupRule": {"class": "message"},
+          "failureCleanupRule": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "RestoreVerificationPlanAssociation": {
+        "message": "google.cloud.backupdr.v1.RestoreVerificationPlanAssociation",
+        "members": {
+          "resourceType": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "restoreTemplate": {"class": "oneof", "oneof": "association"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "triggerSummary": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "RuleConfigInfo": {
+        "message": "google.cloud.backupdr.v1.RuleConfigInfo",
+        "members": {
+          "ruleId": {"class": "scalar"},
+          "lastBackupError": {"class": "message"},
+          "lastSuccessfulBackupConsistencyTime": {"class": "message", "wkt": "Timestamp"},
+          "lastBackupState": {"class": "enum", "zero": "LAST_BACKUP_STATE_UNSPECIFIED"}
+        }
+      },
+      "RunRestoreTemplateRequest": {
+        "message": "google.cloud.backupdr.v1.RunRestoreTemplateRequest",
+        "members": {
+          "backup": {"class": "scalar"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "Scheduling": {
+        "message": "google.cloud.backupdr.v1.Scheduling",
+        "members": {
+          "nodeAffinities": {"class": "repeated"},
+          "onHostMaintenance": {"class": "optional", "zero": "ON_HOST_MAINTENANCE_UNSPECIFIED"},
+          "automaticRestart": {"class": "optional"},
+          "minNodeCpus": {"class": "optional"},
+          "instanceTerminationAction": {"class": "optional", "zero": "INSTANCE_TERMINATION_ACTION_UNSPECIFIED"},
+          "provisioningModel": {"class": "optional", "zero": "PROVISIONING_MODEL_UNSPECIFIED"},
+          "preemptible": {"class": "optional"},
+          "localSsdRecoveryTimeout": {"class": "optional"}
+        }
+      },
+      "SchedulingDuration": {
+        "message": "google.cloud.backupdr.v1.SchedulingDuration",
+        "members": {
+          "seconds": {"class": "optional"},
+          "nanos": {"class": "optional"}
+        }
+      },
+      "ServiceAccount": {
+        "message": "google.cloud.backupdr.v1.ServiceAccount",
+        "members": {
+          "email": {"class": "optional"},
+          "scopes": {"class": "repeated"}
+        }
+      },
+      "ServiceLockInfo": {
+        "message": "google.cloud.backupdr.v1.ServiceLockInfo",
+        "members": {
+          "operation": {"class": "scalar"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "SetInternalStatusRequest": {
+        "message": null,
+        "unmatched": ["backupConfigState", "requestId", "value"]
+      },
+      "StandardSchedule": {
+        "message": "google.cloud.backupdr.v1.StandardSchedule",
+        "members": {
+          "weekDayOfMonth": {"class": "message"},
+          "months": {"class": "repeated"},
+          "timeZone": {"class": "scalar"},
+          "daysOfWeek": {"class": "repeated"},
+          "recurrenceType": {"class": "enum", "zero": "RECURRENCE_TYPE_UNSPECIFIED"},
+          "backupWindow": {"class": "message"},
+          "daysOfMonth": {"class": "repeated"},
+          "hourlyFrequency": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "Tags": {
+        "message": "google.cloud.backupdr.v1.Tags",
+        "members": {
+          "items": {"class": "repeated"}
+        }
+      },
+      "TargetResource": {
+        "message": "google.cloud.backupdr.v1.TargetResource",
+        "members": {
+          "gcpResource": {"class": "oneof", "oneof": "target_resource_info"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "Trial": {
+        "message": null,
+        "unmatched": ["endReason", "endTime", "name", "startTime", "state"]
+      },
+      "TriggerBackupRequest": {
+        "message": "google.cloud.backupdr.v1.TriggerBackupRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "ruleId": {"class": "scalar"}
+        },
+        "unmatched": ["customRetentionDays", "labels"]
+      },
+      "TriggerRestoreCleanupRequest": {
+        "message": "google.cloud.backupdr.v1.TriggerRestoreCleanupRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "TriggerRestoreVerificationRequest": {
+        "message": "google.cloud.backupdr.v1.TriggerRestoreVerificationRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "TriggerSummary": {
+        "message": "google.cloud.backupdr.v1.TriggerSummary",
+        "members": {
+          "lastTriggerTime": {"class": "message", "wkt": "Timestamp"},
+          "lastTriggerError": {"class": "message"},
+          "lastVerificationExecution": {"class": "scalar"},
+          "nextTriggerTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "VerificationConfig": {
+        "message": "google.cloud.backupdr.v1.VerificationConfig",
+        "members": {
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "cloudRunJob": {"class": "oneof", "oneof": "verification_action"}
+        }
+      },
+      "VerificationPhaseInfo": {
+        "message": "google.cloud.backupdr.v1.VerificationPhaseInfo",
+        "members": {
+          "phaseState": {"class": "enum", "zero": "PHASE_STATE_UNSPECIFIED"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "error": {"class": "message"},
+          "verificationConfig": {"class": "message"},
+          "cloudRunExecution": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "VerificationSummary": {
+        "message": "google.cloud.backupdr.v1.VerificationSummary",
+        "members": {
+          "lastVerificationState": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "lastVerificationExecution": {"class": "scalar"},
+          "lastVerificationTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "WeekDayOfMonth": {
+        "message": "google.cloud.backupdr.v1.WeekDayOfMonth",
+        "members": {
+          "weekOfMonth": {"class": "enum", "zero": "WEEK_OF_MONTH_UNSPECIFIED"},
+          "dayOfWeek": {"class": "enum", "zero": "DAY_OF_WEEK_UNSPECIFIED"}
+        }
+      },
+      "WorkforceIdentityBasedManagementURI": {
+        "message": "google.cloud.backupdr.v1.WorkforceIdentityBasedManagementURI",
+        "members": {
+          "firstPartyManagementUri": {"class": "scalar"},
+          "thirdPartyManagementUri": {"class": "scalar"}
+        }
+      },
+      "WorkforceIdentityBasedOAuth2ClientID": {
+        "message": "google.cloud.backupdr.v1.WorkforceIdentityBasedOAuth2ClientID",
+        "members": {
+          "thirdPartyOauth2ClientId": {"class": "scalar"},
+          "firstPartyOauth2ClientId": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of backupdr:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "backupdr.projects.locations.autoProtectionPolicies.bindings.create": {
+      "response": "AutoProtectionPolicyBinding",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/CreateAutoProtectionPolicyBinding",
+      "match": "path"
+    },
+    "backupdr.projects.locations.autoProtectionPolicies.bindings.initiateDelete": {
+      "response": "AutoProtectionPolicyBinding",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/InitiateDeleteAutoProtectionPolicyBinding",
+      "match": "path"
+    },
+    "backupdr.projects.locations.autoProtectionPolicies.create": {
+      "response": "AutoProtectionPolicy",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/CreateAutoProtectionPolicy",
+      "match": "path"
+    },
+    "backupdr.projects.locations.autoProtectionPolicies.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/DeleteAutoProtectionPolicy",
+      "match": "path"
+    },
+    "backupdr.projects.locations.autoProtectionPolicies.patch": {
+      "response": "AutoProtectionPolicy",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/UpdateAutoProtectionPolicy",
+      "match": "path"
+    },
+    "backupdr.projects.locations.backupPlanAssociations.create": {
+      "response": "BackupPlanAssociation",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/CreateBackupPlanAssociation",
+      "match": "path"
+    },
+    "backupdr.projects.locations.backupPlanAssociations.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/DeleteBackupPlanAssociation",
+      "match": "path"
+    },
+    "backupdr.projects.locations.backupPlanAssociations.patch": {
+      "response": "BackupPlanAssociation",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/UpdateBackupPlanAssociation",
+      "match": "path"
+    },
+    "backupdr.projects.locations.backupPlanAssociations.triggerBackup": {
+      "response": "BackupPlanAssociation",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/TriggerBackup",
+      "match": "path"
+    },
+    "backupdr.projects.locations.backupPlans.create": {
+      "response": "BackupPlan",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/CreateBackupPlan",
+      "match": "path"
+    },
+    "backupdr.projects.locations.backupPlans.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/DeleteBackupPlan",
+      "match": "path"
+    },
+    "backupdr.projects.locations.backupPlans.patch": {
+      "response": "BackupPlan",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/UpdateBackupPlan",
+      "match": "path"
+    },
+    "backupdr.projects.locations.backupVaults.create": {
+      "response": "BackupVault",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/CreateBackupVault",
+      "match": "path"
+    },
+    "backupdr.projects.locations.backupVaults.dataSources.abandonBackup": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "backupdr.projects.locations.backupVaults.dataSources.backups.delete": {
+      "response": "Backup",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/DeleteBackup",
+      "match": "path"
+    },
+    "backupdr.projects.locations.backupVaults.dataSources.backups.patch": {
+      "response": "Backup",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/UpdateBackup",
+      "match": "path"
+    },
+    "backupdr.projects.locations.backupVaults.dataSources.backups.restore": {
+      "response": "RestoreBackupResponse",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/RestoreBackup",
+      "match": "path"
+    },
+    "backupdr.projects.locations.backupVaults.dataSources.finalizeBackup": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "backupdr.projects.locations.backupVaults.dataSources.patch": {
+      "response": "DataSource",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/UpdateDataSource",
+      "match": "path"
+    },
+    "backupdr.projects.locations.backupVaults.dataSources.remove": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "backupdr.projects.locations.backupVaults.dataSources.setInternalStatus": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "backupdr.projects.locations.backupVaults.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/DeleteBackupVault",
+      "match": "path"
+    },
+    "backupdr.projects.locations.backupVaults.patch": {
+      "response": "BackupVault",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/UpdateBackupVault",
+      "match": "path"
+    },
+    "backupdr.projects.locations.managementServers.create": {
+      "response": "ManagementServer",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/CreateManagementServer",
+      "match": "path"
+    },
+    "backupdr.projects.locations.managementServers.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/DeleteManagementServer",
+      "match": "path"
+    },
+    "backupdr.projects.locations.restoreTemplates.create": {
+      "response": "RestoreTemplate",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/CreateRestoreTemplate",
+      "match": "path"
+    },
+    "backupdr.projects.locations.restoreTemplates.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/DeleteRestoreTemplate",
+      "match": "path"
+    },
+    "backupdr.projects.locations.restoreTemplates.executions.triggerRestoreCleanup": {
+      "response": "RestoreTemplateExecution",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/TriggerRestoreCleanup",
+      "match": "path"
+    },
+    "backupdr.projects.locations.restoreTemplates.patch": {
+      "response": "RestoreTemplate",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/UpdateRestoreTemplate",
+      "match": "path"
+    },
+    "backupdr.projects.locations.restoreTemplates.run": {
+      "response": null,
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/RunRestoreTemplate",
+      "match": "path",
+      "why": "response_type RunRestoreTemplateResponse is not a schema of the document"
+    },
+    "backupdr.projects.locations.restoreVerificationPlans.associations.create": {
+      "response": "RestoreVerificationPlanAssociation",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/CreateRestoreVerificationPlanAssociation",
+      "match": "path"
+    },
+    "backupdr.projects.locations.restoreVerificationPlans.associations.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/DeleteRestoreVerificationPlanAssociation",
+      "match": "path"
+    },
+    "backupdr.projects.locations.restoreVerificationPlans.associations.triggerRestoreVerification": {
+      "response": null,
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/TriggerRestoreVerification",
+      "match": "path",
+      "why": "response_type TriggerRestoreVerificationResponse is not a schema of the document"
+    },
+    "backupdr.projects.locations.restoreVerificationPlans.create": {
+      "response": "RestoreVerificationPlan",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/CreateRestoreVerificationPlan",
+      "match": "path"
+    },
+    "backupdr.projects.locations.restoreVerificationPlans.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/DeleteRestoreVerificationPlan",
+      "match": "path"
+    },
+    "backupdr.projects.locations.serviceConfig.initialize": {
+      "response": null,
+      "metadata": "GoogleCloudBackupdrV1OperationMetadata",
+      "rpc": "google.cloud.backupdr.v1.BackupDR/InitializeService",
+      "match": "path",
+      "why": "response_type InitializeServiceResponse is not a schema of the document"
+    }
+  }
+}

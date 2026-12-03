@@ -1,0 +1,448 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of certificatemanager:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.certificatemanager.v1"
+    ],
+    "schemas": {
+      "AllowlistedCertificate": {
+        "message": "google.cloud.certificatemanager.v1.TrustConfig.AllowlistedCertificate",
+        "members": {
+          "pemCertificate": {"class": "scalar"}
+        }
+      },
+      "AuthorizationAttemptInfo": {
+        "message": "google.cloud.certificatemanager.v1.Certificate.ManagedCertificate.AuthorizationAttemptInfo",
+        "members": {
+          "domain": {"class": "scalar"},
+          "troubleshooting": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "failureReason": {"class": "enum", "zero": "FAILURE_REASON_UNSPECIFIED"},
+          "attemptTime": {"class": "message", "wkt": "Timestamp"},
+          "details": {"class": "scalar"}
+        }
+      },
+      "CNAME": {
+        "message": "google.cloud.certificatemanager.v1.Certificate.ManagedCertificate.AuthorizationAttemptInfo.Troubleshooting.CNAME",
+        "members": {
+          "expectedData": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "resolvedData": {"class": "repeated"}
+        }
+      },
+      "Certificate": {
+        "message": "google.cloud.certificatemanager.v1.Certificate",
+        "members": {
+          "description": {"class": "scalar"},
+          "sanDnsnames": {"class": "repeated"},
+          "managed": {"class": "oneof", "oneof": "type"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "selfManaged": {"class": "oneof", "oneof": "type"},
+          "pemCertificate": {"class": "scalar"},
+          "managedIdentity": {"class": "oneof", "oneof": "type"},
+          "labels": {"class": "map"},
+          "usedBy": {"class": "repeated"},
+          "tags": {"class": "map"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "scope": {"class": "enum", "zero": "DEFAULT"}
+        }
+      },
+      "CertificateAuthorityConfig": {
+        "message": "google.cloud.certificatemanager.v1.CertificateIssuanceConfig.CertificateAuthorityConfig",
+        "members": {
+          "certificateAuthorityServiceConfig": {"class": "oneof", "oneof": "kind"}
+        }
+      },
+      "CertificateAuthorityServiceConfig": {
+        "message": "google.cloud.certificatemanager.v1.CertificateIssuanceConfig.CertificateAuthorityConfig.CertificateAuthorityServiceConfig",
+        "members": {
+          "caPool": {"class": "scalar"}
+        }
+      },
+      "CertificateIssuanceConfig": {
+        "message": "google.cloud.certificatemanager.v1.CertificateIssuanceConfig",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "lifetime": {"class": "message", "wkt": "Duration"},
+          "keyAlgorithm": {"class": "enum", "zero": "KEY_ALGORITHM_UNSPECIFIED"},
+          "certificateAuthorityConfig": {"class": "message"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "tags": {"class": "map"},
+          "rotationWindowPercentage": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "CertificateMap": {
+        "message": "google.cloud.certificatemanager.v1.CertificateMap",
+        "members": {
+          "gclbTargets": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "tags": {"class": "map"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "CertificateMapEntry": {
+        "message": "google.cloud.certificatemanager.v1.CertificateMapEntry",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "SERVING_STATE_UNSPECIFIED"},
+          "certificates": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "matcher": {"class": "oneof", "oneof": "match", "zero": "MATCHER_UNSPECIFIED"},
+          "hostname": {"class": "oneof", "oneof": "match"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "DnsAuthorization": {
+        "message": "google.cloud.certificatemanager.v1.DnsAuthorization",
+        "members": {
+          "labels": {"class": "map"},
+          "dnsResourceRecord": {"class": "message"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "domain": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "tags": {"class": "map"}
+        }
+      },
+      "DnsResourceRecord": {
+        "message": "google.cloud.certificatemanager.v1.DnsAuthorization.DnsResourceRecord",
+        "members": {
+          "name": {"class": "scalar"},
+          "data": {"class": "scalar"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "GclbTarget": {
+        "message": "google.cloud.certificatemanager.v1.CertificateMap.GclbTarget",
+        "members": {
+          "ipConfigs": {"class": "repeated"},
+          "targetHttpsProxy": {"class": "oneof", "oneof": "target_proxy"},
+          "targetSslProxy": {"class": "oneof", "oneof": "target_proxy"}
+        }
+      },
+      "IPs": {
+        "message": "google.cloud.certificatemanager.v1.Certificate.ManagedCertificate.AuthorizationAttemptInfo.Troubleshooting.IPs",
+        "members": {
+          "resolved": {"class": "repeated"},
+          "servingOnAltPorts": {"class": "repeated"},
+          "serving": {"class": "repeated"}
+        }
+      },
+      "IntermediateCA": {
+        "message": "google.cloud.certificatemanager.v1.TrustConfig.IntermediateCA",
+        "members": {
+          "pemCertificate": {"class": "oneof", "oneof": "kind"}
+        }
+      },
+      "IpConfig": {
+        "message": "google.cloud.certificatemanager.v1.CertificateMap.GclbTarget.IpConfig",
+        "members": {
+          "ports": {"class": "repeated"},
+          "ipAddress": {"class": "scalar"}
+        }
+      },
+      "ListCertificateIssuanceConfigsResponse": {
+        "message": "google.cloud.certificatemanager.v1.ListCertificateIssuanceConfigsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "certificateIssuanceConfigs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListCertificateMapEntriesResponse": {
+        "message": "google.cloud.certificatemanager.v1.ListCertificateMapEntriesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "certificateMapEntries": {"class": "repeated"}
+        }
+      },
+      "ListCertificateMapsResponse": {
+        "message": "google.cloud.certificatemanager.v1.ListCertificateMapsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "certificateMaps": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListCertificatesResponse": {
+        "message": "google.cloud.certificatemanager.v1.ListCertificatesResponse",
+        "members": {
+          "certificates": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDnsAuthorizationsResponse": {
+        "message": "google.cloud.certificatemanager.v1.ListDnsAuthorizationsResponse",
+        "members": {
+          "dnsAuthorizations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListTrustConfigsResponse": {
+        "message": "google.cloud.certificatemanager.v1.ListTrustConfigsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "trustConfigs": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "locationId": {"class": "scalar"}
+        }
+      },
+      "ManagedCertificate": {
+        "message": "google.cloud.certificatemanager.v1.Certificate.ManagedCertificate",
+        "members": {
+          "domains": {"class": "repeated"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "provisioningIssue": {"class": "message"},
+          "dnsAuthorizations": {"class": "repeated"},
+          "authorizationAttemptInfo": {"class": "repeated"},
+          "issuanceConfig": {"class": "scalar"}
+        }
+      },
+      "ManagedIdentityCertificate": {
+        "message": "google.cloud.certificatemanager.v1.Certificate.ManagedIdentityCertificate",
+        "members": {
+          "provisioningIssue": {"class": "message"},
+          "identity": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.certificatemanager.v1.OperationMetadata",
+        "members": {
+          "statusMessage": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"}
+        }
+      },
+      "ProvisioningIssue": {
+        "message": "google.cloud.certificatemanager.v1.Certificate.ManagedCertificate.ProvisioningIssue",
+        "members": {
+          "reason": {"class": "enum", "zero": "REASON_UNSPECIFIED"},
+          "details": {"class": "scalar"}
+        }
+      },
+      "SelfManagedCertificate": {
+        "message": "google.cloud.certificatemanager.v1.Certificate.SelfManagedCertificate",
+        "members": {
+          "pemPrivateKey": {"class": "scalar"},
+          "pemCertificate": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "Troubleshooting": {
+        "message": "google.cloud.certificatemanager.v1.Certificate.ManagedCertificate.AuthorizationAttemptInfo.Troubleshooting",
+        "members": {
+          "ips": {"class": "message"},
+          "issues": {"class": "repeated"},
+          "cname": {"class": "message"}
+        }
+      },
+      "TrustAnchor": {
+        "message": "google.cloud.certificatemanager.v1.TrustConfig.TrustAnchor",
+        "members": {
+          "pemCertificate": {"class": "oneof", "oneof": "kind"}
+        }
+      },
+      "TrustConfig": {
+        "message": "google.cloud.certificatemanager.v1.TrustConfig",
+        "members": {
+          "tags": {"class": "map"},
+          "etag": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "trustStores": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "allowlistedCertificates": {"class": "repeated"},
+          "spiffeTrustStores": {"class": "map"}
+        }
+      },
+      "TrustStore": {
+        "message": "google.cloud.certificatemanager.v1.TrustConfig.TrustStore",
+        "members": {
+          "intermediateCas": {"class": "repeated"},
+          "trustAnchors": {"class": "repeated"}
+        }
+      },
+      "UsedBy": {
+        "message": "google.cloud.certificatemanager.v1.Certificate.UsedBy",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of certificatemanager:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "certificatemanager.projects.locations.certificateIssuanceConfigs.create": {
+      "response": "CertificateIssuanceConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/CreateCertificateIssuanceConfig",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.certificateIssuanceConfigs.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/DeleteCertificateIssuanceConfig",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.certificateIssuanceConfigs.patch": {
+      "response": "CertificateIssuanceConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/UpdateCertificateIssuanceConfig",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.certificateMaps.certificateMapEntries.create": {
+      "response": "CertificateMapEntry",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/CreateCertificateMapEntry",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.certificateMaps.certificateMapEntries.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/DeleteCertificateMapEntry",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.certificateMaps.certificateMapEntries.patch": {
+      "response": "CertificateMapEntry",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/UpdateCertificateMapEntry",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.certificateMaps.create": {
+      "response": "CertificateMap",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/CreateCertificateMap",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.certificateMaps.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/DeleteCertificateMap",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.certificateMaps.patch": {
+      "response": "CertificateMap",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/UpdateCertificateMap",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.certificates.create": {
+      "response": "Certificate",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/CreateCertificate",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.certificates.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/DeleteCertificate",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.certificates.patch": {
+      "response": "Certificate",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/UpdateCertificate",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.dnsAuthorizations.create": {
+      "response": "DnsAuthorization",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/CreateDnsAuthorization",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.dnsAuthorizations.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/DeleteDnsAuthorization",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.dnsAuthorizations.patch": {
+      "response": "DnsAuthorization",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/UpdateDnsAuthorization",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.trustConfigs.create": {
+      "response": "TrustConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/CreateTrustConfig",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.trustConfigs.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/DeleteTrustConfig",
+      "match": "path"
+    },
+    "certificatemanager.projects.locations.trustConfigs.patch": {
+      "response": "TrustConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.certificatemanager.v1.CertificateManager/UpdateTrustConfig",
+      "match": "path"
+    }
+  }
+}

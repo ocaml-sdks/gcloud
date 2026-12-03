@@ -1,0 +1,359 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of cloudbilling:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.billing.v1"
+    ],
+    "schemas": {
+      "APIKeySecurityScheme": {
+        "message": null,
+        "unmatched": ["description", "location", "name"]
+      },
+      "AgentCapabilities": {
+        "message": null,
+        "unmatched": ["extensions", "pushNotifications", "streaming"]
+      },
+      "AgentCard": {
+        "message": null,
+        "unmatched": ["additionalInterfaces", "capabilities", "defaultInputModes", "defaultOutputModes", "description", "documentationUrl", "iconUrl", "name", "preferredTransport", "protocolVersion", "provider", "security", "securitySchemes", "signatures", "skills", "supportsAuthenticatedExtendedCard", "url", "version"]
+      },
+      "AgentCardSignature": {
+        "message": null,
+        "unmatched": ["header", "protected", "signature"]
+      },
+      "AgentExtension": {
+        "message": null,
+        "unmatched": ["description", "params", "required", "uri"]
+      },
+      "AgentInterface": {
+        "message": null,
+        "unmatched": ["tenant", "transport", "url"]
+      },
+      "AgentProvider": {
+        "message": null,
+        "unmatched": ["organization", "url"]
+      },
+      "AgentSkill": {
+        "message": null,
+        "unmatched": ["description", "examples", "id", "inputModes", "name", "outputModes", "security", "tags"]
+      },
+      "AggregationInfo": {
+        "message": "google.cloud.billing.v1.AggregationInfo",
+        "members": {
+          "aggregationCount": {"class": "scalar"},
+          "aggregationInterval": {"class": "enum", "zero": "AGGREGATION_INTERVAL_UNSPECIFIED"},
+          "aggregationLevel": {"class": "enum", "zero": "AGGREGATION_LEVEL_UNSPECIFIED"}
+        }
+      },
+      "Artifact": {
+        "message": null,
+        "unmatched": ["artifactId", "description", "extensions", "metadata", "name", "parts"]
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "AuthenticationInfo": {
+        "message": null,
+        "unmatched": ["credentials", "schemes"]
+      },
+      "AuthorizationCodeOAuthFlow": {
+        "message": null,
+        "unmatched": ["authorizationUrl", "refreshUrl", "scopes", "tokenUrl"]
+      },
+      "BillingAccount": {
+        "message": "google.cloud.billing.v1.BillingAccount",
+        "members": {
+          "parent": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "currencyCode": {"class": "scalar"},
+          "open": {"class": "scalar"},
+          "masterBillingAccount": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"}
+        }
+      },
+      "CancelTaskRequest": {
+        "message": null,
+        "unmatched": ["tenant"]
+      },
+      "Category": {
+        "message": "google.cloud.billing.v1.Category",
+        "members": {
+          "usageType": {"class": "scalar"},
+          "resourceFamily": {"class": "scalar"},
+          "serviceDisplayName": {"class": "scalar"},
+          "resourceGroup": {"class": "scalar"}
+        }
+      },
+      "ClientCredentialsOAuthFlow": {
+        "message": null,
+        "unmatched": ["refreshUrl", "scopes", "tokenUrl"]
+      },
+      "DataPart": {
+        "message": null,
+        "unmatched": ["data"]
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "title": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "FilePart": {
+        "message": null,
+        "unmatched": ["fileWithBytes", "fileWithUri", "mimeType", "name"]
+      },
+      "GeoTaxonomy": {
+        "message": "google.cloud.billing.v1.GeoTaxonomy",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "regions": {"class": "repeated"}
+        }
+      },
+      "HTTPAuthSecurityScheme": {
+        "message": null,
+        "unmatched": ["bearerFormat", "description", "scheme"]
+      },
+      "ImplicitOAuthFlow": {
+        "message": null,
+        "unmatched": ["authorizationUrl", "refreshUrl", "scopes"]
+      },
+      "ListBillingAccountsResponse": {
+        "message": "google.cloud.billing.v1.ListBillingAccountsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "billingAccounts": {"class": "repeated"}
+        }
+      },
+      "ListProjectBillingInfoResponse": {
+        "message": "google.cloud.billing.v1.ListProjectBillingInfoResponse",
+        "members": {
+          "projectBillingInfo": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListServicesResponse": {
+        "message": "google.cloud.billing.v1.ListServicesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "services": {"class": "repeated"}
+        }
+      },
+      "ListSkusResponse": {
+        "message": "google.cloud.billing.v1.ListSkusResponse",
+        "members": {
+          "skus": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListTaskPushNotificationConfigResponse": {
+        "message": null,
+        "unmatched": ["configs", "nextPageToken"]
+      },
+      "Message": {
+        "message": null,
+        "unmatched": ["content", "contextId", "extensions", "messageId", "metadata", "role", "taskId"]
+      },
+      "Money": {
+        "message": "google.type.Money",
+        "members": {
+          "currencyCode": {"class": "scalar"},
+          "nanos": {"class": "scalar"},
+          "units": {"class": "scalar"}
+        }
+      },
+      "MoveBillingAccountRequest": {
+        "message": "google.cloud.billing.v1.MoveBillingAccountRequest",
+        "members": {
+          "destinationParent": {"class": "scalar"}
+        }
+      },
+      "MutualTlsSecurityScheme": {
+        "message": null,
+        "unmatched": ["description"]
+      },
+      "OAuth2SecurityScheme": {
+        "message": null,
+        "unmatched": ["description", "flows", "oauth2MetadataUrl"]
+      },
+      "OAuthFlows": {
+        "message": null,
+        "unmatched": ["authorizationCode", "clientCredentials", "implicit", "password"]
+      },
+      "OpenIdConnectSecurityScheme": {
+        "message": null,
+        "unmatched": ["description", "openIdConnectUrl"]
+      },
+      "Part": {
+        "message": null,
+        "unmatched": ["data", "file", "metadata", "text"]
+      },
+      "PasswordOAuthFlow": {
+        "message": null,
+        "unmatched": ["refreshUrl", "scopes", "tokenUrl"]
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "auditConfigs": {"class": "repeated"},
+          "bindings": {"class": "repeated"}
+        }
+      },
+      "PricingExpression": {
+        "message": "google.cloud.billing.v1.PricingExpression",
+        "members": {
+          "usageUnitDescription": {"class": "scalar"},
+          "baseUnitConversionFactor": {"class": "scalar"},
+          "usageUnit": {"class": "scalar"},
+          "baseUnitDescription": {"class": "scalar"},
+          "displayQuantity": {"class": "scalar"},
+          "baseUnit": {"class": "scalar"},
+          "tieredRates": {"class": "repeated"}
+        }
+      },
+      "PricingInfo": {
+        "message": "google.cloud.billing.v1.PricingInfo",
+        "members": {
+          "effectiveTime": {"class": "message", "wkt": "Timestamp"},
+          "pricingExpression": {"class": "message"},
+          "currencyConversionRate": {"class": "scalar"},
+          "summary": {"class": "scalar"},
+          "aggregationInfo": {"class": "message"}
+        }
+      },
+      "ProjectBillingInfo": {
+        "message": "google.cloud.billing.v1.ProjectBillingInfo",
+        "members": {
+          "billingAccountName": {"class": "scalar"},
+          "projectId": {"class": "scalar"},
+          "billingEnabled": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "PushNotificationConfig": {
+        "message": null,
+        "unmatched": ["authentication", "id", "token", "url"]
+      },
+      "Security": {
+        "message": null,
+        "unmatched": ["schemes"]
+      },
+      "SecurityScheme": {
+        "message": null,
+        "unmatched": ["apiKeySecurityScheme", "httpAuthSecurityScheme", "mtlsSecurityScheme", "oauth2SecurityScheme", "openIdConnectSecurityScheme"]
+      },
+      "SendMessageConfiguration": {
+        "message": null,
+        "unmatched": ["acceptedOutputModes", "blocking", "historyLength", "pushNotification"]
+      },
+      "SendMessageRequest": {
+        "message": null,
+        "unmatched": ["configuration", "message", "metadata", "tenant"]
+      },
+      "SendMessageResponse": {
+        "message": null,
+        "unmatched": ["message", "task"]
+      },
+      "Service": {
+        "message": "google.cloud.billing.v1.Service",
+        "members": {
+          "serviceId": {"class": "scalar"},
+          "businessEntityName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "policy": {"class": "message"}
+        }
+      },
+      "Sku": {
+        "message": "google.cloud.billing.v1.Sku",
+        "members": {
+          "category": {"class": "message"},
+          "name": {"class": "scalar"},
+          "pricingInfo": {"class": "repeated"},
+          "serviceRegions": {"class": "repeated"},
+          "skuId": {"class": "scalar"},
+          "serviceProviderName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "geoTaxonomy": {"class": "message"}
+        }
+      },
+      "StreamResponse": {
+        "message": null,
+        "unmatched": ["artifactUpdate", "message", "statusUpdate", "task"]
+      },
+      "StringList": {
+        "message": null,
+        "unmatched": ["list"]
+      },
+      "Task": {
+        "message": null,
+        "unmatched": ["artifacts", "contextId", "history", "id", "metadata", "status"]
+      },
+      "TaskArtifactUpdateEvent": {
+        "message": null,
+        "unmatched": ["append", "artifact", "contextId", "lastChunk", "metadata", "taskId"]
+      },
+      "TaskPushNotificationConfig": {
+        "message": null,
+        "unmatched": ["name", "pushNotificationConfig"]
+      },
+      "TaskStatus": {
+        "message": null,
+        "unmatched": ["message", "state", "timestamp"]
+      },
+      "TaskStatusUpdateEvent": {
+        "message": null,
+        "unmatched": ["contextId", "final", "metadata", "status", "taskId"]
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TierRate": {
+        "message": "google.cloud.billing.v1.PricingExpression.TierRate",
+        "members": {
+          "startUsageAmount": {"class": "scalar"},
+          "unitPrice": {"class": "message"}
+        }
+      }
+    }
+  }
+}

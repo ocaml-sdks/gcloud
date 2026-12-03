@@ -1,0 +1,239 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of websecurityscanner:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.websecurityscanner.v1"
+    ],
+    "schemas": {
+      "Authentication": {
+        "message": "google.cloud.websecurityscanner.v1.ScanConfig.Authentication",
+        "members": {
+          "googleAccount": {"class": "oneof", "oneof": "authentication"},
+          "customAccount": {"class": "oneof", "oneof": "authentication"},
+          "iapCredential": {"class": "oneof", "oneof": "authentication"}
+        }
+      },
+      "CrawledUrl": {
+        "message": "google.cloud.websecurityscanner.v1.CrawledUrl",
+        "members": {
+          "httpMethod": {"class": "scalar"},
+          "url": {"class": "scalar"},
+          "body": {"class": "scalar"}
+        }
+      },
+      "CustomAccount": {
+        "message": "google.cloud.websecurityscanner.v1.ScanConfig.Authentication.CustomAccount",
+        "members": {
+          "username": {"class": "scalar"},
+          "loginUrl": {"class": "scalar"},
+          "password": {"class": "scalar"}
+        }
+      },
+      "Finding": {
+        "message": "google.cloud.websecurityscanner.v1.Finding",
+        "members": {
+          "httpMethod": {"class": "scalar"},
+          "xss": {"class": "message"},
+          "finalUrl": {"class": "scalar"},
+          "vulnerableParameters": {"class": "message"},
+          "name": {"class": "scalar"},
+          "reproductionUrl": {"class": "scalar"},
+          "trackingId": {"class": "scalar"},
+          "body": {"class": "scalar"},
+          "form": {"class": "message"},
+          "violatingResource": {"class": "message"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"},
+          "fuzzedUrl": {"class": "scalar"},
+          "frameUrl": {"class": "scalar"},
+          "findingType": {"class": "scalar"},
+          "xxe": {"class": "message"},
+          "vulnerableHeaders": {"class": "message"},
+          "outdatedLibrary": {"class": "message"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "FindingTypeStats": {
+        "message": "google.cloud.websecurityscanner.v1.FindingTypeStats",
+        "members": {
+          "findingType": {"class": "scalar"},
+          "findingCount": {"class": "scalar"}
+        }
+      },
+      "Form": {
+        "message": "google.cloud.websecurityscanner.v1.Form",
+        "members": {
+          "fields": {"class": "repeated"},
+          "actionUri": {"class": "scalar"}
+        }
+      },
+      "GoogleAccount": {
+        "message": "google.cloud.websecurityscanner.v1.ScanConfig.Authentication.GoogleAccount",
+        "members": {
+          "username": {"class": "scalar"},
+          "password": {"class": "scalar"}
+        }
+      },
+      "Header": {
+        "message": "google.cloud.websecurityscanner.v1.VulnerableHeaders.Header",
+        "members": {
+          "value": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "IapCredential": {
+        "message": "google.cloud.websecurityscanner.v1.ScanConfig.Authentication.IapCredential",
+        "members": {
+          "iapTestServiceAccountInfo": {"class": "oneof", "oneof": "iap_credentials"}
+        }
+      },
+      "IapTestServiceAccountInfo": {
+        "message": "google.cloud.websecurityscanner.v1.ScanConfig.Authentication.IapCredential.IapTestServiceAccountInfo",
+        "members": {
+          "targetAudienceClientId": {"class": "scalar"}
+        }
+      },
+      "ListCrawledUrlsResponse": {
+        "message": "google.cloud.websecurityscanner.v1.ListCrawledUrlsResponse",
+        "members": {
+          "crawledUrls": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListFindingTypeStatsResponse": {
+        "message": "google.cloud.websecurityscanner.v1.ListFindingTypeStatsResponse",
+        "members": {
+          "findingTypeStats": {"class": "repeated"}
+        }
+      },
+      "ListFindingsResponse": {
+        "message": "google.cloud.websecurityscanner.v1.ListFindingsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "findings": {"class": "repeated"}
+        }
+      },
+      "ListScanConfigsResponse": {
+        "message": "google.cloud.websecurityscanner.v1.ListScanConfigsResponse",
+        "members": {
+          "scanConfigs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListScanRunsResponse": {
+        "message": "google.cloud.websecurityscanner.v1.ListScanRunsResponse",
+        "members": {
+          "scanRuns": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "OutdatedLibrary": {
+        "message": "google.cloud.websecurityscanner.v1.OutdatedLibrary",
+        "members": {
+          "libraryName": {"class": "scalar"},
+          "learnMoreUrls": {"class": "repeated"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "ScanConfig": {
+        "message": "google.cloud.websecurityscanner.v1.ScanConfig",
+        "members": {
+          "startingUrls": {"class": "repeated"},
+          "userAgent": {"class": "enum", "zero": "USER_AGENT_UNSPECIFIED"},
+          "maxQps": {"class": "scalar"},
+          "blacklistPatterns": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "ignoreHttpStatusErrors": {"class": "scalar"},
+          "schedule": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "managedScan": {"class": "scalar"},
+          "riskLevel": {"class": "enum", "zero": "RISK_LEVEL_UNSPECIFIED"},
+          "exportToSecurityCommandCenter": {"class": "enum", "zero": "EXPORT_TO_SECURITY_COMMAND_CENTER_UNSPECIFIED"},
+          "staticIpScan": {"class": "scalar"},
+          "authentication": {"class": "message"}
+        },
+        "unmatched": ["latestRun", "targetPlatforms"]
+      },
+      "ScanConfigError": {
+        "message": "google.cloud.websecurityscanner.v1.ScanConfigError",
+        "members": {
+          "code": {"class": "enum", "zero": "CODE_UNSPECIFIED"},
+          "fieldName": {"class": "scalar"}
+        }
+      },
+      "ScanRun": {
+        "message": "google.cloud.websecurityscanner.v1.ScanRun",
+        "members": {
+          "progressPercent": {"class": "scalar"},
+          "urlsCrawledCount": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "errorTrace": {"class": "message"},
+          "urlsTestedCount": {"class": "scalar"},
+          "hasVulnerabilities": {"class": "scalar"},
+          "resultState": {"class": "enum", "zero": "RESULT_STATE_UNSPECIFIED"},
+          "executionState": {"class": "enum", "zero": "EXECUTION_STATE_UNSPECIFIED"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "warningTraces": {"class": "repeated"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ScanRunErrorTrace": {
+        "message": "google.cloud.websecurityscanner.v1.ScanRunErrorTrace",
+        "members": {
+          "code": {"class": "enum", "zero": "CODE_UNSPECIFIED"},
+          "scanConfigError": {"class": "message"},
+          "mostCommonHttpErrorCode": {"class": "scalar"}
+        }
+      },
+      "ScanRunWarningTrace": {
+        "message": "google.cloud.websecurityscanner.v1.ScanRunWarningTrace",
+        "members": {
+          "code": {"class": "enum", "zero": "CODE_UNSPECIFIED"}
+        }
+      },
+      "Schedule": {
+        "message": "google.cloud.websecurityscanner.v1.ScanConfig.Schedule",
+        "members": {
+          "scheduleTime": {"class": "message", "wkt": "Timestamp"},
+          "intervalDurationDays": {"class": "scalar"}
+        }
+      },
+      "ViolatingResource": {
+        "message": "google.cloud.websecurityscanner.v1.ViolatingResource",
+        "members": {
+          "resourceUrl": {"class": "scalar"},
+          "contentType": {"class": "scalar"}
+        }
+      },
+      "VulnerableHeaders": {
+        "message": "google.cloud.websecurityscanner.v1.VulnerableHeaders",
+        "members": {
+          "headers": {"class": "repeated"},
+          "missingHeaders": {"class": "repeated"}
+        }
+      },
+      "VulnerableParameters": {
+        "message": "google.cloud.websecurityscanner.v1.VulnerableParameters",
+        "members": {
+          "parameterNames": {"class": "repeated"}
+        }
+      },
+      "Xss": {
+        "message": "google.cloud.websecurityscanner.v1.Xss",
+        "members": {
+          "errorMessage": {"class": "scalar"},
+          "stackTraces": {"class": "repeated"},
+          "attackVector": {"class": "enum", "zero": "ATTACK_VECTOR_UNSPECIFIED"},
+          "storedXssSeedingUrl": {"class": "scalar"}
+        }
+      },
+      "Xxe": {
+        "message": "google.cloud.websecurityscanner.v1.Xxe",
+        "members": {
+          "payloadValue": {"class": "scalar"},
+          "payloadLocation": {"class": "enum", "zero": "LOCATION_UNSPECIFIED"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1561 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of migrationcenter:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.migrationcenter.v1"
+    ],
+    "schemas": {
+      "AddAssetsToGroupRequest": {
+        "message": "google.cloud.migrationcenter.v1.AddAssetsToGroupRequest",
+        "members": {
+          "assets": {"class": "message"},
+          "requestId": {"class": "scalar"},
+          "allowExisting": {"class": "scalar"}
+        }
+      },
+      "AggregateAssetsValuesRequest": {
+        "message": "google.cloud.migrationcenter.v1.AggregateAssetsValuesRequest",
+        "members": {
+          "aggregations": {"class": "repeated"},
+          "filter": {"class": "scalar"}
+        },
+        "unmatched": ["showHidden"]
+      },
+      "AggregateAssetsValuesResponse": {
+        "message": "google.cloud.migrationcenter.v1.AggregateAssetsValuesResponse",
+        "members": {
+          "results": {"class": "repeated"}
+        }
+      },
+      "Aggregation": {
+        "message": "google.cloud.migrationcenter.v1.Aggregation",
+        "members": {
+          "sum": {"class": "oneof", "oneof": "aggregation_function"},
+          "count": {"class": "oneof", "oneof": "aggregation_function"},
+          "histogram": {"class": "oneof", "oneof": "aggregation_function"},
+          "field": {"class": "scalar"},
+          "frequency": {"class": "oneof", "oneof": "aggregation_function"}
+        }
+      },
+      "AggregationHistogram": {
+        "message": "google.cloud.migrationcenter.v1.Aggregation.Histogram",
+        "members": {
+          "lowerBounds": {"class": "repeated"}
+        }
+      },
+      "AggregationResult": {
+        "message": "google.cloud.migrationcenter.v1.AggregationResult",
+        "members": {
+          "frequency": {"class": "oneof", "oneof": "result"},
+          "field": {"class": "scalar"},
+          "histogram": {"class": "oneof", "oneof": "result"},
+          "sum": {"class": "oneof", "oneof": "result"},
+          "count": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "AggregationResultCount": {
+        "message": "google.cloud.migrationcenter.v1.AggregationResult.Count",
+        "members": {
+          "value": {"class": "scalar"}
+        }
+      },
+      "AggregationResultFrequency": {
+        "message": "google.cloud.migrationcenter.v1.AggregationResult.Frequency",
+        "members": {
+          "values": {"class": "map"}
+        }
+      },
+      "AggregationResultHistogram": {
+        "message": "google.cloud.migrationcenter.v1.AggregationResult.Histogram",
+        "members": {
+          "buckets": {"class": "repeated"}
+        }
+      },
+      "AggregationResultHistogramBucket": {
+        "message": "google.cloud.migrationcenter.v1.AggregationResult.Histogram.Bucket",
+        "members": {
+          "upperBound": {"class": "scalar"},
+          "count": {"class": "scalar"},
+          "lowerBound": {"class": "scalar"}
+        }
+      },
+      "AggregationResultSum": {
+        "message": "google.cloud.migrationcenter.v1.AggregationResult.Sum",
+        "members": {
+          "value": {"class": "scalar"}
+        }
+      },
+      "Asset": {
+        "message": "google.cloud.migrationcenter.v1.Asset",
+        "members": {
+          "performanceData": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "assignedGroups": {"class": "repeated"},
+          "insightList": {"class": "message"},
+          "sources": {"class": "repeated"},
+          "attributes": {"class": "map"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "machineDetails": {"class": "oneof", "oneof": "AssetDetails"}
+        },
+        "unmatched": ["databaseDeploymentDetails", "databaseDetails", "hidden", "hideReason", "hideTime", "title"]
+      },
+      "AssetFrame": {
+        "message": "google.cloud.migrationcenter.v1.AssetFrame",
+        "members": {
+          "performanceSamples": {"class": "repeated"},
+          "attributes": {"class": "map"},
+          "machineDetails": {"class": "oneof", "oneof": "FrameData"},
+          "reportTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "traceToken": {"class": "scalar"}
+        },
+        "unmatched": ["collectionType", "databaseDeploymentDetails", "databaseDetails"]
+      },
+      "AssetList": {
+        "message": "google.cloud.migrationcenter.v1.AssetList",
+        "members": {
+          "assetIds": {"class": "repeated"}
+        }
+      },
+      "AssetPerformanceData": {
+        "message": "google.cloud.migrationcenter.v1.AssetPerformanceData",
+        "members": {
+          "dailyResourceUsageAggregations": {"class": "repeated"}
+        }
+      },
+      "AssetsExportJob": {
+        "message": null,
+        "unmatched": ["condition", "createTime", "inventory", "labels", "name", "networkDependencies", "performanceData", "recentExecutions", "showHidden", "signedUriDestination", "updateTime"]
+      },
+      "AssetsExportJobExecution": {
+        "message": null,
+        "unmatched": ["endTime", "executionId", "expireTime", "requestedAssetCount", "result", "startTime"]
+      },
+      "AssetsExportJobExecutionResult": {
+        "message": null,
+        "unmatched": ["error", "outputFiles", "signedUris"]
+      },
+      "AssetsExportJobExportCondition": {
+        "message": null,
+        "unmatched": ["filter"]
+      },
+      "AssetsExportJobPerformanceData": {
+        "message": null,
+        "unmatched": ["maxDays"]
+      },
+      "AwsEc2PlatformDetails": {
+        "message": "google.cloud.migrationcenter.v1.AwsEc2PlatformDetails",
+        "members": {
+          "machineTypeLabel": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        },
+        "unmatched": ["hyperthreading"]
+      },
+      "AzureVmPlatformDetails": {
+        "message": "google.cloud.migrationcenter.v1.AzureVmPlatformDetails",
+        "members": {
+          "machineTypeLabel": {"class": "scalar"},
+          "provisioningState": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        },
+        "unmatched": ["hyperthreading"]
+      },
+      "BatchDeleteAssetsRequest": {
+        "message": "google.cloud.migrationcenter.v1.BatchDeleteAssetsRequest",
+        "members": {
+          "names": {"class": "repeated"},
+          "allowMissing": {"class": "scalar"}
+        },
+        "unmatched": ["cascadingRules"]
+      },
+      "BatchUpdateAssetsRequest": {
+        "message": "google.cloud.migrationcenter.v1.BatchUpdateAssetsRequest",
+        "members": {
+          "requests": {"class": "repeated"}
+        }
+      },
+      "BatchUpdateAssetsResponse": {
+        "message": "google.cloud.migrationcenter.v1.BatchUpdateAssetsResponse",
+        "members": {
+          "assets": {"class": "repeated"}
+        }
+      },
+      "BiosDetails": {
+        "message": "google.cloud.migrationcenter.v1.BiosDetails",
+        "members": {
+          "biosName": {"class": "scalar"},
+          "releaseDate": {"class": "message"},
+          "id": {"class": "scalar"},
+          "manufacturer": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "smbiosUuid": {"class": "scalar"}
+        }
+      },
+      "CascadingRule": {
+        "message": null,
+        "unmatched": ["cascadeLogicalDbs"]
+      },
+      "ComputeEngineMigrationTarget": {
+        "message": "google.cloud.migrationcenter.v1.ComputeEngineMigrationTarget",
+        "members": {
+          "shape": {"class": "message"}
+        }
+      },
+      "ComputeEnginePreferences": {
+        "message": "google.cloud.migrationcenter.v1.ComputeEnginePreferences",
+        "members": {
+          "licenseType": {"class": "enum", "zero": "LICENSE_TYPE_UNSPECIFIED"},
+          "machinePreferences": {"class": "message"}
+        },
+        "unmatched": ["persistentDiskType"]
+      },
+      "ComputeEngineShapeDescriptor": {
+        "message": "google.cloud.migrationcenter.v1.ComputeEngineShapeDescriptor",
+        "members": {
+          "series": {"class": "scalar"},
+          "logicalCoreCount": {"class": "scalar"},
+          "machineType": {"class": "scalar"},
+          "physicalCoreCount": {"class": "scalar"},
+          "storage": {"class": "repeated"},
+          "memoryMb": {"class": "scalar"}
+        }
+      },
+      "ComputeStorageDescriptor": {
+        "message": "google.cloud.migrationcenter.v1.ComputeStorageDescriptor",
+        "members": {
+          "type": {"class": "enum", "zero": "PERSISTENT_DISK_TYPE_UNSPECIFIED"},
+          "sizeGb": {"class": "scalar"}
+        }
+      },
+      "CpuUsageSample": {
+        "message": "google.cloud.migrationcenter.v1.CpuUsageSample",
+        "members": {
+          "utilizedPercentage": {"class": "scalar"}
+        }
+      },
+      "CsvOutputFile": {
+        "message": null,
+        "unmatched": ["columnsCount", "rowCount", "signedUri"]
+      },
+      "DailyResourceUsageAggregation": {
+        "message": "google.cloud.migrationcenter.v1.DailyResourceUsageAggregation",
+        "members": {
+          "network": {"class": "message"},
+          "memory": {"class": "message"},
+          "disk": {"class": "message"},
+          "date": {"class": "message"},
+          "cpu": {"class": "message"}
+        }
+      },
+      "DailyResourceUsageAggregationCPU": {
+        "message": "google.cloud.migrationcenter.v1.DailyResourceUsageAggregation.CPU",
+        "members": {
+          "utilizationPercentage": {"class": "message"}
+        }
+      },
+      "DailyResourceUsageAggregationDisk": {
+        "message": "google.cloud.migrationcenter.v1.DailyResourceUsageAggregation.Disk",
+        "members": {
+          "iops": {"class": "message"}
+        },
+        "unmatched": ["readIops", "writeIops"]
+      },
+      "DailyResourceUsageAggregationMemory": {
+        "message": "google.cloud.migrationcenter.v1.DailyResourceUsageAggregation.Memory",
+        "members": {
+          "utilizationPercentage": {"class": "message"}
+        }
+      },
+      "DailyResourceUsageAggregationNetwork": {
+        "message": "google.cloud.migrationcenter.v1.DailyResourceUsageAggregation.Network",
+        "members": {
+          "ingressBps": {"class": "message"},
+          "egressBps": {"class": "message"}
+        }
+      },
+      "DailyResourceUsageAggregationStats": {
+        "message": "google.cloud.migrationcenter.v1.DailyResourceUsageAggregation.Stats",
+        "members": {
+          "peak": {"class": "scalar"},
+          "average": {"class": "scalar"},
+          "ninteyFifthPercentile": {"class": "scalar"},
+          "median": {"class": "scalar"}
+        }
+      },
+      "DatabaseDeploymentDetails": {
+        "message": null,
+        "unmatched": ["aggregatedStats", "awsRds", "edition", "generatedId", "manualUniqueId", "mysql", "postgresql", "sqlServer", "topology", "version"]
+      },
+      "DatabaseDeploymentDetailsAggregatedStats": {
+        "message": null,
+        "unmatched": ["databaseCount"]
+      },
+      "DatabaseDeploymentTopology": {
+        "message": null,
+        "unmatched": ["coreCount", "coreLimit", "diskAllocatedBytes", "diskUsedBytes", "instances", "memoryBytes", "memoryLimitBytes", "physicalCoreCount", "physicalCoreLimit"]
+      },
+      "DatabaseDetails": {
+        "message": null,
+        "unmatched": ["allocatedStorageBytes", "databaseName", "parentDatabaseDeployment", "schemas"]
+      },
+      "DatabaseDetailsParentDatabaseDeployment": {
+        "message": null,
+        "unmatched": ["generatedId", "manualUniqueId"]
+      },
+      "DatabaseInstance": {
+        "message": null,
+        "unmatched": ["instanceName", "network", "role"]
+      },
+      "DatabaseInstanceNetwork": {
+        "message": null,
+        "unmatched": ["hostNames", "ipAddresses", "primaryMacAddress"]
+      },
+      "DatabaseObjects": {
+        "message": null,
+        "unmatched": ["category", "count"]
+      },
+      "DatabaseSchema": {
+        "message": null,
+        "unmatched": ["mysql", "objects", "postgresql", "schemaName", "sqlServer", "tablesSizeBytes"]
+      },
+      "Date": {
+        "message": "google.type.Date",
+        "members": {
+          "year": {"class": "scalar"},
+          "day": {"class": "scalar"},
+          "month": {"class": "scalar"}
+        }
+      },
+      "DiscoveryClient": {
+        "message": null,
+        "unmatched": ["createTime", "description", "displayName", "errors", "expireTime", "heartbeatTime", "labels", "name", "serviceAccount", "signalsEndpoint", "source", "state", "ttl", "updateTime", "version"]
+      },
+      "DiskEntry": {
+        "message": "google.cloud.migrationcenter.v1.DiskEntry",
+        "members": {
+          "diskLabel": {"class": "scalar"},
+          "partitions": {"class": "message"},
+          "hwAddress": {"class": "scalar"},
+          "freeBytes": {"class": "scalar"},
+          "diskLabelType": {"class": "scalar"},
+          "interfaceType": {"class": "enum", "zero": "INTERFACE_TYPE_UNSPECIFIED"},
+          "vmware": {"class": "oneof", "oneof": "platform_specific"},
+          "capacityBytes": {"class": "scalar"}
+        }
+      },
+      "DiskEntryList": {
+        "message": "google.cloud.migrationcenter.v1.DiskEntryList",
+        "members": {
+          "entries": {"class": "repeated"}
+        }
+      },
+      "DiskPartition": {
+        "message": "google.cloud.migrationcenter.v1.DiskPartition",
+        "members": {
+          "fileSystem": {"class": "scalar"},
+          "freeBytes": {"class": "scalar"},
+          "mountPoint": {"class": "scalar"},
+          "capacityBytes": {"class": "scalar"},
+          "uuid": {"class": "scalar"},
+          "subPartitions": {"class": "message"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "DiskPartitionDetails": {
+        "message": null,
+        "unmatched": ["freeSpaceBytes", "partitions", "totalCapacityBytes"]
+      },
+      "DiskPartitionList": {
+        "message": "google.cloud.migrationcenter.v1.DiskPartitionList",
+        "members": {
+          "entries": {"class": "repeated"}
+        }
+      },
+      "DiskUsageSample": {
+        "message": "google.cloud.migrationcenter.v1.DiskUsageSample",
+        "members": {
+          "averageIops": {"class": "scalar"}
+        },
+        "unmatched": ["averageReadIops", "averageWriteIops"]
+      },
+      "ErrorFrame": {
+        "message": "google.cloud.migrationcenter.v1.ErrorFrame",
+        "members": {
+          "violations": {"class": "repeated"},
+          "originalFrame": {"class": "message"},
+          "ingestionTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ExecutionReport": {
+        "message": "google.cloud.migrationcenter.v1.ExecutionReport",
+        "members": {
+          "framesReported": {"class": "scalar"},
+          "totalRowsCount": {"class": "scalar"},
+          "executionErrors": {"class": "message"}
+        }
+      },
+      "FileValidationReport": {
+        "message": "google.cloud.migrationcenter.v1.FileValidationReport",
+        "members": {
+          "fileName": {"class": "scalar"},
+          "rowErrors": {"class": "repeated"},
+          "fileErrors": {"class": "repeated"},
+          "partialReport": {"class": "scalar"}
+        }
+      },
+      "FitDescriptor": {
+        "message": "google.cloud.migrationcenter.v1.FitDescriptor",
+        "members": {
+          "fitLevel": {"class": "enum", "zero": "FIT_LEVEL_UNSPECIFIED"}
+        }
+      },
+      "FrameViolationEntry": {
+        "message": "google.cloud.migrationcenter.v1.FrameViolationEntry",
+        "members": {
+          "field": {"class": "scalar"},
+          "violation": {"class": "scalar"}
+        }
+      },
+      "Frames": {
+        "message": "google.cloud.migrationcenter.v1.Frames",
+        "members": {
+          "framesData": {"class": "repeated"}
+        }
+      },
+      "FstabEntry": {
+        "message": "google.cloud.migrationcenter.v1.FstabEntry",
+        "members": {
+          "file": {"class": "scalar"},
+          "spec": {"class": "scalar"},
+          "passno": {"class": "scalar"},
+          "freq": {"class": "scalar"},
+          "mntops": {"class": "scalar"},
+          "vfstype": {"class": "scalar"}
+        }
+      },
+      "FstabEntryList": {
+        "message": "google.cloud.migrationcenter.v1.FstabEntryList",
+        "members": {
+          "entries": {"class": "repeated"}
+        }
+      },
+      "GenericInsight": {
+        "message": "google.cloud.migrationcenter.v1.GenericInsight",
+        "members": {
+          "defaultMessage": {"class": "scalar"},
+          "additionalInformation": {"class": "repeated"},
+          "messageId": {"class": "scalar"}
+        }
+      },
+      "GenericPlatformDetails": {
+        "message": "google.cloud.migrationcenter.v1.GenericPlatformDetails",
+        "members": {
+          "location": {"class": "scalar"}
+        },
+        "unmatched": ["hyperthreading"]
+      },
+      "Group": {
+        "message": "google.cloud.migrationcenter.v1.Group",
+        "members": {
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GuestConfigDetails": {
+        "message": "google.cloud.migrationcenter.v1.GuestConfigDetails",
+        "members": {
+          "hosts": {"class": "message"},
+          "nfsExports": {"class": "message"},
+          "selinuxMode": {"class": "enum", "zero": "SE_LINUX_MODE_UNSPECIFIED"},
+          "issue": {"class": "scalar"},
+          "fstab": {"class": "message"}
+        }
+      },
+      "GuestInstalledApplication": {
+        "message": "google.cloud.migrationcenter.v1.GuestInstalledApplication",
+        "members": {
+          "installTime": {"class": "message", "wkt": "Timestamp"},
+          "vendor": {"class": "scalar"},
+          "path": {"class": "scalar"},
+          "applicationName": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        },
+        "unmatched": ["licenses"]
+      },
+      "GuestInstalledApplicationList": {
+        "message": "google.cloud.migrationcenter.v1.GuestInstalledApplicationList",
+        "members": {
+          "entries": {"class": "repeated"}
+        }
+      },
+      "GuestOsDetails": {
+        "message": "google.cloud.migrationcenter.v1.GuestOsDetails",
+        "members": {
+          "version": {"class": "scalar"},
+          "family": {"class": "enum", "zero": "OS_FAMILY_UNKNOWN"},
+          "runtime": {"class": "message"},
+          "osName": {"class": "scalar"},
+          "config": {"class": "message"}
+        }
+      },
+      "GuestRuntimeDetails": {
+        "message": "google.cloud.migrationcenter.v1.GuestRuntimeDetails",
+        "members": {
+          "installedApps": {"class": "message"},
+          "network": {"class": "message"},
+          "lastBootTime": {"class": "message", "wkt": "Timestamp"},
+          "machineName": {"class": "scalar"},
+          "domain": {"class": "scalar"},
+          "services": {"class": "message"},
+          "openFileList": {"class": "message"},
+          "processes": {"class": "message"}
+        }
+      },
+      "HostsEntry": {
+        "message": "google.cloud.migrationcenter.v1.HostsEntry",
+        "members": {
+          "hostNames": {"class": "repeated"},
+          "ip": {"class": "scalar"}
+        }
+      },
+      "HostsEntryList": {
+        "message": "google.cloud.migrationcenter.v1.HostsEntryList",
+        "members": {
+          "entries": {"class": "repeated"}
+        }
+      },
+      "ImportDataFile": {
+        "message": "google.cloud.migrationcenter.v1.ImportDataFile",
+        "members": {
+          "name": {"class": "scalar"},
+          "format": {"class": "enum", "zero": "IMPORT_JOB_FORMAT_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "uploadFileInfo": {"class": "oneof", "oneof": "file_info"},
+          "displayName": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "ImportError": {
+        "message": "google.cloud.migrationcenter.v1.ImportError",
+        "members": {
+          "errorDetails": {"class": "scalar"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"}
+        }
+      },
+      "ImportJob": {
+        "message": "google.cloud.migrationcenter.v1.ImportJob",
+        "members": {
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "completeTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "validationReport": {"class": "oneof", "oneof": "report"},
+          "executionReport": {"class": "oneof", "oneof": "report"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "IMPORT_JOB_STATE_UNSPECIFIED"},
+          "assetSource": {"class": "scalar"}
+        }
+      },
+      "ImportRowError": {
+        "message": "google.cloud.migrationcenter.v1.ImportRowError",
+        "members": {
+          "errors": {"class": "repeated"},
+          "vmName": {"class": "scalar"},
+          "vmUuid": {"class": "scalar"},
+          "rowNumber": {"class": "scalar"}
+        },
+        "unmatched": ["archiveError", "assetTitle", "csvError", "xlsxError"]
+      },
+      "ImportRowErrorArchiveErrorDetails": {
+        "message": null,
+        "unmatched": ["csvError", "filePath"]
+      },
+      "ImportRowErrorCsvErrorDetails": {
+        "message": null,
+        "unmatched": ["rowNumber"]
+      },
+      "ImportRowErrorXlsxErrorDetails": {
+        "message": null,
+        "unmatched": ["rowNumber", "sheet"]
+      },
+      "Insight": {
+        "message": "google.cloud.migrationcenter.v1.Insight",
+        "members": {
+          "migrationInsight": {"class": "oneof", "oneof": "insight"},
+          "genericInsight": {"class": "oneof", "oneof": "insight"}
+        }
+      },
+      "InsightList": {
+        "message": "google.cloud.migrationcenter.v1.InsightList",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "insights": {"class": "repeated"}
+        }
+      },
+      "ListAssetsExportJobsResponse": {
+        "message": null,
+        "unmatched": ["assetsExportJobs", "nextPageToken"]
+      },
+      "ListAssetsResponse": {
+        "message": "google.cloud.migrationcenter.v1.ListAssetsResponse",
+        "members": {
+          "assets": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListDiscoveryClientsResponse": {
+        "message": null,
+        "unmatched": ["discoveryClients", "nextPageToken", "unreachable"]
+      },
+      "ListErrorFramesResponse": {
+        "message": "google.cloud.migrationcenter.v1.ListErrorFramesResponse",
+        "members": {
+          "errorFrames": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListGroupsResponse": {
+        "message": "google.cloud.migrationcenter.v1.ListGroupsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "groups": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListImportDataFilesResponse": {
+        "message": "google.cloud.migrationcenter.v1.ListImportDataFilesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "importDataFiles": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListImportJobsResponse": {
+        "message": "google.cloud.migrationcenter.v1.ListImportJobsResponse",
+        "members": {
+          "importJobs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListPreferenceSetsResponse": {
+        "message": "google.cloud.migrationcenter.v1.ListPreferenceSetsResponse",
+        "members": {
+          "preferenceSets": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListRelationsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "relations"]
+      },
+      "ListReportConfigsResponse": {
+        "message": "google.cloud.migrationcenter.v1.ListReportConfigsResponse",
+        "members": {
+          "reportConfigs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListReportsResponse": {
+        "message": "google.cloud.migrationcenter.v1.ListReportsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "reports": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSourcesResponse": {
+        "message": "google.cloud.migrationcenter.v1.ListSourcesResponse",
+        "members": {
+          "sources": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "MachineArchitectureDetails": {
+        "message": "google.cloud.migrationcenter.v1.MachineArchitectureDetails",
+        "members": {
+          "cpuSocketCount": {"class": "scalar"},
+          "vendor": {"class": "scalar"},
+          "cpuArchitecture": {"class": "scalar"},
+          "firmwareType": {"class": "enum", "zero": "FIRMWARE_TYPE_UNSPECIFIED"},
+          "cpuName": {"class": "scalar"},
+          "bios": {"class": "message"},
+          "cpuThreadCount": {"class": "scalar"},
+          "hyperthreading": {"class": "enum", "zero": "CPU_HYPER_THREADING_UNSPECIFIED"}
+        },
+        "unmatched": ["cpuManufacturer"]
+      },
+      "MachineDetails": {
+        "message": "google.cloud.migrationcenter.v1.MachineDetails",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "memoryMb": {"class": "scalar"},
+          "network": {"class": "message"},
+          "coreCount": {"class": "scalar"},
+          "disks": {"class": "message"},
+          "powerState": {"class": "enum", "zero": "POWER_STATE_UNSPECIFIED"},
+          "platform": {"class": "message"},
+          "architecture": {"class": "message"},
+          "guestOs": {"class": "message"},
+          "uuid": {"class": "scalar"},
+          "machineName": {"class": "scalar"}
+        },
+        "unmatched": ["diskPartitions"]
+      },
+      "MachineDiskDetails": {
+        "message": "google.cloud.migrationcenter.v1.MachineDiskDetails",
+        "members": {
+          "disks": {"class": "message"},
+          "totalFreeBytes": {"class": "scalar"},
+          "totalCapacityBytes": {"class": "scalar"}
+        }
+      },
+      "MachineNetworkDetails": {
+        "message": "google.cloud.migrationcenter.v1.MachineNetworkDetails",
+        "members": {
+          "primaryIpAddress": {"class": "scalar"},
+          "adapters": {"class": "message"},
+          "primaryMacAddress": {"class": "scalar"},
+          "publicIpAddress": {"class": "scalar"}
+        },
+        "unmatched": ["defaultGateway"]
+      },
+      "MachinePreferences": {
+        "message": "google.cloud.migrationcenter.v1.MachinePreferences",
+        "members": {
+          "allowedMachineSeries": {"class": "repeated"}
+        }
+      },
+      "MachineSeries": {
+        "message": "google.cloud.migrationcenter.v1.MachineSeries",
+        "members": {
+          "code": {"class": "scalar"}
+        }
+      },
+      "MemoryUsageSample": {
+        "message": "google.cloud.migrationcenter.v1.MemoryUsageSample",
+        "members": {
+          "utilizedPercentage": {"class": "scalar"}
+        }
+      },
+      "MigrationInsight": {
+        "message": "google.cloud.migrationcenter.v1.MigrationInsight",
+        "members": {
+          "computeEngineTarget": {"class": "oneof", "oneof": "migration_target"},
+          "fit": {"class": "message"}
+        }
+      },
+      "Money": {
+        "message": "google.type.Money",
+        "members": {
+          "currencyCode": {"class": "scalar"},
+          "units": {"class": "scalar"},
+          "nanos": {"class": "scalar"}
+        }
+      },
+      "MySqlPlugin": {
+        "message": null,
+        "unmatched": ["enabled", "plugin", "version"]
+      },
+      "MySqlProperty": {
+        "message": null,
+        "unmatched": ["enabled", "numericValue", "property"]
+      },
+      "MySqlSchemaDetails": {
+        "message": null,
+        "unmatched": ["storageEngines"]
+      },
+      "MySqlStorageEngineDetails": {
+        "message": null,
+        "unmatched": ["encryptedTableCount", "engine", "tableCount"]
+      },
+      "MySqlVariable": {
+        "message": null,
+        "unmatched": ["category", "value", "variable"]
+      },
+      "MysqlDatabaseDeployment": {
+        "message": null,
+        "unmatched": ["plugins", "properties", "resourceGroupsCount", "variables"]
+      },
+      "NetworkAdapterDetails": {
+        "message": "google.cloud.migrationcenter.v1.NetworkAdapterDetails",
+        "members": {
+          "adapterType": {"class": "scalar"},
+          "addresses": {"class": "message"},
+          "macAddress": {"class": "scalar"}
+        }
+      },
+      "NetworkAdapterList": {
+        "message": "google.cloud.migrationcenter.v1.NetworkAdapterList",
+        "members": {
+          "entries": {"class": "repeated"}
+        }
+      },
+      "NetworkAddress": {
+        "message": "google.cloud.migrationcenter.v1.NetworkAddress",
+        "members": {
+          "bcast": {"class": "scalar"},
+          "assignment": {"class": "enum", "zero": "ADDRESS_ASSIGNMENT_UNSPECIFIED"},
+          "subnetMask": {"class": "scalar"},
+          "ipAddress": {"class": "scalar"},
+          "fqdn": {"class": "scalar"}
+        }
+      },
+      "NetworkAddressList": {
+        "message": "google.cloud.migrationcenter.v1.NetworkAddressList",
+        "members": {
+          "entries": {"class": "repeated"}
+        }
+      },
+      "NetworkConnection": {
+        "message": "google.cloud.migrationcenter.v1.NetworkConnection",
+        "members": {
+          "pid": {"class": "scalar"},
+          "processName": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "localPort": {"class": "scalar"},
+          "localIpAddress": {"class": "scalar"},
+          "protocol": {"class": "scalar"},
+          "remoteIpAddress": {"class": "scalar"},
+          "remotePort": {"class": "scalar"}
+        }
+      },
+      "NetworkConnectionList": {
+        "message": "google.cloud.migrationcenter.v1.NetworkConnectionList",
+        "members": {
+          "entries": {"class": "repeated"}
+        }
+      },
+      "NetworkUsageSample": {
+        "message": "google.cloud.migrationcenter.v1.NetworkUsageSample",
+        "members": {
+          "averageIngressBps": {"class": "scalar"},
+          "averageEgressBps": {"class": "scalar"}
+        }
+      },
+      "NfsExport": {
+        "message": "google.cloud.migrationcenter.v1.NfsExport",
+        "members": {
+          "exportDirectory": {"class": "scalar"},
+          "hosts": {"class": "repeated"}
+        }
+      },
+      "NfsExportList": {
+        "message": "google.cloud.migrationcenter.v1.NfsExportList",
+        "members": {
+          "entries": {"class": "repeated"}
+        }
+      },
+      "OpenFileDetails": {
+        "message": "google.cloud.migrationcenter.v1.OpenFileDetails",
+        "members": {
+          "filePath": {"class": "scalar"},
+          "command": {"class": "scalar"},
+          "user": {"class": "scalar"},
+          "fileType": {"class": "scalar"}
+        }
+      },
+      "OpenFileList": {
+        "message": "google.cloud.migrationcenter.v1.OpenFileList",
+        "members": {
+          "entries": {"class": "repeated"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.migrationcenter.v1.OperationMetadata",
+        "members": {
+          "statusMessage": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"}
+        }
+      },
+      "OutputFile": {
+        "message": null,
+        "unmatched": ["csvOutputFile", "fileSizeBytes", "xlsxOutputFile"]
+      },
+      "OutputFileList": {
+        "message": null,
+        "unmatched": ["entries"]
+      },
+      "PerformanceSample": {
+        "message": "google.cloud.migrationcenter.v1.PerformanceSample",
+        "members": {
+          "disk": {"class": "message"},
+          "cpu": {"class": "message"},
+          "memory": {"class": "message"},
+          "sampleTime": {"class": "message", "wkt": "Timestamp"},
+          "network": {"class": "message"}
+        }
+      },
+      "PhysicalPlatformDetails": {
+        "message": "google.cloud.migrationcenter.v1.PhysicalPlatformDetails",
+        "members": {
+          "location": {"class": "scalar"}
+        },
+        "unmatched": ["hyperthreading"]
+      },
+      "PlatformDetails": {
+        "message": "google.cloud.migrationcenter.v1.PlatformDetails",
+        "members": {
+          "azureVmDetails": {"class": "oneof", "oneof": "vendor_details"},
+          "genericDetails": {"class": "oneof", "oneof": "vendor_details"},
+          "awsEc2Details": {"class": "oneof", "oneof": "vendor_details"},
+          "physicalDetails": {"class": "oneof", "oneof": "vendor_details"},
+          "vmwareDetails": {"class": "oneof", "oneof": "vendor_details"}
+        }
+      },
+      "PostgreSqlDatabaseDeployment": {
+        "message": null,
+        "unmatched": ["properties", "settings"]
+      },
+      "PostgreSqlExtension": {
+        "message": null,
+        "unmatched": ["extension", "version"]
+      },
+      "PostgreSqlProperty": {
+        "message": null,
+        "unmatched": ["enabled", "numericValue", "property"]
+      },
+      "PostgreSqlSchemaDetails": {
+        "message": null,
+        "unmatched": ["foreignTablesCount", "postgresqlExtensions"]
+      },
+      "PostgreSqlSetting": {
+        "message": null,
+        "unmatched": ["boolValue", "intValue", "realValue", "setting", "source", "stringValue", "unit"]
+      },
+      "PreferenceSet": {
+        "message": "google.cloud.migrationcenter.v1.PreferenceSet",
+        "members": {
+          "virtualMachinePreferences": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "RegionPreferences": {
+        "message": "google.cloud.migrationcenter.v1.RegionPreferences",
+        "members": {
+          "preferredRegions": {"class": "repeated"}
+        }
+      },
+      "Relation": {
+        "message": null,
+        "unmatched": ["createTime", "dstAsset", "name", "srcAsset", "type"]
+      },
+      "RemoveAssetsFromGroupRequest": {
+        "message": "google.cloud.migrationcenter.v1.RemoveAssetsFromGroupRequest",
+        "members": {
+          "allowMissing": {"class": "scalar"},
+          "assets": {"class": "message"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "Report": {
+        "message": "google.cloud.migrationcenter.v1.Report",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "summary": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ReportConfig": {
+        "message": "google.cloud.migrationcenter.v1.ReportConfig",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "groupPreferencesetAssignments": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ReportConfigGroupPreferenceSetAssignment": {
+        "message": "google.cloud.migrationcenter.v1.ReportConfig.GroupPreferenceSetAssignment",
+        "members": {
+          "group": {"class": "scalar"},
+          "preferenceSet": {"class": "scalar"}
+        }
+      },
+      "ReportSummary": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary",
+        "members": {
+          "allAssetsStats": {"class": "message"},
+          "groupFindings": {"class": "repeated"}
+        }
+      },
+      "ReportSummaryAssetAggregateStats": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary.AssetAggregateStats",
+        "members": {
+          "coreCountHistogram": {"class": "message"},
+          "totalStorageBytes": {"class": "scalar"},
+          "totalAssets": {"class": "scalar"},
+          "memoryUtilizationChart": {"class": "message"},
+          "totalMemoryBytes": {"class": "scalar"},
+          "operatingSystem": {"class": "message"},
+          "storageUtilizationChart": {"class": "message"},
+          "storageBytesHistogram": {"class": "message"},
+          "totalCores": {"class": "scalar"},
+          "memoryBytesHistogram": {"class": "message"}
+        },
+        "unmatched": ["softwareInstances"]
+      },
+      "ReportSummaryChartData": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary.ChartData",
+        "members": {
+          "dataPoints": {"class": "repeated"}
+        }
+      },
+      "ReportSummaryChartDataDataPoint": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary.ChartData.DataPoint",
+        "members": {
+          "label": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "ReportSummaryComputeEngineFinding": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary.ComputeEngineFinding",
+        "members": {
+          "allocatedDiskTypes": {"class": "repeated"},
+          "allocatedRegions": {"class": "repeated"},
+          "allocatedAssetCount": {"class": "scalar"},
+          "machineSeriesAllocations": {"class": "repeated"}
+        }
+      },
+      "ReportSummaryGroupFinding": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary.GroupFinding",
+        "members": {
+          "overlappingAssetCount": {"class": "scalar"},
+          "assetAggregateStats": {"class": "message"},
+          "description": {"class": "scalar"},
+          "preferenceSetFindings": {"class": "repeated"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "ReportSummaryGroupPreferenceSetFinding": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary.GroupPreferenceSetFinding",
+        "members": {
+          "computeEngineFinding": {"class": "message"},
+          "monthlyCostOther": {"class": "message"},
+          "vmwareEngineFinding": {"class": "message"},
+          "monthlyCostCompute": {"class": "message"},
+          "monthlyCostTotal": {"class": "message"},
+          "monthlyCostNetworkEgress": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "monthlyCostOsLicense": {"class": "message"},
+          "machinePreferences": {"class": "message"},
+          "monthlyCostStorage": {"class": "message"},
+          "soleTenantFinding": {"class": "message"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "ReportSummaryHistogramChartData": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary.HistogramChartData",
+        "members": {
+          "buckets": {"class": "repeated"}
+        }
+      },
+      "ReportSummaryHistogramChartDataBucket": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary.HistogramChartData.Bucket",
+        "members": {
+          "lowerBound": {"class": "scalar"},
+          "upperBound": {"class": "scalar"},
+          "count": {"class": "scalar"}
+        }
+      },
+      "ReportSummaryMachineSeriesAllocation": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary.MachineSeriesAllocation",
+        "members": {
+          "machineSeries": {"class": "message"},
+          "allocatedAssetCount": {"class": "scalar"}
+        }
+      },
+      "ReportSummarySoleTenantFinding": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary.SoleTenantFinding",
+        "members": {
+          "nodeAllocations": {"class": "repeated"},
+          "allocatedRegions": {"class": "repeated"},
+          "allocatedAssetCount": {"class": "scalar"}
+        }
+      },
+      "ReportSummarySoleTenantNodeAllocation": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary.SoleTenantNodeAllocation",
+        "members": {
+          "nodeCount": {"class": "scalar"},
+          "allocatedAssetCount": {"class": "scalar"},
+          "node": {"class": "message"}
+        }
+      },
+      "ReportSummaryUtilizationChartData": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary.UtilizationChartData",
+        "members": {
+          "used": {"class": "scalar"},
+          "free": {"class": "scalar"}
+        }
+      },
+      "ReportSummaryVmwareEngineFinding": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary.VmwareEngineFinding",
+        "members": {
+          "allocatedRegions": {"class": "repeated"},
+          "allocatedAssetCount": {"class": "scalar"},
+          "nodeAllocations": {"class": "repeated"}
+        }
+      },
+      "ReportSummaryVmwareNode": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary.VmwareNode",
+        "members": {
+          "code": {"class": "scalar"}
+        }
+      },
+      "ReportSummaryVmwareNodeAllocation": {
+        "message": "google.cloud.migrationcenter.v1.ReportSummary.VmwareNodeAllocation",
+        "members": {
+          "nodeCount": {"class": "scalar"},
+          "vmwareNode": {"class": "message"},
+          "allocatedAssetCount": {"class": "scalar"}
+        }
+      },
+      "RunAssetsExportJobRequest": {
+        "message": null,
+        "unmatched": ["requestId"]
+      },
+      "RunAssetsExportJobResponse": {
+        "message": null,
+        "unmatched": ["assetsExportJobExecution"]
+      },
+      "RunImportJobRequest": {
+        "message": "google.cloud.migrationcenter.v1.RunImportJobRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "RunningProcess": {
+        "message": "google.cloud.migrationcenter.v1.RunningProcess",
+        "members": {
+          "pid": {"class": "scalar"},
+          "attributes": {"class": "map"},
+          "exePath": {"class": "scalar"},
+          "user": {"class": "scalar"},
+          "cmdline": {"class": "scalar"}
+        }
+      },
+      "RunningProcessList": {
+        "message": "google.cloud.migrationcenter.v1.RunningProcessList",
+        "members": {
+          "entries": {"class": "repeated"}
+        }
+      },
+      "RunningService": {
+        "message": "google.cloud.migrationcenter.v1.RunningService",
+        "members": {
+          "pid": {"class": "scalar"},
+          "cmdline": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "startMode": {"class": "enum", "zero": "START_MODE_UNSPECIFIED"},
+          "serviceName": {"class": "scalar"},
+          "exePath": {"class": "scalar"}
+        }
+      },
+      "RunningServiceList": {
+        "message": "google.cloud.migrationcenter.v1.RunningServiceList",
+        "members": {
+          "entries": {"class": "repeated"}
+        }
+      },
+      "RuntimeNetworkInfo": {
+        "message": "google.cloud.migrationcenter.v1.RuntimeNetworkInfo",
+        "members": {
+          "connections": {"class": "message"},
+          "scanTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "SendDiscoveryClientHeartbeatRequest": {
+        "message": null,
+        "unmatched": ["errors", "version"]
+      },
+      "Settings": {
+        "message": "google.cloud.migrationcenter.v1.Settings",
+        "members": {
+          "preferenceSet": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["disableCloudLogging"]
+      },
+      "SignedUri": {
+        "message": null,
+        "unmatched": ["file", "uri"]
+      },
+      "SignedUriDestination": {
+        "message": null,
+        "unmatched": ["fileFormat"]
+      },
+      "SignedUris": {
+        "message": null,
+        "unmatched": ["signedUris"]
+      },
+      "SoleTenancyPreferences": {
+        "message": "google.cloud.migrationcenter.v1.SoleTenancyPreferences",
+        "members": {
+          "commitmentPlan": {"class": "enum", "zero": "COMMITMENT_PLAN_UNSPECIFIED"},
+          "cpuOvercommitRatio": {"class": "scalar"},
+          "nodeTypes": {"class": "repeated"},
+          "hostMaintenancePolicy": {"class": "enum", "zero": "HOST_MAINTENANCE_POLICY_UNSPECIFIED"}
+        }
+      },
+      "SoleTenantNodeType": {
+        "message": "google.cloud.migrationcenter.v1.SoleTenantNodeType",
+        "members": {
+          "nodeName": {"class": "scalar"}
+        }
+      },
+      "Source": {
+        "message": "google.cloud.migrationcenter.v1.Source",
+        "members": {
+          "pendingFrameCount": {"class": "scalar"},
+          "managed": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "errorFrameCount": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "SOURCE_TYPE_UNKNOWN"},
+          "description": {"class": "scalar"},
+          "priority": {"class": "scalar"}
+        }
+      },
+      "SqlServerDatabaseDeployment": {
+        "message": null,
+        "unmatched": ["features", "serverFlags", "traceFlags"]
+      },
+      "SqlServerFeature": {
+        "message": null,
+        "unmatched": ["enabled", "featureName"]
+      },
+      "SqlServerSchemaDetails": {
+        "message": null,
+        "unmatched": ["clrObjectCount"]
+      },
+      "SqlServerServerFlag": {
+        "message": null,
+        "unmatched": ["serverFlagName", "value", "valueInUse"]
+      },
+      "SqlServerTraceFlag": {
+        "message": null,
+        "unmatched": ["scope", "traceFlagName"]
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "UpdateAssetRequest": {
+        "message": "google.cloud.migrationcenter.v1.UpdateAssetRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "asset": {"class": "message"}
+        }
+      },
+      "UploadFileInfo": {
+        "message": "google.cloud.migrationcenter.v1.UploadFileInfo",
+        "members": {
+          "uriExpirationTime": {"class": "message", "wkt": "Timestamp"},
+          "signedUri": {"class": "scalar"},
+          "headers": {"class": "map"}
+        }
+      },
+      "ValidateImportJobRequest": {
+        "message": "google.cloud.migrationcenter.v1.ValidateImportJobRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "ValidationReport": {
+        "message": "google.cloud.migrationcenter.v1.ValidationReport",
+        "members": {
+          "fileValidations": {"class": "repeated"},
+          "jobErrors": {"class": "repeated"}
+        }
+      },
+      "VirtualMachinePreferences": {
+        "message": "google.cloud.migrationcenter.v1.VirtualMachinePreferences",
+        "members": {
+          "targetProduct": {"class": "enum", "zero": "COMPUTE_MIGRATION_TARGET_PRODUCT_UNSPECIFIED"},
+          "commitmentPlan": {"class": "enum", "zero": "COMMITMENT_PLAN_UNSPECIFIED"},
+          "soleTenancyPreferences": {"class": "message"},
+          "regionPreferences": {"class": "message"},
+          "sizingOptimizationStrategy": {"class": "enum", "zero": "SIZING_OPTIMIZATION_STRATEGY_UNSPECIFIED"},
+          "vmwareEnginePreferences": {"class": "message"},
+          "computeEnginePreferences": {"class": "message"}
+        }
+      },
+      "VmwareDiskConfig": {
+        "message": "google.cloud.migrationcenter.v1.VmwareDiskConfig",
+        "members": {
+          "shared": {"class": "scalar"},
+          "backingType": {"class": "enum", "zero": "BACKING_TYPE_UNSPECIFIED"},
+          "rdmCompatibility": {"class": "enum", "zero": "RDM_COMPATIBILITY_UNSPECIFIED"},
+          "vmdkMode": {"class": "enum", "zero": "VMDK_MODE_UNSPECIFIED"}
+        }
+      },
+      "VmwareEnginePreferences": {
+        "message": "google.cloud.migrationcenter.v1.VmwareEnginePreferences",
+        "members": {
+          "memoryOvercommitRatio": {"class": "scalar"},
+          "cpuOvercommitRatio": {"class": "scalar"},
+          "commitmentPlan": {"class": "enum", "zero": "COMMITMENT_PLAN_UNSPECIFIED"},
+          "storageDeduplicationCompressionRatio": {"class": "scalar"}
+        }
+      },
+      "VmwarePlatformDetails": {
+        "message": "google.cloud.migrationcenter.v1.VmwarePlatformDetails",
+        "members": {
+          "esxVersion": {"class": "scalar"},
+          "vcenterVersion": {"class": "scalar"},
+          "vcenterFolder": {"class": "scalar"},
+          "osid": {"class": "scalar"},
+          "vcenterUri": {"class": "scalar"},
+          "vcenterVmId": {"class": "scalar"}
+        },
+        "unmatched": ["esxHyperthreading"]
+      },
+      "XlsxOutputFile": {
+        "message": null,
+        "unmatched": ["signedUri"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of migrationcenter:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "migrationcenter.projects.locations.assetsExportJobs.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "migrationcenter.projects.locations.assetsExportJobs.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "migrationcenter.projects.locations.assetsExportJobs.run": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "migrationcenter.projects.locations.discoveryClients.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "migrationcenter.projects.locations.discoveryClients.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "migrationcenter.projects.locations.discoveryClients.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "migrationcenter.projects.locations.discoveryClients.sendHeartbeat": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "migrationcenter.projects.locations.groups.addAssets": {
+      "response": "Group",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/AddAssetsToGroup",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.groups.create": {
+      "response": "Group",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/CreateGroup",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.groups.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/DeleteGroup",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.groups.patch": {
+      "response": "Group",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/UpdateGroup",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.groups.removeAssets": {
+      "response": "Group",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/RemoveAssetsFromGroup",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.importJobs.create": {
+      "response": "ImportJob",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/CreateImportJob",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.importJobs.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/DeleteImportJob",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.importJobs.importDataFiles.create": {
+      "response": "ImportDataFile",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/CreateImportDataFile",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.importJobs.importDataFiles.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/DeleteImportDataFile",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.importJobs.patch": {
+      "response": "ImportJob",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/UpdateImportJob",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.importJobs.run": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/RunImportJob",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.importJobs.validate": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/ValidateImportJob",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.preferenceSets.create": {
+      "response": "PreferenceSet",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/CreatePreferenceSet",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.preferenceSets.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/DeletePreferenceSet",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.preferenceSets.patch": {
+      "response": "PreferenceSet",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/UpdatePreferenceSet",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.reportConfigs.create": {
+      "response": "ReportConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/CreateReportConfig",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.reportConfigs.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/DeleteReportConfig",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.reportConfigs.reports.create": {
+      "response": "Report",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/CreateReport",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.reportConfigs.reports.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/DeleteReport",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.sources.create": {
+      "response": "Source",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/CreateSource",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.sources.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/DeleteSource",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.sources.patch": {
+      "response": "Source",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/UpdateSource",
+      "match": "path"
+    },
+    "migrationcenter.projects.locations.updateSettings": {
+      "response": "Settings",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.migrationcenter.v1.MigrationCenter/UpdateSettings",
+      "match": "path"
+    }
+  }
+}

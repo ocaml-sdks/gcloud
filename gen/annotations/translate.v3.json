@@ -1,0 +1,74 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of translate:v3, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "translate.projects.locations.batchTranslateDocument": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.translation.v3.TranslationService/BatchTranslateDocument",
+      "match": "path",
+      "why": "response_type BatchTranslateDocumentResponse is not a schema of the document"
+    },
+    "translate.projects.locations.batchTranslateText": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.translation.v3.TranslationService/BatchTranslateText",
+      "match": "path",
+      "why": "response_type BatchTranslateResponse is not a schema of the document"
+    },
+    "translate.projects.locations.datasets.create": {
+      "response": "Dataset",
+      "metadata": null,
+      "rpc": "google.cloud.translation.v3.TranslationService/CreateDataset",
+      "match": "path"
+    },
+    "translate.projects.locations.datasets.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.translation.v3.TranslationService/DeleteDataset",
+      "match": "path"
+    },
+    "translate.projects.locations.datasets.exportData": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.translation.v3.TranslationService/ExportData",
+      "match": "path"
+    },
+    "translate.projects.locations.datasets.importData": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.translation.v3.TranslationService/ImportData",
+      "match": "path"
+    },
+    "translate.projects.locations.glossaries.create": {
+      "response": "Glossary",
+      "metadata": null,
+      "rpc": "google.cloud.translation.v3.TranslationService/CreateGlossary",
+      "match": "path"
+    },
+    "translate.projects.locations.glossaries.delete": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.translation.v3.TranslationService/DeleteGlossary",
+      "match": "path",
+      "why": "response_type DeleteGlossaryResponse is not a schema of the document"
+    },
+    "translate.projects.locations.glossaries.patch": {
+      "response": "Glossary",
+      "metadata": null,
+      "rpc": "google.cloud.translation.v3.TranslationService/UpdateGlossary",
+      "match": "path"
+    },
+    "translate.projects.locations.models.create": {
+      "response": "Model",
+      "metadata": null,
+      "rpc": "google.cloud.translation.v3.TranslationService/CreateModel",
+      "match": "path"
+    },
+    "translate.projects.locations.models.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.translation.v3.TranslationService/DeleteModel",
+      "match": "path"
+    }
+  }
+}

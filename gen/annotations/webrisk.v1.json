@@ -1,0 +1,124 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of webrisk:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.webrisk.v1"
+    ],
+    "schemas": {
+      "GoogleCloudWebriskV1ComputeThreatListDiffResponse": {
+        "message": "google.cloud.webrisk.v1.ComputeThreatListDiffResponse",
+        "members": {
+          "removals": {"class": "message"},
+          "recommendedNextDiff": {"class": "message", "wkt": "Timestamp"},
+          "checksum": {"class": "message"},
+          "responseType": {"class": "enum", "zero": "RESPONSE_TYPE_UNSPECIFIED"},
+          "newVersionToken": {"class": "scalar"},
+          "additions": {"class": "message"}
+        }
+      },
+      "GoogleCloudWebriskV1ComputeThreatListDiffResponseChecksum": {
+        "message": "google.cloud.webrisk.v1.ComputeThreatListDiffResponse.Checksum",
+        "members": {
+          "sha256": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudWebriskV1RawHashes": {
+        "message": "google.cloud.webrisk.v1.RawHashes",
+        "members": {
+          "prefixSize": {"class": "scalar"},
+          "rawHashes": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudWebriskV1RawIndices": {
+        "message": "google.cloud.webrisk.v1.RawIndices",
+        "members": {
+          "indices": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudWebriskV1RiceDeltaEncoding": {
+        "message": "google.cloud.webrisk.v1.RiceDeltaEncoding",
+        "members": {
+          "entryCount": {"class": "scalar"},
+          "firstValue": {"class": "scalar"},
+          "encodedData": {"class": "scalar"},
+          "riceParameter": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudWebriskV1SearchHashesResponse": {
+        "message": "google.cloud.webrisk.v1.SearchHashesResponse",
+        "members": {
+          "negativeExpireTime": {"class": "message", "wkt": "Timestamp"},
+          "threats": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudWebriskV1SearchHashesResponseThreatHash": {
+        "message": "google.cloud.webrisk.v1.SearchHashesResponse.ThreatHash",
+        "members": {
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "hash": {"class": "scalar"},
+          "threatTypes": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudWebriskV1SearchUrisResponse": {
+        "message": "google.cloud.webrisk.v1.SearchUrisResponse",
+        "members": {
+          "threat": {"class": "message"}
+        }
+      },
+      "GoogleCloudWebriskV1SearchUrisResponseThreatUri": {
+        "message": "google.cloud.webrisk.v1.SearchUrisResponse.ThreatUri",
+        "members": {
+          "threatTypes": {"class": "repeated"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudWebriskV1Submission": {
+        "message": "google.cloud.webrisk.v1.Submission",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudWebriskV1ThreatEntryAdditions": {
+        "message": "google.cloud.webrisk.v1.ThreatEntryAdditions",
+        "members": {
+          "rawHashes": {"class": "repeated"},
+          "riceHashes": {"class": "message"}
+        }
+      },
+      "GoogleCloudWebriskV1ThreatEntryRemovals": {
+        "message": "google.cloud.webrisk.v1.ThreatEntryRemovals",
+        "members": {
+          "rawIndices": {"class": "message"},
+          "riceIndices": {"class": "message"}
+        }
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

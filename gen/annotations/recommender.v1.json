@@ -1,0 +1,277 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of recommender:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.recommender.v1"
+    ],
+    "schemas": {
+      "CloudRecommendationsRecommendersDatabasesV1ContentChunk": {
+        "message": null,
+        "unmatched": ["table"]
+      },
+      "CloudRecommendationsRecommendersDatabasesV1CtaConfig": {
+        "message": null,
+        "unmatched": ["isPrimary", "label", "redirectPage"]
+      },
+      "CloudRecommendationsRecommendersDatabasesV1DatabasesPresentationConfig": {
+        "message": null,
+        "unmatched": ["ctaConfigs", "issueContentChunks", "issueDescription", "issueTableFields", "nextStepsContentChunks", "nextStepsDescription", "nextStepsTableFields", "playbookLinks"]
+      },
+      "CloudRecommendationsRecommendersDatabasesV1Description": {
+        "message": null,
+        "unmatched": ["descriptionEnum"]
+      },
+      "CloudRecommendationsRecommendersDatabasesV1Link": {
+        "message": null,
+        "unmatched": ["label", "redirectPage", "resourceName"]
+      },
+      "CloudRecommendationsRecommendersDatabasesV1PlaybookLink": {
+        "message": null,
+        "unmatched": ["label", "link"]
+      },
+      "CloudRecommendationsRecommendersDatabasesV1SimpleValue": {
+        "message": null,
+        "unmatched": ["enumValue", "linkValue", "numberValue", "stringValue", "timestampValue"]
+      },
+      "CloudRecommendationsRecommendersDatabasesV1Table": {
+        "message": null,
+        "unmatched": ["headers", "rows"]
+      },
+      "CloudRecommendationsRecommendersDatabasesV1TableField": {
+        "message": null,
+        "unmatched": ["key", "numberValue", "stringValue", "timestampValue"]
+      },
+      "CloudRecommendationsRecommendersDatabasesV1TableRow": {
+        "message": null,
+        "unmatched": ["cells"]
+      },
+      "GoogleCloudRecommenderV1CostProjection": {
+        "message": "google.cloud.recommender.v1.CostProjection",
+        "members": {
+          "duration": {"class": "message", "wkt": "Duration"},
+          "cost": {"class": "message"},
+          "costInLocalCurrency": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecommenderV1Impact": {
+        "message": "google.cloud.recommender.v1.Impact",
+        "members": {
+          "service": {"class": "scalar"},
+          "sustainabilityProjection": {"class": "oneof", "oneof": "projection"},
+          "costProjection": {"class": "oneof", "oneof": "projection"},
+          "reliabilityProjection": {"class": "oneof", "oneof": "projection"},
+          "securityProjection": {"class": "oneof", "oneof": "projection"},
+          "category": {"class": "enum", "zero": "CATEGORY_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudRecommenderV1Insight": {
+        "message": "google.cloud.recommender.v1.Insight",
+        "members": {
+          "observationPeriod": {"class": "message", "wkt": "Duration"},
+          "targetResources": {"class": "repeated"},
+          "category": {"class": "enum", "zero": "CATEGORY_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"},
+          "stateInfo": {"class": "message"},
+          "insightSubtype": {"class": "scalar"},
+          "lastRefreshTime": {"class": "message", "wkt": "Timestamp"},
+          "associatedRecommendations": {"class": "repeated"},
+          "content": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "GoogleCloudRecommenderV1InsightRecommendationReference": {
+        "message": "google.cloud.recommender.v1.Insight.RecommendationReference",
+        "members": {
+          "recommendation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommenderV1InsightStateInfo": {
+        "message": "google.cloud.recommender.v1.InsightStateInfo",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "stateMetadata": {"class": "map"}
+        }
+      },
+      "GoogleCloudRecommenderV1InsightTypeConfig": {
+        "message": "google.cloud.recommender.v1.InsightTypeConfig",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "revisionId": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "insightTypeGenerationConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecommenderV1InsightTypeGenerationConfig": {
+        "message": "google.cloud.recommender.v1.InsightTypeGenerationConfig",
+        "members": {
+          "params": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "GoogleCloudRecommenderV1ListInsightsResponse": {
+        "message": "google.cloud.recommender.v1.ListInsightsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "insights": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecommenderV1ListRecommendationsResponse": {
+        "message": "google.cloud.recommender.v1.ListRecommendationsResponse",
+        "members": {
+          "recommendations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommenderV1MarkInsightAcceptedRequest": {
+        "message": "google.cloud.recommender.v1.MarkInsightAcceptedRequest",
+        "members": {
+          "etag": {"class": "scalar"},
+          "stateMetadata": {"class": "map"}
+        }
+      },
+      "GoogleCloudRecommenderV1MarkRecommendationClaimedRequest": {
+        "message": "google.cloud.recommender.v1.MarkRecommendationClaimedRequest",
+        "members": {
+          "etag": {"class": "scalar"},
+          "stateMetadata": {"class": "map"}
+        }
+      },
+      "GoogleCloudRecommenderV1MarkRecommendationDismissedRequest": {
+        "message": "google.cloud.recommender.v1.MarkRecommendationDismissedRequest",
+        "members": {
+          "etag": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommenderV1MarkRecommendationFailedRequest": {
+        "message": "google.cloud.recommender.v1.MarkRecommendationFailedRequest",
+        "members": {
+          "stateMetadata": {"class": "map"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommenderV1MarkRecommendationSucceededRequest": {
+        "message": "google.cloud.recommender.v1.MarkRecommendationSucceededRequest",
+        "members": {
+          "etag": {"class": "scalar"},
+          "stateMetadata": {"class": "map"}
+        }
+      },
+      "GoogleCloudRecommenderV1Operation": {
+        "message": "google.cloud.recommender.v1.Operation",
+        "members": {
+          "resourceType": {"class": "scalar"},
+          "value": {"class": "oneof", "wkt": "Value", "oneof": "path_value"},
+          "sourcePath": {"class": "scalar"},
+          "sourceResource": {"class": "scalar"},
+          "resource": {"class": "scalar"},
+          "valueMatcher": {"class": "oneof", "oneof": "path_value"},
+          "pathFilters": {"class": "map"},
+          "action": {"class": "scalar"},
+          "path": {"class": "scalar"},
+          "pathValueMatchers": {"class": "map"}
+        }
+      },
+      "GoogleCloudRecommenderV1OperationGroup": {
+        "message": "google.cloud.recommender.v1.OperationGroup",
+        "members": {
+          "operations": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecommenderV1Recommendation": {
+        "message": "google.cloud.recommender.v1.Recommendation",
+        "members": {
+          "content": {"class": "message"},
+          "etag": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "primaryImpact": {"class": "message"},
+          "targetResources": {"class": "repeated"},
+          "recommenderSubtype": {"class": "scalar"},
+          "additionalImpact": {"class": "repeated"},
+          "xorGroupId": {"class": "scalar"},
+          "lastRefreshTime": {"class": "message", "wkt": "Timestamp"},
+          "stateInfo": {"class": "message"},
+          "description": {"class": "scalar"},
+          "priority": {"class": "enum", "zero": "PRIORITY_UNSPECIFIED"},
+          "associatedInsights": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecommenderV1RecommendationContent": {
+        "message": "google.cloud.recommender.v1.RecommendationContent",
+        "members": {
+          "operationGroups": {"class": "repeated"},
+          "overview": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "GoogleCloudRecommenderV1RecommendationInsightReference": {
+        "message": "google.cloud.recommender.v1.Recommendation.InsightReference",
+        "members": {
+          "insight": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommenderV1RecommendationStateInfo": {
+        "message": "google.cloud.recommender.v1.RecommendationStateInfo",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "stateMetadata": {"class": "map"}
+        }
+      },
+      "GoogleCloudRecommenderV1RecommenderConfig": {
+        "message": "google.cloud.recommender.v1.RecommenderConfig",
+        "members": {
+          "annotations": {"class": "map"},
+          "etag": {"class": "scalar"},
+          "recommenderGenerationConfig": {"class": "message"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "revisionId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecommenderV1RecommenderGenerationConfig": {
+        "message": "google.cloud.recommender.v1.RecommenderGenerationConfig",
+        "members": {
+          "params": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "GoogleCloudRecommenderV1ReliabilityProjection": {
+        "message": "google.cloud.recommender.v1.ReliabilityProjection",
+        "members": {
+          "details": {"class": "message", "wkt": "Struct"},
+          "risks": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecommenderV1SecurityProjection": {
+        "message": "google.cloud.recommender.v1.SecurityProjection",
+        "members": {
+          "details": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "GoogleCloudRecommenderV1SustainabilityProjection": {
+        "message": "google.cloud.recommender.v1.SustainabilityProjection",
+        "members": {
+          "kgCO2e": {"class": "scalar"},
+          "duration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "GoogleCloudRecommenderV1ValueMatcher": {
+        "message": "google.cloud.recommender.v1.ValueMatcher",
+        "members": {
+          "matchesPattern": {"class": "oneof", "oneof": "match_variant"}
+        }
+      },
+      "GoogleTypeMoney": {
+        "message": "google.type.Money",
+        "members": {
+          "nanos": {"class": "scalar"},
+          "units": {"class": "scalar"},
+          "currencyCode": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

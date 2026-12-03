@@ -1,0 +1,229 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of ftp:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.ftp.v1"
+    ],
+    "schemas": {
+      "AllowedConsumer": {
+        "message": "google.cloud.ftp.v1.InternalServerConfig.AllowedConsumer",
+        "members": {
+          "connectionLimit": {"class": "scalar"},
+          "project": {"class": "oneof", "oneof": "consumer_type"}
+        }
+      },
+      "DeniedConsumer": {
+        "message": "google.cloud.ftp.v1.InternalServerConfig.DeniedConsumer",
+        "members": {
+          "project": {"class": "oneof", "oneof": "consumer_type"}
+        }
+      },
+      "ExternalServerConfig": {
+        "message": "google.cloud.ftp.v1.ExternalServerConfig",
+        "members": {
+          "allowedCidrBlocks": {"class": "repeated"},
+          "ipAddress": {"class": "scalar"}
+        }
+      },
+      "InternalServerConfig": {
+        "message": "google.cloud.ftp.v1.InternalServerConfig",
+        "members": {
+          "serviceAttachment": {"class": "scalar"},
+          "consumerRejectList": {"class": "repeated"},
+          "consumerAcceptList": {"class": "repeated"},
+          "pscEndpoints": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListServersResponse": {
+        "message": "google.cloud.ftp.v1.ListServersResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "servers": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListUsersResponse": {
+        "message": "google.cloud.ftp.v1.ListUsersResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "users": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "LoggingConfig": {
+        "message": null,
+        "unmatched": ["enabled", "verbosity"]
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.ftp.v1.OperationMetadata",
+        "members": {
+          "statusMessage": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedCancellation": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"}
+        }
+      },
+      "PscEndpoint": {
+        "message": "google.cloud.ftp.v1.InternalServerConfig.PscEndpoint",
+        "members": {
+          "network": {"class": "scalar"},
+          "endpoint": {"class": "scalar"},
+          "status": {"class": "scalar"}
+        }
+      },
+      "Server": {
+        "message": "google.cloud.ftp.v1.Server",
+        "members": {
+          "googleManagedServerCredential": {"class": "message"},
+          "externalConfig": {"class": "oneof", "oneof": "access_config"},
+          "internalConfig": {"class": "oneof", "oneof": "access_config"},
+          "serviceAgent": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "accessType": {"class": "enum", "zero": "ACCESS_TYPE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        },
+        "unmatched": ["loggingConfig", "satisfiesPzi", "satisfiesPzs"]
+      },
+      "ServerCredential": {
+        "message": "google.cloud.ftp.v1.ServerCredential",
+        "members": {
+          "asymmetricAlgorithm": {"class": "scalar"},
+          "fingerprint": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "StorageDirectoryMapping": {
+        "message": "google.cloud.ftp.v1.StorageDirectoryMapping",
+        "members": {
+          "bucketPrefix": {"class": "scalar"},
+          "bucket": {"class": "scalar"},
+          "directory": {"class": "scalar"},
+          "permission": {"class": "enum", "zero": "PERMISSION_UNSPECIFIED"}
+        }
+      },
+      "User": {
+        "message": "google.cloud.ftp.v1.User",
+        "members": {
+          "userCredentials": {"class": "repeated"},
+          "username": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "customerServiceAccount": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "storageDirectoryMappings": {"class": "repeated"}
+        }
+      },
+      "UserCredential": {
+        "message": "google.cloud.ftp.v1.UserCredential",
+        "members": {
+          "sshPublicKeyBody": {"class": "scalar"},
+          "credentialName": {"class": "scalar"},
+          "credentialType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of ftp:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "ftp.projects.locations.servers.create": {
+      "response": "Server",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ftp.v1.CloudFtp/CreateServer",
+      "match": "path"
+    },
+    "ftp.projects.locations.servers.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ftp.v1.CloudFtp/DeleteServer",
+      "match": "path"
+    },
+    "ftp.projects.locations.servers.patch": {
+      "response": "Server",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ftp.v1.CloudFtp/UpdateServer",
+      "match": "path"
+    },
+    "ftp.projects.locations.servers.start": {
+      "response": "Server",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ftp.v1.CloudFtp/StartServer",
+      "match": "path"
+    },
+    "ftp.projects.locations.servers.stop": {
+      "response": "Server",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ftp.v1.CloudFtp/StopServer",
+      "match": "path"
+    },
+    "ftp.projects.locations.servers.users.create": {
+      "response": "User",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ftp.v1.CloudFtp/CreateUser",
+      "match": "path"
+    },
+    "ftp.projects.locations.servers.users.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ftp.v1.CloudFtp/DeleteUser",
+      "match": "path"
+    },
+    "ftp.projects.locations.servers.users.patch": {
+      "response": "User",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ftp.v1.CloudFtp/UpdateUser",
+      "match": "path"
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of binaryauthorization:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.binaryauthorization.v1"
+    ],
+    "schemas": {
+      "AdmissionRule": {
+        "message": "google.cloud.binaryauthorization.v1.AdmissionRule",
+        "members": {
+          "enforcementMode": {"class": "enum", "zero": "ENFORCEMENT_MODE_UNSPECIFIED"},
+          "requireAttestationsBy": {"class": "repeated"},
+          "evaluationMode": {"class": "enum", "zero": "EVALUATION_MODE_UNSPECIFIED"}
+        }
+      },
+      "AdmissionWhitelistPattern": {
+        "message": "google.cloud.binaryauthorization.v1.AdmissionWhitelistPattern",
+        "members": {
+          "namePattern": {"class": "scalar"}
+        }
+      },
+      "AllowlistResult": {
+        "message": null,
+        "unmatched": ["matchedPattern"]
+      },
+      "AttestationAuthenticator": {
+        "message": null,
+        "unmatched": ["displayName", "pkixPublicKeySet"]
+      },
+      "AttestationOccurrence": {
+        "message": "grafeas.v1.AttestationOccurrence",
+        "members": {
+          "serializedPayload": {"class": "scalar"},
+          "jwts": {"class": "repeated"},
+          "signatures": {"class": "repeated"}
+        }
+      },
+      "AttestationSource": {
+        "message": null,
+        "unmatched": ["containerAnalysisAttestationProjects"]
+      },
+      "Attestor": {
+        "message": "google.cloud.binaryauthorization.v1.Attestor",
+        "members": {
+          "userOwnedGrafeasNote": {"class": "oneof", "oneof": "attestor_type"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "AttestorPublicKey": {
+        "message": "google.cloud.binaryauthorization.v1.AttestorPublicKey",
+        "members": {
+          "pkixPublicKey": {"class": "oneof", "oneof": "public_key"},
+          "id": {"class": "scalar"},
+          "comment": {"class": "scalar"},
+          "asciiArmoredPgpPublicKey": {"class": "oneof", "oneof": "public_key"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"}
+        }
+      },
+      "Check": {
+        "message": null,
+        "unmatched": ["alwaysDeny", "displayName", "imageAllowlist", "imageFreshnessCheck", "sigstoreSignatureCheck", "simpleSigningAttestationCheck", "slsaCheck", "trustedDirectoryCheck", "vulnerabilityCheck"]
+      },
+      "CheckResult": {
+        "message": null,
+        "unmatched": ["allowlistResult", "displayName", "evaluationResult", "explanation", "index", "type"]
+      },
+      "CheckResults": {
+        "message": null,
+        "unmatched": ["results"]
+      },
+      "CheckSet": {
+        "message": null,
+        "unmatched": ["checks", "displayName", "imageAllowlist", "scope"]
+      },
+      "CheckSetResult": {
+        "message": null,
+        "unmatched": ["allowlistResult", "checkResults", "displayName", "explanation", "index", "scope"]
+      },
+      "EvaluateGkePolicyRequest": {
+        "message": null,
+        "unmatched": ["resource"]
+      },
+      "EvaluateGkePolicyResponse": {
+        "message": null,
+        "unmatched": ["results", "verdict"]
+      },
+      "EvaluationResult": {
+        "message": null,
+        "unmatched": ["verdict"]
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "expression": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "GkePolicy": {
+        "message": null,
+        "unmatched": ["checkSets", "imageAllowlist"]
+      },
+      "IamPolicy": {
+        "message": null,
+        "unmatched": ["bindings", "etag", "version"]
+      },
+      "ImageAllowlist": {
+        "message": null,
+        "unmatched": ["allowPattern"]
+      },
+      "ImageFreshnessCheck": {
+        "message": null,
+        "unmatched": ["maxUploadAgeDays"]
+      },
+      "ImageResult": {
+        "message": null,
+        "unmatched": ["allowlistResult", "checkSetResult", "explanation", "imageUri", "verdict"]
+      },
+      "Jwt": {
+        "message": "grafeas.v1.Jwt",
+        "members": {
+          "compactJwt": {"class": "scalar"}
+        }
+      },
+      "ListAttestorsResponse": {
+        "message": "google.cloud.binaryauthorization.v1.ListAttestorsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "attestors": {"class": "repeated"}
+        }
+      },
+      "ListPlatformPoliciesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "platformPolicies"]
+      },
+      "PkixPublicKey": {
+        "message": "google.cloud.binaryauthorization.v1.PkixPublicKey",
+        "members": {
+          "keyId": {"class": "scalar"},
+          "publicKeyPem": {"class": "scalar"},
+          "signatureAlgorithm": {"class": "enum", "zero": "SIGNATURE_ALGORITHM_UNSPECIFIED"}
+        }
+      },
+      "PkixPublicKeySet": {
+        "message": null,
+        "unmatched": ["pkixPublicKeys"]
+      },
+      "PlatformPolicy": {
+        "message": null,
+        "unmatched": ["description", "etag", "gkePolicy", "name", "updateTime"]
+      },
+      "PodResult": {
+        "message": null,
+        "unmatched": ["imageResults", "kubernetesNamespace", "kubernetesServiceAccount", "podName", "verdict"]
+      },
+      "Policy": {
+        "message": "google.cloud.binaryauthorization.v1.Policy",
+        "members": {
+          "istioServiceIdentityAdmissionRules": {"class": "map"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "clusterAdmissionRules": {"class": "map"},
+          "description": {"class": "scalar"},
+          "kubernetesNamespaceAdmissionRules": {"class": "map"},
+          "defaultAdmissionRule": {"class": "message"},
+          "kubernetesServiceAccountAdmissionRules": {"class": "map"},
+          "globalPolicyEvaluationMode": {"class": "enum", "zero": "GLOBAL_POLICY_EVALUATION_MODE_UNSPECIFIED"},
+          "admissionWhitelistPatterns": {"class": "repeated"}
+        }
+      },
+      "Scope": {
+        "message": null,
+        "unmatched": ["kubernetesNamespace", "kubernetesServiceAccount"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"}
+        }
+      },
+      "Signature": {
+        "message": "grafeas.v1.Signature",
+        "members": {
+          "signature": {"class": "scalar"},
+          "publicKeyId": {"class": "scalar"}
+        }
+      },
+      "SigstoreAuthority": {
+        "message": null,
+        "unmatched": ["displayName", "publicKeySet"]
+      },
+      "SigstorePublicKey": {
+        "message": null,
+        "unmatched": ["publicKeyPem"]
+      },
+      "SigstorePublicKeySet": {
+        "message": null,
+        "unmatched": ["publicKeys"]
+      },
+      "SigstoreSignatureCheck": {
+        "message": null,
+        "unmatched": ["sigstoreAuthorities"]
+      },
+      "SimpleSigningAttestationCheck": {
+        "message": null,
+        "unmatched": ["attestationAuthenticators", "containerAnalysisAttestationProjects"]
+      },
+      "SlsaCheck": {
+        "message": null,
+        "unmatched": ["rules"]
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TrustedDirectoryCheck": {
+        "message": null,
+        "unmatched": ["trustedDirPatterns"]
+      },
+      "UserOwnedGrafeasNote": {
+        "message": "google.cloud.binaryauthorization.v1.UserOwnedGrafeasNote",
+        "members": {
+          "delegationServiceAccountEmail": {"class": "scalar"},
+          "publicKeys": {"class": "repeated"},
+          "noteReference": {"class": "scalar"}
+        }
+      },
+      "ValidateAttestationOccurrenceRequest": {
+        "message": "google.cloud.binaryauthorization.v1.ValidateAttestationOccurrenceRequest",
+        "members": {
+          "occurrenceResourceUri": {"class": "scalar"},
+          "occurrenceNote": {"class": "scalar"},
+          "attestation": {"class": "message"}
+        }
+      },
+      "ValidateAttestationOccurrenceResponse": {
+        "message": "google.cloud.binaryauthorization.v1.ValidateAttestationOccurrenceResponse",
+        "members": {
+          "result": {"class": "enum", "zero": "RESULT_UNSPECIFIED"},
+          "denialReason": {"class": "scalar"}
+        }
+      },
+      "VerificationRule": {
+        "message": null,
+        "unmatched": ["attestationSource", "configBasedBuildRequired", "customConstraints", "trustedBuilder", "trustedSourceRepoPatterns"]
+      },
+      "VulnerabilityCheck": {
+        "message": null,
+        "unmatched": ["allowedCves", "blockedCves", "containerAnalysisVulnerabilityProjects", "maximumFixableSeverity", "maximumUnfixableSeverity"]
+      }
+    }
+  }
+}

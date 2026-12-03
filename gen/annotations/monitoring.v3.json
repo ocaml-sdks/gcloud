@@ -1,0 +1,1023 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of monitoring:v3 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.monitoring.v3"
+    ],
+    "schemas": {
+      "Aggregation": {
+        "message": "google.monitoring.v3.Aggregation",
+        "members": {
+          "groupByFields": {"class": "repeated"},
+          "crossSeriesReducer": {"class": "enum", "zero": "REDUCE_NONE"},
+          "alignmentPeriod": {"class": "message", "wkt": "Duration"},
+          "perSeriesAligner": {"class": "enum", "zero": "ALIGN_NONE"}
+        }
+      },
+      "Alert": {
+        "message": null,
+        "unmatched": ["closeTime", "log", "metadata", "metric", "name", "openTime", "policy", "resource", "state"]
+      },
+      "AlertPolicy": {
+        "message": "google.monitoring.v3.AlertPolicy",
+        "members": {
+          "conditions": {"class": "repeated"},
+          "documentation": {"class": "message"},
+          "notificationChannels": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "mutationRecord": {"class": "message"},
+          "alertStrategy": {"class": "message"},
+          "userLabels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "enabled": {"class": "message", "wrapper": "BoolValue"},
+          "combiner": {"class": "enum", "zero": "COMBINE_UNSPECIFIED"},
+          "creationRecord": {"class": "message"},
+          "validity": {"class": "message"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"}
+        }
+      },
+      "AlertStrategy": {
+        "message": "google.monitoring.v3.AlertPolicy.AlertStrategy",
+        "members": {
+          "notificationChannelStrategy": {"class": "repeated"},
+          "notificationPrompts": {"class": "repeated"},
+          "notificationRateLimit": {"class": "message"},
+          "autoClose": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "AppEngine": {
+        "message": "google.monitoring.v3.Service.AppEngine",
+        "members": {
+          "moduleId": {"class": "scalar"}
+        }
+      },
+      "BasicAuthentication": {
+        "message": "google.monitoring.v3.UptimeCheckConfig.HttpCheck.BasicAuthentication",
+        "members": {
+          "username": {"class": "scalar"},
+          "password": {"class": "scalar"}
+        }
+      },
+      "BasicService": {
+        "message": "google.monitoring.v3.Service.BasicService",
+        "members": {
+          "serviceType": {"class": "scalar"},
+          "serviceLabels": {"class": "map"}
+        }
+      },
+      "BasicSli": {
+        "message": "google.monitoring.v3.BasicSli",
+        "members": {
+          "location": {"class": "repeated"},
+          "availability": {"class": "oneof", "oneof": "sli_criteria"},
+          "latency": {"class": "oneof", "oneof": "sli_criteria"},
+          "version": {"class": "repeated"},
+          "method": {"class": "repeated"}
+        }
+      },
+      "BooleanTest": {
+        "message": "google.monitoring.v3.AlertPolicy.Condition.SqlCondition.BooleanTest",
+        "members": {
+          "column": {"class": "scalar"}
+        }
+      },
+      "BucketOptions": {
+        "message": "google.api.Distribution.BucketOptions",
+        "members": {
+          "linearBuckets": {"class": "oneof", "oneof": "options"},
+          "exponentialBuckets": {"class": "oneof", "oneof": "options"},
+          "explicitBuckets": {"class": "oneof", "oneof": "options"}
+        }
+      },
+      "CloudEndpoints": {
+        "message": "google.monitoring.v3.Service.CloudEndpoints",
+        "members": {
+          "service": {"class": "scalar"}
+        }
+      },
+      "CloudFunctionV2Target": {
+        "message": "google.monitoring.v3.SyntheticMonitorTarget.CloudFunctionV2Target",
+        "members": {
+          "name": {"class": "scalar"},
+          "cloudRunRevision": {"class": "message"}
+        }
+      },
+      "CloudRun": {
+        "message": "google.monitoring.v3.Service.CloudRun",
+        "members": {
+          "serviceName": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "ClusterIstio": {
+        "message": "google.monitoring.v3.Service.ClusterIstio",
+        "members": {
+          "clusterName": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "serviceName": {"class": "scalar"},
+          "serviceNamespace": {"class": "scalar"}
+        }
+      },
+      "CollectdPayload": {
+        "message": null,
+        "unmatched": ["endTime", "metadata", "plugin", "pluginInstance", "startTime", "type", "typeInstance", "values"]
+      },
+      "CollectdPayloadError": {
+        "message": null,
+        "unmatched": ["error", "index", "valueErrors"]
+      },
+      "CollectdValue": {
+        "message": null,
+        "unmatched": ["dataSourceName", "dataSourceType", "value"]
+      },
+      "CollectdValueError": {
+        "message": null,
+        "unmatched": ["error", "index"]
+      },
+      "Condition": {
+        "message": "google.monitoring.v3.AlertPolicy.Condition",
+        "members": {
+          "conditionThreshold": {"class": "oneof", "oneof": "condition"},
+          "displayName": {"class": "scalar"},
+          "conditionMonitoringQueryLanguage": {"class": "oneof", "oneof": "condition"},
+          "conditionAbsent": {"class": "oneof", "oneof": "condition"},
+          "name": {"class": "scalar"},
+          "conditionSql": {"class": "oneof", "oneof": "condition"},
+          "conditionPrometheusQueryLanguage": {"class": "oneof", "oneof": "condition"},
+          "conditionMatchedLog": {"class": "oneof", "oneof": "condition"}
+        }
+      },
+      "ContentMatcher": {
+        "message": "google.monitoring.v3.UptimeCheckConfig.ContentMatcher",
+        "members": {
+          "jsonPathMatcher": {"class": "oneof", "oneof": "additional_matcher_info"},
+          "content": {"class": "scalar"},
+          "matcher": {"class": "enum", "zero": "CONTENT_MATCHER_OPTION_UNSPECIFIED"}
+        }
+      },
+      "CreateCollectdTimeSeriesRequest": {
+        "message": null,
+        "unmatched": ["collectdPayloads", "collectdVersion", "resource"]
+      },
+      "CreateCollectdTimeSeriesResponse": {
+        "message": null,
+        "unmatched": ["payloadErrors", "summary"]
+      },
+      "CreateTimeSeriesRequest": {
+        "message": "google.monitoring.v3.CreateTimeSeriesRequest",
+        "members": {
+          "timeSeries": {"class": "repeated"}
+        }
+      },
+      "CreateTimeSeriesSummary": {
+        "message": "google.monitoring.v3.CreateTimeSeriesSummary",
+        "members": {
+          "totalPointCount": {"class": "scalar"},
+          "errors": {"class": "repeated"},
+          "successPointCount": {"class": "scalar"}
+        }
+      },
+      "Criteria": {
+        "message": "google.monitoring.v3.Snooze.Criteria",
+        "members": {
+          "policies": {"class": "repeated"},
+          "filter": {"class": "scalar"}
+        }
+      },
+      "Daily": {
+        "message": "google.monitoring.v3.AlertPolicy.Condition.SqlCondition.Daily",
+        "members": {
+          "executionTime": {"class": "message"},
+          "periodicity": {"class": "scalar"}
+        }
+      },
+      "Distribution": {
+        "message": "google.api.Distribution",
+        "members": {
+          "bucketCounts": {"class": "repeated"},
+          "count": {"class": "scalar"},
+          "sumOfSquaredDeviation": {"class": "scalar"},
+          "range": {"class": "message"},
+          "exemplars": {"class": "repeated"},
+          "bucketOptions": {"class": "message"},
+          "mean": {"class": "scalar"}
+        }
+      },
+      "DistributionCut": {
+        "message": "google.monitoring.v3.DistributionCut",
+        "members": {
+          "range": {"class": "message"},
+          "distributionFilter": {"class": "scalar"}
+        }
+      },
+      "Documentation": {
+        "message": "google.monitoring.v3.AlertPolicy.Documentation",
+        "members": {
+          "links": {"class": "repeated"},
+          "mimeType": {"class": "scalar"},
+          "content": {"class": "scalar"},
+          "subject": {"class": "scalar"}
+        }
+      },
+      "DroppedLabels": {
+        "message": "google.monitoring.v3.DroppedLabels",
+        "members": {
+          "label": {"class": "map"}
+        }
+      },
+      "Error": {
+        "message": "google.monitoring.v3.CreateTimeSeriesSummary.Error",
+        "members": {
+          "pointCount": {"class": "scalar"},
+          "status": {"class": "message"}
+        }
+      },
+      "Exemplar": {
+        "message": "google.api.Distribution.Exemplar",
+        "members": {
+          "value": {"class": "scalar"},
+          "timestamp": {"class": "message", "wkt": "Timestamp"},
+          "attachments": {"class": "repeated"}
+        }
+      },
+      "Explicit": {
+        "message": "google.api.Distribution.BucketOptions.Explicit",
+        "members": {
+          "bounds": {"class": "repeated"}
+        }
+      },
+      "Exponential": {
+        "message": "google.api.Distribution.BucketOptions.Exponential",
+        "members": {
+          "numFiniteBuckets": {"class": "scalar"},
+          "scale": {"class": "scalar"},
+          "growthFactor": {"class": "scalar"}
+        }
+      },
+      "Field": {
+        "message": null,
+        "unmatched": ["cardinality", "defaultValue", "jsonName", "kind", "name", "number", "oneofIndex", "options", "packed", "typeUrl"]
+      },
+      "ForecastOptions": {
+        "message": "google.monitoring.v3.AlertPolicy.Condition.MetricThreshold.ForecastOptions",
+        "members": {
+          "forecastHorizon": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "GetNotificationChannelVerificationCodeRequest": {
+        "message": "google.monitoring.v3.GetNotificationChannelVerificationCodeRequest",
+        "members": {
+          "expireTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GetNotificationChannelVerificationCodeResponse": {
+        "message": "google.monitoring.v3.GetNotificationChannelVerificationCodeResponse",
+        "members": {
+          "code": {"class": "scalar"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GkeNamespace": {
+        "message": "google.monitoring.v3.Service.GkeNamespace",
+        "members": {
+          "namespaceName": {"class": "scalar"},
+          "projectId": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "clusterName": {"class": "scalar"}
+        }
+      },
+      "GkeService": {
+        "message": "google.monitoring.v3.Service.GkeService",
+        "members": {
+          "projectId": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "serviceName": {"class": "scalar"},
+          "clusterName": {"class": "scalar"},
+          "namespaceName": {"class": "scalar"}
+        }
+      },
+      "GkeWorkload": {
+        "message": "google.monitoring.v3.Service.GkeWorkload",
+        "members": {
+          "location": {"class": "scalar"},
+          "projectId": {"class": "scalar"},
+          "topLevelControllerName": {"class": "scalar"},
+          "clusterName": {"class": "scalar"},
+          "namespaceName": {"class": "scalar"},
+          "topLevelControllerType": {"class": "scalar"}
+        }
+      },
+      "GoogleMonitoringV3Range": {
+        "message": "google.monitoring.v3.Range",
+        "members": {
+          "max": {"class": "scalar"},
+          "min": {"class": "scalar"}
+        }
+      },
+      "Group": {
+        "message": "google.monitoring.v3.Group",
+        "members": {
+          "filter": {"class": "scalar"},
+          "isCluster": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "parentName": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "Hourly": {
+        "message": "google.monitoring.v3.AlertPolicy.Condition.SqlCondition.Hourly",
+        "members": {
+          "periodicity": {"class": "scalar"},
+          "minuteOffset": {"class": "optional"}
+        }
+      },
+      "HttpCheck": {
+        "message": "google.monitoring.v3.UptimeCheckConfig.HttpCheck",
+        "members": {
+          "acceptedResponseStatusCodes": {"class": "repeated"},
+          "pingConfig": {"class": "message"},
+          "path": {"class": "scalar"},
+          "maskHeaders": {"class": "scalar"},
+          "customContentType": {"class": "scalar"},
+          "useSsl": {"class": "scalar"},
+          "validateSsl": {"class": "scalar"},
+          "authInfo": {"class": "message"},
+          "serviceAgentAuthentication": {"class": "oneof", "oneof": "auth_method"},
+          "contentType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "body": {"class": "scalar"},
+          "port": {"class": "scalar"},
+          "headers": {"class": "map"},
+          "requestMethod": {"class": "enum", "zero": "METHOD_UNSPECIFIED"}
+        }
+      },
+      "InternalChecker": {
+        "message": "google.monitoring.v3.InternalChecker",
+        "members": {
+          "network": {"class": "scalar"},
+          "gcpZone": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "UNSPECIFIED"},
+          "peerProjectId": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "IstioCanonicalService": {
+        "message": "google.monitoring.v3.Service.IstioCanonicalService",
+        "members": {
+          "canonicalServiceNamespace": {"class": "scalar"},
+          "meshUid": {"class": "scalar"},
+          "canonicalService": {"class": "scalar"}
+        }
+      },
+      "JsonPathMatcher": {
+        "message": "google.monitoring.v3.UptimeCheckConfig.ContentMatcher.JsonPathMatcher",
+        "members": {
+          "jsonPath": {"class": "scalar"},
+          "jsonMatcher": {"class": "enum", "zero": "JSON_PATH_MATCHER_OPTION_UNSPECIFIED"}
+        }
+      },
+      "LabelDescriptor": {
+        "message": "google.api.LabelDescriptor",
+        "members": {
+          "description": {"class": "scalar"},
+          "valueType": {"class": "enum", "zero": "STRING"},
+          "key": {"class": "scalar"}
+        }
+      },
+      "LabelValue": {
+        "message": "google.monitoring.v3.LabelValue",
+        "members": {
+          "int64Value": {"class": "oneof", "oneof": "value"},
+          "boolValue": {"class": "oneof", "oneof": "value"},
+          "stringValue": {"class": "oneof", "oneof": "value"}
+        }
+      },
+      "LatencyCriteria": {
+        "message": "google.monitoring.v3.BasicSli.LatencyCriteria",
+        "members": {
+          "threshold": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "Linear": {
+        "message": "google.api.Distribution.BucketOptions.Linear",
+        "members": {
+          "width": {"class": "scalar"},
+          "numFiniteBuckets": {"class": "scalar"},
+          "offset": {"class": "scalar"}
+        }
+      },
+      "Link": {
+        "message": "google.monitoring.v3.AlertPolicy.Documentation.Link",
+        "members": {
+          "url": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "ListAlertPoliciesResponse": {
+        "message": "google.monitoring.v3.ListAlertPoliciesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "totalSize": {"class": "scalar"},
+          "alertPolicies": {"class": "repeated"}
+        }
+      },
+      "ListAlertsResponse": {
+        "message": null,
+        "unmatched": ["alerts", "nextPageToken", "totalSize"]
+      },
+      "ListGroupMembersResponse": {
+        "message": "google.monitoring.v3.ListGroupMembersResponse",
+        "members": {
+          "totalSize": {"class": "scalar"},
+          "nextPageToken": {"class": "scalar"},
+          "members": {"class": "repeated"}
+        }
+      },
+      "ListGroupsResponse": {
+        "message": "google.monitoring.v3.ListGroupsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "group": {"class": "repeated"}
+        }
+      },
+      "ListMetricDescriptorsResponse": {
+        "message": "google.monitoring.v3.ListMetricDescriptorsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "metricDescriptors": {"class": "repeated"}
+        }
+      },
+      "ListMonitoredResourceDescriptorsResponse": {
+        "message": "google.monitoring.v3.ListMonitoredResourceDescriptorsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "resourceDescriptors": {"class": "repeated"}
+        }
+      },
+      "ListNotificationChannelDescriptorsResponse": {
+        "message": "google.monitoring.v3.ListNotificationChannelDescriptorsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "channelDescriptors": {"class": "repeated"}
+        }
+      },
+      "ListNotificationChannelsResponse": {
+        "message": "google.monitoring.v3.ListNotificationChannelsResponse",
+        "members": {
+          "totalSize": {"class": "scalar"},
+          "nextPageToken": {"class": "scalar"},
+          "notificationChannels": {"class": "repeated"}
+        }
+      },
+      "ListServiceLevelObjectivesResponse": {
+        "message": "google.monitoring.v3.ListServiceLevelObjectivesResponse",
+        "members": {
+          "serviceLevelObjectives": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListServicesResponse": {
+        "message": "google.monitoring.v3.ListServicesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "services": {"class": "repeated"}
+        }
+      },
+      "ListSnoozesResponse": {
+        "message": "google.monitoring.v3.ListSnoozesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "snoozes": {"class": "repeated"}
+        }
+      },
+      "ListTimeSeriesResponse": {
+        "message": "google.monitoring.v3.ListTimeSeriesResponse",
+        "members": {
+          "timeSeries": {"class": "repeated"},
+          "unit": {"class": "scalar"},
+          "nextPageToken": {"class": "scalar"},
+          "executionErrors": {"class": "repeated"}
+        },
+        "unmatched": ["unreachable"]
+      },
+      "ListUptimeCheckConfigsResponse": {
+        "message": "google.monitoring.v3.ListUptimeCheckConfigsResponse",
+        "members": {
+          "totalSize": {"class": "scalar"},
+          "uptimeCheckConfigs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListUptimeCheckIpsResponse": {
+        "message": "google.monitoring.v3.ListUptimeCheckIpsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "uptimeCheckIps": {"class": "repeated"}
+        }
+      },
+      "LogMatch": {
+        "message": "google.monitoring.v3.AlertPolicy.Condition.LogMatch",
+        "members": {
+          "labelExtractors": {"class": "map"},
+          "filter": {"class": "scalar"}
+        }
+      },
+      "LogMetadata": {
+        "message": null,
+        "unmatched": ["extractedLabels"]
+      },
+      "MeshIstio": {
+        "message": "google.monitoring.v3.Service.MeshIstio",
+        "members": {
+          "serviceNamespace": {"class": "scalar"},
+          "serviceName": {"class": "scalar"},
+          "meshUid": {"class": "scalar"}
+        }
+      },
+      "Metric": {
+        "message": "google.api.Metric",
+        "members": {
+          "labels": {"class": "map"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "MetricAbsence": {
+        "message": "google.monitoring.v3.AlertPolicy.Condition.MetricAbsence",
+        "members": {
+          "duration": {"class": "message", "wkt": "Duration"},
+          "trigger": {"class": "message"},
+          "filter": {"class": "scalar"},
+          "aggregations": {"class": "repeated"}
+        }
+      },
+      "MetricDescriptor": {
+        "message": "google.api.MetricDescriptor",
+        "members": {
+          "labels": {"class": "repeated"},
+          "monitoredResourceTypes": {"class": "repeated"},
+          "metadata": {"class": "message"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "unit": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "valueType": {"class": "enum", "zero": "VALUE_TYPE_UNSPECIFIED"},
+          "metricKind": {"class": "enum", "zero": "METRIC_KIND_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "MetricDescriptorMetadata": {
+        "message": "google.api.MetricDescriptor.MetricDescriptorMetadata",
+        "members": {
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "samplePeriod": {"class": "message", "wkt": "Duration"},
+          "ingestDelay": {"class": "message", "wkt": "Duration"},
+          "timeSeriesResourceHierarchyLevel": {"class": "repeated"}
+        }
+      },
+      "MetricRange": {
+        "message": "google.monitoring.v3.WindowsBasedSli.MetricRange",
+        "members": {
+          "timeSeries": {"class": "scalar"},
+          "range": {"class": "message"}
+        }
+      },
+      "MetricThreshold": {
+        "message": "google.monitoring.v3.AlertPolicy.Condition.MetricThreshold",
+        "members": {
+          "evaluationMissingData": {"class": "enum", "zero": "EVALUATION_MISSING_DATA_UNSPECIFIED"},
+          "denominatorAggregations": {"class": "repeated"},
+          "aggregations": {"class": "repeated"},
+          "thresholdValue": {"class": "scalar"},
+          "filter": {"class": "scalar"},
+          "trigger": {"class": "message"},
+          "forecastOptions": {"class": "message"},
+          "denominatorFilter": {"class": "scalar"},
+          "duration": {"class": "message", "wkt": "Duration"},
+          "comparison": {"class": "enum", "zero": "COMPARISON_UNSPECIFIED"}
+        }
+      },
+      "Minutes": {
+        "message": "google.monitoring.v3.AlertPolicy.Condition.SqlCondition.Minutes",
+        "members": {
+          "periodicity": {"class": "scalar"}
+        }
+      },
+      "MonitoredResource": {
+        "message": "google.api.MonitoredResource",
+        "members": {
+          "type": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "MonitoredResourceDescriptor": {
+        "message": "google.api.MonitoredResourceDescriptor",
+        "members": {
+          "type": {"class": "scalar"},
+          "labels": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"}
+        }
+      },
+      "MonitoredResourceMetadata": {
+        "message": "google.api.MonitoredResourceMetadata",
+        "members": {
+          "userLabels": {"class": "map"},
+          "systemLabels": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "MonitoringQueryLanguageCondition": {
+        "message": "google.monitoring.v3.AlertPolicy.Condition.MonitoringQueryLanguageCondition",
+        "members": {
+          "duration": {"class": "message", "wkt": "Duration"},
+          "query": {"class": "scalar"},
+          "trigger": {"class": "message"},
+          "evaluationMissingData": {"class": "enum", "zero": "EVALUATION_MISSING_DATA_UNSPECIFIED"}
+        }
+      },
+      "MutationRecord": {
+        "message": "google.monitoring.v3.MutationRecord",
+        "members": {
+          "mutateTime": {"class": "message", "wkt": "Timestamp"},
+          "mutatedBy": {"class": "scalar"}
+        }
+      },
+      "NotificationChannel": {
+        "message": "google.monitoring.v3.NotificationChannel",
+        "members": {
+          "mutationRecords": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "enabled": {"class": "message", "wrapper": "BoolValue"},
+          "userLabels": {"class": "map"},
+          "type": {"class": "scalar"},
+          "creationRecord": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "verificationStatus": {"class": "enum", "zero": "VERIFICATION_STATUS_UNSPECIFIED"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "NotificationChannelDescriptor": {
+        "message": "google.monitoring.v3.NotificationChannelDescriptor",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "labels": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "supportedTiers": {"class": "repeated"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "NotificationChannelStrategy": {
+        "message": "google.monitoring.v3.AlertPolicy.AlertStrategy.NotificationChannelStrategy",
+        "members": {
+          "notificationChannelNames": {"class": "repeated"},
+          "renotifyInterval": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "NotificationRateLimit": {
+        "message": "google.monitoring.v3.AlertPolicy.AlertStrategy.NotificationRateLimit",
+        "members": {
+          "period": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "OperationMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "state", "updateTime"]
+      },
+      "Option": {
+        "message": null,
+        "unmatched": ["name", "value"]
+      },
+      "PerformanceThreshold": {
+        "message": "google.monitoring.v3.WindowsBasedSli.PerformanceThreshold",
+        "members": {
+          "basicSliPerformance": {"class": "oneof", "oneof": "type"},
+          "threshold": {"class": "scalar"},
+          "performance": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "PingConfig": {
+        "message": "google.monitoring.v3.UptimeCheckConfig.PingConfig",
+        "members": {
+          "pingsCount": {"class": "scalar"}
+        }
+      },
+      "Point": {
+        "message": "google.monitoring.v3.Point",
+        "members": {
+          "value": {"class": "message"},
+          "interval": {"class": "message"}
+        }
+      },
+      "PointData": {
+        "message": "google.monitoring.v3.TimeSeriesData.PointData",
+        "members": {
+          "values": {"class": "repeated"},
+          "timeInterval": {"class": "message"}
+        }
+      },
+      "PolicySnapshot": {
+        "message": null,
+        "unmatched": ["displayName", "name", "severity", "userLabels"]
+      },
+      "PrometheusQueryLanguageCondition": {
+        "message": "google.monitoring.v3.AlertPolicy.Condition.PrometheusQueryLanguageCondition",
+        "members": {
+          "query": {"class": "scalar"},
+          "alertRule": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "disableMetricValidation": {"class": "scalar"},
+          "ruleGroup": {"class": "scalar"},
+          "duration": {"class": "message", "wkt": "Duration"},
+          "evaluationInterval": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "QueryTimeSeriesRequest": {
+        "message": "google.monitoring.v3.QueryTimeSeriesRequest",
+        "members": {
+          "query": {"class": "scalar"},
+          "pageSize": {"class": "scalar"},
+          "pageToken": {"class": "scalar"}
+        }
+      },
+      "QueryTimeSeriesResponse": {
+        "message": "google.monitoring.v3.QueryTimeSeriesResponse",
+        "members": {
+          "timeSeriesDescriptor": {"class": "message"},
+          "timeSeriesData": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "partialErrors": {"class": "repeated"}
+        }
+      },
+      "Range": {
+        "message": "google.monitoring.v3.Range",
+        "members": {
+          "min": {"class": "scalar"},
+          "max": {"class": "scalar"}
+        }
+      },
+      "RequestBasedSli": {
+        "message": "google.monitoring.v3.RequestBasedSli",
+        "members": {
+          "goodTotalRatio": {"class": "oneof", "oneof": "method"},
+          "distributionCut": {"class": "oneof", "oneof": "method"}
+        }
+      },
+      "ResourceGroup": {
+        "message": "google.monitoring.v3.UptimeCheckConfig.ResourceGroup",
+        "members": {
+          "groupId": {"class": "scalar"},
+          "resourceType": {"class": "enum", "zero": "RESOURCE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "ResponseStatusCode": {
+        "message": "google.monitoring.v3.UptimeCheckConfig.HttpCheck.ResponseStatusCode",
+        "members": {
+          "statusValue": {"class": "oneof", "oneof": "status_code"},
+          "statusClass": {"class": "oneof", "oneof": "status_code", "zero": "STATUS_CLASS_UNSPECIFIED"}
+        }
+      },
+      "RowCountTest": {
+        "message": "google.monitoring.v3.AlertPolicy.Condition.SqlCondition.RowCountTest",
+        "members": {
+          "comparison": {"class": "enum", "zero": "COMPARISON_UNSPECIFIED"},
+          "threshold": {"class": "scalar"}
+        }
+      },
+      "Service": {
+        "message": "google.monitoring.v3.Service",
+        "members": {
+          "meshIstio": {"class": "oneof", "oneof": "identifier"},
+          "displayName": {"class": "scalar"},
+          "gkeNamespace": {"class": "oneof", "oneof": "identifier"},
+          "basicService": {"class": "message"},
+          "cloudEndpoints": {"class": "oneof", "oneof": "identifier"},
+          "gkeService": {"class": "oneof", "oneof": "identifier"},
+          "clusterIstio": {"class": "oneof", "oneof": "identifier"},
+          "istioCanonicalService": {"class": "oneof", "oneof": "identifier"},
+          "userLabels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "gkeWorkload": {"class": "oneof", "oneof": "identifier"},
+          "telemetry": {"class": "message"},
+          "cloudRun": {"class": "oneof", "oneof": "identifier"},
+          "appEngine": {"class": "oneof", "oneof": "identifier"},
+          "custom": {"class": "oneof", "oneof": "identifier"}
+        }
+      },
+      "ServiceAgentAuthentication": {
+        "message": "google.monitoring.v3.UptimeCheckConfig.HttpCheck.ServiceAgentAuthentication",
+        "members": {
+          "type": {"class": "enum", "zero": "SERVICE_AGENT_AUTHENTICATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "ServiceLevelIndicator": {
+        "message": "google.monitoring.v3.ServiceLevelIndicator",
+        "members": {
+          "basicSli": {"class": "oneof", "oneof": "type"},
+          "requestBased": {"class": "oneof", "oneof": "type"},
+          "windowsBased": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "ServiceLevelObjective": {
+        "message": "google.monitoring.v3.ServiceLevelObjective",
+        "members": {
+          "userLabels": {"class": "map"},
+          "rollingPeriod": {"class": "oneof", "wkt": "Duration", "oneof": "period"},
+          "calendarPeriod": {"class": "oneof", "oneof": "period", "zero": "CALENDAR_PERIOD_UNSPECIFIED"},
+          "serviceLevelIndicator": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "goal": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Snooze": {
+        "message": "google.monitoring.v3.Snooze",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "criteria": {"class": "message"},
+          "name": {"class": "scalar"},
+          "interval": {"class": "message"}
+        }
+      },
+      "SourceContext": {
+        "message": null,
+        "unmatched": ["fileName"]
+      },
+      "SpanContext": {
+        "message": "google.monitoring.v3.SpanContext",
+        "members": {
+          "spanName": {"class": "scalar"}
+        }
+      },
+      "SqlCondition": {
+        "message": "google.monitoring.v3.AlertPolicy.Condition.SqlCondition",
+        "members": {
+          "minutes": {"class": "oneof", "oneof": "schedule"},
+          "query": {"class": "scalar"},
+          "hourly": {"class": "oneof", "oneof": "schedule"},
+          "rowCountTest": {"class": "oneof", "oneof": "evaluate"},
+          "booleanTest": {"class": "oneof", "oneof": "evaluate"},
+          "daily": {"class": "oneof", "oneof": "schedule"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "SyntheticMonitorTarget": {
+        "message": "google.monitoring.v3.SyntheticMonitorTarget",
+        "members": {
+          "cloudFunctionV2": {"class": "oneof", "oneof": "target"}
+        }
+      },
+      "TcpCheck": {
+        "message": "google.monitoring.v3.UptimeCheckConfig.TcpCheck",
+        "members": {
+          "port": {"class": "scalar"},
+          "pingConfig": {"class": "message"}
+        }
+      },
+      "Telemetry": {
+        "message": "google.monitoring.v3.Service.Telemetry",
+        "members": {
+          "resourceName": {"class": "scalar"}
+        }
+      },
+      "TimeInterval": {
+        "message": "google.monitoring.v3.TimeInterval",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "TimeOfDay": {
+        "message": "google.type.TimeOfDay",
+        "members": {
+          "hours": {"class": "scalar"},
+          "nanos": {"class": "scalar"},
+          "minutes": {"class": "scalar"},
+          "seconds": {"class": "scalar"}
+        }
+      },
+      "TimeSeries": {
+        "message": "google.monitoring.v3.TimeSeries",
+        "members": {
+          "unit": {"class": "scalar"},
+          "valueType": {"class": "enum", "zero": "VALUE_TYPE_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "resource": {"class": "message"},
+          "metric": {"class": "message"},
+          "metricKind": {"class": "enum", "zero": "METRIC_KIND_UNSPECIFIED"},
+          "points": {"class": "repeated"},
+          "metadata": {"class": "message"}
+        }
+      },
+      "TimeSeriesData": {
+        "message": "google.monitoring.v3.TimeSeriesData",
+        "members": {
+          "pointData": {"class": "repeated"},
+          "labelValues": {"class": "repeated"}
+        }
+      },
+      "TimeSeriesDescriptor": {
+        "message": "google.monitoring.v3.TimeSeriesDescriptor",
+        "members": {
+          "labelDescriptors": {"class": "repeated"},
+          "pointDescriptors": {"class": "repeated"}
+        }
+      },
+      "TimeSeriesRatio": {
+        "message": "google.monitoring.v3.TimeSeriesRatio",
+        "members": {
+          "totalServiceFilter": {"class": "scalar"},
+          "badServiceFilter": {"class": "scalar"},
+          "goodServiceFilter": {"class": "scalar"}
+        }
+      },
+      "Trigger": {
+        "message": "google.monitoring.v3.AlertPolicy.Condition.Trigger",
+        "members": {
+          "count": {"class": "oneof", "oneof": "type"},
+          "percent": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "Type": {
+        "message": null,
+        "unmatched": ["edition", "fields", "name", "oneofs", "options", "sourceContext", "syntax"]
+      },
+      "TypedValue": {
+        "message": "google.monitoring.v3.TypedValue",
+        "members": {
+          "distributionValue": {"class": "oneof", "oneof": "value"},
+          "stringValue": {"class": "oneof", "oneof": "value"},
+          "doubleValue": {"class": "oneof", "oneof": "value"},
+          "boolValue": {"class": "oneof", "oneof": "value"},
+          "int64Value": {"class": "oneof", "oneof": "value"}
+        }
+      },
+      "UptimeCheckConfig": {
+        "message": "google.monitoring.v3.UptimeCheckConfig",
+        "members": {
+          "syntheticMonitor": {"class": "oneof", "oneof": "resource"},
+          "tcpCheck": {"class": "oneof", "oneof": "check_request_type"},
+          "contentMatchers": {"class": "repeated"},
+          "period": {"class": "message", "wkt": "Duration"},
+          "httpCheck": {"class": "oneof", "oneof": "check_request_type"},
+          "checkerType": {"class": "enum", "zero": "CHECKER_TYPE_UNSPECIFIED"},
+          "userLabels": {"class": "map"},
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "internalCheckers": {"class": "repeated"},
+          "monitoredResource": {"class": "oneof", "oneof": "resource"},
+          "isInternal": {"class": "scalar"},
+          "resourceGroup": {"class": "oneof", "oneof": "resource"},
+          "selectedRegions": {"class": "repeated"}
+        },
+        "unmatched": ["disabled", "logCheckFailures"]
+      },
+      "UptimeCheckIp": {
+        "message": "google.monitoring.v3.UptimeCheckIp",
+        "members": {
+          "location": {"class": "scalar"},
+          "region": {"class": "enum", "zero": "REGION_UNSPECIFIED"},
+          "ipAddress": {"class": "scalar"}
+        }
+      },
+      "ValueDescriptor": {
+        "message": "google.monitoring.v3.TimeSeriesDescriptor.ValueDescriptor",
+        "members": {
+          "unit": {"class": "scalar"},
+          "metricKind": {"class": "enum", "zero": "METRIC_KIND_UNSPECIFIED"},
+          "key": {"class": "scalar"},
+          "valueType": {"class": "enum", "zero": "VALUE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "VerifyNotificationChannelRequest": {
+        "message": "google.monitoring.v3.VerifyNotificationChannelRequest",
+        "members": {
+          "code": {"class": "scalar"}
+        }
+      },
+      "WindowsBasedSli": {
+        "message": "google.monitoring.v3.WindowsBasedSli",
+        "members": {
+          "metricSumInRange": {"class": "oneof", "oneof": "window_criterion"},
+          "goodBadMetricFilter": {"class": "oneof", "oneof": "window_criterion"},
+          "goodTotalRatioThreshold": {"class": "oneof", "oneof": "window_criterion"},
+          "windowPeriod": {"class": "message", "wkt": "Duration"},
+          "metricMeanInRange": {"class": "oneof", "oneof": "window_criterion"}
+        }
+      }
+    }
+  }
+}

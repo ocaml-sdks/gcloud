@@ -1,0 +1,716 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of securesourcemanager:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.securesourcemanager.v1"
+    ],
+    "schemas": {
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "BatchCreatePullRequestCommentsRequest": {
+        "message": "google.cloud.securesourcemanager.v1.BatchCreatePullRequestCommentsRequest",
+        "members": {
+          "requests": {"class": "repeated"}
+        }
+      },
+      "BatchCreatePullRequestCommentsResponse": {
+        "message": "google.cloud.securesourcemanager.v1.BatchCreatePullRequestCommentsResponse",
+        "members": {
+          "pullRequestComments": {"class": "repeated"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"},
+          "members": {"class": "repeated"}
+        }
+      },
+      "Branch": {
+        "message": "google.cloud.securesourcemanager.v1.PullRequest.Branch",
+        "members": {
+          "ref": {"class": "scalar"},
+          "sha": {"class": "scalar"}
+        }
+      },
+      "BranchRule": {
+        "message": "google.cloud.securesourcemanager.v1.BranchRule",
+        "members": {
+          "requirePullRequest": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "minimumApprovalsCount": {"class": "scalar"},
+          "minimumReviewsCount": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "requireCodeOwnerApproval": {"class": "scalar"},
+          "allowStaleReviews": {"class": "scalar"},
+          "requireLinearHistory": {"class": "scalar"},
+          "disabled": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "requireCommentsResolved": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "includePattern": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "requiredStatusChecks": {"class": "repeated"}
+        }
+      },
+      "Check": {
+        "message": "google.cloud.securesourcemanager.v1.BranchRule.Check",
+        "members": {
+          "context": {"class": "scalar"}
+        }
+      },
+      "CloseIssueRequest": {
+        "message": "google.cloud.securesourcemanager.v1.CloseIssueRequest",
+        "members": {
+          "etag": {"class": "scalar"}
+        }
+      },
+      "Code": {
+        "message": "google.cloud.securesourcemanager.v1.PullRequestComment.Code",
+        "members": {
+          "body": {"class": "scalar"},
+          "reply": {"class": "scalar"},
+          "effectiveRootComment": {"class": "scalar"},
+          "position": {"class": "message"},
+          "resolved": {"class": "scalar"},
+          "effectiveCommitSha": {"class": "scalar"}
+        }
+      },
+      "Comment": {
+        "message": "google.cloud.securesourcemanager.v1.PullRequestComment.Comment",
+        "members": {
+          "body": {"class": "scalar"}
+        }
+      },
+      "CreatePullRequestCommentRequest": {
+        "message": "google.cloud.securesourcemanager.v1.CreatePullRequestCommentRequest",
+        "members": {
+          "pullRequestComment": {"class": "message"},
+          "parent": {"class": "scalar"}
+        }
+      },
+      "CustomHostConfig": {
+        "message": "google.cloud.securesourcemanager.v1.Instance.PrivateConfig.CustomHostConfig",
+        "members": {
+          "html": {"class": "scalar"},
+          "gitSsh": {"class": "scalar"},
+          "gitHttp": {"class": "scalar"},
+          "api": {"class": "scalar"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "location": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "FetchBlobResponse": {
+        "message": "google.cloud.securesourcemanager.v1.FetchBlobResponse",
+        "members": {
+          "sha": {"class": "scalar"},
+          "content": {"class": "scalar"}
+        }
+      },
+      "FetchRefsResponse": {
+        "message": "google.cloud.securesourcemanager.v1.FetchRefsResponse",
+        "members": {
+          "refs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "FetchTreeResponse": {
+        "message": "google.cloud.securesourcemanager.v1.FetchTreeResponse",
+        "members": {
+          "treeEntries": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "FileDiff": {
+        "message": "google.cloud.securesourcemanager.v1.FileDiff",
+        "members": {
+          "sha": {"class": "scalar"},
+          "patch": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "action": {"class": "enum", "zero": "ACTION_UNSPECIFIED"}
+        }
+      },
+      "Hook": {
+        "message": "google.cloud.securesourcemanager.v1.Hook",
+        "members": {
+          "uid": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "pushOption": {"class": "message"},
+          "sensitiveQueryString": {"class": "scalar"},
+          "events": {"class": "repeated"},
+          "targetUri": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "serviceAccountAuth": {"class": "scalar"},
+          "disabled": {"class": "scalar"}
+        }
+      },
+      "HostConfig": {
+        "message": "google.cloud.securesourcemanager.v1.Instance.HostConfig",
+        "members": {
+          "api": {"class": "scalar"},
+          "gitSsh": {"class": "scalar"},
+          "gitHttp": {"class": "scalar"},
+          "html": {"class": "scalar"}
+        }
+      },
+      "InitialConfig": {
+        "message": "google.cloud.securesourcemanager.v1.Repository.InitialConfig",
+        "members": {
+          "defaultBranch": {"class": "scalar"},
+          "gitignores": {"class": "repeated"},
+          "readme": {"class": "scalar"},
+          "license": {"class": "scalar"}
+        }
+      },
+      "Instance": {
+        "message": "google.cloud.securesourcemanager.v1.Instance",
+        "members": {
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "stateNote": {"class": "enum", "zero": "STATE_NOTE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "satisfiesPzs": {"class": "scalar"},
+          "kmsKey": {"class": "scalar"},
+          "privateConfig": {"class": "message"},
+          "satisfiesPzi": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "hostConfig": {"class": "message"},
+          "workforceIdentityFederationConfig": {"class": "message"}
+        }
+      },
+      "Issue": {
+        "message": "google.cloud.securesourcemanager.v1.Issue",
+        "members": {
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "title": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "closeTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "body": {"class": "scalar"}
+        }
+      },
+      "IssueComment": {
+        "message": "google.cloud.securesourcemanager.v1.IssueComment",
+        "members": {
+          "body": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ListBranchRulesResponse": {
+        "message": "google.cloud.securesourcemanager.v1.ListBranchRulesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "branchRules": {"class": "repeated"}
+        }
+      },
+      "ListHooksResponse": {
+        "message": "google.cloud.securesourcemanager.v1.ListHooksResponse",
+        "members": {
+          "hooks": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListInstancesResponse": {
+        "message": "google.cloud.securesourcemanager.v1.ListInstancesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "instances": {"class": "repeated"}
+        }
+      },
+      "ListIssueCommentsResponse": {
+        "message": "google.cloud.securesourcemanager.v1.ListIssueCommentsResponse",
+        "members": {
+          "issueComments": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListIssuesResponse": {
+        "message": "google.cloud.securesourcemanager.v1.ListIssuesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "issues": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListPullRequestCommentsResponse": {
+        "message": "google.cloud.securesourcemanager.v1.ListPullRequestCommentsResponse",
+        "members": {
+          "pullRequestComments": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListPullRequestFileDiffsResponse": {
+        "message": "google.cloud.securesourcemanager.v1.ListPullRequestFileDiffsResponse",
+        "members": {
+          "fileDiffs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListPullRequestsResponse": {
+        "message": "google.cloud.securesourcemanager.v1.ListPullRequestsResponse",
+        "members": {
+          "pullRequests": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListRepositoriesResponse": {
+        "message": "google.cloud.securesourcemanager.v1.ListRepositoriesResponse",
+        "members": {
+          "repositories": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "OpenIssueRequest": {
+        "message": "google.cloud.securesourcemanager.v1.OpenIssueRequest",
+        "members": {
+          "etag": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.securesourcemanager.v1.OperationMetadata",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedCancellation": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "target": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "bindings": {"class": "repeated"},
+          "auditConfigs": {"class": "repeated"}
+        }
+      },
+      "Position": {
+        "message": "google.cloud.securesourcemanager.v1.PullRequestComment.Position",
+        "members": {
+          "path": {"class": "scalar"},
+          "line": {"class": "scalar"}
+        }
+      },
+      "PrivateConfig": {
+        "message": "google.cloud.securesourcemanager.v1.Instance.PrivateConfig",
+        "members": {
+          "customHostConfig": {"class": "message"},
+          "pscAllowedProjects": {"class": "repeated"},
+          "caPool": {"class": "scalar"},
+          "isPrivate": {"class": "scalar"},
+          "httpServiceAttachment": {"class": "scalar"},
+          "sshServiceAttachment": {"class": "scalar"}
+        }
+      },
+      "PullRequest": {
+        "message": "google.cloud.securesourcemanager.v1.PullRequest",
+        "members": {
+          "title": {"class": "scalar"},
+          "base": {"class": "message"},
+          "head": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "closeTime": {"class": "message", "wkt": "Timestamp"},
+          "body": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "PullRequestComment": {
+        "message": "google.cloud.securesourcemanager.v1.PullRequestComment",
+        "members": {
+          "comment": {"class": "oneof", "oneof": "comment_detail"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "review": {"class": "oneof", "oneof": "comment_detail"},
+          "code": {"class": "oneof", "oneof": "comment_detail"}
+        }
+      },
+      "PushOption": {
+        "message": "google.cloud.securesourcemanager.v1.Hook.PushOption",
+        "members": {
+          "branchFilter": {"class": "scalar"}
+        }
+      },
+      "Ref": {
+        "message": "google.cloud.securesourcemanager.v1.Ref",
+        "members": {
+          "name": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "REF_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Repository": {
+        "message": "google.cloud.securesourcemanager.v1.Repository",
+        "members": {
+          "description": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "scanConfig": {"class": "message"},
+          "uris": {"class": "message"},
+          "instance": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "initialConfig": {"class": "message"}
+        }
+      },
+      "ResolvePullRequestCommentsRequest": {
+        "message": "google.cloud.securesourcemanager.v1.ResolvePullRequestCommentsRequest",
+        "members": {
+          "names": {"class": "repeated"},
+          "autoFill": {"class": "scalar"}
+        }
+      },
+      "ResolvePullRequestCommentsResponse": {
+        "message": "google.cloud.securesourcemanager.v1.ResolvePullRequestCommentsResponse",
+        "members": {
+          "pullRequestComments": {"class": "repeated"}
+        }
+      },
+      "Review": {
+        "message": "google.cloud.securesourcemanager.v1.PullRequestComment.Review",
+        "members": {
+          "effectiveCommitSha": {"class": "scalar"},
+          "body": {"class": "scalar"},
+          "actionType": {"class": "enum", "zero": "ACTION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "ScanConfig": {
+        "message": "google.cloud.securesourcemanager.v1.Repository.ScanConfig",
+        "members": {
+          "secretScanConfig": {"class": "message"},
+          "vulnerabilityScanConfig": {"class": "message"}
+        }
+      },
+      "SecretScanConfig": {
+        "message": "google.cloud.securesourcemanager.v1.Repository.ScanConfig.SecretScanConfig",
+        "members": {
+          "inspectTemplate": {"class": "scalar"},
+          "enabled": {"class": "scalar"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TreeEntry": {
+        "message": "google.cloud.securesourcemanager.v1.TreeEntry",
+        "members": {
+          "type": {"class": "enum", "zero": "OBJECT_TYPE_UNSPECIFIED"},
+          "path": {"class": "scalar"},
+          "size": {"class": "scalar"},
+          "sha": {"class": "scalar"},
+          "mode": {"class": "scalar"}
+        }
+      },
+      "URIs": {
+        "message": "google.cloud.securesourcemanager.v1.Repository.URIs",
+        "members": {
+          "gitHttps": {"class": "scalar"},
+          "html": {"class": "scalar"},
+          "api": {"class": "scalar"}
+        }
+      },
+      "UnresolvePullRequestCommentsRequest": {
+        "message": "google.cloud.securesourcemanager.v1.UnresolvePullRequestCommentsRequest",
+        "members": {
+          "autoFill": {"class": "scalar"},
+          "names": {"class": "repeated"}
+        }
+      },
+      "UnresolvePullRequestCommentsResponse": {
+        "message": "google.cloud.securesourcemanager.v1.UnresolvePullRequestCommentsResponse",
+        "members": {
+          "pullRequestComments": {"class": "repeated"}
+        }
+      },
+      "VulnerabilityScanConfig": {
+        "message": "google.cloud.securesourcemanager.v1.Repository.ScanConfig.VulnerabilityScanConfig",
+        "members": {
+          "enabled": {"class": "scalar"}
+        }
+      },
+      "WorkforceIdentityFederationConfig": {
+        "message": "google.cloud.securesourcemanager.v1.Instance.WorkforceIdentityFederationConfig",
+        "members": {
+          "enabled": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of securesourcemanager:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "securesourcemanager.projects.locations.instances.create": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/CreateInstance",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.instances.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/DeleteInstance",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.branchRules.create": {
+      "response": "BranchRule",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/CreateBranchRule",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.branchRules.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/DeleteBranchRule",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.branchRules.patch": {
+      "response": "BranchRule",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/UpdateBranchRule",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.create": {
+      "response": "Repository",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/CreateRepository",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/DeleteRepository",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.hooks.create": {
+      "response": "Hook",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/CreateHook",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.hooks.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/DeleteHook",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.hooks.patch": {
+      "response": "Hook",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/UpdateHook",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.issues.close": {
+      "response": "Issue",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/CloseIssue",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.issues.create": {
+      "response": "Issue",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/CreateIssue",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.issues.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/DeleteIssue",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.issues.issueComments.create": {
+      "response": "IssueComment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/CreateIssueComment",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.issues.issueComments.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/DeleteIssueComment",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.issues.issueComments.patch": {
+      "response": "IssueComment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/UpdateIssueComment",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.issues.open": {
+      "response": "Issue",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/OpenIssue",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.issues.patch": {
+      "response": "Issue",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/UpdateIssue",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.patch": {
+      "response": "Repository",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/UpdateRepository",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.pullRequests.close": {
+      "response": "PullRequest",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/ClosePullRequest",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.pullRequests.create": {
+      "response": "PullRequest",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/CreatePullRequest",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.pullRequests.merge": {
+      "response": "PullRequest",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/MergePullRequest",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.pullRequests.open": {
+      "response": "PullRequest",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/OpenPullRequest",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.pullRequests.patch": {
+      "response": "PullRequest",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/UpdatePullRequest",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.pullRequests.pullRequestComments.batchCreate": {
+      "response": "BatchCreatePullRequestCommentsResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/BatchCreatePullRequestComments",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.pullRequests.pullRequestComments.create": {
+      "response": "PullRequestComment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/CreatePullRequestComment",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.pullRequests.pullRequestComments.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/DeletePullRequestComment",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.pullRequests.pullRequestComments.patch": {
+      "response": "PullRequestComment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/UpdatePullRequestComment",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.pullRequests.pullRequestComments.resolve": {
+      "response": "ResolvePullRequestCommentsResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/ResolvePullRequestComments",
+      "match": "path"
+    },
+    "securesourcemanager.projects.locations.repositories.pullRequests.pullRequestComments.unresolve": {
+      "response": "UnresolvePullRequestCommentsResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securesourcemanager.v1.SecureSourceManager/UnresolvePullRequestComments",
+      "match": "path"
+    }
+  }
+}

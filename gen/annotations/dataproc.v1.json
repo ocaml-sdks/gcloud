@@ -1,0 +1,1990 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of dataproc:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.dataproc.v1"
+    ],
+    "schemas": {
+      "AcceleratorConfig": {
+        "message": "google.cloud.dataproc.v1.AcceleratorConfig",
+        "members": {
+          "acceleratorTypeUri": {"class": "scalar"},
+          "acceleratorCount": {"class": "scalar"}
+        }
+      },
+      "AccessSessionSparkApplicationEnvironmentInfoResponse": {
+        "message": null,
+        "unmatched": ["applicationEnvironmentInfo"]
+      },
+      "AccessSessionSparkApplicationJobResponse": {
+        "message": null,
+        "unmatched": ["jobData"]
+      },
+      "AccessSessionSparkApplicationNativeBuildInfoResponse": {
+        "message": null,
+        "unmatched": ["executionData"]
+      },
+      "AccessSessionSparkApplicationNativeSqlQueryResponse": {
+        "message": null,
+        "unmatched": ["executionData"]
+      },
+      "AccessSessionSparkApplicationResponse": {
+        "message": null,
+        "unmatched": ["application"]
+      },
+      "AccessSessionSparkApplicationSqlQueryResponse": {
+        "message": null,
+        "unmatched": ["executionData"]
+      },
+      "AccessSessionSparkApplicationSqlSparkPlanGraphResponse": {
+        "message": null,
+        "unmatched": ["sparkPlanGraph"]
+      },
+      "AccessSessionSparkApplicationStageAttemptResponse": {
+        "message": null,
+        "unmatched": ["stageData"]
+      },
+      "AccessSessionSparkApplicationStageRddOperationGraphResponse": {
+        "message": null,
+        "unmatched": ["rddOperationGraph"]
+      },
+      "AccessSparkApplicationEnvironmentInfoResponse": {
+        "message": null,
+        "unmatched": ["applicationEnvironmentInfo"]
+      },
+      "AccessSparkApplicationJobResponse": {
+        "message": null,
+        "unmatched": ["jobData"]
+      },
+      "AccessSparkApplicationNativeBuildInfoResponse": {
+        "message": null,
+        "unmatched": ["buildInfo"]
+      },
+      "AccessSparkApplicationNativeSqlQueryResponse": {
+        "message": null,
+        "unmatched": ["executionData"]
+      },
+      "AccessSparkApplicationResponse": {
+        "message": null,
+        "unmatched": ["application"]
+      },
+      "AccessSparkApplicationSqlQueryResponse": {
+        "message": null,
+        "unmatched": ["executionData"]
+      },
+      "AccessSparkApplicationSqlSparkPlanGraphResponse": {
+        "message": null,
+        "unmatched": ["sparkPlanGraph"]
+      },
+      "AccessSparkApplicationStageAttemptResponse": {
+        "message": null,
+        "unmatched": ["stageData"]
+      },
+      "AccessSparkApplicationStageRddOperationGraphResponse": {
+        "message": null,
+        "unmatched": ["rddOperationGraph"]
+      },
+      "AccumulableInfo": {
+        "message": null,
+        "unmatched": ["accumullableInfoId", "name", "update", "value"]
+      },
+      "AnalyzeBatchRequest": {
+        "message": null,
+        "unmatched": ["requestId", "requestorId"]
+      },
+      "AnalyzeOperationMetadata": {
+        "message": null,
+        "unmatched": ["analyzedWorkloadName", "analyzedWorkloadType", "analyzedWorkloadUuid", "createTime", "description", "doneTime", "labels", "warnings"]
+      },
+      "AppSummary": {
+        "message": null,
+        "unmatched": ["numCompletedJobs", "numCompletedStages"]
+      },
+      "ApplicationAttemptInfo": {
+        "message": null,
+        "unmatched": ["appSparkVersion", "attemptId", "completed", "durationMillis", "endTime", "eventLogPath", "lastUpdated", "sparkUser", "startTime"]
+      },
+      "ApplicationEnvironmentInfo": {
+        "message": null,
+        "unmatched": ["classpathEntries", "hadoopProperties", "metricsProperties", "resourceProfiles", "runtime", "sparkProperties", "systemProperties"]
+      },
+      "ApplicationInfo": {
+        "message": null,
+        "unmatched": ["applicationContextIngestionStatus", "applicationId", "attempts", "coresGranted", "coresPerExecutor", "maxCores", "memoryPerExecutorMb", "name", "quantileDataStatus"]
+      },
+      "AttachedDiskConfig": {
+        "message": "google.cloud.dataproc.v1.AttachedDiskConfig",
+        "members": {
+          "diskType": {"class": "enum", "zero": "DISK_TYPE_UNSPECIFIED"},
+          "diskSizeGb": {"class": "scalar"},
+          "provisionedIops": {"class": "optional"},
+          "provisionedThroughput": {"class": "optional"}
+        },
+        "unmatched": ["type"]
+      },
+      "AttachmentOperationMetadata": {
+        "message": null,
+        "unmatched": ["attachment", "attachmentUuid", "createTime", "description", "doneTime", "labels", "operationType", "warnings"]
+      },
+      "AuthenticationConfig": {
+        "message": "google.cloud.dataproc.v1.AuthenticationConfig",
+        "members": {
+          "userWorkloadAuthenticationType": {"class": "enum", "zero": "AUTHENTICATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "AutoscalingConfig": {
+        "message": "google.cloud.dataproc.v1.AutoscalingConfig",
+        "members": {
+          "policyUri": {"class": "scalar"}
+        }
+      },
+      "AutoscalingPolicy": {
+        "message": "google.cloud.dataproc.v1.AutoscalingPolicy",
+        "members": {
+          "clusterType": {"class": "enum", "zero": "CLUSTER_TYPE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "secondaryWorkerConfig": {"class": "message"},
+          "id": {"class": "scalar"},
+          "workerConfig": {"class": "message"},
+          "basicAlgorithm": {"class": "oneof", "oneof": "algorithm"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "AutotuningConfig": {
+        "message": "google.cloud.dataproc.v1.AutotuningConfig",
+        "members": {
+          "scenarios": {"class": "repeated"}
+        }
+      },
+      "AuxiliaryNodeGroup": {
+        "message": "google.cloud.dataproc.v1.AuxiliaryNodeGroup",
+        "members": {
+          "nodeGroupId": {"class": "scalar"},
+          "nodeGroup": {"class": "message"}
+        }
+      },
+      "AuxiliaryServicesConfig": {
+        "message": "google.cloud.dataproc.v1.AuxiliaryServicesConfig",
+        "members": {
+          "sparkHistoryServerConfig": {"class": "message"},
+          "metastoreConfig": {"class": "message"}
+        }
+      },
+      "BasicAutoscalingAlgorithm": {
+        "message": "google.cloud.dataproc.v1.BasicAutoscalingAlgorithm",
+        "members": {
+          "yarnConfig": {"class": "oneof", "oneof": "config"},
+          "cooldownPeriod": {"class": "message", "wkt": "Duration"}
+        },
+        "unmatched": ["sparkStandaloneConfig"]
+      },
+      "BasicYarnAutoscalingConfig": {
+        "message": "google.cloud.dataproc.v1.BasicYarnAutoscalingConfig",
+        "members": {
+          "scaleUpFactor": {"class": "scalar"},
+          "scaleDownFactor": {"class": "scalar"},
+          "scaleDownMinWorkerFraction": {"class": "scalar"},
+          "scaleUpMinWorkerFraction": {"class": "scalar"},
+          "gracefulDecommissionTimeout": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "Batch": {
+        "message": "google.cloud.dataproc.v1.Batch",
+        "members": {
+          "pysparkBatch": {"class": "oneof", "oneof": "batch_config"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "uuid": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "sparkSqlBatch": {"class": "oneof", "oneof": "batch_config"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "stateMessage": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "stateHistory": {"class": "repeated"},
+          "runtimeConfig": {"class": "message"},
+          "stateTime": {"class": "message", "wkt": "Timestamp"},
+          "runtimeInfo": {"class": "message"},
+          "sparkBatch": {"class": "oneof", "oneof": "batch_config"},
+          "sparkRBatch": {"class": "oneof", "oneof": "batch_config"},
+          "operation": {"class": "scalar"},
+          "creator": {"class": "scalar"},
+          "environmentConfig": {"class": "message"},
+          "pysparkNotebookBatch": {"class": "oneof", "oneof": "batch_config"}
+        }
+      },
+      "BatchOperationMetadata": {
+        "message": "google.cloud.dataproc.v1.BatchOperationMetadata",
+        "members": {
+          "operationType": {"class": "enum", "zero": "BATCH_OPERATION_TYPE_UNSPECIFIED"},
+          "doneTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "batch": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "warnings": {"class": "repeated"},
+          "batchUuid": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "BuildInfo": {
+        "message": null,
+        "unmatched": ["buildKey", "buildValue"]
+      },
+      "Cluster": {
+        "message": "google.cloud.dataproc.v1.Cluster",
+        "members": {
+          "clusterUuid": {"class": "scalar"},
+          "statusHistory": {"class": "repeated"},
+          "virtualClusterConfig": {"class": "message"},
+          "status": {"class": "message"},
+          "projectId": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "config": {"class": "message"},
+          "clusterName": {"class": "scalar"},
+          "metrics": {"class": "message"}
+        }
+      },
+      "ClusterConfig": {
+        "message": "google.cloud.dataproc.v1.ClusterConfig",
+        "members": {
+          "schedulingConfig": {"class": "oneof", "oneof": "provisioning_config"},
+          "configBucket": {"class": "scalar"},
+          "masterConfig": {"class": "message"},
+          "securityConfig": {"class": "message"},
+          "metastoreConfig": {"class": "message"},
+          "engine": {"class": "enum", "zero": "ENGINE_UNSPECIFIED"},
+          "endpointConfig": {"class": "message"},
+          "lifecycleConfig": {"class": "message"},
+          "secondaryWorkerFlexibleConfig": {"class": "message"},
+          "auxiliaryNodeGroups": {"class": "repeated"},
+          "clusterType": {"class": "enum", "zero": "CLUSTER_TYPE_UNSPECIFIED"},
+          "clusterTier": {"class": "enum", "zero": "CLUSTER_TIER_UNSPECIFIED"},
+          "softwareConfig": {"class": "message"},
+          "masterFlexibleConfig": {"class": "message"},
+          "initializationActions": {"class": "repeated"},
+          "workerConfig": {"class": "message"},
+          "dataprocMetricConfig": {"class": "message"},
+          "workerFlexibleConfig": {"class": "message"},
+          "gceClusterConfig": {"class": "message"},
+          "secondaryWorkerConfig": {"class": "message"},
+          "autoscalingConfig": {"class": "message"},
+          "encryptionConfig": {"class": "message"},
+          "tempBucket": {"class": "scalar"}
+        },
+        "unmatched": ["diagnosticBucket", "gkeClusterConfig"]
+      },
+      "ClusterMetrics": {
+        "message": "google.cloud.dataproc.v1.ClusterMetrics",
+        "members": {
+          "hdfsMetrics": {"class": "map"},
+          "yarnMetrics": {"class": "map"}
+        }
+      },
+      "ClusterOperation": {
+        "message": "google.cloud.dataproc.v1.ClusterOperation",
+        "members": {
+          "operationId": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "error": {"class": "scalar"}
+        }
+      },
+      "ClusterOperationMetadata": {
+        "message": "google.cloud.dataproc.v1.ClusterOperationMetadata",
+        "members": {
+          "clusterUuid": {"class": "scalar"},
+          "operationType": {"class": "scalar"},
+          "warnings": {"class": "repeated"},
+          "childOperationIds": {"class": "repeated"},
+          "statusHistory": {"class": "repeated"},
+          "status": {"class": "message"},
+          "description": {"class": "scalar"},
+          "clusterName": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "ClusterOperationStatus": {
+        "message": "google.cloud.dataproc.v1.ClusterOperationStatus",
+        "members": {
+          "state": {"class": "enum", "zero": "UNKNOWN"},
+          "stateStartTime": {"class": "message", "wkt": "Timestamp"},
+          "innerState": {"class": "scalar"},
+          "details": {"class": "scalar"}
+        }
+      },
+      "ClusterSelector": {
+        "message": "google.cloud.dataproc.v1.ClusterSelector",
+        "members": {
+          "zone": {"class": "scalar"},
+          "clusterLabels": {"class": "map"}
+        }
+      },
+      "ClusterStatus": {
+        "message": "google.cloud.dataproc.v1.ClusterStatus",
+        "members": {
+          "stateStartTime": {"class": "message", "wkt": "Timestamp"},
+          "detail": {"class": "scalar"},
+          "substate": {"class": "enum", "zero": "UNSPECIFIED"},
+          "state": {"class": "enum", "zero": "UNKNOWN"}
+        }
+      },
+      "ClusterToRepair": {
+        "message": null,
+        "unmatched": ["clusterRepairAction"]
+      },
+      "CohortInfo": {
+        "message": null,
+        "unmatched": ["cohort", "cohortSource"]
+      },
+      "ComputeTuningConfigResponse": {
+        "message": null,
+        "unmatched": ["recommendedProperties"]
+      },
+      "ConfidentialInstanceConfig": {
+        "message": "google.cloud.dataproc.v1.ConfidentialInstanceConfig",
+        "members": {
+          "enableConfidentialCompute": {"class": "scalar"},
+          "confidentialInstanceType": {"class": "enum", "zero": "CONFIDENTIAL_INSTANCE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "ConsolidatedExecutorSummary": {
+        "message": null,
+        "unmatched": ["activeTasks", "completedTasks", "count", "diskUsed", "failedTasks", "isExcluded", "maxMemory", "memoryMetrics", "memoryUsed", "rddBlocks", "totalCores", "totalDurationMillis", "totalGcTimeMillis", "totalInputBytes", "totalShuffleRead", "totalShuffleWrite", "totalTasks"]
+      },
+      "DataprocMetricConfig": {
+        "message": "google.cloud.dataproc.v1.DataprocMetricConfig",
+        "members": {
+          "metrics": {"class": "repeated"}
+        }
+      },
+      "DiagnoseClusterRequest": {
+        "message": "google.cloud.dataproc.v1.DiagnoseClusterRequest",
+        "members": {
+          "tarballGcsDir": {"class": "scalar"},
+          "jobs": {"class": "repeated"},
+          "yarnApplicationIds": {"class": "repeated"},
+          "diagnosisInterval": {"class": "message"},
+          "tarballAccess": {"class": "enum", "zero": "TARBALL_ACCESS_UNSPECIFIED"}
+        },
+        "unmatched": ["job", "yarnApplicationId"]
+      },
+      "DiagnoseClusterResults": {
+        "message": "google.cloud.dataproc.v1.DiagnoseClusterResults",
+        "members": {
+          "outputUri": {"class": "scalar"}
+        }
+      },
+      "DiskConfig": {
+        "message": "google.cloud.dataproc.v1.DiskConfig",
+        "members": {
+          "attachedDiskConfigs": {"class": "repeated"},
+          "numLocalSsds": {"class": "scalar"},
+          "bootDiskSizeGb": {"class": "scalar"},
+          "bootDiskType": {"class": "scalar"},
+          "bootDiskProvisionedThroughput": {"class": "optional"},
+          "localSsdInterface": {"class": "scalar"},
+          "bootDiskProvisionedIops": {"class": "optional"}
+        }
+      },
+      "DriverSchedulingConfig": {
+        "message": "google.cloud.dataproc.v1.DriverSchedulingConfig",
+        "members": {
+          "vcores": {"class": "scalar"},
+          "memoryMb": {"class": "scalar"}
+        }
+      },
+      "EncryptionConfig": {
+        "message": "google.cloud.dataproc.v1.EncryptionConfig",
+        "members": {
+          "gcePdKmsKeyName": {"class": "scalar"},
+          "kmsKey": {"class": "scalar"}
+        }
+      },
+      "EndpointConfig": {
+        "message": "google.cloud.dataproc.v1.EndpointConfig",
+        "members": {
+          "enableHttpPortAccess": {"class": "scalar"},
+          "httpPorts": {"class": "map"}
+        }
+      },
+      "EnvironmentConfig": {
+        "message": "google.cloud.dataproc.v1.EnvironmentConfig",
+        "members": {
+          "peripheralsConfig": {"class": "message"},
+          "executionConfig": {"class": "message"}
+        }
+      },
+      "ExecutionConfig": {
+        "message": "google.cloud.dataproc.v1.ExecutionConfig",
+        "members": {
+          "ttl": {"class": "message", "wkt": "Duration"},
+          "networkUri": {"class": "oneof", "oneof": "network"},
+          "serviceAccount": {"class": "scalar"},
+          "idleTtl": {"class": "message", "wkt": "Duration"},
+          "stagingBucket": {"class": "scalar"},
+          "kmsKey": {"class": "scalar"},
+          "resourceManagerTags": {"class": "map"},
+          "networkTags": {"class": "repeated"},
+          "authenticationConfig": {"class": "message"},
+          "subnetworkUri": {"class": "oneof", "oneof": "network"}
+        }
+      },
+      "ExecutorMetrics": {
+        "message": null,
+        "unmatched": ["metrics"]
+      },
+      "ExecutorMetricsDistributions": {
+        "message": null,
+        "unmatched": ["diskBytesSpilled", "failedTasks", "inputBytes", "inputRecords", "killedTasks", "memoryBytesSpilled", "outputBytes", "outputRecords", "peakMemoryMetrics", "quantiles", "shuffleRead", "shuffleReadRecords", "shuffleWrite", "shuffleWriteRecords", "succeededTasks", "taskTimeMillis"]
+      },
+      "ExecutorPeakMetricsDistributions": {
+        "message": null,
+        "unmatched": ["executorMetrics", "quantiles"]
+      },
+      "ExecutorResourceRequest": {
+        "message": null,
+        "unmatched": ["amount", "discoveryScript", "resourceName", "vendor"]
+      },
+      "ExecutorStageSummary": {
+        "message": null,
+        "unmatched": ["diskBytesSpilled", "executorId", "failedTasks", "inputBytes", "inputRecords", "isExcludedForStage", "killedTasks", "memoryBytesSpilled", "outputBytes", "outputRecords", "peakMemoryMetrics", "shuffleRead", "shuffleReadRecords", "shuffleWrite", "shuffleWriteRecords", "stageAttemptId", "stageId", "succeededTasks", "taskTimeMillis"]
+      },
+      "ExecutorSummary": {
+        "message": null,
+        "unmatched": ["activeTasks", "addTime", "attributes", "completedTasks", "diskUsed", "excludedInStages", "executorId", "executorLogs", "failedTasks", "hostPort", "isActive", "isExcluded", "maxMemory", "maxTasks", "memoryMetrics", "memoryUsed", "peakMemoryMetrics", "rddBlocks", "removeReason", "removeTime", "resourceProfileId", "resources", "totalCores", "totalDurationMillis", "totalGcTimeMillis", "totalInputBytes", "totalShuffleRead", "totalShuffleWrite", "totalTasks"]
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "FallbackReason": {
+        "message": null,
+        "unmatched": ["fallbackNode", "fallbackReason"]
+      },
+      "FlexibleInstanceGroupConfig": {
+        "message": "google.cloud.dataproc.v1.FlexibleInstanceGroupConfig",
+        "members": {
+          "coreCount": {"class": "scalar"},
+          "hardwareClass": {"class": "enum", "zero": "HARDWARE_CLASS_UNSPECIFIED"},
+          "numInstances": {"class": "scalar"},
+          "bootDiskSizeGb": {"class": "scalar"}
+        }
+      },
+      "FlinkJob": {
+        "message": "google.cloud.dataproc.v1.FlinkJob",
+        "members": {
+          "mainClass": {"class": "oneof", "oneof": "driver"},
+          "args": {"class": "repeated"},
+          "mainJarFileUri": {"class": "oneof", "oneof": "driver"},
+          "savepointUri": {"class": "scalar"},
+          "loggingConfig": {"class": "message"},
+          "properties": {"class": "map"},
+          "jarFileUris": {"class": "repeated"}
+        }
+      },
+      "GceClusterConfig": {
+        "message": "google.cloud.dataproc.v1.GceClusterConfig",
+        "members": {
+          "shieldedInstanceConfig": {"class": "message"},
+          "nodeGroupAffinity": {"class": "message"},
+          "privateIpv6GoogleAccess": {"class": "enum", "zero": "PRIVATE_IPV6_GOOGLE_ACCESS_UNSPECIFIED"},
+          "internalIpOnly": {"class": "optional"},
+          "metadata": {"class": "map"},
+          "zoneUri": {"class": "scalar"},
+          "networkUri": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "subnetworkUri": {"class": "scalar"},
+          "serviceAccountScopes": {"class": "repeated"},
+          "tags": {"class": "repeated"},
+          "confidentialInstanceConfig": {"class": "message"},
+          "reservationAffinity": {"class": "message"},
+          "resourceManagerTags": {"class": "map"},
+          "multiZoneConfig": {"class": "message"}
+        },
+        "unmatched": ["autoZoneExcludeZoneUris"]
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "GkeClusterConfig": {
+        "message": "google.cloud.dataproc.v1.GkeClusterConfig",
+        "members": {
+          "gkeClusterTarget": {"class": "scalar"},
+          "nodePoolTarget": {"class": "repeated"}
+        },
+        "unmatched": ["namespacedGkeDeploymentTarget"]
+      },
+      "GkeNodeConfig": {
+        "message": "google.cloud.dataproc.v1.GkeNodePoolConfig.GkeNodeConfig",
+        "members": {
+          "bootDiskKmsKey": {"class": "scalar"},
+          "spot": {"class": "scalar"},
+          "minCpuPlatform": {"class": "scalar"},
+          "accelerators": {"class": "repeated"},
+          "preemptible": {"class": "scalar"},
+          "machineType": {"class": "scalar"},
+          "localSsdCount": {"class": "scalar"}
+        },
+        "unmatched": ["serviceAccount"]
+      },
+      "GkeNodePoolAcceleratorConfig": {
+        "message": "google.cloud.dataproc.v1.GkeNodePoolConfig.GkeNodePoolAcceleratorConfig",
+        "members": {
+          "acceleratorCount": {"class": "scalar"},
+          "gpuPartitionSize": {"class": "scalar"},
+          "acceleratorType": {"class": "scalar"}
+        }
+      },
+      "GkeNodePoolAutoscalingConfig": {
+        "message": "google.cloud.dataproc.v1.GkeNodePoolConfig.GkeNodePoolAutoscalingConfig",
+        "members": {
+          "minNodeCount": {"class": "scalar"},
+          "maxNodeCount": {"class": "scalar"}
+        }
+      },
+      "GkeNodePoolConfig": {
+        "message": "google.cloud.dataproc.v1.GkeNodePoolConfig",
+        "members": {
+          "config": {"class": "message"},
+          "autoscaling": {"class": "message"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "GkeNodePoolTarget": {
+        "message": "google.cloud.dataproc.v1.GkeNodePoolTarget",
+        "members": {
+          "roles": {"class": "repeated"},
+          "nodePoolConfig": {"class": "message"},
+          "nodePool": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataprocV1WorkflowTemplateEncryptionConfig": {
+        "message": "google.cloud.dataproc.v1.WorkflowTemplate.EncryptionConfig",
+        "members": {
+          "kmsKey": {"class": "scalar"}
+        }
+      },
+      "HadoopJob": {
+        "message": "google.cloud.dataproc.v1.HadoopJob",
+        "members": {
+          "properties": {"class": "map"},
+          "mainJarFileUri": {"class": "oneof", "oneof": "driver"},
+          "archiveUris": {"class": "repeated"},
+          "mainClass": {"class": "oneof", "oneof": "driver"},
+          "args": {"class": "repeated"},
+          "jarFileUris": {"class": "repeated"},
+          "loggingConfig": {"class": "message"},
+          "fileUris": {"class": "repeated"}
+        }
+      },
+      "HiveJob": {
+        "message": "google.cloud.dataproc.v1.HiveJob",
+        "members": {
+          "properties": {"class": "map"},
+          "scriptVariables": {"class": "map"},
+          "queryList": {"class": "oneof", "oneof": "queries"},
+          "continueOnFailure": {"class": "scalar"},
+          "jarFileUris": {"class": "repeated"},
+          "queryFileUri": {"class": "oneof", "oneof": "queries"}
+        }
+      },
+      "IdentityConfig": {
+        "message": "google.cloud.dataproc.v1.IdentityConfig",
+        "members": {
+          "userServiceAccountMapping": {"class": "map"}
+        },
+        "unmatched": ["enableSsh"]
+      },
+      "InjectCredentialsRequest": {
+        "message": null,
+        "unmatched": ["clusterUuid", "credentialsCiphertext"]
+      },
+      "InputMetrics": {
+        "message": null,
+        "unmatched": ["bytesRead", "recordsRead"]
+      },
+      "InputQuantileMetrics": {
+        "message": null,
+        "unmatched": ["bytesRead", "recordsRead"]
+      },
+      "InstanceFlexibilityPolicy": {
+        "message": "google.cloud.dataproc.v1.InstanceFlexibilityPolicy",
+        "members": {
+          "instanceSelectionResults": {"class": "repeated"},
+          "provisioningModelMix": {"class": "message"},
+          "instanceSelectionList": {"class": "repeated"}
+        },
+        "unmatched": ["instanceMachineTypes"]
+      },
+      "InstanceGroupAutoscalingPolicyConfig": {
+        "message": "google.cloud.dataproc.v1.InstanceGroupAutoscalingPolicyConfig",
+        "members": {
+          "maxInstances": {"class": "scalar"},
+          "minInstances": {"class": "scalar"},
+          "weight": {"class": "scalar"}
+        }
+      },
+      "InstanceGroupConfig": {
+        "message": "google.cloud.dataproc.v1.InstanceGroupConfig",
+        "members": {
+          "instanceNames": {"class": "repeated"},
+          "preemptibility": {"class": "enum", "zero": "PREEMPTIBILITY_UNSPECIFIED"},
+          "numInstances": {"class": "scalar"},
+          "isPreemptible": {"class": "scalar"},
+          "minNumInstances": {"class": "scalar"},
+          "machineTypeUri": {"class": "scalar"},
+          "accelerators": {"class": "repeated"},
+          "imageUri": {"class": "scalar"},
+          "diskConfig": {"class": "message"},
+          "startupConfig": {"class": "message"},
+          "minCpuPlatform": {"class": "scalar"},
+          "instanceFlexibilityPolicy": {"class": "message"},
+          "managedGroupConfig": {"class": "message"},
+          "instanceReferences": {"class": "repeated"}
+        }
+      },
+      "InstanceReference": {
+        "message": "google.cloud.dataproc.v1.InstanceReference",
+        "members": {
+          "publicEciesKey": {"class": "scalar"},
+          "instanceId": {"class": "scalar"},
+          "instanceName": {"class": "scalar"},
+          "publicKey": {"class": "scalar"}
+        }
+      },
+      "InstanceSelection": {
+        "message": "google.cloud.dataproc.v1.InstanceFlexibilityPolicy.InstanceSelection",
+        "members": {
+          "rank": {"class": "scalar"},
+          "machineTypes": {"class": "repeated"},
+          "diskConfig": {"class": "message"}
+        }
+      },
+      "InstanceSelectionResult": {
+        "message": "google.cloud.dataproc.v1.InstanceFlexibilityPolicy.InstanceSelectionResult",
+        "members": {
+          "machineType": {"class": "optional"},
+          "vmCount": {"class": "optional"}
+        }
+      },
+      "InstantiateWorkflowTemplateRequest": {
+        "message": "google.cloud.dataproc.v1.InstantiateWorkflowTemplateRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "parameters": {"class": "map"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "Interval": {
+        "message": "google.type.Interval",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Job": {
+        "message": "google.cloud.dataproc.v1.Job",
+        "members": {
+          "driverOutputResourceUri": {"class": "scalar"},
+          "sparkRJob": {"class": "oneof", "oneof": "type_job"},
+          "scheduling": {"class": "message"},
+          "pysparkJob": {"class": "oneof", "oneof": "type_job"},
+          "driverSchedulingConfig": {"class": "message"},
+          "statusHistory": {"class": "repeated"},
+          "sparkSqlJob": {"class": "oneof", "oneof": "type_job"},
+          "flinkJob": {"class": "oneof", "oneof": "type_job"},
+          "placement": {"class": "message"},
+          "trinoJob": {"class": "oneof", "oneof": "type_job"},
+          "driverControlFilesUri": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "sparkJob": {"class": "oneof", "oneof": "type_job"},
+          "status": {"class": "message"},
+          "labels": {"class": "map"},
+          "hadoopJob": {"class": "oneof", "oneof": "type_job"},
+          "yarnApplications": {"class": "repeated"},
+          "jobUuid": {"class": "scalar"},
+          "prestoJob": {"class": "oneof", "oneof": "type_job"},
+          "hiveJob": {"class": "oneof", "oneof": "type_job"},
+          "reference": {"class": "message"},
+          "pigJob": {"class": "oneof", "oneof": "type_job"}
+        }
+      },
+      "JobData": {
+        "message": null,
+        "unmatched": ["completionTime", "description", "jobGroup", "jobId", "killTasksSummary", "name", "numActiveStages", "numActiveTasks", "numCompletedIndices", "numCompletedStages", "numCompletedTasks", "numFailedStages", "numFailedTasks", "numKilledTasks", "numSkippedStages", "numSkippedTasks", "numTasks", "skippedStages", "sqlExecutionId", "stageIds", "status", "submissionTime"]
+      },
+      "JobMetadata": {
+        "message": "google.cloud.dataproc.v1.JobMetadata",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "operationType": {"class": "scalar"},
+          "status": {"class": "message"},
+          "jobId": {"class": "scalar"}
+        }
+      },
+      "JobPlacement": {
+        "message": "google.cloud.dataproc.v1.JobPlacement",
+        "members": {
+          "clusterName": {"class": "scalar"},
+          "clusterUuid": {"class": "scalar"},
+          "clusterLabels": {"class": "map"}
+        }
+      },
+      "JobReference": {
+        "message": "google.cloud.dataproc.v1.JobReference",
+        "members": {
+          "projectId": {"class": "scalar"},
+          "jobId": {"class": "scalar"}
+        }
+      },
+      "JobScheduling": {
+        "message": "google.cloud.dataproc.v1.JobScheduling",
+        "members": {
+          "maxFailuresPerHour": {"class": "scalar"},
+          "maxFailuresTotal": {"class": "scalar"}
+        }
+      },
+      "JobStatus": {
+        "message": "google.cloud.dataproc.v1.JobStatus",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "substate": {"class": "enum", "zero": "UNSPECIFIED"},
+          "details": {"class": "scalar"},
+          "stateStartTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "JobsSummary": {
+        "message": null,
+        "unmatched": ["activeJobs", "applicationId", "attempts", "completedJobs", "failedJobs", "schedulingMode"]
+      },
+      "JupyterConfig": {
+        "message": "google.cloud.dataproc.v1.JupyterConfig",
+        "members": {
+          "kernel": {"class": "enum", "zero": "KERNEL_UNSPECIFIED"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "KerberosConfig": {
+        "message": "google.cloud.dataproc.v1.KerberosConfig",
+        "members": {
+          "tgtLifetimeHours": {"class": "scalar"},
+          "crossRealmTrustSharedPasswordUri": {"class": "scalar"},
+          "kdcDbKeyUri": {"class": "scalar"},
+          "keystorePasswordUri": {"class": "scalar"},
+          "crossRealmTrustKdc": {"class": "scalar"},
+          "crossRealmTrustAdminServer": {"class": "scalar"},
+          "keyPasswordUri": {"class": "scalar"},
+          "rootPrincipalPasswordUri": {"class": "scalar"},
+          "enableKerberos": {"class": "scalar"},
+          "keystoreUri": {"class": "scalar"},
+          "truststorePasswordUri": {"class": "scalar"},
+          "crossRealmTrustRealm": {"class": "scalar"},
+          "realm": {"class": "scalar"},
+          "kmsKeyUri": {"class": "scalar"},
+          "truststoreUri": {"class": "scalar"}
+        }
+      },
+      "KubernetesClusterConfig": {
+        "message": "google.cloud.dataproc.v1.KubernetesClusterConfig",
+        "members": {
+          "gkeClusterConfig": {"class": "oneof", "oneof": "config"},
+          "kubernetesSoftwareConfig": {"class": "message"},
+          "kubernetesNamespace": {"class": "scalar"}
+        }
+      },
+      "KubernetesSoftwareConfig": {
+        "message": "google.cloud.dataproc.v1.KubernetesSoftwareConfig",
+        "members": {
+          "properties": {"class": "map"},
+          "componentVersion": {"class": "map"}
+        }
+      },
+      "LifecycleConfig": {
+        "message": "google.cloud.dataproc.v1.LifecycleConfig",
+        "members": {
+          "autoStopTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "stop_ttl"},
+          "idleDeleteTtl": {"class": "message", "wkt": "Duration"},
+          "autoStopTtl": {"class": "oneof", "wkt": "Duration", "oneof": "stop_ttl"},
+          "idleStartTime": {"class": "message", "wkt": "Timestamp"},
+          "idleStopTtl": {"class": "message", "wkt": "Duration"},
+          "autoDeleteTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "ttl"},
+          "autoDeleteTtl": {"class": "oneof", "wkt": "Duration", "oneof": "ttl"}
+        }
+      },
+      "ListAutoscalingPoliciesResponse": {
+        "message": "google.cloud.dataproc.v1.ListAutoscalingPoliciesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "policies": {"class": "repeated"}
+        }
+      },
+      "ListBatchesResponse": {
+        "message": "google.cloud.dataproc.v1.ListBatchesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "batches": {"class": "repeated"}
+        }
+      },
+      "ListClustersResponse": {
+        "message": "google.cloud.dataproc.v1.ListClustersResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "clusters": {"class": "repeated"}
+        }
+      },
+      "ListJobsResponse": {
+        "message": "google.cloud.dataproc.v1.ListJobsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "jobs": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListSessionTemplatesResponse": {
+        "message": "google.cloud.dataproc.v1.ListSessionTemplatesResponse",
+        "members": {
+          "sessionTemplates": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSessionsResponse": {
+        "message": "google.cloud.dataproc.v1.ListSessionsResponse",
+        "members": {
+          "sessions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListWorkflowTemplatesResponse": {
+        "message": "google.cloud.dataproc.v1.ListWorkflowTemplatesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "templates": {"class": "repeated"}
+        }
+      },
+      "LoggingConfig": {
+        "message": "google.cloud.dataproc.v1.LoggingConfig",
+        "members": {
+          "driverLogLevels": {"class": "map"}
+        }
+      },
+      "ManagedCluster": {
+        "message": "google.cloud.dataproc.v1.ManagedCluster",
+        "members": {
+          "labels": {"class": "map"},
+          "clusterName": {"class": "scalar"},
+          "config": {"class": "message"}
+        }
+      },
+      "ManagedGroupConfig": {
+        "message": "google.cloud.dataproc.v1.ManagedGroupConfig",
+        "members": {
+          "instanceTemplateName": {"class": "scalar"},
+          "instanceGroupManagerUri": {"class": "scalar"},
+          "instanceGroupManagerName": {"class": "scalar"}
+        }
+      },
+      "MemoryMetrics": {
+        "message": null,
+        "unmatched": ["totalOffHeapStorageMemory", "totalOnHeapStorageMemory", "usedOffHeapStorageMemory", "usedOnHeapStorageMemory"]
+      },
+      "MetastoreConfig": {
+        "message": "google.cloud.dataproc.v1.MetastoreConfig",
+        "members": {
+          "dataprocMetastoreService": {"class": "scalar"}
+        }
+      },
+      "Metric": {
+        "message": "google.cloud.dataproc.v1.DataprocMetricConfig.Metric",
+        "members": {
+          "metricSource": {"class": "enum", "zero": "METRIC_SOURCE_UNSPECIFIED"},
+          "metricOverrides": {"class": "repeated"}
+        }
+      },
+      "MultiZoneConfig": {
+        "message": "google.cloud.dataproc.v1.MultiZoneConfig",
+        "members": {
+          "targetShape": {"class": "enum", "zero": "TARGET_SHAPE_UNSPECIFIED"}
+        }
+      },
+      "NamespacedGkeDeploymentTarget": {
+        "message": null,
+        "unmatched": ["clusterNamespace", "targetGkeCluster"]
+      },
+      "NativeBuildInfoUiData": {
+        "message": null,
+        "unmatched": ["buildClass", "buildInfo"]
+      },
+      "NativeSqlExecutionUiData": {
+        "message": null,
+        "unmatched": ["description", "executionId", "fallbackDescription", "fallbackNodeToReason", "numFallbackNodes", "numNativeNodes"]
+      },
+      "NodeGroup": {
+        "message": "google.cloud.dataproc.v1.NodeGroup",
+        "members": {
+          "nodeGroupConfig": {"class": "message"},
+          "roles": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "NodeGroupAffinity": {
+        "message": "google.cloud.dataproc.v1.NodeGroupAffinity",
+        "members": {
+          "nodeGroupUri": {"class": "scalar"}
+        }
+      },
+      "NodeGroupOperationMetadata": {
+        "message": "google.cloud.dataproc.v1.NodeGroupOperationMetadata",
+        "members": {
+          "clusterUuid": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "status": {"class": "message"},
+          "statusHistory": {"class": "repeated"},
+          "warnings": {"class": "repeated"},
+          "operationType": {"class": "enum", "zero": "NODE_GROUP_OPERATION_TYPE_UNSPECIFIED"},
+          "nodeGroupId": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "NodeInitializationAction": {
+        "message": "google.cloud.dataproc.v1.NodeInitializationAction",
+        "members": {
+          "executableFile": {"class": "scalar"},
+          "executionTimeout": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "NodePool": {
+        "message": null,
+        "unmatched": ["id", "instanceNames", "repairAction"]
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "OrderedJob": {
+        "message": "google.cloud.dataproc.v1.OrderedJob",
+        "members": {
+          "prerequisiteStepIds": {"class": "repeated"},
+          "trinoJob": {"class": "oneof", "oneof": "job_type"},
+          "flinkJob": {"class": "oneof", "oneof": "job_type"},
+          "prestoJob": {"class": "oneof", "oneof": "job_type"},
+          "hadoopJob": {"class": "oneof", "oneof": "job_type"},
+          "sparkSqlJob": {"class": "oneof", "oneof": "job_type"},
+          "stepId": {"class": "scalar"},
+          "pigJob": {"class": "oneof", "oneof": "job_type"},
+          "hiveJob": {"class": "oneof", "oneof": "job_type"},
+          "labels": {"class": "map"},
+          "scheduling": {"class": "message"},
+          "pysparkJob": {"class": "oneof", "oneof": "job_type"},
+          "sparkJob": {"class": "oneof", "oneof": "job_type"},
+          "sparkRJob": {"class": "oneof", "oneof": "job_type"}
+        }
+      },
+      "OutputMetrics": {
+        "message": null,
+        "unmatched": ["bytesWritten", "recordsWritten"]
+      },
+      "OutputQuantileMetrics": {
+        "message": null,
+        "unmatched": ["bytesWritten", "recordsWritten"]
+      },
+      "ParameterValidation": {
+        "message": "google.cloud.dataproc.v1.ParameterValidation",
+        "members": {
+          "values": {"class": "oneof", "oneof": "validation_type"},
+          "regex": {"class": "oneof", "oneof": "validation_type"}
+        }
+      },
+      "PeripheralsConfig": {
+        "message": "google.cloud.dataproc.v1.PeripheralsConfig",
+        "members": {
+          "metastoreService": {"class": "scalar"},
+          "sparkHistoryServerConfig": {"class": "message"}
+        }
+      },
+      "PigJob": {
+        "message": "google.cloud.dataproc.v1.PigJob",
+        "members": {
+          "loggingConfig": {"class": "message"},
+          "queryList": {"class": "oneof", "oneof": "queries"},
+          "continueOnFailure": {"class": "scalar"},
+          "properties": {"class": "map"},
+          "jarFileUris": {"class": "repeated"},
+          "queryFileUri": {"class": "oneof", "oneof": "queries"},
+          "scriptVariables": {"class": "map"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "bindings": {"class": "repeated"}
+        }
+      },
+      "PoolData": {
+        "message": null,
+        "unmatched": ["name", "stageIds"]
+      },
+      "PrestoJob": {
+        "message": "google.cloud.dataproc.v1.PrestoJob",
+        "members": {
+          "properties": {"class": "map"},
+          "queryFileUri": {"class": "oneof", "oneof": "queries"},
+          "outputFormat": {"class": "scalar"},
+          "loggingConfig": {"class": "message"},
+          "continueOnFailure": {"class": "scalar"},
+          "queryList": {"class": "oneof", "oneof": "queries"},
+          "clientTags": {"class": "repeated"}
+        }
+      },
+      "ProcessSummary": {
+        "message": null,
+        "unmatched": ["addTime", "hostPort", "isActive", "processId", "processLogs", "removeTime", "totalCores"]
+      },
+      "PropertiesInfo": {
+        "message": null,
+        "unmatched": ["autotuningProperties"]
+      },
+      "ProvisioningModelMix": {
+        "message": "google.cloud.dataproc.v1.InstanceFlexibilityPolicy.ProvisioningModelMix",
+        "members": {
+          "standardCapacityBase": {"class": "optional"},
+          "standardCapacityPercentAboveBase": {"class": "optional"}
+        }
+      },
+      "PyPiRepositoryConfig": {
+        "message": "google.cloud.dataproc.v1.PyPiRepositoryConfig",
+        "members": {
+          "pypiRepository": {"class": "scalar"}
+        }
+      },
+      "PySparkBatch": {
+        "message": "google.cloud.dataproc.v1.PySparkBatch",
+        "members": {
+          "archiveUris": {"class": "repeated"},
+          "fileUris": {"class": "repeated"},
+          "pythonFileUris": {"class": "repeated"},
+          "jarFileUris": {"class": "repeated"},
+          "args": {"class": "repeated"},
+          "mainPythonFileUri": {"class": "scalar"}
+        }
+      },
+      "PySparkJob": {
+        "message": "google.cloud.dataproc.v1.PySparkJob",
+        "members": {
+          "pythonFileUris": {"class": "repeated"},
+          "mainPythonFileUri": {"class": "scalar"},
+          "jarFileUris": {"class": "repeated"},
+          "properties": {"class": "map"},
+          "loggingConfig": {"class": "message"},
+          "args": {"class": "repeated"},
+          "fileUris": {"class": "repeated"},
+          "archiveUris": {"class": "repeated"}
+        }
+      },
+      "PySparkNotebookBatch": {
+        "message": "google.cloud.dataproc.v1.PySparkNotebookBatch",
+        "members": {
+          "archiveUris": {"class": "repeated"},
+          "notebookFileUri": {"class": "scalar"},
+          "pythonFileUris": {"class": "repeated"},
+          "jarFileUris": {"class": "repeated"},
+          "params": {"class": "map"},
+          "fileUris": {"class": "repeated"}
+        }
+      },
+      "Quantiles": {
+        "message": null,
+        "unmatched": ["count", "maximum", "minimum", "percentile25", "percentile50", "percentile75", "sum"]
+      },
+      "QueryList": {
+        "message": "google.cloud.dataproc.v1.QueryList",
+        "members": {
+          "queries": {"class": "repeated"}
+        }
+      },
+      "RddDataDistribution": {
+        "message": null,
+        "unmatched": ["address", "diskUsed", "memoryRemaining", "memoryUsed", "offHeapMemoryRemaining", "offHeapMemoryUsed", "onHeapMemoryRemaining", "onHeapMemoryUsed"]
+      },
+      "RddOperationCluster": {
+        "message": null,
+        "unmatched": ["childClusters", "childNodes", "name", "rddClusterId"]
+      },
+      "RddOperationEdge": {
+        "message": null,
+        "unmatched": ["fromId", "toId"]
+      },
+      "RddOperationGraph": {
+        "message": null,
+        "unmatched": ["edges", "incomingEdges", "outgoingEdges", "rootCluster", "stageId"]
+      },
+      "RddOperationNode": {
+        "message": null,
+        "unmatched": ["barrier", "cached", "callsite", "name", "nodeId", "outputDeterministicLevel"]
+      },
+      "RddPartitionInfo": {
+        "message": null,
+        "unmatched": ["blockName", "diskUsed", "executors", "memoryUsed", "storageLevel"]
+      },
+      "RddStorageInfo": {
+        "message": null,
+        "unmatched": ["dataDistribution", "diskUsed", "memoryUsed", "name", "numCachedPartitions", "numPartitions", "partitions", "rddStorageId", "storageLevel"]
+      },
+      "RegexValidation": {
+        "message": "google.cloud.dataproc.v1.RegexValidation",
+        "members": {
+          "regexes": {"class": "repeated"}
+        }
+      },
+      "RepairClusterRequest": {
+        "message": null,
+        "unmatched": ["cluster", "clusterUuid", "dataprocSuperUser", "gracefulDecommissionTimeout", "nodePools", "parentOperationId", "requestId"]
+      },
+      "RepairNodeGroupRequest": {
+        "message": null,
+        "unmatched": ["instanceNames", "repairAction", "requestId"]
+      },
+      "RepositoryConfig": {
+        "message": "google.cloud.dataproc.v1.RepositoryConfig",
+        "members": {
+          "pypiRepositoryConfig": {"class": "message"}
+        }
+      },
+      "ReservationAffinity": {
+        "message": "google.cloud.dataproc.v1.ReservationAffinity",
+        "members": {
+          "key": {"class": "scalar"},
+          "consumeReservationType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "values": {"class": "repeated"}
+        }
+      },
+      "ResizeNodeGroupRequest": {
+        "message": "google.cloud.dataproc.v1.ResizeNodeGroupRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "gracefulDecommissionTimeout": {"class": "message", "wkt": "Duration"},
+          "size": {"class": "scalar"}
+        },
+        "unmatched": ["parentOperationId"]
+      },
+      "ResourceInformation": {
+        "message": null,
+        "unmatched": ["addresses", "name"]
+      },
+      "ResourceProfileInfo": {
+        "message": null,
+        "unmatched": ["executorResources", "resourceProfileId", "taskResources"]
+      },
+      "RuntimeConfig": {
+        "message": "google.cloud.dataproc.v1.RuntimeConfig",
+        "members": {
+          "containerImage": {"class": "scalar"},
+          "autotuningConfig": {"class": "message"},
+          "cohort": {"class": "scalar"},
+          "repositoryConfig": {"class": "message"},
+          "properties": {"class": "map"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "RuntimeInfo": {
+        "message": "google.cloud.dataproc.v1.RuntimeInfo",
+        "members": {
+          "diagnosticOutputUri": {"class": "scalar"},
+          "endpoints": {"class": "map"},
+          "approximateUsage": {"class": "message"},
+          "outputUri": {"class": "scalar"},
+          "currentUsage": {"class": "message"}
+        },
+        "unmatched": ["cohortInfo", "propertiesInfo"]
+      },
+      "SchedulingConfig": {
+        "message": "google.cloud.dataproc.v1.SchedulingConfig",
+        "members": {
+          "schedulingTimeout": {"class": "message", "wkt": "Duration"},
+          "requestedRunDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "SearchSessionSparkApplicationExecutorStageSummaryResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationStageExecutors"]
+      },
+      "SearchSessionSparkApplicationExecutorsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationExecutors"]
+      },
+      "SearchSessionSparkApplicationJobsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationJobs"]
+      },
+      "SearchSessionSparkApplicationNativeSqlQueriesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationNativeSqlQueries"]
+      },
+      "SearchSessionSparkApplicationSqlQueriesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationSqlQueries"]
+      },
+      "SearchSessionSparkApplicationStageAttemptTasksResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationStageAttemptTasks"]
+      },
+      "SearchSessionSparkApplicationStageAttemptsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationStageAttempts"]
+      },
+      "SearchSessionSparkApplicationStagesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationStages"]
+      },
+      "SearchSessionSparkApplicationsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplications"]
+      },
+      "SearchSparkApplicationExecutorStageSummaryResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationStageExecutors"]
+      },
+      "SearchSparkApplicationExecutorsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationExecutors"]
+      },
+      "SearchSparkApplicationJobsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationJobs"]
+      },
+      "SearchSparkApplicationNativeSqlQueriesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationNativeSqlQueries"]
+      },
+      "SearchSparkApplicationSqlQueriesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationSqlQueries"]
+      },
+      "SearchSparkApplicationStageAttemptTasksResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationStageAttemptTasks"]
+      },
+      "SearchSparkApplicationStageAttemptsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationStageAttempts"]
+      },
+      "SearchSparkApplicationStagesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplicationStages"]
+      },
+      "SearchSparkApplicationsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sparkApplications"]
+      },
+      "SecurityConfig": {
+        "message": "google.cloud.dataproc.v1.SecurityConfig",
+        "members": {
+          "kerberosConfig": {"class": "message"},
+          "identityConfig": {"class": "message"}
+        }
+      },
+      "Session": {
+        "message": "google.cloud.dataproc.v1.Session",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "stateTime": {"class": "message", "wkt": "Timestamp"},
+          "stateHistory": {"class": "repeated"},
+          "user": {"class": "scalar"},
+          "sessionTemplate": {"class": "scalar"},
+          "runtimeConfig": {"class": "message"},
+          "creator": {"class": "scalar"},
+          "runtimeInfo": {"class": "message"},
+          "stateMessage": {"class": "scalar"},
+          "sparkConnectSession": {"class": "oneof", "oneof": "session_config"},
+          "name": {"class": "scalar"},
+          "environmentConfig": {"class": "message"},
+          "uuid": {"class": "scalar"},
+          "jupyterSession": {"class": "oneof", "oneof": "session_config"}
+        }
+      },
+      "SessionOperationMetadata": {
+        "message": "google.cloud.dataproc.v1.SessionOperationMetadata",
+        "members": {
+          "session": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "warnings": {"class": "repeated"},
+          "doneTime": {"class": "message", "wkt": "Timestamp"},
+          "operationType": {"class": "enum", "zero": "SESSION_OPERATION_TYPE_UNSPECIFIED"},
+          "sessionUuid": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "SessionStateHistory": {
+        "message": "google.cloud.dataproc.v1.Session.SessionStateHistory",
+        "members": {
+          "stateStartTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "stateMessage": {"class": "scalar"}
+        }
+      },
+      "SessionTemplate": {
+        "message": "google.cloud.dataproc.v1.SessionTemplate",
+        "members": {
+          "name": {"class": "scalar"},
+          "uuid": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "jupyterSession": {"class": "oneof", "oneof": "session_config"},
+          "environmentConfig": {"class": "message"},
+          "creator": {"class": "scalar"},
+          "sparkConnectSession": {"class": "oneof", "oneof": "session_config"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "runtimeConfig": {"class": "message"}
+        },
+        "unmatched": ["displayName"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"}
+        }
+      },
+      "ShieldedInstanceConfig": {
+        "message": "google.cloud.dataproc.v1.ShieldedInstanceConfig",
+        "members": {
+          "enableVtpm": {"class": "optional"},
+          "enableSecureBoot": {"class": "optional"},
+          "enableIntegrityMonitoring": {"class": "optional"}
+        }
+      },
+      "ShufflePushReadMetrics": {
+        "message": null,
+        "unmatched": ["corruptMergedBlockChunks", "localMergedBlocksFetched", "localMergedBytesRead", "localMergedChunksFetched", "mergedFetchFallbackCount", "remoteMergedBlocksFetched", "remoteMergedBytesRead", "remoteMergedChunksFetched", "remoteMergedReqsDuration"]
+      },
+      "ShufflePushReadQuantileMetrics": {
+        "message": null,
+        "unmatched": ["corruptMergedBlockChunks", "localMergedBlocksFetched", "localMergedBytesRead", "localMergedChunksFetched", "mergedFetchFallbackCount", "remoteMergedBlocksFetched", "remoteMergedBytesRead", "remoteMergedChunksFetched", "remoteMergedReqsDuration"]
+      },
+      "ShuffleReadMetrics": {
+        "message": null,
+        "unmatched": ["fetchWaitTimeMillis", "localBlocksFetched", "localBytesRead", "recordsRead", "remoteBlocksFetched", "remoteBytesRead", "remoteBytesReadToDisk", "remoteReqsDuration", "shufflePushReadMetrics"]
+      },
+      "ShuffleReadQuantileMetrics": {
+        "message": null,
+        "unmatched": ["fetchWaitTimeMillis", "localBlocksFetched", "readBytes", "readRecords", "remoteBlocksFetched", "remoteBytesRead", "remoteBytesReadToDisk", "remoteReqsDuration", "shufflePushReadMetrics", "totalBlocksFetched"]
+      },
+      "ShuffleWriteMetrics": {
+        "message": null,
+        "unmatched": ["bytesWritten", "recordsWritten", "writeTimeNanos"]
+      },
+      "ShuffleWriteQuantileMetrics": {
+        "message": null,
+        "unmatched": ["writeBytes", "writeRecords", "writeTimeNanos"]
+      },
+      "SinkProgress": {
+        "message": null,
+        "unmatched": ["description", "metrics", "numOutputRows"]
+      },
+      "SoftwareConfig": {
+        "message": "google.cloud.dataproc.v1.SoftwareConfig",
+        "members": {
+          "properties": {"class": "map"},
+          "optionalComponents": {"class": "repeated"},
+          "imageVersion": {"class": "scalar"}
+        }
+      },
+      "SourceProgress": {
+        "message": null,
+        "unmatched": ["description", "endOffset", "inputRowsPerSecond", "latestOffset", "metrics", "numInputRows", "processedRowsPerSecond", "startOffset"]
+      },
+      "SparkApplication": {
+        "message": null,
+        "unmatched": ["application", "name"]
+      },
+      "SparkBatch": {
+        "message": "google.cloud.dataproc.v1.SparkBatch",
+        "members": {
+          "archiveUris": {"class": "repeated"},
+          "mainJarFileUri": {"class": "oneof", "oneof": "driver"},
+          "jarFileUris": {"class": "repeated"},
+          "mainClass": {"class": "oneof", "oneof": "driver"},
+          "args": {"class": "repeated"},
+          "fileUris": {"class": "repeated"}
+        }
+      },
+      "SparkConnectExecutionInfo": {
+        "message": null,
+        "unmatched": ["closeTimestamp", "detail", "finishTimestamp", "jobIds", "jobTag", "operationId", "sessionId", "sparkSessionTags", "sqlExecIds", "startTimestamp", "state", "statement", "userId"]
+      },
+      "SparkConnectSessionInfo": {
+        "message": null,
+        "unmatched": ["finishTimestamp", "sessionId", "startTimestamp", "totalExecution", "userId"]
+      },
+      "SparkHistoryServerConfig": {
+        "message": "google.cloud.dataproc.v1.SparkHistoryServerConfig",
+        "members": {
+          "dataprocCluster": {"class": "scalar"}
+        }
+      },
+      "SparkJob": {
+        "message": "google.cloud.dataproc.v1.SparkJob",
+        "members": {
+          "archiveUris": {"class": "repeated"},
+          "loggingConfig": {"class": "message"},
+          "mainClass": {"class": "oneof", "oneof": "driver"},
+          "properties": {"class": "map"},
+          "args": {"class": "repeated"},
+          "fileUris": {"class": "repeated"},
+          "jarFileUris": {"class": "repeated"},
+          "mainJarFileUri": {"class": "oneof", "oneof": "driver"}
+        }
+      },
+      "SparkPlanGraph": {
+        "message": null,
+        "unmatched": ["edges", "executionId", "nodes"]
+      },
+      "SparkPlanGraphCluster": {
+        "message": null,
+        "unmatched": ["desc", "metadata", "metrics", "name", "nodes", "sparkPlanGraphClusterId"]
+      },
+      "SparkPlanGraphEdge": {
+        "message": null,
+        "unmatched": ["fromId", "toId"]
+      },
+      "SparkPlanGraphNode": {
+        "message": null,
+        "unmatched": ["desc", "metadata", "metrics", "name", "sparkPlanGraphNodeId"]
+      },
+      "SparkPlanGraphNodeWrapper": {
+        "message": null,
+        "unmatched": ["cluster", "node"]
+      },
+      "SparkRBatch": {
+        "message": "google.cloud.dataproc.v1.SparkRBatch",
+        "members": {
+          "args": {"class": "repeated"},
+          "fileUris": {"class": "repeated"},
+          "mainRFileUri": {"class": "scalar"},
+          "archiveUris": {"class": "repeated"}
+        }
+      },
+      "SparkRJob": {
+        "message": "google.cloud.dataproc.v1.SparkRJob",
+        "members": {
+          "loggingConfig": {"class": "message"},
+          "args": {"class": "repeated"},
+          "fileUris": {"class": "repeated"},
+          "archiveUris": {"class": "repeated"},
+          "mainRFileUri": {"class": "scalar"},
+          "properties": {"class": "map"}
+        }
+      },
+      "SparkRuntimeInfo": {
+        "message": null,
+        "unmatched": ["javaHome", "javaVersion", "scalaVersion"]
+      },
+      "SparkSqlBatch": {
+        "message": "google.cloud.dataproc.v1.SparkSqlBatch",
+        "members": {
+          "jarFileUris": {"class": "repeated"},
+          "queryFileUri": {"class": "scalar"},
+          "queryVariables": {"class": "map"}
+        }
+      },
+      "SparkSqlJob": {
+        "message": "google.cloud.dataproc.v1.SparkSqlJob",
+        "members": {
+          "queryList": {"class": "oneof", "oneof": "queries"},
+          "loggingConfig": {"class": "message"},
+          "scriptVariables": {"class": "map"},
+          "properties": {"class": "map"},
+          "jarFileUris": {"class": "repeated"},
+          "queryFileUri": {"class": "oneof", "oneof": "queries"}
+        }
+      },
+      "SparkStandaloneAutoscalingConfig": {
+        "message": null,
+        "unmatched": ["gracefulDecommissionTimeout", "removeOnlyIdleWorkers", "scaleDownFactor", "scaleDownMinWorkerFraction", "scaleUpFactor", "scaleUpMinWorkerFraction"]
+      },
+      "SparkWrapperObject": {
+        "message": null,
+        "unmatched": ["appSummary", "applicationEnvironmentInfo", "applicationId", "applicationInfo", "eventTimestamp", "executorStageSummary", "executorSummary", "jobData", "nativeBuildInfoUiData", "nativeSqlExecutionUiData", "poolData", "processSummary", "rddOperationGraph", "rddStorageInfo", "resourceProfileInfo", "sparkConnectExecutionInfo", "sparkConnectSessionInfo", "sparkPlanGraph", "speculationStageSummary", "sqlExecutionUiData", "stageData", "streamBlockData", "streamingQueryData", "streamingQueryProgress", "taskData"]
+      },
+      "SpeculationStageSummary": {
+        "message": null,
+        "unmatched": ["numActiveTasks", "numCompletedTasks", "numFailedTasks", "numKilledTasks", "numTasks", "stageAttemptId", "stageId"]
+      },
+      "SqlExecutionUiData": {
+        "message": null,
+        "unmatched": ["completionTime", "description", "details", "errorMessage", "executionId", "jobs", "metricValues", "metricValuesIsNull", "metrics", "modifiedConfigs", "physicalPlanDescription", "rootExecutionId", "stages", "submissionTime"]
+      },
+      "SqlPlanMetric": {
+        "message": null,
+        "unmatched": ["accumulatorId", "metricType", "name"]
+      },
+      "StageAttemptTasksSummary": {
+        "message": null,
+        "unmatched": ["applicationId", "numFailedTasks", "numKilledTasks", "numPendingTasks", "numRunningTasks", "numSuccessTasks", "numTasks", "stageAttemptId", "stageId"]
+      },
+      "StageData": {
+        "message": null,
+        "unmatched": ["accumulatorUpdates", "completionTime", "description", "details", "executorMetricsDistributions", "executorSummary", "failureReason", "firstTaskLaunchedTime", "isShufflePushEnabled", "jobIds", "killedTasksSummary", "locality", "name", "numActiveTasks", "numCompleteTasks", "numCompletedIndices", "numFailedTasks", "numKilledTasks", "numTasks", "parentStageIds", "peakExecutorMetrics", "rddIds", "resourceProfileId", "schedulingPool", "shuffleMergersCount", "speculationSummary", "stageAttemptId", "stageId", "stageMetrics", "status", "submissionTime", "taskQuantileMetrics", "tasks"]
+      },
+      "StageInputMetrics": {
+        "message": null,
+        "unmatched": ["bytesRead", "recordsRead"]
+      },
+      "StageMetrics": {
+        "message": null,
+        "unmatched": ["diskBytesSpilled", "executorCpuTimeNanos", "executorDeserializeCpuTimeNanos", "executorDeserializeTimeMillis", "executorRunTimeMillis", "jvmGcTimeMillis", "memoryBytesSpilled", "peakExecutionMemoryBytes", "resultSerializationTimeMillis", "resultSize", "stageInputMetrics", "stageOutputMetrics", "stageShuffleReadMetrics", "stageShuffleWriteMetrics"]
+      },
+      "StageOutputMetrics": {
+        "message": null,
+        "unmatched": ["bytesWritten", "recordsWritten"]
+      },
+      "StageShufflePushReadMetrics": {
+        "message": null,
+        "unmatched": ["corruptMergedBlockChunks", "localMergedBlocksFetched", "localMergedBytesRead", "localMergedChunksFetched", "mergedFetchFallbackCount", "remoteMergedBlocksFetched", "remoteMergedBytesRead", "remoteMergedChunksFetched", "remoteMergedReqsDuration"]
+      },
+      "StageShuffleReadMetrics": {
+        "message": null,
+        "unmatched": ["bytesRead", "fetchWaitTimeMillis", "localBlocksFetched", "localBytesRead", "recordsRead", "remoteBlocksFetched", "remoteBytesRead", "remoteBytesReadToDisk", "remoteReqsDuration", "stageShufflePushReadMetrics"]
+      },
+      "StageShuffleWriteMetrics": {
+        "message": null,
+        "unmatched": ["bytesWritten", "recordsWritten", "writeTimeNanos"]
+      },
+      "StagesSummary": {
+        "message": null,
+        "unmatched": ["applicationId", "numActiveStages", "numCompletedStages", "numFailedStages", "numPendingStages", "numSkippedStages"]
+      },
+      "StartClusterRequest": {
+        "message": "google.cloud.dataproc.v1.StartClusterRequest",
+        "members": {
+          "clusterUuid": {"class": "scalar"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "StartupConfig": {
+        "message": "google.cloud.dataproc.v1.StartupConfig",
+        "members": {
+          "requiredRegistrationFraction": {"class": "optional"}
+        }
+      },
+      "StateHistory": {
+        "message": "google.cloud.dataproc.v1.Batch.StateHistory",
+        "members": {
+          "stateStartTime": {"class": "message", "wkt": "Timestamp"},
+          "stateMessage": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "StateOperatorProgress": {
+        "message": null,
+        "unmatched": ["allRemovalsTimeMs", "allUpdatesTimeMs", "commitTimeMs", "customMetrics", "memoryUsedBytes", "numRowsDroppedByWatermark", "numRowsRemoved", "numRowsTotal", "numRowsUpdated", "numShufflePartitions", "numStateStoreInstances", "operatorName"]
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "StopClusterRequest": {
+        "message": "google.cloud.dataproc.v1.StopClusterRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "clusterUuid": {"class": "scalar"}
+        }
+      },
+      "StreamBlockData": {
+        "message": null,
+        "unmatched": ["deserialized", "diskSize", "executorId", "hostPort", "memSize", "name", "storageLevel", "useDisk", "useMemory"]
+      },
+      "StreamingQueryData": {
+        "message": null,
+        "unmatched": ["endTimestamp", "exception", "isActive", "name", "runId", "startTimestamp", "streamingQueryId"]
+      },
+      "StreamingQueryProgress": {
+        "message": null,
+        "unmatched": ["batchDuration", "batchId", "durationMillis", "eventTime", "name", "observedMetrics", "runId", "sink", "sources", "stateOperators", "streamingQueryProgressId", "timestamp"]
+      },
+      "SubmitJobRequest": {
+        "message": "google.cloud.dataproc.v1.SubmitJobRequest",
+        "members": {
+          "job": {"class": "message"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "SummarizeSessionSparkApplicationExecutorsResponse": {
+        "message": null,
+        "unmatched": ["activeExecutorSummary", "applicationId", "deadExecutorSummary", "totalExecutorSummary"]
+      },
+      "SummarizeSessionSparkApplicationJobsResponse": {
+        "message": null,
+        "unmatched": ["jobsSummary"]
+      },
+      "SummarizeSessionSparkApplicationStageAttemptTasksResponse": {
+        "message": null,
+        "unmatched": ["stageAttemptTasksSummary"]
+      },
+      "SummarizeSessionSparkApplicationStagesResponse": {
+        "message": null,
+        "unmatched": ["stagesSummary"]
+      },
+      "SummarizeSparkApplicationExecutorsResponse": {
+        "message": null,
+        "unmatched": ["activeExecutorSummary", "applicationId", "deadExecutorSummary", "totalExecutorSummary"]
+      },
+      "SummarizeSparkApplicationJobsResponse": {
+        "message": null,
+        "unmatched": ["jobsSummary"]
+      },
+      "SummarizeSparkApplicationStageAttemptTasksResponse": {
+        "message": null,
+        "unmatched": ["stageAttemptTasksSummary"]
+      },
+      "SummarizeSparkApplicationStagesResponse": {
+        "message": null,
+        "unmatched": ["stagesSummary"]
+      },
+      "TaskData": {
+        "message": null,
+        "unmatched": ["accumulatorUpdates", "attempt", "durationMillis", "errorMessage", "executorId", "executorLogs", "gettingResultTimeMillis", "hasMetrics", "host", "index", "launchTime", "partitionId", "resultFetchStart", "schedulerDelayMillis", "speculative", "stageAttemptId", "stageId", "status", "taskId", "taskLocality", "taskMetrics"]
+      },
+      "TaskMetrics": {
+        "message": null,
+        "unmatched": ["diskBytesSpilled", "executorCpuTimeNanos", "executorDeserializeCpuTimeNanos", "executorDeserializeTimeMillis", "executorRunTimeMillis", "inputMetrics", "jvmGcTimeMillis", "memoryBytesSpilled", "outputMetrics", "peakExecutionMemoryBytes", "resultSerializationTimeMillis", "resultSize", "shuffleReadMetrics", "shuffleWriteMetrics"]
+      },
+      "TaskQuantileMetrics": {
+        "message": null,
+        "unmatched": ["diskBytesSpilled", "durationMillis", "executorCpuTimeNanos", "executorDeserializeCpuTimeNanos", "executorDeserializeTimeMillis", "executorRunTimeMillis", "gettingResultTimeMillis", "inputMetrics", "jvmGcTimeMillis", "memoryBytesSpilled", "outputMetrics", "peakExecutionMemoryBytes", "resultSerializationTimeMillis", "resultSize", "schedulerDelayMillis", "shuffleReadMetrics", "shuffleWriteMetrics"]
+      },
+      "TaskResourceRequest": {
+        "message": null,
+        "unmatched": ["amount", "resourceName"]
+      },
+      "TemplateParameter": {
+        "message": "google.cloud.dataproc.v1.TemplateParameter",
+        "members": {
+          "name": {"class": "scalar"},
+          "validation": {"class": "message"},
+          "description": {"class": "scalar"},
+          "fields": {"class": "repeated"}
+        }
+      },
+      "TerminateSessionRequest": {
+        "message": "google.cloud.dataproc.v1.TerminateSessionRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TrinoJob": {
+        "message": "google.cloud.dataproc.v1.TrinoJob",
+        "members": {
+          "queryList": {"class": "oneof", "oneof": "queries"},
+          "properties": {"class": "map"},
+          "continueOnFailure": {"class": "scalar"},
+          "queryFileUri": {"class": "oneof", "oneof": "queries"},
+          "outputFormat": {"class": "scalar"},
+          "loggingConfig": {"class": "message"},
+          "clientTags": {"class": "repeated"}
+        }
+      },
+      "UsageMetrics": {
+        "message": "google.cloud.dataproc.v1.UsageMetrics",
+        "members": {
+          "shuffleStorageGbSeconds": {"class": "scalar"},
+          "milliAcceleratorSeconds": {"class": "scalar"},
+          "acceleratorType": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "milliDcuSeconds": {"class": "scalar"}
+        },
+        "unmatched": ["milliAcceleratorSecondsA10040", "milliAcceleratorSecondsA10080", "milliAcceleratorSecondsL4"]
+      },
+      "UsageSnapshot": {
+        "message": "google.cloud.dataproc.v1.UsageSnapshot",
+        "members": {
+          "shuffleStorageGb": {"class": "scalar"},
+          "shuffleStorageGbPremium": {"class": "scalar"},
+          "milliAccelerator": {"class": "scalar"},
+          "acceleratorType": {"class": "scalar"},
+          "snapshotTime": {"class": "message", "wkt": "Timestamp"},
+          "milliDcu": {"class": "scalar"},
+          "milliDcuPremium": {"class": "scalar"}
+        },
+        "unmatched": ["milliAcceleratorA10040", "milliAcceleratorA10080", "milliAcceleratorL4"]
+      },
+      "ValueInfo": {
+        "message": null,
+        "unmatched": ["annotation", "overriddenValue", "value"]
+      },
+      "ValueValidation": {
+        "message": "google.cloud.dataproc.v1.ValueValidation",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      },
+      "VirtualClusterConfig": {
+        "message": "google.cloud.dataproc.v1.VirtualClusterConfig",
+        "members": {
+          "stagingBucket": {"class": "scalar"},
+          "kubernetesClusterConfig": {"class": "oneof", "oneof": "infrastructure_config"},
+          "auxiliaryServicesConfig": {"class": "message"}
+        }
+      },
+      "VirtualClusterOperationMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "description", "doneTime", "labels", "operationType", "virtualCluster", "virtualClusterUuid", "warnings"]
+      },
+      "WorkflowGraph": {
+        "message": "google.cloud.dataproc.v1.WorkflowGraph",
+        "members": {
+          "nodes": {"class": "repeated"}
+        }
+      },
+      "WorkflowMetadata": {
+        "message": "google.cloud.dataproc.v1.WorkflowMetadata",
+        "members": {
+          "template": {"class": "scalar"},
+          "dagStartTime": {"class": "message", "wkt": "Timestamp"},
+          "clusterName": {"class": "scalar"},
+          "dagTimeout": {"class": "message", "wkt": "Duration"},
+          "state": {"class": "enum", "zero": "UNKNOWN"},
+          "deleteCluster": {"class": "message"},
+          "createCluster": {"class": "message"},
+          "dagEndTime": {"class": "message", "wkt": "Timestamp"},
+          "graph": {"class": "message"},
+          "clusterUuid": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "parameters": {"class": "map"}
+        }
+      },
+      "WorkflowNode": {
+        "message": "google.cloud.dataproc.v1.WorkflowNode",
+        "members": {
+          "jobId": {"class": "scalar"},
+          "stepId": {"class": "scalar"},
+          "prerequisiteStepIds": {"class": "repeated"},
+          "error": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "NODE_STATE_UNSPECIFIED"}
+        }
+      },
+      "WorkflowTemplate": {
+        "message": "google.cloud.dataproc.v1.WorkflowTemplate",
+        "members": {
+          "encryptionConfig": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "jobs": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "id": {"class": "scalar"},
+          "placement": {"class": "message"},
+          "version": {"class": "scalar"},
+          "dagTimeout": {"class": "message", "wkt": "Duration"},
+          "parameters": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "WorkflowTemplatePlacement": {
+        "message": "google.cloud.dataproc.v1.WorkflowTemplatePlacement",
+        "members": {
+          "managedCluster": {"class": "oneof", "oneof": "placement"},
+          "clusterSelector": {"class": "oneof", "oneof": "placement"}
+        }
+      },
+      "WriteSessionSparkApplicationContextRequest": {
+        "message": null,
+        "unmatched": ["parent", "sparkWrapperObjects"]
+      },
+      "WriteSparkApplicationContextRequest": {
+        "message": null,
+        "unmatched": ["parent", "sparkWrapperObjects"]
+      },
+      "YarnApplication": {
+        "message": "google.cloud.dataproc.v1.YarnApplication",
+        "members": {
+          "vcoreSeconds": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "trackingUrl": {"class": "scalar"},
+          "memoryMbSeconds": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "progress": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of dataproc:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "dataproc.projects.locations.batches.analyze": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "dataproc.projects.locations.batches.create": {
+      "response": "Batch",
+      "metadata": "BatchOperationMetadata",
+      "rpc": "google.cloud.dataproc.v1.BatchController/CreateBatch",
+      "match": "path"
+    },
+    "dataproc.projects.locations.sessions.create": {
+      "response": "Session",
+      "metadata": "SessionOperationMetadata",
+      "rpc": "google.cloud.dataproc.v1.SessionController/CreateSession",
+      "match": "path"
+    },
+    "dataproc.projects.locations.sessions.delete": {
+      "response": "Session",
+      "metadata": "SessionOperationMetadata",
+      "rpc": "google.cloud.dataproc.v1.SessionController/DeleteSession",
+      "match": "path"
+    },
+    "dataproc.projects.locations.sessions.terminate": {
+      "response": "Session",
+      "metadata": "SessionOperationMetadata",
+      "rpc": "google.cloud.dataproc.v1.SessionController/TerminateSession",
+      "match": "path"
+    },
+    "dataproc.projects.locations.workflowTemplates.instantiate": {
+      "response": "google.protobuf.Empty",
+      "metadata": "WorkflowMetadata",
+      "rpc": "google.cloud.dataproc.v1.WorkflowTemplateService/InstantiateWorkflowTemplate",
+      "match": "path"
+    },
+    "dataproc.projects.locations.workflowTemplates.instantiateInline": {
+      "response": "google.protobuf.Empty",
+      "metadata": "WorkflowMetadata",
+      "rpc": "google.cloud.dataproc.v1.WorkflowTemplateService/InstantiateInlineWorkflowTemplate",
+      "match": "path"
+    },
+    "dataproc.projects.regions.clusters.create": {
+      "response": "Cluster",
+      "metadata": "ClusterOperationMetadata",
+      "rpc": "google.cloud.dataproc.v1.ClusterController/CreateCluster",
+      "match": "path"
+    },
+    "dataproc.projects.regions.clusters.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "ClusterOperationMetadata",
+      "rpc": "google.cloud.dataproc.v1.ClusterController/DeleteCluster",
+      "match": "path"
+    },
+    "dataproc.projects.regions.clusters.diagnose": {
+      "response": "DiagnoseClusterResults",
+      "metadata": "ClusterOperationMetadata",
+      "rpc": "google.cloud.dataproc.v1.ClusterController/DiagnoseCluster",
+      "match": "path"
+    },
+    "dataproc.projects.regions.clusters.injectCredentials": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "dataproc.projects.regions.clusters.nodeGroups.create": {
+      "response": "NodeGroup",
+      "metadata": "NodeGroupOperationMetadata",
+      "rpc": "google.cloud.dataproc.v1.NodeGroupController/CreateNodeGroup",
+      "match": "path"
+    },
+    "dataproc.projects.regions.clusters.nodeGroups.repair": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "dataproc.projects.regions.clusters.nodeGroups.resize": {
+      "response": "NodeGroup",
+      "metadata": "NodeGroupOperationMetadata",
+      "rpc": "google.cloud.dataproc.v1.NodeGroupController/ResizeNodeGroup",
+      "match": "path"
+    },
+    "dataproc.projects.regions.clusters.patch": {
+      "response": "Cluster",
+      "metadata": "ClusterOperationMetadata",
+      "rpc": "google.cloud.dataproc.v1.ClusterController/UpdateCluster",
+      "match": "path"
+    },
+    "dataproc.projects.regions.clusters.repair": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "dataproc.projects.regions.clusters.start": {
+      "response": "Cluster",
+      "metadata": "ClusterOperationMetadata",
+      "rpc": "google.cloud.dataproc.v1.ClusterController/StartCluster",
+      "match": "path"
+    },
+    "dataproc.projects.regions.clusters.stop": {
+      "response": "Cluster",
+      "metadata": "ClusterOperationMetadata",
+      "rpc": "google.cloud.dataproc.v1.ClusterController/StopCluster",
+      "match": "path"
+    },
+    "dataproc.projects.regions.jobs.submitAsOperation": {
+      "response": "Job",
+      "metadata": "JobMetadata",
+      "rpc": "google.cloud.dataproc.v1.JobController/SubmitJobAsOperation",
+      "match": "path"
+    },
+    "dataproc.projects.regions.workflowTemplates.instantiate": {
+      "response": "google.protobuf.Empty",
+      "metadata": "WorkflowMetadata",
+      "rpc": "google.cloud.dataproc.v1.WorkflowTemplateService/InstantiateWorkflowTemplate",
+      "match": "path"
+    },
+    "dataproc.projects.regions.workflowTemplates.instantiateInline": {
+      "response": "google.protobuf.Empty",
+      "metadata": "WorkflowMetadata",
+      "rpc": "google.cloud.dataproc.v1.WorkflowTemplateService/InstantiateInlineWorkflowTemplate",
+      "match": "path"
+    }
+  }
+}

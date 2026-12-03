@@ -1,0 +1,98 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of areainsights:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.maps.areainsights.v1"
+    ],
+    "schemas": {
+      "Circle": {
+        "message": "google.maps.areainsights.v1.LocationFilter.Circle",
+        "members": {
+          "latLng": {"class": "oneof", "oneof": "center"},
+          "radius": {"class": "scalar"},
+          "place": {"class": "oneof", "oneof": "center"}
+        }
+      },
+      "ComputeInsightsRequest": {
+        "message": "google.maps.areainsights.v1.ComputeInsightsRequest",
+        "members": {
+          "insights": {"class": "repeated"},
+          "filter": {"class": "message"}
+        }
+      },
+      "ComputeInsightsResponse": {
+        "message": "google.maps.areainsights.v1.ComputeInsightsResponse",
+        "members": {
+          "count": {"class": "optional"},
+          "placeInsights": {"class": "repeated"}
+        }
+      },
+      "CustomArea": {
+        "message": "google.maps.areainsights.v1.LocationFilter.CustomArea",
+        "members": {
+          "polygon": {"class": "message"}
+        }
+      },
+      "Filter": {
+        "message": "google.maps.areainsights.v1.Filter",
+        "members": {
+          "operatingStatus": {"class": "repeated"},
+          "priceLevels": {"class": "repeated"},
+          "ratingFilter": {"class": "message"},
+          "locationFilter": {"class": "message"},
+          "typeFilter": {"class": "message"}
+        }
+      },
+      "LatLng": {
+        "message": "google.type.LatLng",
+        "members": {
+          "longitude": {"class": "scalar"},
+          "latitude": {"class": "scalar"}
+        }
+      },
+      "LocationFilter": {
+        "message": "google.maps.areainsights.v1.LocationFilter",
+        "members": {
+          "customArea": {"class": "oneof", "oneof": "area"},
+          "region": {"class": "oneof", "oneof": "area"},
+          "circle": {"class": "oneof", "oneof": "area"}
+        }
+      },
+      "PlaceInsight": {
+        "message": "google.maps.areainsights.v1.PlaceInsight",
+        "members": {
+          "place": {"class": "scalar"}
+        }
+      },
+      "Polygon": {
+        "message": "google.maps.areainsights.v1.LocationFilter.CustomArea.Polygon",
+        "members": {
+          "coordinates": {"class": "repeated"}
+        }
+      },
+      "RatingFilter": {
+        "message": "google.maps.areainsights.v1.RatingFilter",
+        "members": {
+          "minRating": {"class": "optional"},
+          "maxRating": {"class": "optional"}
+        }
+      },
+      "Region": {
+        "message": "google.maps.areainsights.v1.LocationFilter.Region",
+        "members": {
+          "place": {"class": "oneof", "oneof": "region"}
+        }
+      },
+      "TypeFilter": {
+        "message": "google.maps.areainsights.v1.TypeFilter",
+        "members": {
+          "excludedPrimaryTypes": {"class": "repeated"},
+          "includedPrimaryTypes": {"class": "repeated"},
+          "excludedTypes": {"class": "repeated"},
+          "includedTypes": {"class": "repeated"}
+        }
+      }
+    }
+  }
+}

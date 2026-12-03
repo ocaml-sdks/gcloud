@@ -1,0 +1,516 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of cloudbuild:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.devtools.cloudbuild.v2"
+    ],
+    "schemas": {
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "exemptedMembers": {"class": "repeated"},
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"}
+        }
+      },
+      "BatchCreateRepositoriesRequest": {
+        "message": "google.devtools.cloudbuild.v2.BatchCreateRepositoriesRequest",
+        "members": {
+          "requests": {"class": "repeated"}
+        }
+      },
+      "BatchCreateRepositoriesResponse": {
+        "message": "google.devtools.cloudbuild.v2.BatchCreateRepositoriesResponse",
+        "members": {
+          "repositories": {"class": "repeated"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "BitbucketCloudConfig": {
+        "message": "google.devtools.cloudbuild.v2.BitbucketCloudConfig",
+        "members": {
+          "readAuthorizerCredential": {"class": "message"},
+          "authorizerCredential": {"class": "message"},
+          "workspace": {"class": "scalar"},
+          "webhookSecretSecretVersion": {"class": "scalar"}
+        }
+      },
+      "BitbucketDataCenterConfig": {
+        "message": "google.devtools.cloudbuild.v2.BitbucketDataCenterConfig",
+        "members": {
+          "readAuthorizerCredential": {"class": "message"},
+          "serverVersion": {"class": "scalar"},
+          "webhookSecretSecretVersion": {"class": "scalar"},
+          "authorizerCredential": {"class": "message"},
+          "hostUri": {"class": "scalar"},
+          "serviceDirectoryConfig": {"class": "message"},
+          "sslCa": {"class": "scalar"}
+        }
+      },
+      "ChildStatusReference": {
+        "message": null,
+        "unmatched": ["name", "pipelineTaskName", "type", "whenExpressions"]
+      },
+      "Connection": {
+        "message": "google.devtools.cloudbuild.v2.Connection",
+        "members": {
+          "reconciling": {"class": "scalar"},
+          "gitlabConfig": {"class": "oneof", "oneof": "connection_config"},
+          "installationState": {"class": "message"},
+          "githubEnterpriseConfig": {"class": "oneof", "oneof": "connection_config"},
+          "annotations": {"class": "map"},
+          "etag": {"class": "scalar"},
+          "githubConfig": {"class": "oneof", "oneof": "connection_config"},
+          "name": {"class": "scalar"},
+          "disabled": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "bitbucketDataCenterConfig": {"class": "oneof", "oneof": "connection_config"},
+          "bitbucketCloudConfig": {"class": "oneof", "oneof": "connection_config"}
+        }
+      },
+      "CreateRepositoryRequest": {
+        "message": "google.devtools.cloudbuild.v2.CreateRepositoryRequest",
+        "members": {
+          "repositoryId": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "repository": {"class": "message"}
+        }
+      },
+      "EmbeddedTask": {
+        "message": null,
+        "unmatched": ["annotations", "taskSpec"]
+      },
+      "EnvVar": {
+        "message": null,
+        "unmatched": ["name", "value"]
+      },
+      "ExecAction": {
+        "message": null,
+        "unmatched": ["command"]
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "FetchGitRefsResponse": {
+        "message": "google.devtools.cloudbuild.v2.FetchGitRefsResponse",
+        "members": {
+          "refNames": {"class": "repeated"}
+        },
+        "unmatched": ["nextPageToken"]
+      },
+      "FetchLinkableRepositoriesResponse": {
+        "message": "google.devtools.cloudbuild.v2.FetchLinkableRepositoriesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "repositories": {"class": "repeated"}
+        }
+      },
+      "FetchReadTokenResponse": {
+        "message": "google.devtools.cloudbuild.v2.FetchReadTokenResponse",
+        "members": {
+          "token": {"class": "scalar"},
+          "expirationTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "FetchReadWriteTokenResponse": {
+        "message": "google.devtools.cloudbuild.v2.FetchReadWriteTokenResponse",
+        "members": {
+          "token": {"class": "scalar"},
+          "expirationTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GitHubConfig": {
+        "message": "google.devtools.cloudbuild.v2.GitHubConfig",
+        "members": {
+          "authorizerCredential": {"class": "message"},
+          "appInstallationId": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV2Condition": {
+        "message": null,
+        "unmatched": ["lastTransitionTime", "message", "reason", "severity", "status", "type"]
+      },
+      "GoogleDevtoolsCloudbuildV2GitHubEnterpriseConfig": {
+        "message": "google.devtools.cloudbuild.v2.GitHubEnterpriseConfig",
+        "members": {
+          "privateKeySecretVersion": {"class": "scalar"},
+          "sslCa": {"class": "scalar"},
+          "appId": {"class": "scalar"},
+          "appInstallationId": {"class": "scalar"},
+          "webhookSecretSecretVersion": {"class": "scalar"},
+          "serviceDirectoryConfig": {"class": "message"},
+          "apiKey": {"class": "scalar"},
+          "serverVersion": {"class": "scalar"},
+          "hostUri": {"class": "scalar"},
+          "appSlug": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV2GitLabConfig": {
+        "message": "google.devtools.cloudbuild.v2.GitLabConfig",
+        "members": {
+          "hostUri": {"class": "scalar"},
+          "readAuthorizerCredential": {"class": "message"},
+          "authorizerCredential": {"class": "message"},
+          "serviceDirectoryConfig": {"class": "message"},
+          "serverVersion": {"class": "scalar"},
+          "webhookSecretSecretVersion": {"class": "scalar"},
+          "sslCa": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV2OperationMetadata": {
+        "message": "google.devtools.cloudbuild.v2.OperationMetadata",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedCancellation": {"class": "scalar"},
+          "target": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsCloudbuildV2PipelineRun": {
+        "message": null,
+        "unmatched": ["annotations", "childReferences", "completionTime", "conditions", "createTime", "etag", "finallyStartTime", "gcbParams", "name", "params", "pipelineRef", "pipelineRunStatus", "pipelineSpec", "pipelineSpecYaml", "provenance", "record", "resolvedPipelineSpec", "results", "security", "serviceAccount", "skippedTasks", "startTime", "timeouts", "uid", "updateTime", "worker", "workerPool", "workflow", "workspaces"]
+      },
+      "GoogleDevtoolsCloudbuildV2ServiceDirectoryConfig": {
+        "message": "google.devtools.cloudbuild.v2.ServiceDirectoryConfig",
+        "members": {
+          "service": {"class": "scalar"}
+        }
+      },
+      "HttpBody": {
+        "message": "google.api.HttpBody",
+        "members": {
+          "extensions": {"class": "repeated"},
+          "data": {"class": "scalar"},
+          "contentType": {"class": "scalar"}
+        }
+      },
+      "InstallationState": {
+        "message": "google.devtools.cloudbuild.v2.InstallationState",
+        "members": {
+          "stage": {"class": "enum", "zero": "STAGE_UNSPECIFIED"},
+          "actionUri": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "ListConnectionsResponse": {
+        "message": "google.devtools.cloudbuild.v2.ListConnectionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "connections": {"class": "repeated"}
+        },
+        "unmatched": ["unreachable"]
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListRepositoriesResponse": {
+        "message": "google.devtools.cloudbuild.v2.ListRepositoriesResponse",
+        "members": {
+          "repositories": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        },
+        "unmatched": ["unreachable"]
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"}
+        }
+      },
+      "OAuthCredential": {
+        "message": "google.devtools.cloudbuild.v2.OAuthCredential",
+        "members": {
+          "oauthTokenSecretVersion": {"class": "scalar"},
+          "username": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.devtools.cloudbuild.v2.OperationMetadata",
+        "members": {
+          "verb": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"}
+        },
+        "unmatched": ["cancelRequested", "statusDetail"]
+      },
+      "Param": {
+        "message": null,
+        "unmatched": ["name", "value"]
+      },
+      "ParamSpec": {
+        "message": null,
+        "unmatched": ["default", "description", "name", "type"]
+      },
+      "ParamValue": {
+        "message": null,
+        "unmatched": ["arrayVal", "objectVal", "stringVal", "type"]
+      },
+      "PipelineRef": {
+        "message": null,
+        "unmatched": ["name", "params", "resolver"]
+      },
+      "PipelineResult": {
+        "message": null,
+        "unmatched": ["description", "name", "type", "value"]
+      },
+      "PipelineRunResult": {
+        "message": null,
+        "unmatched": ["name", "value"]
+      },
+      "PipelineSpec": {
+        "message": null,
+        "unmatched": ["finallyTasks", "generatedYaml", "params", "results", "tasks", "workspaces"]
+      },
+      "PipelineTask": {
+        "message": null,
+        "unmatched": ["name", "params", "retries", "runAfter", "taskRef", "taskSpec", "timeout", "whenExpressions", "workspaces"]
+      },
+      "PipelineWorkspaceDeclaration": {
+        "message": null,
+        "unmatched": ["description", "name", "optional"]
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "auditConfigs": {"class": "repeated"}
+        }
+      },
+      "Probe": {
+        "message": null,
+        "unmatched": ["exec", "periodSeconds"]
+      },
+      "PropertySpec": {
+        "message": null,
+        "unmatched": ["type"]
+      },
+      "Provenance": {
+        "message": null,
+        "unmatched": ["enabled", "region", "storage"]
+      },
+      "Repository": {
+        "message": "google.devtools.cloudbuild.v2.Repository",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "remoteUri": {"class": "scalar"},
+          "webhookId": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "annotations": {"class": "map"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ResultValue": {
+        "message": null,
+        "unmatched": ["arrayVal", "objectVal", "stringVal", "type"]
+      },
+      "RunWorkflowCustomOperationMetadata": {
+        "message": "google.devtools.cloudbuild.v2.RunWorkflowCustomOperationMetadata",
+        "members": {
+          "target": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"},
+          "pipelineRunId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"}
+        }
+      },
+      "SecretVolumeSource": {
+        "message": null,
+        "unmatched": ["secretName", "secretVersion"]
+      },
+      "Security": {
+        "message": null,
+        "unmatched": ["privilegeMode", "serviceAccount"]
+      },
+      "SecurityContext": {
+        "message": null,
+        "unmatched": ["allowPrivilegeEscalation", "privileged", "runAsGroup", "runAsNonRoot", "runAsUser"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "Sidecar": {
+        "message": null,
+        "unmatched": ["args", "command", "env", "image", "name", "readinessProbe", "script", "securityContext", "volumeMounts", "workingDir"]
+      },
+      "SkippedTask": {
+        "message": null,
+        "unmatched": ["name", "reason", "whenExpressions"]
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "Step": {
+        "message": null,
+        "unmatched": ["args", "command", "env", "image", "name", "onError", "params", "ref", "script", "securityContext", "timeout", "volumeMounts", "workingDir"]
+      },
+      "StepRef": {
+        "message": null,
+        "unmatched": ["name", "params", "resolver"]
+      },
+      "StepTemplate": {
+        "message": null,
+        "unmatched": ["env", "volumeMounts"]
+      },
+      "TaskRef": {
+        "message": null,
+        "unmatched": ["name", "params", "resolver"]
+      },
+      "TaskResult": {
+        "message": null,
+        "unmatched": ["description", "name", "properties", "type", "value"]
+      },
+      "TaskSpec": {
+        "message": null,
+        "unmatched": ["description", "managedSidecars", "params", "results", "sidecars", "stepTemplate", "steps", "volumes", "workspaces"]
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TimeoutFields": {
+        "message": null,
+        "unmatched": ["finally", "pipeline", "tasks"]
+      },
+      "UserCredential": {
+        "message": "google.devtools.cloudbuild.v2.UserCredential",
+        "members": {
+          "userTokenSecretVersion": {"class": "scalar"},
+          "username": {"class": "scalar"}
+        }
+      },
+      "VolumeMount": {
+        "message": null,
+        "unmatched": ["mountPath", "name", "readOnly", "subPath", "subPathExpr"]
+      },
+      "VolumeSource": {
+        "message": null,
+        "unmatched": ["emptyDir", "name"]
+      },
+      "WhenExpression": {
+        "message": null,
+        "unmatched": ["expressionOperator", "input", "values"]
+      },
+      "Worker": {
+        "message": null,
+        "unmatched": ["machineType"]
+      },
+      "WorkspaceBinding": {
+        "message": null,
+        "unmatched": ["name", "secret", "subPath"]
+      },
+      "WorkspaceDeclaration": {
+        "message": null,
+        "unmatched": ["description", "mountPath", "name", "optional", "readOnly"]
+      },
+      "WorkspacePipelineTaskBinding": {
+        "message": null,
+        "unmatched": ["name", "subPath", "workspace"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of cloudbuild:v2, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "cloudbuild.projects.locations.connections.create": {
+      "response": "Connection",
+      "metadata": "OperationMetadata",
+      "rpc": "google.devtools.cloudbuild.v2.RepositoryManager/CreateConnection",
+      "match": "path"
+    },
+    "cloudbuild.projects.locations.connections.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.devtools.cloudbuild.v2.RepositoryManager/DeleteConnection",
+      "match": "path"
+    },
+    "cloudbuild.projects.locations.connections.patch": {
+      "response": "Connection",
+      "metadata": "OperationMetadata",
+      "rpc": "google.devtools.cloudbuild.v2.RepositoryManager/UpdateConnection",
+      "match": "path"
+    },
+    "cloudbuild.projects.locations.connections.repositories.batchCreate": {
+      "response": "BatchCreateRepositoriesResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.devtools.cloudbuild.v2.RepositoryManager/BatchCreateRepositories",
+      "match": "path"
+    },
+    "cloudbuild.projects.locations.connections.repositories.create": {
+      "response": "Repository",
+      "metadata": "OperationMetadata",
+      "rpc": "google.devtools.cloudbuild.v2.RepositoryManager/CreateRepository",
+      "match": "path"
+    },
+    "cloudbuild.projects.locations.connections.repositories.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.devtools.cloudbuild.v2.RepositoryManager/DeleteRepository",
+      "match": "path"
+    }
+  }
+}

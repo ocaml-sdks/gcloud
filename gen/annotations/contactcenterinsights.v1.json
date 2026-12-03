@@ -1,0 +1,3474 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of contactcenterinsights:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.contactcenterinsights.v1"
+    ],
+    "schemas": {
+      "GoogleCloudCesV1mainAgentTransfer": {
+        "message": null,
+        "unmatched": ["displayName", "targetAgent"]
+      },
+      "GoogleCloudCesV1mainBlob": {
+        "message": null,
+        "unmatched": ["data", "mimeType"]
+      },
+      "GoogleCloudCesV1mainChunk": {
+        "message": null,
+        "unmatched": ["agentTransfer", "blob", "defaultVariables", "image", "payload", "text", "toolCall", "toolResponse", "transcript", "updatedVariables"]
+      },
+      "GoogleCloudCesV1mainEndSession": {
+        "message": null,
+        "unmatched": ["metadata"]
+      },
+      "GoogleCloudCesV1mainImage": {
+        "message": null,
+        "unmatched": ["altText", "data", "mimeType"]
+      },
+      "GoogleCloudCesV1mainMessage": {
+        "message": null,
+        "unmatched": ["chunks", "eventTime", "role"]
+      },
+      "GoogleCloudCesV1mainSpan": {
+        "message": null,
+        "unmatched": ["attributes", "childSpans", "duration", "endTime", "name", "startTime"]
+      },
+      "GoogleCloudCesV1mainToolCall": {
+        "message": null,
+        "unmatched": ["agentName", "args", "displayName", "id", "parentToolCallId", "targetApp", "tool", "toolsetTool"]
+      },
+      "GoogleCloudCesV1mainToolResponse": {
+        "message": null,
+        "unmatched": ["agentName", "displayName", "id", "parentToolCallId", "response", "targetApp", "tool", "toolsetTool"]
+      },
+      "GoogleCloudCesV1mainToolsetTool": {
+        "message": null,
+        "unmatched": ["toolId", "toolset"]
+      },
+      "GoogleCloudContactcenterinsightsV1Analysis": {
+        "message": "google.cloud.contactcenterinsights.v1.Analysis",
+        "members": {
+          "name": {"class": "scalar"},
+          "annotatorSelector": {"class": "message"},
+          "analysisResult": {"class": "message"},
+          "requestTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["satisfiesPzi", "satisfiesPzs"]
+      },
+      "GoogleCloudContactcenterinsightsV1AnalysisResult": {
+        "message": "google.cloud.contactcenterinsights.v1.AnalysisResult",
+        "members": {
+          "callAnalysisMetadata": {"class": "oneof", "oneof": "metadata"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1AnalysisResultCallAnalysisMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.AnalysisResult.CallAnalysisMetadata",
+        "members": {
+          "phraseMatchers": {"class": "map"},
+          "entities": {"class": "map"},
+          "silence": {"class": "message"},
+          "annotations": {"class": "repeated"},
+          "qaScorecardResults": {"class": "repeated"},
+          "intents": {"class": "map"},
+          "issueModelResult": {"class": "message"},
+          "sentiments": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1AnalysisRule": {
+        "message": "google.cloud.contactcenterinsights.v1.AnalysisRule",
+        "members": {
+          "conversationFilter": {"class": "scalar"},
+          "displayName": {"class": "optional"},
+          "analysisPercentage": {"class": "scalar"},
+          "annotatorSelector": {"class": "message"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "active": {"class": "scalar"}
+        },
+        "unmatched": ["satisfiesPzi", "satisfiesPzs"]
+      },
+      "GoogleCloudContactcenterinsightsV1AnnotationBoundary": {
+        "message": "google.cloud.contactcenterinsights.v1.AnnotationBoundary",
+        "members": {
+          "transcriptIndex": {"class": "scalar"},
+          "wordIndex": {"class": "oneof", "oneof": "detailed_boundary"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1AnnotatorSelector": {
+        "message": "google.cloud.contactcenterinsights.v1.AnnotatorSelector",
+        "members": {
+          "runSummarizationAnnotator": {"class": "scalar"},
+          "runIssueModelAnnotator": {"class": "scalar"},
+          "runEntityAnnotator": {"class": "scalar"},
+          "runSilenceAnnotator": {"class": "scalar"},
+          "runPhraseMatcherAnnotator": {"class": "scalar"},
+          "phraseMatchers": {"class": "repeated"},
+          "qaConfig": {"class": "message"},
+          "runQaAnnotator": {"class": "scalar"},
+          "runIntentAnnotator": {"class": "scalar"},
+          "runInterruptionAnnotator": {"class": "scalar"},
+          "summarizationConfig": {"class": "message"},
+          "issueModels": {"class": "repeated"},
+          "runSentimentAnnotator": {"class": "scalar"}
+        },
+        "unmatched": ["runAutoLabelingAnnotator"]
+      },
+      "GoogleCloudContactcenterinsightsV1AnnotatorSelectorQaConfig": {
+        "message": "google.cloud.contactcenterinsights.v1.AnnotatorSelector.QaConfig",
+        "members": {
+          "scorecardList": {"class": "oneof", "oneof": "scorecard_source"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1AnnotatorSelectorQaConfigScorecardList": {
+        "message": "google.cloud.contactcenterinsights.v1.AnnotatorSelector.QaConfig.ScorecardList",
+        "members": {
+          "qaScorecardRevisions": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1AnnotatorSelectorSummarizationConfig": {
+        "message": "google.cloud.contactcenterinsights.v1.AnnotatorSelector.SummarizationConfig",
+        "members": {
+          "summarizationModel": {"class": "oneof", "oneof": "model_source", "zero": "SUMMARIZATION_MODEL_UNSPECIFIED"},
+          "conversationProfile": {"class": "oneof", "oneof": "model_source"}
+        },
+        "unmatched": ["generator"]
+      },
+      "GoogleCloudContactcenterinsightsV1AnswerFeedback": {
+        "message": "google.cloud.contactcenterinsights.v1.AnswerFeedback",
+        "members": {
+          "clicked": {"class": "scalar"},
+          "displayed": {"class": "scalar"},
+          "correctnessLevel": {"class": "enum", "zero": "CORRECTNESS_LEVEL_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ArticleSuggestionData": {
+        "message": "google.cloud.contactcenterinsights.v1.ArticleSuggestionData",
+        "members": {
+          "confidenceScore": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "metadata": {"class": "map"},
+          "queryRecord": {"class": "scalar"},
+          "uri": {"class": "scalar"},
+          "source": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1Assessment": {
+        "message": null,
+        "unmatched": ["agentInfo", "createTime", "name", "state", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1AssessmentRule": {
+        "message": null,
+        "unmatched": ["active", "createTime", "displayName", "name", "sampleRule", "satisfiesPzi", "satisfiesPzs", "scheduleInfo", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1AuthorizedView": {
+        "message": null,
+        "unmatched": ["conversationFilter", "createTime", "displayName", "name", "satisfiesPzi", "satisfiesPzs", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1AuthorizedViewSet": {
+        "message": null,
+        "unmatched": ["createTime", "displayName", "name", "satisfiesPzi", "satisfiesPzs", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1AutoLabelingRule": {
+        "message": null,
+        "unmatched": ["active", "conditions", "createTime", "description", "displayName", "labelKey", "labelKeyType", "name", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1AutoLabelingRuleLabelingCondition": {
+        "message": null,
+        "unmatched": ["condition", "value"]
+      },
+      "GoogleCloudContactcenterinsightsV1BulkAnalyzeConversationsMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.BulkAnalyzeConversationsMetadata",
+        "members": {
+          "totalRequestedAnalysesCount": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "completedAnalysesCount": {"class": "scalar"},
+          "failedAnalysesCount": {"class": "scalar"},
+          "partialErrors": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "request": {"class": "message"}
+        },
+        "unmatched": ["relabel"]
+      },
+      "GoogleCloudContactcenterinsightsV1BulkAnalyzeConversationsRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.BulkAnalyzeConversationsRequest",
+        "members": {
+          "analysisPercentage": {"class": "scalar"},
+          "filter": {"class": "scalar"},
+          "annotatorSelector": {"class": "message"},
+          "parent": {"class": "scalar"}
+        },
+        "unmatched": ["relabel"]
+      },
+      "GoogleCloudContactcenterinsightsV1BulkAnalyzeConversationsResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.BulkAnalyzeConversationsResponse",
+        "members": {
+          "failedAnalysisCount": {"class": "scalar"},
+          "successfulAnalysisCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1BulkDeleteConversationsMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.BulkDeleteConversationsMetadata",
+        "members": {
+          "request": {"class": "message"},
+          "partialErrors": {"class": "repeated"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1BulkDeleteConversationsRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.BulkDeleteConversationsRequest",
+        "members": {
+          "parent": {"class": "scalar"},
+          "force": {"class": "scalar"},
+          "filter": {"class": "scalar"},
+          "maxDeleteCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1BulkDeleteFeedbackLabelsMetadata": {
+        "message": null,
+        "unmatched": ["partialErrors", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1BulkDeleteFeedbackLabelsRequest": {
+        "message": null,
+        "unmatched": ["filter", "parent"]
+      },
+      "GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.BulkDownloadFeedbackLabelsMetadata",
+        "members": {
+          "partialErrors": {"class": "repeated"},
+          "request": {"class": "message"},
+          "downloadStats": {"class": "message"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsMetadataDownloadStats": {
+        "message": "google.cloud.contactcenterinsights.v1.BulkDownloadFeedbackLabelsMetadata.DownloadStats",
+        "members": {
+          "fileNames": {"class": "repeated"},
+          "totalFilesWritten": {"class": "scalar"},
+          "processedObjectCount": {"class": "scalar"},
+          "successfulDownloadCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.BulkDownloadFeedbackLabelsRequest",
+        "members": {
+          "conversationFilter": {"class": "scalar"},
+          "feedbackLabelType": {"class": "enum", "zero": "FEEDBACK_LABEL_TYPE_UNSPECIFIED"},
+          "gcsDestination": {"class": "oneof", "oneof": "destination"},
+          "filter": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "templateQaScorecardId": {"class": "repeated"},
+          "maxDownloadCount": {"class": "scalar"}
+        },
+        "unmatched": ["sheetsDestination"]
+      },
+      "GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsRequestGcsDestination": {
+        "message": "google.cloud.contactcenterinsights.v1.BulkDownloadFeedbackLabelsRequest.GcsDestination",
+        "members": {
+          "alwaysPrintEmptyFields": {"class": "scalar"},
+          "recordsPerFileCount": {"class": "scalar"},
+          "format": {"class": "enum", "zero": "FORMAT_UNSPECIFIED"},
+          "addWhitespace": {"class": "scalar"},
+          "objectUri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsRequestSheetsDestination": {
+        "message": null,
+        "unmatched": ["sheetTitle", "spreadsheetUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1BulkUploadFeedbackLabelsRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.BulkUploadFeedbackLabelsRequest",
+        "members": {
+          "gcsSource": {"class": "oneof", "oneof": "source"},
+          "validateOnly": {"class": "scalar"}
+        },
+        "unmatched": ["sheetsSource"]
+      },
+      "GoogleCloudContactcenterinsightsV1BulkUploadFeedbackLabelsRequestGcsSource": {
+        "message": "google.cloud.contactcenterinsights.v1.BulkUploadFeedbackLabelsRequest.GcsSource",
+        "members": {
+          "format": {"class": "enum", "zero": "FORMAT_UNSPECIFIED"},
+          "objectUri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1BulkUploadFeedbackLabelsRequestSheetsSource": {
+        "message": null,
+        "unmatched": ["spreadsheetUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1CalculateIssueModelStatsResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.CalculateIssueModelStatsResponse",
+        "members": {
+          "currentStats": {"class": "message"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1CalculateStatsRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.CalculateStatsRequest",
+        "members": {
+          "filter": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1CalculateStatsResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.CalculateStatsResponse",
+        "members": {
+          "averageDuration": {"class": "message", "wkt": "Duration"},
+          "conversationCountTimeSeries": {"class": "message"},
+          "issueMatchesStats": {"class": "map"},
+          "averageTurnCount": {"class": "scalar"},
+          "smartHighlighterMatches": {"class": "map"},
+          "conversationCount": {"class": "scalar"},
+          "customHighlighterMatches": {"class": "map"},
+          "issueMatches": {"class": "map"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1CalculateStatsResponseTimeSeries": {
+        "message": "google.cloud.contactcenterinsights.v1.CalculateStatsResponse.TimeSeries",
+        "members": {
+          "points": {"class": "repeated"},
+          "intervalDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1CalculateStatsResponseTimeSeriesInterval": {
+        "message": "google.cloud.contactcenterinsights.v1.CalculateStatsResponse.TimeSeries.Interval",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "conversationCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1CallAnnotation": {
+        "message": "google.cloud.contactcenterinsights.v1.CallAnnotation",
+        "members": {
+          "silenceData": {"class": "oneof", "oneof": "data"},
+          "sentimentData": {"class": "oneof", "oneof": "data"},
+          "annotationEndBoundary": {"class": "message"},
+          "annotationStartBoundary": {"class": "message"},
+          "holdData": {"class": "oneof", "oneof": "data"},
+          "phraseMatchData": {"class": "oneof", "oneof": "data"},
+          "intentMatchData": {"class": "oneof", "oneof": "data"},
+          "channelTag": {"class": "scalar"},
+          "interruptionData": {"class": "oneof", "oneof": "data"},
+          "issueMatchData": {"class": "oneof", "oneof": "data"},
+          "entityMentionData": {"class": "oneof", "oneof": "data"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1CesEndSessionAnnotation": {
+        "message": null,
+        "unmatched": ["endSession"]
+      },
+      "GoogleCloudContactcenterinsightsV1CesTurnAnnotation": {
+        "message": null,
+        "unmatched": ["messages", "rootSpan"]
+      },
+      "GoogleCloudContactcenterinsightsV1Chart": {
+        "message": null,
+        "unmatched": ["action", "chartType", "chartVisualizationType", "createTime", "dataSource", "dateRangeConfig", "description", "displayName", "filter", "height", "name", "updateTime", "width"]
+      },
+      "GoogleCloudContactcenterinsightsV1ChartAction": {
+        "message": null,
+        "unmatched": ["conversationFilter", "redirectAction"]
+      },
+      "GoogleCloudContactcenterinsightsV1ChartDataSource": {
+        "message": null,
+        "unmatched": ["generativeInsights", "queryMetrics"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConstraintEvaluationResult": {
+        "message": null,
+        "unmatched": ["conversationA", "conversationB", "ruleConstraintResults"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConstraintEvaluationResultRuleConstraintResult": {
+        "message": null,
+        "unmatched": ["constraintMet", "error", "ruleId"]
+      },
+      "GoogleCloudContactcenterinsightsV1Container": {
+        "message": null,
+        "unmatched": ["containerId", "dateRangeConfig", "description", "displayName", "filter", "height", "widgets", "width"]
+      },
+      "GoogleCloudContactcenterinsightsV1Conversation": {
+        "message": "google.cloud.contactcenterinsights.v1.Conversation",
+        "members": {
+          "dialogflowIntents": {"class": "map"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "latestAnalysis": {"class": "message"},
+          "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"},
+          "dataSource": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "transcript": {"class": "message"},
+          "metadataJson": {"class": "scalar"},
+          "obfuscatedUserId": {"class": "scalar"},
+          "turnCount": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "runtimeAnnotations": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "agentId": {"class": "scalar"},
+          "qualityMetadata": {"class": "message"},
+          "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"},
+          "latestSummary": {"class": "message"},
+          "callMetadata": {"class": "oneof", "oneof": "metadata"},
+          "duration": {"class": "message", "wkt": "Duration"},
+          "languageCode": {"class": "scalar"},
+          "medium": {"class": "enum", "zero": "MEDIUM_UNSPECIFIED"}
+        },
+        "unmatched": ["correlationInfo", "satisfiesPzi", "satisfiesPzs"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationCallMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.Conversation.CallMetadata",
+        "members": {
+          "customerChannel": {"class": "scalar"},
+          "agentChannel": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationCorrelationInfo": {
+        "message": null,
+        "unmatched": ["correlationTypes", "fullConversationCorrelationId", "mergedFullConversationCorrelationId"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationCorrelationResult": {
+        "message": null,
+        "unmatched": ["conversation", "ruleResults"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationCorrelationResultRuleCorrelationResult": {
+        "message": null,
+        "unmatched": ["correlationId", "error", "ruleId"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationDataOptions": {
+        "message": null,
+        "unmatched": ["includeDialogflowInteractionData"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationDataSource": {
+        "message": "google.cloud.contactcenterinsights.v1.ConversationDataSource",
+        "members": {
+          "gcsSource": {"class": "oneof", "oneof": "source"},
+          "dialogflowSource": {"class": "oneof", "oneof": "source"}
+        },
+        "unmatched": ["metadataUri", "turnLevelAudios"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationDataSourceTurnLevelAudio": {
+        "message": null,
+        "unmatched": ["audioDuration", "audioGcsUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationLevelSentiment": {
+        "message": "google.cloud.contactcenterinsights.v1.ConversationLevelSentiment",
+        "members": {
+          "channelTag": {"class": "scalar"},
+          "sentimentData": {"class": "message"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationLevelSilence": {
+        "message": "google.cloud.contactcenterinsights.v1.ConversationLevelSilence",
+        "members": {
+          "silencePercentage": {"class": "scalar"},
+          "silenceDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationParticipant": {
+        "message": "google.cloud.contactcenterinsights.v1.ConversationParticipant",
+        "members": {
+          "userId": {"class": "oneof", "oneof": "participant"},
+          "role": {"class": "enum", "zero": "ROLE_UNSPECIFIED"},
+          "dialogflowParticipantName": {"class": "oneof", "oneof": "participant"},
+          "obfuscatedExternalUserId": {"class": "scalar"},
+          "dialogflowParticipant": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationQualityMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.Conversation.QualityMetadata",
+        "members": {
+          "waitDuration": {"class": "message", "wkt": "Duration"},
+          "agentInfo": {"class": "repeated"},
+          "customerSatisfactionRating": {"class": "scalar"},
+          "menuPath": {"class": "scalar"}
+        },
+        "unmatched": ["feedbackLabels"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationQualityMetadataAgentInfo": {
+        "message": "google.cloud.contactcenterinsights.v1.Conversation.QualityMetadata.AgentInfo",
+        "members": {
+          "teams": {"class": "repeated"},
+          "deploymentId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "entrySubagentId": {"class": "scalar"},
+          "versionId": {"class": "scalar"},
+          "deploymentDisplayName": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "dispositionCode": {"class": "scalar"},
+          "versionDisplayName": {"class": "scalar"},
+          "entrySubagentDisplayName": {"class": "scalar"},
+          "agentId": {"class": "scalar"},
+          "team": {"class": "scalar"},
+          "agentType": {"class": "enum", "zero": "ROLE_UNSPECIFIED"}
+        },
+        "unmatched": ["studyArmId", "studyId"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationSummarizationSuggestionData": {
+        "message": "google.cloud.contactcenterinsights.v1.ConversationSummarizationSuggestionData",
+        "members": {
+          "metadata": {"class": "map"},
+          "answerRecord": {"class": "scalar"},
+          "text": {"class": "scalar"},
+          "conversationModel": {"class": "scalar"},
+          "textSections": {"class": "map"},
+          "confidence": {"class": "scalar"}
+        },
+        "unmatched": ["generatorId"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscript": {
+        "message": "google.cloud.contactcenterinsights.v1.Conversation.Transcript",
+        "members": {
+          "transcriptSegments": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegment": {
+        "message": "google.cloud.contactcenterinsights.v1.Conversation.Transcript.TranscriptSegment",
+        "members": {
+          "words": {"class": "repeated"},
+          "messageTime": {"class": "message", "wkt": "Timestamp"},
+          "segmentParticipant": {"class": "message"},
+          "text": {"class": "scalar"},
+          "sentiment": {"class": "message"},
+          "languageCode": {"class": "scalar"},
+          "confidence": {"class": "scalar"},
+          "dialogflowSegmentMetadata": {"class": "message"},
+          "channelTag": {"class": "scalar"}
+        },
+        "unmatched": ["parts", "turnLevelAudio"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentDialogflowSegmentMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.Conversation.Transcript.TranscriptSegment.DialogflowSegmentMetadata",
+        "members": {
+          "smartReplyAllowlistCovered": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart": {
+        "message": null,
+        "unmatched": ["citation", "customPayload", "image", "link", "list", "productCollection", "suggestionChips", "table", "text", "thought", "video"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip": {
+        "message": null,
+        "unmatched": ["actionUri", "text"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart": {
+        "message": null,
+        "unmatched": ["snippet", "sourceTitle", "sourceUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart": {
+        "message": null,
+        "unmatched": ["payload", "payloadType"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart": {
+        "message": null,
+        "unmatched": ["text", "uri"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem": {
+        "message": null,
+        "unmatched": ["subItems", "text"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart": {
+        "message": null,
+        "unmatched": ["items", "listType"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart": {
+        "message": null,
+        "unmatched": ["alternativeText", "uri"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct": {
+        "message": null,
+        "unmatched": ["description", "displayName", "id", "imageUris", "price", "uri"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart": {
+        "message": null,
+        "unmatched": ["products"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart": {
+        "message": null,
+        "unmatched": ["chips"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart": {
+        "message": null,
+        "unmatched": ["headers", "rows", "title"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow": {
+        "message": null,
+        "unmatched": ["cells"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart": {
+        "message": null,
+        "unmatched": ["text"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart": {
+        "message": null,
+        "unmatched": ["text"]
+      },
+      "GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentWordInfo": {
+        "message": "google.cloud.contactcenterinsights.v1.Conversation.Transcript.TranscriptSegment.WordInfo",
+        "members": {
+          "endOffset": {"class": "message", "wkt": "Duration"},
+          "word": {"class": "scalar"},
+          "startOffset": {"class": "message", "wkt": "Duration"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1CorrelationConfig": {
+        "message": null,
+        "unmatched": ["createTime", "fullConversationConfig", "name", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1CorrelationRule": {
+        "message": null,
+        "unmatched": ["active", "constraintExpression", "joinKeyExpression", "ruleId"]
+      },
+      "GoogleCloudContactcenterinsightsV1CorrelationTypeConfig": {
+        "message": null,
+        "unmatched": ["correlationRules"]
+      },
+      "GoogleCloudContactcenterinsightsV1CreateAnalysisOperationMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.CreateAnalysisOperationMetadata",
+        "members": {
+          "annotatorSelector": {"class": "message"},
+          "conversation": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1CreateIssueMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1CreateIssueModelMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.CreateIssueModelMetadata",
+        "members": {
+          "request": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1CreateIssueModelRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.CreateIssueModelRequest",
+        "members": {
+          "parent": {"class": "scalar"},
+          "issueModel": {"class": "message"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1CreateIssueRequest": {
+        "message": null,
+        "unmatched": ["issue", "parent"]
+      },
+      "GoogleCloudContactcenterinsightsV1Dashboard": {
+        "message": null,
+        "unmatched": ["createTime", "dateRangeConfig", "description", "displayName", "filter", "name", "readOnly", "rootContainer", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1Dataset": {
+        "message": null,
+        "unmatched": ["createTime", "description", "displayName", "name", "satisfiesPzi", "satisfiesPzs", "ttl", "type", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1DateRangeConfig": {
+        "message": null,
+        "unmatched": ["absoluteDateRange", "relativeDateRange"]
+      },
+      "GoogleCloudContactcenterinsightsV1DateRangeConfigRelativeDateRange": {
+        "message": null,
+        "unmatched": ["quantity", "unit"]
+      },
+      "GoogleCloudContactcenterinsightsV1DeleteIssueModelMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.DeleteIssueModelMetadata",
+        "members": {
+          "request": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1DeleteIssueModelRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.DeleteIssueModelRequest",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1DeleteQaQuestionTagMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1DeleteQaQuestionTagRequest": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudContactcenterinsightsV1DeployIssueModelMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.DeployIssueModelMetadata",
+        "members": {
+          "request": {"class": "message"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1DeployIssueModelRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.DeployIssueModelRequest",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1DialogflowIntent": {
+        "message": "google.cloud.contactcenterinsights.v1.DialogflowIntent",
+        "members": {
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1DialogflowInteractionData": {
+        "message": "google.cloud.contactcenterinsights.v1.DialogflowInteractionData",
+        "members": {
+          "dialogflowIntentId": {"class": "scalar"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1DialogflowSource": {
+        "message": "google.cloud.contactcenterinsights.v1.DialogflowSource",
+        "members": {
+          "dialogflowConversation": {"class": "scalar"},
+          "audioUri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1Dimension": {
+        "message": "google.cloud.contactcenterinsights.v1.Dimension",
+        "members": {
+          "issueDimensionMetadata": {"class": "oneof", "oneof": "dimension_metadata"},
+          "agentDimensionMetadata": {"class": "oneof", "oneof": "dimension_metadata"},
+          "qaQuestionDimensionMetadata": {"class": "oneof", "oneof": "dimension_metadata"},
+          "dimensionKey": {"class": "enum", "zero": "DIMENSION_KEY_UNSPECIFIED"},
+          "qaQuestionAnswerDimensionMetadata": {"class": "oneof", "oneof": "dimension_metadata"}
+        },
+        "unmatched": ["clientSentimentCategoryDimensionMetadata", "conversationProfileDimensionMetadata", "conversationalAgentsPlaybookDimensionMetadata", "conversationalAgentsToolDimensionMetadata", "labelDimensionMetadata", "mediumDimensionMetadata", "qaScorecardDimensionMetadata"]
+      },
+      "GoogleCloudContactcenterinsightsV1DimensionAgentDimensionMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.Dimension.AgentDimensionMetadata",
+        "members": {
+          "agentTeam": {"class": "scalar"},
+          "agentId": {"class": "scalar"},
+          "agentDisplayName": {"class": "scalar"}
+        },
+        "unmatched": ["agentDeploymentDisplayName", "agentDeploymentId", "agentVersionDisplayName", "agentVersionId"]
+      },
+      "GoogleCloudContactcenterinsightsV1DimensionClientSentimentCategoryDimensionMetadata": {
+        "message": null,
+        "unmatched": ["sentimentCategory"]
+      },
+      "GoogleCloudContactcenterinsightsV1DimensionConversationProfileDimensionMetadata": {
+        "message": null,
+        "unmatched": ["conversationProfileId"]
+      },
+      "GoogleCloudContactcenterinsightsV1DimensionConversationalAgentsPlaybookDimensionMetadata": {
+        "message": null,
+        "unmatched": ["playbookDisplayName", "playbookId"]
+      },
+      "GoogleCloudContactcenterinsightsV1DimensionConversationalAgentsToolDimensionMetadata": {
+        "message": null,
+        "unmatched": ["toolDisplayName", "toolId"]
+      },
+      "GoogleCloudContactcenterinsightsV1DimensionIssueDimensionMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.Dimension.IssueDimensionMetadata",
+        "members": {
+          "issueModelId": {"class": "scalar"},
+          "issueId": {"class": "scalar"},
+          "issueDisplayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1DimensionLabelDimensionMetadata": {
+        "message": null,
+        "unmatched": ["labelKey", "labelValue"]
+      },
+      "GoogleCloudContactcenterinsightsV1DimensionMediumDimensionMetadata": {
+        "message": null,
+        "unmatched": ["medium"]
+      },
+      "GoogleCloudContactcenterinsightsV1DimensionQaQuestionAnswerDimensionMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.Dimension.QaQuestionAnswerDimensionMetadata",
+        "members": {
+          "answerValue": {"class": "scalar"},
+          "qaQuestionId": {"class": "scalar"},
+          "questionBody": {"class": "scalar"},
+          "qaScorecardId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1DimensionQaQuestionDimensionMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.Dimension.QaQuestionDimensionMetadata",
+        "members": {
+          "questionBody": {"class": "scalar"},
+          "qaScorecardId": {"class": "scalar"},
+          "qaQuestionId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1DimensionQaScorecardDimensionMetadata": {
+        "message": null,
+        "unmatched": ["qaScorecardId"]
+      },
+      "GoogleCloudContactcenterinsightsV1EncryptionSpec": {
+        "message": "google.cloud.contactcenterinsights.v1.EncryptionSpec",
+        "members": {
+          "kmsKey": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["satisfiesPzi", "satisfiesPzs"]
+      },
+      "GoogleCloudContactcenterinsightsV1Entity": {
+        "message": "google.cloud.contactcenterinsights.v1.Entity",
+        "members": {
+          "metadata": {"class": "map"},
+          "salience": {"class": "scalar"},
+          "sentiment": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1EntityMentionData": {
+        "message": "google.cloud.contactcenterinsights.v1.EntityMentionData",
+        "members": {
+          "entityUniqueId": {"class": "scalar"},
+          "sentiment": {"class": "message"},
+          "type": {"class": "enum", "zero": "MENTION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ExactMatchConfig": {
+        "message": "google.cloud.contactcenterinsights.v1.ExactMatchConfig",
+        "members": {
+          "caseSensitive": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ExportInsightsDataMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.ExportInsightsDataMetadata",
+        "members": {
+          "partialErrors": {"class": "repeated"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "request": {"class": "message"}
+        },
+        "unmatched": ["completedExportCount", "failedExportCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1ExportInsightsDataRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.ExportInsightsDataRequest",
+        "members": {
+          "filter": {"class": "scalar"},
+          "kmsKey": {"class": "scalar"},
+          "bigQueryDestination": {"class": "oneof", "oneof": "destination"},
+          "writeDisposition": {"class": "enum", "zero": "WRITE_DISPOSITION_UNSPECIFIED"},
+          "parent": {"class": "scalar"}
+        },
+        "unmatched": ["exportSchemaVersion"]
+      },
+      "GoogleCloudContactcenterinsightsV1ExportInsightsDataRequestBigQueryDestination": {
+        "message": "google.cloud.contactcenterinsights.v1.ExportInsightsDataRequest.BigQueryDestination",
+        "members": {
+          "dataset": {"class": "scalar"},
+          "table": {"class": "scalar"},
+          "projectId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ExportIssueModelMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.ExportIssueModelMetadata",
+        "members": {
+          "request": {"class": "message"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ExportIssueModelRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.ExportIssueModelRequest",
+        "members": {
+          "gcsDestination": {"class": "oneof", "oneof": "Destination"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ExportIssueModelRequestGcsDestination": {
+        "message": "google.cloud.contactcenterinsights.v1.ExportIssueModelRequest.GcsDestination",
+        "members": {
+          "objectUri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1FaqAnswerData": {
+        "message": "google.cloud.contactcenterinsights.v1.FaqAnswerData",
+        "members": {
+          "answer": {"class": "scalar"},
+          "confidenceScore": {"class": "scalar"},
+          "metadata": {"class": "map"},
+          "source": {"class": "scalar"},
+          "queryRecord": {"class": "scalar"},
+          "question": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1FeedbackLabel": {
+        "message": "google.cloud.contactcenterinsights.v1.FeedbackLabel",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "labeledResource": {"class": "scalar"},
+          "qaAnswerLabel": {"class": "oneof", "oneof": "label_type"},
+          "label": {"class": "oneof", "oneof": "label_type"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["satisfiesPzi", "satisfiesPzs"]
+      },
+      "GoogleCloudContactcenterinsightsV1GcsSource": {
+        "message": "google.cloud.contactcenterinsights.v1.GcsSource",
+        "members": {
+          "transcriptUri": {"class": "scalar"},
+          "audioUri": {"class": "scalar"}
+        },
+        "unmatched": ["audioUris"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerateConversationSignedAudioResponse": {
+        "message": null,
+        "unmatched": ["signedAudioUris"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightConversationTranscript": {
+        "message": null,
+        "unmatched": ["conversationId", "createTime", "messages", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightConversationTranscriptMessage": {
+        "message": null,
+        "unmatched": ["createTime", "messageId", "systemMessageWrapper", "userMessage"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightConversationTranscriptMessageSystemMessage": {
+        "message": null,
+        "unmatched": ["chartSpec", "generatedSqlQuery", "textMessage", "userProvidedChartSpec", "userProvidedSqlQuery"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightConversationTranscriptMessageSystemMessageTextOutput": {
+        "message": null,
+        "unmatched": ["text", "textType"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightConversationTranscriptMessageSystemMessages": {
+        "message": null,
+        "unmatched": ["systemMessages"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightConversationTranscriptMessageUserMessage": {
+        "message": null,
+        "unmatched": ["text"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsights": {
+        "message": null,
+        "unmatched": ["chartCheckpoint", "chartConversations", "chartSpec", "request", "sqlComparisonKey", "sqlQuery"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightsChartCheckpoint": {
+        "message": null,
+        "unmatched": ["revisionId", "sessionId"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversation": {
+        "message": null,
+        "unmatched": ["conversationId", "createTime", "messages", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessage": {
+        "message": null,
+        "unmatched": ["createTime", "messageId", "systemMessage", "userMessage"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageSystemMessage": {
+        "message": null,
+        "unmatched": ["chartSpec", "generatedSqlQuery", "textOutput"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageSystemMessageTextOutput": {
+        "message": null,
+        "unmatched": ["texts", "type"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageUserMessage": {
+        "message": null,
+        "unmatched": ["text"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightsMetadata": {
+        "message": null,
+        "unmatched": ["errorMessages"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightsRequest": {
+        "message": null,
+        "unmatched": ["chart", "comparisonFilter", "filter", "naturalLanguageQuery", "revisionId", "sessionId", "sqlComparisonKey", "sqlQuery", "timeZone", "userProvidedChartSpec"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightsResponse": {
+        "message": null,
+        "unmatched": ["generativeResponses", "timeZone", "transcript"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightsResponseGenerativeResponse": {
+        "message": null,
+        "unmatched": ["chartSpec", "generatedSqlQuery", "textMessage", "textOutput"]
+      },
+      "GoogleCloudContactcenterinsightsV1GenerativeInsightsResponseGenerativeResponseTextOutput": {
+        "message": null,
+        "unmatched": ["text", "textType"]
+      },
+      "GoogleCloudContactcenterinsightsV1ImportIssueModelMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.ImportIssueModelMetadata",
+        "members": {
+          "request": {"class": "message"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ImportIssueModelRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.ImportIssueModelRequest",
+        "members": {
+          "createNewModel": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "gcsSource": {"class": "oneof", "oneof": "Source"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ImportIssueModelRequestGcsSource": {
+        "message": "google.cloud.contactcenterinsights.v1.ImportIssueModelRequest.GcsSource",
+        "members": {
+          "objectUri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ImportIssueModelResponse": {
+        "message": null,
+        "unmatched": ["issueModel"]
+      },
+      "GoogleCloudContactcenterinsightsV1IngestConversationsMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.IngestConversationsMetadata",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "partialErrors": {"class": "repeated"},
+          "ingestConversationsStats": {"class": "message"},
+          "request": {"class": "message"}
+        },
+        "unmatched": ["sampledConversations"]
+      },
+      "GoogleCloudContactcenterinsightsV1IngestConversationsMetadataIngestConversationsStats": {
+        "message": "google.cloud.contactcenterinsights.v1.IngestConversationsMetadata.IngestConversationsStats",
+        "members": {
+          "successfulIngestCount": {"class": "scalar"},
+          "failedIngestCount": {"class": "scalar"},
+          "duplicatesSkippedCount": {"class": "scalar"},
+          "processedObjectCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1IngestConversationsRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.IngestConversationsRequest",
+        "members": {
+          "speechConfig": {"class": "message"},
+          "transcriptObjectConfig": {"class": "oneof", "oneof": "object_config"},
+          "parent": {"class": "scalar"},
+          "redactionConfig": {"class": "message"},
+          "gcsSource": {"class": "oneof", "oneof": "source"},
+          "sampleSize": {"class": "optional"},
+          "conversationConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1IngestConversationsRequestConversationConfig": {
+        "message": "google.cloud.contactcenterinsights.v1.IngestConversationsRequest.ConversationConfig",
+        "members": {
+          "agentId": {"class": "scalar"},
+          "customerChannel": {"class": "scalar"},
+          "agentChannel": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1IngestConversationsRequestGcsSource": {
+        "message": "google.cloud.contactcenterinsights.v1.IngestConversationsRequest.GcsSource",
+        "members": {
+          "bucketObjectType": {"class": "enum", "zero": "BUCKET_OBJECT_TYPE_UNSPECIFIED"},
+          "bucketUri": {"class": "scalar"},
+          "metadataBucketUri": {"class": "optional"},
+          "customMetadataKeys": {"class": "repeated"}
+        },
+        "unmatched": ["audioBucketUri", "transcriptBucketUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1IngestConversationsRequestTranscriptObjectConfig": {
+        "message": "google.cloud.contactcenterinsights.v1.IngestConversationsRequest.TranscriptObjectConfig",
+        "members": {
+          "medium": {"class": "enum", "zero": "MEDIUM_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1InitializeEncryptionSpecMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.InitializeEncryptionSpecMetadata",
+        "members": {
+          "partialErrors": {"class": "repeated"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "request": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1InitializeEncryptionSpecRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.InitializeEncryptionSpecRequest",
+        "members": {
+          "encryptionSpec": {"class": "message"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1Intent": {
+        "message": "google.cloud.contactcenterinsights.v1.Intent",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1IntentMatchData": {
+        "message": "google.cloud.contactcenterinsights.v1.IntentMatchData",
+        "members": {
+          "intentUniqueId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1Issue": {
+        "message": "google.cloud.contactcenterinsights.v1.Issue",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "sampleUtterances": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "displayDescription": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1IssueAssignment": {
+        "message": "google.cloud.contactcenterinsights.v1.IssueAssignment",
+        "members": {
+          "score": {"class": "scalar"},
+          "issue": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1IssueMatchData": {
+        "message": "google.cloud.contactcenterinsights.v1.IssueMatchData",
+        "members": {
+          "issueAssignment": {"class": "message"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1IssueModel": {
+        "message": "google.cloud.contactcenterinsights.v1.IssueModel",
+        "members": {
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "modelType": {"class": "enum", "zero": "MODEL_TYPE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "languageCode": {"class": "scalar"},
+          "trainingStats": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "inputDataConfig": {"class": "message"},
+          "issueCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1IssueModelInputDataConfig": {
+        "message": "google.cloud.contactcenterinsights.v1.IssueModel.InputDataConfig",
+        "members": {
+          "filter": {"class": "scalar"},
+          "trainingConversationsCount": {"class": "scalar"},
+          "medium": {"class": "enum", "zero": "MEDIUM_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1IssueModelLabelStats": {
+        "message": "google.cloud.contactcenterinsights.v1.IssueModelLabelStats",
+        "members": {
+          "issueStats": {"class": "map"},
+          "analyzedConversationsCount": {"class": "scalar"},
+          "unclassifiedConversationsCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStats": {
+        "message": "google.cloud.contactcenterinsights.v1.IssueModelLabelStats.IssueStats",
+        "members": {
+          "issue": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labeledConversationsCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1IssueModelResult": {
+        "message": "google.cloud.contactcenterinsights.v1.IssueModelResult",
+        "members": {
+          "issueModel": {"class": "scalar"},
+          "issues": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ListAllFeedbackLabelsResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.ListAllFeedbackLabelsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "feedbackLabels": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ListAnalysesResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.ListAnalysesResponse",
+        "members": {
+          "analyses": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ListAnalysisRulesResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.ListAnalysisRulesResponse",
+        "members": {
+          "analysisRules": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ListAssessmentRulesResponse": {
+        "message": null,
+        "unmatched": ["assessmentRules", "nextPageToken"]
+      },
+      "GoogleCloudContactcenterinsightsV1ListAssessmentsResponse": {
+        "message": null,
+        "unmatched": ["assessments", "nextPageToken"]
+      },
+      "GoogleCloudContactcenterinsightsV1ListAuthorizedViewSetsResponse": {
+        "message": null,
+        "unmatched": ["authorizedViewSets", "nextPageToken"]
+      },
+      "GoogleCloudContactcenterinsightsV1ListAuthorizedViewsResponse": {
+        "message": null,
+        "unmatched": ["authorizedViews", "nextPageToken"]
+      },
+      "GoogleCloudContactcenterinsightsV1ListAutoLabelingRulesResponse": {
+        "message": null,
+        "unmatched": ["autoLabelingRules", "nextPageToken"]
+      },
+      "GoogleCloudContactcenterinsightsV1ListConversationsResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.ListConversationsResponse",
+        "members": {
+          "conversations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ListDashboardsResponse": {
+        "message": null,
+        "unmatched": ["dashboards", "nextPageToken"]
+      },
+      "GoogleCloudContactcenterinsightsV1ListDatasetsResponse": {
+        "message": null,
+        "unmatched": ["datasets", "nextPageToken"]
+      },
+      "GoogleCloudContactcenterinsightsV1ListFeedbackLabelsResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.ListFeedbackLabelsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "feedbackLabels": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ListIssueModelsResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.ListIssueModelsResponse",
+        "members": {
+          "issueModels": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ListIssuesResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.ListIssuesResponse",
+        "members": {
+          "issues": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ListNotesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "notes"]
+      },
+      "GoogleCloudContactcenterinsightsV1ListPhraseMatchersResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.ListPhraseMatchersResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "phraseMatchers": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ListQaQuestionTagsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "qaQuestionTags"]
+      },
+      "GoogleCloudContactcenterinsightsV1ListQaQuestionsResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.ListQaQuestionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "qaQuestions": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ListQaScorecardRevisionsResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.ListQaScorecardRevisionsResponse",
+        "members": {
+          "qaScorecardRevisions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ListQaScorecardsResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.ListQaScorecardsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "qaScorecards": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1ListViewsResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.ListViewsResponse",
+        "members": {
+          "views": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1MetricDefinition": {
+        "message": null,
+        "unmatched": ["displayName", "sourceId"]
+      },
+      "GoogleCloudContactcenterinsightsV1Note": {
+        "message": null,
+        "unmatched": ["assessmentNote", "content", "conversationTurnNote", "createTime", "name", "noteCreator", "qaQuestionNote", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1NoteConversationTurnNote": {
+        "message": null,
+        "unmatched": ["turnIndex"]
+      },
+      "GoogleCloudContactcenterinsightsV1NoteQaQuestionNote": {
+        "message": null,
+        "unmatched": ["qaQuestion"]
+      },
+      "GoogleCloudContactcenterinsightsV1PhraseMatchData": {
+        "message": "google.cloud.contactcenterinsights.v1.PhraseMatchData",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "phraseMatcher": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1PhraseMatchRule": {
+        "message": "google.cloud.contactcenterinsights.v1.PhraseMatchRule",
+        "members": {
+          "query": {"class": "scalar"},
+          "negated": {"class": "scalar"},
+          "config": {"class": "message"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1PhraseMatchRuleConfig": {
+        "message": "google.cloud.contactcenterinsights.v1.PhraseMatchRuleConfig",
+        "members": {
+          "exactMatchConfig": {"class": "oneof", "oneof": "config"}
+        },
+        "unmatched": ["regexMatchConfig"]
+      },
+      "GoogleCloudContactcenterinsightsV1PhraseMatchRuleGroup": {
+        "message": "google.cloud.contactcenterinsights.v1.PhraseMatchRuleGroup",
+        "members": {
+          "phraseMatchRules": {"class": "repeated"},
+          "type": {"class": "enum", "zero": "PHRASE_MATCH_RULE_GROUP_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1PhraseMatcher": {
+        "message": "google.cloud.contactcenterinsights.v1.PhraseMatcher",
+        "members": {
+          "activationUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "revisionId": {"class": "scalar"},
+          "revisionCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "roleMatch": {"class": "enum", "zero": "ROLE_UNSPECIFIED"},
+          "phraseMatchRuleGroups": {"class": "repeated"},
+          "active": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "PHRASE_MATCHER_TYPE_UNSPECIFIED"},
+          "versionTag": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1QaAnswer": {
+        "message": "google.cloud.contactcenterinsights.v1.QaAnswer",
+        "members": {
+          "answerSources": {"class": "repeated"},
+          "answerValue": {"class": "message"},
+          "conversation": {"class": "scalar"},
+          "qaQuestion": {"class": "scalar"},
+          "tags": {"class": "repeated"},
+          "questionBody": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1QaAnswerAnswerSource": {
+        "message": "google.cloud.contactcenterinsights.v1.QaAnswer.AnswerSource",
+        "members": {
+          "answerValue": {"class": "message"},
+          "sourceType": {"class": "enum", "zero": "SOURCE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1QaAnswerAnswerValue": {
+        "message": "google.cloud.contactcenterinsights.v1.QaAnswer.AnswerValue",
+        "members": {
+          "numValue": {"class": "oneof", "oneof": "value"},
+          "score": {"class": "optional"},
+          "potentialScore": {"class": "optional"},
+          "normalizedScore": {"class": "optional"},
+          "key": {"class": "scalar"},
+          "boolValue": {"class": "oneof", "oneof": "value"},
+          "naValue": {"class": "oneof", "oneof": "value"},
+          "strValue": {"class": "oneof", "oneof": "value"}
+        },
+        "unmatched": ["skipValue"]
+      },
+      "GoogleCloudContactcenterinsightsV1QaQuestion": {
+        "message": "google.cloud.contactcenterinsights.v1.QaQuestion",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "answerChoices": {"class": "repeated"},
+          "abbreviation": {"class": "scalar"},
+          "tuningMetadata": {"class": "message"},
+          "questionBody": {"class": "scalar"},
+          "order": {"class": "scalar"},
+          "tags": {"class": "repeated"},
+          "metrics": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "answerInstructions": {"class": "scalar"}
+        },
+        "unmatched": ["predefinedQuestionConfig", "qaQuestionDataOptions", "questionType", "satisfiesPzi", "satisfiesPzs"]
+      },
+      "GoogleCloudContactcenterinsightsV1QaQuestionAnswerChoice": {
+        "message": "google.cloud.contactcenterinsights.v1.QaQuestion.AnswerChoice",
+        "members": {
+          "boolValue": {"class": "oneof", "oneof": "value"},
+          "numValue": {"class": "oneof", "oneof": "value"},
+          "strValue": {"class": "oneof", "oneof": "value"},
+          "key": {"class": "scalar"},
+          "naValue": {"class": "oneof", "oneof": "value"},
+          "score": {"class": "optional"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1QaQuestionMetrics": {
+        "message": "google.cloud.contactcenterinsights.v1.QaQuestion.Metrics",
+        "members": {
+          "accuracy": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1QaQuestionPredefinedQuestionConfig": {
+        "message": null,
+        "unmatched": ["type"]
+      },
+      "GoogleCloudContactcenterinsightsV1QaQuestionQaQuestionDataOptions": {
+        "message": null,
+        "unmatched": ["conversationDataOptions"]
+      },
+      "GoogleCloudContactcenterinsightsV1QaQuestionTag": {
+        "message": null,
+        "unmatched": ["createTime", "displayName", "name", "qaQuestionIds", "satisfiesPzi", "satisfiesPzs", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1QaQuestionTuningMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.QaQuestion.TuningMetadata",
+        "members": {
+          "tuningError": {"class": "scalar"},
+          "datasetValidationWarnings": {"class": "repeated"},
+          "totalValidLabelCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1QaScorecard": {
+        "message": "google.cloud.contactcenterinsights.v1.QaScorecard",
+        "members": {
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        },
+        "unmatched": ["isDefault", "satisfiesPzi", "satisfiesPzs", "source"]
+      },
+      "GoogleCloudContactcenterinsightsV1QaScorecardResult": {
+        "message": "google.cloud.contactcenterinsights.v1.QaScorecardResult",
+        "members": {
+          "potentialScore": {"class": "optional"},
+          "agentId": {"class": "scalar"},
+          "qaAnswers": {"class": "repeated"},
+          "normalizedScore": {"class": "optional"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "qaTagResults": {"class": "repeated"},
+          "score": {"class": "optional"},
+          "qaScorecardRevision": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "scoreSources": {"class": "repeated"},
+          "conversation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1QaScorecardResultQaTagResult": {
+        "message": "google.cloud.contactcenterinsights.v1.QaScorecardResult.QaTagResult",
+        "members": {
+          "tag": {"class": "scalar"},
+          "potentialScore": {"class": "optional"},
+          "score": {"class": "optional"},
+          "normalizedScore": {"class": "optional"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1QaScorecardResultScoreSource": {
+        "message": "google.cloud.contactcenterinsights.v1.QaScorecardResult.ScoreSource",
+        "members": {
+          "qaTagResults": {"class": "repeated"},
+          "normalizedScore": {"class": "optional"},
+          "potentialScore": {"class": "optional"},
+          "sourceType": {"class": "enum", "zero": "SOURCE_TYPE_UNSPECIFIED"},
+          "score": {"class": "optional"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1QaScorecardRevision": {
+        "message": "google.cloud.contactcenterinsights.v1.QaScorecardRevision",
+        "members": {
+          "alternateIds": {"class": "repeated"},
+          "snapshot": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        },
+        "unmatched": ["satisfiesPzi", "satisfiesPzs"]
+      },
+      "GoogleCloudContactcenterinsightsV1QueryInterval": {
+        "message": null,
+        "unmatched": ["endTime", "startTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1QueryMetrics": {
+        "message": null,
+        "unmatched": ["request"]
+      },
+      "GoogleCloudContactcenterinsightsV1QueryMetricsMetadata": {
+        "message": null,
+        "unmatched": ["resultIsTruncated"]
+      },
+      "GoogleCloudContactcenterinsightsV1QueryMetricsRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.QueryMetricsRequest",
+        "members": {
+          "filter": {"class": "scalar"},
+          "measureMask": {"class": "message", "wkt": "FieldMask"},
+          "dimensions": {"class": "repeated"},
+          "timeGranularity": {"class": "enum", "zero": "TIME_GRANULARITY_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1QueryMetricsResponse": {
+        "message": "google.cloud.contactcenterinsights.v1.QueryMetricsResponse",
+        "members": {
+          "location": {"class": "scalar"},
+          "macroAverageSlice": {"class": "optional"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "slices": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1QueryMetricsResponseSlice": {
+        "message": "google.cloud.contactcenterinsights.v1.QueryMetricsResponse.Slice",
+        "members": {
+          "timeSeries": {"class": "message"},
+          "total": {"class": "message"},
+          "dimensions": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1QueryMetricsResponseSliceDataPoint": {
+        "message": "google.cloud.contactcenterinsights.v1.QueryMetricsResponse.Slice.DataPoint",
+        "members": {
+          "conversationMeasure": {"class": "oneof", "oneof": "measure"},
+          "interval": {"class": "message"}
+        },
+        "unmatched": ["dialogflowInteractionMeasure"]
+      },
+      "GoogleCloudContactcenterinsightsV1QueryMetricsResponseSliceDataPointConversationMeasure": {
+        "message": "google.cloud.contactcenterinsights.v1.QueryMetricsResponse.Slice.DataPoint.ConversationMeasure",
+        "members": {
+          "qaTagScores": {"class": "repeated"},
+          "conversationCount": {"class": "optional"},
+          "averageTurnCount": {"class": "optional"},
+          "averageQaQuestionNormalizedScore": {"class": "optional"},
+          "averageQaNormalizedScore": {"class": "optional"},
+          "averageClientSentimentScore": {"class": "optional"},
+          "averageCustomerSatisfactionRating": {"class": "optional"},
+          "averageSilencePercentage": {"class": "optional"},
+          "averageAgentSentimentScore": {"class": "optional"},
+          "averageDuration": {"class": "optional", "wkt": "Duration"}
+        },
+        "unmatched": ["aaSupervisorAssignedConversationsCount", "aaSupervisorDroppedConversationsCount", "aaSupervisorEscalatedConversationsCount", "aaSupervisorMonitoredConversationsCount", "aaSupervisorTransferredToHumanAgentConvCount", "aiCoachSuggestionAgentMessageTriggerCount", "aiCoachSuggestionAgentUsageCount", "aiCoachSuggestionAgentUsageRatio", "aiCoachSuggestionCustomerMessageTriggerCount", "aiCoachSuggestionCustomerMessageTriggerRatio", "aiCoachSuggestionMessageTriggerCount", "aiCoachSuggestionMessageTriggerRatio", "averageSummarizationSuggestionEditDistance", "averageSummarizationSuggestionNormalizedEditDistance", "avgConversationClientTurnSentimentEma", "containedConversationCount", "containedConversationRatio", "conversationAiCoachSuggestionCount", "conversationAiCoachSuggestionRatio", "conversationSuggestedSummaryRatio", "conversationTotalAgentMessageCount", "conversationTotalCustomerMessageCount", "conversationalAgentsAverageAudioInAudioOutLatency", "conversationalAgentsAverageEndToEndLatency", "conversationalAgentsAverageLlmCallLatency", "conversationalAgentsAverageTtsLatency", "dialogflowAverageWebhookLatency", "dialogflowConversationsEscalationCount", "dialogflowConversationsEscalationRatio", "dialogflowInteractionsNoInputRatio", "dialogflowInteractionsNoMatchRatio", "dialogflowWebhookFailureRatio", "dialogflowWebhookTimeoutRatio", "knowledgeAssistNegativeFeedbackRatio", "knowledgeAssistPositiveFeedbackRatio", "knowledgeAssistResultCount", "knowledgeAssistUriClickRatio", "knowledgeSearchAgentQuerySourceRatio", "knowledgeSearchNegativeFeedbackRatio", "knowledgeSearchPositiveFeedbackRatio", "knowledgeSearchResultCount", "knowledgeSearchSuggestedQuerySourceRatio", "knowledgeSearchUriClickRatio", "summarizationSuggestionEditRatio", "summarizationSuggestionResultCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1QueryMetricsResponseSliceDataPointConversationMeasureQaTagScore": {
+        "message": "google.cloud.contactcenterinsights.v1.QueryMetricsResponse.Slice.DataPoint.ConversationMeasure.QaTagScore",
+        "members": {
+          "averageTagNormalizedScore": {"class": "scalar"},
+          "tag": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1QueryMetricsResponseSliceDataPointDialogflowInteractionMeasure": {
+        "message": null,
+        "unmatched": ["percentileAudioInAudioOutLatency", "percentileEndToEndLatency", "percentileLlmCallLatency", "percentileToolUseLatency", "percentileTtsLatency"]
+      },
+      "GoogleCloudContactcenterinsightsV1QueryMetricsResponseSliceDataPointPercentileResult": {
+        "message": null,
+        "unmatched": ["p50", "p90", "p99"]
+      },
+      "GoogleCloudContactcenterinsightsV1QueryMetricsResponseSliceTimeSeries": {
+        "message": "google.cloud.contactcenterinsights.v1.QueryMetricsResponse.Slice.TimeSeries",
+        "members": {
+          "dataPoints": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1QueryPerformanceOverviewRequest": {
+        "message": null,
+        "unmatched": ["agentPerformanceSource", "comparisonQueryInterval", "filter", "queryInterval"]
+      },
+      "GoogleCloudContactcenterinsightsV1QueryPerformanceOverviewRequestAgentSource": {
+        "message": null,
+        "unmatched": ["agentId"]
+      },
+      "GoogleCloudContactcenterinsightsV1QueryPerformanceOverviewResponse": {
+        "message": null,
+        "unmatched": ["summaryText"]
+      },
+      "GoogleCloudContactcenterinsightsV1RedactionConfig": {
+        "message": "google.cloud.contactcenterinsights.v1.RedactionConfig",
+        "members": {
+          "deidentifyTemplate": {"class": "scalar"},
+          "inspectTemplate": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1RedirectAction": {
+        "message": null,
+        "unmatched": ["queryParams", "relativePath"]
+      },
+      "GoogleCloudContactcenterinsightsV1RuntimeAnnotation": {
+        "message": "google.cloud.contactcenterinsights.v1.RuntimeAnnotation",
+        "members": {
+          "annotationId": {"class": "scalar"},
+          "endBoundary": {"class": "message"},
+          "dialogflowInteraction": {"class": "oneof", "oneof": "data"},
+          "userInput": {"class": "message"},
+          "startBoundary": {"class": "message"},
+          "answerFeedback": {"class": "message"},
+          "conversationSummarizationSuggestion": {"class": "oneof", "oneof": "data"},
+          "smartReply": {"class": "oneof", "oneof": "data"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "faqAnswer": {"class": "oneof", "oneof": "data"},
+          "smartComposeSuggestion": {"class": "oneof", "oneof": "data"},
+          "articleSuggestion": {"class": "oneof", "oneof": "data"}
+        },
+        "unmatched": ["cesEndSessionAnnotation", "cesTurnAnnotation"]
+      },
+      "GoogleCloudContactcenterinsightsV1RuntimeAnnotationUserInput": {
+        "message": "google.cloud.contactcenterinsights.v1.RuntimeAnnotation.UserInput",
+        "members": {
+          "query": {"class": "scalar"},
+          "generatorName": {"class": "scalar"},
+          "querySource": {"class": "enum", "zero": "QUERY_SOURCE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1SampleConversationsMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "partialErrors", "request", "sampleConversationsStats"]
+      },
+      "GoogleCloudContactcenterinsightsV1SampleConversationsMetadataSampleConversationsStats": {
+        "message": null,
+        "unmatched": ["failedSampleCount", "successfulSampleCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1SampleConversationsRequest": {
+        "message": null,
+        "unmatched": ["destinationDataset", "parent", "sampleRule"]
+      },
+      "GoogleCloudContactcenterinsightsV1SampleRule": {
+        "message": null,
+        "unmatched": ["conversationFilter", "dimension", "samplePercentage", "sampleRow"]
+      },
+      "GoogleCloudContactcenterinsightsV1ScheduleInfo": {
+        "message": null,
+        "unmatched": ["endTime", "schedule", "startTime", "timeZone"]
+      },
+      "GoogleCloudContactcenterinsightsV1SearchAuthorizedViewsResponse": {
+        "message": null,
+        "unmatched": ["authorizedViews", "nextPageToken"]
+      },
+      "GoogleCloudContactcenterinsightsV1SentimentData": {
+        "message": "google.cloud.contactcenterinsights.v1.SentimentData",
+        "members": {
+          "magnitude": {"class": "scalar"},
+          "score": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1Settings": {
+        "message": "google.cloud.contactcenterinsights.v1.Settings",
+        "members": {
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "analysisConfig": {"class": "message"},
+          "conversationTtl": {"class": "message", "wkt": "Duration"},
+          "speechConfig": {"class": "message"},
+          "redactionConfig": {"class": "message"},
+          "languageCode": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "pubsubNotificationSettings": {"class": "map"}
+        },
+        "unmatched": ["diagnosticMetricConfig", "satisfiesPzi", "satisfiesPzs", "screenRecordingBucketUri", "timeZone"]
+      },
+      "GoogleCloudContactcenterinsightsV1SettingsAnalysisConfig": {
+        "message": "google.cloud.contactcenterinsights.v1.Settings.AnalysisConfig",
+        "members": {
+          "runtimeIntegrationAnalysisPercentage": {"class": "scalar"},
+          "uploadConversationAnalysisPercentage": {"class": "scalar"},
+          "annotatorSelector": {"class": "message"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1SettingsDiagnosticMetricConfig": {
+        "message": null,
+        "unmatched": ["metrics"]
+      },
+      "GoogleCloudContactcenterinsightsV1SignedAudioUris": {
+        "message": null,
+        "unmatched": ["signedDialogflowAudioUri", "signedGcsAudioUri", "signedGcsAudioUris", "signedTurnLevelAudios"]
+      },
+      "GoogleCloudContactcenterinsightsV1SmartComposeSuggestionData": {
+        "message": "google.cloud.contactcenterinsights.v1.SmartComposeSuggestionData",
+        "members": {
+          "confidenceScore": {"class": "scalar"},
+          "queryRecord": {"class": "scalar"},
+          "suggestion": {"class": "scalar"},
+          "metadata": {"class": "map"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1SmartReplyData": {
+        "message": "google.cloud.contactcenterinsights.v1.SmartReplyData",
+        "members": {
+          "metadata": {"class": "map"},
+          "reply": {"class": "scalar"},
+          "queryRecord": {"class": "scalar"},
+          "confidenceScore": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1SpeechConfig": {
+        "message": "google.cloud.contactcenterinsights.v1.SpeechConfig",
+        "members": {
+          "speechRecognizer": {"class": "scalar"}
+        },
+        "unmatched": ["disableWordTimeOffsets"]
+      },
+      "GoogleCloudContactcenterinsightsV1TestAutoLabelingRuleRequest": {
+        "message": null,
+        "unmatched": ["autoLabelingRule", "conversation"]
+      },
+      "GoogleCloudContactcenterinsightsV1TestAutoLabelingRuleResponse": {
+        "message": null,
+        "unmatched": ["labelResult"]
+      },
+      "GoogleCloudContactcenterinsightsV1TestCorrelationConfigMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "dataset", "stats"]
+      },
+      "GoogleCloudContactcenterinsightsV1TestCorrelationConfigMetadataFullConversationCorrelationStats": {
+        "message": null,
+        "unmatched": ["conversationCorrelationErrors", "correlatedConversationsCount", "failedConversationsCount", "partialErrors", "sampledConversationsCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1TestCorrelationConfigMetadataFullConversationCorrelationStatsConversationCorrelationError": {
+        "message": null,
+        "unmatched": ["conversation", "status"]
+      },
+      "GoogleCloudContactcenterinsightsV1TestCorrelationConfigRequest": {
+        "message": null,
+        "unmatched": ["conversations", "correlationConfig", "filter", "maxSampleCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1TestCorrelationConfigRequestConversations": {
+        "message": null,
+        "unmatched": ["conversations"]
+      },
+      "GoogleCloudContactcenterinsightsV1TestCorrelationConfigResponse": {
+        "message": null,
+        "unmatched": ["detailedResults", "partialErrors"]
+      },
+      "GoogleCloudContactcenterinsightsV1TestCorrelationConfigResponseDetailedCorrelationResults": {
+        "message": null,
+        "unmatched": ["constraintResults", "joinKeyResults"]
+      },
+      "GoogleCloudContactcenterinsightsV1TuneQaScorecardRevisionRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.TuneQaScorecardRevisionRequest",
+        "members": {
+          "validateOnly": {"class": "scalar"},
+          "filter": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1UndeployIssueModelMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.UndeployIssueModelMetadata",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "request": {"class": "message"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1UndeployIssueModelRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.UndeployIssueModelRequest",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1UpdateQaQuestionTagMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1UpdateQaQuestionTagRequest": {
+        "message": null,
+        "unmatched": ["qaQuestionTag", "updateMask"]
+      },
+      "GoogleCloudContactcenterinsightsV1UploadConversationMetadata": {
+        "message": "google.cloud.contactcenterinsights.v1.UploadConversationMetadata",
+        "members": {
+          "appliedRedactionConfig": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "request": {"class": "message"},
+          "analysisOperation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1UploadConversationRequest": {
+        "message": "google.cloud.contactcenterinsights.v1.UploadConversationRequest",
+        "members": {
+          "conversationId": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "speechConfig": {"class": "message"},
+          "conversation": {"class": "message"},
+          "redactionConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1UserInfo": {
+        "message": null,
+        "unmatched": ["username"]
+      },
+      "GoogleCloudContactcenterinsightsV1View": {
+        "message": "google.cloud.contactcenterinsights.v1.View",
+        "members": {
+          "value": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudContactcenterinsightsV1Widget": {
+        "message": null,
+        "unmatched": ["chart", "chartReference", "container", "filter"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1Analysis": {
+        "message": null,
+        "unmatched": ["analysisResult", "annotatorSelector", "createTime", "name", "requestTime", "satisfiesPzi", "satisfiesPzs"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1AnalysisResult": {
+        "message": null,
+        "unmatched": ["callAnalysisMetadata", "endTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1AnalysisResultCallAnalysisMetadata": {
+        "message": null,
+        "unmatched": ["annotations", "entities", "intents", "issueModelResult", "phraseMatchers", "qaScorecardResults", "sentiments", "silence"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1AnnotationBoundary": {
+        "message": null,
+        "unmatched": ["transcriptIndex", "wordIndex"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1AnnotatorSelector": {
+        "message": null,
+        "unmatched": ["issueModels", "phraseMatchers", "qaConfig", "runAutoLabelingAnnotator", "runEntityAnnotator", "runIntentAnnotator", "runInterruptionAnnotator", "runIssueModelAnnotator", "runPhraseMatcherAnnotator", "runQaAnnotator", "runSentimentAnnotator", "runSilenceAnnotator", "runSummarizationAnnotator", "summarizationConfig"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1AnnotatorSelectorQaConfig": {
+        "message": null,
+        "unmatched": ["scorecardList"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1AnnotatorSelectorQaConfigScorecardList": {
+        "message": null,
+        "unmatched": ["qaScorecardRevisions"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1AnnotatorSelectorSummarizationConfig": {
+        "message": null,
+        "unmatched": ["conversationProfile", "generator", "summarizationModel"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1AnswerFeedback": {
+        "message": null,
+        "unmatched": ["clicked", "correctnessLevel", "displayed"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ArticleSuggestionData": {
+        "message": null,
+        "unmatched": ["confidenceScore", "metadata", "queryRecord", "source", "title", "uri"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1BulkAnalyzeConversationsMetadata": {
+        "message": null,
+        "unmatched": ["completedAnalysesCount", "createTime", "endTime", "failedAnalysesCount", "partialErrors", "relabel", "request", "totalRequestedAnalysesCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1BulkAnalyzeConversationsRequest": {
+        "message": null,
+        "unmatched": ["analysisPercentage", "annotatorSelector", "filter", "parent", "relabel"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1BulkAnalyzeConversationsResponse": {
+        "message": null,
+        "unmatched": ["failedAnalysisCount", "successfulAnalysisCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1BulkDeleteConversationsMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "partialErrors", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1BulkDeleteConversationsRequest": {
+        "message": null,
+        "unmatched": ["filter", "force", "maxDeleteCount", "parent"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1BulkDeleteFeedbackLabelsMetadata": {
+        "message": null,
+        "unmatched": ["partialErrors", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1BulkDeleteFeedbackLabelsRequest": {
+        "message": null,
+        "unmatched": ["filter", "parent"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1CallAnnotation": {
+        "message": null,
+        "unmatched": ["annotationEndBoundary", "annotationStartBoundary", "channelTag", "entityMentionData", "holdData", "intentMatchData", "interruptionData", "issueMatchData", "phraseMatchData", "sentimentData", "silenceData"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1CesEndSessionAnnotation": {
+        "message": null,
+        "unmatched": ["endSession"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1CesTurnAnnotation": {
+        "message": null,
+        "unmatched": ["messages", "rootSpan"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConstraintEvaluationResult": {
+        "message": null,
+        "unmatched": ["conversationA", "conversationB", "ruleConstraintResults"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConstraintEvaluationResultRuleConstraintResult": {
+        "message": null,
+        "unmatched": ["constraintMet", "error", "ruleId"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1Conversation": {
+        "message": null,
+        "unmatched": ["agentId", "callMetadata", "correlationInfo", "createTime", "dataSource", "dialogflowIntents", "duration", "expireTime", "labels", "languageCode", "latestAnalysis", "latestSummary", "medium", "metadataJson", "name", "obfuscatedUserId", "qualityMetadata", "runtimeAnnotations", "satisfiesPzi", "satisfiesPzs", "startTime", "transcript", "ttl", "turnCount", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationCallMetadata": {
+        "message": null,
+        "unmatched": ["agentChannel", "customerChannel"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationCorrelationInfo": {
+        "message": null,
+        "unmatched": ["correlationTypes", "fullConversationCorrelationId", "mergedFullConversationCorrelationId"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationCorrelationResult": {
+        "message": null,
+        "unmatched": ["conversation", "ruleResults"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationCorrelationResultRuleCorrelationResult": {
+        "message": null,
+        "unmatched": ["correlationId", "error", "ruleId"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationDataSource": {
+        "message": null,
+        "unmatched": ["dialogflowSource", "gcsSource", "metadataUri", "turnLevelAudios"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationDataSourceTurnLevelAudio": {
+        "message": null,
+        "unmatched": ["audioDuration", "audioGcsUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationLevelSentiment": {
+        "message": null,
+        "unmatched": ["channelTag", "sentimentData"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationLevelSilence": {
+        "message": null,
+        "unmatched": ["silenceDuration", "silencePercentage"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationParticipant": {
+        "message": null,
+        "unmatched": ["dialogflowParticipant", "dialogflowParticipantName", "obfuscatedExternalUserId", "role", "userId"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationQualityMetadata": {
+        "message": null,
+        "unmatched": ["agentInfo", "customerSatisfactionRating", "feedbackLabels", "menuPath", "waitDuration"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationQualityMetadataAgentInfo": {
+        "message": null,
+        "unmatched": ["agentId", "agentType", "deploymentDisplayName", "deploymentId", "displayName", "dispositionCode", "entrySubagentDisplayName", "entrySubagentId", "location", "studyArmId", "studyId", "team", "teams", "versionDisplayName", "versionId"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationSummarizationSuggestionData": {
+        "message": null,
+        "unmatched": ["answerRecord", "confidence", "conversationModel", "generatorId", "metadata", "text", "textSections"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscript": {
+        "message": null,
+        "unmatched": ["transcriptSegments"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegment": {
+        "message": null,
+        "unmatched": ["channelTag", "confidence", "dialogflowSegmentMetadata", "languageCode", "messageTime", "parts", "segmentParticipant", "sentiment", "text", "turnLevelAudio", "words"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentDialogflowSegmentMetadata": {
+        "message": null,
+        "unmatched": ["smartReplyAllowlistCovered"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentTranscriptPart": {
+        "message": null,
+        "unmatched": ["citation", "customPayload", "image", "link", "list", "productCollection", "suggestionChips", "table", "text", "thought", "video"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentTranscriptPartChip": {
+        "message": null,
+        "unmatched": ["actionUri", "text"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart": {
+        "message": null,
+        "unmatched": ["snippet", "sourceTitle", "sourceUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart": {
+        "message": null,
+        "unmatched": ["payload", "payloadType"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart": {
+        "message": null,
+        "unmatched": ["text", "uri"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentTranscriptPartListItem": {
+        "message": null,
+        "unmatched": ["subItems", "text"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentTranscriptPartListPart": {
+        "message": null,
+        "unmatched": ["items", "listType"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart": {
+        "message": null,
+        "unmatched": ["alternativeText", "uri"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentTranscriptPartProduct": {
+        "message": null,
+        "unmatched": ["description", "displayName", "id", "imageUris", "price", "uri"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart": {
+        "message": null,
+        "unmatched": ["products"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart": {
+        "message": null,
+        "unmatched": ["chips"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart": {
+        "message": null,
+        "unmatched": ["headers", "rows", "title"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow": {
+        "message": null,
+        "unmatched": ["cells"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart": {
+        "message": null,
+        "unmatched": ["text"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart": {
+        "message": null,
+        "unmatched": ["text"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ConversationTranscriptTranscriptSegmentWordInfo": {
+        "message": null,
+        "unmatched": ["confidence", "endOffset", "startOffset", "word"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1CreateAnalysisOperationMetadata": {
+        "message": null,
+        "unmatched": ["annotatorSelector", "conversation", "createTime", "endTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1CreateIssueMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1CreateIssueModelMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1CreateIssueModelRequest": {
+        "message": null,
+        "unmatched": ["issueModel", "parent"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1CreateIssueRequest": {
+        "message": null,
+        "unmatched": ["issue", "parent"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1Dataset": {
+        "message": null,
+        "unmatched": ["createTime", "description", "displayName", "name", "satisfiesPzi", "satisfiesPzs", "ttl", "type", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DeleteIssueModelMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DeleteIssueModelRequest": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DeleteQaQuestionTagMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DeleteQaQuestionTagRequest": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DeployIssueModelMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DeployIssueModelRequest": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DialogflowIntent": {
+        "message": null,
+        "unmatched": ["displayName"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DialogflowInteractionData": {
+        "message": null,
+        "unmatched": ["confidence", "dialogflowIntentId"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DialogflowSource": {
+        "message": null,
+        "unmatched": ["audioUri", "dialogflowConversation"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1Dimension": {
+        "message": null,
+        "unmatched": ["agentDimensionMetadata", "clientSentimentCategoryDimensionMetadata", "conversationProfileDimensionMetadata", "conversationalAgentsPlaybookDimensionMetadata", "conversationalAgentsToolDimensionMetadata", "dimensionKey", "issueDimensionMetadata", "labelDimensionMetadata", "mediumDimensionMetadata", "qaQuestionAnswerDimensionMetadata", "qaQuestionDimensionMetadata", "qaScorecardDimensionMetadata"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DimensionAgentDimensionMetadata": {
+        "message": null,
+        "unmatched": ["agentDeploymentDisplayName", "agentDeploymentId", "agentDisplayName", "agentId", "agentTeam", "agentVersionDisplayName", "agentVersionId"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DimensionClientSentimentCategoryDimensionMetadata": {
+        "message": null,
+        "unmatched": ["sentimentCategory"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DimensionConversationProfileDimensionMetadata": {
+        "message": null,
+        "unmatched": ["conversationProfileId"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DimensionConversationalAgentsPlaybookDimensionMetadata": {
+        "message": null,
+        "unmatched": ["playbookDisplayName", "playbookId"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DimensionConversationalAgentsToolDimensionMetadata": {
+        "message": null,
+        "unmatched": ["toolDisplayName", "toolId"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DimensionIssueDimensionMetadata": {
+        "message": null,
+        "unmatched": ["issueDisplayName", "issueId", "issueModelId"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DimensionLabelDimensionMetadata": {
+        "message": null,
+        "unmatched": ["labelKey", "labelValue"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DimensionMediumDimensionMetadata": {
+        "message": null,
+        "unmatched": ["medium"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DimensionQaQuestionAnswerDimensionMetadata": {
+        "message": null,
+        "unmatched": ["answerValue", "qaQuestionId", "qaScorecardId", "questionBody"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DimensionQaQuestionDimensionMetadata": {
+        "message": null,
+        "unmatched": ["qaQuestionId", "qaScorecardId", "questionBody"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1DimensionQaScorecardDimensionMetadata": {
+        "message": null,
+        "unmatched": ["qaScorecardId"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1EncryptionSpec": {
+        "message": null,
+        "unmatched": ["kmsKey", "name", "satisfiesPzi", "satisfiesPzs"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1Entity": {
+        "message": null,
+        "unmatched": ["displayName", "metadata", "salience", "sentiment", "type"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1EntityMentionData": {
+        "message": null,
+        "unmatched": ["entityUniqueId", "sentiment", "type"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ExportInsightsDataMetadata": {
+        "message": null,
+        "unmatched": ["completedExportCount", "createTime", "endTime", "failedExportCount", "partialErrors", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ExportInsightsDataRequest": {
+        "message": null,
+        "unmatched": ["bigQueryDestination", "exportSchemaVersion", "filter", "kmsKey", "parent", "writeDisposition"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ExportInsightsDataRequestBigQueryDestination": {
+        "message": null,
+        "unmatched": ["dataset", "projectId", "table"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ExportIssueModelMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ExportIssueModelRequest": {
+        "message": null,
+        "unmatched": ["gcsDestination", "name"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ExportIssueModelRequestGcsDestination": {
+        "message": null,
+        "unmatched": ["objectUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1FaqAnswerData": {
+        "message": null,
+        "unmatched": ["answer", "confidenceScore", "metadata", "queryRecord", "question", "source"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1FeedbackLabel": {
+        "message": null,
+        "unmatched": ["createTime", "label", "labeledResource", "name", "qaAnswerLabel", "satisfiesPzi", "satisfiesPzs", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1GcsSource": {
+        "message": null,
+        "unmatched": ["audioUri", "audioUris", "transcriptUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1GenerativeInsightConversationTranscript": {
+        "message": null,
+        "unmatched": ["conversationId", "createTime", "messages", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1GenerativeInsightConversationTranscriptMessage": {
+        "message": null,
+        "unmatched": ["createTime", "messageId", "systemMessageWrapper", "userMessage"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1GenerativeInsightConversationTranscriptMessageSystemMessage": {
+        "message": null,
+        "unmatched": ["chartSpec", "generatedSqlQuery", "textMessage", "userProvidedChartSpec", "userProvidedSqlQuery"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1GenerativeInsightConversationTranscriptMessageSystemMessageTextOutput": {
+        "message": null,
+        "unmatched": ["text", "textType"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1GenerativeInsightConversationTranscriptMessageSystemMessages": {
+        "message": null,
+        "unmatched": ["systemMessages"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1GenerativeInsightConversationTranscriptMessageUserMessage": {
+        "message": null,
+        "unmatched": ["text"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1GenerativeInsightsMetadata": {
+        "message": null,
+        "unmatched": ["errorMessages"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1GenerativeInsightsResponse": {
+        "message": null,
+        "unmatched": ["generativeResponses", "timeZone", "transcript"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1GenerativeInsightsResponseGenerativeResponse": {
+        "message": null,
+        "unmatched": ["chartSpec", "generatedSqlQuery", "textMessage", "textOutput"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1GenerativeInsightsResponseGenerativeResponseTextOutput": {
+        "message": null,
+        "unmatched": ["text", "textType"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ImportIssueModelMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ImportIssueModelRequest": {
+        "message": null,
+        "unmatched": ["createNewModel", "gcsSource", "parent"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ImportIssueModelRequestGcsSource": {
+        "message": null,
+        "unmatched": ["objectUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ImportIssueModelResponse": {
+        "message": null,
+        "unmatched": ["issueModel"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1IngestConversationsMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "ingestConversationsStats", "partialErrors", "request", "sampledConversations"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1IngestConversationsMetadataIngestConversationsStats": {
+        "message": null,
+        "unmatched": ["duplicatesSkippedCount", "failedIngestCount", "processedObjectCount", "successfulIngestCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1IngestConversationsRequest": {
+        "message": null,
+        "unmatched": ["conversationConfig", "gcsSource", "parent", "redactionConfig", "sampleSize", "speechConfig", "transcriptObjectConfig"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1IngestConversationsRequestConversationConfig": {
+        "message": null,
+        "unmatched": ["agentChannel", "agentId", "customerChannel"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1IngestConversationsRequestGcsSource": {
+        "message": null,
+        "unmatched": ["audioBucketUri", "bucketObjectType", "bucketUri", "customMetadataKeys", "metadataBucketUri", "transcriptBucketUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1IngestConversationsRequestTranscriptObjectConfig": {
+        "message": null,
+        "unmatched": ["medium"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1InitializeEncryptionSpecMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "partialErrors", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1InitializeEncryptionSpecRequest": {
+        "message": null,
+        "unmatched": ["encryptionSpec"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1Intent": {
+        "message": null,
+        "unmatched": ["displayName", "id"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1IntentMatchData": {
+        "message": null,
+        "unmatched": ["intentUniqueId"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1Issue": {
+        "message": null,
+        "unmatched": ["createTime", "displayDescription", "displayName", "name", "sampleUtterances", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1IssueAssignment": {
+        "message": null,
+        "unmatched": ["displayName", "issue", "score"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1IssueMatchData": {
+        "message": null,
+        "unmatched": ["issueAssignment"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1IssueModel": {
+        "message": null,
+        "unmatched": ["createTime", "displayName", "inputDataConfig", "issueCount", "languageCode", "modelType", "name", "state", "trainingStats", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1IssueModelInputDataConfig": {
+        "message": null,
+        "unmatched": ["filter", "medium", "trainingConversationsCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1IssueModelLabelStats": {
+        "message": null,
+        "unmatched": ["analyzedConversationsCount", "issueStats", "unclassifiedConversationsCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1IssueModelLabelStatsIssueStats": {
+        "message": null,
+        "unmatched": ["displayName", "issue", "labeledConversationsCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1IssueModelResult": {
+        "message": null,
+        "unmatched": ["issueModel", "issues"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ListAllFeedbackLabelsResponse": {
+        "message": null,
+        "unmatched": ["feedbackLabels", "nextPageToken"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1ListFeedbackLabelsResponse": {
+        "message": null,
+        "unmatched": ["feedbackLabels", "nextPageToken"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1PhraseMatchData": {
+        "message": null,
+        "unmatched": ["displayName", "phraseMatcher"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QaAnswer": {
+        "message": null,
+        "unmatched": ["answerSources", "answerValue", "conversation", "qaQuestion", "questionBody", "tags"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QaAnswerAnswerSource": {
+        "message": null,
+        "unmatched": ["answerValue", "sourceType"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QaAnswerAnswerValue": {
+        "message": null,
+        "unmatched": ["boolValue", "key", "naValue", "normalizedScore", "numValue", "potentialScore", "score", "skipValue", "strValue"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QaQuestionTag": {
+        "message": null,
+        "unmatched": ["createTime", "displayName", "name", "qaQuestionIds", "satisfiesPzi", "satisfiesPzs", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QaScorecardResult": {
+        "message": null,
+        "unmatched": ["agentId", "conversation", "createTime", "name", "normalizedScore", "potentialScore", "qaAnswers", "qaScorecardRevision", "qaTagResults", "score", "scoreSources"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QaScorecardResultQaTagResult": {
+        "message": null,
+        "unmatched": ["normalizedScore", "potentialScore", "score", "tag"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QaScorecardResultScoreSource": {
+        "message": null,
+        "unmatched": ["normalizedScore", "potentialScore", "qaTagResults", "score", "sourceType"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QueryMetricsMetadata": {
+        "message": null,
+        "unmatched": ["resultIsTruncated"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QueryMetricsResponse": {
+        "message": null,
+        "unmatched": ["location", "macroAverageSlice", "slices", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QueryMetricsResponseSlice": {
+        "message": null,
+        "unmatched": ["dimensions", "timeSeries", "total"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QueryMetricsResponseSliceDataPoint": {
+        "message": null,
+        "unmatched": ["conversationMeasure", "dialogflowInteractionMeasure", "interval"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QueryMetricsResponseSliceDataPointConversationMeasure": {
+        "message": null,
+        "unmatched": ["aaSupervisorAssignedConversationsCount", "aaSupervisorDroppedConversationsCount", "aaSupervisorEscalatedConversationsCount", "aaSupervisorMonitoredConversationsCount", "aaSupervisorTransferredToHumanAgentConvCount", "aiCoachSuggestionAgentMessageTriggerCount", "aiCoachSuggestionAgentUsageCount", "aiCoachSuggestionAgentUsageRatio", "aiCoachSuggestionCustomerMessageTriggerCount", "aiCoachSuggestionCustomerMessageTriggerRatio", "aiCoachSuggestionMessageTriggerCount", "aiCoachSuggestionMessageTriggerRatio", "averageAgentSentimentScore", "averageClientSentimentScore", "averageCustomerSatisfactionRating", "averageDuration", "averageQaNormalizedScore", "averageQaQuestionNormalizedScore", "averageSilencePercentage", "averageSummarizationSuggestionEditDistance", "averageSummarizationSuggestionNormalizedEditDistance", "averageTurnCount", "avgConversationClientTurnSentimentEma", "containedConversationCount", "containedConversationRatio", "conversationAiCoachSuggestionCount", "conversationAiCoachSuggestionRatio", "conversationCount", "conversationSuggestedSummaryRatio", "conversationTotalAgentMessageCount", "conversationTotalCustomerMessageCount", "conversationalAgentsAverageAudioInAudioOutLatency", "conversationalAgentsAverageEndToEndLatency", "conversationalAgentsAverageLlmCallLatency", "conversationalAgentsAverageTtsLatency", "dialogflowAverageWebhookLatency", "dialogflowConversationsEscalationCount", "dialogflowConversationsEscalationRatio", "dialogflowInteractionsNoInputRatio", "dialogflowInteractionsNoMatchRatio", "dialogflowWebhookFailureRatio", "dialogflowWebhookTimeoutRatio", "knowledgeAssistNegativeFeedbackRatio", "knowledgeAssistPositiveFeedbackRatio", "knowledgeAssistResultCount", "knowledgeAssistUriClickRatio", "knowledgeSearchAgentQuerySourceRatio", "knowledgeSearchNegativeFeedbackRatio", "knowledgeSearchPositiveFeedbackRatio", "knowledgeSearchResultCount", "knowledgeSearchSuggestedQuerySourceRatio", "knowledgeSearchUriClickRatio", "qaTagScores", "summarizationSuggestionEditRatio", "summarizationSuggestionResultCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QueryMetricsResponseSliceDataPointConversationMeasureQaTagScore": {
+        "message": null,
+        "unmatched": ["averageTagNormalizedScore", "tag"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QueryMetricsResponseSliceDataPointDialogflowInteractionMeasure": {
+        "message": null,
+        "unmatched": ["percentileAudioInAudioOutLatency", "percentileEndToEndLatency", "percentileLlmCallLatency", "percentileToolUseLatency", "percentileTtsLatency"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QueryMetricsResponseSliceDataPointPercentileResult": {
+        "message": null,
+        "unmatched": ["p50", "p90", "p99"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QueryMetricsResponseSliceTimeSeries": {
+        "message": null,
+        "unmatched": ["dataPoints"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1QueryPerformanceOverviewResponse": {
+        "message": null,
+        "unmatched": ["summaryText"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1RedactionConfig": {
+        "message": null,
+        "unmatched": ["deidentifyTemplate", "inspectTemplate"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1RuntimeAnnotation": {
+        "message": null,
+        "unmatched": ["annotationId", "answerFeedback", "articleSuggestion", "cesEndSessionAnnotation", "cesTurnAnnotation", "conversationSummarizationSuggestion", "createTime", "dialogflowInteraction", "endBoundary", "faqAnswer", "smartComposeSuggestion", "smartReply", "startBoundary", "userInput"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1RuntimeAnnotationUserInput": {
+        "message": null,
+        "unmatched": ["generatorName", "query", "querySource"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1SampleConversationsMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "partialErrors", "request", "sampleConversationsStats"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1SampleConversationsMetadataSampleConversationsStats": {
+        "message": null,
+        "unmatched": ["failedSampleCount", "successfulSampleCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1SampleConversationsRequest": {
+        "message": null,
+        "unmatched": ["destinationDataset", "parent", "sampleRule"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1SampleRule": {
+        "message": null,
+        "unmatched": ["conversationFilter", "dimension", "samplePercentage", "sampleRow"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1SentimentData": {
+        "message": null,
+        "unmatched": ["magnitude", "score"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1SmartComposeSuggestionData": {
+        "message": null,
+        "unmatched": ["confidenceScore", "metadata", "queryRecord", "suggestion"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1SmartReplyData": {
+        "message": null,
+        "unmatched": ["confidenceScore", "metadata", "queryRecord", "reply"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1SpeechConfig": {
+        "message": null,
+        "unmatched": ["disableWordTimeOffsets", "speechRecognizer"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1TestCorrelationConfigMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "dataset", "stats"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1TestCorrelationConfigMetadataFullConversationCorrelationStats": {
+        "message": null,
+        "unmatched": ["conversationCorrelationErrors", "correlatedConversationsCount", "failedConversationsCount", "partialErrors", "sampledConversationsCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1TestCorrelationConfigMetadataFullConversationCorrelationStatsConversationCorrelationError": {
+        "message": null,
+        "unmatched": ["conversation", "status"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1TestCorrelationConfigResponse": {
+        "message": null,
+        "unmatched": ["detailedResults", "partialErrors"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1TestCorrelationConfigResponseDetailedCorrelationResults": {
+        "message": null,
+        "unmatched": ["constraintResults", "joinKeyResults"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1UndeployIssueModelMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1UndeployIssueModelRequest": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1UpdateQaQuestionTagMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1UpdateQaQuestionTagRequest": {
+        "message": null,
+        "unmatched": ["qaQuestionTag", "updateMask"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1UploadConversationMetadata": {
+        "message": null,
+        "unmatched": ["analysisOperation", "appliedRedactionConfig", "createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1alpha1UploadConversationRequest": {
+        "message": null,
+        "unmatched": ["conversation", "conversationId", "parent", "redactionConfig", "speechConfig"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainAnalysis": {
+        "message": null,
+        "unmatched": ["analysisResult", "annotatorSelector", "createTime", "name", "requestTime", "satisfiesPzi", "satisfiesPzs"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainAnalysisResult": {
+        "message": null,
+        "unmatched": ["callAnalysisMetadata", "endTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainAnalysisResultCallAnalysisMetadata": {
+        "message": null,
+        "unmatched": ["annotations", "entities", "intents", "issueModelResult", "phraseMatchers", "qaScorecardResults", "sentiments", "silence"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainAnnotationBoundary": {
+        "message": null,
+        "unmatched": ["transcriptIndex", "wordIndex"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainAnnotatorSelector": {
+        "message": null,
+        "unmatched": ["issueModels", "phraseMatchers", "qaConfig", "runAutoLabelingAnnotator", "runEntityAnnotator", "runIntentAnnotator", "runInterruptionAnnotator", "runIssueModelAnnotator", "runPhraseMatcherAnnotator", "runQaAnnotator", "runSentimentAnnotator", "runSilenceAnnotator", "runSummarizationAnnotator", "summarizationConfig"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainAnnotatorSelectorQaConfig": {
+        "message": null,
+        "unmatched": ["scorecardList"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainAnnotatorSelectorQaConfigScorecardList": {
+        "message": null,
+        "unmatched": ["qaScorecardRevisions"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainAnnotatorSelectorSummarizationConfig": {
+        "message": null,
+        "unmatched": ["conversationProfile", "generator", "summarizationModel"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainAnswerFeedback": {
+        "message": null,
+        "unmatched": ["clicked", "correctnessLevel", "displayed"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainArticleSuggestionData": {
+        "message": null,
+        "unmatched": ["confidenceScore", "metadata", "queryRecord", "source", "title", "uri"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainBulkAnalyzeConversationsMetadata": {
+        "message": null,
+        "unmatched": ["completedAnalysesCount", "createTime", "endTime", "failedAnalysesCount", "partialErrors", "relabel", "request", "totalRequestedAnalysesCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainBulkAnalyzeConversationsRequest": {
+        "message": null,
+        "unmatched": ["analysisPercentage", "annotatorSelector", "filter", "parent", "relabel"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainBulkAnalyzeConversationsResponse": {
+        "message": null,
+        "unmatched": ["failedAnalysisCount", "successfulAnalysisCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainBulkDeleteConversationsMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "partialErrors", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainBulkDeleteConversationsRequest": {
+        "message": null,
+        "unmatched": ["filter", "force", "maxDeleteCount", "parent"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainBulkDeleteFeedbackLabelsMetadata": {
+        "message": null,
+        "unmatched": ["partialErrors", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainBulkDeleteFeedbackLabelsRequest": {
+        "message": null,
+        "unmatched": ["filter", "parent"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainBulkDownloadFeedbackLabelsMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "downloadStats", "endTime", "partialErrors", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainBulkDownloadFeedbackLabelsMetadataDownloadStats": {
+        "message": null,
+        "unmatched": ["fileNames", "processedObjectCount", "successfulDownloadCount", "totalFilesWritten"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainBulkDownloadFeedbackLabelsRequest": {
+        "message": null,
+        "unmatched": ["conversationFilter", "feedbackLabelType", "filter", "gcsDestination", "maxDownloadCount", "parent", "sheetsDestination", "templateQaScorecardId"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainBulkDownloadFeedbackLabelsRequestGcsDestination": {
+        "message": null,
+        "unmatched": ["addWhitespace", "alwaysPrintEmptyFields", "format", "objectUri", "recordsPerFileCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainBulkDownloadFeedbackLabelsRequestSheetsDestination": {
+        "message": null,
+        "unmatched": ["sheetTitle", "spreadsheetUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainCallAnnotation": {
+        "message": null,
+        "unmatched": ["annotationEndBoundary", "annotationStartBoundary", "channelTag", "entityMentionData", "holdData", "intentMatchData", "interruptionData", "issueMatchData", "phraseMatchData", "sentimentData", "silenceData"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainCesEndSessionAnnotation": {
+        "message": null,
+        "unmatched": ["endSession"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainCesTurnAnnotation": {
+        "message": null,
+        "unmatched": ["messages", "rootSpan"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConstraintEvaluationResult": {
+        "message": null,
+        "unmatched": ["conversationA", "conversationB", "ruleConstraintResults"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConstraintEvaluationResultRuleConstraintResult": {
+        "message": null,
+        "unmatched": ["constraintMet", "error", "ruleId"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversation": {
+        "message": null,
+        "unmatched": ["agentId", "callMetadata", "correlationInfo", "createTime", "dataSource", "dialogflowIntents", "duration", "expireTime", "labels", "languageCode", "latestAnalysis", "latestSummary", "medium", "metadataJson", "name", "obfuscatedUserId", "qualityMetadata", "runtimeAnnotations", "satisfiesPzi", "satisfiesPzs", "startTime", "transcript", "ttl", "turnCount", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationCallMetadata": {
+        "message": null,
+        "unmatched": ["agentChannel", "customerChannel"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationCorrelationInfo": {
+        "message": null,
+        "unmatched": ["correlationTypes", "fullConversationCorrelationId", "mergedFullConversationCorrelationId"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationCorrelationResult": {
+        "message": null,
+        "unmatched": ["conversation", "ruleResults"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationCorrelationResultRuleCorrelationResult": {
+        "message": null,
+        "unmatched": ["correlationId", "error", "ruleId"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationDataSource": {
+        "message": null,
+        "unmatched": ["dialogflowSource", "gcsSource", "metadataUri", "turnLevelAudios"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationDataSourceTurnLevelAudio": {
+        "message": null,
+        "unmatched": ["audioDuration", "audioGcsUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationLevelSentiment": {
+        "message": null,
+        "unmatched": ["channelTag", "sentimentData"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationLevelSilence": {
+        "message": null,
+        "unmatched": ["silenceDuration", "silencePercentage"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationParticipant": {
+        "message": null,
+        "unmatched": ["dialogflowParticipant", "dialogflowParticipantName", "obfuscatedExternalUserId", "role", "userId"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationQualityMetadata": {
+        "message": null,
+        "unmatched": ["agentInfo", "customerSatisfactionRating", "feedbackLabels", "menuPath", "waitDuration"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationQualityMetadataAgentInfo": {
+        "message": null,
+        "unmatched": ["agentId", "agentType", "deploymentDisplayName", "deploymentId", "displayName", "dispositionCode", "entrySubagentDisplayName", "entrySubagentId", "location", "studyArmId", "studyId", "team", "teams", "versionDisplayName", "versionId"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationSummarizationSuggestionData": {
+        "message": null,
+        "unmatched": ["answerRecord", "confidence", "conversationModel", "generatorId", "metadata", "text", "textSections"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscript": {
+        "message": null,
+        "unmatched": ["transcriptSegments"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegment": {
+        "message": null,
+        "unmatched": ["channelTag", "confidence", "dialogflowSegmentMetadata", "languageCode", "messageTime", "parts", "segmentParticipant", "sentiment", "text", "turnLevelAudio", "words"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentDialogflowSegmentMetadata": {
+        "message": null,
+        "unmatched": ["smartReplyAllowlistCovered"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentTranscriptPart": {
+        "message": null,
+        "unmatched": ["citation", "customPayload", "image", "link", "list", "productCollection", "suggestionChips", "table", "text", "thought", "video"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentTranscriptPartChip": {
+        "message": null,
+        "unmatched": ["actionUri", "text"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentTranscriptPartCitationPart": {
+        "message": null,
+        "unmatched": ["snippet", "sourceTitle", "sourceUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart": {
+        "message": null,
+        "unmatched": ["payload", "payloadType"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentTranscriptPartLinkPart": {
+        "message": null,
+        "unmatched": ["text", "uri"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentTranscriptPartListItem": {
+        "message": null,
+        "unmatched": ["subItems", "text"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentTranscriptPartListPart": {
+        "message": null,
+        "unmatched": ["items", "listType"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentTranscriptPartMediaPart": {
+        "message": null,
+        "unmatched": ["alternativeText", "uri"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentTranscriptPartProduct": {
+        "message": null,
+        "unmatched": ["description", "displayName", "id", "imageUris", "price", "uri"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart": {
+        "message": null,
+        "unmatched": ["products"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart": {
+        "message": null,
+        "unmatched": ["chips"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentTranscriptPartTablePart": {
+        "message": null,
+        "unmatched": ["headers", "rows", "title"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentTranscriptPartTableRow": {
+        "message": null,
+        "unmatched": ["cells"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentTranscriptPartTextPart": {
+        "message": null,
+        "unmatched": ["text"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart": {
+        "message": null,
+        "unmatched": ["text"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainConversationTranscriptTranscriptSegmentWordInfo": {
+        "message": null,
+        "unmatched": ["confidence", "endOffset", "startOffset", "word"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainCreateAnalysisOperationMetadata": {
+        "message": null,
+        "unmatched": ["annotatorSelector", "conversation", "createTime", "endTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainCreateIssueMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainCreateIssueModelMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainCreateIssueModelRequest": {
+        "message": null,
+        "unmatched": ["issueModel", "parent"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainCreateIssueRequest": {
+        "message": null,
+        "unmatched": ["issue", "parent"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDataset": {
+        "message": null,
+        "unmatched": ["createTime", "description", "displayName", "name", "satisfiesPzi", "satisfiesPzs", "ttl", "type", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDeleteIssueModelMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDeleteIssueModelRequest": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDeleteQaQuestionTagMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDeleteQaQuestionTagRequest": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDeployIssueModelMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDeployIssueModelRequest": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDialogflowIntent": {
+        "message": null,
+        "unmatched": ["displayName"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDialogflowInteractionData": {
+        "message": null,
+        "unmatched": ["confidence", "dialogflowIntentId"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDialogflowSource": {
+        "message": null,
+        "unmatched": ["audioUri", "dialogflowConversation"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDimension": {
+        "message": null,
+        "unmatched": ["agentDimensionMetadata", "clientSentimentCategoryDimensionMetadata", "conversationProfileDimensionMetadata", "conversationalAgentsPlaybookDimensionMetadata", "conversationalAgentsToolDimensionMetadata", "dimensionKey", "issueDimensionMetadata", "labelDimensionMetadata", "mediumDimensionMetadata", "qaQuestionAnswerDimensionMetadata", "qaQuestionDimensionMetadata", "qaScorecardDimensionMetadata"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDimensionAgentDimensionMetadata": {
+        "message": null,
+        "unmatched": ["agentDeploymentDisplayName", "agentDeploymentId", "agentDisplayName", "agentId", "agentTeam", "agentVersionDisplayName", "agentVersionId"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDimensionClientSentimentCategoryDimensionMetadata": {
+        "message": null,
+        "unmatched": ["sentimentCategory"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDimensionConversationProfileDimensionMetadata": {
+        "message": null,
+        "unmatched": ["conversationProfileId"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDimensionConversationalAgentsPlaybookDimensionMetadata": {
+        "message": null,
+        "unmatched": ["playbookDisplayName", "playbookId"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDimensionConversationalAgentsToolDimensionMetadata": {
+        "message": null,
+        "unmatched": ["toolDisplayName", "toolId"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDimensionIssueDimensionMetadata": {
+        "message": null,
+        "unmatched": ["issueDisplayName", "issueId", "issueModelId"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDimensionLabelDimensionMetadata": {
+        "message": null,
+        "unmatched": ["labelKey", "labelValue"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDimensionMediumDimensionMetadata": {
+        "message": null,
+        "unmatched": ["medium"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDimensionQaQuestionAnswerDimensionMetadata": {
+        "message": null,
+        "unmatched": ["answerValue", "qaQuestionId", "qaScorecardId", "questionBody"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDimensionQaQuestionDimensionMetadata": {
+        "message": null,
+        "unmatched": ["qaQuestionId", "qaScorecardId", "questionBody"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainDimensionQaScorecardDimensionMetadata": {
+        "message": null,
+        "unmatched": ["qaScorecardId"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainEncryptionSpec": {
+        "message": null,
+        "unmatched": ["kmsKey", "name", "satisfiesPzi", "satisfiesPzs"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainEntity": {
+        "message": null,
+        "unmatched": ["displayName", "metadata", "salience", "sentiment", "type"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainEntityMentionData": {
+        "message": null,
+        "unmatched": ["entityUniqueId", "sentiment", "type"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainExportInsightsDataMetadata": {
+        "message": null,
+        "unmatched": ["completedExportCount", "createTime", "endTime", "failedExportCount", "partialErrors", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainExportInsightsDataRequest": {
+        "message": null,
+        "unmatched": ["bigQueryDestination", "exportSchemaVersion", "filter", "kmsKey", "parent", "writeDisposition"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainExportInsightsDataRequestBigQueryDestination": {
+        "message": null,
+        "unmatched": ["dataset", "projectId", "table"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainExportIssueModelMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainExportIssueModelRequest": {
+        "message": null,
+        "unmatched": ["gcsDestination", "name"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainExportIssueModelRequestGcsDestination": {
+        "message": null,
+        "unmatched": ["objectUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainFaqAnswerData": {
+        "message": null,
+        "unmatched": ["answer", "confidenceScore", "metadata", "queryRecord", "question", "source"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainFeedbackLabel": {
+        "message": null,
+        "unmatched": ["createTime", "label", "labeledResource", "name", "qaAnswerLabel", "satisfiesPzi", "satisfiesPzs", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainGcsSource": {
+        "message": null,
+        "unmatched": ["audioUri", "audioUris", "transcriptUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainGenerativeInsightConversationTranscript": {
+        "message": null,
+        "unmatched": ["conversationId", "createTime", "messages", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainGenerativeInsightConversationTranscriptMessage": {
+        "message": null,
+        "unmatched": ["createTime", "messageId", "systemMessageWrapper", "userMessage"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainGenerativeInsightConversationTranscriptMessageSystemMessage": {
+        "message": null,
+        "unmatched": ["chartSpec", "generatedSqlQuery", "textMessage", "userProvidedChartSpec", "userProvidedSqlQuery"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainGenerativeInsightConversationTranscriptMessageSystemMessageTextOutput": {
+        "message": null,
+        "unmatched": ["text", "textType"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainGenerativeInsightConversationTranscriptMessageSystemMessages": {
+        "message": null,
+        "unmatched": ["systemMessages"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainGenerativeInsightConversationTranscriptMessageUserMessage": {
+        "message": null,
+        "unmatched": ["text"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainGenerativeInsightsMetadata": {
+        "message": null,
+        "unmatched": ["errorMessages"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainGenerativeInsightsResponse": {
+        "message": null,
+        "unmatched": ["generativeResponses", "timeZone", "transcript"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainGenerativeInsightsResponseGenerativeResponse": {
+        "message": null,
+        "unmatched": ["chartSpec", "generatedSqlQuery", "textMessage", "textOutput"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainGenerativeInsightsResponseGenerativeResponseTextOutput": {
+        "message": null,
+        "unmatched": ["text", "textType"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainImportIssueModelMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainImportIssueModelRequest": {
+        "message": null,
+        "unmatched": ["createNewModel", "gcsSource", "parent"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainImportIssueModelRequestGcsSource": {
+        "message": null,
+        "unmatched": ["objectUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainImportIssueModelResponse": {
+        "message": null,
+        "unmatched": ["issueModel"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIngestConversationsMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "ingestConversationsStats", "partialErrors", "request", "sampledConversations"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIngestConversationsMetadataIngestConversationsStats": {
+        "message": null,
+        "unmatched": ["duplicatesSkippedCount", "failedIngestCount", "processedObjectCount", "successfulIngestCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIngestConversationsRequest": {
+        "message": null,
+        "unmatched": ["conversationConfig", "gcsSource", "parent", "redactionConfig", "sampleSize", "speechConfig", "transcriptObjectConfig"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIngestConversationsRequestConversationConfig": {
+        "message": null,
+        "unmatched": ["agentChannel", "agentId", "customerChannel"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIngestConversationsRequestGcsSource": {
+        "message": null,
+        "unmatched": ["audioBucketUri", "bucketObjectType", "bucketUri", "customMetadataKeys", "metadataBucketUri", "transcriptBucketUri"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIngestConversationsRequestTranscriptObjectConfig": {
+        "message": null,
+        "unmatched": ["medium"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainInitializeEncryptionSpecMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "partialErrors", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainInitializeEncryptionSpecRequest": {
+        "message": null,
+        "unmatched": ["encryptionSpec"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIntent": {
+        "message": null,
+        "unmatched": ["displayName", "id"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIntentMatchData": {
+        "message": null,
+        "unmatched": ["intentUniqueId"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIssue": {
+        "message": null,
+        "unmatched": ["createTime", "displayDescription", "displayName", "name", "sampleUtterances", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIssueAssignment": {
+        "message": null,
+        "unmatched": ["displayName", "issue", "score"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIssueMatchData": {
+        "message": null,
+        "unmatched": ["issueAssignment"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIssueModel": {
+        "message": null,
+        "unmatched": ["createTime", "displayName", "inputDataConfig", "issueCount", "languageCode", "modelType", "name", "state", "trainingStats", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIssueModelInputDataConfig": {
+        "message": null,
+        "unmatched": ["filter", "medium", "trainingConversationsCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIssueModelLabelStats": {
+        "message": null,
+        "unmatched": ["analyzedConversationsCount", "issueStats", "unclassifiedConversationsCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIssueModelLabelStatsIssueStats": {
+        "message": null,
+        "unmatched": ["displayName", "issue", "labeledConversationsCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainIssueModelResult": {
+        "message": null,
+        "unmatched": ["issueModel", "issues"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainListAllFeedbackLabelsResponse": {
+        "message": null,
+        "unmatched": ["feedbackLabels", "nextPageToken"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainListFeedbackLabelsResponse": {
+        "message": null,
+        "unmatched": ["feedbackLabels", "nextPageToken"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainPhraseMatchData": {
+        "message": null,
+        "unmatched": ["displayName", "phraseMatcher"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQaAnswer": {
+        "message": null,
+        "unmatched": ["answerSources", "answerValue", "conversation", "qaQuestion", "questionBody", "tags"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQaAnswerAnswerSource": {
+        "message": null,
+        "unmatched": ["answerValue", "sourceType"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQaAnswerAnswerValue": {
+        "message": null,
+        "unmatched": ["boolValue", "key", "naValue", "normalizedScore", "numValue", "potentialScore", "score", "skipValue", "strValue"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQaQuestionTag": {
+        "message": null,
+        "unmatched": ["createTime", "displayName", "name", "qaQuestionIds", "satisfiesPzi", "satisfiesPzs", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQaScorecardResult": {
+        "message": null,
+        "unmatched": ["agentId", "conversation", "createTime", "name", "normalizedScore", "potentialScore", "qaAnswers", "qaScorecardRevision", "qaTagResults", "score", "scoreSources"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQaScorecardResultQaTagResult": {
+        "message": null,
+        "unmatched": ["normalizedScore", "potentialScore", "score", "tag"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQaScorecardResultScoreSource": {
+        "message": null,
+        "unmatched": ["normalizedScore", "potentialScore", "qaTagResults", "score", "sourceType"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQueryMetricsMetadata": {
+        "message": null,
+        "unmatched": ["resultIsTruncated"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQueryMetricsResponse": {
+        "message": null,
+        "unmatched": ["location", "macroAverageSlice", "slices", "updateTime"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQueryMetricsResponseSlice": {
+        "message": null,
+        "unmatched": ["dimensions", "timeSeries", "total"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQueryMetricsResponseSliceDataPoint": {
+        "message": null,
+        "unmatched": ["conversationMeasure", "dialogflowInteractionMeasure", "interval"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQueryMetricsResponseSliceDataPointConversationMeasure": {
+        "message": null,
+        "unmatched": ["aaSupervisorAssignedConversationsCount", "aaSupervisorDroppedConversationsCount", "aaSupervisorEscalatedConversationsCount", "aaSupervisorMonitoredConversationsCount", "aaSupervisorTransferredToHumanAgentConvCount", "aiCoachSuggestionAgentMessageTriggerCount", "aiCoachSuggestionAgentUsageCount", "aiCoachSuggestionAgentUsageRatio", "aiCoachSuggestionCustomerMessageTriggerCount", "aiCoachSuggestionCustomerMessageTriggerRatio", "aiCoachSuggestionMessageTriggerCount", "aiCoachSuggestionMessageTriggerRatio", "averageAgentSentimentScore", "averageClientSentimentScore", "averageCustomerSatisfactionRating", "averageDuration", "averageQaNormalizedScore", "averageQaQuestionNormalizedScore", "averageSilencePercentage", "averageSummarizationSuggestionEditDistance", "averageSummarizationSuggestionNormalizedEditDistance", "averageTurnCount", "avgConversationClientTurnSentimentEma", "containedConversationCount", "containedConversationRatio", "conversationAiCoachSuggestionCount", "conversationAiCoachSuggestionRatio", "conversationCount", "conversationSuggestedSummaryRatio", "conversationTotalAgentMessageCount", "conversationTotalCustomerMessageCount", "conversationalAgentsAverageAudioInAudioOutLatency", "conversationalAgentsAverageEndToEndLatency", "conversationalAgentsAverageLlmCallLatency", "conversationalAgentsAverageTtsLatency", "dialogflowAverageWebhookLatency", "dialogflowConversationsEscalationCount", "dialogflowConversationsEscalationRatio", "dialogflowInteractionsNoInputRatio", "dialogflowInteractionsNoMatchRatio", "dialogflowWebhookFailureRatio", "dialogflowWebhookTimeoutRatio", "knowledgeAssistNegativeFeedbackRatio", "knowledgeAssistPositiveFeedbackRatio", "knowledgeAssistResultCount", "knowledgeAssistUriClickRatio", "knowledgeSearchAgentQuerySourceRatio", "knowledgeSearchNegativeFeedbackRatio", "knowledgeSearchPositiveFeedbackRatio", "knowledgeSearchResultCount", "knowledgeSearchSuggestedQuerySourceRatio", "knowledgeSearchUriClickRatio", "qaTagScores", "summarizationSuggestionEditRatio", "summarizationSuggestionResultCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQueryMetricsResponseSliceDataPointConversationMeasureQaTagScore": {
+        "message": null,
+        "unmatched": ["averageTagNormalizedScore", "tag"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQueryMetricsResponseSliceDataPointDialogflowInteractionMeasure": {
+        "message": null,
+        "unmatched": ["percentileAudioInAudioOutLatency", "percentileEndToEndLatency", "percentileLlmCallLatency", "percentileToolUseLatency", "percentileTtsLatency"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQueryMetricsResponseSliceDataPointPercentileResult": {
+        "message": null,
+        "unmatched": ["p50", "p90", "p99"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQueryMetricsResponseSliceTimeSeries": {
+        "message": null,
+        "unmatched": ["dataPoints"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainQueryPerformanceOverviewResponse": {
+        "message": null,
+        "unmatched": ["summaryText"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainRedactionConfig": {
+        "message": null,
+        "unmatched": ["deidentifyTemplate", "inspectTemplate"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainRuntimeAnnotation": {
+        "message": null,
+        "unmatched": ["annotationId", "answerFeedback", "articleSuggestion", "cesEndSessionAnnotation", "cesTurnAnnotation", "conversationSummarizationSuggestion", "createTime", "dialogflowInteraction", "endBoundary", "faqAnswer", "smartComposeSuggestion", "smartReply", "startBoundary", "userInput"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainRuntimeAnnotationUserInput": {
+        "message": null,
+        "unmatched": ["generatorName", "query", "querySource"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainSampleConversationsMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "partialErrors", "request", "sampleConversationsStats"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainSampleConversationsMetadataSampleConversationsStats": {
+        "message": null,
+        "unmatched": ["failedSampleCount", "successfulSampleCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainSampleConversationsRequest": {
+        "message": null,
+        "unmatched": ["destinationDataset", "parent", "sampleRule"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainSampleRule": {
+        "message": null,
+        "unmatched": ["conversationFilter", "dimension", "samplePercentage", "sampleRow"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainSentimentData": {
+        "message": null,
+        "unmatched": ["magnitude", "score"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainSmartComposeSuggestionData": {
+        "message": null,
+        "unmatched": ["confidenceScore", "metadata", "queryRecord", "suggestion"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainSmartReplyData": {
+        "message": null,
+        "unmatched": ["confidenceScore", "metadata", "queryRecord", "reply"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainSpeechConfig": {
+        "message": null,
+        "unmatched": ["disableWordTimeOffsets", "speechRecognizer"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainTestCorrelationConfigMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "dataset", "stats"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainTestCorrelationConfigMetadataFullConversationCorrelationStats": {
+        "message": null,
+        "unmatched": ["conversationCorrelationErrors", "correlatedConversationsCount", "failedConversationsCount", "partialErrors", "sampledConversationsCount"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainTestCorrelationConfigMetadataFullConversationCorrelationStatsConversationCorrelationError": {
+        "message": null,
+        "unmatched": ["conversation", "status"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainTestCorrelationConfigResponse": {
+        "message": null,
+        "unmatched": ["detailedResults", "partialErrors"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainTestCorrelationConfigResponseDetailedCorrelationResults": {
+        "message": null,
+        "unmatched": ["constraintResults", "joinKeyResults"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainUndeployIssueModelMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainUndeployIssueModelRequest": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainUpdateQaQuestionTagMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainUpdateQaQuestionTagRequest": {
+        "message": null,
+        "unmatched": ["qaQuestionTag", "updateMask"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainUploadConversationMetadata": {
+        "message": null,
+        "unmatched": ["analysisOperation", "appliedRedactionConfig", "createTime", "endTime", "request"]
+      },
+      "GoogleCloudContactcenterinsightsV1mainUploadConversationRequest": {
+        "message": null,
+        "unmatched": ["conversation", "conversationId", "parent", "redactionConfig", "speechConfig"]
+      },
+      "GoogleIamV1AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "exemptedMembers": {"class": "repeated"},
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleIamV1Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "auditConfigs": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "policy": {"class": "message"}
+        }
+      },
+      "GoogleIamV1TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "GoogleTypeExpr": {
+        "message": "google.type.Expr",
+        "members": {
+          "title": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeInterval": {
+        "message": "google.type.Interval",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleTypeMoney": {
+        "message": "google.type.Money",
+        "members": {
+          "nanos": {"class": "scalar"},
+          "units": {"class": "scalar"},
+          "currencyCode": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of contactcenterinsights:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "contactcenterinsights.projects.locations.authorizedViewSets.authorizedViews.generativeInsights": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "contactcenterinsights.projects.locations.authorizedViewSets.authorizedViews.queryMetrics": {
+      "response": "GoogleCloudContactcenterinsightsV1QueryMetricsResponse",
+      "metadata": "GoogleCloudContactcenterinsightsV1QueryMetricsMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/QueryMetrics",
+      "match": "name"
+    },
+    "contactcenterinsights.projects.locations.authorizedViewSets.authorizedViews.queryPerformanceOverview": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "contactcenterinsights.projects.locations.bulkDeleteFeedbackLabels": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "contactcenterinsights.projects.locations.bulkDownloadFeedbackLabels": {
+      "response": "GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsResponse",
+      "metadata": "GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/BulkDownloadFeedbackLabels",
+      "match": "path"
+    },
+    "contactcenterinsights.projects.locations.bulkUploadFeedbackLabels": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/BulkUploadFeedbackLabels",
+      "match": "path",
+      "why": "response_type BulkUploadFeedbackLabelsResponse is not a schema of the document"
+    },
+    "contactcenterinsights.projects.locations.conversations.analyses.create": {
+      "response": "GoogleCloudContactcenterinsightsV1Analysis",
+      "metadata": "GoogleCloudContactcenterinsightsV1CreateAnalysisOperationMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/CreateAnalysis",
+      "match": "path"
+    },
+    "contactcenterinsights.projects.locations.conversations.bulkAnalyze": {
+      "response": "GoogleCloudContactcenterinsightsV1BulkAnalyzeConversationsResponse",
+      "metadata": "GoogleCloudContactcenterinsightsV1BulkAnalyzeConversationsMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/BulkAnalyzeConversations",
+      "match": "path"
+    },
+    "contactcenterinsights.projects.locations.conversations.bulkDelete": {
+      "response": "GoogleCloudContactcenterinsightsV1BulkDeleteConversationsResponse",
+      "metadata": "GoogleCloudContactcenterinsightsV1BulkDeleteConversationsMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/BulkDeleteConversations",
+      "match": "path"
+    },
+    "contactcenterinsights.projects.locations.conversations.ingest": {
+      "response": "GoogleCloudContactcenterinsightsV1IngestConversationsResponse",
+      "metadata": "GoogleCloudContactcenterinsightsV1IngestConversationsMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/IngestConversations",
+      "match": "path"
+    },
+    "contactcenterinsights.projects.locations.conversations.sample": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "contactcenterinsights.projects.locations.conversations.segments.bulkAnalyze": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "contactcenterinsights.projects.locations.conversations.upload": {
+      "response": "GoogleCloudContactcenterinsightsV1Conversation",
+      "metadata": "GoogleCloudContactcenterinsightsV1UploadConversationMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/UploadConversation",
+      "match": "path"
+    },
+    "contactcenterinsights.projects.locations.datasets.bulkDeleteFeedbackLabels": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "contactcenterinsights.projects.locations.datasets.bulkDownloadFeedbackLabels": {
+      "response": "GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsResponse",
+      "metadata": "GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/BulkDownloadFeedbackLabels",
+      "match": "name"
+    },
+    "contactcenterinsights.projects.locations.datasets.bulkUploadFeedbackLabels": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/BulkUploadFeedbackLabels",
+      "match": "name",
+      "why": "response_type BulkUploadFeedbackLabelsResponse is not a schema of the document"
+    },
+    "contactcenterinsights.projects.locations.datasets.conversations.bulkDelete": {
+      "response": "GoogleCloudContactcenterinsightsV1BulkDeleteConversationsResponse",
+      "metadata": "GoogleCloudContactcenterinsightsV1BulkDeleteConversationsMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/BulkDeleteConversations",
+      "match": "name"
+    },
+    "contactcenterinsights.projects.locations.datasets.conversations.ingest": {
+      "response": "GoogleCloudContactcenterinsightsV1IngestConversationsResponse",
+      "metadata": "GoogleCloudContactcenterinsightsV1IngestConversationsMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/IngestConversations",
+      "match": "name"
+    },
+    "contactcenterinsights.projects.locations.datasets.conversations.sample": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "contactcenterinsights.projects.locations.datasets.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "contactcenterinsights.projects.locations.datasets.insightsdata.export": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "contactcenterinsights.projects.locations.encryptionSpec.initialize": {
+      "response": "GoogleCloudContactcenterinsightsV1InitializeEncryptionSpecResponse",
+      "metadata": "GoogleCloudContactcenterinsightsV1InitializeEncryptionSpecMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/InitializeEncryptionSpec",
+      "match": "path"
+    },
+    "contactcenterinsights.projects.locations.generativeInsights": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "contactcenterinsights.projects.locations.insightsdata.export": {
+      "response": "GoogleCloudContactcenterinsightsV1ExportInsightsDataResponse",
+      "metadata": "GoogleCloudContactcenterinsightsV1ExportInsightsDataMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/ExportInsightsData",
+      "match": "path"
+    },
+    "contactcenterinsights.projects.locations.issueModels.create": {
+      "response": "GoogleCloudContactcenterinsightsV1IssueModel",
+      "metadata": "GoogleCloudContactcenterinsightsV1CreateIssueModelMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/CreateIssueModel",
+      "match": "path"
+    },
+    "contactcenterinsights.projects.locations.issueModels.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudContactcenterinsightsV1DeleteIssueModelMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/DeleteIssueModel",
+      "match": "path"
+    },
+    "contactcenterinsights.projects.locations.issueModels.deploy": {
+      "response": "GoogleCloudContactcenterinsightsV1DeployIssueModelResponse",
+      "metadata": "GoogleCloudContactcenterinsightsV1DeployIssueModelMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/DeployIssueModel",
+      "match": "path"
+    },
+    "contactcenterinsights.projects.locations.issueModels.export": {
+      "response": "GoogleCloudContactcenterinsightsV1ExportIssueModelResponse",
+      "metadata": "GoogleCloudContactcenterinsightsV1ExportIssueModelMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/ExportIssueModel",
+      "match": "path"
+    },
+    "contactcenterinsights.projects.locations.issueModels.import": {
+      "response": "GoogleCloudContactcenterinsightsV1ImportIssueModelResponse",
+      "metadata": "GoogleCloudContactcenterinsightsV1ImportIssueModelMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/ImportIssueModel",
+      "match": "path"
+    },
+    "contactcenterinsights.projects.locations.issueModels.issues.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "contactcenterinsights.projects.locations.issueModels.undeploy": {
+      "response": "GoogleCloudContactcenterinsightsV1UndeployIssueModelResponse",
+      "metadata": "GoogleCloudContactcenterinsightsV1UndeployIssueModelMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/UndeployIssueModel",
+      "match": "path"
+    },
+    "contactcenterinsights.projects.locations.qaQuestionTags.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "contactcenterinsights.projects.locations.qaQuestionTags.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "contactcenterinsights.projects.locations.qaScorecards.revisions.tuneQaScorecardRevision": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/TuneQaScorecardRevision",
+      "match": "path",
+      "why": "response_type TuneQaScorecardRevisionResponse is not a schema of the document"
+    },
+    "contactcenterinsights.projects.locations.queryMetrics": {
+      "response": "GoogleCloudContactcenterinsightsV1QueryMetricsResponse",
+      "metadata": "GoogleCloudContactcenterinsightsV1QueryMetricsMetadata",
+      "rpc": "google.cloud.contactcenterinsights.v1.ContactCenterInsights/QueryMetrics",
+      "match": "path"
+    },
+    "contactcenterinsights.projects.locations.queryPerformanceOverview": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "contactcenterinsights.projects.locations.testCorrelationConfig": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

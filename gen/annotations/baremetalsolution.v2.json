@@ -1,0 +1,668 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of baremetalsolution:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.baremetalsolution.v2"
+    ],
+    "schemas": {
+      "AllowedClient": {
+        "message": "google.cloud.baremetalsolution.v2.NfsShare.AllowedClient",
+        "members": {
+          "allowDev": {"class": "scalar"},
+          "mountPermissions": {"class": "enum", "zero": "MOUNT_PERMISSIONS_UNSPECIFIED"},
+          "network": {"class": "scalar"},
+          "shareIp": {"class": "scalar"},
+          "nfsPath": {"class": "scalar"},
+          "allowedClientsCidr": {"class": "scalar"},
+          "allowSuid": {"class": "scalar"},
+          "noRootSquash": {"class": "scalar"}
+        }
+      },
+      "DetachLunRequest": {
+        "message": "google.cloud.baremetalsolution.v2.DetachLunRequest",
+        "members": {
+          "skipReboot": {"class": "scalar"},
+          "lun": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudBaremetalsolutionV2LogicalInterface": {
+        "message": "google.cloud.baremetalsolution.v2.LogicalInterface",
+        "members": {
+          "logicalNetworkInterfaces": {"class": "repeated"},
+          "interfaceIndex": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudBaremetalsolutionV2ServerNetworkTemplateLogicalInterface": {
+        "message": "google.cloud.baremetalsolution.v2.ServerNetworkTemplate.LogicalInterface",
+        "members": {
+          "type": {"class": "enum", "zero": "INTERFACE_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "required": {"class": "scalar"}
+        }
+      },
+      "Instance": {
+        "message": "google.cloud.baremetalsolution.v2.Instance",
+        "members": {
+          "networkTemplate": {"class": "scalar"},
+          "firmwareVersion": {"class": "scalar"},
+          "luns": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "interactiveSerialConsoleEnabled": {"class": "scalar"},
+          "hyperthreadingEnabled": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "machineType": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "pod": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "networks": {"class": "repeated"},
+          "volumes": {"class": "repeated"},
+          "workloadProfile": {"class": "enum", "zero": "WORKLOAD_PROFILE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "osImage": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "logicalInterfaces": {"class": "repeated"},
+          "loginInfo": {"class": "scalar"}
+        },
+        "unmatched": ["kmsKeyVersion", "sshKeys"]
+      },
+      "InstanceConfig": {
+        "message": "google.cloud.baremetalsolution.v2.InstanceConfig",
+        "members": {
+          "logicalInterfaces": {"class": "repeated"},
+          "osImage": {"class": "scalar"},
+          "userNote": {"class": "scalar"},
+          "hyperthreading": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "instanceType": {"class": "scalar"},
+          "accountNetworksEnabled": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "networkConfig": {"class": "enum", "zero": "NETWORKCONFIG_UNSPECIFIED"},
+          "sshKeyNames": {"class": "repeated"},
+          "networkTemplate": {"class": "scalar"},
+          "clientNetwork": {"class": "message"},
+          "privateNetwork": {"class": "message"}
+        },
+        "unmatched": ["kmsKeyVersion"]
+      },
+      "InstanceQuota": {
+        "message": "google.cloud.baremetalsolution.v2.InstanceQuota",
+        "members": {
+          "gcpService": {"class": "scalar"},
+          "availableMachineCount": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "instanceType": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "IntakeVlanAttachment": {
+        "message": "google.cloud.baremetalsolution.v2.NetworkConfig.IntakeVlanAttachment",
+        "members": {
+          "id": {"class": "scalar"},
+          "pairingKey": {"class": "scalar"}
+        }
+      },
+      "ListInstancesResponse": {
+        "message": "google.cloud.baremetalsolution.v2.ListInstancesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "instances": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLunsResponse": {
+        "message": "google.cloud.baremetalsolution.v2.ListLunsResponse",
+        "members": {
+          "luns": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListNetworkUsageResponse": {
+        "message": "google.cloud.baremetalsolution.v2.ListNetworkUsageResponse",
+        "members": {
+          "networks": {"class": "repeated"}
+        }
+      },
+      "ListNetworksResponse": {
+        "message": "google.cloud.baremetalsolution.v2.ListNetworksResponse",
+        "members": {
+          "networks": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListNfsSharesResponse": {
+        "message": "google.cloud.baremetalsolution.v2.ListNfsSharesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "nfsShares": {"class": "repeated"}
+        }
+      },
+      "ListOSImagesResponse": {
+        "message": "google.cloud.baremetalsolution.v2.ListOSImagesResponse",
+        "members": {
+          "osImages": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListProvisioningQuotasResponse": {
+        "message": "google.cloud.baremetalsolution.v2.ListProvisioningQuotasResponse",
+        "members": {
+          "provisioningQuotas": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSSHKeysResponse": {
+        "message": "google.cloud.baremetalsolution.v2.ListSSHKeysResponse",
+        "members": {
+          "sshKeys": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListVolumeSnapshotsResponse": {
+        "message": "google.cloud.baremetalsolution.v2.ListVolumeSnapshotsResponse",
+        "members": {
+          "volumeSnapshots": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListVolumesResponse": {
+        "message": "google.cloud.baremetalsolution.v2.ListVolumesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "volumes": {"class": "repeated"}
+        }
+      },
+      "LoadInstanceAuthInfoResponse": {
+        "message": null,
+        "unmatched": ["sshKeys", "userAccounts"]
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"}
+        }
+      },
+      "LogicalNetworkInterface": {
+        "message": "google.cloud.baremetalsolution.v2.LogicalInterface.LogicalNetworkInterface",
+        "members": {
+          "id": {"class": "scalar"},
+          "networkType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "network": {"class": "scalar"},
+          "defaultGateway": {"class": "scalar"},
+          "ipAddress": {"class": "scalar"}
+        }
+      },
+      "Lun": {
+        "message": "google.cloud.baremetalsolution.v2.Lun",
+        "members": {
+          "shareable": {"class": "scalar"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "bootLun": {"class": "scalar"},
+          "storageType": {"class": "enum", "zero": "STORAGE_TYPE_UNSPECIFIED"},
+          "storageVolume": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "sizeGb": {"class": "scalar"},
+          "multiprotocolType": {"class": "enum", "zero": "MULTIPROTOCOL_TYPE_UNSPECIFIED"},
+          "wwid": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "instances": {"class": "repeated"}
+        }
+      },
+      "LunRange": {
+        "message": "google.cloud.baremetalsolution.v2.VolumeConfig.LunRange",
+        "members": {
+          "sizeGb": {"class": "scalar"},
+          "quantity": {"class": "scalar"}
+        }
+      },
+      "Network": {
+        "message": "google.cloud.baremetalsolution.v2.Network",
+        "members": {
+          "id": {"class": "scalar"},
+          "cidr": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "pod": {"class": "scalar"},
+          "mountPoints": {"class": "repeated"},
+          "gatewayIp": {"class": "scalar"},
+          "jumboFramesEnabled": {"class": "scalar"},
+          "macAddress": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "ipAddress": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "servicesCidr": {"class": "scalar"},
+          "reservations": {"class": "repeated"},
+          "vlanId": {"class": "scalar"},
+          "vrf": {"class": "message"}
+        },
+        "unmatched": ["vrfAttachment"]
+      },
+      "NetworkAddress": {
+        "message": "google.cloud.baremetalsolution.v2.InstanceConfig.NetworkAddress",
+        "members": {
+          "address": {"class": "scalar"},
+          "existingNetworkId": {"class": "scalar"},
+          "networkId": {"class": "scalar"}
+        }
+      },
+      "NetworkAddressReservation": {
+        "message": "google.cloud.baremetalsolution.v2.NetworkAddressReservation",
+        "members": {
+          "note": {"class": "scalar"},
+          "startAddress": {"class": "scalar"},
+          "endAddress": {"class": "scalar"}
+        }
+      },
+      "NetworkConfig": {
+        "message": "google.cloud.baremetalsolution.v2.NetworkConfig",
+        "members": {
+          "bandwidth": {"class": "enum", "zero": "BANDWIDTH_UNSPECIFIED"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "serviceCidr": {"class": "enum", "zero": "SERVICE_CIDR_UNSPECIFIED"},
+          "id": {"class": "scalar"},
+          "userNote": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "cidr": {"class": "scalar"},
+          "vlanAttachments": {"class": "repeated"},
+          "vlanSameProject": {"class": "scalar"},
+          "gcpService": {"class": "scalar"},
+          "jumboFramesEnabled": {"class": "scalar"}
+        },
+        "unmatched": ["vrf"]
+      },
+      "NetworkMountPoint": {
+        "message": "google.cloud.baremetalsolution.v2.NetworkMountPoint",
+        "members": {
+          "ipAddress": {"class": "scalar"},
+          "instance": {"class": "scalar"},
+          "logicalInterface": {"class": "scalar"},
+          "defaultGateway": {"class": "scalar"}
+        }
+      },
+      "NetworkUsage": {
+        "message": "google.cloud.baremetalsolution.v2.NetworkUsage",
+        "members": {
+          "network": {"class": "message"},
+          "usedIps": {"class": "repeated"}
+        }
+      },
+      "NfsExport": {
+        "message": "google.cloud.baremetalsolution.v2.VolumeConfig.NfsExport",
+        "members": {
+          "allowDev": {"class": "scalar"},
+          "noRootSquash": {"class": "scalar"},
+          "networkId": {"class": "scalar"},
+          "cidr": {"class": "oneof", "oneof": "client"},
+          "machineId": {"class": "oneof", "oneof": "client"},
+          "allowSuid": {"class": "scalar"},
+          "permissions": {"class": "enum", "zero": "PERMISSIONS_UNSPECIFIED"}
+        }
+      },
+      "NfsShare": {
+        "message": "google.cloud.baremetalsolution.v2.NfsShare",
+        "members": {
+          "storageType": {"class": "enum", "zero": "STORAGE_TYPE_UNSPECIFIED"},
+          "requestedSizeGib": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "nfsShareId": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "volume": {"class": "scalar"},
+          "allowedClients": {"class": "repeated"}
+        },
+        "unmatched": ["pod"]
+      },
+      "OSImage": {
+        "message": "google.cloud.baremetalsolution.v2.OSImage",
+        "members": {
+          "name": {"class": "scalar"},
+          "applicableInstanceTypes": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "supportedNetworkTemplates": {"class": "repeated"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ProvisioningConfig": {
+        "message": "google.cloud.baremetalsolution.v2.ProvisioningConfig",
+        "members": {
+          "name": {"class": "scalar"},
+          "vpcScEnabled": {"class": "scalar"},
+          "email": {"class": "scalar"},
+          "networks": {"class": "repeated"},
+          "instances": {"class": "repeated"},
+          "handoverServiceAccount": {"class": "scalar"},
+          "ticketId": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "cloudConsoleUri": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "volumes": {"class": "repeated"},
+          "customId": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        },
+        "unmatched": ["pod"]
+      },
+      "ProvisioningQuota": {
+        "message": "google.cloud.baremetalsolution.v2.ProvisioningQuota",
+        "members": {
+          "availableCount": {"class": "scalar"},
+          "storageGib": {"class": "oneof", "oneof": "availability"},
+          "gcpService": {"class": "scalar"},
+          "networkBandwidth": {"class": "oneof", "oneof": "availability"},
+          "assetType": {"class": "enum", "zero": "ASSET_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "serverCount": {"class": "oneof", "oneof": "availability"},
+          "instanceQuota": {"class": "oneof", "oneof": "quota"}
+        }
+      },
+      "QosPolicy": {
+        "message": "google.cloud.baremetalsolution.v2.VRF.QosPolicy",
+        "members": {
+          "bandwidthGbps": {"class": "scalar"}
+        }
+      },
+      "ReimageInstanceRequest": {
+        "message": null,
+        "unmatched": ["kmsKeyVersion", "osImage", "sshKeys"]
+      },
+      "RenameInstanceRequest": {
+        "message": "google.cloud.baremetalsolution.v2.RenameInstanceRequest",
+        "members": {
+          "newInstanceId": {"class": "scalar"}
+        }
+      },
+      "RenameNetworkRequest": {
+        "message": "google.cloud.baremetalsolution.v2.RenameNetworkRequest",
+        "members": {
+          "newNetworkId": {"class": "scalar"}
+        }
+      },
+      "RenameNfsShareRequest": {
+        "message": "google.cloud.baremetalsolution.v2.RenameNfsShareRequest",
+        "members": {
+          "newNfsshareId": {"class": "scalar"}
+        }
+      },
+      "RenameVolumeRequest": {
+        "message": "google.cloud.baremetalsolution.v2.RenameVolumeRequest",
+        "members": {
+          "newVolumeId": {"class": "scalar"}
+        }
+      },
+      "ResizeVolumeRequest": {
+        "message": "google.cloud.baremetalsolution.v2.ResizeVolumeRequest",
+        "members": {
+          "sizeGib": {"class": "scalar"}
+        }
+      },
+      "SSHKey": {
+        "message": "google.cloud.baremetalsolution.v2.SSHKey",
+        "members": {
+          "name": {"class": "scalar"},
+          "publicKey": {"class": "scalar"}
+        }
+      },
+      "ServerNetworkTemplate": {
+        "message": "google.cloud.baremetalsolution.v2.ServerNetworkTemplate",
+        "members": {
+          "applicableInstanceTypes": {"class": "repeated"},
+          "logicalInterfaces": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "SnapshotReservationDetail": {
+        "message": "google.cloud.baremetalsolution.v2.Volume.SnapshotReservationDetail",
+        "members": {
+          "reservedSpaceUsedPercent": {"class": "scalar"},
+          "reservedSpaceGib": {"class": "scalar"},
+          "reservedSpacePercent": {"class": "scalar"},
+          "reservedSpaceRemainingGib": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "SubmitProvisioningConfigRequest": {
+        "message": "google.cloud.baremetalsolution.v2.SubmitProvisioningConfigRequest",
+        "members": {
+          "provisioningConfig": {"class": "message"},
+          "email": {"class": "scalar"}
+        }
+      },
+      "SubmitProvisioningConfigResponse": {
+        "message": "google.cloud.baremetalsolution.v2.SubmitProvisioningConfigResponse",
+        "members": {
+          "provisioningConfig": {"class": "message"}
+        }
+      },
+      "UserAccount": {
+        "message": null,
+        "unmatched": ["encryptedPassword", "kmsKeyVersion"]
+      },
+      "VRF": {
+        "message": "google.cloud.baremetalsolution.v2.VRF",
+        "members": {
+          "qosPolicy": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "vlanAttachments": {"class": "repeated"}
+        }
+      },
+      "VlanAttachment": {
+        "message": "google.cloud.baremetalsolution.v2.VRF.VlanAttachment",
+        "members": {
+          "pairingKey": {"class": "scalar"},
+          "routerIp": {"class": "scalar"},
+          "qosPolicy": {"class": "message"},
+          "interconnectAttachment": {"class": "scalar"},
+          "peerVlanId": {"class": "scalar"},
+          "peerIp": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "Volume": {
+        "message": "google.cloud.baremetalsolution.v2.Volume",
+        "members": {
+          "notes": {"class": "scalar"},
+          "protocol": {"class": "enum", "zero": "PROTOCOL_UNSPECIFIED"},
+          "storageType": {"class": "enum", "zero": "STORAGE_TYPE_UNSPECIFIED"},
+          "id": {"class": "scalar"},
+          "workloadProfile": {"class": "enum", "zero": "WORKLOAD_PROFILE_UNSPECIFIED"},
+          "attached": {"class": "scalar"},
+          "performanceTier": {"class": "enum", "zero": "VOLUME_PERFORMANCE_TIER_UNSPECIFIED"},
+          "emergencySizeGib": {"class": "scalar"},
+          "snapshotAutoDeleteBehavior": {"class": "enum", "zero": "SNAPSHOT_AUTO_DELETE_BEHAVIOR_UNSPECIFIED"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "bootVolume": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "requestedSizeGib": {"class": "scalar"},
+          "pod": {"class": "scalar"},
+          "instances": {"class": "repeated"},
+          "snapshotEnabled": {"class": "scalar"},
+          "remainingSpaceGib": {"class": "scalar"},
+          "maxSizeGib": {"class": "scalar"},
+          "autoGrownSizeGib": {"class": "scalar"},
+          "snapshotReservationDetail": {"class": "message"},
+          "currentSizeGib": {"class": "scalar"},
+          "originallyRequestedSizeGib": {"class": "scalar"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "VolumeConfig": {
+        "message": "google.cloud.baremetalsolution.v2.VolumeConfig",
+        "members": {
+          "protocol": {"class": "enum", "zero": "PROTOCOL_UNSPECIFIED"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "lunRanges": {"class": "repeated"},
+          "snapshotsEnabled": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "sizeGb": {"class": "scalar"},
+          "gcpService": {"class": "scalar"},
+          "machineIds": {"class": "repeated"},
+          "performanceTier": {"class": "enum", "zero": "VOLUME_PERFORMANCE_TIER_UNSPECIFIED"},
+          "userNote": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "nfsExports": {"class": "repeated"}
+        }
+      },
+      "VolumeSnapshot": {
+        "message": "google.cloud.baremetalsolution.v2.VolumeSnapshot",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "SNAPSHOT_TYPE_UNSPECIFIED"},
+          "storageVolume": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of baremetalsolution:v2, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "baremetalsolution.projects.locations.instances.detachLun": {
+      "response": "Instance",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/DetachLun",
+      "match": "path"
+    },
+    "baremetalsolution.projects.locations.instances.disableHyperthreading": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "baremetalsolution.projects.locations.instances.disableInteractiveSerialConsole": {
+      "response": "DisableInteractiveSerialConsoleResponse",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/DisableInteractiveSerialConsole",
+      "match": "path"
+    },
+    "baremetalsolution.projects.locations.instances.enableHyperthreading": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "baremetalsolution.projects.locations.instances.enableInteractiveSerialConsole": {
+      "response": "EnableInteractiveSerialConsoleResponse",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/EnableInteractiveSerialConsole",
+      "match": "path"
+    },
+    "baremetalsolution.projects.locations.instances.patch": {
+      "response": "Instance",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/UpdateInstance",
+      "match": "path"
+    },
+    "baremetalsolution.projects.locations.instances.reimage": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "baremetalsolution.projects.locations.instances.reset": {
+      "response": "ResetInstanceResponse",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/ResetInstance",
+      "match": "path"
+    },
+    "baremetalsolution.projects.locations.instances.start": {
+      "response": "StartInstanceResponse",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/StartInstance",
+      "match": "path"
+    },
+    "baremetalsolution.projects.locations.instances.stop": {
+      "response": "StopInstanceResponse",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/StopInstance",
+      "match": "path"
+    },
+    "baremetalsolution.projects.locations.networks.patch": {
+      "response": "Network",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/UpdateNetwork",
+      "match": "path"
+    },
+    "baremetalsolution.projects.locations.nfsShares.create": {
+      "response": "NfsShare",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/CreateNfsShare",
+      "match": "path"
+    },
+    "baremetalsolution.projects.locations.nfsShares.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/DeleteNfsShare",
+      "match": "path"
+    },
+    "baremetalsolution.projects.locations.nfsShares.patch": {
+      "response": "NfsShare",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/UpdateNfsShare",
+      "match": "path"
+    },
+    "baremetalsolution.projects.locations.volumes.evict": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/EvictVolume",
+      "match": "path"
+    },
+    "baremetalsolution.projects.locations.volumes.luns.evict": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/EvictLun",
+      "match": "path"
+    },
+    "baremetalsolution.projects.locations.volumes.patch": {
+      "response": "Volume",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/UpdateVolume",
+      "match": "path"
+    },
+    "baremetalsolution.projects.locations.volumes.resize": {
+      "response": "Volume",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/ResizeVolume",
+      "match": "path"
+    },
+    "baremetalsolution.projects.locations.volumes.snapshots.restoreVolumeSnapshot": {
+      "response": "VolumeSnapshot",
+      "metadata": null,
+      "rpc": "google.cloud.baremetalsolution.v2.BareMetalSolution/RestoreVolumeSnapshot",
+      "match": "path"
+    }
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of memcache:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.memcache.v1"
+    ],
+    "schemas": {
+      "ApplyParametersRequest": {
+        "message": "google.cloud.memcache.v1.ApplyParametersRequest",
+        "members": {
+          "nodeIds": {"class": "repeated"},
+          "applyAll": {"class": "scalar"}
+        }
+      },
+      "DailyCycle": {
+        "message": null,
+        "unmatched": ["duration", "startTime"]
+      },
+      "Date": {
+        "message": null,
+        "unmatched": ["day", "month", "year"]
+      },
+      "DenyMaintenancePeriod": {
+        "message": null,
+        "unmatched": ["endDate", "startDate", "time"]
+      },
+      "GetTagsRequest": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GetTagsResponse": {
+        "message": null,
+        "unmatched": ["etag", "name", "tags"]
+      },
+      "GoogleCloudMemcacheV1LocationMetadata": {
+        "message": "google.cloud.memcache.v1.LocationMetadata",
+        "members": {
+          "availableZones": {"class": "map"}
+        }
+      },
+      "GoogleCloudMemcacheV1MaintenancePolicy": {
+        "message": "google.cloud.memcache.v1.MaintenancePolicy",
+        "members": {
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "weeklyMaintenanceWindow": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudMemcacheV1OperationMetadata": {
+        "message": "google.cloud.memcache.v1.OperationMetadata",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "statusDetail": {"class": "scalar"},
+          "cancelRequested": {"class": "scalar"},
+          "target": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudMemcacheV1UpgradeInstanceRequest": {
+        "message": null,
+        "unmatched": ["memcacheVersion"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1Instance": {
+        "message": null,
+        "unmatched": ["consumerDefinedName", "consumerProjectNumber", "createTime", "instanceType", "labels", "maintenancePolicyNames", "maintenanceSchedules", "maintenanceSettings", "name", "notificationParameters", "producerMetadata", "provisionedResources", "slmInstanceTemplate", "sloMetadata", "softwareVersions", "state", "tenantProjectId", "updateTime"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1MaintenanceSchedule": {
+        "message": null,
+        "unmatched": ["canReschedule", "endTime", "rolloutManagementPolicy", "scheduleDeadlineTime", "startTime"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1MaintenanceSettings": {
+        "message": null,
+        "unmatched": ["exclude", "isRollback", "maintenancePolicies"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1NodeSloMetadata": {
+        "message": null,
+        "unmatched": ["location", "nodeId", "perSliEligibility"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1NotificationParameter": {
+        "message": null,
+        "unmatched": ["values"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1PerSliSloEligibility": {
+        "message": null,
+        "unmatched": ["eligibilities"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1ProvisionedResource": {
+        "message": null,
+        "unmatched": ["resourceType", "resourceUrl"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1SloEligibility": {
+        "message": null,
+        "unmatched": ["eligible", "reason"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1SloMetadata": {
+        "message": null,
+        "unmatched": ["nodes", "perSliEligibility", "tier"]
+      },
+      "Instance": {
+        "message": "google.cloud.memcache.v1.Instance",
+        "members": {
+          "maintenanceSchedule": {"class": "message"},
+          "memcacheVersion": {"class": "enum", "zero": "MEMCACHE_VERSION_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "parameters": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "discoveryEndpoint": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "zones": {"class": "repeated"},
+          "instanceMessages": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "maintenancePolicy": {"class": "message"},
+          "nodeCount": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "authorizedNetwork": {"class": "scalar"},
+          "memcacheFullVersion": {"class": "scalar"},
+          "memcacheNodes": {"class": "repeated"},
+          "nodeConfig": {"class": "message"}
+        },
+        "unmatched": ["availableMaintenanceVersions", "effectiveMaintenanceVersion", "maintenanceVersion", "reservedIpRangeId", "satisfiesPzi", "satisfiesPzs"]
+      },
+      "InstanceMessage": {
+        "message": "google.cloud.memcache.v1.Instance.InstanceMessage",
+        "members": {
+          "message": {"class": "scalar"},
+          "code": {"class": "enum", "zero": "CODE_UNSPECIFIED"}
+        }
+      },
+      "ListInstancesResponse": {
+        "message": "google.cloud.memcache.v1.ListInstancesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "instances": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "LocationMetadata": {
+        "message": "google.cloud.memcache.v1.LocationMetadata",
+        "members": {
+          "availableZones": {"class": "map"}
+        }
+      },
+      "MaintenancePolicy": {
+        "message": "google.cloud.memcache.v1.MaintenancePolicy",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["labels", "name", "state", "updatePolicy"]
+      },
+      "MaintenanceSchedule": {
+        "message": "google.cloud.memcache.v1.MaintenanceSchedule",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "scheduleDeadlineTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "MaintenanceWindow": {
+        "message": null,
+        "unmatched": ["dailyCycle", "weeklyCycle"]
+      },
+      "MemcacheParameters": {
+        "message": "google.cloud.memcache.v1.MemcacheParameters",
+        "members": {
+          "params": {"class": "map"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "Node": {
+        "message": "google.cloud.memcache.v1.Instance.Node",
+        "members": {
+          "host": {"class": "scalar"},
+          "zone": {"class": "scalar"},
+          "parameters": {"class": "message"},
+          "port": {"class": "scalar"},
+          "nodeId": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        },
+        "unmatched": ["memcacheFullVersion", "memcacheVersion"]
+      },
+      "NodeConfig": {
+        "message": "google.cloud.memcache.v1.Instance.NodeConfig",
+        "members": {
+          "cpuCount": {"class": "scalar"},
+          "memorySizeMb": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.memcache.v1.OperationMetadata",
+        "members": {
+          "target": {"class": "scalar"},
+          "statusDetail": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"},
+          "cancelRequested": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"}
+        }
+      },
+      "RescheduleMaintenanceRequest": {
+        "message": "google.cloud.memcache.v1.RescheduleMaintenanceRequest",
+        "members": {
+          "scheduleTime": {"class": "message", "wkt": "Timestamp"},
+          "rescheduleType": {"class": "enum", "zero": "RESCHEDULE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Schedule": {
+        "message": null,
+        "unmatched": ["day", "duration", "startTime"]
+      },
+      "SetTagsRequest": {
+        "message": null,
+        "unmatched": ["etag", "name", "requestId", "tags"]
+      },
+      "SetTagsResponse": {
+        "message": null,
+        "unmatched": ["etag", "name", "tags"]
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "TimeOfDay": {
+        "message": "google.type.TimeOfDay",
+        "members": {
+          "hours": {"class": "scalar"},
+          "seconds": {"class": "scalar"},
+          "nanos": {"class": "scalar"},
+          "minutes": {"class": "scalar"}
+        }
+      },
+      "UpdateParametersRequest": {
+        "message": "google.cloud.memcache.v1.UpdateParametersRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "parameters": {"class": "message"}
+        }
+      },
+      "UpdatePolicy": {
+        "message": null,
+        "unmatched": ["channel", "denyMaintenancePeriods", "window"]
+      },
+      "WeeklyCycle": {
+        "message": null,
+        "unmatched": ["schedule"]
+      },
+      "WeeklyMaintenanceWindow": {
+        "message": "google.cloud.memcache.v1.WeeklyMaintenanceWindow",
+        "members": {
+          "day": {"class": "enum", "zero": "DAY_OF_WEEK_UNSPECIFIED"},
+          "duration": {"class": "message", "wkt": "Duration"},
+          "startTime": {"class": "message"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of memcache:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "memcache.projects.locations.instances.applyParameters": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.memcache.v1.CloudMemcache/ApplyParameters",
+      "match": "path"
+    },
+    "memcache.projects.locations.instances.create": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.memcache.v1.CloudMemcache/CreateInstance",
+      "match": "path"
+    },
+    "memcache.projects.locations.instances.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.memcache.v1.CloudMemcache/DeleteInstance",
+      "match": "path"
+    },
+    "memcache.projects.locations.instances.patch": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.memcache.v1.CloudMemcache/UpdateInstance",
+      "match": "path"
+    },
+    "memcache.projects.locations.instances.rescheduleMaintenance": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.memcache.v1.CloudMemcache/RescheduleMaintenance",
+      "match": "path"
+    },
+    "memcache.projects.locations.instances.updateParameters": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.memcache.v1.CloudMemcache/UpdateParameters",
+      "match": "path"
+    },
+    "memcache.projects.locations.instances.upgrade": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

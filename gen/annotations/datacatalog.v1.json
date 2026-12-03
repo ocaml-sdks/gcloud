@@ -1,0 +1,779 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of datacatalog:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.datacatalog.v1"
+    ],
+    "schemas": {
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "title": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1BigQueryConnectionSpec": {
+        "message": "google.cloud.datacatalog.v1.BigQueryConnectionSpec",
+        "members": {
+          "hasCredential": {"class": "scalar"},
+          "cloudSql": {"class": "oneof", "oneof": "connection_spec"},
+          "connectionType": {"class": "enum", "zero": "CONNECTION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogV1BigQueryDateShardedSpec": {
+        "message": "google.cloud.datacatalog.v1.BigQueryDateShardedSpec",
+        "members": {
+          "latestShardResource": {"class": "scalar"},
+          "tablePrefix": {"class": "scalar"},
+          "dataset": {"class": "scalar"},
+          "shardCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1BigQueryRoutineSpec": {
+        "message": "google.cloud.datacatalog.v1.BigQueryRoutineSpec",
+        "members": {
+          "importedLibraries": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogV1BigQueryTableSpec": {
+        "message": "google.cloud.datacatalog.v1.BigQueryTableSpec",
+        "members": {
+          "viewSpec": {"class": "oneof", "oneof": "type_spec"},
+          "tableSpec": {"class": "oneof", "oneof": "type_spec"},
+          "tableSourceType": {"class": "enum", "zero": "TABLE_SOURCE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogV1BusinessContext": {
+        "message": "google.cloud.datacatalog.v1.BusinessContext",
+        "members": {
+          "entryOverview": {"class": "message"},
+          "contacts": {"class": "message"}
+        }
+      },
+      "GoogleCloudDatacatalogV1CloudBigtableInstanceSpec": {
+        "message": "google.cloud.datacatalog.v1.CloudBigtableInstanceSpec",
+        "members": {
+          "cloudBigtableClusterSpecs": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogV1CloudBigtableInstanceSpecCloudBigtableClusterSpec": {
+        "message": "google.cloud.datacatalog.v1.CloudBigtableInstanceSpec.CloudBigtableClusterSpec",
+        "members": {
+          "location": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "linkedResource": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1CloudBigtableSystemSpec": {
+        "message": "google.cloud.datacatalog.v1.CloudBigtableSystemSpec",
+        "members": {
+          "instanceDisplayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1CloudSqlBigQueryConnectionSpec": {
+        "message": "google.cloud.datacatalog.v1.CloudSqlBigQueryConnectionSpec",
+        "members": {
+          "instanceId": {"class": "scalar"},
+          "database": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "DATABASE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ColumnSchema": {
+        "message": "google.cloud.datacatalog.v1.ColumnSchema",
+        "members": {
+          "highestIndexingType": {"class": "enum", "zero": "INDEXING_TYPE_UNSPECIFIED"},
+          "type": {"class": "scalar"},
+          "ordinalPosition": {"class": "scalar"},
+          "rangeElementType": {"class": "message"},
+          "column": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "defaultValue": {"class": "scalar"},
+          "subcolumns": {"class": "repeated"},
+          "lookerColumnSpec": {"class": "oneof", "oneof": "system_spec"},
+          "mode": {"class": "scalar"},
+          "gcRule": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ColumnSchemaFieldElementType": {
+        "message": "google.cloud.datacatalog.v1.ColumnSchema.FieldElementType",
+        "members": {
+          "type": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ColumnSchemaLookerColumnSpec": {
+        "message": "google.cloud.datacatalog.v1.ColumnSchema.LookerColumnSpec",
+        "members": {
+          "type": {"class": "enum", "zero": "LOOKER_COLUMN_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogV1CommonUsageStats": {
+        "message": "google.cloud.datacatalog.v1.CommonUsageStats",
+        "members": {
+          "viewCount": {"class": "optional"}
+        }
+      },
+      "GoogleCloudDatacatalogV1Contacts": {
+        "message": "google.cloud.datacatalog.v1.Contacts",
+        "members": {
+          "people": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ContactsPerson": {
+        "message": "google.cloud.datacatalog.v1.Contacts.Person",
+        "members": {
+          "email": {"class": "scalar"},
+          "designation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1CrossRegionalSource": {
+        "message": "google.cloud.datacatalog.v1.CrossRegionalSource",
+        "members": {
+          "taxonomy": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1DataSource": {
+        "message": "google.cloud.datacatalog.v1.DataSource",
+        "members": {
+          "service": {"class": "enum", "zero": "SERVICE_UNSPECIFIED"},
+          "sourceEntry": {"class": "scalar"},
+          "resource": {"class": "scalar"},
+          "storageProperties": {"class": "oneof", "oneof": "properties"}
+        }
+      },
+      "GoogleCloudDatacatalogV1DataSourceConnectionSpec": {
+        "message": "google.cloud.datacatalog.v1.DataSourceConnectionSpec",
+        "members": {
+          "bigqueryConnectionSpec": {"class": "message"}
+        }
+      },
+      "GoogleCloudDatacatalogV1DatabaseTableSpec": {
+        "message": "google.cloud.datacatalog.v1.DatabaseTableSpec",
+        "members": {
+          "databaseViewSpec": {"class": "message"},
+          "dataplexTable": {"class": "message"},
+          "type": {"class": "enum", "zero": "TABLE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogV1DatabaseTableSpecDatabaseViewSpec": {
+        "message": "google.cloud.datacatalog.v1.DatabaseTableSpec.DatabaseViewSpec",
+        "members": {
+          "sqlQuery": {"class": "oneof", "oneof": "source_definition"},
+          "baseTable": {"class": "oneof", "oneof": "source_definition"},
+          "viewType": {"class": "enum", "zero": "VIEW_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogV1DataplexExternalTable": {
+        "message": "google.cloud.datacatalog.v1.DataplexExternalTable",
+        "members": {
+          "system": {"class": "enum", "zero": "INTEGRATED_SYSTEM_UNSPECIFIED"},
+          "dataCatalogEntry": {"class": "scalar"},
+          "fullyQualifiedName": {"class": "scalar"},
+          "googleCloudResource": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1DataplexFilesetSpec": {
+        "message": "google.cloud.datacatalog.v1.DataplexFilesetSpec",
+        "members": {
+          "dataplexSpec": {"class": "message"}
+        }
+      },
+      "GoogleCloudDatacatalogV1DataplexSpec": {
+        "message": "google.cloud.datacatalog.v1.DataplexSpec",
+        "members": {
+          "asset": {"class": "scalar"},
+          "compressionFormat": {"class": "scalar"},
+          "projectId": {"class": "scalar"},
+          "dataFormat": {"class": "message"}
+        }
+      },
+      "GoogleCloudDatacatalogV1DataplexTableSpec": {
+        "message": "google.cloud.datacatalog.v1.DataplexTableSpec",
+        "members": {
+          "dataplexSpec": {"class": "message"},
+          "externalTables": {"class": "repeated"},
+          "userManaged": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1DatasetSpec": {
+        "message": "google.cloud.datacatalog.v1.DatasetSpec",
+        "members": {
+          "vertexDatasetSpec": {"class": "oneof", "oneof": "system_spec"}
+        }
+      },
+      "GoogleCloudDatacatalogV1DumpItem": {
+        "message": "google.cloud.datacatalog.v1.DumpItem",
+        "members": {
+          "taggedEntry": {"class": "oneof", "oneof": "item"}
+        }
+      },
+      "GoogleCloudDatacatalogV1Entry": {
+        "message": "google.cloud.datacatalog.v1.Entry",
+        "members": {
+          "sourceSystemTimestamps": {"class": "message"},
+          "name": {"class": "scalar"},
+          "userSpecifiedSystem": {"class": "oneof", "oneof": "system"},
+          "userSpecifiedType": {"class": "oneof", "oneof": "entry_type"},
+          "modelSpec": {"class": "oneof", "oneof": "spec"},
+          "type": {"class": "oneof", "oneof": "entry_type", "zero": "ENTRY_TYPE_UNSPECIFIED"},
+          "cloudBigtableSystemSpec": {"class": "oneof", "oneof": "system_spec"},
+          "bigqueryDateShardedSpec": {"class": "oneof", "oneof": "type_spec"},
+          "bigqueryTableSpec": {"class": "oneof", "oneof": "type_spec"},
+          "businessContext": {"class": "message"},
+          "usageSignal": {"class": "message"},
+          "databaseTableSpec": {"class": "oneof", "oneof": "spec"},
+          "serviceSpec": {"class": "oneof", "oneof": "spec"},
+          "featureOnlineStoreSpec": {"class": "oneof", "oneof": "spec"},
+          "displayName": {"class": "scalar"},
+          "gcsFilesetSpec": {"class": "oneof", "oneof": "type_spec"},
+          "filesetSpec": {"class": "oneof", "oneof": "spec"},
+          "routineSpec": {"class": "oneof", "oneof": "spec"},
+          "dataSourceConnectionSpec": {"class": "oneof", "oneof": "spec"},
+          "personalDetails": {"class": "message"},
+          "description": {"class": "scalar"},
+          "fullyQualifiedName": {"class": "scalar"},
+          "dataSource": {"class": "message"},
+          "integratedSystem": {"class": "oneof", "oneof": "system", "zero": "INTEGRATED_SYSTEM_UNSPECIFIED"},
+          "lookerSystemSpec": {"class": "oneof", "oneof": "system_spec"},
+          "schema": {"class": "message"},
+          "sqlDatabaseSystemSpec": {"class": "oneof", "oneof": "system_spec"},
+          "linkedResource": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "datasetSpec": {"class": "oneof", "oneof": "spec"}
+        },
+        "unmatched": ["graphSpec", "spannerTableSpec"]
+      },
+      "GoogleCloudDatacatalogV1EntryOverview": {
+        "message": "google.cloud.datacatalog.v1.EntryOverview",
+        "members": {
+          "overview": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ExportTaxonomiesResponse": {
+        "message": "google.cloud.datacatalog.v1.ExportTaxonomiesResponse",
+        "members": {
+          "taxonomies": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogV1FeatureOnlineStoreSpec": {
+        "message": "google.cloud.datacatalog.v1.FeatureOnlineStoreSpec",
+        "members": {
+          "storageType": {"class": "enum", "zero": "STORAGE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogV1FilesetSpec": {
+        "message": "google.cloud.datacatalog.v1.FilesetSpec",
+        "members": {
+          "dataplexFileset": {"class": "message"}
+        }
+      },
+      "GoogleCloudDatacatalogV1GcsFileSpec": {
+        "message": "google.cloud.datacatalog.v1.GcsFileSpec",
+        "members": {
+          "gcsTimestamps": {"class": "message"},
+          "sizeBytes": {"class": "scalar"},
+          "filePath": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1GcsFilesetSpec": {
+        "message": "google.cloud.datacatalog.v1.GcsFilesetSpec",
+        "members": {
+          "filePatterns": {"class": "repeated"},
+          "sampleGcsFileSpecs": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogV1GraphSpec": {
+        "message": null,
+        "unmatched": ["edgeTables", "name", "nodeTables"]
+      },
+      "GoogleCloudDatacatalogV1GraphSpecGraphElementTable": {
+        "message": null,
+        "unmatched": ["alias", "dataSource", "destinationNodeReference", "dynamicLabelColumn", "dynamicPropertiesColumn", "elementKeys", "inputSource", "kind", "labelAndProperties", "sourceNodeReference"]
+      },
+      "GoogleCloudDatacatalogV1GraphSpecGraphElementTableGraphNodeReference": {
+        "message": null,
+        "unmatched": ["edgeTableColumns", "nodeAlias", "nodeTableColumns"]
+      },
+      "GoogleCloudDatacatalogV1GraphSpecGraphElementTableLabelAndProperties": {
+        "message": null,
+        "unmatched": ["label", "properties"]
+      },
+      "GoogleCloudDatacatalogV1GraphSpecGraphElementTableProperty": {
+        "message": null,
+        "unmatched": ["name", "type"]
+      },
+      "GoogleCloudDatacatalogV1ImportEntriesMetadata": {
+        "message": "google.cloud.datacatalog.v1.ImportEntriesMetadata",
+        "members": {
+          "state": {"class": "enum", "zero": "IMPORT_STATE_UNSPECIFIED"},
+          "errors": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ImportEntriesResponse": {
+        "message": "google.cloud.datacatalog.v1.ImportEntriesResponse",
+        "members": {
+          "deletedEntriesCount": {"class": "optional"},
+          "upsertedEntriesCount": {"class": "optional"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ImportTaxonomiesRequest": {
+        "message": "google.cloud.datacatalog.v1.ImportTaxonomiesRequest",
+        "members": {
+          "inlineSource": {"class": "oneof", "oneof": "source"},
+          "crossRegionalSource": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ImportTaxonomiesResponse": {
+        "message": "google.cloud.datacatalog.v1.ImportTaxonomiesResponse",
+        "members": {
+          "taxonomies": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogV1InlineSource": {
+        "message": "google.cloud.datacatalog.v1.InlineSource",
+        "members": {
+          "taxonomies": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ListPolicyTagsResponse": {
+        "message": "google.cloud.datacatalog.v1.ListPolicyTagsResponse",
+        "members": {
+          "policyTags": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ListTaxonomiesResponse": {
+        "message": "google.cloud.datacatalog.v1.ListTaxonomiesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "taxonomies": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogV1LookerSystemSpec": {
+        "message": "google.cloud.datacatalog.v1.LookerSystemSpec",
+        "members": {
+          "parentViewDisplayName": {"class": "scalar"},
+          "parentInstanceId": {"class": "scalar"},
+          "parentModelId": {"class": "scalar"},
+          "parentModelDisplayName": {"class": "scalar"},
+          "parentViewId": {"class": "scalar"},
+          "parentInstanceDisplayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1MigrationConfig": {
+        "message": "google.cloud.datacatalog.v1.MigrationConfig",
+        "members": {
+          "catalogUiExperience": {"class": "enum", "zero": "CATALOG_UI_EXPERIENCE_UNSPECIFIED"},
+          "tagTemplateMigration": {"class": "enum", "zero": "TAG_TEMPLATE_MIGRATION_UNSPECIFIED"},
+          "templateMigrationEnabledTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ModelSpec": {
+        "message": "google.cloud.datacatalog.v1.ModelSpec",
+        "members": {
+          "vertexModelSpec": {"class": "oneof", "oneof": "system_spec"}
+        }
+      },
+      "GoogleCloudDatacatalogV1OrganizationConfig": {
+        "message": "google.cloud.datacatalog.v1.OrganizationConfig",
+        "members": {
+          "config": {"class": "map"}
+        }
+      },
+      "GoogleCloudDatacatalogV1PersonalDetails": {
+        "message": "google.cloud.datacatalog.v1.PersonalDetails",
+        "members": {
+          "starTime": {"class": "message", "wkt": "Timestamp"},
+          "starred": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1PhysicalSchema": {
+        "message": "google.cloud.datacatalog.v1.PhysicalSchema",
+        "members": {
+          "parquet": {"class": "oneof", "oneof": "schema"},
+          "protobuf": {"class": "oneof", "oneof": "schema"},
+          "avro": {"class": "oneof", "oneof": "schema"},
+          "orc": {"class": "oneof", "oneof": "schema"},
+          "csv": {"class": "oneof", "oneof": "schema"},
+          "thrift": {"class": "oneof", "oneof": "schema"}
+        }
+      },
+      "GoogleCloudDatacatalogV1PhysicalSchemaAvroSchema": {
+        "message": "google.cloud.datacatalog.v1.PhysicalSchema.AvroSchema",
+        "members": {
+          "text": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1PhysicalSchemaProtobufSchema": {
+        "message": "google.cloud.datacatalog.v1.PhysicalSchema.ProtobufSchema",
+        "members": {
+          "text": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1PhysicalSchemaThriftSchema": {
+        "message": "google.cloud.datacatalog.v1.PhysicalSchema.ThriftSchema",
+        "members": {
+          "text": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1PolicyTag": {
+        "message": "google.cloud.datacatalog.v1.PolicyTag",
+        "members": {
+          "childPolicyTags": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "parentPolicyTag": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ReconcileTagsMetadata": {
+        "message": "google.cloud.datacatalog.v1.ReconcileTagsMetadata",
+        "members": {
+          "errors": {"class": "map"},
+          "state": {"class": "enum", "zero": "RECONCILIATION_STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ReconcileTagsResponse": {
+        "message": "google.cloud.datacatalog.v1.ReconcileTagsResponse",
+        "members": {
+          "createdTagsCount": {"class": "scalar"},
+          "deletedTagsCount": {"class": "scalar"},
+          "updatedTagsCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ReplaceTaxonomyRequest": {
+        "message": "google.cloud.datacatalog.v1.ReplaceTaxonomyRequest",
+        "members": {
+          "serializedTaxonomy": {"class": "message"}
+        }
+      },
+      "GoogleCloudDatacatalogV1RoutineSpec": {
+        "message": "google.cloud.datacatalog.v1.RoutineSpec",
+        "members": {
+          "returnType": {"class": "scalar"},
+          "routineType": {"class": "enum", "zero": "ROUTINE_TYPE_UNSPECIFIED"},
+          "language": {"class": "scalar"},
+          "bigqueryRoutineSpec": {"class": "oneof", "oneof": "system_spec"},
+          "routineArguments": {"class": "repeated"},
+          "definitionBody": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1RoutineSpecArgument": {
+        "message": "google.cloud.datacatalog.v1.RoutineSpec.Argument",
+        "members": {
+          "type": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "mode": {"class": "enum", "zero": "MODE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogV1Schema": {
+        "message": "google.cloud.datacatalog.v1.Schema",
+        "members": {
+          "columns": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogV1SearchCatalogRequest": {
+        "message": "google.cloud.datacatalog.v1.SearchCatalogRequest",
+        "members": {
+          "orderBy": {"class": "scalar"},
+          "adminSearch": {"class": "scalar"},
+          "pageToken": {"class": "scalar"},
+          "scope": {"class": "message"},
+          "pageSize": {"class": "scalar"},
+          "query": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1SearchCatalogRequestScope": {
+        "message": "google.cloud.datacatalog.v1.SearchCatalogRequest.Scope",
+        "members": {
+          "includeGcpPublicDatasets": {"class": "scalar"},
+          "starredOnly": {"class": "scalar"},
+          "includeOrgIds": {"class": "repeated"},
+          "includeProjectIds": {"class": "repeated"},
+          "restrictedLocations": {"class": "repeated"},
+          "includePublicTagTemplates": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1SearchCatalogResponse": {
+        "message": "google.cloud.datacatalog.v1.SearchCatalogResponse",
+        "members": {
+          "totalSize": {"class": "scalar"},
+          "nextPageToken": {"class": "scalar"},
+          "results": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogV1SearchCatalogResult": {
+        "message": "google.cloud.datacatalog.v1.SearchCatalogResult",
+        "members": {
+          "fullyQualifiedName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "searchResultSubtype": {"class": "scalar"},
+          "integratedSystem": {"class": "oneof", "oneof": "system", "zero": "INTEGRATED_SYSTEM_UNSPECIFIED"},
+          "linkedResource": {"class": "scalar"},
+          "userSpecifiedSystem": {"class": "oneof", "oneof": "system"},
+          "modifyTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "searchResultType": {"class": "enum", "zero": "SEARCH_RESULT_TYPE_UNSPECIFIED"},
+          "relativeResourceName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1SerializedPolicyTag": {
+        "message": "google.cloud.datacatalog.v1.SerializedPolicyTag",
+        "members": {
+          "description": {"class": "scalar"},
+          "childPolicyTags": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "policyTag": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1SerializedTaxonomy": {
+        "message": "google.cloud.datacatalog.v1.SerializedTaxonomy",
+        "members": {
+          "activatedPolicyTypes": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "policyTags": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ServiceSpec": {
+        "message": "google.cloud.datacatalog.v1.ServiceSpec",
+        "members": {
+          "cloudBigtableInstanceSpec": {"class": "oneof", "oneof": "system_spec"}
+        }
+      },
+      "GoogleCloudDatacatalogV1SetConfigRequest": {
+        "message": "google.cloud.datacatalog.v1.SetConfigRequest",
+        "members": {
+          "tagTemplateMigration": {"class": "oneof", "oneof": "configuration", "zero": "TAG_TEMPLATE_MIGRATION_UNSPECIFIED"},
+          "catalogUiExperience": {"class": "oneof", "oneof": "configuration", "zero": "CATALOG_UI_EXPERIENCE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogV1SpannerTableSpec": {
+        "message": null,
+        "unmatched": ["foreignKeys", "primaryKey"]
+      },
+      "GoogleCloudDatacatalogV1SpannerTableSpecSpannerForeignKey": {
+        "message": null,
+        "unmatched": ["columnMappings", "entry", "name"]
+      },
+      "GoogleCloudDatacatalogV1SpannerTableSpecSpannerForeignKeyForeignKeyColumnMapping": {
+        "message": null,
+        "unmatched": ["column", "referenceColumn"]
+      },
+      "GoogleCloudDatacatalogV1SpannerTableSpecSpannerPrimaryKey": {
+        "message": null,
+        "unmatched": ["columns"]
+      },
+      "GoogleCloudDatacatalogV1SqlDatabaseSystemSpec": {
+        "message": "google.cloud.datacatalog.v1.SqlDatabaseSystemSpec",
+        "members": {
+          "databaseVersion": {"class": "scalar"},
+          "instanceHost": {"class": "scalar"},
+          "sqlEngine": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1StorageProperties": {
+        "message": "google.cloud.datacatalog.v1.StorageProperties",
+        "members": {
+          "filePattern": {"class": "repeated"},
+          "fileType": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1SystemTimestamps": {
+        "message": "google.cloud.datacatalog.v1.SystemTimestamps",
+        "members": {
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDatacatalogV1TableSpec": {
+        "message": "google.cloud.datacatalog.v1.TableSpec",
+        "members": {
+          "groupedEntry": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1Tag": {
+        "message": "google.cloud.datacatalog.v1.Tag",
+        "members": {
+          "templateDisplayName": {"class": "scalar"},
+          "column": {"class": "oneof", "oneof": "scope"},
+          "fields": {"class": "map"},
+          "name": {"class": "scalar"},
+          "dataplexTransferStatus": {"class": "enum", "zero": "DATAPLEX_TRANSFER_STATUS_UNSPECIFIED"},
+          "template": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1TagField": {
+        "message": "google.cloud.datacatalog.v1.TagField",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "doubleValue": {"class": "oneof", "oneof": "kind"},
+          "richtextValue": {"class": "oneof", "oneof": "kind"},
+          "boolValue": {"class": "oneof", "oneof": "kind"},
+          "stringValue": {"class": "oneof", "oneof": "kind"},
+          "enumValue": {"class": "oneof", "oneof": "kind"},
+          "timestampValue": {"class": "oneof", "wkt": "Timestamp", "oneof": "kind"},
+          "order": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1TagFieldEnumValue": {
+        "message": "google.cloud.datacatalog.v1.TagField.EnumValue",
+        "members": {
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1TaggedEntry": {
+        "message": "google.cloud.datacatalog.v1.TaggedEntry",
+        "members": {
+          "v1Entry": {"class": "oneof", "oneof": "entry"},
+          "presentTags": {"class": "repeated"},
+          "absentTags": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogV1Taxonomy": {
+        "message": "google.cloud.datacatalog.v1.Taxonomy",
+        "members": {
+          "service": {"class": "message"},
+          "description": {"class": "scalar"},
+          "taxonomyTimestamps": {"class": "message"},
+          "policyTagCount": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "activatedPolicyTypes": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1TaxonomyService": {
+        "message": "google.cloud.datacatalog.v1.Taxonomy.Service",
+        "members": {
+          "name": {"class": "enum", "zero": "MANAGING_SYSTEM_UNSPECIFIED"},
+          "identity": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1UsageSignal": {
+        "message": "google.cloud.datacatalog.v1.UsageSignal",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "commonUsageWithinTimeRange": {"class": "map"},
+          "favoriteCount": {"class": "optional"},
+          "usageWithinTimeRange": {"class": "map"}
+        }
+      },
+      "GoogleCloudDatacatalogV1UsageStats": {
+        "message": "google.cloud.datacatalog.v1.UsageStats",
+        "members": {
+          "totalFailures": {"class": "scalar"},
+          "totalExecutionTimeForCompletionsMillis": {"class": "scalar"},
+          "totalCompletions": {"class": "scalar"},
+          "totalCancellations": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1VertexDatasetSpec": {
+        "message": "google.cloud.datacatalog.v1.VertexDatasetSpec",
+        "members": {
+          "dataItemCount": {"class": "scalar"},
+          "dataType": {"class": "enum", "zero": "DATA_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogV1VertexModelSourceInfo": {
+        "message": "google.cloud.datacatalog.v1.VertexModelSourceInfo",
+        "members": {
+          "copy": {"class": "scalar"},
+          "sourceType": {"class": "enum", "zero": "MODEL_SOURCE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogV1VertexModelSpec": {
+        "message": "google.cloud.datacatalog.v1.VertexModelSpec",
+        "members": {
+          "versionDescription": {"class": "scalar"},
+          "vertexModelSourceInfo": {"class": "message"},
+          "versionId": {"class": "scalar"},
+          "versionAliases": {"class": "repeated"},
+          "containerImageUri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogV1ViewSpec": {
+        "message": "google.cloud.datacatalog.v1.ViewSpec",
+        "members": {
+          "viewQuery": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      }
+    }
+  }
+}

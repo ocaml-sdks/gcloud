@@ -1,0 +1,147 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of cloudtrace:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.devtools.cloudtrace.v2"
+    ],
+    "schemas": {
+      "Annotation": {
+        "message": "google.devtools.cloudtrace.v2.Span.TimeEvent.Annotation",
+        "members": {
+          "description": {"class": "message"},
+          "attributes": {"class": "message"}
+        }
+      },
+      "AttributeValue": {
+        "message": "google.devtools.cloudtrace.v2.AttributeValue",
+        "members": {
+          "intValue": {"class": "oneof", "oneof": "value"},
+          "boolValue": {"class": "oneof", "oneof": "value"},
+          "stringValue": {"class": "oneof", "oneof": "value"}
+        }
+      },
+      "Attributes": {
+        "message": "google.devtools.cloudtrace.v2.Span.Attributes",
+        "members": {
+          "droppedAttributesCount": {"class": "scalar"},
+          "attributeMap": {"class": "map"}
+        }
+      },
+      "BatchWriteSpansRequest": {
+        "message": "google.devtools.cloudtrace.v2.BatchWriteSpansRequest",
+        "members": {
+          "spans": {"class": "repeated"}
+        }
+      },
+      "Link": {
+        "message": "google.devtools.cloudtrace.v2.Span.Link",
+        "members": {
+          "attributes": {"class": "message"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "traceId": {"class": "scalar"},
+          "spanId": {"class": "scalar"}
+        }
+      },
+      "Links": {
+        "message": "google.devtools.cloudtrace.v2.Span.Links",
+        "members": {
+          "link": {"class": "repeated"},
+          "droppedLinksCount": {"class": "scalar"}
+        }
+      },
+      "MessageEvent": {
+        "message": "google.devtools.cloudtrace.v2.Span.TimeEvent.MessageEvent",
+        "members": {
+          "uncompressedSizeBytes": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "compressedSizeBytes": {"class": "scalar"}
+        }
+      },
+      "Module": {
+        "message": "google.devtools.cloudtrace.v2.Module",
+        "members": {
+          "module": {"class": "message"},
+          "buildId": {"class": "message"}
+        }
+      },
+      "Span": {
+        "message": "google.devtools.cloudtrace.v2.Span",
+        "members": {
+          "stackTrace": {"class": "message"},
+          "timeEvents": {"class": "message"},
+          "spanKind": {"class": "enum", "zero": "SPAN_KIND_UNSPECIFIED"},
+          "parentSpanId": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "sameProcessAsParentSpan": {"class": "message", "wrapper": "BoolValue"},
+          "links": {"class": "message"},
+          "status": {"class": "message"},
+          "displayName": {"class": "message"},
+          "attributes": {"class": "message"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "spanId": {"class": "scalar"},
+          "childSpanCount": {"class": "message", "wrapper": "Int32Value"}
+        }
+      },
+      "StackFrame": {
+        "message": "google.devtools.cloudtrace.v2.StackTrace.StackFrame",
+        "members": {
+          "sourceVersion": {"class": "message"},
+          "originalFunctionName": {"class": "message"},
+          "lineNumber": {"class": "scalar"},
+          "fileName": {"class": "message"},
+          "functionName": {"class": "message"},
+          "columnNumber": {"class": "scalar"},
+          "loadModule": {"class": "message"}
+        }
+      },
+      "StackFrames": {
+        "message": "google.devtools.cloudtrace.v2.StackTrace.StackFrames",
+        "members": {
+          "droppedFramesCount": {"class": "scalar"},
+          "frame": {"class": "repeated"}
+        }
+      },
+      "StackTrace": {
+        "message": "google.devtools.cloudtrace.v2.StackTrace",
+        "members": {
+          "stackFrames": {"class": "message"},
+          "stackTraceHashId": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "TimeEvent": {
+        "message": "google.devtools.cloudtrace.v2.Span.TimeEvent",
+        "members": {
+          "time": {"class": "message", "wkt": "Timestamp"},
+          "annotation": {"class": "oneof", "oneof": "value"},
+          "messageEvent": {"class": "oneof", "oneof": "value"}
+        }
+      },
+      "TimeEvents": {
+        "message": "google.devtools.cloudtrace.v2.Span.TimeEvents",
+        "members": {
+          "droppedMessageEventsCount": {"class": "scalar"},
+          "timeEvent": {"class": "repeated"},
+          "droppedAnnotationsCount": {"class": "scalar"}
+        }
+      },
+      "TruncatableString": {
+        "message": "google.devtools.cloudtrace.v2.TruncatableString",
+        "members": {
+          "value": {"class": "scalar"},
+          "truncatedByteCount": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1151 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of firestore:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.firestore.admin.v1",
+      "google.firestore.v1"
+    ],
+    "schemas": {
+      "Aggregation": {
+        "message": "google.firestore.v1.StructuredAggregationQuery.Aggregation",
+        "members": {
+          "sum": {"class": "oneof", "oneof": "operator"},
+          "avg": {"class": "oneof", "oneof": "operator"},
+          "count": {"class": "oneof", "oneof": "operator"},
+          "alias": {"class": "scalar"}
+        }
+      },
+      "AggregationResult": {
+        "message": "google.firestore.v1.AggregationResult",
+        "members": {
+          "aggregateFields": {"class": "map"}
+        }
+      },
+      "ArrayValue": {
+        "message": "google.firestore.v1.ArrayValue",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      },
+      "Avg": {
+        "message": "google.firestore.v1.StructuredAggregationQuery.Aggregation.Avg",
+        "members": {
+          "field": {"class": "message"}
+        }
+      },
+      "BatchGetDocumentsRequest": {
+        "message": "google.firestore.v1.BatchGetDocumentsRequest",
+        "members": {
+          "mask": {"class": "message"},
+          "transaction": {"class": "oneof", "oneof": "consistency_selector"},
+          "newTransaction": {"class": "oneof", "oneof": "consistency_selector"},
+          "documents": {"class": "repeated"},
+          "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "consistency_selector"},
+          "requestOptions": {"class": "message"}
+        }
+      },
+      "BatchGetDocumentsResponse": {
+        "message": "google.firestore.v1.BatchGetDocumentsResponse",
+        "members": {
+          "missing": {"class": "oneof", "oneof": "result"},
+          "transaction": {"class": "scalar"},
+          "readTime": {"class": "message", "wkt": "Timestamp"},
+          "found": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "BatchWriteRequest": {
+        "message": "google.firestore.v1.BatchWriteRequest",
+        "members": {
+          "writes": {"class": "repeated"},
+          "requestOptions": {"class": "message"},
+          "labels": {"class": "map"}
+        }
+      },
+      "BatchWriteResponse": {
+        "message": "google.firestore.v1.BatchWriteResponse",
+        "members": {
+          "status": {"class": "repeated"},
+          "writeResults": {"class": "repeated"}
+        }
+      },
+      "BeginTransactionRequest": {
+        "message": "google.firestore.v1.BeginTransactionRequest",
+        "members": {
+          "requestOptions": {"class": "message"},
+          "options": {"class": "message"}
+        }
+      },
+      "BeginTransactionResponse": {
+        "message": "google.firestore.v1.BeginTransactionResponse",
+        "members": {
+          "transaction": {"class": "scalar"}
+        }
+      },
+      "BitSequence": {
+        "message": "google.firestore.v1.BitSequence",
+        "members": {
+          "bitmap": {"class": "scalar"},
+          "padding": {"class": "scalar"}
+        }
+      },
+      "BloomFilter": {
+        "message": "google.firestore.v1.BloomFilter",
+        "members": {
+          "bits": {"class": "message"},
+          "hashCount": {"class": "scalar"}
+        }
+      },
+      "CollectionSelector": {
+        "message": "google.firestore.v1.StructuredQuery.CollectionSelector",
+        "members": {
+          "collectionId": {"class": "scalar"},
+          "allDescendants": {"class": "scalar"}
+        }
+      },
+      "CommitRequest": {
+        "message": "google.firestore.v1.CommitRequest",
+        "members": {
+          "writes": {"class": "repeated"},
+          "transaction": {"class": "scalar"},
+          "requestOptions": {"class": "message"}
+        }
+      },
+      "CommitResponse": {
+        "message": "google.firestore.v1.CommitResponse",
+        "members": {
+          "writeResults": {"class": "repeated"},
+          "commitTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CompositeFilter": {
+        "message": "google.firestore.v1.StructuredQuery.CompositeFilter",
+        "members": {
+          "op": {"class": "enum", "zero": "OPERATOR_UNSPECIFIED"},
+          "filters": {"class": "repeated"}
+        }
+      },
+      "Count": {
+        "message": "google.firestore.v1.StructuredAggregationQuery.Aggregation.Count",
+        "members": {
+          "upTo": {"class": "message", "wrapper": "Int64Value"}
+        }
+      },
+      "Cursor": {
+        "message": "google.firestore.v1.Cursor",
+        "members": {
+          "before": {"class": "scalar"},
+          "values": {"class": "repeated"}
+        }
+      },
+      "Document": {
+        "message": "google.firestore.v1.Document",
+        "members": {
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "fields": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "DocumentChange": {
+        "message": "google.firestore.v1.DocumentChange",
+        "members": {
+          "document": {"class": "message"},
+          "removedTargetIds": {"class": "repeated"},
+          "targetIds": {"class": "repeated"}
+        }
+      },
+      "DocumentDelete": {
+        "message": "google.firestore.v1.DocumentDelete",
+        "members": {
+          "document": {"class": "scalar"},
+          "removedTargetIds": {"class": "repeated"},
+          "readTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "DocumentMask": {
+        "message": "google.firestore.v1.DocumentMask",
+        "members": {
+          "fieldPaths": {"class": "repeated"}
+        }
+      },
+      "DocumentRemove": {
+        "message": "google.firestore.v1.DocumentRemove",
+        "members": {
+          "document": {"class": "scalar"},
+          "readTime": {"class": "message", "wkt": "Timestamp"},
+          "removedTargetIds": {"class": "repeated"}
+        }
+      },
+      "DocumentTransform": {
+        "message": "google.firestore.v1.DocumentTransform",
+        "members": {
+          "document": {"class": "scalar"},
+          "fieldTransforms": {"class": "repeated"}
+        }
+      },
+      "DocumentsTarget": {
+        "message": "google.firestore.v1.Target.DocumentsTarget",
+        "members": {
+          "documents": {"class": "repeated"}
+        }
+      },
+      "ExecutePipelineRequest": {
+        "message": "google.firestore.v1.ExecutePipelineRequest",
+        "members": {
+          "autoCommitTransaction": {"class": "scalar"},
+          "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "consistency_selector"},
+          "newTransaction": {"class": "oneof", "oneof": "consistency_selector"},
+          "structuredPipeline": {"class": "oneof", "oneof": "pipeline_type"},
+          "transaction": {"class": "oneof", "oneof": "consistency_selector"},
+          "requestOptions": {"class": "message"}
+        }
+      },
+      "ExecutePipelineResponse": {
+        "message": "google.firestore.v1.ExecutePipelineResponse",
+        "members": {
+          "results": {"class": "repeated"},
+          "transaction": {"class": "scalar"},
+          "executionTime": {"class": "message", "wkt": "Timestamp"},
+          "explainStats": {"class": "message"}
+        }
+      },
+      "ExecutionStats": {
+        "message": "google.firestore.v1.ExecutionStats",
+        "members": {
+          "readOperations": {"class": "scalar"},
+          "resultsReturned": {"class": "scalar"},
+          "debugStats": {"class": "message", "wkt": "Struct"},
+          "executionDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "ExistenceFilter": {
+        "message": "google.firestore.v1.ExistenceFilter",
+        "members": {
+          "count": {"class": "scalar"},
+          "unchangedNames": {"class": "message"},
+          "targetId": {"class": "scalar"}
+        }
+      },
+      "ExplainMetrics": {
+        "message": "google.firestore.v1.ExplainMetrics",
+        "members": {
+          "planSummary": {"class": "message"},
+          "executionStats": {"class": "message"}
+        }
+      },
+      "ExplainOptions": {
+        "message": "google.firestore.v1.ExplainOptions",
+        "members": {
+          "analyze": {"class": "scalar"}
+        }
+      },
+      "ExplainStats": {
+        "message": "google.firestore.v1.ExplainStats",
+        "members": {
+          "data": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "FieldFilter": {
+        "message": "google.firestore.v1.StructuredQuery.FieldFilter",
+        "members": {
+          "op": {"class": "enum", "zero": "OPERATOR_UNSPECIFIED"},
+          "field": {"class": "message"},
+          "value": {"class": "message"}
+        }
+      },
+      "FieldReference": {
+        "message": "google.firestore.v1.StructuredQuery.FieldReference",
+        "members": {
+          "fieldPath": {"class": "scalar"}
+        }
+      },
+      "FieldTransform": {
+        "message": "google.firestore.v1.DocumentTransform.FieldTransform",
+        "members": {
+          "increment": {"class": "oneof", "oneof": "transform_type"},
+          "removeAllFromArray": {"class": "oneof", "oneof": "transform_type"},
+          "appendMissingElements": {"class": "oneof", "oneof": "transform_type"},
+          "maximum": {"class": "oneof", "oneof": "transform_type"},
+          "minimum": {"class": "oneof", "oneof": "transform_type"},
+          "fieldPath": {"class": "scalar"},
+          "setToServerValue": {"class": "oneof", "oneof": "transform_type", "zero": "SERVER_VALUE_UNSPECIFIED"}
+        }
+      },
+      "Filter": {
+        "message": "google.firestore.v1.StructuredQuery.Filter",
+        "members": {
+          "unaryFilter": {"class": "oneof", "oneof": "filter_type"},
+          "compositeFilter": {"class": "oneof", "oneof": "filter_type"},
+          "fieldFilter": {"class": "oneof", "oneof": "filter_type"}
+        }
+      },
+      "FindNearest": {
+        "message": "google.firestore.v1.StructuredQuery.FindNearest",
+        "members": {
+          "distanceResultField": {"class": "scalar"},
+          "queryVector": {"class": "message"},
+          "limit": {"class": "message", "wrapper": "Int32Value"},
+          "vectorField": {"class": "message"},
+          "distanceThreshold": {"class": "message", "wrapper": "DoubleValue"},
+          "distanceMeasure": {"class": "enum", "zero": "DISTANCE_MEASURE_UNSPECIFIED"}
+        }
+      },
+      "Function": {
+        "message": "google.firestore.v1.Function",
+        "members": {
+          "name": {"class": "scalar"},
+          "args": {"class": "repeated"},
+          "options": {"class": "map"}
+        }
+      },
+      "GoogleFirestoreAdminV1Backup": {
+        "message": "google.firestore.admin.v1.Backup",
+        "members": {
+          "database": {"class": "scalar"},
+          "databaseUid": {"class": "scalar"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "stats": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "snapshotTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1BackupSchedule": {
+        "message": "google.firestore.admin.v1.BackupSchedule",
+        "members": {
+          "retention": {"class": "message", "wkt": "Duration"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "weeklyRecurrence": {"class": "oneof", "oneof": "recurrence"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "dailyRecurrence": {"class": "oneof", "oneof": "recurrence"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1BackupSource": {
+        "message": "google.firestore.admin.v1.Database.SourceInfo.BackupSource",
+        "members": {
+          "backup": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1BulkDeleteDocumentsMetadata": {
+        "message": "google.firestore.admin.v1.BulkDeleteDocumentsMetadata",
+        "members": {
+          "progressBytes": {"class": "message"},
+          "operationState": {"class": "enum", "zero": "OPERATION_STATE_UNSPECIFIED"},
+          "namespaceIds": {"class": "repeated"},
+          "progressDocuments": {"class": "message"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "collectionIds": {"class": "repeated"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "snapshotTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleFirestoreAdminV1BulkDeleteDocumentsRequest": {
+        "message": "google.firestore.admin.v1.BulkDeleteDocumentsRequest",
+        "members": {
+          "namespaceIds": {"class": "repeated"},
+          "collectionIds": {"class": "repeated"}
+        }
+      },
+      "GoogleFirestoreAdminV1ChangeStream": {
+        "message": null,
+        "unmatched": ["collectionGroupScope", "createTime", "databaseScope", "etag", "name", "retentionPeriod", "startTime", "updateTime"]
+      },
+      "GoogleFirestoreAdminV1CloneDatabaseMetadata": {
+        "message": "google.firestore.admin.v1.CloneDatabaseMetadata",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "progressPercentage": {"class": "message"},
+          "pitrSnapshot": {"class": "message"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "database": {"class": "scalar"},
+          "operationState": {"class": "enum", "zero": "OPERATION_STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleFirestoreAdminV1CloneDatabaseRequest": {
+        "message": "google.firestore.admin.v1.CloneDatabaseRequest",
+        "members": {
+          "pitrSnapshot": {"class": "message"},
+          "databaseId": {"class": "scalar"},
+          "encryptionConfig": {"class": "message"},
+          "tags": {"class": "map"}
+        }
+      },
+      "GoogleFirestoreAdminV1CmekConfig": {
+        "message": "google.firestore.admin.v1.Database.CmekConfig",
+        "members": {
+          "kmsKeyName": {"class": "scalar"},
+          "activeKeyVersion": {"class": "repeated"}
+        }
+      },
+      "GoogleFirestoreAdminV1CollectionGroupScope": {
+        "message": null,
+        "unmatched": ["collectionGroupId"]
+      },
+      "GoogleFirestoreAdminV1CustomerManagedEncryptionOptions": {
+        "message": "google.firestore.admin.v1.Database.EncryptionConfig.CustomerManagedEncryptionOptions",
+        "members": {
+          "kmsKeyName": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1Database": {
+        "message": "google.firestore.admin.v1.Database",
+        "members": {
+          "mongodbCompatibleDataAccessMode": {"class": "enum", "zero": "DATA_ACCESS_MODE_UNSPECIFIED"},
+          "databaseEdition": {"class": "enum", "zero": "DATABASE_EDITION_UNSPECIFIED"},
+          "tags": {"class": "map"},
+          "name": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "locationId": {"class": "scalar"},
+          "firestoreDataAccessMode": {"class": "enum", "zero": "DATA_ACCESS_MODE_UNSPECIFIED"},
+          "type": {"class": "enum", "zero": "DATABASE_TYPE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "cmekConfig": {"class": "message"},
+          "deleteProtectionState": {"class": "enum", "zero": "DELETE_PROTECTION_STATE_UNSPECIFIED"},
+          "realtimeUpdatesMode": {"class": "enum", "zero": "REALTIME_UPDATES_MODE_UNSPECIFIED"},
+          "sourceInfo": {"class": "message"},
+          "previousId": {"class": "scalar"},
+          "freeTier": {"class": "optional"},
+          "appEngineIntegrationMode": {"class": "enum", "zero": "APP_ENGINE_INTEGRATION_MODE_UNSPECIFIED"},
+          "uid": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "versionRetentionPeriod": {"class": "message", "wkt": "Duration"},
+          "concurrencyMode": {"class": "enum", "zero": "CONCURRENCY_MODE_UNSPECIFIED"},
+          "keyPrefix": {"class": "scalar"},
+          "earliestVersionTime": {"class": "message", "wkt": "Timestamp"},
+          "pointInTimeRecoveryEnablement": {"class": "enum", "zero": "POINT_IN_TIME_RECOVERY_ENABLEMENT_UNSPECIFIED"}
+        }
+      },
+      "GoogleFirestoreAdminV1EncryptionConfig": {
+        "message": "google.firestore.admin.v1.Database.EncryptionConfig",
+        "members": {
+          "googleDefaultEncryption": {"class": "oneof", "oneof": "encryption_type"},
+          "useSourceEncryption": {"class": "oneof", "oneof": "encryption_type"},
+          "customerManagedEncryption": {"class": "oneof", "oneof": "encryption_type"}
+        }
+      },
+      "GoogleFirestoreAdminV1ExportDocumentsMetadata": {
+        "message": "google.firestore.admin.v1.ExportDocumentsMetadata",
+        "members": {
+          "progressDocuments": {"class": "message"},
+          "outputUriPrefix": {"class": "scalar"},
+          "operationState": {"class": "enum", "zero": "OPERATION_STATE_UNSPECIFIED"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "collectionIds": {"class": "repeated"},
+          "namespaceIds": {"class": "repeated"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "progressBytes": {"class": "message"},
+          "snapshotTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleFirestoreAdminV1ExportDocumentsRequest": {
+        "message": "google.firestore.admin.v1.ExportDocumentsRequest",
+        "members": {
+          "collectionIds": {"class": "repeated"},
+          "namespaceIds": {"class": "repeated"},
+          "snapshotTime": {"class": "message", "wkt": "Timestamp"},
+          "outputUriPrefix": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1ExportDocumentsResponse": {
+        "message": "google.firestore.admin.v1.ExportDocumentsResponse",
+        "members": {
+          "outputUriPrefix": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1Field": {
+        "message": "google.firestore.admin.v1.Field",
+        "members": {
+          "name": {"class": "scalar"},
+          "ttlConfig": {"class": "message"},
+          "indexConfig": {"class": "message"}
+        }
+      },
+      "GoogleFirestoreAdminV1FieldOperationMetadata": {
+        "message": "google.firestore.admin.v1.FieldOperationMetadata",
+        "members": {
+          "field": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "progressDocuments": {"class": "message"},
+          "indexConfigDeltas": {"class": "repeated"},
+          "progressBytes": {"class": "message"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "ttlConfigDelta": {"class": "message"},
+          "state": {"class": "enum", "zero": "OPERATION_STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleFirestoreAdminV1ImportDocumentsMetadata": {
+        "message": "google.firestore.admin.v1.ImportDocumentsMetadata",
+        "members": {
+          "progressBytes": {"class": "message"},
+          "progressDocuments": {"class": "message"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "collectionIds": {"class": "repeated"},
+          "namespaceIds": {"class": "repeated"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "operationState": {"class": "enum", "zero": "OPERATION_STATE_UNSPECIFIED"},
+          "inputUriPrefix": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1ImportDocumentsRequest": {
+        "message": "google.firestore.admin.v1.ImportDocumentsRequest",
+        "members": {
+          "namespaceIds": {"class": "repeated"},
+          "inputUriPrefix": {"class": "scalar"},
+          "collectionIds": {"class": "repeated"}
+        }
+      },
+      "GoogleFirestoreAdminV1Index": {
+        "message": "google.firestore.admin.v1.Index",
+        "members": {
+          "shardCount": {"class": "scalar"},
+          "fields": {"class": "repeated"},
+          "density": {"class": "enum", "zero": "DENSITY_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "unique": {"class": "scalar"},
+          "apiScope": {"class": "enum", "zero": "ANY_API"},
+          "searchIndexOptions": {"class": "message"},
+          "multikey": {"class": "scalar"},
+          "queryScope": {"class": "enum", "zero": "QUERY_SCOPE_UNSPECIFIED"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleFirestoreAdminV1IndexConfig": {
+        "message": "google.firestore.admin.v1.Field.IndexConfig",
+        "members": {
+          "usesAncestorConfig": {"class": "scalar"},
+          "indexes": {"class": "repeated"},
+          "ancestorField": {"class": "scalar"},
+          "reverting": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1IndexConfigDelta": {
+        "message": "google.firestore.admin.v1.FieldOperationMetadata.IndexConfigDelta",
+        "members": {
+          "changeType": {"class": "enum", "zero": "CHANGE_TYPE_UNSPECIFIED"},
+          "index": {"class": "message"}
+        }
+      },
+      "GoogleFirestoreAdminV1IndexField": {
+        "message": "google.firestore.admin.v1.Index.IndexField",
+        "members": {
+          "order": {"class": "oneof", "oneof": "value_mode", "zero": "ORDER_UNSPECIFIED"},
+          "arrayConfig": {"class": "oneof", "oneof": "value_mode", "zero": "ARRAY_CONFIG_UNSPECIFIED"},
+          "fieldPath": {"class": "scalar"},
+          "searchConfig": {"class": "oneof", "oneof": "value_mode"},
+          "vectorConfig": {"class": "oneof", "oneof": "value_mode"}
+        }
+      },
+      "GoogleFirestoreAdminV1IndexOperationMetadata": {
+        "message": "google.firestore.admin.v1.IndexOperationMetadata",
+        "members": {
+          "index": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "OPERATION_STATE_UNSPECIFIED"},
+          "progressBytes": {"class": "message"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "progressDocuments": {"class": "message"}
+        }
+      },
+      "GoogleFirestoreAdminV1ListBackupSchedulesResponse": {
+        "message": "google.firestore.admin.v1.ListBackupSchedulesResponse",
+        "members": {
+          "backupSchedules": {"class": "repeated"}
+        }
+      },
+      "GoogleFirestoreAdminV1ListBackupsResponse": {
+        "message": "google.firestore.admin.v1.ListBackupsResponse",
+        "members": {
+          "backups": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "GoogleFirestoreAdminV1ListChangeStreamsResponse": {
+        "message": null,
+        "unmatched": ["changeStreams"]
+      },
+      "GoogleFirestoreAdminV1ListDatabasesResponse": {
+        "message": "google.firestore.admin.v1.ListDatabasesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "databases": {"class": "repeated"}
+        }
+      },
+      "GoogleFirestoreAdminV1ListFieldsResponse": {
+        "message": "google.firestore.admin.v1.ListFieldsResponse",
+        "members": {
+          "fields": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1ListIndexesResponse": {
+        "message": "google.firestore.admin.v1.ListIndexesResponse",
+        "members": {
+          "indexes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1ListUserCredsResponse": {
+        "message": "google.firestore.admin.v1.ListUserCredsResponse",
+        "members": {
+          "userCreds": {"class": "repeated"}
+        }
+      },
+      "GoogleFirestoreAdminV1PitrSnapshot": {
+        "message": "google.firestore.admin.v1.PitrSnapshot",
+        "members": {
+          "snapshotTime": {"class": "message", "wkt": "Timestamp"},
+          "database": {"class": "scalar"},
+          "databaseUid": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1Progress": {
+        "message": "google.firestore.admin.v1.Progress",
+        "members": {
+          "completedWork": {"class": "scalar"},
+          "estimatedWork": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1ResourceIdentity": {
+        "message": "google.firestore.admin.v1.UserCreds.ResourceIdentity",
+        "members": {
+          "principal": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1RestoreDatabaseMetadata": {
+        "message": "google.firestore.admin.v1.RestoreDatabaseMetadata",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "backup": {"class": "scalar"},
+          "database": {"class": "scalar"},
+          "progressPercentage": {"class": "message"},
+          "operationState": {"class": "enum", "zero": "OPERATION_STATE_UNSPECIFIED"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleFirestoreAdminV1RestoreDatabaseRequest": {
+        "message": "google.firestore.admin.v1.RestoreDatabaseRequest",
+        "members": {
+          "databaseId": {"class": "scalar"},
+          "backup": {"class": "scalar"},
+          "tags": {"class": "map"},
+          "encryptionConfig": {"class": "message"}
+        }
+      },
+      "GoogleFirestoreAdminV1SearchConfig": {
+        "message": "google.firestore.admin.v1.Index.IndexField.SearchConfig",
+        "members": {
+          "geoSpec": {"class": "message"},
+          "textSpec": {"class": "message"}
+        }
+      },
+      "GoogleFirestoreAdminV1SearchGeoSpec": {
+        "message": "google.firestore.admin.v1.Index.IndexField.SearchConfig.SearchGeoSpec",
+        "members": {
+          "geoJsonIndexingDisabled": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1SearchIndexOptions": {
+        "message": "google.firestore.admin.v1.Index.SearchIndexOptions",
+        "members": {
+          "textLanguage": {"class": "scalar"},
+          "textLanguageOverrideFieldPath": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1SearchTextIndexSpec": {
+        "message": "google.firestore.admin.v1.Index.IndexField.SearchConfig.SearchTextIndexSpec",
+        "members": {
+          "matchType": {"class": "enum", "zero": "TEXT_MATCH_TYPE_UNSPECIFIED"},
+          "indexType": {"class": "enum", "zero": "TEXT_INDEX_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleFirestoreAdminV1SearchTextSpec": {
+        "message": "google.firestore.admin.v1.Index.IndexField.SearchConfig.SearchTextSpec",
+        "members": {
+          "indexSpecs": {"class": "repeated"}
+        }
+      },
+      "GoogleFirestoreAdminV1SourceInfo": {
+        "message": "google.firestore.admin.v1.Database.SourceInfo",
+        "members": {
+          "backup": {"class": "oneof", "oneof": "source"},
+          "operation": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1Stats": {
+        "message": "google.firestore.admin.v1.Backup.Stats",
+        "members": {
+          "documentCount": {"class": "scalar"},
+          "indexCount": {"class": "scalar"},
+          "sizeBytes": {"class": "scalar"}
+        }
+      },
+      "GoogleFirestoreAdminV1TtlConfig": {
+        "message": "google.firestore.admin.v1.Field.TtlConfig",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "expirationOffset": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "GoogleFirestoreAdminV1TtlConfigDelta": {
+        "message": "google.firestore.admin.v1.FieldOperationMetadata.TtlConfigDelta",
+        "members": {
+          "changeType": {"class": "enum", "zero": "CHANGE_TYPE_UNSPECIFIED"},
+          "expirationOffset": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "GoogleFirestoreAdminV1UpdateDatabaseMetadata": {
+        "message": null,
+        "unmatched": ["endTime", "startTime", "state"]
+      },
+      "GoogleFirestoreAdminV1UserCreds": {
+        "message": "google.firestore.admin.v1.UserCreds",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "resourceIdentity": {"class": "oneof", "oneof": "UserCredsIdentity"},
+          "securePassword": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleFirestoreAdminV1VectorConfig": {
+        "message": "google.firestore.admin.v1.Index.IndexField.VectorConfig",
+        "members": {
+          "dimension": {"class": "scalar"},
+          "flat": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "GoogleFirestoreAdminV1WeeklyRecurrence": {
+        "message": "google.firestore.admin.v1.WeeklyRecurrence",
+        "members": {
+          "day": {"class": "enum", "zero": "DAY_OF_WEEK_UNSPECIFIED"}
+        }
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "LatLng": {
+        "message": "google.type.LatLng",
+        "members": {
+          "latitude": {"class": "scalar"},
+          "longitude": {"class": "scalar"}
+        }
+      },
+      "ListCollectionIdsRequest": {
+        "message": "google.firestore.v1.ListCollectionIdsRequest",
+        "members": {
+          "pageSize": {"class": "scalar"},
+          "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "consistency_selector"},
+          "pageToken": {"class": "scalar"},
+          "requestOptions": {"class": "message"}
+        }
+      },
+      "ListCollectionIdsResponse": {
+        "message": "google.firestore.v1.ListCollectionIdsResponse",
+        "members": {
+          "collectionIds": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDocumentsResponse": {
+        "message": "google.firestore.v1.ListDocumentsResponse",
+        "members": {
+          "documents": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListenRequest": {
+        "message": "google.firestore.v1.ListenRequest",
+        "members": {
+          "labels": {"class": "map"},
+          "requestOptions": {"class": "message"},
+          "addTarget": {"class": "oneof", "oneof": "target_change"},
+          "removeTarget": {"class": "oneof", "oneof": "target_change"}
+        }
+      },
+      "ListenResponse": {
+        "message": "google.firestore.v1.ListenResponse",
+        "members": {
+          "filter": {"class": "oneof", "oneof": "response_type"},
+          "documentDelete": {"class": "oneof", "oneof": "response_type"},
+          "documentRemove": {"class": "oneof", "oneof": "response_type"},
+          "targetChange": {"class": "oneof", "oneof": "response_type"},
+          "documentChange": {"class": "oneof", "oneof": "response_type"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"}
+        }
+      },
+      "MapValue": {
+        "message": "google.firestore.v1.MapValue",
+        "members": {
+          "fields": {"class": "map"}
+        }
+      },
+      "Order": {
+        "message": "google.firestore.v1.StructuredQuery.Order",
+        "members": {
+          "direction": {"class": "enum", "zero": "DIRECTION_UNSPECIFIED"},
+          "field": {"class": "message"}
+        }
+      },
+      "PartitionQueryRequest": {
+        "message": "google.firestore.v1.PartitionQueryRequest",
+        "members": {
+          "partitionCount": {"class": "scalar"},
+          "requestOptions": {"class": "message"},
+          "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "consistency_selector"},
+          "structuredQuery": {"class": "oneof", "oneof": "query_type"},
+          "pageToken": {"class": "scalar"},
+          "pageSize": {"class": "scalar"}
+        }
+      },
+      "PartitionQueryResponse": {
+        "message": "google.firestore.v1.PartitionQueryResponse",
+        "members": {
+          "partitions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Pipeline": {
+        "message": "google.firestore.v1.Pipeline",
+        "members": {
+          "stages": {"class": "repeated"}
+        }
+      },
+      "PlanSummary": {
+        "message": "google.firestore.v1.PlanSummary",
+        "members": {
+          "indexesUsed": {"class": "repeated"}
+        }
+      },
+      "Precondition": {
+        "message": "google.firestore.v1.Precondition",
+        "members": {
+          "exists": {"class": "oneof", "oneof": "condition_type"},
+          "updateTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "condition_type"}
+        }
+      },
+      "Projection": {
+        "message": "google.firestore.v1.StructuredQuery.Projection",
+        "members": {
+          "fields": {"class": "repeated"}
+        }
+      },
+      "QueryTarget": {
+        "message": "google.firestore.v1.Target.QueryTarget",
+        "members": {
+          "parent": {"class": "scalar"},
+          "structuredQuery": {"class": "oneof", "oneof": "query_type"}
+        }
+      },
+      "ReadOnly": {
+        "message": "google.firestore.v1.TransactionOptions.ReadOnly",
+        "members": {
+          "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "consistency_selector"}
+        }
+      },
+      "ReadWrite": {
+        "message": "google.firestore.v1.TransactionOptions.ReadWrite",
+        "members": {
+          "concurrencyMode": {"class": "enum", "zero": "CONCURRENCY_MODE_UNSPECIFIED"},
+          "retryTransaction": {"class": "scalar"}
+        }
+      },
+      "RequestOptions": {
+        "message": "google.firestore.v1.RequestOptions",
+        "members": {
+          "requestTags": {"class": "repeated"}
+        }
+      },
+      "RollbackRequest": {
+        "message": "google.firestore.v1.RollbackRequest",
+        "members": {
+          "transaction": {"class": "scalar"},
+          "requestOptions": {"class": "message"}
+        }
+      },
+      "RunAggregationQueryRequest": {
+        "message": "google.firestore.v1.RunAggregationQueryRequest",
+        "members": {
+          "newTransaction": {"class": "oneof", "oneof": "consistency_selector"},
+          "transaction": {"class": "oneof", "oneof": "consistency_selector"},
+          "explainOptions": {"class": "message"},
+          "structuredAggregationQuery": {"class": "oneof", "oneof": "query_type"},
+          "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "consistency_selector"},
+          "requestOptions": {"class": "message"}
+        }
+      },
+      "RunAggregationQueryResponse": {
+        "message": "google.firestore.v1.RunAggregationQueryResponse",
+        "members": {
+          "explainMetrics": {"class": "message"},
+          "transaction": {"class": "scalar"},
+          "readTime": {"class": "message", "wkt": "Timestamp"},
+          "result": {"class": "message"}
+        }
+      },
+      "RunQueryRequest": {
+        "message": "google.firestore.v1.RunQueryRequest",
+        "members": {
+          "newTransaction": {"class": "oneof", "oneof": "consistency_selector"},
+          "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "consistency_selector"},
+          "explainOptions": {"class": "message"},
+          "transaction": {"class": "oneof", "oneof": "consistency_selector"},
+          "requestOptions": {"class": "message"},
+          "structuredQuery": {"class": "oneof", "oneof": "query_type"}
+        }
+      },
+      "RunQueryResponse": {
+        "message": "google.firestore.v1.RunQueryResponse",
+        "members": {
+          "document": {"class": "message"},
+          "readTime": {"class": "message", "wkt": "Timestamp"},
+          "skippedResults": {"class": "scalar"},
+          "done": {"class": "oneof", "oneof": "continuation_selector"},
+          "transaction": {"class": "scalar"},
+          "explainMetrics": {"class": "message"}
+        }
+      },
+      "Stage": {
+        "message": "google.firestore.v1.Pipeline.Stage",
+        "members": {
+          "options": {"class": "map"},
+          "name": {"class": "scalar"},
+          "args": {"class": "repeated"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "StructuredAggregationQuery": {
+        "message": "google.firestore.v1.StructuredAggregationQuery",
+        "members": {
+          "aggregations": {"class": "repeated"},
+          "structuredQuery": {"class": "oneof", "oneof": "query_type"}
+        }
+      },
+      "StructuredPipeline": {
+        "message": "google.firestore.v1.StructuredPipeline",
+        "members": {
+          "options": {"class": "map"},
+          "pipeline": {"class": "message"}
+        }
+      },
+      "StructuredQuery": {
+        "message": "google.firestore.v1.StructuredQuery",
+        "members": {
+          "offset": {"class": "scalar"},
+          "from": {"class": "repeated"},
+          "startAt": {"class": "message"},
+          "orderBy": {"class": "repeated"},
+          "select": {"class": "message"},
+          "where": {"class": "message"},
+          "limit": {"class": "message", "wrapper": "Int32Value"},
+          "findNearest": {"class": "message"},
+          "endAt": {"class": "message"}
+        }
+      },
+      "Sum": {
+        "message": "google.firestore.v1.StructuredAggregationQuery.Aggregation.Sum",
+        "members": {
+          "field": {"class": "message"}
+        }
+      },
+      "Target": {
+        "message": "google.firestore.v1.Target",
+        "members": {
+          "query": {"class": "oneof", "oneof": "target_type"},
+          "documents": {"class": "oneof", "oneof": "target_type"},
+          "resumeToken": {"class": "oneof", "oneof": "resume_type"},
+          "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "resume_type"},
+          "targetId": {"class": "scalar"},
+          "expectedCount": {"class": "message", "wrapper": "Int32Value"},
+          "once": {"class": "scalar"}
+        }
+      },
+      "TargetChange": {
+        "message": "google.firestore.v1.TargetChange",
+        "members": {
+          "resumeToken": {"class": "scalar"},
+          "cause": {"class": "message"},
+          "readTime": {"class": "message", "wkt": "Timestamp"},
+          "targetIds": {"class": "repeated"},
+          "targetChangeType": {"class": "enum", "zero": "NO_CHANGE"}
+        }
+      },
+      "TransactionOptions": {
+        "message": "google.firestore.v1.TransactionOptions",
+        "members": {
+          "readOnly": {"class": "oneof", "oneof": "mode"},
+          "readWrite": {"class": "oneof", "oneof": "mode"}
+        }
+      },
+      "UnaryFilter": {
+        "message": "google.firestore.v1.StructuredQuery.UnaryFilter",
+        "members": {
+          "op": {"class": "enum", "zero": "OPERATOR_UNSPECIFIED"},
+          "field": {"class": "oneof", "oneof": "operand_type"}
+        }
+      },
+      "Value": {
+        "message": "google.firestore.v1.Value",
+        "members": {
+          "bytesValue": {"class": "oneof", "oneof": "value_type"},
+          "booleanValue": {"class": "oneof", "oneof": "value_type"},
+          "variableReferenceValue": {"class": "oneof", "oneof": "value_type"},
+          "referenceValue": {"class": "oneof", "oneof": "value_type"},
+          "arrayValue": {"class": "oneof", "oneof": "value_type"},
+          "stringValue": {"class": "oneof", "oneof": "value_type"},
+          "nullValue": {"class": "oneof", "oneof": "value_type", "zero": "NULL_VALUE"},
+          "integerValue": {"class": "oneof", "oneof": "value_type"},
+          "timestampValue": {"class": "oneof", "wkt": "Timestamp", "oneof": "value_type"},
+          "geoPointValue": {"class": "oneof", "oneof": "value_type"},
+          "pipelineValue": {"class": "oneof", "oneof": "value_type"},
+          "fieldReferenceValue": {"class": "oneof", "oneof": "value_type"},
+          "doubleValue": {"class": "oneof", "oneof": "value_type"},
+          "functionValue": {"class": "oneof", "oneof": "value_type"},
+          "mapValue": {"class": "oneof", "oneof": "value_type"}
+        }
+      },
+      "Write": {
+        "message": "google.firestore.v1.Write",
+        "members": {
+          "updateTransforms": {"class": "repeated"},
+          "delete": {"class": "oneof", "oneof": "operation"},
+          "update": {"class": "oneof", "oneof": "operation"},
+          "transform": {"class": "oneof", "oneof": "operation"},
+          "currentDocument": {"class": "message"},
+          "updateMask": {"class": "message"}
+        }
+      },
+      "WriteRequest": {
+        "message": "google.firestore.v1.WriteRequest",
+        "members": {
+          "streamId": {"class": "scalar"},
+          "writes": {"class": "repeated"},
+          "streamToken": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "requestOptions": {"class": "message"}
+        }
+      },
+      "WriteResponse": {
+        "message": "google.firestore.v1.WriteResponse",
+        "members": {
+          "writeResults": {"class": "repeated"},
+          "streamToken": {"class": "scalar"},
+          "commitTime": {"class": "message", "wkt": "Timestamp"},
+          "streamId": {"class": "scalar"}
+        }
+      },
+      "WriteResult": {
+        "message": "google.firestore.v1.WriteResult",
+        "members": {
+          "transformResults": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of firestore:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "firestore.projects.databases.bulkDeleteDocuments": {
+      "response": null,
+      "metadata": "GoogleFirestoreAdminV1BulkDeleteDocumentsMetadata",
+      "rpc": "google.firestore.admin.v1.FirestoreAdmin/BulkDeleteDocuments",
+      "match": "path",
+      "why": "response_type BulkDeleteDocumentsResponse is not a schema of the document"
+    },
+    "firestore.projects.databases.clone": {
+      "response": "GoogleFirestoreAdminV1Database",
+      "metadata": "GoogleFirestoreAdminV1CloneDatabaseMetadata",
+      "rpc": "google.firestore.admin.v1.FirestoreAdmin/CloneDatabase",
+      "match": "path"
+    },
+    "firestore.projects.databases.collectionGroups.fields.patch": {
+      "response": "GoogleFirestoreAdminV1Field",
+      "metadata": "GoogleFirestoreAdminV1FieldOperationMetadata",
+      "rpc": "google.firestore.admin.v1.FirestoreAdmin/UpdateField",
+      "match": "path"
+    },
+    "firestore.projects.databases.collectionGroups.indexes.create": {
+      "response": "GoogleFirestoreAdminV1Index",
+      "metadata": "GoogleFirestoreAdminV1IndexOperationMetadata",
+      "rpc": "google.firestore.admin.v1.FirestoreAdmin/CreateIndex",
+      "match": "path"
+    },
+    "firestore.projects.databases.create": {
+      "response": "GoogleFirestoreAdminV1Database",
+      "metadata": "GoogleFirestoreAdminV1CreateDatabaseMetadata",
+      "rpc": "google.firestore.admin.v1.FirestoreAdmin/CreateDatabase",
+      "match": "path"
+    },
+    "firestore.projects.databases.delete": {
+      "response": "GoogleFirestoreAdminV1Database",
+      "metadata": "GoogleFirestoreAdminV1DeleteDatabaseMetadata",
+      "rpc": "google.firestore.admin.v1.FirestoreAdmin/DeleteDatabase",
+      "match": "path"
+    },
+    "firestore.projects.databases.exportDocuments": {
+      "response": "GoogleFirestoreAdminV1ExportDocumentsResponse",
+      "metadata": "GoogleFirestoreAdminV1ExportDocumentsMetadata",
+      "rpc": "google.firestore.admin.v1.FirestoreAdmin/ExportDocuments",
+      "match": "path"
+    },
+    "firestore.projects.databases.importDocuments": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleFirestoreAdminV1ImportDocumentsMetadata",
+      "rpc": "google.firestore.admin.v1.FirestoreAdmin/ImportDocuments",
+      "match": "path"
+    },
+    "firestore.projects.databases.patch": {
+      "response": "GoogleFirestoreAdminV1Database",
+      "metadata": "GoogleFirestoreAdminV1UpdateDatabaseMetadata",
+      "rpc": "google.firestore.admin.v1.FirestoreAdmin/UpdateDatabase",
+      "match": "path"
+    },
+    "firestore.projects.databases.restore": {
+      "response": "GoogleFirestoreAdminV1Database",
+      "metadata": "GoogleFirestoreAdminV1RestoreDatabaseMetadata",
+      "rpc": "google.firestore.admin.v1.FirestoreAdmin/RestoreDatabase",
+      "match": "path"
+    }
+  }
+}

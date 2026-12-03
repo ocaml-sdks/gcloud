@@ -1,0 +1,244 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of homegraph:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.home.graph.v1"
+    ],
+    "schemas": {
+      "AgentDeviceId": {
+        "message": "google.home.graph.v1.AgentDeviceId",
+        "members": {
+          "id": {"class": "scalar"}
+        }
+      },
+      "AgentOtherDeviceId": {
+        "message": "google.home.graph.v1.AgentOtherDeviceId",
+        "members": {
+          "agentId": {"class": "scalar"},
+          "deviceId": {"class": "scalar"}
+        }
+      },
+      "CommonEventDataStruct": {
+        "message": null,
+        "unmatched": ["mediaUrls", "sessionId", "trackId"]
+      },
+      "Component": {
+        "message": null,
+        "unmatched": ["childComponents", "deviceTypes", "id", "traitData"]
+      },
+      "ComponentTraitUpdates": {
+        "message": null,
+        "unmatched": ["componentId", "traitData"]
+      },
+      "Device": {
+        "message": "google.home.graph.v1.Device",
+        "members": {
+          "traits": {"class": "repeated"},
+          "roomHint": {"class": "scalar"},
+          "notificationSupportedByAgent": {"class": "scalar"},
+          "attributes": {"class": "message", "wkt": "Struct"},
+          "structureHint": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "deviceInfo": {"class": "message"},
+          "customData": {"class": "message", "wkt": "Struct"},
+          "willReportState": {"class": "scalar"},
+          "otherDeviceIds": {"class": "repeated"},
+          "name": {"class": "message"}
+        }
+      },
+      "DeviceBlameStruct": {
+        "message": null,
+        "unmatched": ["blameType"]
+      },
+      "DeviceInfo": {
+        "message": "google.home.graph.v1.DeviceInfo",
+        "members": {
+          "model": {"class": "scalar"},
+          "hwVersion": {"class": "scalar"},
+          "manufacturer": {"class": "scalar"},
+          "swVersion": {"class": "scalar"}
+        }
+      },
+      "DeviceMetadata": {
+        "message": null,
+        "unmatched": ["traitCommitTimestamps"]
+      },
+      "DeviceNames": {
+        "message": "google.home.graph.v1.DeviceNames",
+        "members": {
+          "name": {"class": "scalar"},
+          "nicknames": {"class": "repeated"},
+          "defaultNames": {"class": "repeated"}
+        }
+      },
+      "EveUtilityTrait": {
+        "message": null,
+        "unmatched": ["acceptedCommandList", "accumulatedControlPoint", "airPressure", "altitude", "childLock", "current", "getConfig", "holdPosition", "lastEventTime", "loggingControlPoint", "loggingData", "loggingMetadata", "loggingTime", "motionSensitivity", "obstructionDetected", "openCount", "rloc16", "setConfig", "statusFault", "voltage", "watt", "wattAccumulated", "weatherTrend"]
+      },
+      "EventData": {
+        "message": null,
+        "unmatched": ["event", "eventId", "eventTime", "jsonTraitEvent"]
+      },
+      "Events": {
+        "message": null,
+        "unmatched": ["componentId", "events"]
+      },
+      "HomeEvents": {
+        "message": null,
+        "unmatched": ["deviceId", "events"]
+      },
+      "HomeTraitPayload": {
+        "message": null,
+        "unmatched": ["rootComponent"]
+      },
+      "HomeTraitUpdates": {
+        "message": null,
+        "unmatched": ["components", "deviceId"]
+      },
+      "JsonTrait": {
+        "message": null,
+        "unmatched": ["data", "id"]
+      },
+      "JsonTraitEvent": {
+        "message": null,
+        "unmatched": ["data", "id"]
+      },
+      "MediaUrlsStruct": {
+        "message": null,
+        "unmatched": ["dashManifestUrl", "hlsMasterPlaylistUrl", "previewUrl", "thumbnailUrl"]
+      },
+      "MotionEvent": {
+        "message": null,
+        "unmatched": ["commonEventData", "zones", "zonesIsEmpty"]
+      },
+      "PersonEvent": {
+        "message": null,
+        "unmatched": ["commonEventData", "zones", "zonesIsEmpty"]
+      },
+      "QueryRequest": {
+        "message": "google.home.graph.v1.QueryRequest",
+        "members": {
+          "inputs": {"class": "repeated"},
+          "requestId": {"class": "scalar"},
+          "agentUserId": {"class": "scalar"}
+        },
+        "unmatched": ["deviceView", "includeDeviceMetadata"]
+      },
+      "QueryRequestInput": {
+        "message": "google.home.graph.v1.QueryRequestInput",
+        "members": {
+          "payload": {"class": "message"}
+        }
+      },
+      "QueryRequestPayload": {
+        "message": "google.home.graph.v1.QueryRequestPayload",
+        "members": {
+          "devices": {"class": "repeated"}
+        }
+      },
+      "QueryResponse": {
+        "message": "google.home.graph.v1.QueryResponse",
+        "members": {
+          "payload": {"class": "message"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "QueryResponsePayload": {
+        "message": "google.home.graph.v1.QueryResponsePayload",
+        "members": {
+          "devices": {"class": "map"}
+        },
+        "unmatched": ["deviceMetadata", "homeTraitPayload"]
+      },
+      "ReportStateAndNotificationDevice": {
+        "message": "google.home.graph.v1.ReportStateAndNotificationDevice",
+        "members": {
+          "notifications": {"class": "message", "wkt": "Struct"},
+          "states": {"class": "message", "wkt": "Struct"}
+        },
+        "unmatched": ["homeEvents", "homeTraits"]
+      },
+      "ReportStateAndNotificationRequest": {
+        "message": "google.home.graph.v1.ReportStateAndNotificationRequest",
+        "members": {
+          "payload": {"class": "message"},
+          "eventId": {"class": "scalar"},
+          "requestId": {"class": "scalar"},
+          "followUpToken": {"class": "scalar"},
+          "agentUserId": {"class": "scalar"}
+        }
+      },
+      "ReportStateAndNotificationResponse": {
+        "message": "google.home.graph.v1.ReportStateAndNotificationResponse",
+        "members": {
+          "requestId": {"class": "scalar"}
+        },
+        "unmatched": ["deviceResults"]
+      },
+      "RequestSyncDevicesRequest": {
+        "message": "google.home.graph.v1.RequestSyncDevicesRequest",
+        "members": {
+          "agentUserId": {"class": "scalar"},
+          "async": {"class": "scalar"}
+        }
+      },
+      "Result": {
+        "message": null,
+        "unmatched": ["homeTraitCommitTime"]
+      },
+      "StateAndNotificationPayload": {
+        "message": "google.home.graph.v1.StateAndNotificationPayload",
+        "members": {
+          "devices": {"class": "message"}
+        }
+      },
+      "StructurePresenceStateChangeEvent": {
+        "message": null,
+        "unmatched": ["presenceState", "reason"]
+      },
+      "StructurePresenceStateChangeReasonStruct": {
+        "message": null,
+        "unmatched": ["deviceBlame", "userBlame"]
+      },
+      "SyncRequest": {
+        "message": "google.home.graph.v1.SyncRequest",
+        "members": {
+          "agentUserId": {"class": "scalar"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "SyncResponse": {
+        "message": "google.home.graph.v1.SyncResponse",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "payload": {"class": "message"}
+        }
+      },
+      "SyncResponsePayload": {
+        "message": "google.home.graph.v1.SyncResponsePayload",
+        "members": {
+          "devices": {"class": "repeated"},
+          "agentUserId": {"class": "scalar"}
+        }
+      },
+      "ThermostatFanControlTrait": {
+        "message": null,
+        "unmatched": ["timerDuration", "timerEnd", "timerSpeed"]
+      },
+      "TraitData": {
+        "message": null,
+        "unmatched": ["commitTime", "jsonTrait", "providerUpdateTime", "trait"]
+      },
+      "UserBlameStruct": {
+        "message": null,
+        "unmatched": ["blameType", "userEmail"]
+      },
+      "ZoneStruct": {
+        "message": null,
+        "unmatched": ["label", "zoneId"]
+      }
+    }
+  }
+}

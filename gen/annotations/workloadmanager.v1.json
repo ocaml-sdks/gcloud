@@ -1,0 +1,588 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of workloadmanager:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.workloadmanager.v1"
+    ],
+    "schemas": {
+      "ActiveDirectory": {
+        "message": null,
+        "unmatched": ["dnsAddress", "domain", "domainUsername", "secretManagerSecret", "type"]
+      },
+      "Actuation": {
+        "message": null,
+        "unmatched": ["actuationOutput", "deploymentOutput", "endTime", "name", "startTime", "state"]
+      },
+      "ActuationOutput": {
+        "message": null,
+        "unmatched": ["actuateLogs", "ansibleError", "ansibleFailedTask", "blueprintId", "cloudbuildId", "errorCode", "errorLogs", "hasUserFacingErrorMsg", "terraformError", "terraformTemplate"]
+      },
+      "AgentCommand": {
+        "message": "google.cloud.workloadmanager.v1.AgentCommand",
+        "members": {
+          "parameters": {"class": "map"},
+          "command": {"class": "scalar"}
+        }
+      },
+      "AgentStates": {
+        "message": null,
+        "unmatched": ["availableVersion", "hanaMonitoring", "installedVersion", "isFullyEnabled", "processMetrics", "systemDiscovery"]
+      },
+      "AgentStatus": {
+        "message": null,
+        "unmatched": ["agentName", "availableVersion", "cloudApiAccessFullScopesGranted", "configurationErrorMessage", "configurationFilePath", "configurationValid", "installedVersion", "instanceUri", "kernelVersion", "references", "services", "systemdServiceEnabled", "systemdServiceRunning"]
+      },
+      "AgentStatusConfigValue": {
+        "message": null,
+        "unmatched": ["isDefault", "name", "value"]
+      },
+      "AgentStatusIAMPermission": {
+        "message": null,
+        "unmatched": ["granted", "name"]
+      },
+      "AgentStatusReference": {
+        "message": null,
+        "unmatched": ["name", "url"]
+      },
+      "AgentStatusServiceStatus": {
+        "message": null,
+        "unmatched": ["configValues", "errorMessage", "fullyFunctional", "iamPermissions", "name", "state", "unspecifiedStateMessage"]
+      },
+      "AppDetails": {
+        "message": null,
+        "unmatched": ["appInstanceId", "appServiceAccount", "appVmNames", "ascsImage", "ascsInstanceId", "ascsMachineType", "ascsServiceAccount", "ascsVm", "ersInstanceId", "ersVm", "image", "machineType", "secretManagerSecret", "sharedStorage", "sid", "vmsMultiplier"]
+      },
+      "BackupProperties": {
+        "message": null,
+        "unmatched": ["latestBackupStatus", "latestBackupTime"]
+      },
+      "BigQueryDestination": {
+        "message": "google.cloud.workloadmanager.v1.BigQueryDestination",
+        "members": {
+          "destinationDataset": {"class": "scalar"},
+          "createNewResultsTable": {"class": "scalar"}
+        }
+      },
+      "CloudResource": {
+        "message": null,
+        "unmatched": ["instanceProperties", "kind", "name"]
+      },
+      "Command": {
+        "message": "google.cloud.workloadmanager.v1.Command",
+        "members": {
+          "shellCommand": {"class": "oneof", "oneof": "command_type"},
+          "agentCommand": {"class": "oneof", "oneof": "command_type"}
+        }
+      },
+      "ComponentHealth": {
+        "message": null,
+        "unmatched": ["component", "componentHealthChecks", "componentHealthType", "state", "subComponentsHealth"]
+      },
+      "Database": {
+        "message": null,
+        "unmatched": ["diskType", "floatingIpAddress", "machineType", "secondarySoleTenantNode", "secondarySoleTenantNodeType", "secretManagerSecret", "smt", "soleTenantNode", "soleTenantNodeType", "tempdbOnSsd", "tenancyModel"]
+      },
+      "DatabaseDetails": {
+        "message": null,
+        "unmatched": ["databaseServiceAccount", "diskType", "image", "instanceId", "machineType", "primaryDbVm", "secondaryDbVm", "secretManagerSecret", "sid"]
+      },
+      "DatabaseProperties": {
+        "message": null,
+        "unmatched": ["backupProperties", "databaseType"]
+      },
+      "Deployment": {
+        "message": null,
+        "unmatched": ["createTime", "description", "name", "sapSystemS4Config", "serviceAccount", "sqlServerWorkload", "state", "terraformVariables", "updateTime", "workerPool", "workloadType"]
+      },
+      "DeploymentOutput": {
+        "message": null,
+        "unmatched": ["name", "type"]
+      },
+      "Evaluation": {
+        "message": "google.cloud.workloadmanager.v1.Evaluation",
+        "members": {
+          "schedule": {"class": "optional"},
+          "ruleNames": {"class": "repeated"},
+          "resourceFilter": {"class": "message"},
+          "evaluationType": {"class": "enum", "zero": "EVALUATION_TYPE_UNSPECIFIED"},
+          "customRulesBucket": {"class": "scalar"},
+          "kmsKey": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "resourceStatus": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "bigQueryDestination": {"class": "message"}
+        }
+      },
+      "Execution": {
+        "message": "google.cloud.workloadmanager.v1.Execution",
+        "members": {
+          "evaluationId": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "externalDataSources": {"class": "repeated"},
+          "ruleResults": {"class": "repeated"},
+          "runType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "engine": {"class": "enum", "zero": "ENGINE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "notices": {"class": "repeated"},
+          "resultSummary": {"class": "message"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "inventoryTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ExecutionResult": {
+        "message": "google.cloud.workloadmanager.v1.ExecutionResult",
+        "members": {
+          "documentationUrl": {"class": "scalar"},
+          "severity": {"class": "scalar"},
+          "rule": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "violationMessage": {"class": "scalar"},
+          "violationDetails": {"class": "message"},
+          "resource": {"class": "message"},
+          "commands": {"class": "repeated"}
+        }
+      },
+      "ExternalDataSources": {
+        "message": "google.cloud.workloadmanager.v1.Execution.ExternalDataSources",
+        "members": {
+          "assetType": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GceInstanceFilter": {
+        "message": "google.cloud.workloadmanager.v1.GceInstanceFilter",
+        "members": {
+          "serviceAccounts": {"class": "repeated"}
+        }
+      },
+      "HealthCheck": {
+        "message": null,
+        "unmatched": ["message", "metric", "resource", "source", "state"]
+      },
+      "IAMPermission": {
+        "message": null,
+        "unmatched": ["granted", "name"]
+      },
+      "Insight": {
+        "message": null,
+        "unmatched": ["agentStatus", "instanceId", "openShiftValidation", "sapDiscovery", "sapValidation", "sentTime", "sqlserverValidation", "torsoValidation"]
+      },
+      "InstanceProperties": {
+        "message": null,
+        "unmatched": ["instanceNumber", "machineType", "roles", "sapInstanceProperties", "status", "upcomingMaintenanceEvent"]
+      },
+      "ListActuationsResponse": {
+        "message": null,
+        "unmatched": ["actuations", "nextPageToken", "unreachable"]
+      },
+      "ListDeploymentsResponse": {
+        "message": null,
+        "unmatched": ["deployments", "nextPageToken", "unreachable"]
+      },
+      "ListDiscoveredProfilesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "unreachable", "workloadProfiles"]
+      },
+      "ListEvaluationsResponse": {
+        "message": "google.cloud.workloadmanager.v1.ListEvaluationsResponse",
+        "members": {
+          "evaluations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListExecutionResultsResponse": {
+        "message": "google.cloud.workloadmanager.v1.ListExecutionResultsResponse",
+        "members": {
+          "executionResults": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListExecutionsResponse": {
+        "message": "google.cloud.workloadmanager.v1.ListExecutionsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "executions": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListRulesResponse": {
+        "message": "google.cloud.workloadmanager.v1.ListRulesResponse",
+        "members": {
+          "rules": {"class": "repeated"}
+        }
+      },
+      "ListScannedResourcesResponse": {
+        "message": "google.cloud.workloadmanager.v1.ListScannedResourcesResponse",
+        "members": {
+          "scannedResources": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "displayName": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "LocationDetails": {
+        "message": null,
+        "unmatched": ["createCommsFirewall", "customTags", "deploymentDnsEnabled", "dnsZone", "dnsZoneNameSuffix", "internetAccess", "networkProject", "regionName", "subnetName", "vpcName", "zone1Name", "zone2Name"]
+      },
+      "Notice": {
+        "message": "google.cloud.workloadmanager.v1.Execution.Notice",
+        "members": {
+          "message": {"class": "scalar"}
+        }
+      },
+      "OpenShiftValidation": {
+        "message": null,
+        "unmatched": ["clusterId", "validationDetails"]
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.workloadmanager.v1.OperationMetadata",
+        "members": {
+          "statusMessage": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"}
+        }
+      },
+      "Pacemaker": {
+        "message": null,
+        "unmatched": ["bucketNameNodeCertificates", "pacemakerCluster", "pacemakerClusterSecret", "pacemakerClusterUsername", "sqlPacemakerSecret", "sqlPacemakerUsername"]
+      },
+      "Product": {
+        "message": null,
+        "unmatched": ["name", "version"]
+      },
+      "Resource": {
+        "message": "google.cloud.workloadmanager.v1.Resource",
+        "members": {
+          "serviceAccount": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ResourceFilter": {
+        "message": "google.cloud.workloadmanager.v1.ResourceFilter",
+        "members": {
+          "resourceIdPatterns": {"class": "repeated"},
+          "inclusionLabels": {"class": "map"},
+          "gceInstanceFilter": {"class": "message"},
+          "scopes": {"class": "repeated"}
+        }
+      },
+      "ResourceStatus": {
+        "message": "google.cloud.workloadmanager.v1.ResourceStatus",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "Rule": {
+        "message": "google.cloud.workloadmanager.v1.Rule",
+        "members": {
+          "severity": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "tags": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "assetType": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "primaryCategory": {"class": "scalar"},
+          "ruleType": {"class": "enum", "zero": "RULE_TYPE_UNSPECIFIED"},
+          "revisionId": {"class": "scalar"},
+          "errorMessage": {"class": "scalar"},
+          "uri": {"class": "scalar"},
+          "remediation": {"class": "scalar"},
+          "secondaryCategory": {"class": "scalar"}
+        }
+      },
+      "RuleExecutionResult": {
+        "message": "google.cloud.workloadmanager.v1.RuleExecutionResult",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "rule": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "scannedResourceCount": {"class": "scalar"},
+          "resultCount": {"class": "scalar"}
+        }
+      },
+      "RuleOutput": {
+        "message": "google.cloud.workloadmanager.v1.RuleOutput",
+        "members": {
+          "details": {"class": "map"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "RunEvaluationRequest": {
+        "message": "google.cloud.workloadmanager.v1.RunEvaluationRequest",
+        "members": {
+          "executionId": {"class": "scalar"},
+          "execution": {"class": "message"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "SapComponent": {
+        "message": null,
+        "unmatched": ["databaseProperties", "haHosts", "resources", "sid", "topologyType"]
+      },
+      "SapDiscovery": {
+        "message": null,
+        "unmatched": ["applicationLayer", "databaseLayer", "metadata", "projectNumber", "systemId", "updateTime", "useDrReconciliation", "workloadProperties"]
+      },
+      "SapDiscoveryComponent": {
+        "message": null,
+        "unmatched": ["applicationProperties", "databaseProperties", "haHosts", "hostProject", "region", "replicationSites", "resources", "sid", "topologyType"]
+      },
+      "SapDiscoveryComponentApplicationProperties": {
+        "message": null,
+        "unmatched": ["abap", "appInstanceNumber", "applicationType", "ascsInstanceNumber", "ascsUri", "ersInstanceNumber", "kernelVersion", "nfsUri"]
+      },
+      "SapDiscoveryComponentDatabaseProperties": {
+        "message": null,
+        "unmatched": ["databaseSid", "databaseType", "databaseVersion", "instanceNumber", "landscapeId", "primaryInstanceUri", "sharedNfsUri"]
+      },
+      "SapDiscoveryComponentReplicationSite": {
+        "message": null,
+        "unmatched": ["component", "sourceSite"]
+      },
+      "SapDiscoveryMetadata": {
+        "message": null,
+        "unmatched": ["customerRegion", "definedSystem", "environmentType", "sapProduct"]
+      },
+      "SapDiscoveryResource": {
+        "message": null,
+        "unmatched": ["instanceProperties", "relatedResources", "resourceKind", "resourceType", "resourceUri", "updateTime"]
+      },
+      "SapDiscoveryResourceInstanceProperties": {
+        "message": null,
+        "unmatched": ["appInstances", "clusterInstances", "diskMounts", "instanceNumber", "instanceRole", "isDrSite", "osKernelVersion", "virtualHostname"]
+      },
+      "SapDiscoveryResourceInstancePropertiesAppInstance": {
+        "message": null,
+        "unmatched": ["name", "number"]
+      },
+      "SapDiscoveryResourceInstancePropertiesDiskMount": {
+        "message": null,
+        "unmatched": ["diskNames", "mountPoint", "name"]
+      },
+      "SapDiscoveryResourceInstancePropertiesKernelVersion": {
+        "message": null,
+        "unmatched": ["distroKernel", "osKernel", "rawString"]
+      },
+      "SapDiscoveryResourceInstancePropertiesKernelVersionVersion": {
+        "message": null,
+        "unmatched": ["build", "major", "minor", "patch", "remainder"]
+      },
+      "SapDiscoveryWorkloadProperties": {
+        "message": null,
+        "unmatched": ["productVersions", "softwareComponentVersions"]
+      },
+      "SapDiscoveryWorkloadPropertiesProductVersion": {
+        "message": null,
+        "unmatched": ["name", "version"]
+      },
+      "SapDiscoveryWorkloadPropertiesSoftwareComponentProperties": {
+        "message": null,
+        "unmatched": ["extVersion", "name", "type", "version"]
+      },
+      "SapInstanceProperties": {
+        "message": null,
+        "unmatched": ["agentStates", "numbers"]
+      },
+      "SapSystemS4Config": {
+        "message": null,
+        "unmatched": ["allowStoppingForUpdate", "ansibleRunnerServiceAccount", "app", "database", "deploymentModel", "environmentType", "gcpProjectId", "location", "mediaBucketName", "sapBootDiskImage", "scalingMethod", "version", "vmPrefix"]
+      },
+      "SapValidation": {
+        "message": null,
+        "unmatched": ["projectId", "validationDetails", "zone"]
+      },
+      "SapValidationValidationDetail": {
+        "message": null,
+        "unmatched": ["details", "isPresent", "sapValidationType"]
+      },
+      "SapWorkload": {
+        "message": null,
+        "unmatched": ["application", "architecture", "database", "metadata", "products"]
+      },
+      "ScannedResource": {
+        "message": "google.cloud.workloadmanager.v1.ScannedResource",
+        "members": {
+          "resource": {"class": "scalar"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "ServiceStates": {
+        "message": null,
+        "unmatched": ["iamPermissions", "state"]
+      },
+      "ShellCommand": {
+        "message": "google.cloud.workloadmanager.v1.ShellCommand",
+        "members": {
+          "args": {"class": "scalar"},
+          "command": {"class": "scalar"},
+          "timeoutSeconds": {"class": "scalar"}
+        }
+      },
+      "SqlLocationDetails": {
+        "message": null,
+        "unmatched": ["dnsZone", "gcpProjectId", "internetAccess", "network", "primaryZone", "region", "secondaryZone", "subnetwork", "tertiaryZone"]
+      },
+      "SqlServerWorkload": {
+        "message": null,
+        "unmatched": ["activeDirectory", "computeEngineServiceAccount", "database", "deploymentModel", "environmentType", "fciType", "haType", "isSqlPayg", "location", "mediaBucket", "operatingSystemType", "osImage", "osImageType", "pacemaker", "sqlServerEdition", "sqlServerVersion", "vmPrefix"]
+      },
+      "SqlserverValidation": {
+        "message": null,
+        "unmatched": ["agentVersion", "instance", "projectId", "validationDetails"]
+      },
+      "SqlserverValidationDetails": {
+        "message": null,
+        "unmatched": ["fields"]
+      },
+      "SqlserverValidationValidationDetail": {
+        "message": null,
+        "unmatched": ["details", "type"]
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "Summary": {
+        "message": "google.cloud.workloadmanager.v1.Execution.Summary",
+        "members": {
+          "newFixes": {"class": "scalar"},
+          "newFailures": {"class": "scalar"},
+          "failures": {"class": "scalar"}
+        }
+      },
+      "TerraformVariable": {
+        "message": null,
+        "unmatched": ["inputValue"]
+      },
+      "TorsoValidation": {
+        "message": null,
+        "unmatched": ["agentVersion", "instanceName", "projectId", "validationDetails", "workloadType"]
+      },
+      "UpcomingMaintenanceEvent": {
+        "message": null,
+        "unmatched": ["endTime", "maintenanceStatus", "onHostMaintenance", "startTime", "type"]
+      },
+      "ViolationDetails": {
+        "message": "google.cloud.workloadmanager.v1.ViolationDetails",
+        "members": {
+          "asset": {"class": "scalar"},
+          "observed": {"class": "map"},
+          "ruleOutput": {"class": "repeated"},
+          "serviceAccount": {"class": "scalar"}
+        }
+      },
+      "WorkloadProfile": {
+        "message": null,
+        "unmatched": ["labels", "name", "refreshedTime", "sapWorkload", "workloadType"]
+      },
+      "WorkloadProfileHealth": {
+        "message": null,
+        "unmatched": ["checkTime", "componentsHealth", "state"]
+      },
+      "WriteInsightRequest": {
+        "message": null,
+        "unmatched": ["agentVersion", "insight", "requestId"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of workloadmanager:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "workloadmanager.projects.locations.deployments.actuations.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "workloadmanager.projects.locations.deployments.actuations.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "workloadmanager.projects.locations.deployments.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "workloadmanager.projects.locations.deployments.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "workloadmanager.projects.locations.evaluations.create": {
+      "response": "Evaluation",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workloadmanager.v1.WorkloadManager/CreateEvaluation",
+      "match": "path"
+    },
+    "workloadmanager.projects.locations.evaluations.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workloadmanager.v1.WorkloadManager/DeleteEvaluation",
+      "match": "path"
+    },
+    "workloadmanager.projects.locations.evaluations.executions.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workloadmanager.v1.WorkloadManager/DeleteExecution",
+      "match": "path"
+    },
+    "workloadmanager.projects.locations.evaluations.executions.run": {
+      "response": "Execution",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workloadmanager.v1.WorkloadManager/RunEvaluation",
+      "match": "path"
+    },
+    "workloadmanager.projects.locations.evaluations.patch": {
+      "response": "Evaluation",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workloadmanager.v1.WorkloadManager/UpdateEvaluation",
+      "match": "path"
+    }
+  }
+}

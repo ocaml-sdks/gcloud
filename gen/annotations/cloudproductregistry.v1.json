@@ -1,0 +1,72 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of cloudproductregistry:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.productregistry.v1"
+    ],
+    "schemas": {
+      "ListLogicalProductVariantsResponse": {
+        "message": "google.cloud.productregistry.v1.ListLogicalProductVariantsResponse",
+        "members": {
+          "logicalProductVariants": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLogicalProductsResponse": {
+        "message": "google.cloud.productregistry.v1.ListLogicalProductsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "logicalProducts": {"class": "repeated"}
+        }
+      },
+      "ListProductSuitesResponse": {
+        "message": "google.cloud.productregistry.v1.ListProductSuitesResponse",
+        "members": {
+          "productSuites": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "LogicalProduct": {
+        "message": "google.cloud.productregistry.v1.LogicalProduct",
+        "members": {
+          "lifecycleState": {"class": "enum", "zero": "LIFECYCLE_STATE_UNSPECIFIED"},
+          "replacement": {"class": "scalar"},
+          "productSuite": {"class": "scalar"},
+          "replaced": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "variants": {"class": "repeated"}
+        }
+      },
+      "LogicalProductVariant": {
+        "message": "google.cloud.productregistry.v1.LogicalProductVariant",
+        "members": {
+          "name": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "lifecycleState": {"class": "enum", "zero": "LIFECYCLE_STATE_UNSPECIFIED"},
+          "replaced": {"class": "scalar"},
+          "replacement": {"class": "scalar"}
+        }
+      },
+      "LookupEntityResponse": {
+        "message": "google.cloud.productregistry.v1.LookupEntityResponse",
+        "members": {
+          "productSuite": {"class": "oneof", "oneof": "entity"},
+          "logicalProduct": {"class": "oneof", "oneof": "entity"},
+          "logicalProductVariant": {"class": "oneof", "oneof": "entity"}
+        }
+      },
+      "ProductSuite": {
+        "message": "google.cloud.productregistry.v1.ProductSuite",
+        "members": {
+          "title": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "replaced": {"class": "scalar"},
+          "logicalProducts": {"class": "repeated"},
+          "replacement": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

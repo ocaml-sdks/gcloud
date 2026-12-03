@@ -1,0 +1,804 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of cloudkms:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.kms.v1"
+    ],
+    "schemas": {
+      "AddQuorumMember": {
+        "message": "google.cloud.kms.v1.SingleTenantHsmInstanceProposal.AddQuorumMember",
+        "members": {
+          "twoFactorPublicKeyPem": {"class": "scalar"}
+        }
+      },
+      "ApproveSingleTenantHsmInstanceProposalRequest": {
+        "message": "google.cloud.kms.v1.ApproveSingleTenantHsmInstanceProposalRequest",
+        "members": {
+          "quorumReply": {"class": "oneof", "oneof": "approval_payload"},
+          "requiredActionQuorumReply": {"class": "oneof", "oneof": "approval_payload"}
+        }
+      },
+      "AsymmetricDecryptRequest": {
+        "message": "google.cloud.kms.v1.AsymmetricDecryptRequest",
+        "members": {
+          "ciphertextCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "ciphertext": {"class": "scalar"}
+        }
+      },
+      "AsymmetricDecryptResponse": {
+        "message": "google.cloud.kms.v1.AsymmetricDecryptResponse",
+        "members": {
+          "verifiedCiphertextCrc32c": {"class": "scalar"},
+          "plaintextCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"},
+          "plaintext": {"class": "scalar"}
+        }
+      },
+      "AsymmetricSignRequest": {
+        "message": "google.cloud.kms.v1.AsymmetricSignRequest",
+        "members": {
+          "dataCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "digest": {"class": "message"},
+          "digestCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "data": {"class": "scalar"}
+        }
+      },
+      "AsymmetricSignResponse": {
+        "message": "google.cloud.kms.v1.AsymmetricSignResponse",
+        "members": {
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"},
+          "verifiedDigestCrc32c": {"class": "scalar"},
+          "signatureCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "name": {"class": "scalar"},
+          "verifiedDataCrc32c": {"class": "scalar"},
+          "signature": {"class": "scalar"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "exemptedMembers": {"class": "repeated"},
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"}
+        }
+      },
+      "AutokeyConfig": {
+        "message": "google.cloud.kms.v1.AutokeyConfig",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "keyProject": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "keyProjectResolutionMode": {"class": "enum", "zero": "KEY_PROJECT_RESOLUTION_MODE_UNSPECIFIED"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "Certificate": {
+        "message": "google.cloud.kms.v1.Certificate",
+        "members": {
+          "rawDer": {"class": "scalar"},
+          "subjectAlternativeDnsNames": {"class": "repeated"},
+          "notAfterTime": {"class": "message", "wkt": "Timestamp"},
+          "serialNumber": {"class": "scalar"},
+          "subject": {"class": "scalar"},
+          "sha256Fingerprint": {"class": "scalar"},
+          "issuer": {"class": "scalar"},
+          "parsed": {"class": "scalar"},
+          "notBeforeTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CertificateChains": {
+        "message": "google.cloud.kms.v1.KeyOperationAttestation.CertificateChains",
+        "members": {
+          "googleCardCerts": {"class": "repeated"},
+          "caviumCerts": {"class": "repeated"},
+          "googlePartitionCerts": {"class": "repeated"}
+        }
+      },
+      "Challenge": {
+        "message": "google.cloud.kms.v1.Challenge",
+        "members": {
+          "publicKeyPem": {"class": "scalar"},
+          "challenge": {"class": "scalar"}
+        }
+      },
+      "ChallengeReply": {
+        "message": "google.cloud.kms.v1.ChallengeReply",
+        "members": {
+          "signedChallenge": {"class": "scalar"},
+          "publicKeyPem": {"class": "scalar"}
+        }
+      },
+      "ChecksummedData": {
+        "message": "google.cloud.kms.v1.ChecksummedData",
+        "members": {
+          "data": {"class": "scalar"},
+          "crc32cChecksum": {"class": "message", "wrapper": "Int64Value"}
+        }
+      },
+      "CryptoKey": {
+        "message": "google.cloud.kms.v1.CryptoKey",
+        "members": {
+          "rotationPeriod": {"class": "oneof", "wkt": "Duration", "oneof": "rotation_schedule"},
+          "destroyScheduledDuration": {"class": "message", "wkt": "Duration"},
+          "name": {"class": "scalar"},
+          "purpose": {"class": "enum", "zero": "CRYPTO_KEY_PURPOSE_UNSPECIFIED"},
+          "cryptoKeyBackend": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "keyAccessJustificationsPolicy": {"class": "message"},
+          "versionTemplate": {"class": "message"},
+          "nextRotationTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "importOnly": {"class": "scalar"},
+          "primary": {"class": "message"}
+        }
+      },
+      "CryptoKeyVersion": {
+        "message": "google.cloud.kms.v1.CryptoKeyVersion",
+        "members": {
+          "generationFailureReason": {"class": "scalar"},
+          "importFailureReason": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "CRYPTO_KEY_VERSION_STATE_UNSPECIFIED"},
+          "algorithm": {"class": "enum", "zero": "CRYPTO_KEY_VERSION_ALGORITHM_UNSPECIFIED"},
+          "destroyEventTime": {"class": "message", "wkt": "Timestamp"},
+          "reimportEligible": {"class": "scalar"},
+          "generateTime": {"class": "message", "wkt": "Timestamp"},
+          "importTime": {"class": "message", "wkt": "Timestamp"},
+          "externalDestructionFailureReason": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "hsmTrusted": {"class": "scalar"},
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"},
+          "attestation": {"class": "message"},
+          "name": {"class": "scalar"},
+          "importJob": {"class": "scalar"},
+          "destroyTime": {"class": "message", "wkt": "Timestamp"},
+          "externalProtectionLevelOptions": {"class": "message"},
+          "trustedWrappingEnabled": {"class": "scalar"}
+        }
+      },
+      "CryptoKeyVersionTemplate": {
+        "message": "google.cloud.kms.v1.CryptoKeyVersionTemplate",
+        "members": {
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"},
+          "algorithm": {"class": "enum", "zero": "CRYPTO_KEY_VERSION_ALGORITHM_UNSPECIFIED"}
+        }
+      },
+      "DecapsulateRequest": {
+        "message": "google.cloud.kms.v1.DecapsulateRequest",
+        "members": {
+          "ciphertextCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "ciphertext": {"class": "scalar"}
+        }
+      },
+      "DecapsulateResponse": {
+        "message": "google.cloud.kms.v1.DecapsulateResponse",
+        "members": {
+          "verifiedCiphertextCrc32c": {"class": "scalar"},
+          "sharedSecretCrc32c": {"class": "optional"},
+          "sharedSecret": {"class": "scalar"},
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "DecryptRequest": {
+        "message": "google.cloud.kms.v1.DecryptRequest",
+        "members": {
+          "additionalAuthenticatedData": {"class": "scalar"},
+          "ciphertextCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "additionalAuthenticatedDataCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "ciphertext": {"class": "scalar"}
+        }
+      },
+      "DecryptResponse": {
+        "message": "google.cloud.kms.v1.DecryptResponse",
+        "members": {
+          "usedPrimary": {"class": "scalar"},
+          "plaintextCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"},
+          "plaintext": {"class": "scalar"}
+        }
+      },
+      "Digest": {
+        "message": "google.cloud.kms.v1.Digest",
+        "members": {
+          "sha512": {"class": "oneof", "oneof": "digest"},
+          "externalMu": {"class": "oneof", "oneof": "digest"},
+          "sha256": {"class": "oneof", "oneof": "digest"},
+          "sha384": {"class": "oneof", "oneof": "digest"}
+        }
+      },
+      "EkmConfig": {
+        "message": "google.cloud.kms.v1.EkmConfig",
+        "members": {
+          "defaultEkmConnection": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "EkmConnection": {
+        "message": "google.cloud.kms.v1.EkmConnection",
+        "members": {
+          "cryptoSpacePath": {"class": "scalar"},
+          "keyManagementMode": {"class": "enum", "zero": "KEY_MANAGEMENT_MODE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "serviceResolvers": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "EncryptRequest": {
+        "message": "google.cloud.kms.v1.EncryptRequest",
+        "members": {
+          "additionalAuthenticatedDataCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "plaintextCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "additionalAuthenticatedData": {"class": "scalar"},
+          "plaintext": {"class": "scalar"}
+        }
+      },
+      "EncryptResponse": {
+        "message": "google.cloud.kms.v1.EncryptResponse",
+        "members": {
+          "name": {"class": "scalar"},
+          "verifiedAdditionalAuthenticatedDataCrc32c": {"class": "scalar"},
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"},
+          "ciphertext": {"class": "scalar"},
+          "ciphertextCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "verifiedPlaintextCrc32c": {"class": "scalar"}
+        }
+      },
+      "ExportTrustedKeyWrappedCryptoKeyVersionResponse": {
+        "message": "google.cloud.kms.v1.ExportTrustedKeyWrappedCryptoKeyVersionResponse",
+        "members": {
+          "wrappedKeyCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "wrappedKey": {"class": "scalar"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "title": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "ExternalProtectionLevelOptions": {
+        "message": "google.cloud.kms.v1.ExternalProtectionLevelOptions",
+        "members": {
+          "ekmConnectionBackendOverride": {"class": "scalar"},
+          "ekmConnectionKeyPath": {"class": "scalar"},
+          "externalKeyUri": {"class": "scalar"}
+        }
+      },
+      "GenerateRandomBytesRequest": {
+        "message": "google.cloud.kms.v1.GenerateRandomBytesRequest",
+        "members": {
+          "lengthBytes": {"class": "scalar"},
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"}
+        }
+      },
+      "GenerateRandomBytesResponse": {
+        "message": "google.cloud.kms.v1.GenerateRandomBytesResponse",
+        "members": {
+          "data": {"class": "scalar"},
+          "dataCrc32c": {"class": "message", "wrapper": "Int64Value"}
+        }
+      },
+      "ImportCryptoKeyVersionRequest": {
+        "message": "google.cloud.kms.v1.ImportCryptoKeyVersionRequest",
+        "members": {
+          "importJob": {"class": "scalar"},
+          "rsaAesWrappedKey": {"class": "oneof", "oneof": "wrapped_key_material"},
+          "wrappedKey": {"class": "scalar"},
+          "cryptoKeyVersion": {"class": "scalar"},
+          "trustedWrappingEnabled": {"class": "scalar"},
+          "algorithm": {"class": "enum", "zero": "CRYPTO_KEY_VERSION_ALGORITHM_UNSPECIFIED"}
+        }
+      },
+      "ImportJob": {
+        "message": "google.cloud.kms.v1.ImportJob",
+        "members": {
+          "expireEventTime": {"class": "message", "wkt": "Timestamp"},
+          "cryptoKeyBackend": {"class": "scalar"},
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"},
+          "attestation": {"class": "message"},
+          "publicKeyFormat": {"class": "enum", "zero": "PUBLIC_KEY_FORMAT_UNSPECIFIED"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "publicKey": {"class": "message"},
+          "state": {"class": "enum", "zero": "IMPORT_JOB_STATE_UNSPECIFIED"},
+          "generateTime": {"class": "message", "wkt": "Timestamp"},
+          "importMethod": {"class": "enum", "zero": "IMPORT_METHOD_UNSPECIFIED"}
+        }
+      },
+      "ImportTrustedKeyWrappedCryptoKeyVersionRequest": {
+        "message": "google.cloud.kms.v1.ImportTrustedKeyWrappedCryptoKeyVersionRequest",
+        "members": {
+          "wrappedKey": {"class": "scalar"},
+          "importingKey": {"class": "scalar"},
+          "algorithm": {"class": "enum", "zero": "CRYPTO_KEY_VERSION_ALGORITHM_UNSPECIFIED"},
+          "cryptoKeyVersion": {"class": "scalar"}
+        }
+      },
+      "KeyAccessJustificationsEnrollmentConfig": {
+        "message": null,
+        "unmatched": ["auditLogging", "policyEnforcement"]
+      },
+      "KeyAccessJustificationsPolicy": {
+        "message": "google.cloud.kms.v1.KeyAccessJustificationsPolicy",
+        "members": {
+          "allowedAccessReasons": {"class": "repeated"}
+        }
+      },
+      "KeyAccessJustificationsPolicyConfig": {
+        "message": null,
+        "unmatched": ["defaultKeyAccessJustificationPolicy", "defaultPolicyAvailable", "name"]
+      },
+      "KeyHandle": {
+        "message": "google.cloud.kms.v1.KeyHandle",
+        "members": {
+          "resourceTypeSelector": {"class": "scalar"},
+          "kmsKey": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "KeyOperationAttestation": {
+        "message": "google.cloud.kms.v1.KeyOperationAttestation",
+        "members": {
+          "content": {"class": "scalar"},
+          "certChains": {"class": "message"},
+          "format": {"class": "enum", "zero": "ATTESTATION_FORMAT_UNSPECIFIED"}
+        }
+      },
+      "KeyRing": {
+        "message": "google.cloud.kms.v1.KeyRing",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ListCryptoKeyVersionsResponse": {
+        "message": "google.cloud.kms.v1.ListCryptoKeyVersionsResponse",
+        "members": {
+          "totalSize": {"class": "scalar"},
+          "cryptoKeyVersions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListCryptoKeysResponse": {
+        "message": "google.cloud.kms.v1.ListCryptoKeysResponse",
+        "members": {
+          "totalSize": {"class": "scalar"},
+          "nextPageToken": {"class": "scalar"},
+          "cryptoKeys": {"class": "repeated"}
+        }
+      },
+      "ListEkmConnectionsResponse": {
+        "message": "google.cloud.kms.v1.ListEkmConnectionsResponse",
+        "members": {
+          "totalSize": {"class": "scalar"},
+          "ekmConnections": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListImportJobsResponse": {
+        "message": "google.cloud.kms.v1.ListImportJobsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "totalSize": {"class": "scalar"},
+          "importJobs": {"class": "repeated"}
+        }
+      },
+      "ListKeyHandlesResponse": {
+        "message": "google.cloud.kms.v1.ListKeyHandlesResponse",
+        "members": {
+          "keyHandles": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListKeyRingsResponse": {
+        "message": "google.cloud.kms.v1.ListKeyRingsResponse",
+        "members": {
+          "keyRings": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "totalSize": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListRetiredResourcesResponse": {
+        "message": "google.cloud.kms.v1.ListRetiredResourcesResponse",
+        "members": {
+          "retiredResources": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "totalSize": {"class": "scalar"}
+        }
+      },
+      "ListSingleTenantHsmInstanceProposalsResponse": {
+        "message": "google.cloud.kms.v1.ListSingleTenantHsmInstanceProposalsResponse",
+        "members": {
+          "totalSize": {"class": "scalar"},
+          "nextPageToken": {"class": "scalar"},
+          "singleTenantHsmInstanceProposals": {"class": "repeated"}
+        }
+      },
+      "ListSingleTenantHsmInstancesResponse": {
+        "message": "google.cloud.kms.v1.ListSingleTenantHsmInstancesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "singleTenantHsmInstances": {"class": "repeated"},
+          "totalSize": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "LocationMetadata": {
+        "message": "google.cloud.kms.v1.LocationMetadata",
+        "members": {
+          "hsmSingleTenantAvailable": {"class": "scalar"},
+          "hsmAvailable": {"class": "scalar"},
+          "ekmAvailable": {"class": "scalar"}
+        }
+      },
+      "MacSignRequest": {
+        "message": "google.cloud.kms.v1.MacSignRequest",
+        "members": {
+          "dataCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "data": {"class": "scalar"}
+        }
+      },
+      "MacSignResponse": {
+        "message": "google.cloud.kms.v1.MacSignResponse",
+        "members": {
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"},
+          "verifiedDataCrc32c": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "mac": {"class": "scalar"},
+          "macCrc32c": {"class": "message", "wrapper": "Int64Value"}
+        }
+      },
+      "MacVerifyRequest": {
+        "message": "google.cloud.kms.v1.MacVerifyRequest",
+        "members": {
+          "dataCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "data": {"class": "scalar"},
+          "mac": {"class": "scalar"},
+          "macCrc32c": {"class": "message", "wrapper": "Int64Value"}
+        }
+      },
+      "MacVerifyResponse": {
+        "message": "google.cloud.kms.v1.MacVerifyResponse",
+        "members": {
+          "name": {"class": "scalar"},
+          "verifiedSuccessIntegrity": {"class": "scalar"},
+          "verifiedMacCrc32c": {"class": "scalar"},
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"},
+          "success": {"class": "scalar"},
+          "verifiedDataCrc32c": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "auditConfigs": {"class": "repeated"},
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "PublicKey": {
+        "message": "google.cloud.kms.v1.PublicKey",
+        "members": {
+          "name": {"class": "scalar"},
+          "publicKeyFormat": {"class": "enum", "zero": "PUBLIC_KEY_FORMAT_UNSPECIFIED"},
+          "pem": {"class": "scalar"},
+          "algorithm": {"class": "enum", "zero": "CRYPTO_KEY_VERSION_ALGORITHM_UNSPECIFIED"},
+          "pemCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "publicKey": {"class": "message"},
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"}
+        }
+      },
+      "QuorumAuth": {
+        "message": "google.cloud.kms.v1.SingleTenantHsmInstance.QuorumAuth",
+        "members": {
+          "twoFactorPublicKeyPems": {"class": "repeated"},
+          "requiredApproverCount": {"class": "scalar"},
+          "totalApproverCount": {"class": "scalar"}
+        }
+      },
+      "QuorumParameters": {
+        "message": "google.cloud.kms.v1.SingleTenantHsmInstanceProposal.QuorumParameters",
+        "members": {
+          "challenges": {"class": "repeated"},
+          "approvedTwoFactorPublicKeyPems": {"class": "repeated"},
+          "requiredApproverCount": {"class": "scalar"}
+        }
+      },
+      "QuorumReply": {
+        "message": "google.cloud.kms.v1.ApproveSingleTenantHsmInstanceProposalRequest.QuorumReply",
+        "members": {
+          "challengeReplies": {"class": "repeated"}
+        }
+      },
+      "RawDecryptRequest": {
+        "message": "google.cloud.kms.v1.RawDecryptRequest",
+        "members": {
+          "additionalAuthenticatedData": {"class": "scalar"},
+          "ciphertextCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "initializationVectorCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "initializationVector": {"class": "scalar"},
+          "additionalAuthenticatedDataCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "ciphertext": {"class": "scalar"},
+          "tagLength": {"class": "scalar"}
+        }
+      },
+      "RawDecryptResponse": {
+        "message": "google.cloud.kms.v1.RawDecryptResponse",
+        "members": {
+          "verifiedInitializationVectorCrc32c": {"class": "scalar"},
+          "plaintextCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"},
+          "verifiedCiphertextCrc32c": {"class": "scalar"},
+          "verifiedAdditionalAuthenticatedDataCrc32c": {"class": "scalar"},
+          "plaintext": {"class": "scalar"}
+        }
+      },
+      "RawEncryptRequest": {
+        "message": "google.cloud.kms.v1.RawEncryptRequest",
+        "members": {
+          "plaintext": {"class": "scalar"},
+          "initializationVectorCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "additionalAuthenticatedDataCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "initializationVector": {"class": "scalar"},
+          "additionalAuthenticatedData": {"class": "scalar"},
+          "plaintextCrc32c": {"class": "message", "wrapper": "Int64Value"}
+        }
+      },
+      "RawEncryptResponse": {
+        "message": "google.cloud.kms.v1.RawEncryptResponse",
+        "members": {
+          "verifiedInitializationVectorCrc32c": {"class": "scalar"},
+          "initializationVector": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "verifiedAdditionalAuthenticatedDataCrc32c": {"class": "scalar"},
+          "ciphertextCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "verifiedPlaintextCrc32c": {"class": "scalar"},
+          "tagLength": {"class": "scalar"},
+          "initializationVectorCrc32c": {"class": "message", "wrapper": "Int64Value"},
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"},
+          "ciphertext": {"class": "scalar"}
+        }
+      },
+      "RegisterTwoFactorAuthKeys": {
+        "message": "google.cloud.kms.v1.SingleTenantHsmInstanceProposal.RegisterTwoFactorAuthKeys",
+        "members": {
+          "twoFactorPublicKeyPems": {"class": "repeated"},
+          "requiredApproverCount": {"class": "scalar"}
+        }
+      },
+      "RemoveQuorumMember": {
+        "message": "google.cloud.kms.v1.SingleTenantHsmInstanceProposal.RemoveQuorumMember",
+        "members": {
+          "twoFactorPublicKeyPem": {"class": "scalar"}
+        }
+      },
+      "RequiredActionQuorumParameters": {
+        "message": "google.cloud.kms.v1.SingleTenantHsmInstanceProposal.RequiredActionQuorumParameters",
+        "members": {
+          "quorumChallenges": {"class": "repeated"},
+          "requiredChallenges": {"class": "repeated"},
+          "requiredApproverCount": {"class": "scalar"},
+          "approvedTwoFactorPublicKeyPems": {"class": "repeated"}
+        }
+      },
+      "RequiredActionQuorumReply": {
+        "message": "google.cloud.kms.v1.ApproveSingleTenantHsmInstanceProposalRequest.RequiredActionQuorumReply",
+        "members": {
+          "requiredChallengeReplies": {"class": "repeated"},
+          "quorumChallengeReplies": {"class": "repeated"}
+        }
+      },
+      "RetiredResource": {
+        "message": "google.cloud.kms.v1.RetiredResource",
+        "members": {
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "resourceType": {"class": "scalar"},
+          "originalResource": {"class": "scalar"}
+        }
+      },
+      "ServiceResolver": {
+        "message": "google.cloud.kms.v1.EkmConnection.ServiceResolver",
+        "members": {
+          "serverCertificates": {"class": "repeated"},
+          "endpointFilter": {"class": "scalar"},
+          "serviceDirectoryService": {"class": "scalar"},
+          "hostname": {"class": "scalar"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "ShowEffectiveAutokeyConfigResponse": {
+        "message": "google.cloud.kms.v1.ShowEffectiveAutokeyConfigResponse",
+        "members": {
+          "keyProject": {"class": "scalar"}
+        },
+        "unmatched": ["keyProjectResolutionMode", "source"]
+      },
+      "ShowEffectiveKeyAccessJustificationsEnrollmentConfigResponse": {
+        "message": null,
+        "unmatched": ["externalConfig", "hardwareConfig", "softwareConfig"]
+      },
+      "ShowEffectiveKeyAccessJustificationsPolicyConfigResponse": {
+        "message": null,
+        "unmatched": ["effectiveKajPolicy"]
+      },
+      "SingleTenantHsmInstance": {
+        "message": "google.cloud.kms.v1.SingleTenantHsmInstance",
+        "members": {
+          "keyPortabilityEnabled": {"class": "scalar"},
+          "quorumAuth": {"class": "message"},
+          "disableTime": {"class": "message", "wkt": "Timestamp"},
+          "unrefreshedDurationUntilDisable": {"class": "message", "wkt": "Duration"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "SingleTenantHsmInstanceProposal": {
+        "message": "google.cloud.kms.v1.SingleTenantHsmInstanceProposal",
+        "members": {
+          "name": {"class": "scalar"},
+          "enableSingleTenantHsmInstance": {"class": "oneof", "oneof": "operation"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "removeQuorumMember": {"class": "oneof", "oneof": "operation"},
+          "requiredActionQuorumParameters": {"class": "oneof", "oneof": "approval_parameters"},
+          "deleteSingleTenantHsmInstance": {"class": "oneof", "oneof": "operation"},
+          "purgeTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "failureReason": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "refreshSingleTenantHsmInstance": {"class": "oneof", "oneof": "operation"},
+          "quorumParameters": {"class": "oneof", "oneof": "approval_parameters"},
+          "disableSingleTenantHsmInstance": {"class": "oneof", "oneof": "operation"},
+          "registerTwoFactorAuthKeys": {"class": "oneof", "oneof": "operation"},
+          "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"},
+          "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"},
+          "addQuorumMember": {"class": "oneof", "oneof": "operation"},
+          "upgradeKeyTrust": {"class": "oneof", "oneof": "operation"}
+        }
+      },
+      "Source": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "UpdateCryptoKeyPrimaryVersionRequest": {
+        "message": "google.cloud.kms.v1.UpdateCryptoKeyPrimaryVersionRequest",
+        "members": {
+          "cryptoKeyVersionId": {"class": "scalar"}
+        }
+      },
+      "UpgradeKeyTrust": {
+        "message": "google.cloud.kms.v1.SingleTenantHsmInstanceProposal.UpgradeKeyTrust",
+        "members": {
+          "twoFactorPublicKeyPem": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "WrappingPublicKey": {
+        "message": "google.cloud.kms.v1.ImportJob.WrappingPublicKey",
+        "members": {
+          "pem": {"class": "scalar"},
+          "data": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of cloudkms:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "cloudkms.projects.locations.keyHandles.create": {
+      "response": "KeyHandle",
+      "metadata": null,
+      "rpc": "google.cloud.kms.v1.Autokey/CreateKeyHandle",
+      "match": "path"
+    },
+    "cloudkms.projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.kms.v1.KeyManagementService/DeleteCryptoKeyVersion",
+      "match": "path"
+    },
+    "cloudkms.projects.locations.keyRings.cryptoKeys.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.kms.v1.KeyManagementService/DeleteCryptoKey",
+      "match": "path"
+    },
+    "cloudkms.projects.locations.keyRings.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudkms.projects.locations.singleTenantHsmInstances.create": {
+      "response": "SingleTenantHsmInstance",
+      "metadata": null,
+      "rpc": "google.cloud.kms.v1.HsmManagement/CreateSingleTenantHsmInstance",
+      "match": "path"
+    },
+    "cloudkms.projects.locations.singleTenantHsmInstances.proposals.create": {
+      "response": "SingleTenantHsmInstanceProposal",
+      "metadata": null,
+      "rpc": "google.cloud.kms.v1.HsmManagement/CreateSingleTenantHsmInstanceProposal",
+      "match": "path"
+    },
+    "cloudkms.projects.locations.singleTenantHsmInstances.proposals.execute": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.kms.v1.HsmManagement/ExecuteSingleTenantHsmInstanceProposal",
+      "match": "path",
+      "why": "response_type ExecuteSingleTenantHsmInstanceProposalResponse is not a schema of the document"
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of clouderrorreporting:v1beta1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.devtools.clouderrorreporting.v1beta1"
+    ],
+    "schemas": {
+      "ErrorContext": {
+        "message": "google.devtools.clouderrorreporting.v1beta1.ErrorContext",
+        "members": {
+          "user": {"class": "scalar"},
+          "httpRequest": {"class": "message"},
+          "reportLocation": {"class": "message"}
+        },
+        "unmatched": ["sourceReferences"]
+      },
+      "ErrorEvent": {
+        "message": "google.devtools.clouderrorreporting.v1beta1.ErrorEvent",
+        "members": {
+          "message": {"class": "scalar"},
+          "context": {"class": "message"},
+          "serviceContext": {"class": "message"},
+          "eventTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ErrorGroup": {
+        "message": "google.devtools.clouderrorreporting.v1beta1.ErrorGroup",
+        "members": {
+          "name": {"class": "scalar"},
+          "trackingIssues": {"class": "repeated"},
+          "resolutionStatus": {"class": "enum", "zero": "RESOLUTION_STATUS_UNSPECIFIED"},
+          "groupId": {"class": "scalar"}
+        }
+      },
+      "ErrorGroupStats": {
+        "message": "google.devtools.clouderrorreporting.v1beta1.ErrorGroupStats",
+        "members": {
+          "firstSeenTime": {"class": "message", "wkt": "Timestamp"},
+          "numAffectedServices": {"class": "scalar"},
+          "representative": {"class": "message"},
+          "count": {"class": "scalar"},
+          "affectedServices": {"class": "repeated"},
+          "group": {"class": "message"},
+          "lastSeenTime": {"class": "message", "wkt": "Timestamp"},
+          "timedCounts": {"class": "repeated"},
+          "affectedUsersCount": {"class": "scalar"}
+        }
+      },
+      "HttpRequestContext": {
+        "message": "google.devtools.clouderrorreporting.v1beta1.HttpRequestContext",
+        "members": {
+          "userAgent": {"class": "scalar"},
+          "url": {"class": "scalar"},
+          "responseStatusCode": {"class": "scalar"},
+          "referrer": {"class": "scalar"},
+          "method": {"class": "scalar"},
+          "remoteIp": {"class": "scalar"}
+        }
+      },
+      "ListEventsResponse": {
+        "message": "google.devtools.clouderrorreporting.v1beta1.ListEventsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "timeRangeBegin": {"class": "message", "wkt": "Timestamp"},
+          "errorEvents": {"class": "repeated"}
+        }
+      },
+      "ListGroupStatsResponse": {
+        "message": "google.devtools.clouderrorreporting.v1beta1.ListGroupStatsResponse",
+        "members": {
+          "timeRangeBegin": {"class": "message", "wkt": "Timestamp"},
+          "errorGroupStats": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ReportedErrorEvent": {
+        "message": "google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent",
+        "members": {
+          "serviceContext": {"class": "message"},
+          "message": {"class": "scalar"},
+          "context": {"class": "message"},
+          "eventTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ServiceContext": {
+        "message": "google.devtools.clouderrorreporting.v1beta1.ServiceContext",
+        "members": {
+          "service": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "resourceType": {"class": "scalar"}
+        }
+      },
+      "SourceLocation": {
+        "message": "google.devtools.clouderrorreporting.v1beta1.SourceLocation",
+        "members": {
+          "lineNumber": {"class": "scalar"},
+          "functionName": {"class": "scalar"},
+          "filePath": {"class": "scalar"}
+        }
+      },
+      "SourceReference": {
+        "message": null,
+        "unmatched": ["repository", "revisionId"]
+      },
+      "TimedCount": {
+        "message": "google.devtools.clouderrorreporting.v1beta1.TimedCount",
+        "members": {
+          "count": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "TrackingIssue": {
+        "message": "google.devtools.clouderrorreporting.v1beta1.TrackingIssue",
+        "members": {
+          "url": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

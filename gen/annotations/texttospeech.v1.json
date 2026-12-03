@@ -1,0 +1,211 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of texttospeech:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.texttospeech.v1"
+    ],
+    "schemas": {
+      "AdvancedVoiceOptions": {
+        "message": "google.cloud.texttospeech.v1.AdvancedVoiceOptions",
+        "members": {
+          "safetySettings": {"class": "message"},
+          "lowLatencyJourneySynthesis": {"class": "optional"},
+          "relaxSafetyFilters": {"class": "scalar"},
+          "enableTextnorm": {"class": "optional"}
+        }
+      },
+      "AudioConfig": {
+        "message": "google.cloud.texttospeech.v1.AudioConfig",
+        "members": {
+          "pitch": {"class": "scalar"},
+          "volumeGainDb": {"class": "scalar"},
+          "effectsProfileId": {"class": "repeated"},
+          "sampleRateHertz": {"class": "scalar"},
+          "audioEncoding": {"class": "enum", "zero": "AUDIO_ENCODING_UNSPECIFIED"},
+          "speakingRate": {"class": "scalar"}
+        }
+      },
+      "CustomPronunciationParams": {
+        "message": "google.cloud.texttospeech.v1.CustomPronunciationParams",
+        "members": {
+          "phoneticEncoding": {"class": "optional", "zero": "PHONETIC_ENCODING_UNSPECIFIED"},
+          "phrase": {"class": "optional"},
+          "pronunciation": {"class": "optional"}
+        }
+      },
+      "CustomPronunciations": {
+        "message": "google.cloud.texttospeech.v1.CustomPronunciations",
+        "members": {
+          "pronunciations": {"class": "repeated"}
+        }
+      },
+      "CustomVoiceParams": {
+        "message": "google.cloud.texttospeech.v1.CustomVoiceParams",
+        "members": {
+          "reportedUsage": {"class": "enum", "zero": "REPORTED_USAGE_UNSPECIFIED"},
+          "model": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudTexttospeechV1SynthesizeLongAudioMetadata": {
+        "message": "google.cloud.texttospeech.v1.SynthesizeLongAudioMetadata",
+        "members": {
+          "lastUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "progressPercentage": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListVoicesResponse": {
+        "message": "google.cloud.texttospeech.v1.ListVoicesResponse",
+        "members": {
+          "voices": {"class": "repeated"}
+        }
+      },
+      "MultiSpeakerMarkup": {
+        "message": "google.cloud.texttospeech.v1.MultiSpeakerMarkup",
+        "members": {
+          "turns": {"class": "repeated"}
+        }
+      },
+      "MultiSpeakerVoiceConfig": {
+        "message": "google.cloud.texttospeech.v1.MultiSpeakerVoiceConfig",
+        "members": {
+          "speakerVoiceConfigs": {"class": "repeated"}
+        }
+      },
+      "MultispeakerPrebuiltVoice": {
+        "message": "google.cloud.texttospeech.v1.MultispeakerPrebuiltVoice",
+        "members": {
+          "speakerId": {"class": "scalar"},
+          "speakerAlias": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "SafetySetting": {
+        "message": "google.cloud.texttospeech.v1.AdvancedVoiceOptions.SafetySetting",
+        "members": {
+          "threshold": {"class": "enum", "zero": "HARM_BLOCK_THRESHOLD_UNSPECIFIED"},
+          "category": {"class": "enum", "zero": "HARM_CATEGORY_UNSPECIFIED"}
+        }
+      },
+      "SafetySettings": {
+        "message": "google.cloud.texttospeech.v1.AdvancedVoiceOptions.SafetySettings",
+        "members": {
+          "settings": {"class": "repeated"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "SynthesisInput": {
+        "message": "google.cloud.texttospeech.v1.SynthesisInput",
+        "members": {
+          "ssml": {"class": "oneof", "oneof": "input_source"},
+          "prompt": {"class": "optional"},
+          "multiSpeakerMarkup": {"class": "oneof", "oneof": "input_source"},
+          "markup": {"class": "oneof", "oneof": "input_source"},
+          "text": {"class": "oneof", "oneof": "input_source"},
+          "customPronunciations": {"class": "message"}
+        }
+      },
+      "SynthesizeLongAudioMetadata": {
+        "message": "google.cloud.texttospeech.v1.SynthesizeLongAudioMetadata",
+        "members": {
+          "lastUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "progressPercentage": {"class": "scalar"}
+        }
+      },
+      "SynthesizeLongAudioRequest": {
+        "message": "google.cloud.texttospeech.v1.SynthesizeLongAudioRequest",
+        "members": {
+          "voice": {"class": "message"},
+          "outputGcsUri": {"class": "scalar"},
+          "input": {"class": "message"},
+          "audioConfig": {"class": "message"}
+        }
+      },
+      "SynthesizeSpeechRequest": {
+        "message": "google.cloud.texttospeech.v1.SynthesizeSpeechRequest",
+        "members": {
+          "audioConfig": {"class": "message"},
+          "advancedVoiceOptions": {"class": "optional"},
+          "voice": {"class": "message"},
+          "input": {"class": "message"}
+        }
+      },
+      "SynthesizeSpeechResponse": {
+        "message": "google.cloud.texttospeech.v1.SynthesizeSpeechResponse",
+        "members": {
+          "audioContent": {"class": "scalar"}
+        }
+      },
+      "Turn": {
+        "message": "google.cloud.texttospeech.v1.MultiSpeakerMarkup.Turn",
+        "members": {
+          "text": {"class": "scalar"},
+          "speaker": {"class": "scalar"}
+        }
+      },
+      "Voice": {
+        "message": "google.cloud.texttospeech.v1.Voice",
+        "members": {
+          "name": {"class": "scalar"},
+          "languageCodes": {"class": "repeated"},
+          "ssmlGender": {"class": "enum", "zero": "SSML_VOICE_GENDER_UNSPECIFIED"},
+          "naturalSampleRateHertz": {"class": "scalar"}
+        }
+      },
+      "VoiceCloneParams": {
+        "message": "google.cloud.texttospeech.v1.VoiceCloneParams",
+        "members": {
+          "voiceCloningKey": {"class": "scalar"}
+        }
+      },
+      "VoiceSelectionParams": {
+        "message": "google.cloud.texttospeech.v1.VoiceSelectionParams",
+        "members": {
+          "multiSpeakerVoiceConfig": {"class": "message"},
+          "languageCode": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "customVoice": {"class": "message"},
+          "modelName": {"class": "scalar"},
+          "ssmlGender": {"class": "enum", "zero": "SSML_VOICE_GENDER_UNSPECIFIED"},
+          "voiceClone": {"class": "message"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of texttospeech:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "texttospeech.projects.locations.synthesizeLongAudio": {
+      "response": null,
+      "metadata": "SynthesizeLongAudioMetadata",
+      "rpc": "google.cloud.texttospeech.v1.TextToSpeechLongAudioSynthesize/SynthesizeLongAudio",
+      "match": "path",
+      "why": "response_type google.cloud.texttospeech.v1.SynthesizeLongAudioResponse is not a schema of the document"
+    }
+  }
+}

@@ -1,0 +1,1481 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of chat:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.chat.v1"
+    ],
+    "schemas": {
+      "AccessPermissionSetting": {
+        "message": "google.chat.v1.Space.AccessPermissionSetting",
+        "members": {
+          "principals": {"class": "repeated"}
+        }
+      },
+      "AccessPermissionSettings": {
+        "message": "google.chat.v1.Space.AccessPermissionSettings",
+        "members": {
+          "discoverSpaceSetting": {"class": "message"},
+          "joinSpaceSetting": {"class": "message"},
+          "viewSpaceMembershipSetting": {"class": "message"}
+        }
+      },
+      "AccessSettings": {
+        "message": "google.chat.v1.Space.AccessSettings",
+        "members": {
+          "accessPermissionSettings": {"class": "message"},
+          "accessState": {"class": "enum", "zero": "ACCESS_STATE_UNSPECIFIED"},
+          "audience": {"class": "scalar"}
+        }
+      },
+      "AccessoryWidget": {
+        "message": "google.chat.v1.AccessoryWidget",
+        "members": {
+          "buttonList": {"class": "oneof", "oneof": "action"}
+        }
+      },
+      "ActionParameter": {
+        "message": "google.chat.v1.WidgetMarkup.FormAction.ActionParameter",
+        "members": {
+          "key": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "ActionResponse": {
+        "message": "google.chat.v1.ActionResponse",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "dialogAction": {"class": "message"},
+          "url": {"class": "scalar"},
+          "updatedWidget": {"class": "message"}
+        }
+      },
+      "ActionStatus": {
+        "message": "google.chat.v1.ActionStatus",
+        "members": {
+          "statusCode": {"class": "enum", "zero": "OK"},
+          "userFacingMessage": {"class": "scalar"}
+        }
+      },
+      "Annotation": {
+        "message": "google.chat.v1.Annotation",
+        "members": {
+          "userMention": {"class": "oneof", "oneof": "metadata"},
+          "length": {"class": "scalar"},
+          "richLinkMetadata": {"class": "oneof", "oneof": "metadata"},
+          "customEmojiMetadata": {"class": "oneof", "oneof": "metadata"},
+          "slashCommand": {"class": "oneof", "oneof": "metadata"},
+          "type": {"class": "enum", "zero": "ANNOTATION_TYPE_UNSPECIFIED"},
+          "startIndex": {"class": "optional"}
+        }
+      },
+      "AppCommandMetadata": {
+        "message": "google.chat.v1.AppCommandMetadata",
+        "members": {
+          "appCommandType": {"class": "enum", "zero": "APP_COMMAND_TYPE_UNSPECIFIED"},
+          "appCommandId": {"class": "scalar"}
+        }
+      },
+      "AttachedGif": {
+        "message": "google.chat.v1.AttachedGif",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "Attachment": {
+        "message": "google.chat.v1.Attachment",
+        "members": {
+          "downloadUri": {"class": "scalar"},
+          "source": {"class": "enum", "zero": "SOURCE_UNSPECIFIED"},
+          "driveDataRef": {"class": "oneof", "oneof": "data_ref"},
+          "thumbnailUri": {"class": "scalar"},
+          "contentType": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "contentName": {"class": "scalar"},
+          "attachmentDataRef": {"class": "oneof", "oneof": "data_ref"}
+        }
+      },
+      "AttachmentDataRef": {
+        "message": "google.chat.v1.AttachmentDataRef",
+        "members": {
+          "attachmentUploadToken": {"class": "scalar"},
+          "resourceName": {"class": "scalar"}
+        }
+      },
+      "Audience": {
+        "message": "google.chat.v1.Audience",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "Availability": {
+        "message": "google.chat.v1.Availability",
+        "members": {
+          "doNotDisturbMetadata": {"class": "oneof", "oneof": "state_metadata"},
+          "customStatus": {"class": "message"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "Button": {
+        "message": "google.chat.v1.WidgetMarkup.Button",
+        "members": {
+          "textButton": {"class": "oneof", "oneof": "type"},
+          "imageButton": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "CalendarEventLinkData": {
+        "message": "google.chat.v1.CalendarEventLinkData",
+        "members": {
+          "calendarId": {"class": "scalar"},
+          "eventId": {"class": "scalar"}
+        }
+      },
+      "Card": {
+        "message": "google.chat.v1.ContextualAddOnMarkup.Card",
+        "members": {
+          "name": {"class": "scalar"},
+          "header": {"class": "message"},
+          "sections": {"class": "repeated"},
+          "cardActions": {"class": "repeated"}
+        }
+      },
+      "CardAction": {
+        "message": "google.chat.v1.ContextualAddOnMarkup.Card.CardAction",
+        "members": {
+          "onClick": {"class": "message"},
+          "actionLabel": {"class": "scalar"}
+        }
+      },
+      "CardHeader": {
+        "message": "google.chat.v1.ContextualAddOnMarkup.Card.CardHeader",
+        "members": {
+          "title": {"class": "scalar"},
+          "imageStyle": {"class": "enum", "zero": "IMAGE_STYLE_UNSPECIFIED"},
+          "subtitle": {"class": "scalar"},
+          "imageUrl": {"class": "scalar"}
+        }
+      },
+      "CardWithId": {
+        "message": "google.chat.v1.CardWithId",
+        "members": {
+          "cardId": {"class": "scalar"},
+          "card": {"class": "message"},
+          "ownerUser": {"class": "message"}
+        }
+      },
+      "ChatAppLogEntry": {
+        "message": null,
+        "unmatched": ["deployment", "deploymentFunction", "error"]
+      },
+      "ChatClientDataSourceMarkup": {
+        "message": null,
+        "unmatched": ["spaceDataSource"]
+      },
+      "ChatSpaceLinkData": {
+        "message": "google.chat.v1.ChatSpaceLinkData",
+        "members": {
+          "space": {"class": "scalar"},
+          "thread": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "Citation": {
+        "message": "google.chat.v1.Citation",
+        "members": {
+          "id": {"class": "scalar"},
+          "citedSources": {"class": "repeated"}
+        }
+      },
+      "CitedSource": {
+        "message": "google.chat.v1.CitedSource",
+        "members": {
+          "snippet": {"class": "message"},
+          "footer": {"class": "message"},
+          "title": {"class": "scalar"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "Color": {
+        "message": "google.type.Color",
+        "members": {
+          "green": {"class": "scalar"},
+          "red": {"class": "scalar"},
+          "blue": {"class": "scalar"},
+          "alpha": {"class": "message", "wrapper": "FloatValue"}
+        }
+      },
+      "CommonEventObject": {
+        "message": null,
+        "unmatched": ["formInputs", "hostApp", "invokedFunction", "parameters", "platform", "timeZone", "userLocale"]
+      },
+      "CompleteImportSpaceResponse": {
+        "message": "google.chat.v1.CompleteImportSpaceResponse",
+        "members": {
+          "space": {"class": "message"}
+        }
+      },
+      "CustomEmoji": {
+        "message": "google.chat.v1.CustomEmoji",
+        "members": {
+          "uid": {"class": "scalar"},
+          "payload": {"class": "message"},
+          "emojiName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "temporaryImageUri": {"class": "scalar"}
+        }
+      },
+      "CustomEmojiMetadata": {
+        "message": "google.chat.v1.CustomEmojiMetadata",
+        "members": {
+          "customEmoji": {"class": "message"}
+        }
+      },
+      "CustomEmojiPayload": {
+        "message": "google.chat.v1.CustomEmoji.CustomEmojiPayload",
+        "members": {
+          "filename": {"class": "scalar"},
+          "fileContent": {"class": "scalar"}
+        }
+      },
+      "CustomStatus": {
+        "message": "google.chat.v1.CustomStatus",
+        "members": {
+          "text": {"class": "scalar"},
+          "emoji": {"class": "message"},
+          "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"},
+          "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"}
+        }
+      },
+      "DateInput": {
+        "message": null,
+        "unmatched": ["msSinceEpoch"]
+      },
+      "DateTimeInput": {
+        "message": null,
+        "unmatched": ["hasDate", "hasTime", "msSinceEpoch"]
+      },
+      "DeletionMetadata": {
+        "message": "google.chat.v1.DeletionMetadata",
+        "members": {
+          "deletionType": {"class": "enum", "zero": "DELETION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "DeprecatedEvent": {
+        "message": null,
+        "unmatched": ["action", "appCommandMetadata", "common", "configCompleteRedirectUrl", "dialogEventType", "eventTime", "isDialogEvent", "message", "space", "thread", "threadKey", "token", "type", "user"]
+      },
+      "Dialog": {
+        "message": "google.chat.v1.Dialog",
+        "members": {
+          "body": {"class": "message"}
+        }
+      },
+      "DialogAction": {
+        "message": "google.chat.v1.DialogAction",
+        "members": {
+          "actionStatus": {"class": "message"},
+          "dialog": {"class": "oneof", "oneof": "action"}
+        }
+      },
+      "DoNotDisturbMetadata": {
+        "message": "google.chat.v1.DoNotDisturbMetadata",
+        "members": {
+          "expirationTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "DriveDataRef": {
+        "message": "google.chat.v1.DriveDataRef",
+        "members": {
+          "driveFileId": {"class": "scalar"}
+        }
+      },
+      "DriveLinkData": {
+        "message": "google.chat.v1.DriveLinkData",
+        "members": {
+          "driveDataRef": {"class": "message"},
+          "mimeType": {"class": "scalar"}
+        }
+      },
+      "Elements": {
+        "message": "google.chat.v1.Elements",
+        "members": {
+          "citations": {"class": "repeated"},
+          "citedSources": {"class": "repeated"}
+        }
+      },
+      "ElementsImage": {
+        "message": "google.chat.v1.ElementsImage",
+        "members": {
+          "imageUri": {"class": "oneof", "oneof": "image"}
+        }
+      },
+      "Emoji": {
+        "message": "google.chat.v1.Emoji",
+        "members": {
+          "customEmoji": {"class": "oneof", "oneof": "content"},
+          "unicode": {"class": "oneof", "oneof": "content"}
+        }
+      },
+      "EmojiReactionSummary": {
+        "message": "google.chat.v1.EmojiReactionSummary",
+        "members": {
+          "reactionCount": {"class": "optional"},
+          "emoji": {"class": "message"}
+        }
+      },
+      "FindGroupChatsResponse": {
+        "message": "google.chat.v1.FindGroupChatsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "spaces": {"class": "repeated"}
+        }
+      },
+      "Footer": {
+        "message": "google.chat.v1.CitedSource.Footer",
+        "members": {
+          "text": {"class": "scalar"}
+        }
+      },
+      "FormAction": {
+        "message": "google.chat.v1.WidgetMarkup.FormAction",
+        "members": {
+          "actionMethodName": {"class": "scalar"},
+          "parameters": {"class": "repeated"}
+        }
+      },
+      "ForwardedMetadata": {
+        "message": "google.chat.v1.ForwardedMetadata",
+        "members": {
+          "space": {"class": "scalar"},
+          "spaceDisplayName": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsCardV1Action": {
+        "message": "google.apps.card.v1.Action",
+        "members": {
+          "parameters": {"class": "repeated"},
+          "loadIndicator": {"class": "enum", "zero": "SPINNER"},
+          "persistValues": {"class": "scalar"},
+          "interaction": {"class": "enum", "zero": "INTERACTION_UNSPECIFIED"},
+          "allWidgetsAreRequired": {"class": "scalar"},
+          "requiredWidgets": {"class": "repeated"},
+          "function": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsCardV1ActionParameter": {
+        "message": "google.apps.card.v1.Action.ActionParameter",
+        "members": {
+          "value": {"class": "scalar"},
+          "key": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsCardV1BorderStyle": {
+        "message": "google.apps.card.v1.BorderStyle",
+        "members": {
+          "cornerRadius": {"class": "scalar"},
+          "strokeColor": {"class": "message"},
+          "type": {"class": "enum", "zero": "BORDER_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleAppsCardV1Button": {
+        "message": "google.apps.card.v1.Button",
+        "members": {
+          "text": {"class": "scalar"},
+          "color": {"class": "message"},
+          "onClick": {"class": "message"},
+          "disabled": {"class": "scalar"},
+          "altText": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "icon": {"class": "message"}
+        }
+      },
+      "GoogleAppsCardV1ButtonList": {
+        "message": "google.apps.card.v1.ButtonList",
+        "members": {
+          "buttons": {"class": "repeated"}
+        }
+      },
+      "GoogleAppsCardV1Card": {
+        "message": "google.apps.card.v1.Card",
+        "members": {
+          "displayStyle": {"class": "enum", "zero": "DISPLAY_STYLE_UNSPECIFIED"},
+          "sections": {"class": "repeated"},
+          "sectionDividerStyle": {"class": "enum", "zero": "DIVIDER_STYLE_UNSPECIFIED"},
+          "peekCardHeader": {"class": "message"},
+          "name": {"class": "scalar"},
+          "cardActions": {"class": "repeated"},
+          "header": {"class": "message"},
+          "fixedFooter": {"class": "message"}
+        },
+        "unmatched": ["expressionData"]
+      },
+      "GoogleAppsCardV1CardAction": {
+        "message": "google.apps.card.v1.Card.CardAction",
+        "members": {
+          "actionLabel": {"class": "scalar"},
+          "onClick": {"class": "message"}
+        }
+      },
+      "GoogleAppsCardV1CardFixedFooter": {
+        "message": "google.apps.card.v1.Card.CardFixedFooter",
+        "members": {
+          "primaryButton": {"class": "message"},
+          "secondaryButton": {"class": "message"}
+        }
+      },
+      "GoogleAppsCardV1CardHeader": {
+        "message": "google.apps.card.v1.Card.CardHeader",
+        "members": {
+          "title": {"class": "scalar"},
+          "subtitle": {"class": "scalar"},
+          "imageUrl": {"class": "scalar"},
+          "imageType": {"class": "enum", "zero": "SQUARE"},
+          "imageAltText": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsCardV1Carousel": {
+        "message": "google.apps.card.v1.Carousel",
+        "members": {
+          "carouselCards": {"class": "repeated"}
+        }
+      },
+      "GoogleAppsCardV1CarouselCard": {
+        "message": "google.apps.card.v1.Carousel.CarouselCard",
+        "members": {
+          "footerWidgets": {"class": "repeated"},
+          "widgets": {"class": "repeated"}
+        }
+      },
+      "GoogleAppsCardV1Chip": {
+        "message": "google.apps.card.v1.Chip",
+        "members": {
+          "altText": {"class": "scalar"},
+          "onClick": {"class": "message"},
+          "disabled": {"class": "scalar"},
+          "enabled": {"class": "scalar"},
+          "label": {"class": "scalar"},
+          "icon": {"class": "message"}
+        }
+      },
+      "GoogleAppsCardV1ChipList": {
+        "message": "google.apps.card.v1.ChipList",
+        "members": {
+          "chips": {"class": "repeated"},
+          "layout": {"class": "enum", "zero": "LAYOUT_UNSPECIFIED"}
+        }
+      },
+      "GoogleAppsCardV1CollapseControl": {
+        "message": "google.apps.card.v1.CollapseControl",
+        "members": {
+          "horizontalAlignment": {"class": "enum", "zero": "HORIZONTAL_ALIGNMENT_UNSPECIFIED"},
+          "expandButton": {"class": "message"},
+          "collapseButton": {"class": "message"}
+        }
+      },
+      "GoogleAppsCardV1Column": {
+        "message": "google.apps.card.v1.Columns.Column",
+        "members": {
+          "verticalAlignment": {"class": "enum", "zero": "VERTICAL_ALIGNMENT_UNSPECIFIED"},
+          "horizontalSizeStyle": {"class": "enum", "zero": "HORIZONTAL_SIZE_STYLE_UNSPECIFIED"},
+          "widgets": {"class": "repeated"},
+          "horizontalAlignment": {"class": "enum", "zero": "HORIZONTAL_ALIGNMENT_UNSPECIFIED"}
+        }
+      },
+      "GoogleAppsCardV1Columns": {
+        "message": "google.apps.card.v1.Columns",
+        "members": {
+          "columnItems": {"class": "repeated"}
+        }
+      },
+      "GoogleAppsCardV1CommonWidgetAction": {
+        "message": null,
+        "unmatched": ["updateVisibilityAction"]
+      },
+      "GoogleAppsCardV1Condition": {
+        "message": null,
+        "unmatched": ["actionRuleId", "expressionDataCondition"]
+      },
+      "GoogleAppsCardV1DataSourceConfig": {
+        "message": null,
+        "unmatched": ["minCharactersTrigger", "platformDataSource", "remoteDataSource"]
+      },
+      "GoogleAppsCardV1DateTimePicker": {
+        "message": "google.apps.card.v1.DateTimePicker",
+        "members": {
+          "timezoneOffsetDate": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "valueMsEpoch": {"class": "optional"},
+          "label": {"class": "scalar"},
+          "onChangeAction": {"class": "message"},
+          "type": {"class": "enum", "zero": "DATE_AND_TIME"}
+        },
+        "unmatched": ["hostAppDataSource"]
+      },
+      "GoogleAppsCardV1DecoratedText": {
+        "message": "google.apps.card.v1.DecoratedText",
+        "members": {
+          "icon": {"class": "message"},
+          "endIcon": {"class": "oneof", "oneof": "control"},
+          "bottomLabel": {"class": "scalar"},
+          "topLabelText": {"class": "message"},
+          "button": {"class": "oneof", "oneof": "control"},
+          "bottomLabelText": {"class": "message"},
+          "wrapText": {"class": "scalar"},
+          "onClick": {"class": "message"},
+          "startIcon": {"class": "message"},
+          "switchControl": {"class": "oneof", "oneof": "control"},
+          "startIconVerticalAlignment": {"class": "enum", "zero": "VERTICAL_ALIGNMENT_UNSPECIFIED"},
+          "text": {"class": "scalar"},
+          "contentText": {"class": "message"},
+          "topLabel": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsCardV1EventAction": {
+        "message": null,
+        "unmatched": ["actionRuleId", "commonWidgetAction", "postEventTriggers"]
+      },
+      "GoogleAppsCardV1ExpressionData": {
+        "message": null,
+        "unmatched": ["conditions", "eventActions", "expression", "id"]
+      },
+      "GoogleAppsCardV1ExpressionDataCondition": {
+        "message": null,
+        "unmatched": ["conditionType"]
+      },
+      "GoogleAppsCardV1Grid": {
+        "message": "google.apps.card.v1.Grid",
+        "members": {
+          "borderStyle": {"class": "message"},
+          "columnCount": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "items": {"class": "repeated"},
+          "onClick": {"class": "message"}
+        }
+      },
+      "GoogleAppsCardV1GridItem": {
+        "message": "google.apps.card.v1.Grid.GridItem",
+        "members": {
+          "layout": {"class": "enum", "zero": "GRID_ITEM_LAYOUT_UNSPECIFIED"},
+          "subtitle": {"class": "scalar"},
+          "image": {"class": "message"},
+          "title": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsCardV1Icon": {
+        "message": "google.apps.card.v1.Icon",
+        "members": {
+          "materialIcon": {"class": "oneof", "oneof": "icons"},
+          "altText": {"class": "scalar"},
+          "iconUrl": {"class": "oneof", "oneof": "icons"},
+          "knownIcon": {"class": "oneof", "oneof": "icons"},
+          "imageType": {"class": "enum", "zero": "SQUARE"}
+        }
+      },
+      "GoogleAppsCardV1Image": {
+        "message": "google.apps.card.v1.Image",
+        "members": {
+          "onClick": {"class": "message"},
+          "altText": {"class": "scalar"},
+          "imageUrl": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsCardV1ImageComponent": {
+        "message": "google.apps.card.v1.ImageComponent",
+        "members": {
+          "cropStyle": {"class": "message"},
+          "borderStyle": {"class": "message"},
+          "altText": {"class": "scalar"},
+          "imageUri": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsCardV1ImageCropStyle": {
+        "message": "google.apps.card.v1.ImageCropStyle",
+        "members": {
+          "type": {"class": "enum", "zero": "IMAGE_CROP_TYPE_UNSPECIFIED"},
+          "aspectRatio": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsCardV1MaterialIcon": {
+        "message": "google.apps.card.v1.MaterialIcon",
+        "members": {
+          "weight": {"class": "scalar"},
+          "fill": {"class": "scalar"},
+          "grade": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsCardV1NestedWidget": {
+        "message": "google.apps.card.v1.Card.NestedWidget",
+        "members": {
+          "image": {"class": "oneof", "oneof": "data"},
+          "buttonList": {"class": "oneof", "oneof": "data"},
+          "textParagraph": {"class": "oneof", "oneof": "data"}
+        }
+      },
+      "GoogleAppsCardV1OnClick": {
+        "message": "google.apps.card.v1.OnClick",
+        "members": {
+          "openDynamicLinkAction": {"class": "oneof", "oneof": "data"},
+          "overflowMenu": {"class": "oneof", "oneof": "data"},
+          "card": {"class": "oneof", "oneof": "data"},
+          "action": {"class": "oneof", "oneof": "data"},
+          "openLink": {"class": "oneof", "oneof": "data"}
+        }
+      },
+      "GoogleAppsCardV1OpenLink": {
+        "message": "google.apps.card.v1.OpenLink",
+        "members": {
+          "openAs": {"class": "enum", "zero": "FULL_SIZE"},
+          "url": {"class": "scalar"},
+          "onClose": {"class": "enum", "zero": "NOTHING"}
+        }
+      },
+      "GoogleAppsCardV1OverflowMenu": {
+        "message": "google.apps.card.v1.OverflowMenu",
+        "members": {
+          "items": {"class": "repeated"}
+        }
+      },
+      "GoogleAppsCardV1OverflowMenuItem": {
+        "message": "google.apps.card.v1.OverflowMenu.OverflowMenuItem",
+        "members": {
+          "disabled": {"class": "scalar"},
+          "startIcon": {"class": "message"},
+          "text": {"class": "scalar"},
+          "onClick": {"class": "message"}
+        }
+      },
+      "GoogleAppsCardV1PlatformDataSource": {
+        "message": "google.apps.card.v1.SelectionInput.PlatformDataSource",
+        "members": {
+          "commonDataSource": {"class": "oneof", "oneof": "data_source", "zero": "UNKNOWN"}
+        },
+        "unmatched": ["hostAppDataSource"]
+      },
+      "GoogleAppsCardV1Section": {
+        "message": "google.apps.card.v1.Card.Section",
+        "members": {
+          "header": {"class": "scalar"},
+          "collapsible": {"class": "scalar"},
+          "uncollapsibleWidgetsCount": {"class": "scalar"},
+          "widgets": {"class": "repeated"},
+          "collapseControl": {"class": "message"}
+        },
+        "unmatched": ["id"]
+      },
+      "GoogleAppsCardV1SelectionInput": {
+        "message": "google.apps.card.v1.SelectionInput",
+        "members": {
+          "label": {"class": "scalar"},
+          "items": {"class": "repeated"},
+          "externalDataSource": {"class": "oneof", "oneof": "multi_select_data_source"},
+          "multiSelectMinQueryLength": {"class": "scalar"},
+          "platformDataSource": {"class": "oneof", "oneof": "multi_select_data_source"},
+          "type": {"class": "enum", "zero": "CHECK_BOX"},
+          "name": {"class": "scalar"},
+          "onChangeAction": {"class": "message"},
+          "multiSelectMaxSelectedItems": {"class": "optional"}
+        },
+        "unmatched": ["dataSourceConfigs", "hintText"]
+      },
+      "GoogleAppsCardV1SelectionItem": {
+        "message": "google.apps.card.v1.SelectionInput.SelectionItem",
+        "members": {
+          "bottomText": {"class": "scalar"},
+          "selected": {"class": "scalar"},
+          "startIconUri": {"class": "oneof", "oneof": "start_icon"},
+          "text": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsCardV1SuggestionItem": {
+        "message": "google.apps.card.v1.Suggestions.SuggestionItem",
+        "members": {
+          "text": {"class": "oneof", "oneof": "content"}
+        }
+      },
+      "GoogleAppsCardV1Suggestions": {
+        "message": "google.apps.card.v1.Suggestions",
+        "members": {
+          "items": {"class": "repeated"}
+        }
+      },
+      "GoogleAppsCardV1SwitchControl": {
+        "message": "google.apps.card.v1.DecoratedText.SwitchControl",
+        "members": {
+          "controlType": {"class": "enum", "zero": "SWITCH"},
+          "selected": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "value": {"class": "scalar"},
+          "onChangeAction": {"class": "message"}
+        }
+      },
+      "GoogleAppsCardV1TextInput": {
+        "message": "google.apps.card.v1.TextInput",
+        "members": {
+          "hintText": {"class": "scalar"},
+          "autoCompleteAction": {"class": "message"},
+          "value": {"class": "scalar"},
+          "label": {"class": "scalar"},
+          "onChangeAction": {"class": "message"},
+          "type": {"class": "enum", "zero": "SINGLE_LINE"},
+          "name": {"class": "scalar"},
+          "initialSuggestions": {"class": "message"},
+          "validation": {"class": "message"},
+          "placeholderText": {"class": "scalar"}
+        },
+        "unmatched": ["hostAppDataSource"]
+      },
+      "GoogleAppsCardV1TextParagraph": {
+        "message": "google.apps.card.v1.TextParagraph",
+        "members": {
+          "maxLines": {"class": "scalar"},
+          "text": {"class": "scalar"},
+          "textSyntax": {"class": "enum", "zero": "TEXT_SYNTAX_UNSPECIFIED"}
+        }
+      },
+      "GoogleAppsCardV1Trigger": {
+        "message": null,
+        "unmatched": ["actionRuleId"]
+      },
+      "GoogleAppsCardV1UpdateVisibilityAction": {
+        "message": null,
+        "unmatched": ["visibility"]
+      },
+      "GoogleAppsCardV1Validation": {
+        "message": "google.apps.card.v1.Validation",
+        "members": {
+          "characterLimit": {"class": "scalar"},
+          "inputType": {"class": "enum", "zero": "INPUT_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleAppsCardV1Widget": {
+        "message": "google.apps.card.v1.Widget",
+        "members": {
+          "textInput": {"class": "oneof", "oneof": "data"},
+          "grid": {"class": "oneof", "oneof": "data"},
+          "decoratedText": {"class": "oneof", "oneof": "data"},
+          "chipList": {"class": "oneof", "oneof": "data"},
+          "textParagraph": {"class": "oneof", "oneof": "data"},
+          "horizontalAlignment": {"class": "enum", "zero": "HORIZONTAL_ALIGNMENT_UNSPECIFIED"},
+          "selectionInput": {"class": "oneof", "oneof": "data"},
+          "buttonList": {"class": "oneof", "oneof": "data"},
+          "image": {"class": "oneof", "oneof": "data"},
+          "dateTimePicker": {"class": "oneof", "oneof": "data"},
+          "carousel": {"class": "oneof", "oneof": "data"},
+          "columns": {"class": "oneof", "oneof": "data"},
+          "divider": {"class": "oneof", "oneof": "data"}
+        },
+        "unmatched": ["eventActions", "id", "visibility"]
+      },
+      "GoogleAppsCardV1Widgets": {
+        "message": "google.apps.card.v1.Columns.Column.Widgets",
+        "members": {
+          "decoratedText": {"class": "oneof", "oneof": "data"},
+          "buttonList": {"class": "oneof", "oneof": "data"},
+          "textInput": {"class": "oneof", "oneof": "data"},
+          "chipList": {"class": "oneof", "oneof": "data"},
+          "selectionInput": {"class": "oneof", "oneof": "data"},
+          "image": {"class": "oneof", "oneof": "data"},
+          "dateTimePicker": {"class": "oneof", "oneof": "data"},
+          "textParagraph": {"class": "oneof", "oneof": "data"}
+        }
+      },
+      "GoogleChatV1Section": {
+        "message": "google.chat.v1.Section",
+        "members": {
+          "sortOrder": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "SECTION_TYPE_UNSPECIFIED"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Group": {
+        "message": "google.chat.v1.Group",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "HostAppDataSourceMarkup": {
+        "message": null,
+        "unmatched": ["chatDataSource", "workflowDataSource"]
+      },
+      "Image": {
+        "message": "google.chat.v1.WidgetMarkup.Image",
+        "members": {
+          "aspectRatio": {"class": "scalar"},
+          "imageUrl": {"class": "scalar"},
+          "onClick": {"class": "message"}
+        }
+      },
+      "ImageButton": {
+        "message": "google.chat.v1.WidgetMarkup.ImageButton",
+        "members": {
+          "icon": {"class": "oneof", "oneof": "icons", "zero": "ICON_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "iconUrl": {"class": "oneof", "oneof": "icons"},
+          "onClick": {"class": "message"}
+        }
+      },
+      "Inputs": {
+        "message": null,
+        "unmatched": ["dateInput", "dateTimeInput", "stringInputs", "timeInput"]
+      },
+      "KeyValue": {
+        "message": "google.chat.v1.WidgetMarkup.KeyValue",
+        "members": {
+          "iconUrl": {"class": "oneof", "oneof": "icons"},
+          "button": {"class": "oneof", "oneof": "control"},
+          "contentMultiline": {"class": "scalar"},
+          "bottomLabel": {"class": "scalar"},
+          "icon": {"class": "oneof", "oneof": "icons", "zero": "ICON_UNSPECIFIED"},
+          "onClick": {"class": "message"},
+          "topLabel": {"class": "scalar"},
+          "content": {"class": "scalar"}
+        }
+      },
+      "ListCustomEmojisResponse": {
+        "message": "google.chat.v1.ListCustomEmojisResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "customEmojis": {"class": "repeated"}
+        }
+      },
+      "ListMembershipsResponse": {
+        "message": "google.chat.v1.ListMembershipsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "memberships": {"class": "repeated"}
+        }
+      },
+      "ListMessagePinsResponse": {
+        "message": "google.chat.v1.ListMessagePinsResponse",
+        "members": {
+          "messagePins": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListMessagesResponse": {
+        "message": "google.chat.v1.ListMessagesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "messages": {"class": "repeated"}
+        }
+      },
+      "ListReactionsResponse": {
+        "message": "google.chat.v1.ListReactionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "reactions": {"class": "repeated"}
+        }
+      },
+      "ListSectionItemsResponse": {
+        "message": "google.chat.v1.ListSectionItemsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "sectionItems": {"class": "repeated"}
+        }
+      },
+      "ListSectionsResponse": {
+        "message": "google.chat.v1.ListSectionsResponse",
+        "members": {
+          "sections": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSpaceEventsResponse": {
+        "message": "google.chat.v1.ListSpaceEventsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "spaceEvents": {"class": "repeated"}
+        }
+      },
+      "ListSpacesResponse": {
+        "message": "google.chat.v1.ListSpacesResponse",
+        "members": {
+          "spaces": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "MarkAsActiveRequest": {
+        "message": "google.chat.v1.MarkAsActiveRequest",
+        "members": {
+          "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"},
+          "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"}
+        }
+      },
+      "MarkAsDoNotDisturbRequest": {
+        "message": "google.chat.v1.MarkAsDoNotDisturbRequest",
+        "members": {
+          "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"},
+          "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"}
+        }
+      },
+      "MatchedUrl": {
+        "message": "google.chat.v1.MatchedUrl",
+        "members": {
+          "url": {"class": "scalar"}
+        }
+      },
+      "Media": {
+        "message": null,
+        "unmatched": ["resourceName"]
+      },
+      "MeetSpaceLinkData": {
+        "message": "google.chat.v1.MeetSpaceLinkData",
+        "members": {
+          "meetingCode": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "huddleStatus": {"class": "enum", "zero": "HUDDLE_STATUS_UNSPECIFIED"}
+        }
+      },
+      "Membership": {
+        "message": "google.chat.v1.Membership",
+        "members": {
+          "groupMember": {"class": "oneof", "oneof": "memberType"},
+          "affiliation": {"class": "enum", "zero": "AFFILIATION_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "MEMBERSHIP_STATE_UNSPECIFIED"},
+          "member": {"class": "oneof", "oneof": "memberType"},
+          "role": {"class": "enum", "zero": "MEMBERSHIP_ROLE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "MembershipBatchCreatedEventData": {
+        "message": "google.chat.v1.MembershipBatchCreatedEventData",
+        "members": {
+          "memberships": {"class": "repeated"}
+        }
+      },
+      "MembershipBatchDeletedEventData": {
+        "message": "google.chat.v1.MembershipBatchDeletedEventData",
+        "members": {
+          "memberships": {"class": "repeated"}
+        }
+      },
+      "MembershipBatchUpdatedEventData": {
+        "message": "google.chat.v1.MembershipBatchUpdatedEventData",
+        "members": {
+          "memberships": {"class": "repeated"}
+        }
+      },
+      "MembershipCount": {
+        "message": "google.chat.v1.Space.MembershipCount",
+        "members": {
+          "joinedDirectHumanUserCount": {"class": "scalar"},
+          "joinedGroupCount": {"class": "scalar"}
+        }
+      },
+      "MembershipCreatedEventData": {
+        "message": "google.chat.v1.MembershipCreatedEventData",
+        "members": {
+          "membership": {"class": "message"}
+        }
+      },
+      "MembershipDeletedEventData": {
+        "message": "google.chat.v1.MembershipDeletedEventData",
+        "members": {
+          "membership": {"class": "message"}
+        }
+      },
+      "MembershipUpdatedEventData": {
+        "message": "google.chat.v1.MembershipUpdatedEventData",
+        "members": {
+          "membership": {"class": "message"}
+        }
+      },
+      "Message": {
+        "message": "google.chat.v1.Message",
+        "members": {
+          "deletionMetadata": {"class": "message"},
+          "slashCommand": {"class": "message"},
+          "lastUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "emojiReactionSummaries": {"class": "repeated"},
+          "cardsV2": {"class": "repeated"},
+          "accessoryWidgets": {"class": "repeated"},
+          "matchedUrl": {"class": "message"},
+          "clientAssignedMessageId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "privateMessageViewer": {"class": "message"},
+          "attachedGifs": {"class": "repeated"},
+          "markupSyntax": {"class": "enum", "zero": "MARKUP_SYNTAX_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "annotations": {"class": "repeated"},
+          "text": {"class": "scalar"},
+          "attachment": {"class": "repeated"},
+          "actionResponse": {"class": "message"},
+          "elements": {"class": "message"},
+          "quotedMessageMetadata": {"class": "message"},
+          "fallbackText": {"class": "scalar"},
+          "formattedText": {"class": "scalar"},
+          "space": {"class": "message"},
+          "argumentText": {"class": "scalar"},
+          "threadReply": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "silent": {"class": "scalar"},
+          "cards": {"class": "repeated"},
+          "thread": {"class": "message"},
+          "sender": {"class": "message"}
+        }
+      },
+      "MessageBatchCreatedEventData": {
+        "message": "google.chat.v1.MessageBatchCreatedEventData",
+        "members": {
+          "messages": {"class": "repeated"}
+        }
+      },
+      "MessageBatchDeletedEventData": {
+        "message": "google.chat.v1.MessageBatchDeletedEventData",
+        "members": {
+          "messages": {"class": "repeated"}
+        }
+      },
+      "MessageBatchUpdatedEventData": {
+        "message": "google.chat.v1.MessageBatchUpdatedEventData",
+        "members": {
+          "messages": {"class": "repeated"}
+        }
+      },
+      "MessageCreatedEventData": {
+        "message": "google.chat.v1.MessageCreatedEventData",
+        "members": {
+          "message": {"class": "message"}
+        }
+      },
+      "MessageDeletedEventData": {
+        "message": "google.chat.v1.MessageDeletedEventData",
+        "members": {
+          "message": {"class": "message"}
+        }
+      },
+      "MessagePin": {
+        "message": "google.chat.v1.MessagePin",
+        "members": {
+          "name": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "MessageUpdatedEventData": {
+        "message": "google.chat.v1.MessageUpdatedEventData",
+        "members": {
+          "message": {"class": "message"}
+        }
+      },
+      "MoveSectionItemRequest": {
+        "message": "google.chat.v1.MoveSectionItemRequest",
+        "members": {
+          "targetSection": {"class": "scalar"}
+        }
+      },
+      "MoveSectionItemResponse": {
+        "message": "google.chat.v1.MoveSectionItemResponse",
+        "members": {
+          "sectionItem": {"class": "message"}
+        }
+      },
+      "OnClick": {
+        "message": "google.chat.v1.WidgetMarkup.OnClick",
+        "members": {
+          "action": {"class": "oneof", "oneof": "data"},
+          "openLink": {"class": "oneof", "oneof": "data"}
+        }
+      },
+      "OpenLink": {
+        "message": "google.chat.v1.WidgetMarkup.OpenLink",
+        "members": {
+          "url": {"class": "scalar"}
+        }
+      },
+      "PermissionSetting": {
+        "message": "google.chat.v1.Space.PermissionSetting",
+        "members": {
+          "assistantManagersAllowed": {"class": "optional"},
+          "managersAllowed": {"class": "scalar"},
+          "membersAllowed": {"class": "scalar"}
+        }
+      },
+      "PermissionSettings": {
+        "message": "google.chat.v1.Space.PermissionSettings",
+        "members": {
+          "modifySpaceDetails": {"class": "optional"},
+          "useAtMentionAll": {"class": "optional"},
+          "toggleHistory": {"class": "optional"},
+          "viewSpaceMembership": {"class": "optional"},
+          "postMessages": {"class": "optional"},
+          "manageMembersAndGroups": {"class": "optional"},
+          "manageWebhooks": {"class": "optional"},
+          "manageApps": {"class": "optional"},
+          "replyMessages": {"class": "optional"}
+        }
+      },
+      "PositionSectionRequest": {
+        "message": "google.chat.v1.PositionSectionRequest",
+        "members": {
+          "relativePosition": {"class": "oneof", "oneof": "position", "zero": "POSITION_UNSPECIFIED"},
+          "sortOrder": {"class": "oneof", "oneof": "position"}
+        }
+      },
+      "PositionSectionResponse": {
+        "message": "google.chat.v1.PositionSectionResponse",
+        "members": {
+          "section": {"class": "message"}
+        }
+      },
+      "Principal": {
+        "message": "google.chat.v1.Space.Principal",
+        "members": {
+          "audience": {"class": "oneof", "oneof": "principal_type"}
+        }
+      },
+      "QuotedMessageMetadata": {
+        "message": "google.chat.v1.QuotedMessageMetadata",
+        "members": {
+          "quotedMessageSnapshot": {"class": "message"},
+          "lastUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "forwardedMetadata": {"class": "message"},
+          "name": {"class": "scalar"},
+          "quoteType": {"class": "enum", "zero": "QUOTE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "QuotedMessageSnapshot": {
+        "message": "google.chat.v1.QuotedMessageSnapshot",
+        "members": {
+          "formattedText": {"class": "scalar"},
+          "annotations": {"class": "repeated"},
+          "text": {"class": "scalar"},
+          "sender": {"class": "scalar"},
+          "attachments": {"class": "repeated"}
+        }
+      },
+      "Reaction": {
+        "message": "google.chat.v1.Reaction",
+        "members": {
+          "emoji": {"class": "message"},
+          "name": {"class": "scalar"},
+          "user": {"class": "message"}
+        }
+      },
+      "ReactionBatchCreatedEventData": {
+        "message": "google.chat.v1.ReactionBatchCreatedEventData",
+        "members": {
+          "reactions": {"class": "repeated"}
+        }
+      },
+      "ReactionBatchDeletedEventData": {
+        "message": "google.chat.v1.ReactionBatchDeletedEventData",
+        "members": {
+          "reactions": {"class": "repeated"}
+        }
+      },
+      "ReactionCreatedEventData": {
+        "message": "google.chat.v1.ReactionCreatedEventData",
+        "members": {
+          "reaction": {"class": "message"}
+        }
+      },
+      "ReactionDeletedEventData": {
+        "message": "google.chat.v1.ReactionDeletedEventData",
+        "members": {
+          "reaction": {"class": "message"}
+        }
+      },
+      "ReplaceMessageCardsRequest": {
+        "message": "google.chat.v1.ReplaceMessageCardsRequest",
+        "members": {
+          "cardsV2": {"class": "repeated"}
+        }
+      },
+      "RichLinkMetadata": {
+        "message": "google.chat.v1.RichLinkMetadata",
+        "members": {
+          "calendarEventLinkData": {"class": "oneof", "oneof": "data"},
+          "chatSpaceLinkData": {"class": "oneof", "oneof": "data"},
+          "driveLinkData": {"class": "oneof", "oneof": "data"},
+          "uri": {"class": "scalar"},
+          "richLinkType": {"class": "enum", "zero": "RICH_LINK_TYPE_UNSPECIFIED"},
+          "meetSpaceLinkData": {"class": "oneof", "oneof": "data"}
+        }
+      },
+      "SearchMessageResult": {
+        "message": "google.chat.v1.SearchMessageResult",
+        "members": {
+          "read": {"class": "optional"},
+          "message": {"class": "message"},
+          "spaceMuteSetting": {"class": "enum", "zero": "MUTE_SETTING_UNSPECIFIED"}
+        }
+      },
+      "SearchMessagesRequest": {
+        "message": "google.chat.v1.SearchMessagesRequest",
+        "members": {
+          "pageSize": {"class": "scalar"},
+          "pageToken": {"class": "scalar"},
+          "view": {"class": "enum", "zero": "SEARCH_MESSAGES_VIEW_UNSPECIFIED"},
+          "markupSyntax": {"class": "enum", "zero": "MARKUP_SYNTAX_UNSPECIFIED"},
+          "filter": {"class": "scalar"},
+          "orderBy": {"class": "scalar"}
+        }
+      },
+      "SearchMessagesResponse": {
+        "message": "google.chat.v1.SearchMessagesResponse",
+        "members": {
+          "results": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "SearchSpaceResult": {
+        "message": "google.chat.v1.SearchSpacesResponse.SearchSpaceResult",
+        "members": {
+          "space": {"class": "message"}
+        }
+      },
+      "SearchSpacesResponse": {
+        "message": "google.chat.v1.SearchSpacesResponse",
+        "members": {
+          "spaces": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "results": {"class": "repeated"},
+          "totalSize": {"class": "scalar"}
+        }
+      },
+      "Section": {
+        "message": null,
+        "unmatched": ["header", "widgets"]
+      },
+      "SectionItem": {
+        "message": "google.chat.v1.SectionItem",
+        "members": {
+          "space": {"class": "oneof", "oneof": "item"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "SelectionItems": {
+        "message": "google.chat.v1.ActionResponse.SelectionItems",
+        "members": {
+          "items": {"class": "repeated"}
+        }
+      },
+      "SetUpSpaceRequest": {
+        "message": "google.chat.v1.SetUpSpaceRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "memberships": {"class": "repeated"},
+          "space": {"class": "message"}
+        }
+      },
+      "SlashCommand": {
+        "message": "google.chat.v1.SlashCommand",
+        "members": {
+          "commandId": {"class": "scalar"}
+        }
+      },
+      "SlashCommandMetadata": {
+        "message": "google.chat.v1.SlashCommandMetadata",
+        "members": {
+          "triggersDialog": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "bot": {"class": "message"},
+          "commandId": {"class": "scalar"},
+          "commandName": {"class": "scalar"}
+        }
+      },
+      "Snippet": {
+        "message": "google.chat.v1.CitedSource.Snippet",
+        "members": {
+          "text": {"class": "scalar"},
+          "imagePreview": {"class": "message"}
+        }
+      },
+      "Space": {
+        "message": "google.chat.v1.Space",
+        "members": {
+          "spaceThreadingState": {"class": "enum", "zero": "SPACE_THREADING_STATE_UNSPECIFIED"},
+          "customer": {"class": "optional"},
+          "name": {"class": "scalar"},
+          "importMode": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "accessSettings": {"class": "message"},
+          "spaceDetails": {"class": "message"},
+          "permissionSettings": {"class": "oneof", "oneof": "space_permission_settings"},
+          "adminInstalled": {"class": "scalar"},
+          "spaceHistoryState": {"class": "enum", "zero": "HISTORY_STATE_UNSPECIFIED"},
+          "spaceUri": {"class": "scalar"},
+          "predefinedPermissionSettings": {"class": "oneof", "oneof": "space_permission_settings", "zero": "PREDEFINED_PERMISSION_SETTINGS_UNSPECIFIED"},
+          "spaceType": {"class": "enum", "zero": "SPACE_TYPE_UNSPECIFIED"},
+          "importModeExpireTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "lastActiveTime": {"class": "message", "wkt": "Timestamp"},
+          "threaded": {"class": "scalar"},
+          "singleUserBotDm": {"class": "scalar"},
+          "membershipCount": {"class": "message"},
+          "externalUserAllowed": {"class": "scalar"}
+        }
+      },
+      "SpaceBatchUpdatedEventData": {
+        "message": "google.chat.v1.SpaceBatchUpdatedEventData",
+        "members": {
+          "spaces": {"class": "repeated"}
+        }
+      },
+      "SpaceDataSource": {
+        "message": null,
+        "unmatched": ["defaultToCurrentSpace"]
+      },
+      "SpaceDetails": {
+        "message": "google.chat.v1.Space.SpaceDetails",
+        "members": {
+          "guidelines": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "SpaceEvent": {
+        "message": "google.chat.v1.SpaceEvent",
+        "members": {
+          "eventTime": {"class": "message", "wkt": "Timestamp"},
+          "messageBatchDeletedEventData": {"class": "oneof", "oneof": "payload"},
+          "messageDeletedEventData": {"class": "oneof", "oneof": "payload"},
+          "messageCreatedEventData": {"class": "oneof", "oneof": "payload"},
+          "membershipUpdatedEventData": {"class": "oneof", "oneof": "payload"},
+          "messageBatchCreatedEventData": {"class": "oneof", "oneof": "payload"},
+          "eventType": {"class": "scalar"},
+          "membershipDeletedEventData": {"class": "oneof", "oneof": "payload"},
+          "messageBatchUpdatedEventData": {"class": "oneof", "oneof": "payload"},
+          "name": {"class": "scalar"},
+          "spaceUpdatedEventData": {"class": "oneof", "oneof": "payload"},
+          "spaceBatchUpdatedEventData": {"class": "oneof", "oneof": "payload"},
+          "membershipBatchCreatedEventData": {"class": "oneof", "oneof": "payload"},
+          "reactionBatchDeletedEventData": {"class": "oneof", "oneof": "payload"},
+          "reactionDeletedEventData": {"class": "oneof", "oneof": "payload"},
+          "membershipCreatedEventData": {"class": "oneof", "oneof": "payload"},
+          "reactionBatchCreatedEventData": {"class": "oneof", "oneof": "payload"},
+          "reactionCreatedEventData": {"class": "oneof", "oneof": "payload"},
+          "membershipBatchUpdatedEventData": {"class": "oneof", "oneof": "payload"},
+          "membershipBatchDeletedEventData": {"class": "oneof", "oneof": "payload"},
+          "messageUpdatedEventData": {"class": "oneof", "oneof": "payload"}
+        }
+      },
+      "SpaceNotificationSetting": {
+        "message": "google.chat.v1.SpaceNotificationSetting",
+        "members": {
+          "name": {"class": "scalar"},
+          "muteSetting": {"class": "optional", "zero": "MUTE_SETTING_UNSPECIFIED"},
+          "notificationSetting": {"class": "optional", "zero": "NOTIFICATION_SETTING_UNSPECIFIED"}
+        }
+      },
+      "SpaceReadState": {
+        "message": "google.chat.v1.SpaceReadState",
+        "members": {
+          "lastReadTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "SpaceUpdatedEventData": {
+        "message": "google.chat.v1.SpaceUpdatedEventData",
+        "members": {
+          "space": {"class": "message"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "StringInputs": {
+        "message": null,
+        "unmatched": ["value"]
+      },
+      "TextButton": {
+        "message": "google.chat.v1.WidgetMarkup.TextButton",
+        "members": {
+          "text": {"class": "scalar"},
+          "onClick": {"class": "message"}
+        }
+      },
+      "TextParagraph": {
+        "message": "google.chat.v1.WidgetMarkup.TextParagraph",
+        "members": {
+          "text": {"class": "scalar"}
+        }
+      },
+      "Thread": {
+        "message": "google.chat.v1.Thread",
+        "members": {
+          "threadKey": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ThreadReadState": {
+        "message": "google.chat.v1.ThreadReadState",
+        "members": {
+          "lastReadTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "TimeInput": {
+        "message": null,
+        "unmatched": ["hours", "minutes"]
+      },
+      "TimeZone": {
+        "message": null,
+        "unmatched": ["id", "offset"]
+      },
+      "UpdatedWidget": {
+        "message": "google.chat.v1.ActionResponse.UpdatedWidget",
+        "members": {
+          "suggestions": {"class": "oneof", "oneof": "updated_widget"},
+          "widget": {"class": "scalar"}
+        }
+      },
+      "UploadAttachmentRequest": {
+        "message": "google.chat.v1.UploadAttachmentRequest",
+        "members": {
+          "filename": {"class": "scalar"}
+        }
+      },
+      "UploadAttachmentResponse": {
+        "message": "google.chat.v1.UploadAttachmentResponse",
+        "members": {
+          "attachmentDataRef": {"class": "message"}
+        }
+      },
+      "User": {
+        "message": "google.chat.v1.User",
+        "members": {
+          "name": {"class": "scalar"},
+          "domainId": {"class": "scalar"},
+          "avatarUrl": {"class": "scalar"},
+          "isAnonymous": {"class": "scalar"},
+          "email": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "UserMentionMetadata": {
+        "message": "google.chat.v1.UserMentionMetadata",
+        "members": {
+          "user": {"class": "message"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "WidgetMarkup": {
+        "message": "google.chat.v1.WidgetMarkup",
+        "members": {
+          "keyValue": {"class": "oneof", "oneof": "data"},
+          "textParagraph": {"class": "oneof", "oneof": "data"},
+          "image": {"class": "oneof", "oneof": "data"},
+          "buttons": {"class": "repeated"}
+        }
+      },
+      "WorkflowDataSourceMarkup": {
+        "message": null,
+        "unmatched": ["includeVariables", "type"]
+      }
+    }
+  }
+}

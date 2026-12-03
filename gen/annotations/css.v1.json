@@ -1,0 +1,267 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of css:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.shopping.css.v1"
+    ],
+    "schemas": {
+      "Account": {
+        "message": "google.shopping.css.v1.Account",
+        "members": {
+          "fullName": {"class": "scalar"},
+          "automaticLabelIds": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "labelIds": {"class": "repeated"},
+          "parent": {"class": "optional"},
+          "displayName": {"class": "optional"},
+          "homepageUri": {"class": "optional"},
+          "accountType": {"class": "enum", "zero": "ACCOUNT_TYPE_UNSPECIFIED"}
+        }
+      },
+      "AccountLabel": {
+        "message": "google.shopping.css.v1.AccountLabel",
+        "members": {
+          "description": {"class": "optional"},
+          "labelId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "optional"},
+          "accountId": {"class": "scalar"},
+          "labelType": {"class": "enum", "zero": "LABEL_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Attributes": {
+        "message": "google.shopping.css.v1.Attributes",
+        "members": {
+          "headlineOfferCondition": {"class": "optional"},
+          "imageLink": {"class": "optional"},
+          "adult": {"class": "optional"},
+          "cppMobileLink": {"class": "optional"},
+          "productWeight": {"class": "message"},
+          "itemGroupId": {"class": "optional"},
+          "gtin": {"class": "optional"},
+          "customLabel1": {"class": "optional"},
+          "customLabel3": {"class": "optional"},
+          "customLabel4": {"class": "optional"},
+          "headlineOfferShippingPrice": {"class": "message"},
+          "cppAdsRedirect": {"class": "optional"},
+          "headlineOfferPrice": {"class": "message"},
+          "material": {"class": "optional"},
+          "productHeight": {"class": "message"},
+          "productTypes": {"class": "repeated"},
+          "minRating": {"class": "optional"},
+          "excludedDestinations": {"class": "repeated"},
+          "highPrice": {"class": "message"},
+          "maxRating": {"class": "optional"},
+          "title": {"class": "optional"},
+          "headlineOfferInstallment": {"class": "message"},
+          "numberOfOffers": {"class": "optional"},
+          "ageGroup": {"class": "optional"},
+          "productDetails": {"class": "repeated"},
+          "pattern": {"class": "optional"},
+          "productWidth": {"class": "message"},
+          "size": {"class": "optional"},
+          "rating": {"class": "optional"},
+          "gender": {"class": "optional"},
+          "customLabel0": {"class": "optional"},
+          "additionalImageLinks": {"class": "repeated"},
+          "isBundle": {"class": "optional"},
+          "brand": {"class": "optional"},
+          "expirationDate": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "optional"},
+          "googleProductCategory": {"class": "optional"},
+          "mpn": {"class": "optional"},
+          "sizeTypes": {"class": "repeated"},
+          "reviewCount": {"class": "optional"},
+          "lowPrice": {"class": "message"},
+          "multipack": {"class": "optional"},
+          "certifications": {"class": "repeated"},
+          "color": {"class": "optional"},
+          "productHighlights": {"class": "repeated"},
+          "sizeSystem": {"class": "optional"},
+          "customLabel2": {"class": "optional"},
+          "productLength": {"class": "message"},
+          "cppLink": {"class": "optional"},
+          "includedDestinations": {"class": "repeated"},
+          "headlineOfferSubscriptionCost": {"class": "message"},
+          "pause": {"class": "optional"},
+          "headlineOfferLink": {"class": "optional"},
+          "headlineOfferMobileLink": {"class": "optional"}
+        }
+      },
+      "Certification": {
+        "message": "google.shopping.css.v1.Certification",
+        "members": {
+          "authority": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "CssProduct": {
+        "message": "google.shopping.css.v1.CssProduct",
+        "members": {
+          "attributes": {"class": "message"},
+          "feedLabel": {"class": "scalar"},
+          "cssProductStatus": {"class": "message"},
+          "customAttributes": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "rawProvidedId": {"class": "scalar"},
+          "contentLanguage": {"class": "scalar"}
+        }
+      },
+      "CssProductInput": {
+        "message": "google.shopping.css.v1.CssProductInput",
+        "members": {
+          "freshnessTime": {"class": "message", "wkt": "Timestamp"},
+          "customAttributes": {"class": "repeated"},
+          "attributes": {"class": "message"},
+          "finalName": {"class": "scalar"},
+          "rawProvidedId": {"class": "scalar"},
+          "feedLabel": {"class": "scalar"},
+          "contentLanguage": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "CssProductStatus": {
+        "message": "google.shopping.css.v1.CssProductStatus",
+        "members": {
+          "lastUpdateDate": {"class": "message", "wkt": "Timestamp"},
+          "googleExpirationDate": {"class": "message", "wkt": "Timestamp"},
+          "destinationStatuses": {"class": "repeated"},
+          "creationDate": {"class": "message", "wkt": "Timestamp"},
+          "itemLevelIssues": {"class": "repeated"}
+        }
+      },
+      "CustomAttribute": {
+        "message": "google.shopping.type.CustomAttribute",
+        "members": {
+          "groupValues": {"class": "repeated"},
+          "value": {"class": "optional"},
+          "name": {"class": "optional"}
+        }
+      },
+      "DestinationStatus": {
+        "message": "google.shopping.css.v1.CssProductStatus.DestinationStatus",
+        "members": {
+          "disapprovedCountries": {"class": "repeated"},
+          "approvedCountries": {"class": "repeated"},
+          "pendingCountries": {"class": "repeated"},
+          "destination": {"class": "scalar"}
+        }
+      },
+      "HeadlineOfferInstallment": {
+        "message": "google.shopping.css.v1.HeadlineOfferInstallment",
+        "members": {
+          "months": {"class": "scalar"},
+          "downpayment": {"class": "message"},
+          "amount": {"class": "message"}
+        }
+      },
+      "HeadlineOfferSubscriptionCost": {
+        "message": "google.shopping.css.v1.HeadlineOfferSubscriptionCost",
+        "members": {
+          "period": {"class": "enum", "zero": "SUBSCRIPTION_PERIOD_UNSPECIFIED"},
+          "amount": {"class": "message"},
+          "periodLength": {"class": "scalar"}
+        }
+      },
+      "ItemLevelIssue": {
+        "message": "google.shopping.css.v1.CssProductStatus.ItemLevelIssue",
+        "members": {
+          "description": {"class": "scalar"},
+          "destination": {"class": "scalar"},
+          "detail": {"class": "scalar"},
+          "resolution": {"class": "scalar"},
+          "code": {"class": "scalar"},
+          "applicableCountries": {"class": "repeated"},
+          "servability": {"class": "scalar"},
+          "documentation": {"class": "scalar"},
+          "attribute": {"class": "scalar"}
+        }
+      },
+      "ListAccountLabelsResponse": {
+        "message": "google.shopping.css.v1.ListAccountLabelsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "accountLabels": {"class": "repeated"}
+        }
+      },
+      "ListChildAccountsResponse": {
+        "message": "google.shopping.css.v1.ListChildAccountsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "accounts": {"class": "repeated"}
+        }
+      },
+      "ListCssProductsResponse": {
+        "message": "google.shopping.css.v1.ListCssProductsResponse",
+        "members": {
+          "cssProducts": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListQuotaGroupsResponse": {
+        "message": "google.shopping.css.v1.ListQuotaGroupsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "quotaGroups": {"class": "repeated"}
+        }
+      },
+      "MethodDetails": {
+        "message": "google.shopping.css.v1.MethodDetails",
+        "members": {
+          "version": {"class": "scalar"},
+          "subapi": {"class": "scalar"},
+          "path": {"class": "scalar"},
+          "method": {"class": "scalar"}
+        }
+      },
+      "Price": {
+        "message": "google.shopping.type.Price",
+        "members": {
+          "currencyCode": {"class": "optional"},
+          "amountMicros": {"class": "optional"}
+        }
+      },
+      "ProductDetail": {
+        "message": "google.shopping.css.v1.ProductDetail",
+        "members": {
+          "sectionName": {"class": "scalar"},
+          "attributeName": {"class": "scalar"},
+          "attributeValue": {"class": "scalar"}
+        }
+      },
+      "ProductDimension": {
+        "message": "google.shopping.css.v1.ProductDimension",
+        "members": {
+          "unit": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "ProductWeight": {
+        "message": "google.shopping.css.v1.ProductWeight",
+        "members": {
+          "value": {"class": "scalar"},
+          "unit": {"class": "scalar"}
+        }
+      },
+      "QuotaGroup": {
+        "message": "google.shopping.css.v1.QuotaGroup",
+        "members": {
+          "quotaUsage": {"class": "scalar"},
+          "quotaLimit": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "quotaMinuteLimit": {"class": "scalar"},
+          "methodDetails": {"class": "repeated"}
+        }
+      },
+      "UpdateAccountLabelsRequest": {
+        "message": "google.shopping.css.v1.UpdateAccountLabelsRequest",
+        "members": {
+          "parent": {"class": "optional"},
+          "labelIds": {"class": "repeated"}
+        }
+      }
+    }
+  }
+}

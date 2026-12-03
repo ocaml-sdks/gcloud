@@ -1,0 +1,41 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of osconfig:v2, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "osconfig.folders.locations.global.policyOrchestrators.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "osconfig.folders.locations.global.policyOrchestrators.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "osconfig.folders.locations.global.policyOrchestrators.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "osconfig.organizations.locations.global.policyOrchestrators.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "osconfig.organizations.locations.global.policyOrchestrators.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "osconfig.organizations.locations.global.policyOrchestrators.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "osconfig.projects.locations.global.policyOrchestrators.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "osconfig.projects.locations.global.policyOrchestrators.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "osconfig.projects.locations.global.policyOrchestrators.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

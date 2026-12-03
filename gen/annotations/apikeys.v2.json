@@ -1,0 +1,104 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of apikeys:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.api.apikeys.v2"
+    ],
+    "schemas": {
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "V2AndroidApplication": {
+        "message": null,
+        "unmatched": ["packageName", "sha1Fingerprint"]
+      },
+      "V2AndroidKeyRestrictions": {
+        "message": null,
+        "unmatched": ["allowedApplications"]
+      },
+      "V2ApiTarget": {
+        "message": null,
+        "unmatched": ["methods", "service"]
+      },
+      "V2BrowserKeyRestrictions": {
+        "message": null,
+        "unmatched": ["allowedReferrers"]
+      },
+      "V2GetKeyStringResponse": {
+        "message": null,
+        "unmatched": ["keyString"]
+      },
+      "V2IosKeyRestrictions": {
+        "message": null,
+        "unmatched": ["allowedBundleIds"]
+      },
+      "V2Key": {
+        "message": null,
+        "unmatched": ["annotations", "createTime", "deleteTime", "displayName", "etag", "keyString", "name", "restrictions", "serviceAccountEmail", "uid", "updateTime"]
+      },
+      "V2ListKeysResponse": {
+        "message": null,
+        "unmatched": ["keys", "nextPageToken"]
+      },
+      "V2LookupKeyResponse": {
+        "message": null,
+        "unmatched": ["name", "parent"]
+      },
+      "V2Restrictions": {
+        "message": null,
+        "unmatched": ["androidKeyRestrictions", "apiTargets", "browserKeyRestrictions", "iosKeyRestrictions", "serverKeyRestrictions"]
+      },
+      "V2ServerKeyRestrictions": {
+        "message": null,
+        "unmatched": ["allowedIps"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of apikeys:v2, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "apikeys.projects.locations.keys.create": {
+      "response": null,
+      "metadata": "google.protobuf.Empty",
+      "rpc": "google.api.apikeys.v2.ApiKeys/CreateKey",
+      "match": "path",
+      "why": "response_type Key is not a schema of the document"
+    },
+    "apikeys.projects.locations.keys.delete": {
+      "response": null,
+      "metadata": "google.protobuf.Empty",
+      "rpc": "google.api.apikeys.v2.ApiKeys/DeleteKey",
+      "match": "path",
+      "why": "response_type Key is not a schema of the document"
+    },
+    "apikeys.projects.locations.keys.patch": {
+      "response": null,
+      "metadata": "google.protobuf.Empty",
+      "rpc": "google.api.apikeys.v2.ApiKeys/UpdateKey",
+      "match": "path",
+      "why": "response_type Key is not a schema of the document"
+    },
+    "apikeys.projects.locations.keys.undelete": {
+      "response": null,
+      "metadata": "google.protobuf.Empty",
+      "rpc": "google.api.apikeys.v2.ApiKeys/UndeleteKey",
+      "match": "path",
+      "why": "response_type Key is not a schema of the document"
+    }
+  }
+}

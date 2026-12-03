@@ -1,0 +1,694 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of privateca:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.security.privateca.v1"
+    ],
+    "schemas": {
+      "AccessUrls": {
+        "message": "google.cloud.security.privateca.v1.CertificateAuthority.AccessUrls",
+        "members": {
+          "caCertificateAccessUrl": {"class": "scalar"},
+          "crlAccessUrls": {"class": "repeated"}
+        }
+      },
+      "ActivateCertificateAuthorityRequest": {
+        "message": "google.cloud.security.privateca.v1.ActivateCertificateAuthorityRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "subordinateConfig": {"class": "message"},
+          "pemCaCertificate": {"class": "scalar"}
+        }
+      },
+      "AllowedKeyType": {
+        "message": "google.cloud.security.privateca.v1.CaPool.IssuancePolicy.AllowedKeyType",
+        "members": {
+          "rsa": {"class": "oneof", "oneof": "key_type"},
+          "ellipticCurve": {"class": "oneof", "oneof": "key_type"}
+        }
+      },
+      "AttributeTypeAndValue": {
+        "message": "google.cloud.security.privateca.v1.AttributeTypeAndValue",
+        "members": {
+          "objectId": {"class": "oneof", "oneof": "attribute_type"},
+          "value": {"class": "scalar"},
+          "type": {"class": "oneof", "oneof": "attribute_type", "zero": "ATTRIBUTE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "CaOptions": {
+        "message": "google.cloud.security.privateca.v1.X509Parameters.CaOptions",
+        "members": {
+          "isCa": {"class": "optional"},
+          "maxIssuerPathLength": {"class": "optional"}
+        }
+      },
+      "CaPool": {
+        "message": "google.cloud.security.privateca.v1.CaPool",
+        "members": {
+          "name": {"class": "scalar"},
+          "encryptionSpec": {"class": "message"},
+          "issuancePolicy": {"class": "message"},
+          "labels": {"class": "map"},
+          "publishingOptions": {"class": "message"},
+          "tier": {"class": "enum", "zero": "TIER_UNSPECIFIED"}
+        }
+      },
+      "CertChain": {
+        "message": "google.cloud.security.privateca.v1.FetchCaCertsResponse.CertChain",
+        "members": {
+          "certificates": {"class": "repeated"}
+        }
+      },
+      "Certificate": {
+        "message": "google.cloud.security.privateca.v1.Certificate",
+        "members": {
+          "lifetime": {"class": "message", "wkt": "Duration"},
+          "revocationDetails": {"class": "message"},
+          "config": {"class": "oneof", "oneof": "certificate_config"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedNotBeforeTime": {"class": "message", "wkt": "Timestamp"},
+          "pemCsr": {"class": "oneof", "oneof": "certificate_config"},
+          "name": {"class": "scalar"},
+          "pemCertificateChain": {"class": "repeated"},
+          "pemCertificate": {"class": "scalar"},
+          "issuerCertificateAuthority": {"class": "scalar"},
+          "certificateDescription": {"class": "message"},
+          "labels": {"class": "map"},
+          "subjectMode": {"class": "enum", "zero": "SUBJECT_REQUEST_MODE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "certificateTemplate": {"class": "scalar"}
+        }
+      },
+      "CertificateAuthority": {
+        "message": "google.cloud.security.privateca.v1.CertificateAuthority",
+        "members": {
+          "subordinateConfig": {"class": "message"},
+          "config": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "userDefinedAccessUrls": {"class": "message"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "satisfiesPzs": {"class": "scalar"},
+          "pemCaCertificates": {"class": "repeated"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "satisfiesPzi": {"class": "scalar"},
+          "keySpec": {"class": "message"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "accessUrls": {"class": "message"},
+          "caCertificateDescriptions": {"class": "repeated"},
+          "lifetime": {"class": "message", "wkt": "Duration"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "tier": {"class": "enum", "zero": "TIER_UNSPECIFIED"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "gcsBucket": {"class": "scalar"}
+        }
+      },
+      "CertificateConfig": {
+        "message": "google.cloud.security.privateca.v1.CertificateConfig",
+        "members": {
+          "publicKey": {"class": "message"},
+          "x509Config": {"class": "message"},
+          "subjectKeyId": {"class": "message"},
+          "subjectConfig": {"class": "message"}
+        }
+      },
+      "CertificateConfigKeyId": {
+        "message": "google.cloud.security.privateca.v1.CertificateConfig.KeyId",
+        "members": {
+          "keyId": {"class": "scalar"}
+        }
+      },
+      "CertificateDescription": {
+        "message": "google.cloud.security.privateca.v1.CertificateDescription",
+        "members": {
+          "x509Description": {"class": "message"},
+          "subjectDescription": {"class": "message"},
+          "aiaIssuingCertificateUrls": {"class": "repeated"},
+          "publicKey": {"class": "message"},
+          "tbsCertificateDigest": {"class": "scalar"},
+          "certFingerprint": {"class": "message"},
+          "subjectKeyId": {"class": "message"},
+          "authorityKeyId": {"class": "message"},
+          "crlDistributionPoints": {"class": "repeated"}
+        }
+      },
+      "CertificateExtensionConstraints": {
+        "message": "google.cloud.security.privateca.v1.CertificateExtensionConstraints",
+        "members": {
+          "knownExtensions": {"class": "repeated"},
+          "additionalExtensions": {"class": "repeated"}
+        }
+      },
+      "CertificateFingerprint": {
+        "message": "google.cloud.security.privateca.v1.CertificateDescription.CertificateFingerprint",
+        "members": {
+          "sha256Hash": {"class": "scalar"}
+        }
+      },
+      "CertificateIdentityConstraints": {
+        "message": "google.cloud.security.privateca.v1.CertificateIdentityConstraints",
+        "members": {
+          "allowSubjectPassthrough": {"class": "optional"},
+          "allowSubjectAltNamesPassthrough": {"class": "optional"},
+          "celExpression": {"class": "message"}
+        }
+      },
+      "CertificateRevocationList": {
+        "message": "google.cloud.security.privateca.v1.CertificateRevocationList",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "pemCrl": {"class": "scalar"},
+          "revokedCertificates": {"class": "repeated"},
+          "accessUrl": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "sequenceNumber": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "revisionId": {"class": "scalar"}
+        }
+      },
+      "CertificateTemplate": {
+        "message": "google.cloud.security.privateca.v1.CertificateTemplate",
+        "members": {
+          "labels": {"class": "map"},
+          "maximumLifetime": {"class": "message", "wkt": "Duration"},
+          "identityConstraints": {"class": "message"},
+          "predefinedValues": {"class": "message"},
+          "passthroughExtensions": {"class": "message"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "DisableCertificateAuthorityRequest": {
+        "message": "google.cloud.security.privateca.v1.DisableCertificateAuthorityRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "ignoreDependentResources": {"class": "scalar"}
+        }
+      },
+      "EcKeyType": {
+        "message": "google.cloud.security.privateca.v1.CaPool.IssuancePolicy.AllowedKeyType.EcKeyType",
+        "members": {
+          "signatureAlgorithm": {"class": "enum", "zero": "EC_SIGNATURE_ALGORITHM_UNSPECIFIED"}
+        }
+      },
+      "EnableCertificateAuthorityRequest": {
+        "message": "google.cloud.security.privateca.v1.EnableCertificateAuthorityRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "EncryptionSpec": {
+        "message": "google.cloud.security.privateca.v1.EncryptionSpec",
+        "members": {
+          "cloudKmsKey": {"class": "scalar"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "ExtendedKeyUsageOptions": {
+        "message": "google.cloud.security.privateca.v1.KeyUsage.ExtendedKeyUsageOptions",
+        "members": {
+          "clientAuth": {"class": "scalar"},
+          "emailProtection": {"class": "scalar"},
+          "codeSigning": {"class": "scalar"},
+          "ocspSigning": {"class": "scalar"},
+          "serverAuth": {"class": "scalar"},
+          "timeStamping": {"class": "scalar"}
+        }
+      },
+      "FetchCaCertsRequest": {
+        "message": "google.cloud.security.privateca.v1.FetchCaCertsRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "FetchCaCertsResponse": {
+        "message": "google.cloud.security.privateca.v1.FetchCaCertsResponse",
+        "members": {
+          "caCerts": {"class": "repeated"}
+        }
+      },
+      "FetchCertificateAuthorityCsrResponse": {
+        "message": "google.cloud.security.privateca.v1.FetchCertificateAuthorityCsrResponse",
+        "members": {
+          "pemCsr": {"class": "scalar"}
+        }
+      },
+      "IssuanceModes": {
+        "message": "google.cloud.security.privateca.v1.CaPool.IssuancePolicy.IssuanceModes",
+        "members": {
+          "allowConfigBasedIssuance": {"class": "scalar"},
+          "allowCsrBasedIssuance": {"class": "scalar"}
+        }
+      },
+      "IssuancePolicy": {
+        "message": "google.cloud.security.privateca.v1.CaPool.IssuancePolicy",
+        "members": {
+          "maximumLifetime": {"class": "message", "wkt": "Duration"},
+          "backdateDuration": {"class": "message", "wkt": "Duration"},
+          "identityConstraints": {"class": "message"},
+          "baselineValues": {"class": "message"},
+          "passthroughExtensions": {"class": "message"},
+          "allowedIssuanceModes": {"class": "message"},
+          "allowRequesterSpecifiedNotBeforeTime": {"class": "scalar"},
+          "allowedKeyTypes": {"class": "repeated"}
+        }
+      },
+      "KeyId": {
+        "message": null,
+        "unmatched": ["keyId"]
+      },
+      "KeyUsage": {
+        "message": "google.cloud.security.privateca.v1.KeyUsage",
+        "members": {
+          "baseKeyUsage": {"class": "message"},
+          "unknownExtendedKeyUsages": {"class": "repeated"},
+          "extendedKeyUsage": {"class": "message"}
+        }
+      },
+      "KeyUsageOptions": {
+        "message": "google.cloud.security.privateca.v1.KeyUsage.KeyUsageOptions",
+        "members": {
+          "keyEncipherment": {"class": "scalar"},
+          "decipherOnly": {"class": "scalar"},
+          "crlSign": {"class": "scalar"},
+          "keyAgreement": {"class": "scalar"},
+          "contentCommitment": {"class": "scalar"},
+          "encipherOnly": {"class": "scalar"},
+          "digitalSignature": {"class": "scalar"},
+          "dataEncipherment": {"class": "scalar"},
+          "certSign": {"class": "scalar"}
+        }
+      },
+      "KeyVersionSpec": {
+        "message": "google.cloud.security.privateca.v1.CertificateAuthority.KeyVersionSpec",
+        "members": {
+          "cloudKmsKeyVersion": {"class": "oneof", "oneof": "KeyVersion"},
+          "algorithm": {"class": "oneof", "oneof": "KeyVersion", "zero": "SIGN_HASH_ALGORITHM_UNSPECIFIED"}
+        }
+      },
+      "ListCaPoolsResponse": {
+        "message": "google.cloud.security.privateca.v1.ListCaPoolsResponse",
+        "members": {
+          "caPools": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListCertificateAuthoritiesResponse": {
+        "message": "google.cloud.security.privateca.v1.ListCertificateAuthoritiesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "certificateAuthorities": {"class": "repeated"}
+        }
+      },
+      "ListCertificateRevocationListsResponse": {
+        "message": "google.cloud.security.privateca.v1.ListCertificateRevocationListsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "certificateRevocationLists": {"class": "repeated"}
+        }
+      },
+      "ListCertificateTemplatesResponse": {
+        "message": "google.cloud.security.privateca.v1.ListCertificateTemplatesResponse",
+        "members": {
+          "certificateTemplates": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListCertificatesResponse": {
+        "message": "google.cloud.security.privateca.v1.ListCertificatesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "certificates": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "locationId": {"class": "scalar"}
+        }
+      },
+      "NameConstraints": {
+        "message": "google.cloud.security.privateca.v1.X509Parameters.NameConstraints",
+        "members": {
+          "excludedUris": {"class": "repeated"},
+          "permittedEmailAddresses": {"class": "repeated"},
+          "permittedDnsNames": {"class": "repeated"},
+          "excludedIpRanges": {"class": "repeated"},
+          "excludedEmailAddresses": {"class": "repeated"},
+          "excludedDnsNames": {"class": "repeated"},
+          "critical": {"class": "scalar"},
+          "permittedUris": {"class": "repeated"},
+          "permittedIpRanges": {"class": "repeated"}
+        }
+      },
+      "ObjectId": {
+        "message": "google.cloud.security.privateca.v1.ObjectId",
+        "members": {
+          "objectIdPath": {"class": "repeated"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.security.privateca.v1.OperationMetadata",
+        "members": {
+          "statusMessage": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "version": {"class": "scalar"},
+          "auditConfigs": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "bindings": {"class": "repeated"}
+        }
+      },
+      "PublicKey": {
+        "message": "google.cloud.security.privateca.v1.PublicKey",
+        "members": {
+          "key": {"class": "scalar"},
+          "format": {"class": "enum", "zero": "KEY_FORMAT_UNSPECIFIED"}
+        }
+      },
+      "PublishingOptions": {
+        "message": "google.cloud.security.privateca.v1.CaPool.PublishingOptions",
+        "members": {
+          "publishCaCert": {"class": "scalar"},
+          "encodingFormat": {"class": "enum", "zero": "ENCODING_FORMAT_UNSPECIFIED"},
+          "publishCrl": {"class": "scalar"}
+        }
+      },
+      "RelativeDistinguishedName": {
+        "message": "google.cloud.security.privateca.v1.RelativeDistinguishedName",
+        "members": {
+          "attributes": {"class": "repeated"}
+        }
+      },
+      "RevocationDetails": {
+        "message": "google.cloud.security.privateca.v1.Certificate.RevocationDetails",
+        "members": {
+          "revocationTime": {"class": "message", "wkt": "Timestamp"},
+          "revocationState": {"class": "enum", "zero": "REVOCATION_REASON_UNSPECIFIED"}
+        }
+      },
+      "RevokeCertificateRequest": {
+        "message": "google.cloud.security.privateca.v1.RevokeCertificateRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "reason": {"class": "enum", "zero": "REVOCATION_REASON_UNSPECIFIED"}
+        }
+      },
+      "RevokedCertificate": {
+        "message": "google.cloud.security.privateca.v1.CertificateRevocationList.RevokedCertificate",
+        "members": {
+          "hexSerialNumber": {"class": "scalar"},
+          "revocationReason": {"class": "enum", "zero": "REVOCATION_REASON_UNSPECIFIED"},
+          "certificate": {"class": "scalar"}
+        }
+      },
+      "RsaKeyType": {
+        "message": "google.cloud.security.privateca.v1.CaPool.IssuancePolicy.AllowedKeyType.RsaKeyType",
+        "members": {
+          "minModulusSize": {"class": "scalar"},
+          "maxModulusSize": {"class": "scalar"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "policy": {"class": "message"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "Subject": {
+        "message": "google.cloud.security.privateca.v1.Subject",
+        "members": {
+          "commonName": {"class": "scalar"},
+          "postalCode": {"class": "scalar"},
+          "province": {"class": "scalar"},
+          "organization": {"class": "scalar"},
+          "streetAddress": {"class": "scalar"},
+          "organizationalUnit": {"class": "scalar"},
+          "countryCode": {"class": "scalar"},
+          "locality": {"class": "scalar"},
+          "rdnSequence": {"class": "repeated"}
+        }
+      },
+      "SubjectAltNames": {
+        "message": "google.cloud.security.privateca.v1.SubjectAltNames",
+        "members": {
+          "emailAddresses": {"class": "repeated"},
+          "uris": {"class": "repeated"},
+          "dnsNames": {"class": "repeated"},
+          "ipAddresses": {"class": "repeated"},
+          "customSans": {"class": "repeated"}
+        }
+      },
+      "SubjectConfig": {
+        "message": "google.cloud.security.privateca.v1.CertificateConfig.SubjectConfig",
+        "members": {
+          "subjectAltName": {"class": "message"},
+          "subject": {"class": "message"}
+        }
+      },
+      "SubjectDescription": {
+        "message": "google.cloud.security.privateca.v1.CertificateDescription.SubjectDescription",
+        "members": {
+          "lifetime": {"class": "message", "wkt": "Duration"},
+          "notBeforeTime": {"class": "message", "wkt": "Timestamp"},
+          "hexSerialNumber": {"class": "scalar"},
+          "subject": {"class": "message"},
+          "notAfterTime": {"class": "message", "wkt": "Timestamp"},
+          "subjectAltName": {"class": "message"}
+        }
+      },
+      "SubordinateConfig": {
+        "message": "google.cloud.security.privateca.v1.SubordinateConfig",
+        "members": {
+          "pemIssuerChain": {"class": "oneof", "oneof": "subordinate_config"},
+          "certificateAuthority": {"class": "oneof", "oneof": "subordinate_config"}
+        }
+      },
+      "SubordinateConfigChain": {
+        "message": "google.cloud.security.privateca.v1.SubordinateConfig.SubordinateConfigChain",
+        "members": {
+          "pemCertificates": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "UndeleteCertificateAuthorityRequest": {
+        "message": "google.cloud.security.privateca.v1.UndeleteCertificateAuthorityRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "UserDefinedAccessUrls": {
+        "message": "google.cloud.security.privateca.v1.CertificateAuthority.UserDefinedAccessUrls",
+        "members": {
+          "aiaIssuingCertificateUrls": {"class": "repeated"},
+          "crlAccessUrls": {"class": "repeated"}
+        }
+      },
+      "X509Extension": {
+        "message": "google.cloud.security.privateca.v1.X509Extension",
+        "members": {
+          "critical": {"class": "scalar"},
+          "value": {"class": "scalar"},
+          "objectId": {"class": "message"}
+        }
+      },
+      "X509Parameters": {
+        "message": "google.cloud.security.privateca.v1.X509Parameters",
+        "members": {
+          "nameConstraints": {"class": "message"},
+          "policyIds": {"class": "repeated"},
+          "aiaOcspServers": {"class": "repeated"},
+          "keyUsage": {"class": "message"},
+          "caOptions": {"class": "message"},
+          "additionalExtensions": {"class": "repeated"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of privateca:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "privateca.projects.locations.caPools.certificateAuthorities.activate": {
+      "response": "CertificateAuthority",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.security.privateca.v1.CertificateAuthorityService/ActivateCertificateAuthority",
+      "match": "path"
+    },
+    "privateca.projects.locations.caPools.certificateAuthorities.certificateRevocationLists.patch": {
+      "response": "CertificateRevocationList",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.security.privateca.v1.CertificateAuthorityService/UpdateCertificateRevocationList",
+      "match": "path"
+    },
+    "privateca.projects.locations.caPools.certificateAuthorities.create": {
+      "response": "CertificateAuthority",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.security.privateca.v1.CertificateAuthorityService/CreateCertificateAuthority",
+      "match": "path"
+    },
+    "privateca.projects.locations.caPools.certificateAuthorities.delete": {
+      "response": "CertificateAuthority",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.security.privateca.v1.CertificateAuthorityService/DeleteCertificateAuthority",
+      "match": "path"
+    },
+    "privateca.projects.locations.caPools.certificateAuthorities.disable": {
+      "response": "CertificateAuthority",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.security.privateca.v1.CertificateAuthorityService/DisableCertificateAuthority",
+      "match": "path"
+    },
+    "privateca.projects.locations.caPools.certificateAuthorities.enable": {
+      "response": "CertificateAuthority",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.security.privateca.v1.CertificateAuthorityService/EnableCertificateAuthority",
+      "match": "path"
+    },
+    "privateca.projects.locations.caPools.certificateAuthorities.patch": {
+      "response": "CertificateAuthority",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.security.privateca.v1.CertificateAuthorityService/UpdateCertificateAuthority",
+      "match": "path"
+    },
+    "privateca.projects.locations.caPools.certificateAuthorities.undelete": {
+      "response": "CertificateAuthority",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.security.privateca.v1.CertificateAuthorityService/UndeleteCertificateAuthority",
+      "match": "path"
+    },
+    "privateca.projects.locations.caPools.create": {
+      "response": "CaPool",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.security.privateca.v1.CertificateAuthorityService/CreateCaPool",
+      "match": "path"
+    },
+    "privateca.projects.locations.caPools.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.security.privateca.v1.CertificateAuthorityService/DeleteCaPool",
+      "match": "path"
+    },
+    "privateca.projects.locations.caPools.patch": {
+      "response": "CaPool",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.security.privateca.v1.CertificateAuthorityService/UpdateCaPool",
+      "match": "path"
+    },
+    "privateca.projects.locations.certificateTemplates.create": {
+      "response": "CertificateTemplate",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.security.privateca.v1.CertificateAuthorityService/CreateCertificateTemplate",
+      "match": "path"
+    },
+    "privateca.projects.locations.certificateTemplates.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.security.privateca.v1.CertificateAuthorityService/DeleteCertificateTemplate",
+      "match": "path"
+    },
+    "privateca.projects.locations.certificateTemplates.patch": {
+      "response": "CertificateTemplate",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.security.privateca.v1.CertificateAuthorityService/UpdateCertificateTemplate",
+      "match": "path"
+    }
+  }
+}

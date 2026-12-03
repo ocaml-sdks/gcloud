@@ -1,0 +1,19 @@
+; Installed with gcloud-gen (share/gcloud-gen), for bindings generated in
+; users' projects: the pagination overrides and the annotations of the
+; preferred versions of the Discovery directory, the snapshot they were
+; made from, and gcloud-gen-fetch, which fetches a document of it.
+
+(install
+ (package gcloud-gen)
+ (section share)
+ (files
+  pages.json
+  (spec/VERSION as discovery-version)
+  (glob_files
+   (annotations/*.json with_prefix annotations))))
+
+(install
+ (package gcloud-gen)
+ (section bin)
+ (files
+  (fetch.sh as gcloud-gen-fetch)))

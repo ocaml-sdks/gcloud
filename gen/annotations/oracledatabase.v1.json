@@ -1,0 +1,2500 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of oracledatabase:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.oracledatabase.v1"
+    ],
+    "schemas": {
+      "AllConnectionStrings": {
+        "message": "google.cloud.oracledatabase.v1.AllConnectionStrings",
+        "members": {
+          "low": {"class": "scalar"},
+          "medium": {"class": "scalar"},
+          "high": {"class": "scalar"}
+        }
+      },
+      "AmazonS3IcebergStorage": {
+        "message": "google.cloud.oracledatabase.v1.AmazonS3IcebergStorage",
+        "members": {
+          "accessKeyId": {"class": "scalar"},
+          "bucket": {"class": "scalar"},
+          "schemeType": {"class": "enum", "zero": "SCHEME_TYPE_UNSPECIFIED"},
+          "secretAccessKeySecret": {"class": "scalar"},
+          "endpoint": {"class": "scalar"},
+          "region": {"class": "scalar"}
+        }
+      },
+      "AutonomousDatabase": {
+        "message": "google.cloud.oracledatabase.v1.AutonomousDatabase",
+        "members": {
+          "labels": {"class": "map"},
+          "network": {"class": "scalar"},
+          "odbSubnet": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "properties": {"class": "message"},
+          "entitlementId": {"class": "scalar"},
+          "disasterRecoverySupportedLocations": {"class": "repeated"},
+          "peerAutonomousDatabases": {"class": "repeated"},
+          "sourceConfig": {"class": "message"},
+          "adminPassword": {"class": "scalar"},
+          "cidr": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "adminPasswordSecretVersion": {"class": "scalar"},
+          "odbNetwork": {"class": "scalar"},
+          "database": {"class": "scalar"}
+        }
+      },
+      "AutonomousDatabaseApex": {
+        "message": "google.cloud.oracledatabase.v1.AutonomousDatabaseApex",
+        "members": {
+          "apexVersion": {"class": "scalar"},
+          "ordsVersion": {"class": "scalar"}
+        }
+      },
+      "AutonomousDatabaseBackup": {
+        "message": "google.cloud.oracledatabase.v1.AutonomousDatabaseBackup",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "autonomousDatabase": {"class": "scalar"},
+          "properties": {"class": "message"}
+        }
+      },
+      "AutonomousDatabaseBackupProperties": {
+        "message": "google.cloud.oracledatabase.v1.AutonomousDatabaseBackupProperties",
+        "members": {
+          "retentionPeriodDays": {"class": "scalar"},
+          "vaultId": {"class": "scalar"},
+          "compartmentId": {"class": "scalar"},
+          "sizeTb": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "isLongTermBackup": {"class": "scalar"},
+          "isAutomaticBackup": {"class": "scalar"},
+          "availableTillTime": {"class": "message", "wkt": "Timestamp"},
+          "lifecycleDetails": {"class": "scalar"},
+          "dbVersion": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "keyStoreWallet": {"class": "scalar"},
+          "lifecycleState": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "databaseSizeTb": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "keyStoreId": {"class": "scalar"},
+          "ocid": {"class": "scalar"},
+          "isRestorable": {"class": "scalar"},
+          "kmsKeyVersionId": {"class": "scalar"},
+          "kmsKeyId": {"class": "scalar"}
+        }
+      },
+      "AutonomousDatabaseCharacterSet": {
+        "message": "google.cloud.oracledatabase.v1.AutonomousDatabaseCharacterSet",
+        "members": {
+          "characterSet": {"class": "scalar"},
+          "characterSetType": {"class": "enum", "zero": "CHARACTER_SET_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "AutonomousDatabaseConnectionStrings": {
+        "message": "google.cloud.oracledatabase.v1.AutonomousDatabaseConnectionStrings",
+        "members": {
+          "allConnectionStrings": {"class": "message"},
+          "low": {"class": "scalar"},
+          "dedicated": {"class": "scalar"},
+          "high": {"class": "scalar"},
+          "medium": {"class": "scalar"},
+          "profiles": {"class": "repeated"}
+        }
+      },
+      "AutonomousDatabaseConnectionUrls": {
+        "message": "google.cloud.oracledatabase.v1.AutonomousDatabaseConnectionUrls",
+        "members": {
+          "machineLearningNotebookUri": {"class": "scalar"},
+          "mongoDbUri": {"class": "scalar"},
+          "apexUri": {"class": "scalar"},
+          "machineLearningUserManagementUri": {"class": "scalar"},
+          "graphStudioUri": {"class": "scalar"},
+          "ordsUri": {"class": "scalar"},
+          "databaseTransformsUri": {"class": "scalar"},
+          "sqlDevWebUri": {"class": "scalar"}
+        }
+      },
+      "AutonomousDatabaseProperties": {
+        "message": "google.cloud.oracledatabase.v1.AutonomousDatabaseProperties",
+        "members": {
+          "scheduledOperationDetails": {"class": "repeated"},
+          "maintenanceEndTime": {"class": "message", "wkt": "Timestamp"},
+          "localDataGuardEnabled": {"class": "optional"},
+          "dbEdition": {"class": "enum", "zero": "DATABASE_EDITION_UNSPECIFIED"},
+          "vaultId": {"class": "scalar"},
+          "backupRetentionPeriodDays": {"class": "scalar"},
+          "lifecycleDetails": {"class": "scalar"},
+          "serviceAgentEmail": {"class": "scalar"},
+          "actualUsedDataStorageSizeTb": {"class": "scalar"},
+          "allowlistedIps": {"class": "repeated"},
+          "cpuCoreCount": {"class": "scalar"},
+          "isStorageAutoScalingEnabled": {"class": "scalar"},
+          "peerDbIds": {"class": "repeated"},
+          "openMode": {"class": "enum", "zero": "OPEN_MODE_UNSPECIFIED"},
+          "memoryPerOracleComputeUnitGbs": {"class": "scalar"},
+          "localAdgAutoFailoverMaxDataLossLimitDuration": {"class": "optional"},
+          "arePrimaryAllowlistedIpsUsed": {"class": "optional"},
+          "permissionLevel": {"class": "enum", "zero": "PERMISSION_LEVEL_UNSPECIFIED"},
+          "usedDataStorageSizeTbs": {"class": "scalar"},
+          "maintenanceBeginTime": {"class": "message", "wkt": "Timestamp"},
+          "refreshableState": {"class": "enum", "zero": "REFRESHABLE_STATE_UNSPECIFIED"},
+          "connectionUrls": {"class": "message"},
+          "licenseType": {"class": "enum", "zero": "LICENSE_TYPE_UNSPECIFIED"},
+          "isLocalDataGuardEnabled": {"class": "scalar"},
+          "localDisasterRecoveryType": {"class": "enum", "zero": "LOCAL_DISASTER_RECOVERY_TYPE_UNSPECIFIED"},
+          "dataSafeState": {"class": "enum", "zero": "DATA_SAFE_STATE_UNSPECIFIED"},
+          "allocatedStorageSizeTb": {"class": "scalar"},
+          "encryptionKey": {"class": "message"},
+          "databaseManagementState": {"class": "enum", "zero": "DATABASE_MANAGEMENT_STATE_UNSPECIFIED"},
+          "operationsInsightsState": {"class": "enum", "zero": "OPERATIONS_INSIGHTS_STATE_UNSPECIFIED"},
+          "maintenanceScheduleType": {"class": "enum", "zero": "MAINTENANCE_SCHEDULE_TYPE_UNSPECIFIED"},
+          "characterSet": {"class": "scalar"},
+          "nCharacterSet": {"class": "scalar"},
+          "dataStorageSizeTb": {"class": "scalar"},
+          "isAutoScalingEnabled": {"class": "scalar"},
+          "autonomousContainerDatabaseId": {"class": "scalar"},
+          "dataGuardRoleChangedTime": {"class": "message", "wkt": "Timestamp"},
+          "privateEndpointLabel": {"class": "scalar"},
+          "nextLongTermBackupTime": {"class": "message", "wkt": "Timestamp"},
+          "totalAutoBackupStorageSizeGbs": {"class": "scalar"},
+          "privateEndpoint": {"class": "scalar"},
+          "privateEndpointIp": {"class": "scalar"},
+          "refreshableMode": {"class": "enum", "zero": "REFRESHABLE_MODE_UNSPECIFIED"},
+          "disasterRecoveryRoleChangedTime": {"class": "message", "wkt": "Timestamp"},
+          "sqlWebDeveloperUrl": {"class": "scalar"},
+          "customerContacts": {"class": "repeated"},
+          "secretId": {"class": "scalar"},
+          "ociUrl": {"class": "scalar"},
+          "availableUpgradeVersions": {"class": "repeated"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "encryptionKeyHistoryEntries": {"class": "repeated"},
+          "dbWorkload": {"class": "enum", "zero": "DB_WORKLOAD_UNSPECIFIED"},
+          "ocid": {"class": "scalar"},
+          "refreshableClone": {"class": "optional"},
+          "connectionStrings": {"class": "message"},
+          "role": {"class": "enum", "zero": "ROLE_UNSPECIFIED"},
+          "memoryTableGbs": {"class": "scalar"},
+          "dataStorageSizeGb": {"class": "scalar"},
+          "supportedCloneRegions": {"class": "repeated"},
+          "mtlsConnectionRequired": {"class": "scalar"},
+          "dbVersion": {"class": "scalar"},
+          "localAdgAutoFailoverMaxDataLossLimit": {"class": "scalar"},
+          "localStandbyDb": {"class": "message"},
+          "apexDetails": {"class": "message"},
+          "failedDataRecoveryDuration": {"class": "message", "wkt": "Duration"},
+          "computeCount": {"class": "scalar"}
+        }
+      },
+      "AutonomousDatabaseRefreshableClone": {
+        "message": "google.cloud.oracledatabase.v1.AutonomousDatabaseRefreshableClone",
+        "members": {
+          "name": {"class": "scalar"},
+          "region": {"class": "scalar"}
+        }
+      },
+      "AutonomousDatabaseRefreshableClones": {
+        "message": "google.cloud.oracledatabase.v1.AutonomousDatabaseRefreshableClones",
+        "members": {
+          "autonomousDatabaseRefreshableClones": {"class": "repeated"}
+        }
+      },
+      "AutonomousDatabaseStandbySummary": {
+        "message": "google.cloud.oracledatabase.v1.AutonomousDatabaseStandbySummary",
+        "members": {
+          "dataGuardRoleChangedTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "lifecycleDetails": {"class": "scalar"},
+          "disasterRecoveryRoleChangedTime": {"class": "message", "wkt": "Timestamp"},
+          "lagTimeDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "AutonomousDbVersion": {
+        "message": "google.cloud.oracledatabase.v1.AutonomousDbVersion",
+        "members": {
+          "workloadUri": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "dbWorkload": {"class": "enum", "zero": "DB_WORKLOAD_UNSPECIFIED"}
+        }
+      },
+      "AzureDataLakeStorageIcebergStorage": {
+        "message": "google.cloud.oracledatabase.v1.AzureDataLakeStorageIcebergStorage",
+        "members": {
+          "endpoint": {"class": "scalar"},
+          "accountKeySecret": {"class": "scalar"},
+          "container": {"class": "scalar"},
+          "azureAccount": {"class": "scalar"}
+        }
+      },
+      "BackupDestinationDetails": {
+        "message": "google.cloud.oracledatabase.v1.DbBackupConfig.BackupDestinationDetails",
+        "members": {
+          "type": {"class": "enum", "zero": "BACKUP_DESTINATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "CloudAccountDetails": {
+        "message": "google.cloud.oracledatabase.v1.CloudAccountDetails",
+        "members": {
+          "cloudAccountHomeRegion": {"class": "scalar"},
+          "linkExistingAccountUri": {"class": "optional"},
+          "cloudAccount": {"class": "scalar"},
+          "accountCreationUri": {"class": "optional"}
+        }
+      },
+      "CloudExadataInfrastructure": {
+        "message": "google.cloud.oracledatabase.v1.CloudExadataInfrastructure",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "properties": {"class": "message"},
+          "labels": {"class": "map"},
+          "gcpOracleZone": {"class": "scalar"},
+          "entitlementId": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "CloudExadataInfrastructureProperties": {
+        "message": "google.cloud.oracledatabase.v1.CloudExadataInfrastructureProperties",
+        "members": {
+          "databaseServerType": {"class": "scalar"},
+          "ocid": {"class": "scalar"},
+          "dbServerVersion": {"class": "scalar"},
+          "dbNodeStorageSizeGb": {"class": "scalar"},
+          "customerContacts": {"class": "repeated"},
+          "storageCount": {"class": "scalar"},
+          "ociUrl": {"class": "scalar"},
+          "monthlyStorageServerVersion": {"class": "scalar"},
+          "storageServerVersion": {"class": "scalar"},
+          "maxMemoryGb": {"class": "scalar"},
+          "maintenanceWindow": {"class": "message"},
+          "availableStorageSizeGb": {"class": "scalar"},
+          "totalStorageSizeGb": {"class": "scalar"},
+          "nextMaintenanceRunId": {"class": "scalar"},
+          "activatedStorageCount": {"class": "scalar"},
+          "nextMaintenanceRunTime": {"class": "message", "wkt": "Timestamp"},
+          "shape": {"class": "scalar"},
+          "exascaleConfig": {"class": "message"},
+          "computeModel": {"class": "enum", "zero": "COMPUTE_MODEL_UNSPECIFIED"},
+          "maxDataStorageTb": {"class": "scalar"},
+          "dataStorageSizeTb": {"class": "scalar"},
+          "maxDbNodeStorageSizeGb": {"class": "scalar"},
+          "maxCpuCount": {"class": "scalar"},
+          "storageServerType": {"class": "scalar"},
+          "monthlyDbServerVersion": {"class": "scalar"},
+          "computeCount": {"class": "scalar"},
+          "additionalStorageCount": {"class": "scalar"},
+          "memorySizeGb": {"class": "scalar"},
+          "nextSecurityMaintenanceRunTime": {"class": "message", "wkt": "Timestamp"},
+          "cpuCount": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "CloudVmCluster": {
+        "message": "google.cloud.oracledatabase.v1.CloudVmCluster",
+        "members": {
+          "identityConnector": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "identityConnectorDisabled": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "properties": {"class": "message"},
+          "name": {"class": "scalar"},
+          "network": {"class": "scalar"},
+          "backupOdbSubnet": {"class": "scalar"},
+          "gcpOracleZone": {"class": "scalar"},
+          "odbDnsZone": {"class": "scalar"},
+          "cidr": {"class": "scalar"},
+          "exascaleDbStorageVault": {"class": "scalar"},
+          "odbSubnet": {"class": "scalar"},
+          "odbNetwork": {"class": "scalar"},
+          "backupSubnetCidr": {"class": "scalar"},
+          "exadataInfrastructure": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CloudVmClusterProperties": {
+        "message": "google.cloud.oracledatabase.v1.CloudVmClusterProperties",
+        "members": {
+          "domain": {"class": "scalar"},
+          "sparseDiskgroupEnabled": {"class": "scalar"},
+          "clusterName": {"class": "scalar"},
+          "hostnamePrefix": {"class": "scalar"},
+          "systemVersion": {"class": "scalar"},
+          "computeModel": {"class": "enum", "zero": "COMPUTE_MODEL_UNSPECIFIED"},
+          "shape": {"class": "scalar"},
+          "diagnosticsDataCollectionOptions": {"class": "message"},
+          "nodeCount": {"class": "scalar"},
+          "scanListenerPortTcp": {"class": "scalar"},
+          "vmFileSystemStorageType": {"class": "enum", "zero": "VM_FILE_SYSTEM_STORAGE_TYPE_UNSPECIFIED"},
+          "dnsListenerIp": {"class": "scalar"},
+          "scanIpIds": {"class": "repeated"},
+          "licenseType": {"class": "enum", "zero": "LICENSE_TYPE_UNSPECIFIED"},
+          "storageManagementType": {"class": "enum", "zero": "STORAGE_MANAGEMENT_TYPE_UNSPECIFIED"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "scanListenerPortTcpSsl": {"class": "scalar"},
+          "diskRedundancy": {"class": "enum", "zero": "DISK_REDUNDANCY_UNSPECIFIED"},
+          "dataStorageSizeTb": {"class": "scalar"},
+          "scanDnsRecordId": {"class": "scalar"},
+          "memorySizeGb": {"class": "scalar"},
+          "localBackupEnabled": {"class": "scalar"},
+          "hostname": {"class": "scalar"},
+          "storageSizeGb": {"class": "scalar"},
+          "giVersion": {"class": "scalar"},
+          "dbNodeStorageSizeGb": {"class": "scalar"},
+          "compartmentId": {"class": "scalar"},
+          "ocpuCount": {"class": "scalar"},
+          "sshPublicKeys": {"class": "repeated"},
+          "vmBackupStorageType": {"class": "enum", "zero": "VM_BACKUP_STORAGE_TYPE_UNSPECIFIED"},
+          "scanDns": {"class": "scalar"},
+          "ociUrl": {"class": "scalar"},
+          "timeZone": {"class": "message"},
+          "dbServerOcids": {"class": "repeated"},
+          "cpuCoreCount": {"class": "scalar"},
+          "ocid": {"class": "scalar"}
+        }
+      },
+      "Column": {
+        "message": "google.cloud.oracledatabase.v1.SqlResult.Column",
+        "members": {
+          "name": {"class": "scalar"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "ComputePerformance": {
+        "message": "google.cloud.oracledatabase.v1.ComputePerformance",
+        "members": {
+          "memoryInGbs": {"class": "scalar"},
+          "cpuCoreCount": {"class": "scalar"},
+          "computeModel": {"class": "enum", "zero": "COMPUTE_MODEL_UNSPECIFIED"},
+          "computeCount": {"class": "scalar"}
+        }
+      },
+      "ConfigureExascaleCloudExadataInfrastructureRequest": {
+        "message": "google.cloud.oracledatabase.v1.ConfigureExascaleCloudExadataInfrastructureRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "totalStorageSizeGb": {"class": "scalar"},
+          "totalVmStorageSizeGb": {"class": "scalar"}
+        }
+      },
+      "CustomerContact": {
+        "message": "google.cloud.oracledatabase.v1.CustomerContact",
+        "members": {
+          "email": {"class": "scalar"}
+        }
+      },
+      "DataCollectionOptions": {
+        "message": "google.cloud.oracledatabase.v1.DataCollectionOptions",
+        "members": {
+          "diagnosticsEventsEnabled": {"class": "scalar"},
+          "incidentLogsEnabled": {"class": "scalar"},
+          "healthMonitoringEnabled": {"class": "scalar"}
+        }
+      },
+      "DataCollectionOptionsCommon": {
+        "message": "google.cloud.oracledatabase.v1.DataCollectionOptionsCommon",
+        "members": {
+          "isHealthMonitoringEnabled": {"class": "scalar"},
+          "isIncidentLogsEnabled": {"class": "scalar"},
+          "isDiagnosticsEventsEnabled": {"class": "scalar"}
+        }
+      },
+      "DataCollectionOptionsDbSystem": {
+        "message": "google.cloud.oracledatabase.v1.DataCollectionOptionsDbSystem",
+        "members": {
+          "isDiagnosticsEventsEnabled": {"class": "scalar"},
+          "isIncidentLogsEnabled": {"class": "scalar"}
+        }
+      },
+      "Database": {
+        "message": "google.cloud.oracledatabase.v1.Database",
+        "members": {
+          "tdeWalletPasswordSecretVersion": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "dbUniqueName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "tdeWalletPassword": {"class": "scalar"},
+          "pluggableDatabaseId": {"class": "scalar"},
+          "ociUrl": {"class": "scalar"},
+          "adminPasswordSecretVersion": {"class": "scalar"},
+          "databaseId": {"class": "scalar"},
+          "opsInsightsStatus": {"class": "enum", "zero": "OPERATIONS_INSIGHTS_STATUS_UNSPECIFIED"},
+          "pluggableDatabaseName": {"class": "scalar"},
+          "dbHomeName": {"class": "scalar"},
+          "ncharacterSet": {"class": "scalar"},
+          "properties": {"class": "message"},
+          "adminPassword": {"class": "scalar"},
+          "gcpOracleZone": {"class": "scalar"},
+          "characterSet": {"class": "scalar"},
+          "dbName": {"class": "scalar"}
+        }
+      },
+      "DatabaseCharacterSet": {
+        "message": "google.cloud.oracledatabase.v1.DatabaseCharacterSet",
+        "members": {
+          "name": {"class": "scalar"},
+          "characterSet": {"class": "scalar"},
+          "characterSetType": {"class": "enum", "zero": "CHARACTER_SET_TYPE_UNSPECIFIED"}
+        }
+      },
+      "DatabaseConnection": {
+        "message": "google.cloud.oracledatabase.v1.DatabaseConnection",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "passwordSecretVersion": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "walletSecretVersion": {"class": "oneof", "oneof": "wallet_source"},
+          "username": {"class": "scalar"},
+          "lifecycleDetails": {"class": "scalar"},
+          "odbNetwork": {"class": "oneof", "oneof": "network_configuration"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "connectionString": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "DatabaseConnectionStringProfile": {
+        "message": "google.cloud.oracledatabase.v1.DatabaseConnectionStringProfile",
+        "members": {
+          "consumerGroup": {"class": "enum", "zero": "CONSUMER_GROUP_UNSPECIFIED"},
+          "tlsAuthentication": {"class": "enum", "zero": "TLS_AUTHENTICATION_UNSPECIFIED"},
+          "value": {"class": "scalar"},
+          "isRegional": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "protocol": {"class": "enum", "zero": "PROTOCOL_UNSPECIFIED"},
+          "sessionMode": {"class": "enum", "zero": "SESSION_MODE_UNSPECIFIED"},
+          "hostFormat": {"class": "enum", "zero": "HOST_FORMAT_UNSPECIFIED"},
+          "syntaxFormat": {"class": "enum", "zero": "SYNTAX_FORMAT_UNSPECIFIED"}
+        }
+      },
+      "DatabaseManagementConfig": {
+        "message": "google.cloud.oracledatabase.v1.DatabaseManagementConfig",
+        "members": {
+          "managementState": {"class": "enum", "zero": "MANAGEMENT_STATE_UNSPECIFIED"},
+          "managementType": {"class": "enum", "zero": "MANAGEMENT_TYPE_UNSPECIFIED"}
+        }
+      },
+      "DatabaseProperties": {
+        "message": "google.cloud.oracledatabase.v1.DatabaseProperties",
+        "members": {
+          "state": {"class": "enum", "zero": "DATABASE_LIFECYCLE_STATE_UNSPECIFIED"},
+          "dbBackupConfig": {"class": "message"},
+          "dbVersion": {"class": "scalar"},
+          "databaseManagementConfig": {"class": "message"}
+        }
+      },
+      "DbBackupConfig": {
+        "message": "google.cloud.oracledatabase.v1.DbBackupConfig",
+        "members": {
+          "autoIncrementalBackupWindow": {"class": "enum", "zero": "BACKUP_WINDOW_UNSPECIFIED"},
+          "autoFullBackupWindow": {"class": "enum", "zero": "BACKUP_WINDOW_UNSPECIFIED"},
+          "retentionPeriodDays": {"class": "scalar"},
+          "backupDeletionPolicy": {"class": "enum", "zero": "BACKUP_DELETION_POLICY_UNSPECIFIED"},
+          "autoBackupEnabled": {"class": "scalar"},
+          "backupDestinationDetails": {"class": "repeated"},
+          "autoFullBackupDay": {"class": "enum", "zero": "DAY_OF_WEEK_UNSPECIFIED"}
+        }
+      },
+      "DbHome": {
+        "message": "google.cloud.oracledatabase.v1.DbHome",
+        "members": {
+          "isUnifiedAuditingEnabled": {"class": "scalar"},
+          "database": {"class": "message"},
+          "dbVersion": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "DbNode": {
+        "message": "google.cloud.oracledatabase.v1.DbNode",
+        "members": {
+          "properties": {"class": "message"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "DbNodeProperties": {
+        "message": "google.cloud.oracledatabase.v1.DbNodeProperties",
+        "members": {
+          "ocid": {"class": "scalar"},
+          "dbServerOcid": {"class": "scalar"},
+          "totalCpuCoreCount": {"class": "scalar"},
+          "ocpuCount": {"class": "scalar"},
+          "dbNodeStorageSizeGb": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "memorySizeGb": {"class": "scalar"},
+          "hostname": {"class": "scalar"}
+        }
+      },
+      "DbServer": {
+        "message": "google.cloud.oracledatabase.v1.DbServer",
+        "members": {
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "properties": {"class": "message"}
+        }
+      },
+      "DbServerProperties": {
+        "message": "google.cloud.oracledatabase.v1.DbServerProperties",
+        "members": {
+          "maxOcpuCount": {"class": "scalar"},
+          "dbNodeStorageSizeGb": {"class": "scalar"},
+          "maxMemorySizeGb": {"class": "scalar"},
+          "dbNodeIds": {"class": "repeated"},
+          "vmCount": {"class": "scalar"},
+          "ocpuCount": {"class": "scalar"},
+          "ocid": {"class": "scalar"},
+          "maxDbNodeStorageSizeGb": {"class": "scalar"},
+          "memorySizeGb": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "DbSystem": {
+        "message": "google.cloud.oracledatabase.v1.DbSystem",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "odbNetwork": {"class": "scalar"},
+          "properties": {"class": "message"},
+          "ociUrl": {"class": "scalar"},
+          "entitlementId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "gcpOracleZone": {"class": "scalar"},
+          "odbSubnet": {"class": "scalar"}
+        }
+      },
+      "DbSystemComputePerformance": {
+        "message": "google.cloud.oracledatabase.v1.DbSystemComputePerformance",
+        "members": {
+          "name": {"class": "scalar"},
+          "shape": {"class": "scalar"},
+          "computePerformances": {"class": "repeated"}
+        }
+      },
+      "DbSystemInitialStorageSize": {
+        "message": "google.cloud.oracledatabase.v1.DbSystemInitialStorageSize",
+        "members": {
+          "name": {"class": "scalar"},
+          "properties": {"class": "message"}
+        }
+      },
+      "DbSystemInitialStorageSizeProperties": {
+        "message": "google.cloud.oracledatabase.v1.DbSystemInitialStorageSizeProperties",
+        "members": {
+          "launchFromBackupStorageSizeDetails": {"class": "repeated"},
+          "storageManagement": {"class": "enum", "zero": "STORAGE_MANAGEMENT_UNSPECIFIED"},
+          "storageSizeDetails": {"class": "repeated"},
+          "shapeType": {"class": "enum", "zero": "SHAPE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "DbSystemOptions": {
+        "message": "google.cloud.oracledatabase.v1.DbSystemOptions",
+        "members": {
+          "storageManagement": {"class": "enum", "zero": "STORAGE_MANAGEMENT_UNSPECIFIED"}
+        }
+      },
+      "DbSystemProperties": {
+        "message": "google.cloud.oracledatabase.v1.DbSystemProperties",
+        "members": {
+          "hostname": {"class": "scalar"},
+          "ocid": {"class": "scalar"},
+          "recoStorageSizeGb": {"class": "scalar"},
+          "licenseModel": {"class": "enum", "zero": "LICENSE_MODEL_UNSPECIFIED"},
+          "memorySizeGb": {"class": "scalar"},
+          "computeCount": {"class": "scalar"},
+          "databaseEdition": {"class": "enum", "zero": "DB_SYSTEM_DATABASE_EDITION_UNSPECIFIED"},
+          "hostnamePrefix": {"class": "scalar"},
+          "lifecycleState": {"class": "enum", "zero": "DB_SYSTEM_LIFECYCLE_STATE_UNSPECIFIED"},
+          "timeZone": {"class": "message"},
+          "initialDataStorageSizeGb": {"class": "scalar"},
+          "sshPublicKeys": {"class": "repeated"},
+          "dbHome": {"class": "message"},
+          "dbSystemOptions": {"class": "message"},
+          "nodeCount": {"class": "scalar"},
+          "dataCollectionOptions": {"class": "message"},
+          "computeModel": {"class": "enum", "zero": "COMPUTE_MODEL_UNSPECIFIED"},
+          "shape": {"class": "scalar"},
+          "privateIp": {"class": "scalar"},
+          "domain": {"class": "scalar"},
+          "dataStorageSizeGb": {"class": "scalar"}
+        }
+      },
+      "DbSystemShape": {
+        "message": "google.cloud.oracledatabase.v1.DbSystemShape",
+        "members": {
+          "minMemoryPerNodeGb": {"class": "scalar"},
+          "availableDataStorageTb": {"class": "scalar"},
+          "maxStorageCount": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "minimumCoreCount": {"class": "scalar"},
+          "minDbNodeStoragePerNodeGb": {"class": "scalar"},
+          "coreCountIncrement": {"class": "scalar"},
+          "availableMemoryPerNodeGb": {"class": "scalar"},
+          "minStorageCount": {"class": "scalar"},
+          "shape": {"class": "scalar"},
+          "minNodeCount": {"class": "scalar"},
+          "maxNodeCount": {"class": "scalar"},
+          "availableCoreCount": {"class": "scalar"},
+          "minCoreCountPerNode": {"class": "scalar"},
+          "availableCoreCountPerNode": {"class": "scalar"}
+        }
+      },
+      "DbVersion": {
+        "message": "google.cloud.oracledatabase.v1.DbVersion",
+        "members": {
+          "name": {"class": "scalar"},
+          "properties": {"class": "message"}
+        }
+      },
+      "DbVersionProperties": {
+        "message": "google.cloud.oracledatabase.v1.DbVersionProperties",
+        "members": {
+          "isPreviewDbVersion": {"class": "scalar"},
+          "isLatestForMajorVersion": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "isUpgradeSupported": {"class": "scalar"},
+          "supportsPdb": {"class": "scalar"}
+        }
+      },
+      "DefinedTagValue": {
+        "message": "google.cloud.oracledatabase.v1.PluggableDatabaseProperties.DefinedTagValue",
+        "members": {
+          "tags": {"class": "map"}
+        }
+      },
+      "DeploymentDiagnosticData": {
+        "message": "google.cloud.oracledatabase.v1.DeploymentDiagnosticData",
+        "members": {
+          "diagnosticStartTime": {"class": "message", "wkt": "Timestamp"},
+          "diagnosticState": {"class": "enum", "zero": "DIAGNOSTIC_STATE_UNSPECIFIED"},
+          "bucket": {"class": "scalar"},
+          "namespace": {"class": "scalar"},
+          "diagnosticEndTime": {"class": "message", "wkt": "Timestamp"},
+          "object": {"class": "scalar"}
+        }
+      },
+      "EncryptionKey": {
+        "message": "google.cloud.oracledatabase.v1.EncryptionKey",
+        "members": {
+          "provider": {"class": "enum", "zero": "PROVIDER_UNSPECIFIED"},
+          "kmsKey": {"class": "scalar"}
+        }
+      },
+      "EncryptionKeyHistoryEntry": {
+        "message": "google.cloud.oracledatabase.v1.EncryptionKeyHistoryEntry",
+        "members": {
+          "encryptionKey": {"class": "message"},
+          "activationTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Entitlement": {
+        "message": "google.cloud.oracledatabase.v1.Entitlement",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "entitlementId": {"class": "scalar"},
+          "cloudAccountDetails": {"class": "message"}
+        }
+      },
+      "ExadbVmCluster": {
+        "message": "google.cloud.oracledatabase.v1.ExadbVmCluster",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "identityConnector": {"class": "message"},
+          "identityConnectorDisabled": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "odbNetwork": {"class": "scalar"},
+          "properties": {"class": "message"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "entitlementId": {"class": "scalar"},
+          "gcpOracleZone": {"class": "scalar"},
+          "odbSubnet": {"class": "scalar"},
+          "backupOdbSubnet": {"class": "scalar"}
+        }
+      },
+      "ExadbVmClusterProperties": {
+        "message": "google.cloud.oracledatabase.v1.ExadbVmClusterProperties",
+        "members": {
+          "shapeAttribute": {"class": "enum", "zero": "SHAPE_ATTRIBUTE_UNSPECIFIED"},
+          "vmFileSystemStorage": {"class": "message"},
+          "gridImageId": {"class": "scalar"},
+          "dataCollectionOptions": {"class": "message"},
+          "hostname": {"class": "scalar"},
+          "exascaleDbStorageVault": {"class": "scalar"},
+          "sshPublicKeys": {"class": "repeated"},
+          "timeZone": {"class": "message"},
+          "nodeCount": {"class": "scalar"},
+          "scanListenerPortTcp": {"class": "scalar"},
+          "hostnamePrefix": {"class": "scalar"},
+          "lifecycleState": {"class": "enum", "zero": "EXADB_VM_CLUSTER_LIFECYCLE_STATE_UNSPECIFIED"},
+          "ociUri": {"class": "scalar"},
+          "giVersion": {"class": "scalar"},
+          "licenseModel": {"class": "enum", "zero": "LICENSE_MODEL_UNSPECIFIED"},
+          "memorySizeGb": {"class": "scalar"},
+          "enabledEcpuCountPerNode": {"class": "scalar"},
+          "additionalEcpuCountPerNode": {"class": "scalar"},
+          "clusterName": {"class": "scalar"}
+        }
+      },
+      "ExadbVmClusterStorageDetails": {
+        "message": "google.cloud.oracledatabase.v1.ExadbVmClusterStorageDetails",
+        "members": {
+          "sizeInGbsPerNode": {"class": "scalar"}
+        }
+      },
+      "ExascaleConfig": {
+        "message": "google.cloud.oracledatabase.v1.ExascaleConfig",
+        "members": {
+          "totalStorageSizeGb": {"class": "scalar"},
+          "availableStorageSizeGb": {"class": "scalar"},
+          "totalVmStorageSizeGb": {"class": "scalar"},
+          "availableVmStorageSizeGb": {"class": "scalar"}
+        }
+      },
+      "ExascaleDbStorageDetails": {
+        "message": "google.cloud.oracledatabase.v1.ExascaleDbStorageDetails",
+        "members": {
+          "availableSizeGbs": {"class": "scalar"},
+          "totalSizeGbs": {"class": "scalar"}
+        }
+      },
+      "ExascaleDbStorageVault": {
+        "message": "google.cloud.oracledatabase.v1.ExascaleDbStorageVault",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "entitlementId": {"class": "scalar"},
+          "exadataInfrastructure": {"class": "scalar"},
+          "properties": {"class": "message"},
+          "gcpOracleZone": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ExascaleDbStorageVaultProperties": {
+        "message": "google.cloud.oracledatabase.v1.ExascaleDbStorageVaultProperties",
+        "members": {
+          "vmClusterIds": {"class": "repeated"},
+          "exascaleDbStorageDetails": {"class": "message"},
+          "attachedShapeAttributes": {"class": "repeated"},
+          "timeZone": {"class": "message"},
+          "vmClusterCount": {"class": "scalar"},
+          "ociUri": {"class": "scalar"},
+          "ocid": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "availableShapeAttributes": {"class": "repeated"},
+          "additionalFlashCachePercent": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "ExecuteSqlMetadata": {
+        "message": "google.cloud.oracledatabase.v1.ExecuteSqlMetadata",
+        "members": {
+          "partialResult": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "status": {"class": "enum", "zero": "STATUS_UNSPECIFIED"},
+          "executionDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "ExecuteSqlRequest": {
+        "message": "google.cloud.oracledatabase.v1.ExecuteSqlRequest",
+        "members": {
+          "params": {"class": "repeated"},
+          "sqlStatement": {"class": "scalar"}
+        }
+      },
+      "ExecuteSqlResponse": {
+        "message": "google.cloud.oracledatabase.v1.ExecuteSqlResponse",
+        "members": {
+          "metadata": {"class": "message"},
+          "sqlResults": {"class": "repeated"}
+        }
+      },
+      "FailoverAutonomousDatabaseRequest": {
+        "message": "google.cloud.oracledatabase.v1.FailoverAutonomousDatabaseRequest",
+        "members": {
+          "peerAutonomousDatabase": {"class": "scalar"}
+        }
+      },
+      "FlexComponent": {
+        "message": "google.cloud.oracledatabase.v1.FlexComponent",
+        "members": {
+          "properties": {"class": "message"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "FlexComponentProperties": {
+        "message": "google.cloud.oracledatabase.v1.FlexComponentProperties",
+        "members": {
+          "computeModel": {"class": "enum", "zero": "COMPUTE_MODEL_UNSPECIFIED"},
+          "availableDbNodeStoragePerNodeGb": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "runtimeMinimumCoreCount": {"class": "scalar"},
+          "shape": {"class": "scalar"},
+          "availableCoreCount": {"class": "scalar"},
+          "hardwareType": {"class": "enum", "zero": "HARDWARE_TYPE_UNSPECIFIED"},
+          "availableLocalStorageGb": {"class": "scalar"},
+          "minimumCoreCount": {"class": "scalar"},
+          "availableMemoryGb": {"class": "scalar"},
+          "descriptionSummary": {"class": "scalar"}
+        }
+      },
+      "GenerateAutonomousDatabaseWalletRequest": {
+        "message": "google.cloud.oracledatabase.v1.GenerateAutonomousDatabaseWalletRequest",
+        "members": {
+          "isRegional": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "GENERATE_TYPE_UNSPECIFIED"},
+          "password": {"class": "scalar"}
+        }
+      },
+      "GenerateAutonomousDatabaseWalletResponse": {
+        "message": "google.cloud.oracledatabase.v1.GenerateAutonomousDatabaseWalletResponse",
+        "members": {
+          "archiveContent": {"class": "scalar"}
+        }
+      },
+      "GiVersion": {
+        "message": "google.cloud.oracledatabase.v1.GiVersion",
+        "members": {
+          "name": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "GlueIcebergCatalog": {
+        "message": "google.cloud.oracledatabase.v1.GlueIcebergCatalog",
+        "members": {
+          "glueId": {"class": "scalar"}
+        }
+      },
+      "GoldengateAmazonKinesisConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateAmazonKinesisConnectionProperties",
+        "members": {
+          "technologyType": {"class": "scalar"},
+          "endpoint": {"class": "scalar"},
+          "awsRegion": {"class": "scalar"},
+          "accessKeyId": {"class": "scalar"},
+          "secretAccessKeySecret": {"class": "scalar"}
+        }
+      },
+      "GoldengateAmazonRedshiftConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateAmazonRedshiftConnectionProperties",
+        "members": {
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"},
+          "connectionUrl": {"class": "scalar"},
+          "technologyType": {"class": "scalar"},
+          "username": {"class": "scalar"}
+        }
+      },
+      "GoldengateAmazonS3ConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateAmazonS3ConnectionProperties",
+        "members": {
+          "endpoint": {"class": "scalar"},
+          "region": {"class": "scalar"},
+          "accessKeyId": {"class": "scalar"},
+          "technologyType": {"class": "scalar"},
+          "secretAccessKeySecret": {"class": "scalar"}
+        }
+      },
+      "GoldengateAzureDataLakeStorageConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateAzureDataLakeStorageConnectionProperties",
+        "members": {
+          "authenticationType": {"class": "enum", "zero": "AUTHENTICATION_TYPE_UNSPECIFIED"},
+          "azureTenantId": {"class": "scalar"},
+          "azureAuthorityHost": {"class": "scalar"},
+          "endpoint": {"class": "scalar"},
+          "sasTokenSecret": {"class": "scalar"},
+          "clientSecret": {"class": "scalar"},
+          "accountKeySecret": {"class": "scalar"},
+          "account": {"class": "scalar"},
+          "clientId": {"class": "scalar"},
+          "technologyType": {"class": "scalar"}
+        }
+      },
+      "GoldengateAzureSynapseAnalyticsConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateAzureSynapseAnalyticsConnectionProperties",
+        "members": {
+          "technologyType": {"class": "scalar"},
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"},
+          "connectionString": {"class": "scalar"},
+          "username": {"class": "scalar"}
+        }
+      },
+      "GoldengateBackupSchedule": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateBackupSchedule",
+        "members": {
+          "namespace": {"class": "scalar"},
+          "backupScheduledTime": {"class": "message", "wkt": "Timestamp"},
+          "bucket": {"class": "scalar"},
+          "compartmentId": {"class": "scalar"},
+          "frequencyBackupScheduled": {"class": "enum", "zero": "FREQUENCY_BACKUP_SCHEDULED_UNSPECIFIED"},
+          "metadataOnly": {"class": "scalar"}
+        }
+      },
+      "GoldengateConnection": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateConnection",
+        "members": {
+          "entitlementId": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "odbSubnet": {"class": "scalar"},
+          "gcpOracleZone": {"class": "scalar"},
+          "properties": {"class": "message"},
+          "name": {"class": "scalar"},
+          "odbNetwork": {"class": "scalar"},
+          "ociUrl": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoldengateConnectionAssignment": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateConnectionAssignment",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "properties": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "entitlementId": {"class": "scalar"}
+        }
+      },
+      "GoldengateConnectionAssignmentProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateConnectionAssignmentProperties",
+        "members": {
+          "alias": {"class": "scalar"},
+          "goldengateDeployment": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "ocid": {"class": "scalar"},
+          "goldengateConnection": {"class": "scalar"}
+        }
+      },
+      "GoldengateConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateConnectionProperties",
+        "members": {
+          "oracleConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "redisConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "microsoftSqlserverConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "description": {"class": "scalar"},
+          "connectionType": {"class": "enum", "zero": "GOLDENGATE_CONNECTION_TYPE_UNSPECIFIED"},
+          "ociObjectStorageConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "googlePubsubConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "mysqlConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "amazonRedshiftConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "elasticsearchConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "mongodbConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "db2ConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "googleCloudStorageConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "databricksConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "azureDataLakeStorageConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "microsoftFabricConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "ocid": {"class": "scalar"},
+          "amazonKinesisConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "genericConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "displayName": {"class": "scalar"},
+          "goldengateConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "lifecycleState": {"class": "enum", "zero": "GOLDENGATE_CONNECTION_LIFECYCLE_STATE_UNSPECIFIED"},
+          "oracleAiDataPlatformConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "azureSynapseAnalyticsConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "amazonS3ConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "icebergConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "javaMessageServiceConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "ingressIpAddresses": {"class": "repeated"},
+          "googleBigQueryConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "postgresqlConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "hdfsConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "lifecycleDetails": {"class": "scalar"},
+          "kafkaConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "kafkaSchemaRegistryConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "routingMethod": {"class": "enum", "zero": "GOLDENGATE_CONNECTION_ROUTING_METHOD_UNSPECIFIED"},
+          "oracleNosqlConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
+          "snowflakeConnectionProperties": {"class": "oneof", "oneof": "connection_details"}
+        }
+      },
+      "GoldengateConnectionType": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateConnectionType",
+        "members": {
+          "technologyTypes": {"class": "repeated"},
+          "connectionType": {"class": "enum", "zero": "CONNECTION_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoldengateDatabricksConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateDatabricksConnectionProperties",
+        "members": {
+          "connectionUrl": {"class": "scalar"},
+          "authenticationType": {"class": "enum", "zero": "DATABRICKS_AUTHENTICATION_TYPE_UNSPECIFIED"},
+          "clientSecret": {"class": "scalar"},
+          "storageCredential": {"class": "scalar"},
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
+          "clientId": {"class": "scalar"},
+          "technologyType": {"class": "scalar"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"}
+        }
+      },
+      "GoldengateDb2ConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateDb2ConnectionProperties",
+        "members": {
+          "sslClientKeystashFile": {"class": "scalar"},
+          "sslClientKeystoredbFile": {"class": "scalar"},
+          "database": {"class": "scalar"},
+          "additionalAttributes": {"class": "repeated"},
+          "technologyType": {"class": "scalar"},
+          "host": {"class": "scalar"},
+          "sslServerCertificateFile": {"class": "scalar"},
+          "username": {"class": "scalar"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"},
+          "securityProtocol": {"class": "enum", "zero": "DB2_SECURITY_PROTOCOL_UNSPECIFIED"},
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
+          "port": {"class": "scalar"}
+        }
+      },
+      "GoldengateDeployment": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateDeployment",
+        "members": {
+          "name": {"class": "scalar"},
+          "ociUrl": {"class": "scalar"},
+          "odbSubnet": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "properties": {"class": "message"},
+          "entitlementId": {"class": "scalar"},
+          "gcpOracleZone": {"class": "scalar"},
+          "odbNetwork": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"}
+        }
+      },
+      "GoldengateDeploymentEnvironment": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateDeploymentEnvironment",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "maxCpuCoreCount": {"class": "scalar"},
+          "networkBandwidthGbpsPerCpuCore": {"class": "scalar"},
+          "minCpuCoreCount": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "defaultCpuCoreCount": {"class": "scalar"},
+          "memoryGbPerCpuCore": {"class": "scalar"},
+          "category": {"class": "enum", "zero": "DEPLOYMENT_CATEGORY_UNSPECIFIED"},
+          "autoScalingEnabled": {"class": "scalar"},
+          "environmentType": {"class": "enum", "zero": "DEPLOYMENT_ENVIRONMENT_TYPE_UNSPECIFIED"},
+          "storageUsageLimitGbPerCpuCore": {"class": "scalar"}
+        }
+      },
+      "GoldengateDeploymentLock": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateDeploymentLock",
+        "members": {
+          "relatedResourceId": {"class": "scalar"},
+          "compartmentId": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "LOCK_TYPE_UNSPECIFIED"},
+          "message": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoldengateDeploymentProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateDeploymentProperties",
+        "members": {
+          "loadBalancerSubnetId": {"class": "scalar"},
+          "isLatestVersion": {"class": "scalar"},
+          "environmentType": {"class": "scalar"},
+          "lifecycleDetails": {"class": "scalar"},
+          "oggVersionSupportEndTime": {"class": "message", "wkt": "Timestamp"},
+          "deploymentType": {"class": "scalar"},
+          "oggData": {"class": "message"},
+          "deploymentDiagnosticData": {"class": "message"},
+          "upgradeRequiredTime": {"class": "message", "wkt": "Timestamp"},
+          "isAutoScalingEnabled": {"class": "scalar"},
+          "fqdn": {"class": "scalar"},
+          "deploymentBackupId": {"class": "scalar"},
+          "lifecycleSubState": {"class": "enum", "zero": "GOLDENGATE_DEPLOYMENT_LIFECYCLE_SUB_STATE_UNSPECIFIED"},
+          "maintenanceConfig": {"class": "message"},
+          "lastBackupScheduleTime": {"class": "message", "wkt": "Timestamp"},
+          "lifecycleState": {"class": "enum", "zero": "GOLDENGATE_DEPLOYMENT_LIFECYCLE_STATE_UNSPECIFIED"},
+          "locks": {"class": "repeated"},
+          "licenseModel": {"class": "enum", "zero": "LICENSE_MODEL_UNSPECIFIED"},
+          "maintenanceWindow": {"class": "message"},
+          "cpuCoreCount": {"class": "scalar"},
+          "healthy": {"class": "scalar"},
+          "isPublic": {"class": "scalar"},
+          "loadBalancerId": {"class": "scalar"},
+          "privateIpAddress": {"class": "scalar"},
+          "nsgIds": {"class": "repeated"},
+          "category": {"class": "enum", "zero": "GOLDENGATE_DEPLOYMENT_CATEGORY_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "roleChangeTime": {"class": "message", "wkt": "Timestamp"},
+          "nextMaintenanceActionType": {"class": "enum", "zero": "NEXT_MAINTENANCE_ACTION_TYPE_UNSPECIFIED"},
+          "deploymentRole": {"class": "enum", "zero": "GOLDENGATE_DEPLOYMENT_ROLE_TYPE_UNSPECIFIED"},
+          "ocid": {"class": "scalar"},
+          "nextMaintenanceDescription": {"class": "scalar"},
+          "publicIpAddress": {"class": "scalar"},
+          "ingressIps": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "backupSchedule": {"class": "message"},
+          "nextMaintenanceTime": {"class": "message", "wkt": "Timestamp"},
+          "placements": {"class": "repeated"},
+          "isStorageUtilizationLimitExceeded": {"class": "scalar"},
+          "nextBackupScheduleTime": {"class": "message", "wkt": "Timestamp"},
+          "storageUtilizationBytes": {"class": "scalar"},
+          "deploymentUrl": {"class": "scalar"}
+        }
+      },
+      "GoldengateDeploymentType": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateDeploymentType",
+        "members": {
+          "supportedTechnologiesUrl": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "oggVersion": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "category": {"class": "enum", "zero": "DEPLOYMENT_CATEGORY_UNSPECIFIED"},
+          "deploymentType": {"class": "enum", "zero": "DEPLOYMENT_TYPE_UNSPECIFIED"},
+          "sourceTechnologies": {"class": "repeated"},
+          "supportedCapabilities": {"class": "repeated"},
+          "targetTechnologies": {"class": "repeated"},
+          "connectionTypes": {"class": "repeated"},
+          "defaultUsername": {"class": "scalar"}
+        }
+      },
+      "GoldengateDeploymentVersion": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateDeploymentVersion",
+        "members": {
+          "ocid": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "properties": {"class": "message"}
+        }
+      },
+      "GoldengateDeploymentVersionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateDeploymentVersionProperties",
+        "members": {
+          "supportEndTime": {"class": "message", "wkt": "Timestamp"},
+          "securityFix": {"class": "scalar"},
+          "releaseTime": {"class": "message", "wkt": "Timestamp"},
+          "oggVersion": {"class": "scalar"},
+          "deploymentType": {"class": "enum", "zero": "DEPLOYMENT_TYPE_UNSPECIFIED"},
+          "releaseType": {"class": "enum", "zero": "DEPLOYMENT_RELEASE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoldengateElasticsearchConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateElasticsearchConnectionProperties",
+        "members": {
+          "fingerprint": {"class": "scalar"},
+          "servers": {"class": "scalar"},
+          "securityProtocol": {"class": "enum", "zero": "ELASTICSEARCH_SECURITY_PROTOCOL_UNSPECIFIED"},
+          "username": {"class": "scalar"},
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"},
+          "technologyType": {"class": "scalar"},
+          "authenticationType": {"class": "enum", "zero": "ELASTICSEARCH_AUTHENTICATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoldengateGenericConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateGenericConnectionProperties",
+        "members": {
+          "technologyType": {"class": "scalar"},
+          "host": {"class": "scalar"}
+        }
+      },
+      "GoldengateGoldengateConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateGoldengateConnectionProperties",
+        "members": {
+          "technologyType": {"class": "scalar"},
+          "port": {"class": "scalar"},
+          "host": {"class": "scalar"},
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"},
+          "username": {"class": "scalar"},
+          "goldengateDeploymentId": {"class": "scalar"}
+        }
+      },
+      "GoldengateGoogleBigQueryConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateGoogleBigQueryConnectionProperties",
+        "members": {
+          "technologyType": {"class": "scalar"},
+          "serviceAccountKeyFile": {"class": "scalar"}
+        }
+      },
+      "GoldengateGoogleCloudStorageConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateGoogleCloudStorageConnectionProperties",
+        "members": {
+          "technologyType": {"class": "scalar"},
+          "serviceAccountKeyFile": {"class": "scalar"}
+        }
+      },
+      "GoldengateGooglePubsubConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateGooglePubsubConnectionProperties",
+        "members": {
+          "serviceAccountKeyFile": {"class": "scalar"},
+          "technologyType": {"class": "scalar"}
+        }
+      },
+      "GoldengateGroupToRolesMapping": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateGroupToRolesMapping",
+        "members": {
+          "userGroupId": {"class": "scalar"},
+          "securityGroupId": {"class": "scalar"},
+          "operatorGroupId": {"class": "scalar"},
+          "administratorGroupId": {"class": "scalar"}
+        }
+      },
+      "GoldengateHdfsConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateHdfsConnectionProperties",
+        "members": {
+          "technologyType": {"class": "scalar"},
+          "coreSiteXml": {"class": "scalar"}
+        }
+      },
+      "GoldengateIcebergConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateIcebergConnectionProperties",
+        "members": {
+          "technologyType": {"class": "scalar"},
+          "catalog": {"class": "message"},
+          "storage": {"class": "message"}
+        }
+      },
+      "GoldengateJavaMessageServiceConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateJavaMessageServiceConnectionProperties",
+        "members": {
+          "sslKeyPassword": {"class": "oneof", "oneof": "ssl_key_password_options"},
+          "jndiConnectionFactory": {"class": "scalar"},
+          "jndiProviderUrl": {"class": "scalar"},
+          "authenticationType": {"class": "enum", "zero": "JMS_AUTHENTICATION_TYPE_UNSPECIFIED"},
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
+          "connectionFactory": {"class": "scalar"},
+          "jndiInitialContextFactory": {"class": "scalar"},
+          "jndiSecurityPrincipal": {"class": "scalar"},
+          "keyStoreFile": {"class": "scalar"},
+          "keyStorePassword": {"class": "oneof", "oneof": "key_store_password_options"},
+          "trustStoreFile": {"class": "scalar"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"},
+          "jndiSecurityCredentialsSecret": {"class": "scalar"},
+          "trustStorePasswordSecretVersion": {"class": "oneof", "oneof": "trust_store_password_options"},
+          "useJndi": {"class": "scalar"},
+          "technologyType": {"class": "scalar"},
+          "trustStorePassword": {"class": "oneof", "oneof": "trust_store_password_options"},
+          "sslKeyPasswordSecretVersion": {"class": "oneof", "oneof": "ssl_key_password_options"},
+          "username": {"class": "scalar"},
+          "securityProtocol": {"class": "enum", "zero": "JMS_SECURITY_PROTOCOL_UNSPECIFIED"},
+          "connectionUrl": {"class": "scalar"},
+          "keyStorePasswordSecretVersion": {"class": "oneof", "oneof": "key_store_password_options"}
+        }
+      },
+      "GoldengateKafkaConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateKafkaConnectionProperties",
+        "members": {
+          "useResourcePrincipal": {"class": "scalar"},
+          "bootstrapServers": {"class": "repeated"},
+          "trustStoreFile": {"class": "scalar"},
+          "trustStorePassword": {"class": "oneof", "oneof": "trust_store_password_options"},
+          "username": {"class": "scalar"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"},
+          "technologyType": {"class": "scalar"},
+          "securityProtocol": {"class": "enum", "zero": "KAFKA_SECURITY_PROTOCOL_UNSPECIFIED"},
+          "clusterId": {"class": "scalar"},
+          "sslKeyPassword": {"class": "oneof", "oneof": "ssl_key_password_options"},
+          "streamPoolId": {"class": "scalar"},
+          "consumerPropertiesFile": {"class": "scalar"},
+          "producerPropertiesFile": {"class": "scalar"},
+          "trustStorePasswordSecretVersion": {"class": "oneof", "oneof": "trust_store_password_options"},
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
+          "keyStorePassword": {"class": "oneof", "oneof": "key_store_password_options"},
+          "sslKeyPasswordSecretVersion": {"class": "oneof", "oneof": "ssl_key_password_options"},
+          "keyStorePasswordSecretVersion": {"class": "oneof", "oneof": "key_store_password_options"},
+          "keyStoreFile": {"class": "scalar"}
+        }
+      },
+      "GoldengateKafkaSchemaRegistryConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateKafkaSchemaRegistryConnectionProperties",
+        "members": {
+          "technologyType": {"class": "scalar"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"},
+          "keyStoreFile": {"class": "scalar"},
+          "sslKeyPasswordSecretVersion": {"class": "oneof", "oneof": "ssl_key_password_options"},
+          "trustStoreFile": {"class": "scalar"},
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
+          "username": {"class": "scalar"},
+          "trustStorePasswordSecretVersion": {"class": "oneof", "oneof": "trust_store_password_options"},
+          "keyStorePasswordSecretVersion": {"class": "oneof", "oneof": "key_store_password_options"},
+          "authenticationType": {"class": "enum", "zero": "AUTHENTICATION_TYPE_UNSPECIFIED"},
+          "url": {"class": "scalar"},
+          "trustStorePassword": {"class": "oneof", "oneof": "trust_store_password_options"},
+          "sslKeyPassword": {"class": "oneof", "oneof": "ssl_key_password_options"},
+          "keyStorePassword": {"class": "oneof", "oneof": "key_store_password_options"}
+        }
+      },
+      "GoldengateMaintenanceConfig": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateMaintenanceConfig",
+        "members": {
+          "interimReleaseUpgradePeriodDays": {"class": "scalar"},
+          "isInterimReleaseAutoUpgradeEnabled": {"class": "scalar"},
+          "majorReleaseUpgradePeriodDays": {"class": "scalar"},
+          "bundleReleaseUpgradePeriodDays": {"class": "scalar"},
+          "securityPatchUpgradePeriodDays": {"class": "scalar"}
+        }
+      },
+      "GoldengateMaintenanceWindow": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateMaintenanceWindow",
+        "members": {
+          "day": {"class": "enum", "zero": "DAY_OF_WEEK_UNSPECIFIED"},
+          "startHour": {"class": "scalar"}
+        }
+      },
+      "GoldengateMicrosoftFabricConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateMicrosoftFabricConnectionProperties",
+        "members": {
+          "endpoint": {"class": "scalar"},
+          "clientSecret": {"class": "scalar"},
+          "tenantId": {"class": "scalar"},
+          "clientId": {"class": "scalar"},
+          "technologyType": {"class": "scalar"}
+        }
+      },
+      "GoldengateMicrosoftSqlserverConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateMicrosoftSqlserverConnectionProperties",
+        "members": {
+          "port": {"class": "scalar"},
+          "username": {"class": "scalar"},
+          "additionalAttributes": {"class": "repeated"},
+          "sslCaFile": {"class": "scalar"},
+          "database": {"class": "scalar"},
+          "serverCertificateValidationRequired": {"class": "scalar"},
+          "host": {"class": "scalar"},
+          "technologyType": {"class": "scalar"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"},
+          "securityProtocol": {"class": "enum", "zero": "MICROSOFT_SQLSERVER_SECURITY_PROTOCOL_UNSPECIFIED"},
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"}
+        }
+      },
+      "GoldengateMongodbConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateMongodbConnectionProperties",
+        "members": {
+          "tlsCertificateKeyFile": {"class": "scalar"},
+          "connectionString": {"class": "scalar"},
+          "username": {"class": "scalar"},
+          "securityProtocol": {"class": "enum", "zero": "MONGODB_SECURITY_PROTOCOL_UNSPECIFIED"},
+          "tlsCaFile": {"class": "scalar"},
+          "tlsCertificateKeyFilePassword": {"class": "oneof", "oneof": "tls_certificate_key_file_password_options"},
+          "tlsCertificateKeyFilePasswordSecretVersion": {"class": "oneof", "oneof": "tls_certificate_key_file_password_options"},
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
+          "technologyType": {"class": "scalar"},
+          "databaseId": {"class": "scalar"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"}
+        }
+      },
+      "GoldengateMysqlConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateMysqlConnectionProperties",
+        "members": {
+          "sslCrlFile": {"class": "scalar"},
+          "host": {"class": "scalar"},
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
+          "database": {"class": "scalar"},
+          "additionalAttributes": {"class": "repeated"},
+          "dbSystemId": {"class": "scalar"},
+          "securityProtocol": {"class": "enum", "zero": "MYSQL_SECURITY_PROTOCOL_UNSPECIFIED"},
+          "username": {"class": "scalar"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"},
+          "sslCertFile": {"class": "scalar"},
+          "technologyType": {"class": "scalar"},
+          "sslKeyFile": {"class": "scalar"},
+          "sslCaFile": {"class": "scalar"},
+          "port": {"class": "scalar"},
+          "sslMode": {"class": "enum", "zero": "SSL_MODE_UNSPECIFIED"}
+        }
+      },
+      "GoldengateOciObjectStorageConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateOciObjectStorageConnectionProperties",
+        "members": {
+          "publicKeyFingerprint": {"class": "scalar"},
+          "privateKeyFile": {"class": "scalar"},
+          "region": {"class": "scalar"},
+          "tenancyId": {"class": "scalar"},
+          "technologyType": {"class": "scalar"},
+          "useResourcePrincipal": {"class": "scalar"},
+          "privateKeyPassphraseSecret": {"class": "scalar"},
+          "userId": {"class": "scalar"}
+        }
+      },
+      "GoldengateOggDeployment": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateOggDeployment",
+        "members": {
+          "adminPasswordSecretVersion": {"class": "oneof", "oneof": "deployment_password_options"},
+          "identityDomainId": {"class": "scalar"},
+          "adminUsername": {"class": "scalar"},
+          "credentialStore": {"class": "enum", "zero": "CREDENTIAL_STORE_UNSPECIFIED"},
+          "deployment": {"class": "scalar"},
+          "oggVersion": {"class": "scalar"},
+          "certificate": {"class": "scalar"},
+          "adminPassword": {"class": "oneof", "oneof": "deployment_password_options"},
+          "groupRolesMapping": {"class": "message"},
+          "passwordSecretId": {"class": "scalar"}
+        }
+      },
+      "GoldengateOracleAIDataPlatformConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateOracleAIDataPlatformConnectionProperties",
+        "members": {
+          "useResourcePrincipal": {"class": "scalar"},
+          "tenancyId": {"class": "scalar"},
+          "privateKeyFile": {"class": "scalar"},
+          "publicKeyFingerprint": {"class": "scalar"},
+          "userId": {"class": "scalar"},
+          "region": {"class": "scalar"},
+          "technologyType": {"class": "scalar"},
+          "privateKeyPassphraseSecret": {"class": "scalar"},
+          "connectionUrl": {"class": "scalar"}
+        }
+      },
+      "GoldengateOracleConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateOracleConnectionProperties",
+        "members": {
+          "connectionString": {"class": "scalar"},
+          "username": {"class": "scalar"},
+          "technologyType": {"class": "scalar"},
+          "authenticationMode": {"class": "enum", "zero": "ORACLE_AUTHENTICATION_MODE_UNSPECIFIED"},
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
+          "sessionMode": {"class": "enum", "zero": "SESSION_MODE_UNSPECIFIED"},
+          "walletFile": {"class": "scalar"},
+          "gcpOracleDatabaseId": {"class": "scalar"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"}
+        }
+      },
+      "GoldengateOracleNosqlConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateOracleNosqlConnectionProperties",
+        "members": {
+          "region": {"class": "scalar"},
+          "publicKeyFingerprint": {"class": "scalar"},
+          "technologyType": {"class": "scalar"},
+          "privateKeyPassphraseSecret": {"class": "scalar"},
+          "privateKeyFile": {"class": "scalar"},
+          "userId": {"class": "scalar"},
+          "tenancyId": {"class": "scalar"},
+          "useResourcePrincipal": {"class": "scalar"}
+        }
+      },
+      "GoldengatePlacement": {
+        "message": "google.cloud.oracledatabase.v1.GoldengatePlacement",
+        "members": {
+          "availabilityDomain": {"class": "scalar"},
+          "faultDomain": {"class": "scalar"}
+        }
+      },
+      "GoldengatePostgresqlConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengatePostgresqlConnectionProperties",
+        "members": {
+          "additionalAttributes": {"class": "repeated"},
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
+          "sslCertFile": {"class": "scalar"},
+          "sslCaFile": {"class": "scalar"},
+          "database": {"class": "scalar"},
+          "sslCrlFile": {"class": "scalar"},
+          "host": {"class": "scalar"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"},
+          "technologyType": {"class": "scalar"},
+          "sslKeyFile": {"class": "scalar"},
+          "securityProtocol": {"class": "enum", "zero": "POSTGRESQL_SECURITY_PROTOCOL_UNSPECIFIED"},
+          "port": {"class": "scalar"},
+          "sslMode": {"class": "enum", "zero": "POSTGRESQL_SSL_MODE_UNSPECIFIED"},
+          "dbSystemId": {"class": "scalar"},
+          "username": {"class": "scalar"}
+        }
+      },
+      "GoldengateRedisConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateRedisConnectionProperties",
+        "members": {
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
+          "servers": {"class": "scalar"},
+          "technologyType": {"class": "scalar"},
+          "redisClusterId": {"class": "scalar"},
+          "securityProtocol": {"class": "enum", "zero": "REDIS_SECURITY_PROTOCOL_UNSPECIFIED"},
+          "trustStorePassword": {"class": "oneof", "oneof": "trust_store_password_options"},
+          "trustStorePasswordSecretVersion": {"class": "oneof", "oneof": "trust_store_password_options"},
+          "trustStoreFile": {"class": "scalar"},
+          "keyStorePassword": {"class": "oneof", "oneof": "key_store_password_options"},
+          "authenticationType": {"class": "enum", "zero": "REDIS_AUTHENTICATION_TYPE_UNSPECIFIED"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"},
+          "keyStoreFile": {"class": "scalar"},
+          "username": {"class": "scalar"},
+          "keyStorePasswordSecretVersion": {"class": "oneof", "oneof": "key_store_password_options"}
+        }
+      },
+      "GoldengateSnowflakeConnectionProperties": {
+        "message": "google.cloud.oracledatabase.v1.GoldengateSnowflakeConnectionProperties",
+        "members": {
+          "username": {"class": "scalar"},
+          "privateKeyFile": {"class": "scalar"},
+          "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
+          "technologyType": {"class": "scalar"},
+          "privateKeyPassphraseSecret": {"class": "scalar"},
+          "authenticationType": {"class": "enum", "zero": "AUTHENTICATION_TYPE_UNSPECIFIED"},
+          "password": {"class": "oneof", "oneof": "connection_password_options"},
+          "connectionUrl": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudStorageIcebergStorage": {
+        "message": "google.cloud.oracledatabase.v1.GoogleCloudStorageIcebergStorage",
+        "members": {
+          "bucket": {"class": "scalar"},
+          "serviceAccountKeyFile": {"class": "scalar"},
+          "projectId": {"class": "scalar"}
+        }
+      },
+      "IcebergCatalog": {
+        "message": "google.cloud.oracledatabase.v1.IcebergCatalog",
+        "members": {
+          "nessieIcebergCatalog": {"class": "oneof", "oneof": "catalog_details"},
+          "catalogType": {"class": "enum", "zero": "CATALOG_TYPE_UNSPECIFIED"},
+          "polarisIcebergCatalog": {"class": "oneof", "oneof": "catalog_details"},
+          "glueIcebergCatalog": {"class": "oneof", "oneof": "catalog_details"},
+          "restIcebergCatalog": {"class": "oneof", "oneof": "catalog_details"}
+        }
+      },
+      "IcebergStorage": {
+        "message": "google.cloud.oracledatabase.v1.IcebergStorage",
+        "members": {
+          "storageType": {"class": "enum", "zero": "STORAGE_TYPE_UNSPECIFIED"},
+          "azureDataLakeStorageIcebergStorage": {"class": "oneof", "oneof": "storage_details"},
+          "amazonS3IcebergStorage": {"class": "oneof", "oneof": "storage_details"},
+          "googleCloudStorageIcebergStorage": {"class": "oneof", "oneof": "storage_details"}
+        }
+      },
+      "IdentityConnector": {
+        "message": "google.cloud.oracledatabase.v1.IdentityConnector",
+        "members": {
+          "workloadIdentityPool": {"class": "scalar"},
+          "connectionState": {"class": "enum", "zero": "CONNECTION_STATE_UNSPECIFIED"},
+          "identityConnectorId": {"class": "scalar"},
+          "serviceAgentEmail": {"class": "scalar"},
+          "lifecycleStateDetails": {"class": "scalar"}
+        }
+      },
+      "IngressIp": {
+        "message": "google.cloud.oracledatabase.v1.IngressIp",
+        "members": {
+          "ingressIpAddress": {"class": "scalar"}
+        }
+      },
+      "KafkaBootstrapServer": {
+        "message": "google.cloud.oracledatabase.v1.KafkaBootstrapServer",
+        "members": {
+          "port": {"class": "scalar"},
+          "privateIpAddress": {"class": "scalar"},
+          "host": {"class": "scalar"}
+        }
+      },
+      "ListAutonomousDatabaseBackupsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListAutonomousDatabaseBackupsResponse",
+        "members": {
+          "autonomousDatabaseBackups": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListAutonomousDatabaseCharacterSetsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListAutonomousDatabaseCharacterSetsResponse",
+        "members": {
+          "autonomousDatabaseCharacterSets": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListAutonomousDatabasesResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListAutonomousDatabasesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "autonomousDatabases": {"class": "repeated"}
+        }
+      },
+      "ListAutonomousDbVersionsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListAutonomousDbVersionsResponse",
+        "members": {
+          "autonomousDbVersions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListCloudExadataInfrastructuresResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListCloudExadataInfrastructuresResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "cloudExadataInfrastructures": {"class": "repeated"}
+        }
+      },
+      "ListCloudVmClustersResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListCloudVmClustersResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "cloudVmClusters": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListDatabaseCharacterSetsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListDatabaseCharacterSetsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "databaseCharacterSets": {"class": "repeated"}
+        }
+      },
+      "ListDatabaseConnectionsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListDatabaseConnectionsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "databaseConnections": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDatabasesResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListDatabasesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "databases": {"class": "repeated"}
+        }
+      },
+      "ListDbNodesResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListDbNodesResponse",
+        "members": {
+          "dbNodes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDbServersResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListDbServersResponse",
+        "members": {
+          "dbServers": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDbSystemComputePerformancesResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListDbSystemComputePerformancesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "dbSystemComputePerformances": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListDbSystemInitialStorageSizesResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListDbSystemInitialStorageSizesResponse",
+        "members": {
+          "dbSystemInitialStorageSizes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDbSystemShapesResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListDbSystemShapesResponse",
+        "members": {
+          "dbSystemShapes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDbSystemsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListDbSystemsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "dbSystems": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDbVersionsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListDbVersionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "dbVersions": {"class": "repeated"}
+        }
+      },
+      "ListEntitlementsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListEntitlementsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "entitlements": {"class": "repeated"}
+        }
+      },
+      "ListExadbVmClustersResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListExadbVmClustersResponse",
+        "members": {
+          "exadbVmClusters": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListExascaleDbStorageVaultsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListExascaleDbStorageVaultsResponse",
+        "members": {
+          "exascaleDbStorageVaults": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListFlexComponentsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListFlexComponentsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "flexComponents": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListGiVersionsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListGiVersionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "giVersions": {"class": "repeated"}
+        }
+      },
+      "ListGoldengateConnectionAssignmentsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListGoldengateConnectionAssignmentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "goldengateConnectionAssignments": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListGoldengateConnectionTypesResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListGoldengateConnectionTypesResponse",
+        "members": {
+          "goldengateConnectionTypes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListGoldengateConnectionsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListGoldengateConnectionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "goldengateConnections": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListGoldengateDeploymentEnvironmentsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListGoldengateDeploymentEnvironmentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "goldengateDeploymentEnvironments": {"class": "repeated"}
+        }
+      },
+      "ListGoldengateDeploymentTypesResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListGoldengateDeploymentTypesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "goldengateDeploymentTypes": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListGoldengateDeploymentVersionsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListGoldengateDeploymentVersionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "goldengateDeploymentVersions": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListGoldengateDeploymentsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListGoldengateDeploymentsResponse",
+        "members": {
+          "goldengateDeployments": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListMinorVersionsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListMinorVersionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "minorVersions": {"class": "repeated"}
+        }
+      },
+      "ListOdbDnsZonesResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListOdbDnsZonesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "odbDnsZones": {"class": "repeated"}
+        }
+      },
+      "ListOdbNetworksResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListOdbNetworksResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "odbNetworks": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListOdbSubnetsResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListOdbSubnetsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "odbSubnets": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListPluggableDatabasesResponse": {
+        "message": "google.cloud.oracledatabase.v1.ListPluggableDatabasesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "pluggableDatabases": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "LocationMetadata": {
+        "message": "google.cloud.oracledatabase.v1.LocationMetadata",
+        "members": {
+          "gcpOracleZones": {"class": "repeated"}
+        }
+      },
+      "MaintenanceWindow": {
+        "message": "google.cloud.oracledatabase.v1.MaintenanceWindow",
+        "members": {
+          "leadTimeWeek": {"class": "scalar"},
+          "patchingMode": {"class": "enum", "zero": "PATCHING_MODE_UNSPECIFIED"},
+          "isCustomActionTimeoutEnabled": {"class": "scalar"},
+          "daysOfWeek": {"class": "repeated"},
+          "preference": {"class": "enum", "zero": "MAINTENANCE_WINDOW_PREFERENCE_UNSPECIFIED"},
+          "weeksOfMonth": {"class": "repeated"},
+          "customActionTimeoutMins": {"class": "scalar"},
+          "months": {"class": "repeated"},
+          "hoursOfDay": {"class": "repeated"}
+        }
+      },
+      "MinorVersion": {
+        "message": "google.cloud.oracledatabase.v1.MinorVersion",
+        "members": {
+          "name": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "gridImageId": {"class": "scalar"}
+        }
+      },
+      "NameValuePair": {
+        "message": "google.cloud.oracledatabase.v1.NameValuePair",
+        "members": {
+          "key": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "NessieIcebergCatalog": {
+        "message": "google.cloud.oracledatabase.v1.NessieIcebergCatalog",
+        "members": {
+          "uri": {"class": "scalar"},
+          "branch": {"class": "scalar"}
+        }
+      },
+      "OdbDnsZone": {
+        "message": "google.cloud.oracledatabase.v1.OdbDnsZone",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "domain": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "OdbNetwork": {
+        "message": "google.cloud.oracledatabase.v1.OdbNetwork",
+        "members": {
+          "serviceConnectivityConfig": {"class": "message"},
+          "network": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "entitlementId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "gcpOracleZone": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "OdbSubnet": {
+        "message": "google.cloud.oracledatabase.v1.OdbSubnet",
+        "members": {
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "purpose": {"class": "enum", "zero": "PURPOSE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "cidrRange": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.oracledatabase.v1.OperationMetadata",
+        "members": {
+          "percentComplete": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "statusMessage": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"}
+        }
+      },
+      "PluggableDatabase": {
+        "message": "google.cloud.oracledatabase.v1.PluggableDatabase",
+        "members": {
+          "name": {"class": "scalar"},
+          "ociUrl": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "properties": {"class": "message"}
+        }
+      },
+      "PluggableDatabaseConnectionStrings": {
+        "message": "google.cloud.oracledatabase.v1.PluggableDatabaseConnectionStrings",
+        "members": {
+          "pdbDefault": {"class": "scalar"},
+          "allConnectionStrings": {"class": "map"},
+          "pdbIpDefault": {"class": "scalar"}
+        }
+      },
+      "PluggableDatabaseNodeLevelDetails": {
+        "message": "google.cloud.oracledatabase.v1.PluggableDatabaseNodeLevelDetails",
+        "members": {
+          "openMode": {"class": "enum", "zero": "PLUGGABLE_DATABASE_OPEN_MODE_UNSPECIFIED"},
+          "pluggableDatabaseId": {"class": "scalar"},
+          "nodeName": {"class": "scalar"}
+        }
+      },
+      "PluggableDatabaseProperties": {
+        "message": "google.cloud.oracledatabase.v1.PluggableDatabaseProperties",
+        "members": {
+          "operationsInsightsState": {"class": "enum", "zero": "OPERATIONS_INSIGHTS_STATE_UNSPECIFIED"},
+          "databaseManagementConfig": {"class": "message"},
+          "ocid": {"class": "scalar"},
+          "connectionStrings": {"class": "message"},
+          "compartmentId": {"class": "scalar"},
+          "freeformTags": {"class": "map"},
+          "pdbNodeLevelDetails": {"class": "repeated"},
+          "lifecycleState": {"class": "enum", "zero": "PLUGGABLE_DATABASE_LIFECYCLE_STATE_UNSPECIFIED"},
+          "isRestricted": {"class": "scalar"},
+          "lifecycleDetails": {"class": "scalar"},
+          "pdbName": {"class": "scalar"},
+          "definedTags": {"class": "map"},
+          "containerDatabaseOcid": {"class": "scalar"}
+        }
+      },
+      "PolarisIcebergCatalog": {
+        "message": "google.cloud.oracledatabase.v1.PolarisIcebergCatalog",
+        "members": {
+          "uri": {"class": "scalar"},
+          "polarisCatalog": {"class": "scalar"},
+          "clientSecret": {"class": "scalar"},
+          "clientId": {"class": "scalar"},
+          "principalRole": {"class": "scalar"}
+        }
+      },
+      "PscInterfaceConfig": {
+        "message": "google.cloud.oracledatabase.v1.PscInterfaceConfig",
+        "members": {
+          "networkAttachment": {"class": "scalar"}
+        }
+      },
+      "RefreshAutonomousDatabaseRequest": {
+        "message": "google.cloud.oracledatabase.v1.RefreshAutonomousDatabaseRequest",
+        "members": {
+          "refreshCutoffTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "RemoveVirtualMachineExadbVmClusterRequest": {
+        "message": "google.cloud.oracledatabase.v1.RemoveVirtualMachineExadbVmClusterRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "hostnames": {"class": "repeated"}
+        }
+      },
+      "RestIcebergCatalog": {
+        "message": "google.cloud.oracledatabase.v1.RestIcebergCatalog",
+        "members": {
+          "uri": {"class": "scalar"},
+          "properties": {"class": "scalar"}
+        }
+      },
+      "RestoreAutonomousDatabaseRequest": {
+        "message": "google.cloud.oracledatabase.v1.RestoreAutonomousDatabaseRequest",
+        "members": {
+          "restoreTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Row": {
+        "message": "google.cloud.oracledatabase.v1.SqlResult.Row",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      },
+      "ScheduledOperationDetails": {
+        "message": "google.cloud.oracledatabase.v1.ScheduledOperationDetails",
+        "members": {
+          "dayOfWeek": {"class": "enum", "zero": "DAY_OF_WEEK_UNSPECIFIED"},
+          "stopTime": {"class": "message"},
+          "startTime": {"class": "message"}
+        }
+      },
+      "ServiceConnectivityConfig": {
+        "message": "google.cloud.oracledatabase.v1.ServiceConnectivityConfig",
+        "members": {
+          "pscInterfaceConfig": {"class": "message"}
+        }
+      },
+      "SourceConfig": {
+        "message": "google.cloud.oracledatabase.v1.SourceConfig",
+        "members": {
+          "autonomousDatabaseBackup": {"class": "scalar"},
+          "cloneType": {"class": "enum", "zero": "CLONE_TYPE_UNSPECIFIED"},
+          "autoRefreshPointLagSeconds": {"class": "optional"},
+          "useLatestAvailableBackup": {"class": "scalar"},
+          "automaticBackupsReplicationEnabled": {"class": "scalar"},
+          "sourceType": {"class": "enum", "zero": "SOURCE_TYPE_UNSPECIFIED"},
+          "autoRefreshFrequencySeconds": {"class": "scalar"},
+          "autonomousDatabase": {"class": "scalar"},
+          "autoRefreshStartTime": {"class": "message", "wkt": "Timestamp"},
+          "backupTime": {"class": "message", "wkt": "Timestamp"},
+          "refreshableMode": {"class": "enum", "zero": "REFRESHABLE_MODE_UNSPECIFIED"}
+        }
+      },
+      "SqlParameter": {
+        "message": "google.cloud.oracledatabase.v1.SqlParameter",
+        "members": {
+          "value": {"class": "message", "wkt": "Value"},
+          "typeName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "SqlResult": {
+        "message": "google.cloud.oracledatabase.v1.SqlResult",
+        "members": {
+          "columns": {"class": "repeated"},
+          "rows": {"class": "repeated"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "StorageSizeDetails": {
+        "message": "google.cloud.oracledatabase.v1.StorageSizeDetails",
+        "members": {
+          "dataStorageSizeInGbs": {"class": "scalar"},
+          "recoStorageSizeInGbs": {"class": "scalar"}
+        }
+      },
+      "SwitchoverAutonomousDatabaseRequest": {
+        "message": "google.cloud.oracledatabase.v1.SwitchoverAutonomousDatabaseRequest",
+        "members": {
+          "peerAutonomousDatabase": {"class": "scalar"}
+        }
+      },
+      "TestConnectionAssignmentError": {
+        "message": "google.cloud.oracledatabase.v1.TestConnectionAssignmentError",
+        "members": {
+          "code": {"class": "scalar"},
+          "issue": {"class": "scalar"},
+          "action": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "TestDatabaseConnectionResponse": {
+        "message": "google.cloud.oracledatabase.v1.TestDatabaseConnectionResponse",
+        "members": {
+          "errorMessage": {"class": "scalar"},
+          "success": {"class": "scalar"}
+        }
+      },
+      "TestGoldengateConnectionAssignmentRequest": {
+        "message": "google.cloud.oracledatabase.v1.TestGoldengateConnectionAssignmentRequest",
+        "members": {
+          "type": {"class": "enum", "zero": "TEST_TYPE_UNSPECIFIED"}
+        }
+      },
+      "TestGoldengateConnectionAssignmentResponse": {
+        "message": "google.cloud.oracledatabase.v1.TestGoldengateConnectionAssignmentResponse",
+        "members": {
+          "resultType": {"class": "enum", "zero": "RESULT_TYPE_UNSPECIFIED"},
+          "error": {"class": "message"},
+          "errors": {"class": "repeated"}
+        }
+      },
+      "TimeOfDay": {
+        "message": "google.type.TimeOfDay",
+        "members": {
+          "nanos": {"class": "scalar"},
+          "minutes": {"class": "scalar"},
+          "seconds": {"class": "scalar"},
+          "hours": {"class": "scalar"}
+        }
+      },
+      "TimeZone": {
+        "message": "google.type.TimeZone",
+        "members": {
+          "id": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "Value": {
+        "message": "google.cloud.oracledatabase.v1.SqlResult.Value",
+        "members": {
+          "value": {"class": "scalar"},
+          "nullValue": {"class": "optional"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of oracledatabase:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "oracledatabase.projects.locations.autonomousDatabases.create": {
+      "response": "AutonomousDatabase",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/CreateAutonomousDatabase",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.autonomousDatabases.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/DeleteAutonomousDatabase",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.autonomousDatabases.failover": {
+      "response": "AutonomousDatabase",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/FailoverAutonomousDatabase",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.autonomousDatabases.patch": {
+      "response": "AutonomousDatabase",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/UpdateAutonomousDatabase",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.autonomousDatabases.refresh": {
+      "response": "AutonomousDatabase",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/RefreshAutonomousDatabase",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.autonomousDatabases.restart": {
+      "response": "AutonomousDatabase",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/RestartAutonomousDatabase",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.autonomousDatabases.restore": {
+      "response": "AutonomousDatabase",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/RestoreAutonomousDatabase",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.autonomousDatabases.start": {
+      "response": "AutonomousDatabase",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/StartAutonomousDatabase",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.autonomousDatabases.stop": {
+      "response": "AutonomousDatabase",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/StopAutonomousDatabase",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.autonomousDatabases.switchover": {
+      "response": "AutonomousDatabase",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/SwitchoverAutonomousDatabase",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.cloudExadataInfrastructures.configureExascale": {
+      "response": "CloudExadataInfrastructure",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/ConfigureExascaleCloudExadataInfrastructure",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.cloudExadataInfrastructures.create": {
+      "response": "CloudExadataInfrastructure",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/CreateCloudExadataInfrastructure",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.cloudExadataInfrastructures.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/DeleteCloudExadataInfrastructure",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.cloudExadataInfrastructures.patch": {
+      "response": "CloudExadataInfrastructure",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/UpdateCloudExadataInfrastructure",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.cloudVmClusters.create": {
+      "response": "CloudVmCluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/CreateCloudVmCluster",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.cloudVmClusters.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/DeleteCloudVmCluster",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.cloudVmClusters.disableIdentityConnector": {
+      "response": "CloudVmCluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/DisableCloudVmClusterIdentityConnector",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.cloudVmClusters.enableIdentityConnector": {
+      "response": "CloudVmCluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/EnableCloudVmClusterIdentityConnector",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.cloudVmClusters.patch": {
+      "response": "CloudVmCluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/UpdateCloudVmCluster",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.databaseConnections.create": {
+      "response": "DatabaseConnection",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/CreateDatabaseConnection",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.databaseConnections.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/DeleteDatabaseConnection",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.databaseConnections.patch": {
+      "response": "DatabaseConnection",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/UpdateDatabaseConnection",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.dbSystems.create": {
+      "response": "DbSystem",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/CreateDbSystem",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.dbSystems.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/DeleteDbSystem",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.dbSystems.patch": {
+      "response": "DbSystem",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/UpdateDbSystem",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.exadbVmClusters.create": {
+      "response": "ExadbVmCluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/CreateExadbVmCluster",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.exadbVmClusters.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/DeleteExadbVmCluster",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.exadbVmClusters.disableIdentityConnector": {
+      "response": "ExadbVmCluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/DisableExadbVmClusterIdentityConnector",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.exadbVmClusters.enableIdentityConnector": {
+      "response": "ExadbVmCluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/EnableExadbVmClusterIdentityConnector",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.exadbVmClusters.patch": {
+      "response": "ExadbVmCluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/UpdateExadbVmCluster",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.exadbVmClusters.removeVirtualMachine": {
+      "response": "ExadbVmCluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/RemoveVirtualMachineExadbVmCluster",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.exascaleDbStorageVaults.create": {
+      "response": "ExascaleDbStorageVault",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/CreateExascaleDbStorageVault",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.exascaleDbStorageVaults.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/DeleteExascaleDbStorageVault",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.exascaleDbStorageVaults.patch": {
+      "response": "ExascaleDbStorageVault",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/UpdateExascaleDbStorageVault",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.goldengateConnectionAssignments.create": {
+      "response": "GoldengateConnectionAssignment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/CreateGoldengateConnectionAssignment",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.goldengateConnectionAssignments.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/DeleteGoldengateConnectionAssignment",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.goldengateConnectionAssignments.patch": {
+      "response": "GoldengateConnectionAssignment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/UpdateGoldengateConnectionAssignment",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.goldengateConnections.create": {
+      "response": "GoldengateConnection",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/CreateGoldengateConnection",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.goldengateConnections.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/DeleteGoldengateConnection",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.goldengateConnections.patch": {
+      "response": "GoldengateConnection",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/UpdateGoldengateConnection",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.goldengateDeployments.create": {
+      "response": "GoldengateDeployment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/CreateGoldengateDeployment",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.goldengateDeployments.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/DeleteGoldengateDeployment",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.goldengateDeployments.patch": {
+      "response": "GoldengateDeployment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/UpdateGoldengateDeployment",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.goldengateDeployments.start": {
+      "response": "GoldengateDeployment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/StartGoldengateDeployment",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.goldengateDeployments.stop": {
+      "response": "GoldengateDeployment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/StopGoldengateDeployment",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.odbNetworks.create": {
+      "response": "OdbNetwork",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/CreateOdbNetwork",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.odbNetworks.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/DeleteOdbNetwork",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.odbNetworks.odbDnsZones.create": {
+      "response": "OdbDnsZone",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/CreateOdbDnsZone",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.odbNetworks.odbDnsZones.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/DeleteOdbDnsZone",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.odbNetworks.odbDnsZones.patch": {
+      "response": "OdbDnsZone",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/UpdateOdbDnsZone",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.odbNetworks.odbSubnets.create": {
+      "response": "OdbSubnet",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/CreateOdbSubnet",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.odbNetworks.odbSubnets.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/DeleteOdbSubnet",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.odbNetworks.odbSubnets.patch": {
+      "response": "OdbSubnet",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/UpdateOdbSubnet",
+      "match": "path"
+    },
+    "oracledatabase.projects.locations.odbNetworks.patch": {
+      "response": "OdbNetwork",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.oracledatabase.v1.OracleDatabase/UpdateOdbNetwork",
+      "match": "path"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of gkeonprem:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "gkeonprem.projects.locations.bareMetalAdminClusters.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.bareMetalAdminClusters.enroll": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.bareMetalAdminClusters.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.bareMetalAdminClusters.unenroll": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.bareMetalClusters.bareMetalNodePools.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.bareMetalClusters.bareMetalNodePools.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.bareMetalClusters.bareMetalNodePools.enroll": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.bareMetalClusters.bareMetalNodePools.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.bareMetalClusters.bareMetalNodePools.unenroll": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.bareMetalClusters.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.bareMetalClusters.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.bareMetalClusters.enroll": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.bareMetalClusters.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.bareMetalClusters.unenroll": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.vmwareAdminClusters.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.vmwareAdminClusters.enroll": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.vmwareAdminClusters.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.vmwareAdminClusters.unenroll": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.vmwareClusters.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.vmwareClusters.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.vmwareClusters.enroll": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.vmwareClusters.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.vmwareClusters.unenroll": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.vmwareClusters.vmwareNodePools.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.vmwareClusters.vmwareNodePools.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.vmwareClusters.vmwareNodePools.enroll": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.vmwareClusters.vmwareNodePools.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "gkeonprem.projects.locations.vmwareClusters.vmwareNodePools.unenroll": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

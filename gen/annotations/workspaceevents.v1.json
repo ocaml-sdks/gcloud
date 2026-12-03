@@ -1,0 +1,101 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of workspaceevents:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.apps.events.subscriptions.v1"
+    ],
+    "schemas": {
+      "DriveOptions": {
+        "message": null,
+        "unmatched": ["includeDescendants"]
+      },
+      "ListSubscriptionsResponse": {
+        "message": "google.apps.events.subscriptions.v1.ListSubscriptionsResponse",
+        "members": {
+          "subscriptions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "NotificationEndpoint": {
+        "message": "google.apps.events.subscriptions.v1.NotificationEndpoint",
+        "members": {
+          "pubsubTopic": {"class": "oneof", "oneof": "endpoint"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "PayloadOptions": {
+        "message": "google.apps.events.subscriptions.v1.PayloadOptions",
+        "members": {
+          "includeResource": {"class": "scalar"},
+          "fieldMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "Subscription": {
+        "message": "google.apps.events.subscriptions.v1.Subscription",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "suspensionReason": {"class": "enum", "zero": "ERROR_TYPE_UNSPECIFIED"},
+          "eventTypes": {"class": "repeated"},
+          "notificationEndpoint": {"class": "message"},
+          "etag": {"class": "scalar"},
+          "targetResource": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "payloadOptions": {"class": "message"},
+          "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"},
+          "authority": {"class": "scalar"},
+          "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "uid": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "reconciling": {"class": "scalar"}
+        },
+        "unmatched": ["driveOptions", "serviceAccountAuthority", "userAuthority"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of workspaceevents:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "workspaceevents.subscriptions.create": {
+      "response": "Subscription",
+      "metadata": null,
+      "rpc": "google.apps.events.subscriptions.v1.SubscriptionsService/CreateSubscription",
+      "match": "path"
+    },
+    "workspaceevents.subscriptions.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.apps.events.subscriptions.v1.SubscriptionsService/DeleteSubscription",
+      "match": "path"
+    },
+    "workspaceevents.subscriptions.patch": {
+      "response": "Subscription",
+      "metadata": null,
+      "rpc": "google.apps.events.subscriptions.v1.SubscriptionsService/UpdateSubscription",
+      "match": "path"
+    },
+    "workspaceevents.subscriptions.reactivate": {
+      "response": "Subscription",
+      "metadata": null,
+      "rpc": "google.apps.events.subscriptions.v1.SubscriptionsService/ReactivateSubscription",
+      "match": "path"
+    }
+  }
+}

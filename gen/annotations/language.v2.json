@@ -1,0 +1,617 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of language:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.language.v2"
+    ],
+    "schemas": {
+      "AnalyzeEntitiesRequest": {
+        "message": "google.cloud.language.v2.AnalyzeEntitiesRequest",
+        "members": {
+          "document": {"class": "message"},
+          "encodingType": {"class": "enum", "zero": "NONE"}
+        }
+      },
+      "AnalyzeEntitiesResponse": {
+        "message": "google.cloud.language.v2.AnalyzeEntitiesResponse",
+        "members": {
+          "entities": {"class": "repeated"},
+          "languageSupported": {"class": "scalar"},
+          "languageCode": {"class": "scalar"}
+        }
+      },
+      "AnalyzeSentimentRequest": {
+        "message": "google.cloud.language.v2.AnalyzeSentimentRequest",
+        "members": {
+          "document": {"class": "message"},
+          "encodingType": {"class": "enum", "zero": "NONE"}
+        }
+      },
+      "AnalyzeSentimentResponse": {
+        "message": "google.cloud.language.v2.AnalyzeSentimentResponse",
+        "members": {
+          "languageSupported": {"class": "scalar"},
+          "languageCode": {"class": "scalar"},
+          "documentSentiment": {"class": "message"},
+          "sentences": {"class": "repeated"}
+        }
+      },
+      "AnnotateTextRequest": {
+        "message": "google.cloud.language.v2.AnnotateTextRequest",
+        "members": {
+          "document": {"class": "message"},
+          "features": {"class": "message"},
+          "encodingType": {"class": "enum", "zero": "NONE"}
+        }
+      },
+      "AnnotateTextRequestFeatures": {
+        "message": "google.cloud.language.v2.AnnotateTextRequest.Features",
+        "members": {
+          "extractDocumentSentiment": {"class": "scalar"},
+          "classifyText": {"class": "scalar"},
+          "moderateText": {"class": "scalar"},
+          "extractEntities": {"class": "scalar"}
+        }
+      },
+      "AnnotateTextResponse": {
+        "message": "google.cloud.language.v2.AnnotateTextResponse",
+        "members": {
+          "moderationCategories": {"class": "repeated"},
+          "documentSentiment": {"class": "message"},
+          "languageCode": {"class": "scalar"},
+          "languageSupported": {"class": "scalar"},
+          "entities": {"class": "repeated"},
+          "categories": {"class": "repeated"},
+          "sentences": {"class": "repeated"}
+        }
+      },
+      "ClassificationCategory": {
+        "message": "google.cloud.language.v2.ClassificationCategory",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "severity": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ClassifyTextRequest": {
+        "message": "google.cloud.language.v2.ClassifyTextRequest",
+        "members": {
+          "document": {"class": "message"}
+        }
+      },
+      "ClassifyTextResponse": {
+        "message": "google.cloud.language.v2.ClassifyTextResponse",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "languageSupported": {"class": "scalar"},
+          "categories": {"class": "repeated"}
+        }
+      },
+      "Color": {
+        "message": null,
+        "unmatched": ["alpha", "blue", "green", "red"]
+      },
+      "CpuMetric": {
+        "message": null,
+        "unmatched": ["coreNumber", "coreSec", "cpuType", "machineSpec", "trackingLabels"]
+      },
+      "DiskMetric": {
+        "message": null,
+        "unmatched": ["diskType", "gibSec"]
+      },
+      "Document": {
+        "message": "google.cloud.language.v2.Document",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "gcsContentUri": {"class": "oneof", "oneof": "source"},
+          "content": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "Entity": {
+        "message": "google.cloud.language.v2.Entity",
+        "members": {
+          "metadata": {"class": "map"},
+          "mentions": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "UNKNOWN"},
+          "sentiment": {"class": "message"}
+        }
+      },
+      "EntityMention": {
+        "message": "google.cloud.language.v2.EntityMention",
+        "members": {
+          "sentiment": {"class": "message"},
+          "text": {"class": "message"},
+          "probability": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNKNOWN"}
+        }
+      },
+      "GpuMetric": {
+        "message": null,
+        "unmatched": ["gpuSec", "gpuType", "machineSpec", "trackingLabels"]
+      },
+      "InfraUsage": {
+        "message": null,
+        "unmatched": ["cpuMetrics", "diskMetrics", "gpuMetrics", "ramMetrics", "tpuMetrics"]
+      },
+      "ModerateTextRequest": {
+        "message": "google.cloud.language.v2.ModerateTextRequest",
+        "members": {
+          "document": {"class": "message"},
+          "modelVersion": {"class": "enum", "zero": "MODEL_VERSION_UNSPECIFIED"}
+        }
+      },
+      "ModerateTextResponse": {
+        "message": "google.cloud.language.v2.ModerateTextResponse",
+        "members": {
+          "languageSupported": {"class": "scalar"},
+          "languageCode": {"class": "scalar"},
+          "moderationCategories": {"class": "repeated"}
+        }
+      },
+      "RamMetric": {
+        "message": null,
+        "unmatched": ["gibSec", "machineSpec", "memories", "ramType", "trackingLabels"]
+      },
+      "Sentence": {
+        "message": "google.cloud.language.v2.Sentence",
+        "members": {
+          "text": {"class": "message"},
+          "sentiment": {"class": "message"}
+        }
+      },
+      "Sentiment": {
+        "message": "google.cloud.language.v2.Sentiment",
+        "members": {
+          "magnitude": {"class": "scalar"},
+          "score": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "TextSpan": {
+        "message": "google.cloud.language.v2.TextSpan",
+        "members": {
+          "content": {"class": "scalar"},
+          "beginOffset": {"class": "scalar"}
+        }
+      },
+      "TpuMetric": {
+        "message": null,
+        "unmatched": ["tpuSec", "tpuType"]
+      },
+      "XPSArrayStats": {
+        "message": null,
+        "unmatched": ["commonStats", "memberStats"]
+      },
+      "XPSBatchPredictResponse": {
+        "message": null,
+        "unmatched": ["exampleSet"]
+      },
+      "XPSBoundingBoxMetricsEntry": {
+        "message": null,
+        "unmatched": ["confidenceMetricsEntries", "iouThreshold", "meanAveragePrecision"]
+      },
+      "XPSBoundingBoxMetricsEntryConfidenceMetricsEntry": {
+        "message": null,
+        "unmatched": ["confidenceThreshold", "f1Score", "precision", "recall"]
+      },
+      "XPSCategoryStats": {
+        "message": null,
+        "unmatched": ["commonStats", "topCategoryStats"]
+      },
+      "XPSCategoryStatsSingleCategoryStats": {
+        "message": null,
+        "unmatched": ["count", "value"]
+      },
+      "XPSClassificationEvaluationMetrics": {
+        "message": null,
+        "unmatched": ["auPrc", "auRoc", "baseAuPrc", "confidenceMetricsEntries", "confusionMatrix", "evaluatedExamplesCount", "logLoss"]
+      },
+      "XPSColorMap": {
+        "message": null,
+        "unmatched": ["annotationSpecIdToken", "color", "displayName", "intColor"]
+      },
+      "XPSColorMapIntColor": {
+        "message": null,
+        "unmatched": ["blue", "green", "red"]
+      },
+      "XPSColumnSpec": {
+        "message": null,
+        "unmatched": ["columnId", "dataStats", "dataType", "displayName", "forecastingMetadata", "topCorrelatedColumns"]
+      },
+      "XPSColumnSpecCorrelatedColumn": {
+        "message": null,
+        "unmatched": ["columnId", "correlationStats"]
+      },
+      "XPSColumnSpecForecastingMetadata": {
+        "message": null,
+        "unmatched": ["columnType"]
+      },
+      "XPSCommonStats": {
+        "message": null,
+        "unmatched": ["distinctValueCount", "nullValueCount", "validValueCount"]
+      },
+      "XPSConfidenceMetricsEntry": {
+        "message": null,
+        "unmatched": ["confidenceThreshold", "f1Score", "f1ScoreAt1", "falseNegativeCount", "falsePositiveCount", "falsePositiveRate", "falsePositiveRateAt1", "positionThreshold", "precision", "precisionAt1", "recall", "recallAt1", "trueNegativeCount", "truePositiveCount"]
+      },
+      "XPSConfusionMatrix": {
+        "message": null,
+        "unmatched": ["annotationSpecIdToken", "category", "row", "sentimentLabel"]
+      },
+      "XPSConfusionMatrixRow": {
+        "message": null,
+        "unmatched": ["count", "exampleCount"]
+      },
+      "XPSCorrelationStats": {
+        "message": null,
+        "unmatched": ["cramersV"]
+      },
+      "XPSDataErrors": {
+        "message": null,
+        "unmatched": ["count", "errorType"]
+      },
+      "XPSDataStats": {
+        "message": null,
+        "unmatched": ["arrayStats", "categoryStats", "distinctValueCount", "float64Stats", "nullValueCount", "stringStats", "structStats", "timestampStats", "validValueCount"]
+      },
+      "XPSDataType": {
+        "message": null,
+        "unmatched": ["compatibleDataTypes", "listElementType", "nullable", "structType", "timeFormat", "typeCode"]
+      },
+      "XPSDockerFormat": {
+        "message": null,
+        "unmatched": ["cpuArchitecture", "gpuArchitecture"]
+      },
+      "XPSEvaluationMetrics": {
+        "message": null,
+        "unmatched": ["annotationSpecIdToken", "category", "evaluatedExampleCount", "imageClassificationEvalMetrics", "imageObjectDetectionEvalMetrics", "imageSegmentationEvalMetrics", "label", "regressionEvalMetrics", "tablesClassificationEvalMetrics", "tablesEvalMetrics", "textClassificationEvalMetrics", "textExtractionEvalMetrics", "textSentimentEvalMetrics", "translationEvalMetrics", "videoActionRecognitionEvalMetrics", "videoClassificationEvalMetrics", "videoObjectTrackingEvalMetrics"]
+      },
+      "XPSEvaluationMetricsSet": {
+        "message": null,
+        "unmatched": ["evaluationMetrics", "fileSpec", "numEvaluationMetrics"]
+      },
+      "XPSExampleSet": {
+        "message": null,
+        "unmatched": ["fileSpec", "fingerprint", "numExamples", "numInputSources"]
+      },
+      "XPSExportModelOutputConfig": {
+        "message": null,
+        "unmatched": ["coreMlFormat", "dockerFormat", "edgeTpuTfLiteFormat", "exportFirebaseAuxiliaryInfo", "outputGcrUri", "outputGcsUri", "tfJsFormat", "tfLiteFormat", "tfSavedModelFormat"]
+      },
+      "XPSFileSpec": {
+        "message": null,
+        "unmatched": ["directoryPath", "fileFormat", "fileSpec", "singleFilePath"]
+      },
+      "XPSFloat64Stats": {
+        "message": null,
+        "unmatched": ["commonStats", "histogramBuckets", "mean", "quantiles", "standardDeviation"]
+      },
+      "XPSFloat64StatsHistogramBucket": {
+        "message": null,
+        "unmatched": ["count", "max", "min"]
+      },
+      "XPSImageClassificationTrainResponse": {
+        "message": null,
+        "unmatched": ["classCount", "exportModelSpec", "modelArtifactSpec", "modelServingSpec", "stopReason", "trainCostInNodeTime", "trainCostNodeSeconds"]
+      },
+      "XPSImageExportModelSpec": {
+        "message": null,
+        "unmatched": ["exportModelOutputConfig"]
+      },
+      "XPSImageModelArtifactSpec": {
+        "message": null,
+        "unmatched": ["checkpointArtifact", "exportArtifact", "labelGcsUri", "servingArtifact", "tfJsBinaryGcsPrefix", "tfLiteMetadataGcsUri"]
+      },
+      "XPSImageModelServingSpec": {
+        "message": null,
+        "unmatched": ["modelThroughputEstimation", "nodeQps", "tfRuntimeVersion"]
+      },
+      "XPSImageModelServingSpecModelThroughputEstimation": {
+        "message": null,
+        "unmatched": ["computeEngineAcceleratorType", "latencyInMilliseconds", "nodeQps", "servomaticPartitionType"]
+      },
+      "XPSImageObjectDetectionEvaluationMetrics": {
+        "message": null,
+        "unmatched": ["boundingBoxMeanAveragePrecision", "boundingBoxMetricsEntries", "evaluatedBoundingBoxCount"]
+      },
+      "XPSImageObjectDetectionModelSpec": {
+        "message": null,
+        "unmatched": ["classCount", "exportModelSpec", "maxBoundingBoxCount", "modelArtifactSpec", "modelServingSpec", "stopReason", "trainCostNodeSeconds"]
+      },
+      "XPSImageSegmentationEvaluationMetrics": {
+        "message": null,
+        "unmatched": ["confidenceMetricsEntries"]
+      },
+      "XPSImageSegmentationEvaluationMetricsConfidenceMetricsEntry": {
+        "message": null,
+        "unmatched": ["confidenceThreshold", "confusionMatrix", "diceScoreCoefficient", "iouScore", "precision", "recall"]
+      },
+      "XPSImageSegmentationTrainResponse": {
+        "message": null,
+        "unmatched": ["colorMaps", "exportModelSpec", "modelArtifactSpec", "modelServingSpec", "stopReason", "trainCostNodeSeconds"]
+      },
+      "XPSIntegratedGradientsAttribution": {
+        "message": null,
+        "unmatched": ["stepCount"]
+      },
+      "XPSMetricEntry": {
+        "message": null,
+        "unmatched": ["argentumMetricId", "doubleValue", "int64Value", "metricName", "systemLabels"]
+      },
+      "XPSMetricEntryLabel": {
+        "message": null,
+        "unmatched": ["labelName", "labelValue"]
+      },
+      "XPSModelArtifactItem": {
+        "message": null,
+        "unmatched": ["artifactFormat", "gcsUri"]
+      },
+      "XPSPreprocessResponse": {
+        "message": null,
+        "unmatched": ["outputExampleSet", "speechPreprocessResp", "tablesPreprocessResponse", "translationPreprocessResp"]
+      },
+      "XPSRegressionEvaluationMetrics": {
+        "message": null,
+        "unmatched": ["meanAbsoluteError", "meanAbsolutePercentageError", "rSquared", "regressionMetricsEntries", "rootMeanSquaredError", "rootMeanSquaredLogError"]
+      },
+      "XPSRegressionMetricsEntry": {
+        "message": null,
+        "unmatched": ["predictedValue", "trueValue"]
+      },
+      "XPSReportingMetrics": {
+        "message": null,
+        "unmatched": ["effectiveTrainingDuration", "metricEntries"]
+      },
+      "XPSResponseExplanationMetadata": {
+        "message": null,
+        "unmatched": ["inputs", "outputs"]
+      },
+      "XPSResponseExplanationMetadataInputMetadata": {
+        "message": null,
+        "unmatched": ["inputTensorName", "modality", "visualizationConfig"]
+      },
+      "XPSResponseExplanationMetadataOutputMetadata": {
+        "message": null,
+        "unmatched": ["outputTensorName"]
+      },
+      "XPSResponseExplanationParameters": {
+        "message": null,
+        "unmatched": ["integratedGradientsAttribution", "xraiAttribution"]
+      },
+      "XPSResponseExplanationSpec": {
+        "message": null,
+        "unmatched": ["explanationType", "metadata", "parameters"]
+      },
+      "XPSRow": {
+        "message": null,
+        "unmatched": ["columnIds", "values"]
+      },
+      "XPSSpeechEvaluationMetrics": {
+        "message": null,
+        "unmatched": ["subModelEvaluationMetrics"]
+      },
+      "XPSSpeechEvaluationMetricsSubModelEvaluationMetric": {
+        "message": null,
+        "unmatched": ["biasingModelType", "isEnhancedModel", "numDeletions", "numInsertions", "numSubstitutions", "numUtterances", "numWords", "sentenceAccuracy", "wer"]
+      },
+      "XPSSpeechModelSpec": {
+        "message": null,
+        "unmatched": ["datasetId", "language", "subModelSpecs"]
+      },
+      "XPSSpeechModelSpecSubModelSpec": {
+        "message": null,
+        "unmatched": ["biasingModelType", "clientId", "contextId", "isEnhancedModel"]
+      },
+      "XPSSpeechPreprocessResponse": {
+        "message": null,
+        "unmatched": ["cnsTestDataPath", "cnsTrainDataPath", "prebuiltModelEvaluationMetrics", "speechPreprocessStats"]
+      },
+      "XPSSpeechPreprocessStats": {
+        "message": null,
+        "unmatched": ["dataErrors", "numHumanLabeledExamples", "numLogsExamples", "numMachineTranscribedExamples", "testExamplesCount", "testSentencesCount", "testWordsCount", "trainExamplesCount", "trainSentencesCount", "trainWordsCount"]
+      },
+      "XPSStringStats": {
+        "message": null,
+        "unmatched": ["commonStats", "topUnigramStats"]
+      },
+      "XPSStringStatsUnigramStats": {
+        "message": null,
+        "unmatched": ["count", "value"]
+      },
+      "XPSStructStats": {
+        "message": null,
+        "unmatched": ["commonStats", "fieldStats"]
+      },
+      "XPSStructType": {
+        "message": null,
+        "unmatched": ["fields"]
+      },
+      "XPSTableSpec": {
+        "message": null,
+        "unmatched": ["columnSpecs", "importedDataSizeInBytes", "rowCount", "timeColumnId", "validRowCount"]
+      },
+      "XPSTablesClassificationMetrics": {
+        "message": null,
+        "unmatched": ["curveMetrics"]
+      },
+      "XPSTablesClassificationMetricsCurveMetrics": {
+        "message": null,
+        "unmatched": ["aucPr", "aucRoc", "confidenceMetricsEntries", "logLoss", "positionThreshold", "value"]
+      },
+      "XPSTablesConfidenceMetricsEntry": {
+        "message": null,
+        "unmatched": ["confidenceThreshold", "f1Score", "falseNegativeCount", "falsePositiveCount", "falsePositiveRate", "precision", "recall", "trueNegativeCount", "truePositiveCount", "truePositiveRate"]
+      },
+      "XPSTablesDatasetMetadata": {
+        "message": null,
+        "unmatched": ["mlUseColumnId", "primaryTableSpec", "targetColumnCorrelations", "targetColumnId", "weightColumnId"]
+      },
+      "XPSTablesEvaluationMetrics": {
+        "message": null,
+        "unmatched": ["classificationMetrics", "regressionMetrics"]
+      },
+      "XPSTablesModelColumnInfo": {
+        "message": null,
+        "unmatched": ["columnId", "featureImportance"]
+      },
+      "XPSTablesModelStructure": {
+        "message": null,
+        "unmatched": ["modelParameters"]
+      },
+      "XPSTablesModelStructureModelParameters": {
+        "message": null,
+        "unmatched": ["hyperparameters"]
+      },
+      "XPSTablesModelStructureModelParametersParameter": {
+        "message": null,
+        "unmatched": ["floatValue", "intValue", "name", "stringValue"]
+      },
+      "XPSTablesPreprocessResponse": {
+        "message": null,
+        "unmatched": ["tablesDatasetMetadata"]
+      },
+      "XPSTablesRegressionMetrics": {
+        "message": null,
+        "unmatched": ["meanAbsoluteError", "meanAbsolutePercentageError", "rSquared", "regressionMetricsEntries", "rootMeanSquaredError", "rootMeanSquaredLogError"]
+      },
+      "XPSTablesTrainResponse": {
+        "message": null,
+        "unmatched": ["modelStructure", "predictionSampleRows", "tablesModelColumnInfo", "trainCostMilliNodeHours"]
+      },
+      "XPSTablesTrainingOperationMetadata": {
+        "message": null,
+        "unmatched": ["createModelStage", "optimizationObjective", "topTrials", "trainBudgetMilliNodeHours", "trainingObjectivePoints", "trainingStartTime"]
+      },
+      "XPSTextComponentModel": {
+        "message": null,
+        "unmatched": ["batchPredictionModelGcsUri", "onlinePredictionModelGcsUri", "partition", "servingArtifact", "servoModelName", "submodelName", "submodelType", "tfRuntimeVersion", "versionNumber"]
+      },
+      "XPSTextExtractionEvaluationMetrics": {
+        "message": null,
+        "unmatched": ["bestF1ConfidenceMetrics", "confidenceMetricsEntries", "confusionMatrix", "perLabelConfidenceMetrics"]
+      },
+      "XPSTextSentimentEvaluationMetrics": {
+        "message": null,
+        "unmatched": ["confusionMatrix", "f1Score", "linearKappa", "meanAbsoluteError", "meanSquaredError", "precision", "quadraticKappa", "recall"]
+      },
+      "XPSTextTrainResponse": {
+        "message": null,
+        "unmatched": ["componentModel"]
+      },
+      "XPSTimestampStats": {
+        "message": null,
+        "unmatched": ["commonStats", "granularStats", "medianTimestampNanos"]
+      },
+      "XPSTimestampStatsGranularStats": {
+        "message": null,
+        "unmatched": ["buckets"]
+      },
+      "XPSTrackMetricsEntry": {
+        "message": null,
+        "unmatched": ["confidenceMetricsEntries", "iouThreshold", "meanBoundingBoxIou", "meanMismatchRate", "meanTrackingAveragePrecision"]
+      },
+      "XPSTrackMetricsEntryConfidenceMetricsEntry": {
+        "message": null,
+        "unmatched": ["boundingBoxIou", "confidenceThreshold", "mismatchRate", "trackingPrecision", "trackingRecall"]
+      },
+      "XPSTrainResponse": {
+        "message": null,
+        "unmatched": ["deployedModelSizeBytes", "errorAnalysisConfigs", "evaluatedExampleSet", "evaluationMetricsSet", "explanationConfigs", "imageClassificationTrainResp", "imageObjectDetectionTrainResp", "imageSegmentationTrainResp", "modelToken", "speechTrainResp", "tablesTrainResp", "textToSpeechTrainResp", "textTrainResp", "translationTrainResp", "videoActionRecognitionTrainResp", "videoClassificationTrainResp", "videoObjectTrackingTrainResp"]
+      },
+      "XPSTrainingObjectivePoint": {
+        "message": null,
+        "unmatched": ["createTime", "value"]
+      },
+      "XPSTranslationEvaluationMetrics": {
+        "message": null,
+        "unmatched": ["baseBleuScore", "bleuScore"]
+      },
+      "XPSTranslationPreprocessResponse": {
+        "message": null,
+        "unmatched": ["parsedExampleCount", "validExampleCount"]
+      },
+      "XPSTranslationTrainResponse": {
+        "message": null,
+        "unmatched": ["modelType"]
+      },
+      "XPSTuningTrial": {
+        "message": null,
+        "unmatched": ["modelStructure", "trainingObjectivePoint"]
+      },
+      "XPSVideoActionMetricsEntry": {
+        "message": null,
+        "unmatched": ["confidenceMetricsEntries", "meanAveragePrecision", "precisionWindowLength"]
+      },
+      "XPSVideoActionMetricsEntryConfidenceMetricsEntry": {
+        "message": null,
+        "unmatched": ["confidenceThreshold", "f1Score", "precision", "recall"]
+      },
+      "XPSVideoActionRecognitionEvaluationMetrics": {
+        "message": null,
+        "unmatched": ["evaluatedActionCount", "videoActionMetricsEntries"]
+      },
+      "XPSVideoActionRecognitionTrainResponse": {
+        "message": null,
+        "unmatched": ["modelArtifactSpec", "trainCostNodeSeconds"]
+      },
+      "XPSVideoBatchPredictOperationMetadata": {
+        "message": null,
+        "unmatched": ["outputExamples"]
+      },
+      "XPSVideoClassificationTrainResponse": {
+        "message": null,
+        "unmatched": ["modelArtifactSpec", "trainCostNodeSeconds"]
+      },
+      "XPSVideoExportModelSpec": {
+        "message": null,
+        "unmatched": ["exportModelOutputConfig"]
+      },
+      "XPSVideoModelArtifactSpec": {
+        "message": null,
+        "unmatched": ["exportArtifact", "servingArtifact"]
+      },
+      "XPSVideoObjectTrackingEvaluationMetrics": {
+        "message": null,
+        "unmatched": ["boundingBoxMeanAveragePrecision", "boundingBoxMetricsEntries", "evaluatedBoundingboxCount", "evaluatedFrameCount", "evaluatedTrackCount", "trackMeanAveragePrecision", "trackMeanBoundingBoxIou", "trackMeanMismatchRate", "trackMetricsEntries"]
+      },
+      "XPSVideoObjectTrackingTrainResponse": {
+        "message": null,
+        "unmatched": ["exportModelSpec", "modelArtifactSpec", "trainCostNodeSeconds"]
+      },
+      "XPSVideoTrainingOperationMetadata": {
+        "message": null,
+        "unmatched": ["trainCostMilliNodeHour"]
+      },
+      "XPSVisionErrorAnalysisConfig": {
+        "message": null,
+        "unmatched": ["exampleCount", "queryType"]
+      },
+      "XPSVisionTrainingOperationMetadata": {
+        "message": null,
+        "unmatched": ["explanationUsage"]
+      },
+      "XPSVisualization": {
+        "message": null,
+        "unmatched": ["clipPercentLowerbound", "clipPercentUpperbound", "colorMap", "overlayType", "polarity", "type"]
+      },
+      "XPSXpsOperationMetadata": {
+        "message": null,
+        "unmatched": ["exampleCount", "reportingMetrics", "tablesTrainingOperationMetadata", "videoBatchPredictOperationMetadata", "videoTrainingOperationMetadata", "visionTrainingOperationMetadata"]
+      },
+      "XPSXraiAttribution": {
+        "message": null,
+        "unmatched": ["stepCount"]
+      }
+    }
+  }
+}

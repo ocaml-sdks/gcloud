@@ -1,0 +1,2160 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of documentai:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.documentai.v1"
+    ],
+    "schemas": {
+      "CloudAiDocumentaiLabHifiaToolsValidationValidatorInput": {
+        "message": null,
+        "unmatched": ["validationRules"]
+      },
+      "CloudAiDocumentaiLabHifiaToolsValidationValidatorInputValidationRule": {
+        "message": null,
+        "unmatched": ["childAlignmentRule", "description", "entityAlignmentRule", "fieldOccurrences", "fieldRegex", "formValidation", "name", "ruleId"]
+      },
+      "CloudAiDocumentaiLabHifiaToolsValidationValidatorInputValidationRuleAlignmentRule": {
+        "message": null,
+        "unmatched": ["alignmentType", "tolerance"]
+      },
+      "CloudAiDocumentaiLabHifiaToolsValidationValidatorInputValidationRuleChildAlignmentRule": {
+        "message": null,
+        "unmatched": ["alignmentRule", "childFields", "parentField"]
+      },
+      "CloudAiDocumentaiLabHifiaToolsValidationValidatorInputValidationRuleConstant": {
+        "message": null,
+        "unmatched": ["floatValue"]
+      },
+      "CloudAiDocumentaiLabHifiaToolsValidationValidatorInputValidationRuleEntityAlignmentRule": {
+        "message": null,
+        "unmatched": ["alignmentRule", "fields"]
+      },
+      "CloudAiDocumentaiLabHifiaToolsValidationValidatorInputValidationRuleField": {
+        "message": null,
+        "unmatched": ["defaultValue", "fieldName"]
+      },
+      "CloudAiDocumentaiLabHifiaToolsValidationValidatorInputValidationRuleFieldOccurrences": {
+        "message": null,
+        "unmatched": ["field", "maxOccurrences", "minOccurrences"]
+      },
+      "CloudAiDocumentaiLabHifiaToolsValidationValidatorInputValidationRuleFieldRegex": {
+        "message": null,
+        "unmatched": ["field", "pattern"]
+      },
+      "CloudAiDocumentaiLabHifiaToolsValidationValidatorInputValidationRuleFormValidation": {
+        "message": null,
+        "unmatched": ["leftOperand", "rightOperand", "validationOperator"]
+      },
+      "CloudAiDocumentaiLabHifiaToolsValidationValidatorInputValidationRuleFormValidationOperation": {
+        "message": null,
+        "unmatched": ["constants", "fields", "operationType", "operations"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3AutoLabelDocumentsMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata", "individualAutoLabelStatuses", "totalDocumentCount"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3AutoLabelDocumentsMetadataIndividualAutoLabelStatus": {
+        "message": null,
+        "unmatched": ["documentId", "status"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3BatchDeleteDocumentsMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata", "errorDocumentCount", "individualBatchDeleteStatuses", "totalDocumentCount"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3BatchDeleteDocumentsMetadataIndividualBatchDeleteStatus": {
+        "message": null,
+        "unmatched": ["documentId", "status"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3BatchMoveDocumentsMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata", "destDatasetType", "destSplitType", "individualBatchMoveStatuses"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3BatchMoveDocumentsMetadataIndividualBatchMoveStatus": {
+        "message": null,
+        "unmatched": ["documentId", "status"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3BatchUpdateDocumentsMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata", "individualBatchUpdateStatuses"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3BatchUpdateDocumentsMetadataIndividualBatchUpdateStatus": {
+        "message": null,
+        "unmatched": ["documentId", "status"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3CommonOperationMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "resource", "state", "stateMessage", "updateTime"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3CreateLabelerPoolOperationMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3DeleteLabelerPoolOperationMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3DeleteProcessorMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3DeleteProcessorVersionMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3DeployProcessorVersionMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3DisableProcessorMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3DocumentId": {
+        "message": null,
+        "unmatched": ["gcsManagedDocId", "revisionRef", "unmanagedDocId"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3DocumentIdGCSManagedDocumentId": {
+        "message": null,
+        "unmatched": ["cwDocId", "gcsUri"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3DocumentIdUnmanagedDocumentId": {
+        "message": null,
+        "unmatched": ["docId"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3DocumentSchema": {
+        "message": null,
+        "unmatched": ["description", "displayName", "documentPrompt", "entityTypes", "metadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3DocumentSchemaEntityType": {
+        "message": null,
+        "unmatched": ["baseTypes", "description", "displayName", "entityTypeMetadata", "enumValues", "name", "properties"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3DocumentSchemaEntityTypeEnumValues": {
+        "message": null,
+        "unmatched": ["values"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3DocumentSchemaEntityTypeProperty": {
+        "message": null,
+        "unmatched": ["description", "displayName", "method", "name", "occurrenceType", "propertyMetadata", "valueType"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3DocumentSchemaMetadata": {
+        "message": null,
+        "unmatched": ["documentAllowMultipleLabels", "documentSplitter", "prefixedNamingOnProperties", "skipNamingValidation"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3EnableProcessorMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3EntityTypeMetadata": {
+        "message": null,
+        "unmatched": ["fieldTierMetadata", "humanReviewLabelingMetadata", "humanReviewMetadata", "inactive", "schemaEditabilityMetadata", "schemaInferenceMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3EvaluateProcessorVersionMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3EvaluateProcessorVersionResponse": {
+        "message": null,
+        "unmatched": ["evaluation"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3EvaluationMetrics": {
+        "message": null,
+        "unmatched": ["f1Score", "falseNegativesCount", "falsePositivesCount", "groundTruthDocumentCount", "groundTruthOccurrencesCount", "precision", "predictedDocumentCount", "predictedOccurrencesCount", "recall", "totalDocumentsCount", "truePositivesCount"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3EvaluationReference": {
+        "message": null,
+        "unmatched": ["aggregateMetrics", "aggregateMetricsExact", "evaluation", "operation"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ExportDocumentsMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata", "individualExportStatuses", "splitExportStats"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ExportDocumentsMetadataIndividualExportStatus": {
+        "message": null,
+        "unmatched": ["documentId", "outputGcsDestination", "status"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ExportDocumentsMetadataSplitExportStat": {
+        "message": null,
+        "unmatched": ["splitType", "totalDocumentCount"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ExportProcessorVersionMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ExportProcessorVersionResponse": {
+        "message": null,
+        "unmatched": ["gcsUri"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3FieldExtractionMetadata": {
+        "message": null,
+        "unmatched": ["entityQuery", "summaryOptions"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3FieldExtractionMetadataEntityQuery": {
+        "message": null,
+        "unmatched": ["userEntityQuery"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3FieldTierMetadata": {
+        "message": null,
+        "unmatched": ["tierLevel"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3GroundingSettings": {
+        "message": null,
+        "unmatched": ["groundingType"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3HumanReviewLabelingMetadata": {
+        "message": null,
+        "unmatched": ["enableNormalizationEditing"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3HumanReviewValidationMetadata": {
+        "message": null,
+        "unmatched": ["confidenceThreshold", "enableValidation"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ImportDocumentsMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata", "importConfigValidationResults", "individualImportStatuses", "totalDocumentCount"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ImportDocumentsMetadataImportConfigValidationResult": {
+        "message": null,
+        "unmatched": ["inputGcsSource", "status"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ImportDocumentsMetadataIndividualImportStatus": {
+        "message": null,
+        "unmatched": ["inputGcsSource", "outputDocumentId", "outputGcsDestination", "status"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ImportProcessorVersionMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ImportProcessorVersionResponse": {
+        "message": null,
+        "unmatched": ["processorVersion"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3Processor": {
+        "message": null,
+        "unmatched": ["activeSchemaVersion", "createTime", "defaultProcessorVersion", "displayName", "kmsKeyName", "name", "processEndpoint", "processorVersionAliases", "satisfiesPzi", "satisfiesPzs", "state", "type"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ProcessorVersion": {
+        "message": null,
+        "unmatched": ["createTime", "deploymentAllowed", "deprecationInfo", "displayName", "documentSchema", "genAiModelInfo", "googleManaged", "groundingSettings", "kmsKeyName", "kmsKeyVersionName", "latestEvaluation", "modelType", "name", "satisfiesPzi", "satisfiesPzs", "schema", "state"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ProcessorVersionAlias": {
+        "message": null,
+        "unmatched": ["alias", "processorVersion"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ProcessorVersionDeprecationInfo": {
+        "message": null,
+        "unmatched": ["deprecationTime", "replacementProcessorVersion"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ProcessorVersionGenAiModelInfo": {
+        "message": null,
+        "unmatched": ["customGenAiModelInfo", "foundationGenAiModelInfo"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ProcessorVersionGenAiModelInfoCustomGenAiModelInfo": {
+        "message": null,
+        "unmatched": ["baseProcessorVersionId", "customModelType"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ProcessorVersionGenAiModelInfoFoundationGenAiModelInfo": {
+        "message": null,
+        "unmatched": ["finetuningAllowed", "minTrainLabeledDocuments"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3PropertyMetadata": {
+        "message": null,
+        "unmatched": ["fieldExtractionMetadata", "fieldTierMetadata", "humanReviewLabelingMetadata", "humanReviewMetadata", "inactive", "schemaEditabilityMetadata", "schemaInferenceMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ResyncDatasetMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata", "datasetResyncStatuses", "individualDocumentResyncStatuses"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ResyncDatasetMetadataDatasetResyncStatus": {
+        "message": null,
+        "unmatched": ["datasetInconsistencyType", "status"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3ResyncDatasetMetadataIndividualDocumentResyncStatus": {
+        "message": null,
+        "unmatched": ["documentId", "documentInconsistencyType", "status"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3RevisionRef": {
+        "message": null,
+        "unmatched": ["latestProcessorVersion", "revisionCase", "revisionId"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3SampleDocumentsMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3SampleDocumentsResponse": {
+        "message": null,
+        "unmatched": ["sampleTestStatus", "sampleTrainingStatus", "selectedDocuments"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3SampleDocumentsResponseSelectedDocument": {
+        "message": null,
+        "unmatched": ["documentId"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3Schema": {
+        "message": null,
+        "unmatched": ["description", "displayName", "entityTypes"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3SchemaEditabilityMetadata": {
+        "message": null,
+        "unmatched": ["editable", "processorVersions"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3SchemaEntityType": {
+        "message": null,
+        "unmatched": ["baseType", "description", "enumValues", "hide", "method", "occurrenceType", "properties", "source", "type"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3SchemaInferenceMetadata": {
+        "message": null,
+        "unmatched": ["inferred"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3SetDefaultProcessorVersionMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3SummaryOptions": {
+        "message": null,
+        "unmatched": ["format", "length"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3TrainProcessorVersionMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata", "testDatasetValidation", "trainingDatasetValidation"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3TrainProcessorVersionMetadataDatasetValidation": {
+        "message": null,
+        "unmatched": ["datasetErrorCount", "datasetErrors", "documentErrorCount", "documentErrors"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3TrainProcessorVersionResponse": {
+        "message": null,
+        "unmatched": ["processorVersion"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3UndeployProcessorVersionMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3UpdateDatasetOperationMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3UpdateHumanReviewConfigMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3UpdateLabelerPoolOperationMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiUiv1beta3UpdateProcessorVersionMetadata": {
+        "message": null,
+        "unmatched": ["commonMetadata"]
+      },
+      "GoogleCloudDocumentaiV1Barcode": {
+        "message": "google.cloud.documentai.v1.Barcode",
+        "members": {
+          "format": {"class": "scalar"},
+          "rawValue": {"class": "scalar"},
+          "valueFormat": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1BatchDocumentsInputConfig": {
+        "message": "google.cloud.documentai.v1.BatchDocumentsInputConfig",
+        "members": {
+          "gcsPrefix": {"class": "oneof", "oneof": "source"},
+          "gcsDocuments": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "GoogleCloudDocumentaiV1BatchProcessMetadata": {
+        "message": "google.cloud.documentai.v1.BatchProcessMetadata",
+        "members": {
+          "stateMessage": {"class": "scalar"},
+          "individualProcessStatuses": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDocumentaiV1BatchProcessMetadataIndividualProcessStatus": {
+        "message": "google.cloud.documentai.v1.BatchProcessMetadata.IndividualProcessStatus",
+        "members": {
+          "status": {"class": "message"},
+          "humanReviewStatus": {"class": "message"},
+          "inputGcsSource": {"class": "scalar"},
+          "outputGcsDestination": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1BatchProcessRequest": {
+        "message": "google.cloud.documentai.v1.BatchProcessRequest",
+        "members": {
+          "processOptions": {"class": "message"},
+          "documentOutputConfig": {"class": "message"},
+          "inputDocuments": {"class": "message"},
+          "skipHumanReview": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "GoogleCloudDocumentaiV1BoundingPoly": {
+        "message": "google.cloud.documentai.v1.BoundingPoly",
+        "members": {
+          "vertices": {"class": "repeated"},
+          "normalizedVertices": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1CommonOperationMetadata": {
+        "message": "google.cloud.documentai.v1.CommonOperationMetadata",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "stateMessage": {"class": "scalar"},
+          "resource": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DeleteProcessorMetadata": {
+        "message": "google.cloud.documentai.v1.DeleteProcessorMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DeleteProcessorVersionMetadata": {
+        "message": "google.cloud.documentai.v1.DeleteProcessorVersionMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DeployProcessorVersionMetadata": {
+        "message": "google.cloud.documentai.v1.DeployProcessorVersionMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DisableProcessorMetadata": {
+        "message": "google.cloud.documentai.v1.DisableProcessorMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1Document": {
+        "message": "google.cloud.documentai.v1.Document",
+        "members": {
+          "entityValidationOutput": {"class": "message"},
+          "uri": {"class": "oneof", "oneof": "source"},
+          "entityRelations": {"class": "repeated"},
+          "content": {"class": "oneof", "oneof": "source"},
+          "pages": {"class": "repeated"},
+          "blobAssets": {"class": "repeated"},
+          "mimeType": {"class": "scalar"},
+          "entitiesRevisions": {"class": "repeated"},
+          "shardInfo": {"class": "message"},
+          "revisions": {"class": "repeated"},
+          "text": {"class": "scalar"},
+          "entities": {"class": "repeated"},
+          "textChanges": {"class": "repeated"},
+          "entitiesRevisionId": {"class": "scalar"},
+          "textStyles": {"class": "repeated"},
+          "error": {"class": "message"},
+          "chunkedDocument": {"class": "message"},
+          "documentLayout": {"class": "message"},
+          "docid": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentAnnotations": {
+        "message": "google.cloud.documentai.v1.Document.Annotations",
+        "members": {
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentBlobAsset": {
+        "message": "google.cloud.documentai.v1.Document.BlobAsset",
+        "members": {
+          "content": {"class": "scalar"},
+          "assetId": {"class": "scalar"},
+          "mimeType": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentChunkedDocument": {
+        "message": "google.cloud.documentai.v1.Document.ChunkedDocument",
+        "members": {
+          "chunks": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentChunkedDocumentChunk": {
+        "message": "google.cloud.documentai.v1.Document.ChunkedDocument.Chunk",
+        "members": {
+          "sourceBlockIds": {"class": "repeated"},
+          "pageHeaders": {"class": "repeated"},
+          "chunkId": {"class": "scalar"},
+          "content": {"class": "scalar"},
+          "pageSpan": {"class": "message"},
+          "pageFooters": {"class": "repeated"},
+          "chunkFields": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentChunkedDocumentChunkChunkField": {
+        "message": "google.cloud.documentai.v1.Document.ChunkedDocument.Chunk.ChunkField",
+        "members": {
+          "imageChunkField": {"class": "oneof", "oneof": "field_type"},
+          "tableChunkField": {"class": "oneof", "oneof": "field_type"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentChunkedDocumentChunkChunkPageFooter": {
+        "message": "google.cloud.documentai.v1.Document.ChunkedDocument.Chunk.ChunkPageFooter",
+        "members": {
+          "text": {"class": "scalar"},
+          "pageSpan": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentChunkedDocumentChunkChunkPageHeader": {
+        "message": "google.cloud.documentai.v1.Document.ChunkedDocument.Chunk.ChunkPageHeader",
+        "members": {
+          "text": {"class": "scalar"},
+          "pageSpan": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentChunkedDocumentChunkChunkPageSpan": {
+        "message": "google.cloud.documentai.v1.Document.ChunkedDocument.Chunk.ChunkPageSpan",
+        "members": {
+          "pageEnd": {"class": "scalar"},
+          "pageStart": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentChunkedDocumentChunkImageChunkField": {
+        "message": "google.cloud.documentai.v1.Document.ChunkedDocument.Chunk.ImageChunkField",
+        "members": {
+          "dataUri": {"class": "oneof", "oneof": "image_source"},
+          "gcsUri": {"class": "oneof", "oneof": "image_source"},
+          "blobAssetId": {"class": "oneof", "oneof": "image_source"},
+          "annotations": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentChunkedDocumentChunkTableChunkField": {
+        "message": "google.cloud.documentai.v1.Document.ChunkedDocument.Chunk.TableChunkField",
+        "members": {
+          "annotations": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentDocumentLayout": {
+        "message": "google.cloud.documentai.v1.Document.DocumentLayout",
+        "members": {
+          "blocks": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlock": {
+        "message": "google.cloud.documentai.v1.Document.DocumentLayout.DocumentLayoutBlock",
+        "members": {
+          "imageBlock": {"class": "oneof", "oneof": "block"},
+          "textBlock": {"class": "oneof", "oneof": "block"},
+          "listBlock": {"class": "oneof", "oneof": "block"},
+          "boundingBox": {"class": "message"},
+          "blockId": {"class": "scalar"},
+          "pageSpan": {"class": "message"},
+          "tableBlock": {"class": "oneof", "oneof": "block"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutImageBlock": {
+        "message": "google.cloud.documentai.v1.Document.DocumentLayout.DocumentLayoutBlock.LayoutImageBlock",
+        "members": {
+          "mimeType": {"class": "scalar"},
+          "gcsUri": {"class": "oneof", "oneof": "image_source"},
+          "annotations": {"class": "message"},
+          "dataUri": {"class": "oneof", "oneof": "image_source"},
+          "blobAssetId": {"class": "oneof", "oneof": "image_source"},
+          "imageText": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutListBlock": {
+        "message": "google.cloud.documentai.v1.Document.DocumentLayout.DocumentLayoutBlock.LayoutListBlock",
+        "members": {
+          "listEntries": {"class": "repeated"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutListEntry": {
+        "message": "google.cloud.documentai.v1.Document.DocumentLayout.DocumentLayoutBlock.LayoutListEntry",
+        "members": {
+          "blocks": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutPageSpan": {
+        "message": "google.cloud.documentai.v1.Document.DocumentLayout.DocumentLayoutBlock.LayoutPageSpan",
+        "members": {
+          "pageStart": {"class": "scalar"},
+          "pageEnd": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutTableBlock": {
+        "message": "google.cloud.documentai.v1.Document.DocumentLayout.DocumentLayoutBlock.LayoutTableBlock",
+        "members": {
+          "caption": {"class": "scalar"},
+          "bodyRows": {"class": "repeated"},
+          "annotations": {"class": "message"},
+          "headerRows": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutTableCell": {
+        "message": "google.cloud.documentai.v1.Document.DocumentLayout.DocumentLayoutBlock.LayoutTableCell",
+        "members": {
+          "rowSpan": {"class": "scalar"},
+          "colSpan": {"class": "scalar"},
+          "blocks": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutTableRow": {
+        "message": "google.cloud.documentai.v1.Document.DocumentLayout.DocumentLayoutBlock.LayoutTableRow",
+        "members": {
+          "cells": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutTextBlock": {
+        "message": "google.cloud.documentai.v1.Document.DocumentLayout.DocumentLayoutBlock.LayoutTextBlock",
+        "members": {
+          "text": {"class": "scalar"},
+          "blocks": {"class": "repeated"},
+          "annotations": {"class": "message"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentEntitiesRevision": {
+        "message": "google.cloud.documentai.v1.Document.EntitiesRevision",
+        "members": {
+          "entities": {"class": "repeated"},
+          "entityValidationOutput": {"class": "message"},
+          "revisionId": {"class": "scalar"}
+        },
+        "unmatched": ["provenance"]
+      },
+      "GoogleCloudDocumentaiV1DocumentEntity": {
+        "message": "google.cloud.documentai.v1.Document.Entity",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "provenance": {"class": "message"},
+          "id": {"class": "scalar"},
+          "mentionText": {"class": "scalar"},
+          "mentionId": {"class": "scalar"},
+          "textAnchor": {"class": "message"},
+          "pageAnchor": {"class": "message"},
+          "normalizedValue": {"class": "message"},
+          "redacted": {"class": "scalar"},
+          "properties": {"class": "repeated"},
+          "method": {"class": "enum", "zero": "METHOD_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentEntityNormalizedValue": {
+        "message": "google.cloud.documentai.v1.Document.Entity.NormalizedValue",
+        "members": {
+          "booleanValue": {"class": "oneof", "oneof": "structured_value"},
+          "integerValue": {"class": "oneof", "oneof": "structured_value"},
+          "moneyValue": {"class": "oneof", "oneof": "structured_value"},
+          "addressValue": {"class": "oneof", "oneof": "structured_value"},
+          "floatValue": {"class": "oneof", "oneof": "structured_value"},
+          "signatureValue": {"class": "oneof", "oneof": "structured_value"},
+          "dateValue": {"class": "oneof", "oneof": "structured_value"},
+          "datetimeValue": {"class": "oneof", "oneof": "structured_value"},
+          "text": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentEntityRelation": {
+        "message": "google.cloud.documentai.v1.Document.EntityRelation",
+        "members": {
+          "relation": {"class": "scalar"},
+          "subjectId": {"class": "scalar"},
+          "objectId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentEntityValidationOutput": {
+        "message": "google.cloud.documentai.v1.Document.EntityValidationOutput",
+        "members": {
+          "validationResults": {"class": "repeated"},
+          "passAllRules": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentEntityValidationOutputValidationResult": {
+        "message": "google.cloud.documentai.v1.Document.EntityValidationOutput.ValidationResult",
+        "members": {
+          "validationResultType": {"class": "enum", "zero": "VALIDATION_RESULT_TYPE_UNSPECIFIED"},
+          "ruleDescription": {"class": "scalar"},
+          "validationDetails": {"class": "scalar"},
+          "ruleName": {"class": "scalar"}
+        },
+        "unmatched": ["rule"]
+      },
+      "GoogleCloudDocumentaiV1DocumentOutputConfig": {
+        "message": "google.cloud.documentai.v1.DocumentOutputConfig",
+        "members": {
+          "gcsOutputConfig": {"class": "oneof", "oneof": "destination"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentOutputConfigGcsOutputConfig": {
+        "message": "google.cloud.documentai.v1.DocumentOutputConfig.GcsOutputConfig",
+        "members": {
+          "fieldMask": {"class": "message", "wkt": "FieldMask"},
+          "gcsUri": {"class": "scalar"},
+          "shardingConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentOutputConfigGcsOutputConfigShardingConfig": {
+        "message": "google.cloud.documentai.v1.DocumentOutputConfig.GcsOutputConfig.ShardingConfig",
+        "members": {
+          "pagesOverlap": {"class": "scalar"},
+          "pagesPerShard": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPage": {
+        "message": "google.cloud.documentai.v1.Document.Page",
+        "members": {
+          "detectedLanguages": {"class": "repeated"},
+          "formFields": {"class": "repeated"},
+          "transforms": {"class": "repeated"},
+          "layout": {"class": "message"},
+          "tokens": {"class": "repeated"},
+          "pageNumber": {"class": "scalar"},
+          "visualElements": {"class": "repeated"},
+          "image": {"class": "message"},
+          "blocks": {"class": "repeated"},
+          "lines": {"class": "repeated"},
+          "paragraphs": {"class": "repeated"},
+          "imageQualityScores": {"class": "message"},
+          "dimension": {"class": "message"},
+          "detectedBarcodes": {"class": "repeated"},
+          "symbols": {"class": "repeated"},
+          "provenance": {"class": "message"},
+          "tables": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageAnchor": {
+        "message": "google.cloud.documentai.v1.Document.PageAnchor",
+        "members": {
+          "pageRefs": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageAnchorPageRef": {
+        "message": "google.cloud.documentai.v1.Document.PageAnchor.PageRef",
+        "members": {
+          "layoutType": {"class": "enum", "zero": "LAYOUT_TYPE_UNSPECIFIED"},
+          "layoutId": {"class": "scalar"},
+          "confidence": {"class": "scalar"},
+          "boundingPoly": {"class": "message"},
+          "page": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageBlock": {
+        "message": "google.cloud.documentai.v1.Document.Page.Block",
+        "members": {
+          "provenance": {"class": "message"},
+          "layout": {"class": "message"},
+          "detectedLanguages": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageDetectedBarcode": {
+        "message": "google.cloud.documentai.v1.Document.Page.DetectedBarcode",
+        "members": {
+          "layout": {"class": "message"},
+          "barcode": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageDetectedLanguage": {
+        "message": "google.cloud.documentai.v1.Document.Page.DetectedLanguage",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageDimension": {
+        "message": "google.cloud.documentai.v1.Document.Page.Dimension",
+        "members": {
+          "width": {"class": "scalar"},
+          "unit": {"class": "scalar"},
+          "height": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageFormField": {
+        "message": "google.cloud.documentai.v1.Document.Page.FormField",
+        "members": {
+          "correctedKeyText": {"class": "scalar"},
+          "fieldValue": {"class": "message"},
+          "nameDetectedLanguages": {"class": "repeated"},
+          "valueType": {"class": "scalar"},
+          "correctedValueText": {"class": "scalar"},
+          "valueDetectedLanguages": {"class": "repeated"},
+          "fieldName": {"class": "message"},
+          "provenance": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageImage": {
+        "message": "google.cloud.documentai.v1.Document.Page.Image",
+        "members": {
+          "width": {"class": "scalar"},
+          "mimeType": {"class": "scalar"},
+          "height": {"class": "scalar"},
+          "content": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageImageQualityScores": {
+        "message": "google.cloud.documentai.v1.Document.Page.ImageQualityScores",
+        "members": {
+          "detectedDefects": {"class": "repeated"},
+          "qualityScore": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageImageQualityScoresDetectedDefect": {
+        "message": "google.cloud.documentai.v1.Document.Page.ImageQualityScores.DetectedDefect",
+        "members": {
+          "type": {"class": "scalar"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageLayout": {
+        "message": "google.cloud.documentai.v1.Document.Page.Layout",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "orientation": {"class": "enum", "zero": "ORIENTATION_UNSPECIFIED"},
+          "boundingPoly": {"class": "message"},
+          "textAnchor": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageLine": {
+        "message": "google.cloud.documentai.v1.Document.Page.Line",
+        "members": {
+          "detectedLanguages": {"class": "repeated"},
+          "layout": {"class": "message"},
+          "provenance": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageMatrix": {
+        "message": "google.cloud.documentai.v1.Document.Page.Matrix",
+        "members": {
+          "cols": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "data": {"class": "scalar"},
+          "rows": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageParagraph": {
+        "message": "google.cloud.documentai.v1.Document.Page.Paragraph",
+        "members": {
+          "provenance": {"class": "message"},
+          "layout": {"class": "message"},
+          "detectedLanguages": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageSymbol": {
+        "message": "google.cloud.documentai.v1.Document.Page.Symbol",
+        "members": {
+          "layout": {"class": "message"},
+          "detectedLanguages": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageTable": {
+        "message": "google.cloud.documentai.v1.Document.Page.Table",
+        "members": {
+          "headerRows": {"class": "repeated"},
+          "detectedLanguages": {"class": "repeated"},
+          "provenance": {"class": "message"},
+          "bodyRows": {"class": "repeated"},
+          "layout": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageTableTableCell": {
+        "message": "google.cloud.documentai.v1.Document.Page.Table.TableCell",
+        "members": {
+          "detectedLanguages": {"class": "repeated"},
+          "rowSpan": {"class": "scalar"},
+          "colSpan": {"class": "scalar"},
+          "layout": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageTableTableRow": {
+        "message": "google.cloud.documentai.v1.Document.Page.Table.TableRow",
+        "members": {
+          "cells": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageToken": {
+        "message": "google.cloud.documentai.v1.Document.Page.Token",
+        "members": {
+          "provenance": {"class": "message"},
+          "styleInfo": {"class": "message"},
+          "detectedLanguages": {"class": "repeated"},
+          "detectedBreak": {"class": "message"},
+          "layout": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageTokenDetectedBreak": {
+        "message": "google.cloud.documentai.v1.Document.Page.Token.DetectedBreak",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageTokenStyleInfo": {
+        "message": "google.cloud.documentai.v1.Document.Page.Token.StyleInfo",
+        "members": {
+          "underlined": {"class": "scalar"},
+          "fontType": {"class": "scalar"},
+          "letterSpacing": {"class": "scalar"},
+          "smallcaps": {"class": "scalar"},
+          "textColor": {"class": "message"},
+          "bold": {"class": "scalar"},
+          "pixelFontSize": {"class": "scalar"},
+          "fontWeight": {"class": "scalar"},
+          "fontSize": {"class": "scalar"},
+          "backgroundColor": {"class": "message"},
+          "strikeout": {"class": "scalar"},
+          "handwritten": {"class": "scalar"},
+          "italic": {"class": "scalar"},
+          "subscript": {"class": "scalar"},
+          "superscript": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentPageVisualElement": {
+        "message": "google.cloud.documentai.v1.Document.Page.VisualElement",
+        "members": {
+          "detectedLanguages": {"class": "repeated"},
+          "type": {"class": "scalar"},
+          "layout": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentProvenance": {
+        "message": "google.cloud.documentai.v1.Document.Provenance",
+        "members": {
+          "revision": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "parents": {"class": "repeated"},
+          "type": {"class": "enum", "zero": "OPERATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentProvenanceParent": {
+        "message": "google.cloud.documentai.v1.Document.Provenance.Parent",
+        "members": {
+          "revision": {"class": "scalar"},
+          "index": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentRevision": {
+        "message": "google.cloud.documentai.v1.Document.Revision",
+        "members": {
+          "parent": {"class": "repeated"},
+          "agent": {"class": "oneof", "oneof": "source"},
+          "processor": {"class": "oneof", "oneof": "source"},
+          "humanReview": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "id": {"class": "scalar"},
+          "parentIds": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentRevisionHumanReview": {
+        "message": "google.cloud.documentai.v1.Document.Revision.HumanReview",
+        "members": {
+          "stateMessage": {"class": "scalar"},
+          "state": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentSchema": {
+        "message": "google.cloud.documentai.v1.DocumentSchema",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "entityTypes": {"class": "repeated"},
+          "metadata": {"class": "message"}
+        },
+        "unmatched": ["documentPrompt"]
+      },
+      "GoogleCloudDocumentaiV1DocumentSchemaEntityType": {
+        "message": "google.cloud.documentai.v1.DocumentSchema.EntityType",
+        "members": {
+          "name": {"class": "scalar"},
+          "baseTypes": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "properties": {"class": "repeated"},
+          "enumValues": {"class": "oneof", "oneof": "value_source"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentSchemaEntityTypeEnumValues": {
+        "message": "google.cloud.documentai.v1.DocumentSchema.EntityType.EnumValues",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentSchemaEntityTypeProperty": {
+        "message": "google.cloud.documentai.v1.DocumentSchema.EntityType.Property",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "valueType": {"class": "scalar"},
+          "occurrenceType": {"class": "enum", "zero": "OCCURRENCE_TYPE_UNSPECIFIED"},
+          "method": {"class": "enum", "zero": "METHOD_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentSchemaMetadata": {
+        "message": "google.cloud.documentai.v1.DocumentSchema.Metadata",
+        "members": {
+          "documentSplitter": {"class": "scalar"},
+          "documentAllowMultipleLabels": {"class": "scalar"},
+          "skipNamingValidation": {"class": "scalar"},
+          "prefixedNamingOnProperties": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentShardInfo": {
+        "message": "google.cloud.documentai.v1.Document.ShardInfo",
+        "members": {
+          "shardIndex": {"class": "scalar"},
+          "textOffset": {"class": "scalar"},
+          "shardCount": {"class": "scalar"}
+        },
+        "unmatched": ["pageOffset"]
+      },
+      "GoogleCloudDocumentaiV1DocumentStyle": {
+        "message": "google.cloud.documentai.v1.Document.Style",
+        "members": {
+          "color": {"class": "message"},
+          "textDecoration": {"class": "scalar"},
+          "textStyle": {"class": "scalar"},
+          "backgroundColor": {"class": "message"},
+          "fontWeight": {"class": "scalar"},
+          "fontSize": {"class": "message"},
+          "textAnchor": {"class": "message"},
+          "fontFamily": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentStyleFontSize": {
+        "message": "google.cloud.documentai.v1.Document.Style.FontSize",
+        "members": {
+          "size": {"class": "scalar"},
+          "unit": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentTextAnchor": {
+        "message": "google.cloud.documentai.v1.Document.TextAnchor",
+        "members": {
+          "textSegments": {"class": "repeated"},
+          "content": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentTextAnchorTextSegment": {
+        "message": "google.cloud.documentai.v1.Document.TextAnchor.TextSegment",
+        "members": {
+          "endIndex": {"class": "scalar"},
+          "startIndex": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1DocumentTextChange": {
+        "message": "google.cloud.documentai.v1.Document.TextChange",
+        "members": {
+          "provenance": {"class": "repeated"},
+          "textAnchor": {"class": "message"},
+          "changedText": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1Documents": {
+        "message": null,
+        "unmatched": ["documents"]
+      },
+      "GoogleCloudDocumentaiV1EnableProcessorMetadata": {
+        "message": "google.cloud.documentai.v1.EnableProcessorMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1EvaluateProcessorVersionMetadata": {
+        "message": "google.cloud.documentai.v1.EvaluateProcessorVersionMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1EvaluateProcessorVersionRequest": {
+        "message": "google.cloud.documentai.v1.EvaluateProcessorVersionRequest",
+        "members": {
+          "evaluationDocuments": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1EvaluateProcessorVersionResponse": {
+        "message": "google.cloud.documentai.v1.EvaluateProcessorVersionResponse",
+        "members": {
+          "evaluation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1Evaluation": {
+        "message": "google.cloud.documentai.v1.Evaluation",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "entityMetrics": {"class": "map"},
+          "allEntitiesMetrics": {"class": "message"},
+          "name": {"class": "scalar"},
+          "documentCounters": {"class": "message"},
+          "kmsKeyVersionName": {"class": "scalar"},
+          "kmsKeyName": {"class": "scalar"}
+        },
+        "unmatched": ["revisions"]
+      },
+      "GoogleCloudDocumentaiV1EvaluationConfidenceLevelMetrics": {
+        "message": "google.cloud.documentai.v1.Evaluation.ConfidenceLevelMetrics",
+        "members": {
+          "metrics": {"class": "message"},
+          "confidenceLevel": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1EvaluationCounters": {
+        "message": "google.cloud.documentai.v1.Evaluation.Counters",
+        "members": {
+          "failedDocumentsCount": {"class": "scalar"},
+          "invalidDocumentsCount": {"class": "scalar"},
+          "evaluatedDocumentsCount": {"class": "scalar"},
+          "inputDocumentsCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1EvaluationEvaluationRevision": {
+        "message": null,
+        "unmatched": ["allEntitiesMetrics", "documentCounters", "entityMetrics", "revisionId"]
+      },
+      "GoogleCloudDocumentaiV1EvaluationMetrics": {
+        "message": "google.cloud.documentai.v1.Evaluation.Metrics",
+        "members": {
+          "recall": {"class": "scalar"},
+          "precision": {"class": "scalar"},
+          "groundTruthOccurrencesCount": {"class": "scalar"},
+          "predictedOccurrencesCount": {"class": "scalar"},
+          "predictedDocumentCount": {"class": "scalar"},
+          "falseNegativesCount": {"class": "scalar"},
+          "totalDocumentsCount": {"class": "scalar"},
+          "groundTruthDocumentCount": {"class": "scalar"},
+          "falsePositivesCount": {"class": "scalar"},
+          "f1Score": {"class": "scalar"},
+          "truePositivesCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1EvaluationMultiConfidenceMetrics": {
+        "message": "google.cloud.documentai.v1.Evaluation.MultiConfidenceMetrics",
+        "members": {
+          "auprcExact": {"class": "scalar"},
+          "estimatedCalibrationError": {"class": "scalar"},
+          "auprc": {"class": "scalar"},
+          "confidenceLevelMetrics": {"class": "repeated"},
+          "confidenceLevelMetricsExact": {"class": "repeated"},
+          "estimatedCalibrationErrorExact": {"class": "scalar"},
+          "metricsType": {"class": "enum", "zero": "METRICS_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDocumentaiV1EvaluationReference": {
+        "message": "google.cloud.documentai.v1.EvaluationReference",
+        "members": {
+          "aggregateMetricsExact": {"class": "message"},
+          "operation": {"class": "scalar"},
+          "aggregateMetrics": {"class": "message"},
+          "evaluation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1FetchProcessorTypesResponse": {
+        "message": "google.cloud.documentai.v1.FetchProcessorTypesResponse",
+        "members": {
+          "processorTypes": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1GcsDocument": {
+        "message": "google.cloud.documentai.v1.GcsDocument",
+        "members": {
+          "gcsUri": {"class": "scalar"},
+          "mimeType": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1GcsDocuments": {
+        "message": "google.cloud.documentai.v1.GcsDocuments",
+        "members": {
+          "documents": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1GcsPrefix": {
+        "message": "google.cloud.documentai.v1.GcsPrefix",
+        "members": {
+          "gcsUriPrefix": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1GenerateSchemaVersionRequest": {
+        "message": null,
+        "unmatched": ["baseSchemaVersion", "gcsDocuments", "gcsPrefix", "generateSchemaVersionParams", "inlineDocuments", "rawDocuments"]
+      },
+      "GoogleCloudDocumentaiV1GenerateSchemaVersionRequestGenerateSchemaVersionParams": {
+        "message": null,
+        "unmatched": ["history", "prompt"]
+      },
+      "GoogleCloudDocumentaiV1GenerateSchemaVersionResponse": {
+        "message": null,
+        "unmatched": ["schemaVersion"]
+      },
+      "GoogleCloudDocumentaiV1HumanReviewStatus": {
+        "message": "google.cloud.documentai.v1.HumanReviewStatus",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "humanReviewOperation": {"class": "scalar"},
+          "stateMessage": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ListEvaluationsResponse": {
+        "message": "google.cloud.documentai.v1.ListEvaluationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "evaluations": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ListProcessorTypesResponse": {
+        "message": "google.cloud.documentai.v1.ListProcessorTypesResponse",
+        "members": {
+          "processorTypes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ListProcessorVersionsResponse": {
+        "message": "google.cloud.documentai.v1.ListProcessorVersionsResponse",
+        "members": {
+          "processorVersions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ListProcessorsResponse": {
+        "message": "google.cloud.documentai.v1.ListProcessorsResponse",
+        "members": {
+          "processors": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ListSchemaVersionsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "schemaVersions"]
+      },
+      "GoogleCloudDocumentaiV1ListSchemasResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "schemas"]
+      },
+      "GoogleCloudDocumentaiV1NextSchema": {
+        "message": null,
+        "unmatched": ["createTime", "displayName", "labels", "name", "updateTime"]
+      },
+      "GoogleCloudDocumentaiV1NormalizedVertex": {
+        "message": "google.cloud.documentai.v1.NormalizedVertex",
+        "members": {
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1OcrConfig": {
+        "message": "google.cloud.documentai.v1.OcrConfig",
+        "members": {
+          "enableImageQualityScores": {"class": "scalar"},
+          "hints": {"class": "message"},
+          "advancedOcrOptions": {"class": "repeated"},
+          "enableSymbol": {"class": "scalar"},
+          "computeStyleInfo": {"class": "scalar"},
+          "enableNativePdfParsing": {"class": "scalar"},
+          "disableCharacterBoxesDetection": {"class": "scalar"},
+          "premiumFeatures": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1OcrConfigHints": {
+        "message": "google.cloud.documentai.v1.OcrConfig.Hints",
+        "members": {
+          "languageHints": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1OcrConfigPremiumFeatures": {
+        "message": "google.cloud.documentai.v1.OcrConfig.PremiumFeatures",
+        "members": {
+          "enableMathOcr": {"class": "scalar"},
+          "computeStyleInfo": {"class": "scalar"},
+          "enableSelectionMarkDetection": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ProcessOptions": {
+        "message": "google.cloud.documentai.v1.ProcessOptions",
+        "members": {
+          "ocrConfig": {"class": "message"},
+          "individualPageSelector": {"class": "oneof", "oneof": "page_range"},
+          "fromEnd": {"class": "oneof", "oneof": "page_range"},
+          "schemaOverride": {"class": "message"},
+          "fromStart": {"class": "oneof", "oneof": "page_range"},
+          "layoutConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ProcessOptionsIndividualPageSelector": {
+        "message": "google.cloud.documentai.v1.ProcessOptions.IndividualPageSelector",
+        "members": {
+          "pages": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ProcessOptionsLayoutConfig": {
+        "message": "google.cloud.documentai.v1.ProcessOptions.LayoutConfig",
+        "members": {
+          "enableImageAnnotation": {"class": "scalar"},
+          "chunkingConfig": {"class": "message"},
+          "returnBoundingBoxes": {"class": "scalar"},
+          "returnImages": {"class": "scalar"},
+          "enableTableAnnotation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ProcessOptionsLayoutConfigChunkingConfig": {
+        "message": "google.cloud.documentai.v1.ProcessOptions.LayoutConfig.ChunkingConfig",
+        "members": {
+          "includeAncestorHeadings": {"class": "scalar"},
+          "chunkSize": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ProcessRequest": {
+        "message": "google.cloud.documentai.v1.ProcessRequest",
+        "members": {
+          "processOptions": {"class": "message"},
+          "gcsDocument": {"class": "oneof", "oneof": "source"},
+          "skipHumanReview": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "fieldMask": {"class": "message", "wkt": "FieldMask"},
+          "imagelessMode": {"class": "scalar"},
+          "rawDocument": {"class": "oneof", "oneof": "source"},
+          "inlineDocument": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ProcessResponse": {
+        "message": "google.cloud.documentai.v1.ProcessResponse",
+        "members": {
+          "document": {"class": "message"},
+          "humanReviewStatus": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1Processor": {
+        "message": "google.cloud.documentai.v1.Processor",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "processEndpoint": {"class": "scalar"},
+          "kmsKeyName": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "satisfiesPzs": {"class": "scalar"},
+          "processorVersionAliases": {"class": "repeated"},
+          "type": {"class": "scalar"},
+          "defaultProcessorVersion": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "satisfiesPzi": {"class": "scalar"}
+        },
+        "unmatched": ["activeSchemaVersion"]
+      },
+      "GoogleCloudDocumentaiV1ProcessorType": {
+        "message": "google.cloud.documentai.v1.ProcessorType",
+        "members": {
+          "type": {"class": "scalar"},
+          "allowCreation": {"class": "scalar"},
+          "availableLocations": {"class": "repeated"},
+          "sampleDocumentUris": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "category": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ProcessorTypeLocationInfo": {
+        "message": "google.cloud.documentai.v1.ProcessorType.LocationInfo",
+        "members": {
+          "locationId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ProcessorVersion": {
+        "message": "google.cloud.documentai.v1.ProcessorVersion",
+        "members": {
+          "googleManaged": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "satisfiesPzi": {"class": "scalar"},
+          "latestEvaluation": {"class": "message"},
+          "modelType": {"class": "enum", "zero": "MODEL_TYPE_UNSPECIFIED"},
+          "deprecationInfo": {"class": "message"},
+          "genAiModelInfo": {"class": "message"},
+          "satisfiesPzs": {"class": "scalar"},
+          "kmsKeyName": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "displayName": {"class": "scalar"},
+          "documentSchema": {"class": "message"},
+          "name": {"class": "scalar"},
+          "kmsKeyVersionName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ProcessorVersionAlias": {
+        "message": "google.cloud.documentai.v1.ProcessorVersionAlias",
+        "members": {
+          "processorVersion": {"class": "scalar"},
+          "alias": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ProcessorVersionDeprecationInfo": {
+        "message": "google.cloud.documentai.v1.ProcessorVersion.DeprecationInfo",
+        "members": {
+          "replacementProcessorVersion": {"class": "scalar"},
+          "deprecationTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ProcessorVersionGenAiModelInfo": {
+        "message": "google.cloud.documentai.v1.ProcessorVersion.GenAiModelInfo",
+        "members": {
+          "customGenAiModelInfo": {"class": "oneof", "oneof": "model_info"},
+          "foundationGenAiModelInfo": {"class": "oneof", "oneof": "model_info"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ProcessorVersionGenAiModelInfoCustomGenAiModelInfo": {
+        "message": "google.cloud.documentai.v1.ProcessorVersion.GenAiModelInfo.CustomGenAiModelInfo",
+        "members": {
+          "customModelType": {"class": "enum", "zero": "CUSTOM_MODEL_TYPE_UNSPECIFIED"},
+          "baseProcessorVersionId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ProcessorVersionGenAiModelInfoFoundationGenAiModelInfo": {
+        "message": "google.cloud.documentai.v1.ProcessorVersion.GenAiModelInfo.FoundationGenAiModelInfo",
+        "members": {
+          "finetuningAllowed": {"class": "scalar"},
+          "minTrainLabeledDocuments": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1RawDocument": {
+        "message": "google.cloud.documentai.v1.RawDocument",
+        "members": {
+          "content": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "mimeType": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1RawDocuments": {
+        "message": null,
+        "unmatched": ["documents"]
+      },
+      "GoogleCloudDocumentaiV1ReviewDocumentOperationMetadata": {
+        "message": "google.cloud.documentai.v1.ReviewDocumentOperationMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"},
+          "questionId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ReviewDocumentRequest": {
+        "message": "google.cloud.documentai.v1.ReviewDocumentRequest",
+        "members": {
+          "documentSchema": {"class": "message"},
+          "priority": {"class": "enum", "zero": "DEFAULT"},
+          "enableSchemaValidation": {"class": "scalar"},
+          "inlineDocument": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "GoogleCloudDocumentaiV1ReviewDocumentResponse": {
+        "message": "google.cloud.documentai.v1.ReviewDocumentResponse",
+        "members": {
+          "rejectionReason": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "gcsDestination": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1SchemaGenerationHistory": {
+        "message": null,
+        "unmatched": ["iterations"]
+      },
+      "GoogleCloudDocumentaiV1SchemaGenerationIteration": {
+        "message": null,
+        "unmatched": ["adjustedSchema", "generatedSchema", "prompt"]
+      },
+      "GoogleCloudDocumentaiV1SchemaVersion": {
+        "message": null,
+        "unmatched": ["createTime", "displayName", "labels", "name", "schema"]
+      },
+      "GoogleCloudDocumentaiV1SetDefaultProcessorVersionMetadata": {
+        "message": "google.cloud.documentai.v1.SetDefaultProcessorVersionMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1SetDefaultProcessorVersionRequest": {
+        "message": "google.cloud.documentai.v1.SetDefaultProcessorVersionRequest",
+        "members": {
+          "defaultProcessorVersion": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1TrainProcessorVersionMetadata": {
+        "message": "google.cloud.documentai.v1.TrainProcessorVersionMetadata",
+        "members": {
+          "testDatasetValidation": {"class": "message"},
+          "trainingDatasetValidation": {"class": "message"},
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1TrainProcessorVersionMetadataDatasetValidation": {
+        "message": "google.cloud.documentai.v1.TrainProcessorVersionMetadata.DatasetValidation",
+        "members": {
+          "datasetErrorCount": {"class": "scalar"},
+          "documentErrorCount": {"class": "scalar"},
+          "documentErrors": {"class": "repeated"},
+          "datasetErrors": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1TrainProcessorVersionRequest": {
+        "message": "google.cloud.documentai.v1.TrainProcessorVersionRequest",
+        "members": {
+          "foundationModelTuningOptions": {"class": "oneof", "oneof": "processor_flags"},
+          "customDocumentExtractionOptions": {"class": "oneof", "oneof": "processor_flags"},
+          "baseProcessorVersion": {"class": "scalar"},
+          "inputData": {"class": "message"},
+          "processorVersion": {"class": "message"},
+          "documentSchema": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1TrainProcessorVersionRequestCustomDocumentExtractionOptions": {
+        "message": "google.cloud.documentai.v1.TrainProcessorVersionRequest.CustomDocumentExtractionOptions",
+        "members": {
+          "trainingMethod": {"class": "enum", "zero": "TRAINING_METHOD_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDocumentaiV1TrainProcessorVersionRequestFoundationModelTuningOptions": {
+        "message": "google.cloud.documentai.v1.TrainProcessorVersionRequest.FoundationModelTuningOptions",
+        "members": {
+          "trainSteps": {"class": "scalar"},
+          "learningRateMultiplier": {"class": "scalar"}
+        },
+        "unmatched": ["previousFineTunedProcessorVersionName"]
+      },
+      "GoogleCloudDocumentaiV1TrainProcessorVersionRequestInputData": {
+        "message": "google.cloud.documentai.v1.TrainProcessorVersionRequest.InputData",
+        "members": {
+          "testDocuments": {"class": "message"},
+          "trainingDocuments": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1TrainProcessorVersionResponse": {
+        "message": "google.cloud.documentai.v1.TrainProcessorVersionResponse",
+        "members": {
+          "processorVersion": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1UndeployProcessorVersionMetadata": {
+        "message": "google.cloud.documentai.v1.UndeployProcessorVersionMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1Vertex": {
+        "message": "google.cloud.documentai.v1.Vertex",
+        "members": {
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3BatchDeleteDocumentsMetadata": {
+        "message": "google.cloud.documentai.v1beta3.BatchDeleteDocumentsMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"},
+          "totalDocumentCount": {"class": "scalar"},
+          "errorDocumentCount": {"class": "scalar"},
+          "individualBatchDeleteStatuses": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3BatchDeleteDocumentsMetadataIndividualBatchDeleteStatus": {
+        "message": "google.cloud.documentai.v1beta3.BatchDeleteDocumentsMetadata.IndividualBatchDeleteStatus",
+        "members": {
+          "documentId": {"class": "message"},
+          "status": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3BatchProcessMetadata": {
+        "message": "google.cloud.documentai.v1beta3.BatchProcessMetadata",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "stateMessage": {"class": "scalar"},
+          "individualProcessStatuses": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3BatchProcessMetadataIndividualProcessStatus": {
+        "message": "google.cloud.documentai.v1beta3.BatchProcessMetadata.IndividualProcessStatus",
+        "members": {
+          "status": {"class": "message"},
+          "outputGcsDestination": {"class": "scalar"},
+          "humanReviewOperation": {"class": "scalar"},
+          "inputGcsSource": {"class": "scalar"},
+          "humanReviewStatus": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3CommonOperationMetadata": {
+        "message": "google.cloud.documentai.v1beta3.CommonOperationMetadata",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "resource": {"class": "scalar"},
+          "stateMessage": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3Dataset": {
+        "message": "google.cloud.documentai.v1beta3.Dataset",
+        "members": {
+          "gcsManagedConfig": {"class": "oneof", "oneof": "storage_source"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "documentWarehouseConfig": {"class": "oneof", "oneof": "storage_source"},
+          "name": {"class": "scalar"},
+          "satisfiesPzs": {"class": "scalar"},
+          "satisfiesPzi": {"class": "scalar"},
+          "unmanagedDatasetConfig": {"class": "oneof", "oneof": "storage_source"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3DatasetDocumentWarehouseConfig": {
+        "message": "google.cloud.documentai.v1beta3.Dataset.DocumentWarehouseConfig",
+        "members": {
+          "schema": {"class": "scalar"},
+          "collection": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3DatasetGCSManagedConfig": {
+        "message": "google.cloud.documentai.v1beta3.Dataset.GCSManagedConfig",
+        "members": {
+          "gcsPrefix": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3DeleteProcessorMetadata": {
+        "message": "google.cloud.documentai.v1beta3.DeleteProcessorMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3DeleteProcessorVersionMetadata": {
+        "message": "google.cloud.documentai.v1beta3.DeleteProcessorVersionMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3DeployProcessorVersionMetadata": {
+        "message": "google.cloud.documentai.v1beta3.DeployProcessorVersionMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3DisableProcessorMetadata": {
+        "message": "google.cloud.documentai.v1beta3.DisableProcessorMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3DocumentId": {
+        "message": "google.cloud.documentai.v1beta3.DocumentId",
+        "members": {
+          "gcsManagedDocId": {"class": "oneof", "oneof": "type"},
+          "unmanagedDocId": {"class": "oneof", "oneof": "type"},
+          "revisionRef": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3DocumentIdGCSManagedDocumentId": {
+        "message": "google.cloud.documentai.v1beta3.DocumentId.GCSManagedDocumentId",
+        "members": {
+          "cwDocId": {"class": "scalar"},
+          "gcsUri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3DocumentIdUnmanagedDocumentId": {
+        "message": "google.cloud.documentai.v1beta3.DocumentId.UnmanagedDocumentId",
+        "members": {
+          "docId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3DocumentSchema": {
+        "message": "google.cloud.documentai.v1beta3.DocumentSchema",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "metadata": {"class": "message"},
+          "entityTypes": {"class": "repeated"},
+          "documentPrompt": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3DocumentSchemaEntityType": {
+        "message": "google.cloud.documentai.v1beta3.DocumentSchema.EntityType",
+        "members": {
+          "entityTypeMetadata": {"class": "message"},
+          "baseTypes": {"class": "repeated"},
+          "enumValues": {"class": "oneof", "oneof": "value_source"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "properties": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3DocumentSchemaEntityTypeEnumValues": {
+        "message": "google.cloud.documentai.v1beta3.DocumentSchema.EntityType.EnumValues",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3DocumentSchemaEntityTypeProperty": {
+        "message": "google.cloud.documentai.v1beta3.DocumentSchema.EntityType.Property",
+        "members": {
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "valueType": {"class": "scalar"},
+          "propertyMetadata": {"class": "message"},
+          "occurrenceType": {"class": "enum", "zero": "OCCURRENCE_TYPE_UNSPECIFIED"},
+          "method": {"class": "enum", "zero": "METHOD_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3DocumentSchemaMetadata": {
+        "message": "google.cloud.documentai.v1beta3.DocumentSchema.Metadata",
+        "members": {
+          "skipNamingValidation": {"class": "scalar"},
+          "documentSplitter": {"class": "scalar"},
+          "prefixedNamingOnProperties": {"class": "scalar"},
+          "documentAllowMultipleLabels": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3EnableProcessorMetadata": {
+        "message": "google.cloud.documentai.v1beta3.EnableProcessorMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3EntityTypeMetadata": {
+        "message": "google.cloud.documentai.v1beta3.EntityTypeMetadata",
+        "members": {
+          "inactive": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3EvaluateProcessorVersionMetadata": {
+        "message": "google.cloud.documentai.v1beta3.EvaluateProcessorVersionMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3EvaluateProcessorVersionResponse": {
+        "message": "google.cloud.documentai.v1beta3.EvaluateProcessorVersionResponse",
+        "members": {
+          "evaluation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3EvaluationMetrics": {
+        "message": "google.cloud.documentai.v1beta3.Evaluation.Metrics",
+        "members": {
+          "falseNegativesCount": {"class": "scalar"},
+          "predictedDocumentCount": {"class": "scalar"},
+          "truePositivesCount": {"class": "scalar"},
+          "f1Score": {"class": "scalar"},
+          "groundTruthDocumentCount": {"class": "scalar"},
+          "predictedOccurrencesCount": {"class": "scalar"},
+          "groundTruthOccurrencesCount": {"class": "scalar"},
+          "recall": {"class": "scalar"},
+          "precision": {"class": "scalar"},
+          "totalDocumentsCount": {"class": "scalar"},
+          "falsePositivesCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3EvaluationReference": {
+        "message": "google.cloud.documentai.v1beta3.EvaluationReference",
+        "members": {
+          "aggregateMetrics": {"class": "message"},
+          "evaluation": {"class": "scalar"},
+          "aggregateMetricsExact": {"class": "message"},
+          "operation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3FieldExtractionMetadata": {
+        "message": "google.cloud.documentai.v1beta3.FieldExtractionMetadata",
+        "members": {
+          "summaryOptions": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3GcsPrefix": {
+        "message": "google.cloud.documentai.v1beta3.GcsPrefix",
+        "members": {
+          "gcsUriPrefix": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3GroundingSettings": {
+        "message": "google.cloud.documentai.v1beta3.GroundingSettings",
+        "members": {
+          "groundingType": {"class": "enum", "zero": "GROUNDING_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3HumanReviewStatus": {
+        "message": "google.cloud.documentai.v1beta3.HumanReviewStatus",
+        "members": {
+          "humanReviewOperation": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "stateMessage": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3ImportDocumentsMetadata": {
+        "message": "google.cloud.documentai.v1beta3.ImportDocumentsMetadata",
+        "members": {
+          "totalDocumentCount": {"class": "scalar"},
+          "individualImportStatuses": {"class": "repeated"},
+          "importConfigValidationResults": {"class": "repeated"},
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3ImportDocumentsMetadataImportConfigValidationResult": {
+        "message": "google.cloud.documentai.v1beta3.ImportDocumentsMetadata.ImportConfigValidationResult",
+        "members": {
+          "status": {"class": "message"},
+          "inputGcsSource": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3ImportDocumentsMetadataIndividualImportStatus": {
+        "message": "google.cloud.documentai.v1beta3.ImportDocumentsMetadata.IndividualImportStatus",
+        "members": {
+          "outputDocumentId": {"class": "message"},
+          "status": {"class": "message"},
+          "inputGcsSource": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3ImportProcessorVersionMetadata": {
+        "message": "google.cloud.documentai.v1beta3.ImportProcessorVersionMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3ImportProcessorVersionResponse": {
+        "message": "google.cloud.documentai.v1beta3.ImportProcessorVersionResponse",
+        "members": {
+          "processorVersion": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3Processor": {
+        "message": "google.cloud.documentai.v1beta3.Processor",
+        "members": {
+          "processorVersionAliases": {"class": "repeated"},
+          "satisfiesPzs": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "kmsKeyName": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "satisfiesPzi": {"class": "scalar"},
+          "defaultProcessorVersion": {"class": "scalar"},
+          "processEndpoint": {"class": "scalar"}
+        },
+        "unmatched": ["activeSchemaVersion"]
+      },
+      "GoogleCloudDocumentaiV1beta3ProcessorVersion": {
+        "message": "google.cloud.documentai.v1beta3.ProcessorVersion",
+        "members": {
+          "deprecationInfo": {"class": "message"},
+          "googleManaged": {"class": "scalar"},
+          "modelType": {"class": "enum", "zero": "MODEL_TYPE_UNSPECIFIED"},
+          "genAiModelInfo": {"class": "message"},
+          "latestEvaluation": {"class": "message"},
+          "groundingSettings": {"class": "message"},
+          "kmsKeyVersionName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "kmsKeyName": {"class": "scalar"},
+          "satisfiesPzi": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "satisfiesPzs": {"class": "scalar"},
+          "documentSchema": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3ProcessorVersionAlias": {
+        "message": "google.cloud.documentai.v1beta3.ProcessorVersionAlias",
+        "members": {
+          "processorVersion": {"class": "scalar"},
+          "alias": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3ProcessorVersionDeprecationInfo": {
+        "message": "google.cloud.documentai.v1beta3.ProcessorVersion.DeprecationInfo",
+        "members": {
+          "replacementProcessorVersion": {"class": "scalar"},
+          "deprecationTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3ProcessorVersionGenAiModelInfo": {
+        "message": "google.cloud.documentai.v1beta3.ProcessorVersion.GenAiModelInfo",
+        "members": {
+          "customGenAiModelInfo": {"class": "oneof", "oneof": "model_info"},
+          "foundationGenAiModelInfo": {"class": "oneof", "oneof": "model_info"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3ProcessorVersionGenAiModelInfoCustomGenAiModelInfo": {
+        "message": "google.cloud.documentai.v1beta3.ProcessorVersion.GenAiModelInfo.CustomGenAiModelInfo",
+        "members": {
+          "customModelType": {"class": "enum", "zero": "CUSTOM_MODEL_TYPE_UNSPECIFIED"},
+          "baseProcessorVersionId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3ProcessorVersionGenAiModelInfoFoundationGenAiModelInfo": {
+        "message": "google.cloud.documentai.v1beta3.ProcessorVersion.GenAiModelInfo.FoundationGenAiModelInfo",
+        "members": {
+          "minTrainLabeledDocuments": {"class": "scalar"},
+          "finetuningAllowed": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3PropertyMetadata": {
+        "message": "google.cloud.documentai.v1beta3.PropertyMetadata",
+        "members": {
+          "inactive": {"class": "scalar"},
+          "fieldExtractionMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3ReviewDocumentOperationMetadata": {
+        "message": "google.cloud.documentai.v1beta3.ReviewDocumentOperationMetadata",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "stateMessage": {"class": "scalar"},
+          "commonMetadata": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "questionId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3ReviewDocumentResponse": {
+        "message": "google.cloud.documentai.v1beta3.ReviewDocumentResponse",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "gcsDestination": {"class": "scalar"},
+          "rejectionReason": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3RevisionRef": {
+        "message": "google.cloud.documentai.v1beta3.RevisionRef",
+        "members": {
+          "latestProcessorVersion": {"class": "oneof", "oneof": "source"},
+          "revisionCase": {"class": "oneof", "oneof": "source", "zero": "REVISION_CASE_UNSPECIFIED"},
+          "revisionId": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3SetDefaultProcessorVersionMetadata": {
+        "message": "google.cloud.documentai.v1beta3.SetDefaultProcessorVersionMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3SummaryOptions": {
+        "message": "google.cloud.documentai.v1beta3.SummaryOptions",
+        "members": {
+          "length": {"class": "enum", "zero": "LENGTH_UNSPECIFIED"},
+          "format": {"class": "enum", "zero": "FORMAT_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3TrainProcessorVersionMetadata": {
+        "message": "google.cloud.documentai.v1beta3.TrainProcessorVersionMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"},
+          "trainingDatasetValidation": {"class": "message"},
+          "testDatasetValidation": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3TrainProcessorVersionMetadataDatasetValidation": {
+        "message": "google.cloud.documentai.v1beta3.TrainProcessorVersionMetadata.DatasetValidation",
+        "members": {
+          "documentErrorCount": {"class": "scalar"},
+          "datasetErrors": {"class": "repeated"},
+          "datasetErrorCount": {"class": "scalar"},
+          "documentErrors": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3TrainProcessorVersionResponse": {
+        "message": "google.cloud.documentai.v1beta3.TrainProcessorVersionResponse",
+        "members": {
+          "processorVersion": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3UndeployProcessorVersionMetadata": {
+        "message": "google.cloud.documentai.v1beta3.UndeployProcessorVersionMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3UpdateDatasetOperationMetadata": {
+        "message": "google.cloud.documentai.v1beta3.UpdateDatasetOperationMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudDocumentaiV1beta3UpdateProcessorVersionMetadata": {
+        "message": "google.cloud.documentai.v1beta3.UpdateProcessorVersionMetadata",
+        "members": {
+          "commonMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudLocationListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudLocationLocation": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeColor": {
+        "message": "google.type.Color",
+        "members": {
+          "alpha": {"class": "message", "wrapper": "FloatValue"},
+          "green": {"class": "scalar"},
+          "red": {"class": "scalar"},
+          "blue": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeDate": {
+        "message": "google.type.Date",
+        "members": {
+          "month": {"class": "scalar"},
+          "day": {"class": "scalar"},
+          "year": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeDateTime": {
+        "message": "google.type.DateTime",
+        "members": {
+          "year": {"class": "scalar"},
+          "seconds": {"class": "scalar"},
+          "day": {"class": "scalar"},
+          "month": {"class": "scalar"},
+          "hours": {"class": "scalar"},
+          "utcOffset": {"class": "oneof", "wkt": "Duration", "oneof": "time_offset"},
+          "minutes": {"class": "scalar"},
+          "nanos": {"class": "scalar"},
+          "timeZone": {"class": "oneof", "oneof": "time_offset"}
+        }
+      },
+      "GoogleTypeMoney": {
+        "message": "google.type.Money",
+        "members": {
+          "currencyCode": {"class": "scalar"},
+          "units": {"class": "scalar"},
+          "nanos": {"class": "scalar"}
+        }
+      },
+      "GoogleTypePostalAddress": {
+        "message": "google.type.PostalAddress",
+        "members": {
+          "revision": {"class": "scalar"},
+          "administrativeArea": {"class": "scalar"},
+          "postalCode": {"class": "scalar"},
+          "languageCode": {"class": "scalar"},
+          "addressLines": {"class": "repeated"},
+          "organization": {"class": "scalar"},
+          "sublocality": {"class": "scalar"},
+          "regionCode": {"class": "scalar"},
+          "locality": {"class": "scalar"},
+          "sortingCode": {"class": "scalar"},
+          "recipients": {"class": "repeated"}
+        }
+      },
+      "GoogleTypeTimeZone": {
+        "message": "google.type.TimeZone",
+        "members": {
+          "version": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of documentai:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "documentai.projects.locations.processors.batchProcess": {
+      "response": "GoogleCloudDocumentaiV1BatchProcessResponse",
+      "metadata": "GoogleCloudDocumentaiV1BatchProcessMetadata",
+      "rpc": "google.cloud.documentai.v1.DocumentProcessorService/BatchProcessDocuments",
+      "match": "path"
+    },
+    "documentai.projects.locations.processors.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDocumentaiV1DeleteProcessorMetadata",
+      "rpc": "google.cloud.documentai.v1.DocumentProcessorService/DeleteProcessor",
+      "match": "path"
+    },
+    "documentai.projects.locations.processors.disable": {
+      "response": "GoogleCloudDocumentaiV1DisableProcessorResponse",
+      "metadata": "GoogleCloudDocumentaiV1DisableProcessorMetadata",
+      "rpc": "google.cloud.documentai.v1.DocumentProcessorService/DisableProcessor",
+      "match": "path"
+    },
+    "documentai.projects.locations.processors.enable": {
+      "response": "GoogleCloudDocumentaiV1EnableProcessorResponse",
+      "metadata": "GoogleCloudDocumentaiV1EnableProcessorMetadata",
+      "rpc": "google.cloud.documentai.v1.DocumentProcessorService/EnableProcessor",
+      "match": "path"
+    },
+    "documentai.projects.locations.processors.humanReviewConfig.reviewDocument": {
+      "response": "GoogleCloudDocumentaiV1ReviewDocumentResponse",
+      "metadata": "GoogleCloudDocumentaiV1ReviewDocumentOperationMetadata",
+      "rpc": "google.cloud.documentai.v1.DocumentProcessorService/ReviewDocument",
+      "match": "path"
+    },
+    "documentai.projects.locations.processors.processorVersions.batchProcess": {
+      "response": "GoogleCloudDocumentaiV1BatchProcessResponse",
+      "metadata": "GoogleCloudDocumentaiV1BatchProcessMetadata",
+      "rpc": "google.cloud.documentai.v1.DocumentProcessorService/BatchProcessDocuments",
+      "match": "path"
+    },
+    "documentai.projects.locations.processors.processorVersions.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDocumentaiV1DeleteProcessorVersionMetadata",
+      "rpc": "google.cloud.documentai.v1.DocumentProcessorService/DeleteProcessorVersion",
+      "match": "path"
+    },
+    "documentai.projects.locations.processors.processorVersions.deploy": {
+      "response": "GoogleCloudDocumentaiV1DeployProcessorVersionResponse",
+      "metadata": "GoogleCloudDocumentaiV1DeployProcessorVersionMetadata",
+      "rpc": "google.cloud.documentai.v1.DocumentProcessorService/DeployProcessorVersion",
+      "match": "path"
+    },
+    "documentai.projects.locations.processors.processorVersions.evaluateProcessorVersion": {
+      "response": "GoogleCloudDocumentaiV1EvaluateProcessorVersionResponse",
+      "metadata": "GoogleCloudDocumentaiV1EvaluateProcessorVersionMetadata",
+      "rpc": "google.cloud.documentai.v1.DocumentProcessorService/EvaluateProcessorVersion",
+      "match": "path"
+    },
+    "documentai.projects.locations.processors.processorVersions.train": {
+      "response": "GoogleCloudDocumentaiV1TrainProcessorVersionResponse",
+      "metadata": "GoogleCloudDocumentaiV1TrainProcessorVersionMetadata",
+      "rpc": "google.cloud.documentai.v1.DocumentProcessorService/TrainProcessorVersion",
+      "match": "path"
+    },
+    "documentai.projects.locations.processors.processorVersions.undeploy": {
+      "response": "GoogleCloudDocumentaiV1UndeployProcessorVersionResponse",
+      "metadata": "GoogleCloudDocumentaiV1UndeployProcessorVersionMetadata",
+      "rpc": "google.cloud.documentai.v1.DocumentProcessorService/UndeployProcessorVersion",
+      "match": "path"
+    },
+    "documentai.projects.locations.processors.setDefaultProcessorVersion": {
+      "response": "GoogleCloudDocumentaiV1SetDefaultProcessorVersionResponse",
+      "metadata": "GoogleCloudDocumentaiV1SetDefaultProcessorVersionMetadata",
+      "rpc": "google.cloud.documentai.v1.DocumentProcessorService/SetDefaultProcessorVersion",
+      "match": "path"
+    },
+    "documentai.projects.locations.schemas.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "documentai.projects.locations.schemas.schemaVersions.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

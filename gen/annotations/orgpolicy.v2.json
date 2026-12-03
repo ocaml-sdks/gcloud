@@ -1,0 +1,152 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of orgpolicy:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.orgpolicy.v2"
+    ],
+    "schemas": {
+      "GoogleCloudOrgpolicyV2AlternatePolicySpec": {
+        "message": "google.cloud.orgpolicy.v2.AlternatePolicySpec",
+        "members": {
+          "launch": {"class": "scalar"},
+          "spec": {"class": "message"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2Constraint": {
+        "message": "google.cloud.orgpolicy.v2.Constraint",
+        "members": {
+          "booleanConstraint": {"class": "oneof", "oneof": "constraint_type"},
+          "supportsDryRun": {"class": "scalar"},
+          "equivalentConstraint": {"class": "scalar"},
+          "constraintDefault": {"class": "enum", "zero": "CONSTRAINT_DEFAULT_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "listConstraint": {"class": "oneof", "oneof": "constraint_type"},
+          "displayName": {"class": "scalar"},
+          "supportsSimulation": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2ConstraintBooleanConstraint": {
+        "message": "google.cloud.orgpolicy.v2.Constraint.BooleanConstraint",
+        "members": {
+          "customConstraintDefinition": {"class": "message"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2ConstraintCustomConstraintDefinition": {
+        "message": "google.cloud.orgpolicy.v2.Constraint.CustomConstraintDefinition",
+        "members": {
+          "parameters": {"class": "map"},
+          "resourceTypes": {"class": "repeated"},
+          "methodTypes": {"class": "repeated"},
+          "condition": {"class": "scalar"},
+          "actionType": {"class": "enum", "zero": "ACTION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2ConstraintCustomConstraintDefinitionParameter": {
+        "message": "google.cloud.orgpolicy.v2.Constraint.CustomConstraintDefinition.Parameter",
+        "members": {
+          "defaultValue": {"class": "message", "wkt": "Value"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "item": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "metadata": {"class": "message"},
+          "validValuesExpr": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2ConstraintCustomConstraintDefinitionParameterMetadata": {
+        "message": "google.cloud.orgpolicy.v2.Constraint.CustomConstraintDefinition.Parameter.Metadata",
+        "members": {
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2ConstraintListConstraint": {
+        "message": "google.cloud.orgpolicy.v2.Constraint.ListConstraint",
+        "members": {
+          "supportsIn": {"class": "scalar"},
+          "supportsUnder": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2CustomConstraint": {
+        "message": "google.cloud.orgpolicy.v2.CustomConstraint",
+        "members": {
+          "description": {"class": "scalar"},
+          "actionType": {"class": "enum", "zero": "ACTION_TYPE_UNSPECIFIED"},
+          "resourceTypes": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "condition": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "methodTypes": {"class": "repeated"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2ListConstraintsResponse": {
+        "message": "google.cloud.orgpolicy.v2.ListConstraintsResponse",
+        "members": {
+          "constraints": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2ListCustomConstraintsResponse": {
+        "message": "google.cloud.orgpolicy.v2.ListCustomConstraintsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "customConstraints": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2ListPoliciesResponse": {
+        "message": "google.cloud.orgpolicy.v2.ListPoliciesResponse",
+        "members": {
+          "policies": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2Policy": {
+        "message": "google.cloud.orgpolicy.v2.Policy",
+        "members": {
+          "name": {"class": "scalar"},
+          "spec": {"class": "message"},
+          "etag": {"class": "scalar"},
+          "dryRunSpec": {"class": "message"},
+          "alternate": {"class": "message"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2PolicySpec": {
+        "message": "google.cloud.orgpolicy.v2.PolicySpec",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "inheritFromParent": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "rules": {"class": "repeated"},
+          "reset": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2PolicySpecPolicyRule": {
+        "message": "google.cloud.orgpolicy.v2.PolicySpec.PolicyRule",
+        "members": {
+          "allowAll": {"class": "oneof", "oneof": "kind"},
+          "enforce": {"class": "oneof", "oneof": "kind"},
+          "condition": {"class": "message"},
+          "parameters": {"class": "message", "wkt": "Struct"},
+          "denyAll": {"class": "oneof", "oneof": "kind"},
+          "values": {"class": "oneof", "oneof": "kind"}
+        }
+      },
+      "GoogleCloudOrgpolicyV2PolicySpecPolicyRuleStringValues": {
+        "message": "google.cloud.orgpolicy.v2.PolicySpec.PolicyRule.StringValues",
+        "members": {
+          "deniedValues": {"class": "repeated"},
+          "allowedValues": {"class": "repeated"}
+        }
+      },
+      "GoogleTypeExpr": {
+        "message": "google.type.Expr",
+        "members": {
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "expression": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

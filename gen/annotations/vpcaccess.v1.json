@@ -1,0 +1,120 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of vpcaccess:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.vpcaccess.v1"
+    ],
+    "schemas": {
+      "Connector": {
+        "message": "google.cloud.vpcaccess.v1.Connector",
+        "members": {
+          "ipCidrRange": {"class": "scalar"},
+          "minThroughput": {"class": "scalar"},
+          "subnet": {"class": "message"},
+          "network": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "maxThroughput": {"class": "scalar"},
+          "minInstances": {"class": "scalar"},
+          "connectedProjects": {"class": "repeated"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "maxInstances": {"class": "scalar"},
+          "machineType": {"class": "scalar"}
+        }
+      },
+      "ListConnectorsResponse": {
+        "message": "google.cloud.vpcaccess.v1.ListConnectorsResponse",
+        "members": {
+          "connectors": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "labels": {"class": "map"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.vpcaccess.v1.OperationMetadata",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "method": {"class": "scalar"}
+        }
+      },
+      "OperationMetadataV1Alpha1": {
+        "message": null,
+        "unmatched": ["endTime", "insertTime", "method", "target"]
+      },
+      "OperationMetadataV1Beta1": {
+        "message": null,
+        "unmatched": ["createTime", "endTime", "method", "target"]
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "Subnet": {
+        "message": "google.cloud.vpcaccess.v1.Connector.Subnet",
+        "members": {
+          "projectId": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of vpcaccess:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "vpcaccess.projects.locations.connectors.create": {
+      "response": "Connector",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vpcaccess.v1.VpcAccessService/CreateConnector",
+      "match": "path"
+    },
+    "vpcaccess.projects.locations.connectors.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vpcaccess.v1.VpcAccessService/DeleteConnector",
+      "match": "path"
+    },
+    "vpcaccess.projects.locations.connectors.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

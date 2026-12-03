@@ -1,0 +1,45 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of looker:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "looker.projects.locations.instances.backups.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "looker.projects.locations.instances.backups.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "looker.projects.locations.instances.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "looker.projects.locations.instances.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "looker.projects.locations.instances.export": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "looker.projects.locations.instances.import": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "looker.projects.locations.instances.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "looker.projects.locations.instances.restart": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "looker.projects.locations.instances.restore": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "looker.projects.locations.instances.undelete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

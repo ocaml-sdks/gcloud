@@ -1,0 +1,1371 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of apihub:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.apihub.v1"
+    ],
+    "schemas": {
+      "GoogleCloudApihubV1APIMetadata": {
+        "message": "google.cloud.apihub.v1.APIMetadata",
+        "members": {
+          "versions": {"class": "repeated"},
+          "api": {"class": "message"},
+          "originalId": {"class": "scalar"},
+          "originalCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "originalUpdateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudApihubV1ActionExecutionDetail": {
+        "message": "google.cloud.apihub.v1.ActionExecutionDetail",
+        "members": {
+          "actionId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1AdditionalSpecContent": {
+        "message": "google.cloud.apihub.v1.AdditionalSpecContent",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "specContentType": {"class": "enum", "zero": "SPEC_CONTENT_TYPE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "specContents": {"class": "message"},
+          "labels": {"class": "map"}
+        }
+      },
+      "GoogleCloudApihubV1Addon": {
+        "message": "google.cloud.apihub.v1.Addon",
+        "members": {
+          "dataSource": {"class": "enum", "zero": "DATA_SOURCE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "config": {"class": "message"},
+          "state": {"class": "enum", "zero": "ADDON_STATE_UNSPECIFIED"},
+          "boostSpecGeminiRegionId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudApihubV1AddonConfig": {
+        "message": "google.cloud.apihub.v1.AddonConfig",
+        "members": {
+          "allDataAddonConfig": {"class": "oneof", "oneof": "config"},
+          "gatewayPluginAddonConfig": {"class": "oneof", "oneof": "config"}
+        }
+      },
+      "GoogleCloudApihubV1AgentRegistrySyncConfig": {
+        "message": "google.cloud.apihub.v1.ApiHubInstance.Config.AgentRegistrySyncConfig",
+        "members": {
+          "disabled": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1AllDataAddonConfig": {
+        "message": "google.cloud.apihub.v1.AllDataAddonConfig",
+        "members": {
+          "enabled": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1AllowedValue": {
+        "message": "google.cloud.apihub.v1.Attribute.AllowedValue",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "immutable": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1Api": {
+        "message": "google.cloud.apihub.v1.Api",
+        "members": {
+          "targetUser": {"class": "message"},
+          "name": {"class": "scalar"},
+          "documentation": {"class": "message"},
+          "owner": {"class": "message"},
+          "apiTechnicalRequirements": {"class": "message"},
+          "team": {"class": "message"},
+          "sourceMetadata": {"class": "repeated"},
+          "maturityLevel": {"class": "message"},
+          "apiStyle": {"class": "message"},
+          "serviceType": {"class": "message"},
+          "fingerprint": {"class": "scalar"},
+          "selectedVersion": {"class": "scalar"},
+          "versions": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "apiRequirements": {"class": "message"},
+          "apiFunctionalRequirements": {"class": "message"},
+          "businessUnit": {"class": "message"},
+          "attributes": {"class": "map"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudApihubV1ApiData": {
+        "message": "google.cloud.apihub.v1.ApiData",
+        "members": {
+          "apiMetadataList": {"class": "oneof", "oneof": "Data"}
+        }
+      },
+      "GoogleCloudApihubV1ApiHubInstance": {
+        "message": "google.cloud.apihub.v1.ApiHubInstance",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "config": {"class": "message"},
+          "stateMessage": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "GoogleCloudApihubV1ApiHubResource": {
+        "message": "google.cloud.apihub.v1.ApiHubResource",
+        "members": {
+          "definition": {"class": "oneof", "oneof": "resource"},
+          "deployment": {"class": "oneof", "oneof": "resource"},
+          "spec": {"class": "oneof", "oneof": "resource"},
+          "api": {"class": "oneof", "oneof": "resource"},
+          "version": {"class": "oneof", "oneof": "resource"},
+          "operation": {"class": "oneof", "oneof": "resource"}
+        }
+      },
+      "GoogleCloudApihubV1ApiKeyConfig": {
+        "message": "google.cloud.apihub.v1.AuthConfig.ApiKeyConfig",
+        "members": {
+          "apiKey": {"class": "message"},
+          "name": {"class": "scalar"},
+          "httpElementLocation": {"class": "enum", "zero": "HTTP_ELEMENT_LOCATION_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudApihubV1ApiMetadataList": {
+        "message": "google.cloud.apihub.v1.ApiMetadataList",
+        "members": {
+          "apiMetadata": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1ApiOperation": {
+        "message": "google.cloud.apihub.v1.ApiOperation",
+        "members": {
+          "sourceMetadata": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "details": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "attributes": {"class": "map"},
+          "spec": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deployments": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1ApiView": {
+        "message": "google.cloud.apihub.v1.ApiView",
+        "members": {
+          "mcpToolView": {"class": "oneof", "oneof": "view"},
+          "mcpServerView": {"class": "oneof", "oneof": "view"}
+        }
+      },
+      "GoogleCloudApihubV1ApigeeEdgeConfig": {
+        "message": "google.cloud.apihub.v1.ApigeeEdgeConfig",
+        "members": {
+          "environmentFilter": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1ApigeeOPDKConfig": {
+        "message": "google.cloud.apihub.v1.ApigeeOPDKConfig",
+        "members": {
+          "environmentFilter": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1ApigeeXHybridConfig": {
+        "message": "google.cloud.apihub.v1.ApigeeXHybridConfig",
+        "members": {
+          "environmentFilter": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1ApigeeXTargetDetails": {
+        "message": "google.cloud.apihub.v1.ApigeeXTargetDetails",
+        "members": {
+          "metadata": {"class": "message"},
+          "deployedRevision": {"class": "scalar"},
+          "targetProject": {"class": "scalar"},
+          "environment": {"class": "scalar"},
+          "proxy": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1ApplicationIntegrationEndpointDetails": {
+        "message": "google.cloud.apihub.v1.ApplicationIntegrationEndpointDetails",
+        "members": {
+          "uri": {"class": "scalar"},
+          "triggerId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1Attribute": {
+        "message": "google.cloud.apihub.v1.Attribute",
+        "members": {
+          "dataType": {"class": "enum", "zero": "DATA_TYPE_UNSPECIFIED"},
+          "definitionType": {"class": "enum", "zero": "DEFINITION_TYPE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "cardinality": {"class": "scalar"},
+          "allowedValues": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "mandatory": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "scope": {"class": "enum", "zero": "SCOPE_UNSPECIFIED"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1AttributeValues": {
+        "message": "google.cloud.apihub.v1.AttributeValues",
+        "members": {
+          "stringValues": {"class": "oneof", "oneof": "Value"},
+          "attribute": {"class": "scalar"},
+          "uriValues": {"class": "oneof", "oneof": "Value"},
+          "jsonValues": {"class": "oneof", "oneof": "Value"},
+          "enumValues": {"class": "oneof", "oneof": "Value"}
+        }
+      },
+      "GoogleCloudApihubV1AuthConfig": {
+        "message": "google.cloud.apihub.v1.AuthConfig",
+        "members": {
+          "authType": {"class": "enum", "zero": "AUTH_TYPE_UNSPECIFIED"},
+          "googleServiceAccountConfig": {"class": "oneof", "oneof": "config"},
+          "apiKeyConfig": {"class": "oneof", "oneof": "config"},
+          "userPasswordConfig": {"class": "oneof", "oneof": "config"},
+          "oauth2ClientCredentialsConfig": {"class": "oneof", "oneof": "config"}
+        }
+      },
+      "GoogleCloudApihubV1AuthConfigTemplate": {
+        "message": "google.cloud.apihub.v1.Plugin.ConfigTemplate.AuthConfigTemplate",
+        "members": {
+          "serviceAccount": {"class": "message"},
+          "supportedAuthTypes": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1CollectApiDataRequest": {
+        "message": "google.cloud.apihub.v1.CollectApiDataRequest",
+        "members": {
+          "actionId": {"class": "scalar"},
+          "pluginInstance": {"class": "scalar"},
+          "collectionType": {"class": "enum", "zero": "COLLECTION_TYPE_UNSPECIFIED"},
+          "apiData": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1Config": {
+        "message": "google.cloud.apihub.v1.ApiHubInstance.Config",
+        "members": {
+          "disableSearch": {"class": "scalar"},
+          "cmekKeyName": {"class": "scalar"},
+          "agentRegistrySyncConfig": {"class": "message"},
+          "encryptionType": {"class": "enum", "zero": "ENCRYPTION_TYPE_UNSPECIFIED"},
+          "vertexLocation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1ConfigTemplate": {
+        "message": "google.cloud.apihub.v1.Plugin.ConfigTemplate",
+        "members": {
+          "authConfigTemplate": {"class": "message"},
+          "additionalConfigTemplate": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1ConfigValueOption": {
+        "message": "google.cloud.apihub.v1.ConfigValueOption",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1ConfigVariable": {
+        "message": "google.cloud.apihub.v1.ConfigVariable",
+        "members": {
+          "multiSelectValues": {"class": "oneof", "oneof": "value"},
+          "boolValue": {"class": "oneof", "oneof": "value"},
+          "key": {"class": "scalar"},
+          "intValue": {"class": "oneof", "oneof": "value"},
+          "enumValue": {"class": "oneof", "oneof": "value"},
+          "multiStringValues": {"class": "oneof", "oneof": "value"},
+          "stringValue": {"class": "oneof", "oneof": "value"},
+          "multiIntValues": {"class": "oneof", "oneof": "value"},
+          "secretValue": {"class": "oneof", "oneof": "value"}
+        }
+      },
+      "GoogleCloudApihubV1ConfigVariableTemplate": {
+        "message": "google.cloud.apihub.v1.ConfigVariableTemplate",
+        "members": {
+          "required": {"class": "scalar"},
+          "enumOptions": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "multiSelectOptions": {"class": "repeated"},
+          "validationRegex": {"class": "scalar"},
+          "valueType": {"class": "enum", "zero": "VALUE_TYPE_UNSPECIFIED"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1ConfigureAndDeployServerRequest": {
+        "message": "google.cloud.apihub.v1.ConfigureAndDeployServerRequest",
+        "members": {
+          "mcpServerConfig": {"class": "oneof", "oneof": "server_config"}
+        }
+      },
+      "GoogleCloudApihubV1Curation": {
+        "message": "google.cloud.apihub.v1.Curation",
+        "members": {
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "lastExecutionState": {"class": "enum", "zero": "LAST_EXECUTION_STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "endpoint": {"class": "message"},
+          "pluginInstanceActions": {"class": "repeated"},
+          "lastExecutionErrorMessage": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "lastExecutionErrorCode": {"class": "enum", "zero": "ERROR_CODE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudApihubV1CurationConfig": {
+        "message": "google.cloud.apihub.v1.CurationConfig",
+        "members": {
+          "curationType": {"class": "enum", "zero": "CURATION_TYPE_UNSPECIFIED"},
+          "customCuration": {"class": "oneof", "oneof": "curation_config"}
+        }
+      },
+      "GoogleCloudApihubV1CustomCuration": {
+        "message": "google.cloud.apihub.v1.CurationConfig.CustomCuration",
+        "members": {
+          "curation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1Definition": {
+        "message": "google.cloud.apihub.v1.Definition",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "attributes": {"class": "map"},
+          "spec": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "schema": {"class": "oneof", "oneof": "value"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1Dependency": {
+        "message": "google.cloud.apihub.v1.Dependency",
+        "members": {
+          "description": {"class": "scalar"},
+          "discoveryMode": {"class": "enum", "zero": "DISCOVERY_MODE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "consumer": {"class": "message"},
+          "supplier": {"class": "message"},
+          "errorDetail": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "attributes": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudApihubV1DependencyEntityReference": {
+        "message": "google.cloud.apihub.v1.DependencyEntityReference",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "externalApiResourceName": {"class": "oneof", "oneof": "identifier"},
+          "operationResourceName": {"class": "oneof", "oneof": "identifier"}
+        }
+      },
+      "GoogleCloudApihubV1DependencyErrorDetail": {
+        "message": "google.cloud.apihub.v1.DependencyErrorDetail",
+        "members": {
+          "errorTime": {"class": "message", "wkt": "Timestamp"},
+          "error": {"class": "enum", "zero": "ERROR_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudApihubV1Deployment": {
+        "message": "google.cloud.apihub.v1.Deployment",
+        "members": {
+          "managementUrl": {"class": "message"},
+          "resourceUri": {"class": "scalar"},
+          "slo": {"class": "message"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "deploymentType": {"class": "message"},
+          "apiOperations": {"class": "repeated"},
+          "sourceRevision": {"class": "scalar"},
+          "specs": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "sourceProject": {"class": "scalar"},
+          "documentation": {"class": "message"},
+          "apiVersions": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "sourceMetadata": {"class": "repeated"},
+          "attributes": {"class": "map"},
+          "environment": {"class": "message"},
+          "sourceEnvironment": {"class": "scalar"},
+          "endpoints": {"class": "repeated"},
+          "sourceUri": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudApihubV1DeploymentMetadata": {
+        "message": "google.cloud.apihub.v1.DeploymentMetadata",
+        "members": {
+          "originalCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "originalUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "deployment": {"class": "message"},
+          "originalId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1DisablePluginInstanceActionRequest": {
+        "message": "google.cloud.apihub.v1.DisablePluginInstanceActionRequest",
+        "members": {
+          "actionId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1DiscoveredApiObservation": {
+        "message": "google.cloud.apihub.v1.DiscoveredApiObservation",
+        "members": {
+          "origin": {"class": "scalar"},
+          "lastEventDetectedTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "style": {"class": "enum", "zero": "STYLE_UNSPECIFIED"},
+          "sourceMetadata": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "sourceTypes": {"class": "repeated"},
+          "serverIps": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "hostname": {"class": "scalar"},
+          "sourceLocations": {"class": "repeated"},
+          "knownOperationsCount": {"class": "scalar"},
+          "apiOperationCount": {"class": "scalar"},
+          "unknownOperationsCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1DiscoveredApiOperation": {
+        "message": "google.cloud.apihub.v1.DiscoveredApiOperation",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "count": {"class": "scalar"},
+          "matchResults": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "httpOperation": {"class": "oneof", "oneof": "operation"},
+          "classification": {"class": "enum", "zero": "CLASSIFICATION_UNSPECIFIED"},
+          "sourceMetadata": {"class": "message"},
+          "name": {"class": "scalar"},
+          "firstSeenTime": {"class": "message", "wkt": "Timestamp"},
+          "lastSeenTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudApihubV1Documentation": {
+        "message": "google.cloud.apihub.v1.Documentation",
+        "members": {
+          "externalUri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1EnablePluginInstanceActionRequest": {
+        "message": "google.cloud.apihub.v1.EnablePluginInstanceActionRequest",
+        "members": {
+          "actionId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1Endpoint": {
+        "message": "google.cloud.apihub.v1.Endpoint",
+        "members": {
+          "applicationIntegrationEndpointDetails": {"class": "oneof", "oneof": "endpoint_details"}
+        }
+      },
+      "GoogleCloudApihubV1EnumAttributeValues": {
+        "message": "google.cloud.apihub.v1.AttributeValues.EnumAttributeValues",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1EnvironmentFilter": {
+        "message": "google.cloud.apihub.v1.EnvironmentFilter",
+        "members": {
+          "allEnvironments": {"class": "scalar"},
+          "environments": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1ExecutePluginInstanceActionRequest": {
+        "message": "google.cloud.apihub.v1.ExecutePluginInstanceActionRequest",
+        "members": {
+          "actionExecutionDetail": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1ExecutionStatus": {
+        "message": "google.cloud.apihub.v1.ExecutionStatus",
+        "members": {
+          "lastExecution": {"class": "message"},
+          "currentExecutionState": {"class": "enum", "zero": "CURRENT_EXECUTION_STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudApihubV1ExternalApi": {
+        "message": "google.cloud.apihub.v1.ExternalApi",
+        "members": {
+          "endpoints": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "documentation": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "attributes": {"class": "map"},
+          "paths": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1FetchAdditionalSpecContentResponse": {
+        "message": "google.cloud.apihub.v1.FetchAdditionalSpecContentResponse",
+        "members": {
+          "additionalSpecContent": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1FlattenedApiVersionDeploymentView": {
+        "message": "google.cloud.apihub.v1.FlattenedApiVersionDeploymentView",
+        "members": {
+          "version": {"class": "message"},
+          "api": {"class": "message"},
+          "deployment": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1FlattenedApiVersionOperationDeploymentView": {
+        "message": "google.cloud.apihub.v1.FlattenedApiVersionOperationDeploymentView",
+        "members": {
+          "version": {"class": "message"},
+          "deployment": {"class": "message"},
+          "apiOperation": {"class": "message"},
+          "api": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1GatewayPluginAddonConfig": {
+        "message": "google.cloud.apihub.v1.GatewayPluginAddonConfig",
+        "members": {
+          "gatewayPluginConfigs": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1GatewayPluginConfig": {
+        "message": "google.cloud.apihub.v1.GatewayPluginConfig",
+        "members": {
+          "pluginInstance": {"class": "scalar"},
+          "apigeeEdgeConfig": {"class": "oneof", "oneof": "config"},
+          "apigeeOpdkConfig": {"class": "oneof", "oneof": "config"},
+          "apigeeXHybridConfig": {"class": "oneof", "oneof": "config"}
+        }
+      },
+      "GoogleCloudApihubV1GenerateSpecRequest": {
+        "message": null,
+        "unmatched": ["observationWindow"]
+      },
+      "GoogleCloudApihubV1GenerateSpecResponse": {
+        "message": null,
+        "unmatched": ["generatedSpec"]
+      },
+      "GoogleCloudApihubV1GeneratedSpecApi": {
+        "message": null,
+        "unmatched": ["api", "createTime", "deployment", "displayName", "lastSpecGeneratedTime", "name", "source", "spec", "state", "updateTime", "version"]
+      },
+      "GoogleCloudApihubV1GeneratedSpecApiSource": {
+        "message": null,
+        "unmatched": ["sourceDisplayName", "type", "typeDisplayName"]
+      },
+      "GoogleCloudApihubV1GoogleServiceAccountConfig": {
+        "message": "google.cloud.apihub.v1.GoogleServiceAccountConfig",
+        "members": {
+          "serviceAccount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1Header": {
+        "message": "google.cloud.apihub.v1.HttpOperationDetails.Header",
+        "members": {
+          "dataType": {"class": "enum", "zero": "DATA_TYPE_UNSPECIFIED"},
+          "count": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1HostProjectRegistration": {
+        "message": "google.cloud.apihub.v1.HostProjectRegistration",
+        "members": {
+          "gcpProject": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1HostingService": {
+        "message": "google.cloud.apihub.v1.Plugin.HostingService",
+        "members": {
+          "serviceUri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1HttpOperation": {
+        "message": "google.cloud.apihub.v1.HttpOperation",
+        "members": {
+          "path": {"class": "message"},
+          "method": {"class": "enum", "zero": "METHOD_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudApihubV1HttpOperationConfig": {
+        "message": "google.cloud.apihub.v1.OperationConfig.HttpOperationConfig",
+        "members": {
+          "spec": {"class": "scalar"},
+          "path": {"class": "scalar"},
+          "method": {"class": "enum", "zero": "METHOD_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudApihubV1HttpOperationDetails": {
+        "message": "google.cloud.apihub.v1.HttpOperationDetails",
+        "members": {
+          "response": {"class": "message"},
+          "pathParams": {"class": "repeated"},
+          "queryParams": {"class": "map"},
+          "httpOperation": {"class": "message"},
+          "request": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1HttpRequest": {
+        "message": "google.cloud.apihub.v1.HttpOperationDetails.HttpRequest",
+        "members": {
+          "headers": {"class": "map"}
+        }
+      },
+      "GoogleCloudApihubV1HttpResponse": {
+        "message": "google.cloud.apihub.v1.HttpOperationDetails.HttpResponse",
+        "members": {
+          "headers": {"class": "map"},
+          "responseCodes": {"class": "map"}
+        }
+      },
+      "GoogleCloudApihubV1Issue": {
+        "message": "google.cloud.apihub.v1.Issue",
+        "members": {
+          "range": {"class": "message"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"},
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"},
+          "path": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1LastExecution": {
+        "message": "google.cloud.apihub.v1.ExecutionStatus.LastExecution",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "errorMessage": {"class": "scalar"},
+          "resultMetadata": {"class": "scalar"},
+          "result": {"class": "enum", "zero": "RESULT_UNSPECIFIED"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudApihubV1LintResponse": {
+        "message": "google.cloud.apihub.v1.LintResponse",
+        "members": {
+          "state": {"class": "enum", "zero": "LINT_STATE_UNSPECIFIED"},
+          "linter": {"class": "enum", "zero": "LINTER_UNSPECIFIED"},
+          "summary": {"class": "repeated"},
+          "issues": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "source": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1ListAddonsResponse": {
+        "message": "google.cloud.apihub.v1.ListAddonsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "addons": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1ListApiOperationsResponse": {
+        "message": "google.cloud.apihub.v1.ListApiOperationsResponse",
+        "members": {
+          "apiOperations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1ListApisResponse": {
+        "message": "google.cloud.apihub.v1.ListApisResponse",
+        "members": {
+          "apis": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1ListAttributesResponse": {
+        "message": "google.cloud.apihub.v1.ListAttributesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "attributes": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1ListCurationsResponse": {
+        "message": "google.cloud.apihub.v1.ListCurationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "curations": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1ListDependenciesResponse": {
+        "message": "google.cloud.apihub.v1.ListDependenciesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "dependencies": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1ListDeploymentsResponse": {
+        "message": "google.cloud.apihub.v1.ListDeploymentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "deployments": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1ListDiscoveredApiObservationsResponse": {
+        "message": "google.cloud.apihub.v1.ListDiscoveredApiObservationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "discoveredApiObservations": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1ListDiscoveredApiOperationsResponse": {
+        "message": "google.cloud.apihub.v1.ListDiscoveredApiOperationsResponse",
+        "members": {
+          "discoveredApiOperations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1ListExternalApisResponse": {
+        "message": "google.cloud.apihub.v1.ListExternalApisResponse",
+        "members": {
+          "externalApis": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1ListGeneratedSpecApisResponse": {
+        "message": null,
+        "unmatched": ["generatedSpecApis", "nextPageToken"]
+      },
+      "GoogleCloudApihubV1ListHostProjectRegistrationsResponse": {
+        "message": "google.cloud.apihub.v1.ListHostProjectRegistrationsResponse",
+        "members": {
+          "hostProjectRegistrations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1ListPluginInstancesResponse": {
+        "message": "google.cloud.apihub.v1.ListPluginInstancesResponse",
+        "members": {
+          "pluginInstances": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1ListPluginsResponse": {
+        "message": "google.cloud.apihub.v1.ListPluginsResponse",
+        "members": {
+          "plugins": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1ListRuntimeProjectAttachmentsResponse": {
+        "message": "google.cloud.apihub.v1.ListRuntimeProjectAttachmentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "runtimeProjectAttachments": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1ListSpecsResponse": {
+        "message": "google.cloud.apihub.v1.ListSpecsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "specs": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1ListVersionsResponse": {
+        "message": "google.cloud.apihub.v1.ListVersionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "versions": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1LookupApiHubInstanceResponse": {
+        "message": "google.cloud.apihub.v1.LookupApiHubInstanceResponse",
+        "members": {
+          "apiHubInstance": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1LookupRuntimeProjectAttachmentResponse": {
+        "message": "google.cloud.apihub.v1.LookupRuntimeProjectAttachmentResponse",
+        "members": {
+          "runtimeProjectAttachment": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1ManageAddonConfigRequest": {
+        "message": "google.cloud.apihub.v1.ManageAddonConfigRequest",
+        "members": {
+          "config": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1ManagePluginInstanceSourceDataRequest": {
+        "message": "google.cloud.apihub.v1.ManagePluginInstanceSourceDataRequest",
+        "members": {
+          "action": {"class": "enum", "zero": "ACTION_UNSPECIFIED"},
+          "relativePath": {"class": "scalar"},
+          "dataType": {"class": "enum", "zero": "DATA_TYPE_UNSPECIFIED"},
+          "data": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1MatchResult": {
+        "message": "google.cloud.apihub.v1.DiscoveredApiOperation.MatchResult",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1McpServerConfig": {
+        "message": "google.cloud.apihub.v1.McpServerConfig",
+        "members": {
+          "apigeeXTargetDetails": {"class": "oneof", "oneof": "target"},
+          "tools": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1McpTool": {
+        "message": "google.cloud.apihub.v1.McpTool",
+        "members": {
+          "name": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "outputSchema": {"class": "message"},
+          "description": {"class": "scalar"},
+          "annotations": {"class": "message"},
+          "inputSchema": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1McpToolConfig": {
+        "message": "google.cloud.apihub.v1.McpServerConfig.McpToolConfig",
+        "members": {
+          "operation": {"class": "message"},
+          "toolId": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1MetaData": {
+        "message": "google.cloud.apihub.v1.ApigeeXTargetDetails.MetaData",
+        "members": {
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1MultiIntValues": {
+        "message": "google.cloud.apihub.v1.ConfigVariable.MultiIntValues",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1MultiSelectValues": {
+        "message": "google.cloud.apihub.v1.ConfigVariable.MultiSelectValues",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1MultiStringValues": {
+        "message": "google.cloud.apihub.v1.ConfigVariable.MultiStringValues",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1Oauth2ClientCredentialsConfig": {
+        "message": "google.cloud.apihub.v1.AuthConfig.Oauth2ClientCredentialsConfig",
+        "members": {
+          "clientId": {"class": "scalar"},
+          "clientSecret": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1OpenApiSpecDetails": {
+        "message": "google.cloud.apihub.v1.OpenApiSpecDetails",
+        "members": {
+          "owner": {"class": "message"},
+          "format": {"class": "enum", "zero": "FORMAT_UNSPECIFIED"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1OperationConfig": {
+        "message": "google.cloud.apihub.v1.OperationConfig",
+        "members": {
+          "httpOperation": {"class": "oneof", "oneof": "identifier"},
+          "operation": {"class": "oneof", "oneof": "identifier"}
+        }
+      },
+      "GoogleCloudApihubV1OperationDetails": {
+        "message": "google.cloud.apihub.v1.OperationDetails",
+        "members": {
+          "documentation": {"class": "message"},
+          "description": {"class": "scalar"},
+          "httpOperation": {"class": "oneof", "oneof": "operation"},
+          "mcpTool": {"class": "oneof", "oneof": "operation"},
+          "deprecated": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1OperationMetadata": {
+        "message": "google.cloud.apihub.v1.OperationMetadata",
+        "members": {
+          "verb": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "statusMessage": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1OperationSchema": {
+        "message": "google.cloud.apihub.v1.OperationSchema",
+        "members": {
+          "jsonSchema": {"class": "oneof", "wkt": "Struct", "oneof": "value"}
+        }
+      },
+      "GoogleCloudApihubV1Owner": {
+        "message": "google.cloud.apihub.v1.Owner",
+        "members": {
+          "email": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1Path": {
+        "message": "google.cloud.apihub.v1.Path",
+        "members": {
+          "description": {"class": "scalar"},
+          "path": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1PathParam": {
+        "message": "google.cloud.apihub.v1.HttpOperationDetails.PathParam",
+        "members": {
+          "dataType": {"class": "enum", "zero": "DATA_TYPE_UNSPECIFIED"},
+          "position": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1Plugin": {
+        "message": "google.cloud.apihub.v1.Plugin",
+        "members": {
+          "ownershipType": {"class": "enum", "zero": "OWNERSHIP_TYPE_UNSPECIFIED"},
+          "documentation": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "hostingService": {"class": "message"},
+          "pluginCategory": {"class": "enum", "zero": "PLUGIN_CATEGORY_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "actionsConfig": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "type": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "configTemplate": {"class": "message"},
+          "gatewayType": {"class": "enum", "zero": "GATEWAY_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudApihubV1PluginActionConfig": {
+        "message": "google.cloud.apihub.v1.PluginActionConfig",
+        "members": {
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "triggerMode": {"class": "enum", "zero": "TRIGGER_MODE_UNSPECIFIED"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1PluginInstance": {
+        "message": "google.cloud.apihub.v1.PluginInstance",
+        "members": {
+          "authConfig": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "actions": {"class": "repeated"},
+          "sourceEnvironmentsConfig": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "errorMessage": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "additionalConfig": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "sourceProjectId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1PluginInstanceAction": {
+        "message": "google.cloud.apihub.v1.PluginInstanceAction",
+        "members": {
+          "scheduleTimeZone": {"class": "scalar"},
+          "actionId": {"class": "scalar"},
+          "scheduleCronExpression": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "curationConfig": {"class": "message"},
+          "hubInstanceAction": {"class": "oneof", "oneof": "action_status"},
+          "serviceAccount": {"class": "scalar"},
+          "resourceConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1PluginInstanceActionID": {
+        "message": "google.cloud.apihub.v1.Curation.PluginInstanceActionID",
+        "members": {
+          "actionId": {"class": "scalar"},
+          "pluginInstance": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1PluginInstanceActionSource": {
+        "message": "google.cloud.apihub.v1.SourceMetadata.PluginInstanceActionSource",
+        "members": {
+          "actionId": {"class": "scalar"},
+          "pluginInstance": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1Point": {
+        "message": "google.cloud.apihub.v1.Point",
+        "members": {
+          "character": {"class": "scalar"},
+          "line": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1QueryParam": {
+        "message": "google.cloud.apihub.v1.HttpOperationDetails.QueryParam",
+        "members": {
+          "count": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "dataType": {"class": "enum", "zero": "DATA_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudApihubV1Range": {
+        "message": "google.cloud.apihub.v1.Range",
+        "members": {
+          "end": {"class": "message"},
+          "start": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1ResourceConfig": {
+        "message": "google.cloud.apihub.v1.PluginInstanceAction.ResourceConfig",
+        "members": {
+          "actionType": {"class": "enum", "zero": "ACTION_TYPE_UNSPECIFIED"},
+          "pubsubTopic": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1RetrieveApiViewsResponse": {
+        "message": "google.cloud.apihub.v1.RetrieveApiViewsResponse",
+        "members": {
+          "apiViews": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1RuntimeProjectAttachment": {
+        "message": "google.cloud.apihub.v1.RuntimeProjectAttachment",
+        "members": {
+          "name": {"class": "scalar"},
+          "runtimeProject": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudApihubV1Schema": {
+        "message": "google.cloud.apihub.v1.Schema",
+        "members": {
+          "rawValue": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1SearchResourcesRequest": {
+        "message": "google.cloud.apihub.v1.SearchResourcesRequest",
+        "members": {
+          "query": {"class": "scalar"},
+          "pageSize": {"class": "scalar"},
+          "pageToken": {"class": "scalar"},
+          "filter": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1SearchResourcesResponse": {
+        "message": "google.cloud.apihub.v1.SearchResourcesResponse",
+        "members": {
+          "searchResults": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1SearchResult": {
+        "message": "google.cloud.apihub.v1.SearchResult",
+        "members": {
+          "resource": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1Secret": {
+        "message": "google.cloud.apihub.v1.Secret",
+        "members": {
+          "secretVersion": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1SourceEnvironment": {
+        "message": "google.cloud.apihub.v1.SourceEnvironment",
+        "members": {
+          "sourceEnvironment": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "sourceEnvironmentUri": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudApihubV1SourceMetadata": {
+        "message": "google.cloud.apihub.v1.SourceMetadata",
+        "members": {
+          "pluginInstanceActionSource": {"class": "oneof", "oneof": "source"},
+          "sourceType": {"class": "enum", "zero": "SOURCE_TYPE_UNSPECIFIED"},
+          "originalResourceUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "originalResourceCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "originalResourceId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1Spec": {
+        "message": "google.cloud.apihub.v1.Spec",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "specType": {"class": "message"},
+          "lintResponse": {"class": "message"},
+          "attributes": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deployments": {"class": "repeated"},
+          "details": {"class": "message"},
+          "documentation": {"class": "message"},
+          "additionalSpecContents": {"class": "repeated"},
+          "contents": {"class": "message"},
+          "name": {"class": "scalar"},
+          "parsingMode": {"class": "enum", "zero": "PARSING_MODE_UNSPECIFIED"},
+          "sourceMetadata": {"class": "repeated"},
+          "sourceUri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1SpecContents": {
+        "message": "google.cloud.apihub.v1.SpecContents",
+        "members": {
+          "contents": {"class": "scalar"},
+          "mimeType": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1SpecDetails": {
+        "message": "google.cloud.apihub.v1.SpecDetails",
+        "members": {
+          "description": {"class": "scalar"},
+          "openApiSpecDetails": {"class": "oneof", "oneof": "details"}
+        }
+      },
+      "GoogleCloudApihubV1SpecMetadata": {
+        "message": "google.cloud.apihub.v1.SpecMetadata",
+        "members": {
+          "spec": {"class": "message"},
+          "originalId": {"class": "scalar"},
+          "deploymentResourceUris": {"class": "repeated"},
+          "originalCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "originalUpdateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudApihubV1StringAttributeValues": {
+        "message": "google.cloud.apihub.v1.AttributeValues.StringAttributeValues",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudApihubV1StyleGuide": {
+        "message": "google.cloud.apihub.v1.StyleGuide",
+        "members": {
+          "contents": {"class": "message"},
+          "name": {"class": "scalar"},
+          "linter": {"class": "enum", "zero": "LINTER_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudApihubV1StyleGuideContents": {
+        "message": "google.cloud.apihub.v1.StyleGuideContents",
+        "members": {
+          "contents": {"class": "scalar"},
+          "mimeType": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1SummaryEntry": {
+        "message": "google.cloud.apihub.v1.LintResponse.SummaryEntry",
+        "members": {
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"},
+          "count": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudApihubV1ToolAnnotations": {
+        "message": "google.cloud.apihub.v1.ToolAnnotations",
+        "members": {
+          "title": {"class": "scalar"},
+          "destructiveHint": {"class": "optional"},
+          "additionalHints": {"class": "map"},
+          "openWorldHint": {"class": "optional"},
+          "idempotentHint": {"class": "optional"},
+          "readOnlyHint": {"class": "optional"}
+        }
+      },
+      "GoogleCloudApihubV1UserPasswordConfig": {
+        "message": "google.cloud.apihub.v1.AuthConfig.UserPasswordConfig",
+        "members": {
+          "username": {"class": "scalar"},
+          "password": {"class": "message"}
+        }
+      },
+      "GoogleCloudApihubV1Version": {
+        "message": "google.cloud.apihub.v1.Version",
+        "members": {
+          "accreditation": {"class": "message"},
+          "deployments": {"class": "repeated"},
+          "compliance": {"class": "message"},
+          "specs": {"class": "repeated"},
+          "apiOperations": {"class": "repeated"},
+          "selectedDeployment": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "lifecycle": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "sourceMetadata": {"class": "repeated"},
+          "attributes": {"class": "map"},
+          "name": {"class": "scalar"},
+          "documentation": {"class": "message"},
+          "definitions": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudApihubV1VersionMetadata": {
+        "message": "google.cloud.apihub.v1.VersionMetadata",
+        "members": {
+          "originalCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "originalUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "specs": {"class": "repeated"},
+          "version": {"class": "message"},
+          "originalId": {"class": "scalar"},
+          "deployments": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudCommonOperationMetadata": {
+        "message": "google.cloud.common.OperationMetadata",
+        "members": {
+          "verb": {"class": "scalar"},
+          "statusDetail": {"class": "scalar"},
+          "cancelRequested": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudLocationListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudLocationLocation": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeInterval": {
+        "message": "google.type.Interval",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of apihub:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "apihub.projects.locations.addons.manageConfig": {
+      "response": "GoogleCloudApihubV1Addon",
+      "metadata": "GoogleCloudApihubV1OperationMetadata",
+      "rpc": "google.cloud.apihub.v1.ApiHubAddon/ManageAddonConfig",
+      "match": "path"
+    },
+    "apihub.projects.locations.apiHubInstances.create": {
+      "response": "GoogleCloudApihubV1ApiHubInstance",
+      "metadata": "GoogleCloudApihubV1OperationMetadata",
+      "rpc": "google.cloud.apihub.v1.Provisioning/CreateApiHubInstance",
+      "match": "path"
+    },
+    "apihub.projects.locations.apiHubInstances.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudApihubV1OperationMetadata",
+      "rpc": "google.cloud.apihub.v1.Provisioning/DeleteApiHubInstance",
+      "match": "path"
+    },
+    "apihub.projects.locations.apiHubInstances.patch": {
+      "response": "GoogleCloudApihubV1ApiHubInstance",
+      "metadata": "GoogleCloudApihubV1OperationMetadata",
+      "rpc": "google.cloud.apihub.v1.Provisioning/UpdateApiHubInstance",
+      "match": "path"
+    },
+    "apihub.projects.locations.collectApiData": {
+      "response": null,
+      "metadata": "GoogleCloudApihubV1OperationMetadata",
+      "rpc": "google.cloud.apihub.v1.ApiHubCollect/CollectApiData",
+      "match": "path",
+      "why": "response_type CollectApiDataResponse is not a schema of the document"
+    },
+    "apihub.projects.locations.plugins.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudApihubV1OperationMetadata",
+      "rpc": "google.cloud.apihub.v1.ApiHubPlugin/DeletePlugin",
+      "match": "path"
+    },
+    "apihub.projects.locations.plugins.instances.create": {
+      "response": "GoogleCloudApihubV1PluginInstance",
+      "metadata": "GoogleCloudApihubV1OperationMetadata",
+      "rpc": "google.cloud.apihub.v1.ApiHubPlugin/CreatePluginInstance",
+      "match": "path"
+    },
+    "apihub.projects.locations.plugins.instances.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudApihubV1OperationMetadata",
+      "rpc": "google.cloud.apihub.v1.ApiHubPlugin/DeletePluginInstance",
+      "match": "path"
+    },
+    "apihub.projects.locations.plugins.instances.disableAction": {
+      "response": null,
+      "metadata": "GoogleCloudApihubV1OperationMetadata",
+      "rpc": "google.cloud.apihub.v1.ApiHubPlugin/DisablePluginInstanceAction",
+      "match": "path",
+      "why": "response_type DisablePluginInstanceActionResponse is not a schema of the document"
+    },
+    "apihub.projects.locations.plugins.instances.enableAction": {
+      "response": null,
+      "metadata": "GoogleCloudApihubV1OperationMetadata",
+      "rpc": "google.cloud.apihub.v1.ApiHubPlugin/EnablePluginInstanceAction",
+      "match": "path",
+      "why": "response_type EnablePluginInstanceActionResponse is not a schema of the document"
+    },
+    "apihub.projects.locations.plugins.instances.executeAction": {
+      "response": null,
+      "metadata": "GoogleCloudApihubV1OperationMetadata",
+      "rpc": "google.cloud.apihub.v1.ApiHubPlugin/ExecutePluginInstanceAction",
+      "match": "path",
+      "why": "response_type ExecutePluginInstanceActionResponse is not a schema of the document"
+    },
+    "apihub.projects.locations.servers.configureAndDeployServer": {
+      "response": null,
+      "metadata": "GoogleCloudApihubV1OperationMetadata",
+      "rpc": "google.cloud.apihub.v1.ApiHub/ConfigureAndDeployServer",
+      "match": "path",
+      "why": "response_type ConfigureAndDeployServerResponse is not a schema of the document"
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of iap:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.iap.v1"
+    ],
+    "schemas": {
+      "AccessDeniedPageSettings": {
+        "message": "google.cloud.iap.v1.AccessDeniedPageSettings",
+        "members": {
+          "remediationTokenGenerationEnabled": {"class": "optional", "wrapper": "BoolValue"},
+          "generateTroubleshootingUri": {"class": "message", "wrapper": "BoolValue"},
+          "accessDeniedPageUri": {"class": "message", "wrapper": "StringValue"}
+        }
+      },
+      "AccessSettings": {
+        "message": "google.cloud.iap.v1.AccessSettings",
+        "members": {
+          "allowedDomainsSettings": {"class": "message"},
+          "corsSettings": {"class": "message"},
+          "oauthSettings": {"class": "message"},
+          "reauthSettings": {"class": "message"},
+          "identitySources": {"class": "repeated"},
+          "gcipSettings": {"class": "message"},
+          "workforceIdentitySettings": {"class": "message"}
+        },
+        "unmatched": ["policyDelegationSettings"]
+      },
+      "AllowedDomainsSettings": {
+        "message": "google.cloud.iap.v1.AllowedDomainsSettings",
+        "members": {
+          "domains": {"class": "repeated"},
+          "enable": {"class": "optional"}
+        }
+      },
+      "ApplicationSettings": {
+        "message": "google.cloud.iap.v1.ApplicationSettings",
+        "members": {
+          "attributePropagationSettings": {"class": "message"},
+          "accessDeniedPageSettings": {"class": "message"},
+          "csmSettings": {"class": "message"},
+          "cookieDomain": {"class": "message", "wrapper": "StringValue"}
+        }
+      },
+      "AttributePropagationSettings": {
+        "message": "google.cloud.iap.v1.AttributePropagationSettings",
+        "members": {
+          "expression": {"class": "optional"},
+          "enable": {"class": "optional"},
+          "outputCredentials": {"class": "repeated"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"}
+        }
+      },
+      "Brand": {
+        "message": "google.cloud.iap.v1.Brand",
+        "members": {
+          "orgInternalOnly": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "applicationTitle": {"class": "scalar"},
+          "supportEmail": {"class": "scalar"}
+        }
+      },
+      "CorsSettings": {
+        "message": "google.cloud.iap.v1.CorsSettings",
+        "members": {
+          "allowHttpOptions": {"class": "message", "wrapper": "BoolValue"}
+        }
+      },
+      "CsmSettings": {
+        "message": "google.cloud.iap.v1.CsmSettings",
+        "members": {
+          "rctokenAud": {"class": "message", "wrapper": "StringValue"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "title": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GcipSettings": {
+        "message": "google.cloud.iap.v1.GcipSettings",
+        "members": {
+          "tenantIds": {"class": "repeated"},
+          "loginPageUri": {"class": "message", "wrapper": "StringValue"}
+        }
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "IapSettings": {
+        "message": "google.cloud.iap.v1.IapSettings",
+        "members": {
+          "name": {"class": "scalar"},
+          "applicationSettings": {"class": "message"},
+          "accessSettings": {"class": "message"}
+        }
+      },
+      "IdentityAwareProxyClient": {
+        "message": "google.cloud.iap.v1.IdentityAwareProxyClient",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "secret": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ListBrandsResponse": {
+        "message": "google.cloud.iap.v1.ListBrandsResponse",
+        "members": {
+          "brands": {"class": "repeated"}
+        }
+      },
+      "ListIdentityAwareProxyClientsResponse": {
+        "message": "google.cloud.iap.v1.ListIdentityAwareProxyClientsResponse",
+        "members": {
+          "identityAwareProxyClients": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListTunnelDestGroupsResponse": {
+        "message": "google.cloud.iap.v1.ListTunnelDestGroupsResponse",
+        "members": {
+          "tunnelDestGroups": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "NextStateOfTags": {
+        "message": null,
+        "unmatched": ["tagsFullState", "tagsFullStateForChildResource", "tagsPartialState"]
+      },
+      "OAuth2": {
+        "message": "google.cloud.iap.v1.OAuth2",
+        "members": {
+          "clientId": {"class": "scalar"},
+          "clientSecretSha256": {"class": "scalar"},
+          "clientSecret": {"class": "scalar"}
+        }
+      },
+      "OAuthSettings": {
+        "message": "google.cloud.iap.v1.OAuthSettings",
+        "members": {
+          "clientSecret": {"class": "message", "wrapper": "StringValue"},
+          "clientId": {"class": "message", "wrapper": "StringValue"},
+          "loginHint": {"class": "message", "wrapper": "StringValue"},
+          "programmaticClients": {"class": "repeated"},
+          "clientSecretSha256": {"class": "message", "wrapper": "StringValue"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "version": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "bindings": {"class": "repeated"}
+        }
+      },
+      "PolicyDelegationSettings": {
+        "message": null,
+        "unmatched": ["iamPermission", "iamServiceName", "policyName", "resource"]
+      },
+      "PolicyName": {
+        "message": null,
+        "unmatched": ["id", "region", "type"]
+      },
+      "ReauthSettings": {
+        "message": "google.cloud.iap.v1.ReauthSettings",
+        "members": {
+          "policyType": {"class": "enum", "zero": "POLICY_TYPE_UNSPECIFIED"},
+          "method": {"class": "enum", "zero": "METHOD_UNSPECIFIED"},
+          "maxAge": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "Resource": {
+        "message": null,
+        "unmatched": ["expectedNextState", "labels", "locations", "name", "nextStateOfTags", "service", "type"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"}
+        }
+      },
+      "TagsFullState": {
+        "message": null,
+        "unmatched": ["tags"]
+      },
+      "TagsFullStateForChildResource": {
+        "message": null,
+        "unmatched": ["tags"]
+      },
+      "TagsPartialState": {
+        "message": null,
+        "unmatched": ["tagKeysToRemove", "tagsToUpsert"]
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TunnelDestGroup": {
+        "message": "google.cloud.iap.v1.TunnelDestGroup",
+        "members": {
+          "cidrs": {"class": "repeated"},
+          "fqdns": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "WorkforceIdentitySettings": {
+        "message": "google.cloud.iap.v1.WorkforceIdentitySettings",
+        "members": {
+          "workforcePools": {"class": "repeated"},
+          "oauth2": {"class": "message"}
+        }
+      }
+    }
+  }
+}

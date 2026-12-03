@@ -1,0 +1,33 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of serviceconsumermanagement:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "serviceconsumermanagement.services.tenancyUnits.addProject": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "serviceconsumermanagement.services.tenancyUnits.applyProjectConfig": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "serviceconsumermanagement.services.tenancyUnits.attachProject": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "serviceconsumermanagement.services.tenancyUnits.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "serviceconsumermanagement.services.tenancyUnits.deleteProject": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "serviceconsumermanagement.services.tenancyUnits.removeProject": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "serviceconsumermanagement.services.tenancyUnits.undeleteProject": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

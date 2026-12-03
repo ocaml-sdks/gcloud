@@ -1,0 +1,274 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of assuredworkloads:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.assuredworkloads.v1"
+    ],
+    "schemas": {
+      "GoogleCloudAssuredworkloadsV1AcknowledgeViolationRequest": {
+        "message": "google.cloud.assuredworkloads.v1.AcknowledgeViolationRequest",
+        "members": {
+          "comment": {"class": "scalar"},
+          "nonCompliantOrgPolicy": {"class": "scalar"}
+        },
+        "unmatched": ["acknowledgeType", "view"]
+      },
+      "GoogleCloudAssuredworkloadsV1AnalyzeWorkloadMoveResponse": {
+        "message": null,
+        "unmatched": ["assetMoveAnalyses", "nextPageToken"]
+      },
+      "GoogleCloudAssuredworkloadsV1ApplyWorkloadUpdateOperationMetadata": {
+        "message": null,
+        "unmatched": ["action", "createTime", "updateName"]
+      },
+      "GoogleCloudAssuredworkloadsV1ApplyWorkloadUpdateRequest": {
+        "message": null,
+        "unmatched": ["action"]
+      },
+      "GoogleCloudAssuredworkloadsV1ApplyWorkloadUpdateResponse": {
+        "message": null,
+        "unmatched": ["appliedUpdate"]
+      },
+      "GoogleCloudAssuredworkloadsV1AssetMoveAnalysis": {
+        "message": null,
+        "unmatched": ["analysisGroups", "asset", "assetType"]
+      },
+      "GoogleCloudAssuredworkloadsV1CreateWorkloadOperationMetadata": {
+        "message": "google.cloud.assuredworkloads.v1.CreateWorkloadOperationMetadata",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "parent": {"class": "scalar"},
+          "complianceRegime": {"class": "enum", "zero": "COMPLIANCE_REGIME_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudAssuredworkloadsV1ListViolationsResponse": {
+        "message": "google.cloud.assuredworkloads.v1.ListViolationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "violations": {"class": "repeated"}
+        },
+        "unmatched": ["totalSize"]
+      },
+      "GoogleCloudAssuredworkloadsV1ListWorkloadUpdatesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "workloadUpdates"]
+      },
+      "GoogleCloudAssuredworkloadsV1ListWorkloadsResponse": {
+        "message": "google.cloud.assuredworkloads.v1.ListWorkloadsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "workloads": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudAssuredworkloadsV1MoveAnalysisGroup": {
+        "message": null,
+        "unmatched": ["analysisResult", "displayName", "error"]
+      },
+      "GoogleCloudAssuredworkloadsV1MoveAnalysisResult": {
+        "message": null,
+        "unmatched": ["blockers", "warnings"]
+      },
+      "GoogleCloudAssuredworkloadsV1MoveImpact": {
+        "message": null,
+        "unmatched": ["detail"]
+      },
+      "GoogleCloudAssuredworkloadsV1MutatePartnerPermissionsRequest": {
+        "message": null,
+        "unmatched": ["etag", "partnerPermissions", "updateMask"]
+      },
+      "GoogleCloudAssuredworkloadsV1OrgPolicy": {
+        "message": null,
+        "unmatched": ["constraint", "inherit", "reset", "resource", "rule"]
+      },
+      "GoogleCloudAssuredworkloadsV1OrgPolicyPolicyRule": {
+        "message": null,
+        "unmatched": ["allowAll", "denyAll", "enforce", "values"]
+      },
+      "GoogleCloudAssuredworkloadsV1OrgPolicyPolicyRuleStringValues": {
+        "message": null,
+        "unmatched": ["allowedValues", "deniedValues"]
+      },
+      "GoogleCloudAssuredworkloadsV1OrgPolicyUpdate": {
+        "message": null,
+        "unmatched": ["appliedPolicy", "suggestedPolicy"]
+      },
+      "GoogleCloudAssuredworkloadsV1RestrictAllowedResourcesRequest": {
+        "message": "google.cloud.assuredworkloads.v1.RestrictAllowedResourcesRequest",
+        "members": {
+          "restrictionType": {"class": "enum", "zero": "RESTRICTION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudAssuredworkloadsV1UpdateDetails": {
+        "message": null,
+        "unmatched": ["orgPolicyUpdate"]
+      },
+      "GoogleCloudAssuredworkloadsV1Violation": {
+        "message": "google.cloud.assuredworkloads.v1.Violation",
+        "members": {
+          "category": {"class": "scalar"},
+          "nonCompliantOrgPolicy": {"class": "scalar"},
+          "beginTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "auditLogLink": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "resolveTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "exceptionAuditLogLink": {"class": "scalar"},
+          "orgPolicyConstraint": {"class": "scalar"},
+          "acknowledged": {"class": "scalar"},
+          "remediation": {"class": "message"},
+          "description": {"class": "scalar"},
+          "acknowledgementTime": {"class": "optional", "wkt": "Timestamp"}
+        },
+        "unmatched": ["affectedFrameworks", "associatedOrgPolicyViolationId", "childResourceViolationCount", "exceptionContexts", "parentProjectNumber", "remediationMarkdown", "resourceName", "resourceType", "violationType"]
+      },
+      "GoogleCloudAssuredworkloadsV1ViolationExceptionContext": {
+        "message": null,
+        "unmatched": ["acknowledgementTime", "comment", "userName"]
+      },
+      "GoogleCloudAssuredworkloadsV1ViolationRemediation": {
+        "message": "google.cloud.assuredworkloads.v1.Violation.Remediation",
+        "members": {
+          "instructions": {"class": "message"},
+          "compliantValues": {"class": "repeated"},
+          "remediationType": {"class": "enum", "zero": "REMEDIATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudAssuredworkloadsV1ViolationRemediationInstructions": {
+        "message": "google.cloud.assuredworkloads.v1.Violation.Remediation.Instructions",
+        "members": {
+          "gcloudInstructions": {"class": "message"},
+          "consoleInstructions": {"class": "message"}
+        }
+      },
+      "GoogleCloudAssuredworkloadsV1ViolationRemediationInstructionsConsole": {
+        "message": "google.cloud.assuredworkloads.v1.Violation.Remediation.Instructions.Console",
+        "members": {
+          "steps": {"class": "repeated"},
+          "consoleUris": {"class": "repeated"},
+          "additionalLinks": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudAssuredworkloadsV1ViolationRemediationInstructionsGcloud": {
+        "message": "google.cloud.assuredworkloads.v1.Violation.Remediation.Instructions.Gcloud",
+        "members": {
+          "steps": {"class": "repeated"},
+          "additionalLinks": {"class": "repeated"},
+          "gcloudCommands": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudAssuredworkloadsV1Workload": {
+        "message": "google.cloud.assuredworkloads.v1.Workload",
+        "members": {
+          "resources": {"class": "repeated"},
+          "kajEnrollmentState": {"class": "enum", "zero": "KAJ_ENROLLMENT_STATE_UNSPECIFIED"},
+          "compliantButDisallowedServices": {"class": "repeated"},
+          "kmsSettings": {"class": "message"},
+          "name": {"class": "scalar"},
+          "resourceSettings": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "provisionedResourcesParent": {"class": "scalar"},
+          "partner": {"class": "enum", "zero": "PARTNER_UNSPECIFIED"},
+          "billingAccount": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "complianceRegime": {"class": "enum", "zero": "COMPLIANCE_REGIME_UNSPECIFIED"},
+          "saaEnrollmentResponse": {"class": "message"},
+          "labels": {"class": "map"},
+          "enableSovereignControls": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        },
+        "unmatched": ["complianceStatus", "ekmProvisioningResponse", "partnerPermissions", "partnerServicesBillingAccount", "resourceMonitoringEnabled", "violationNotificationsEnabled", "workloadOptions"]
+      },
+      "GoogleCloudAssuredworkloadsV1WorkloadComplianceStatus": {
+        "message": null,
+        "unmatched": ["acknowledgedResourceViolationCount", "acknowledgedViolationCount", "activeResourceViolationCount", "activeViolationCount"]
+      },
+      "GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponse": {
+        "message": null,
+        "unmatched": ["ekmProvisioningErrorDomain", "ekmProvisioningErrorMapping", "ekmProvisioningState"]
+      },
+      "GoogleCloudAssuredworkloadsV1WorkloadKMSSettings": {
+        "message": "google.cloud.assuredworkloads.v1.Workload.KMSSettings",
+        "members": {
+          "nextRotationTime": {"class": "message", "wkt": "Timestamp"},
+          "rotationPeriod": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "GoogleCloudAssuredworkloadsV1WorkloadPartnerPermissions": {
+        "message": null,
+        "unmatched": ["accessTransparencyLogsSupportCaseViewer", "assuredWorkloadsMonitoring", "dataLogsViewer", "serviceAccessApprover"]
+      },
+      "GoogleCloudAssuredworkloadsV1WorkloadResourceInfo": {
+        "message": "google.cloud.assuredworkloads.v1.Workload.ResourceInfo",
+        "members": {
+          "resourceId": {"class": "scalar"},
+          "resourceType": {"class": "enum", "zero": "RESOURCE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudAssuredworkloadsV1WorkloadResourceSettings": {
+        "message": "google.cloud.assuredworkloads.v1.Workload.ResourceSettings",
+        "members": {
+          "resourceId": {"class": "scalar"},
+          "resourceType": {"class": "enum", "zero": "RESOURCE_TYPE_UNSPECIFIED"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudAssuredworkloadsV1WorkloadSaaEnrollmentResponse": {
+        "message": "google.cloud.assuredworkloads.v1.Workload.SaaEnrollmentResponse",
+        "members": {
+          "setupStatus": {"class": "optional", "zero": "SETUP_STATE_UNSPECIFIED"},
+          "setupErrors": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudAssuredworkloadsV1WorkloadUpdate": {
+        "message": null,
+        "unmatched": ["createTime", "details", "name", "state", "updateTime"]
+      },
+      "GoogleCloudAssuredworkloadsV1WorkloadWorkloadOptions": {
+        "message": null,
+        "unmatched": ["kajEnrollmentType"]
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of assuredworkloads:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "assuredworkloads.organizations.locations.workloads.create": {
+      "response": "GoogleCloudAssuredworkloadsV1Workload",
+      "metadata": "GoogleCloudAssuredworkloadsV1CreateWorkloadOperationMetadata",
+      "rpc": "google.cloud.assuredworkloads.v1.AssuredWorkloadsService/CreateWorkload",
+      "match": "path"
+    },
+    "assuredworkloads.organizations.locations.workloads.updates.apply": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

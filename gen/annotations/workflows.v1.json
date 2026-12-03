@@ -1,0 +1,131 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of workflows:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.workflows.v1"
+    ],
+    "schemas": {
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListWorkflowRevisionsResponse": {
+        "message": "google.cloud.workflows.v1.ListWorkflowRevisionsResponse",
+        "members": {
+          "workflows": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListWorkflowsResponse": {
+        "message": "google.cloud.workflows.v1.ListWorkflowsResponse",
+        "members": {
+          "workflows": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.workflows.v1.OperationMetadata",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "StateError": {
+        "message": "google.cloud.workflows.v1.Workflow.StateError",
+        "members": {
+          "details": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "Workflow": {
+        "message": "google.cloud.workflows.v1.Workflow",
+        "members": {
+          "revisionCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "cryptoKeyName": {"class": "scalar"},
+          "sourceContents": {"class": "oneof", "oneof": "source_code"},
+          "allKmsKeysVersions": {"class": "repeated"},
+          "callLogLevel": {"class": "enum", "zero": "CALL_LOG_LEVEL_UNSPECIFIED"},
+          "allKmsKeys": {"class": "repeated"},
+          "serviceAccount": {"class": "scalar"},
+          "stateError": {"class": "message"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "cryptoKeyVersion": {"class": "scalar"},
+          "executionHistoryLevel": {"class": "enum", "zero": "EXECUTION_HISTORY_LEVEL_UNSPECIFIED"},
+          "userEnvVars": {"class": "map"},
+          "revisionId": {"class": "scalar"},
+          "tags": {"class": "map"},
+          "description": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of workflows:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "workflows.projects.locations.workflows.create": {
+      "response": "Workflow",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workflows.v1.Workflows/CreateWorkflow",
+      "match": "path"
+    },
+    "workflows.projects.locations.workflows.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workflows.v1.Workflows/DeleteWorkflow",
+      "match": "path"
+    },
+    "workflows.projects.locations.workflows.patch": {
+      "response": "Workflow",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workflows.v1.Workflows/UpdateWorkflow",
+      "match": "path"
+    }
+  }
+}

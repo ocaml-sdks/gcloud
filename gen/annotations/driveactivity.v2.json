@@ -1,0 +1,430 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of driveactivity:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.apps.drive.activity.v2"
+    ],
+    "schemas": {
+      "Action": {
+        "message": "google.apps.drive.activity.v2.Action",
+        "members": {
+          "timestamp": {"class": "oneof", "wkt": "Timestamp", "oneof": "time"},
+          "target": {"class": "message"},
+          "timeRange": {"class": "oneof", "oneof": "time"},
+          "actor": {"class": "message"},
+          "detail": {"class": "message"}
+        }
+      },
+      "ActionDetail": {
+        "message": "google.apps.drive.activity.v2.ActionDetail",
+        "members": {
+          "appliedLabelChange": {"class": "oneof", "oneof": "action_detail"},
+          "reference": {"class": "oneof", "oneof": "action_detail"},
+          "move": {"class": "oneof", "oneof": "action_detail"},
+          "permissionChange": {"class": "oneof", "oneof": "action_detail"},
+          "settingsChange": {"class": "oneof", "oneof": "action_detail"},
+          "rename": {"class": "oneof", "oneof": "action_detail"},
+          "dlpChange": {"class": "oneof", "oneof": "action_detail"},
+          "delete": {"class": "oneof", "oneof": "action_detail"},
+          "comment": {"class": "oneof", "oneof": "action_detail"},
+          "create": {"class": "oneof", "oneof": "action_detail"},
+          "restore": {"class": "oneof", "oneof": "action_detail"},
+          "edit": {"class": "oneof", "oneof": "action_detail"}
+        }
+      },
+      "Actor": {
+        "message": "google.apps.drive.activity.v2.Actor",
+        "members": {
+          "administrator": {"class": "oneof", "oneof": "type"},
+          "system": {"class": "oneof", "oneof": "type"},
+          "impersonation": {"class": "oneof", "oneof": "type"},
+          "anonymous": {"class": "oneof", "oneof": "type"},
+          "user": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "ApplicationReference": {
+        "message": "google.apps.drive.activity.v2.ApplicationReference",
+        "members": {
+          "type": {"class": "enum", "zero": "UNSPECIFIED_REFERENCE_TYPE"}
+        }
+      },
+      "AppliedLabelChange": {
+        "message": "google.apps.drive.activity.v2.AppliedLabelChange",
+        "members": {
+          "changes": {"class": "repeated"}
+        }
+      },
+      "AppliedLabelChangeDetail": {
+        "message": "google.apps.drive.activity.v2.AppliedLabelChange.AppliedLabelChangeDetail",
+        "members": {
+          "title": {"class": "scalar"},
+          "fieldChanges": {"class": "repeated"},
+          "types": {"class": "repeated"},
+          "label": {"class": "scalar"}
+        }
+      },
+      "Assignment": {
+        "message": "google.apps.drive.activity.v2.Comment.Assignment",
+        "members": {
+          "assignedUser": {"class": "message"},
+          "subtype": {"class": "enum", "zero": "SUBTYPE_UNSPECIFIED"}
+        }
+      },
+      "Comment": {
+        "message": "google.apps.drive.activity.v2.Comment",
+        "members": {
+          "assignment": {"class": "oneof", "oneof": "type"},
+          "suggestion": {"class": "oneof", "oneof": "type"},
+          "post": {"class": "oneof", "oneof": "type"},
+          "mentionedUsers": {"class": "repeated"}
+        }
+      },
+      "ConsolidationStrategy": {
+        "message": "google.apps.drive.activity.v2.ConsolidationStrategy",
+        "members": {
+          "none": {"class": "oneof", "oneof": "strategy"},
+          "legacy": {"class": "oneof", "oneof": "strategy"}
+        }
+      },
+      "Copy": {
+        "message": "google.apps.drive.activity.v2.Create.Copy",
+        "members": {
+          "originalObject": {"class": "message"}
+        }
+      },
+      "Create": {
+        "message": "google.apps.drive.activity.v2.Create",
+        "members": {
+          "new": {"class": "oneof", "oneof": "origin"},
+          "copy": {"class": "oneof", "oneof": "origin"},
+          "upload": {"class": "oneof", "oneof": "origin"}
+        }
+      },
+      "DataLeakPreventionChange": {
+        "message": "google.apps.drive.activity.v2.DataLeakPreventionChange",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Date": {
+        "message": "google.apps.drive.activity.v2.AppliedLabelChange.AppliedLabelChangeDetail.FieldValueChange.FieldValue.Date",
+        "members": {
+          "value": {"class": "optional", "wkt": "Timestamp"}
+        }
+      },
+      "Delete": {
+        "message": "google.apps.drive.activity.v2.Delete",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Domain": {
+        "message": "google.apps.drive.activity.v2.Domain",
+        "members": {
+          "name": {"class": "scalar"},
+          "legacyId": {"class": "scalar"}
+        }
+      },
+      "Drive": {
+        "message": "google.apps.drive.activity.v2.Drive",
+        "members": {
+          "title": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "root": {"class": "message"}
+        }
+      },
+      "DriveActivity": {
+        "message": "google.apps.drive.activity.v2.DriveActivity",
+        "members": {
+          "actions": {"class": "repeated"},
+          "primaryActionDetail": {"class": "message"},
+          "actors": {"class": "repeated"},
+          "timestamp": {"class": "oneof", "wkt": "Timestamp", "oneof": "time"},
+          "timeRange": {"class": "oneof", "oneof": "time"},
+          "targets": {"class": "repeated"}
+        }
+      },
+      "DriveFolder": {
+        "message": "google.apps.drive.activity.v2.DriveItem.DriveFolder",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "DriveItem": {
+        "message": "google.apps.drive.activity.v2.DriveItem",
+        "members": {
+          "mimeType": {"class": "scalar"},
+          "driveFile": {"class": "oneof", "oneof": "item_type"},
+          "folder": {"class": "message"},
+          "owner": {"class": "message"},
+          "driveFolder": {"class": "oneof", "oneof": "item_type"},
+          "name": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "file": {"class": "message"}
+        }
+      },
+      "DriveItemReference": {
+        "message": "google.apps.drive.activity.v2.DriveItemReference",
+        "members": {
+          "folder": {"class": "message"},
+          "title": {"class": "scalar"},
+          "file": {"class": "message"},
+          "driveFile": {"class": "oneof", "oneof": "item_type"},
+          "driveFolder": {"class": "oneof", "oneof": "item_type"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "DriveReference": {
+        "message": "google.apps.drive.activity.v2.DriveReference",
+        "members": {
+          "name": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "FieldValue": {
+        "message": "google.apps.drive.activity.v2.AppliedLabelChange.AppliedLabelChangeDetail.FieldValueChange.FieldValue",
+        "members": {
+          "selectionList": {"class": "oneof", "oneof": "value"},
+          "date": {"class": "oneof", "oneof": "value"},
+          "userList": {"class": "oneof", "oneof": "value"},
+          "textList": {"class": "oneof", "oneof": "value"},
+          "integer": {"class": "oneof", "oneof": "value"},
+          "user": {"class": "oneof", "oneof": "value"},
+          "selection": {"class": "oneof", "oneof": "value"},
+          "text": {"class": "oneof", "oneof": "value"}
+        }
+      },
+      "FieldValueChange": {
+        "message": "google.apps.drive.activity.v2.AppliedLabelChange.AppliedLabelChangeDetail.FieldValueChange",
+        "members": {
+          "oldValue": {"class": "optional"},
+          "displayName": {"class": "optional"},
+          "newValue": {"class": "optional"},
+          "fieldId": {"class": "optional"}
+        }
+      },
+      "FileComment": {
+        "message": "google.apps.drive.activity.v2.FileComment",
+        "members": {
+          "legacyCommentId": {"class": "scalar"},
+          "legacyDiscussionId": {"class": "scalar"},
+          "linkToDiscussion": {"class": "scalar"},
+          "parent": {"class": "message"}
+        }
+      },
+      "Folder": {
+        "message": "google.apps.drive.activity.v2.DriveItem.Folder",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Group": {
+        "message": "google.apps.drive.activity.v2.Group",
+        "members": {
+          "email": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "Impersonation": {
+        "message": "google.apps.drive.activity.v2.Impersonation",
+        "members": {
+          "impersonatedUser": {"class": "message"}
+        }
+      },
+      "Integer": {
+        "message": "google.apps.drive.activity.v2.AppliedLabelChange.AppliedLabelChangeDetail.FieldValueChange.FieldValue.Integer",
+        "members": {
+          "value": {"class": "optional"}
+        }
+      },
+      "KnownUser": {
+        "message": "google.apps.drive.activity.v2.User.KnownUser",
+        "members": {
+          "isCurrentUser": {"class": "scalar"},
+          "personName": {"class": "scalar"}
+        }
+      },
+      "Move": {
+        "message": "google.apps.drive.activity.v2.Move",
+        "members": {
+          "addedParents": {"class": "repeated"},
+          "removedParents": {"class": "repeated"}
+        }
+      },
+      "Owner": {
+        "message": "google.apps.drive.activity.v2.Owner",
+        "members": {
+          "teamDrive": {"class": "message"},
+          "user": {"class": "oneof", "oneof": "owner"},
+          "drive": {"class": "oneof", "oneof": "owner"},
+          "domain": {"class": "message"}
+        }
+      },
+      "Permission": {
+        "message": "google.apps.drive.activity.v2.Permission",
+        "members": {
+          "user": {"class": "oneof", "oneof": "scope"},
+          "allowDiscovery": {"class": "scalar"},
+          "group": {"class": "oneof", "oneof": "scope"},
+          "domain": {"class": "oneof", "oneof": "scope"},
+          "anyone": {"class": "oneof", "oneof": "scope"},
+          "role": {"class": "enum", "zero": "ROLE_UNSPECIFIED"}
+        }
+      },
+      "PermissionChange": {
+        "message": "google.apps.drive.activity.v2.PermissionChange",
+        "members": {
+          "removedPermissions": {"class": "repeated"},
+          "addedPermissions": {"class": "repeated"}
+        }
+      },
+      "Post": {
+        "message": "google.apps.drive.activity.v2.Comment.Post",
+        "members": {
+          "subtype": {"class": "enum", "zero": "SUBTYPE_UNSPECIFIED"}
+        }
+      },
+      "QueryDriveActivityRequest": {
+        "message": "google.apps.drive.activity.v2.QueryDriveActivityRequest",
+        "members": {
+          "filter": {"class": "scalar"},
+          "pageSize": {"class": "scalar"},
+          "pageToken": {"class": "scalar"},
+          "ancestorName": {"class": "oneof", "oneof": "key"},
+          "consolidationStrategy": {"class": "message"},
+          "itemName": {"class": "oneof", "oneof": "key"}
+        }
+      },
+      "QueryDriveActivityResponse": {
+        "message": "google.apps.drive.activity.v2.QueryDriveActivityResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "activities": {"class": "repeated"}
+        }
+      },
+      "Rename": {
+        "message": "google.apps.drive.activity.v2.Rename",
+        "members": {
+          "newTitle": {"class": "scalar"},
+          "oldTitle": {"class": "scalar"}
+        }
+      },
+      "Restore": {
+        "message": "google.apps.drive.activity.v2.Restore",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "RestrictionChange": {
+        "message": "google.apps.drive.activity.v2.SettingsChange.RestrictionChange",
+        "members": {
+          "newRestriction": {"class": "enum", "zero": "RESTRICTION_UNSPECIFIED"},
+          "feature": {"class": "enum", "zero": "FEATURE_UNSPECIFIED"}
+        }
+      },
+      "Selection": {
+        "message": "google.apps.drive.activity.v2.AppliedLabelChange.AppliedLabelChangeDetail.FieldValueChange.FieldValue.Selection",
+        "members": {
+          "value": {"class": "optional"},
+          "displayName": {"class": "optional"}
+        }
+      },
+      "SelectionList": {
+        "message": "google.apps.drive.activity.v2.AppliedLabelChange.AppliedLabelChangeDetail.FieldValueChange.FieldValue.SelectionList",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      },
+      "SettingsChange": {
+        "message": "google.apps.drive.activity.v2.SettingsChange",
+        "members": {
+          "restrictionChanges": {"class": "repeated"}
+        }
+      },
+      "SingleUser": {
+        "message": "google.apps.drive.activity.v2.AppliedLabelChange.AppliedLabelChangeDetail.FieldValueChange.FieldValue.SingleUser",
+        "members": {
+          "value": {"class": "optional"}
+        }
+      },
+      "Suggestion": {
+        "message": "google.apps.drive.activity.v2.Comment.Suggestion",
+        "members": {
+          "subtype": {"class": "enum", "zero": "SUBTYPE_UNSPECIFIED"}
+        }
+      },
+      "SystemEvent": {
+        "message": "google.apps.drive.activity.v2.SystemEvent",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Target": {
+        "message": "google.apps.drive.activity.v2.Target",
+        "members": {
+          "driveItem": {"class": "oneof", "oneof": "object"},
+          "fileComment": {"class": "oneof", "oneof": "object"},
+          "drive": {"class": "oneof", "oneof": "object"},
+          "teamDrive": {"class": "message"}
+        }
+      },
+      "TargetReference": {
+        "message": "google.apps.drive.activity.v2.TargetReference",
+        "members": {
+          "driveItem": {"class": "oneof", "oneof": "object"},
+          "teamDrive": {"class": "message"},
+          "drive": {"class": "oneof", "oneof": "object"}
+        }
+      },
+      "TeamDrive": {
+        "message": "google.apps.drive.activity.v2.TeamDrive",
+        "members": {
+          "name": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "root": {"class": "message"}
+        }
+      },
+      "TeamDriveReference": {
+        "message": "google.apps.drive.activity.v2.TeamDriveReference",
+        "members": {
+          "title": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Text": {
+        "message": "google.apps.drive.activity.v2.AppliedLabelChange.AppliedLabelChangeDetail.FieldValueChange.FieldValue.Text",
+        "members": {
+          "value": {"class": "optional"}
+        }
+      },
+      "TextList": {
+        "message": "google.apps.drive.activity.v2.AppliedLabelChange.AppliedLabelChangeDetail.FieldValueChange.FieldValue.TextList",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      },
+      "TimeRange": {
+        "message": "google.apps.drive.activity.v2.TimeRange",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "User": {
+        "message": "google.apps.drive.activity.v2.User",
+        "members": {
+          "knownUser": {"class": "oneof", "oneof": "type"},
+          "deletedUser": {"class": "oneof", "oneof": "type"},
+          "unknownUser": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "UserList": {
+        "message": "google.apps.drive.activity.v2.AppliedLabelChange.AppliedLabelChangeDetail.FieldValueChange.FieldValue.UserList",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      }
+    }
+  }
+}

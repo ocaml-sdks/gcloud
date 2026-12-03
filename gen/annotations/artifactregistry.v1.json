@@ -1,0 +1,865 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of artifactregistry:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.devtools.artifactregistry.v1"
+    ],
+    "schemas": {
+      "AptArtifact": {
+        "message": "google.devtools.artifactregistry.v1.AptArtifact",
+        "members": {
+          "architecture": {"class": "scalar"},
+          "component": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "controlFile": {"class": "scalar"},
+          "packageName": {"class": "scalar"},
+          "packageType": {"class": "enum", "zero": "PACKAGE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "AptRepository": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository",
+        "members": {
+          "publicRepository": {"class": "oneof", "oneof": "upstream"},
+          "customRepository": {"class": "oneof", "oneof": "upstream"}
+        }
+      },
+      "Attachment": {
+        "message": "google.devtools.artifactregistry.v1.Attachment",
+        "members": {
+          "target": {"class": "scalar"},
+          "ociVersionName": {"class": "scalar"},
+          "files": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "attachmentNamespace": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "BatchDeleteVersionsMetadata": {
+        "message": "google.devtools.artifactregistry.v1.BatchDeleteVersionsMetadata",
+        "members": {
+          "failedVersions": {"class": "repeated"}
+        }
+      },
+      "BatchDeleteVersionsRequest": {
+        "message": "google.devtools.artifactregistry.v1.BatchDeleteVersionsRequest",
+        "members": {
+          "names": {"class": "repeated"},
+          "validateOnly": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "CheckPrewarmedArtifactRequest": {
+        "message": null,
+        "unmatched": ["streamLocation", "tag", "version"]
+      },
+      "CheckPrewarmedArtifactResponse": {
+        "message": null,
+        "unmatched": ["prewarmedArtifact"]
+      },
+      "CleanupPolicy": {
+        "message": "google.devtools.artifactregistry.v1.CleanupPolicy",
+        "members": {
+          "condition": {"class": "oneof", "oneof": "condition_type"},
+          "action": {"class": "enum", "zero": "ACTION_UNSPECIFIED"},
+          "mostRecentVersions": {"class": "oneof", "oneof": "condition_type"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "CleanupPolicyCondition": {
+        "message": "google.devtools.artifactregistry.v1.CleanupPolicyCondition",
+        "members": {
+          "tagPrefixes": {"class": "repeated"},
+          "packageNamePrefixes": {"class": "repeated"},
+          "newerThan": {"class": "optional", "wkt": "Duration"},
+          "olderThan": {"class": "optional", "wkt": "Duration"},
+          "versionNamePrefixes": {"class": "repeated"},
+          "tagState": {"class": "optional", "zero": "TAG_STATE_UNSPECIFIED"}
+        }
+      },
+      "CleanupPolicyMostRecentVersions": {
+        "message": "google.devtools.artifactregistry.v1.CleanupPolicyMostRecentVersions",
+        "members": {
+          "packageNamePrefixes": {"class": "repeated"},
+          "keepCount": {"class": "optional"}
+        }
+      },
+      "CommonRemoteRepository": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.CommonRemoteRepository",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "DockerImage": {
+        "message": "google.devtools.artifactregistry.v1.DockerImage",
+        "members": {
+          "name": {"class": "scalar"},
+          "imageManifests": {"class": "repeated"},
+          "uri": {"class": "scalar"},
+          "mediaType": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "tags": {"class": "repeated"},
+          "artifactType": {"class": "scalar"},
+          "imageSizeBytes": {"class": "scalar"},
+          "uploadTime": {"class": "message", "wkt": "Timestamp"},
+          "buildTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "DockerRepository": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository",
+        "members": {
+          "publicRepository": {"class": "oneof", "oneof": "upstream", "zero": "PUBLIC_REPOSITORY_UNSPECIFIED"},
+          "customRepository": {"class": "oneof", "oneof": "upstream"}
+        }
+      },
+      "DockerRepositoryConfig": {
+        "message": "google.devtools.artifactregistry.v1.Repository.DockerRepositoryConfig",
+        "members": {
+          "immutableTags": {"class": "scalar"}
+        }
+      },
+      "ExportArtifactMetadata": {
+        "message": "google.devtools.artifactregistry.v1.ExportArtifactMetadata",
+        "members": {
+          "exportedFiles": {"class": "repeated"}
+        }
+      },
+      "ExportArtifactRequest": {
+        "message": "google.devtools.artifactregistry.v1.ExportArtifactRequest",
+        "members": {
+          "gcsPath": {"class": "oneof", "oneof": "destination"},
+          "sourceVersion": {"class": "oneof", "oneof": "source_artifact"},
+          "sourceTag": {"class": "oneof", "oneof": "source_artifact"}
+        }
+      },
+      "ExportArtifactResponse": {
+        "message": "google.devtools.artifactregistry.v1.ExportArtifactResponse",
+        "members": {
+          "exportedVersion": {"class": "message"}
+        }
+      },
+      "ExportedFile": {
+        "message": "google.devtools.artifactregistry.v1.ExportArtifactMetadata.ExportedFile",
+        "members": {
+          "name": {"class": "scalar"},
+          "gcsObjectPath": {"class": "oneof", "oneof": "destination"},
+          "hashes": {"class": "repeated"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "expression": {"class": "scalar"}
+        }
+      },
+      "GenericArtifact": {
+        "message": "google.devtools.artifactregistry.v1.GenericArtifact",
+        "members": {
+          "version": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoModule": {
+        "message": "google.devtools.artifactregistry.v1.GoModule",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "GoogetArtifact": {
+        "message": null,
+        "unmatched": ["architecture", "name", "packageName"]
+      },
+      "GoogleDevtoolsArtifactregistryV1File": {
+        "message": "google.devtools.artifactregistry.v1.File",
+        "members": {
+          "hashes": {"class": "repeated"},
+          "sizeBytes": {"class": "scalar"},
+          "owner": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "fetchTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryCustomRepository": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.CustomRepository",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepository": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.PublicRepository",
+        "members": {
+          "repositoryBase": {"class": "enum", "zero": "REPOSITORY_BASE_UNSPECIFIED"},
+          "repositoryPath": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigDockerRepositoryCustomRepository": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository.CustomRepository",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigMavenRepositoryCustomRepository": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository.CustomRepository",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigNpmRepositoryCustomRepository": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository.CustomRepository",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigPythonRepositoryCustomRepository": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository.CustomRepository",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryCustomRepository": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.CustomRepository",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryPublicRepository": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.PublicRepository",
+        "members": {
+          "repositoryBase": {"class": "enum", "zero": "REPOSITORY_BASE_UNSPECIFIED"},
+          "repositoryPath": {"class": "scalar"}
+        }
+      },
+      "GoogleDevtoolsArtifactregistryV1Rule": {
+        "message": "google.devtools.artifactregistry.v1.Rule",
+        "members": {
+          "name": {"class": "scalar"},
+          "action": {"class": "enum", "zero": "ACTION_UNSPECIFIED"},
+          "condition": {"class": "message"},
+          "packageId": {"class": "scalar"},
+          "operation": {"class": "enum", "zero": "OPERATION_UNSPECIFIED"}
+        }
+      },
+      "Hash": {
+        "message": "google.devtools.artifactregistry.v1.Hash",
+        "members": {
+          "value": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "HASH_TYPE_UNSPECIFIED"}
+        }
+      },
+      "ImageManifest": {
+        "message": "google.devtools.artifactregistry.v1.ImageManifest",
+        "members": {
+          "architecture": {"class": "scalar"},
+          "os": {"class": "scalar"},
+          "osVersion": {"class": "scalar"},
+          "digest": {"class": "scalar"},
+          "mediaType": {"class": "scalar"},
+          "variant": {"class": "scalar"},
+          "osFeatures": {"class": "repeated"}
+        }
+      },
+      "ImportAptArtifactsErrorInfo": {
+        "message": "google.devtools.artifactregistry.v1.ImportAptArtifactsErrorInfo",
+        "members": {
+          "error": {"class": "message"},
+          "gcsSource": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "ImportAptArtifactsGcsSource": {
+        "message": "google.devtools.artifactregistry.v1.ImportAptArtifactsGcsSource",
+        "members": {
+          "uris": {"class": "repeated"},
+          "useWildcards": {"class": "scalar"}
+        }
+      },
+      "ImportAptArtifactsRequest": {
+        "message": "google.devtools.artifactregistry.v1.ImportAptArtifactsRequest",
+        "members": {
+          "gcsSource": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "ImportAptArtifactsResponse": {
+        "message": "google.devtools.artifactregistry.v1.ImportAptArtifactsResponse",
+        "members": {
+          "aptArtifacts": {"class": "repeated"},
+          "errors": {"class": "repeated"}
+        }
+      },
+      "ImportGoogetArtifactsErrorInfo": {
+        "message": null,
+        "unmatched": ["error", "gcsSource"]
+      },
+      "ImportGoogetArtifactsGcsSource": {
+        "message": null,
+        "unmatched": ["uris", "useWildcards"]
+      },
+      "ImportGoogetArtifactsRequest": {
+        "message": null,
+        "unmatched": ["gcsSource"]
+      },
+      "ImportGoogetArtifactsResponse": {
+        "message": null,
+        "unmatched": ["errors", "googetArtifacts"]
+      },
+      "ImportYumArtifactsErrorInfo": {
+        "message": "google.devtools.artifactregistry.v1.ImportYumArtifactsErrorInfo",
+        "members": {
+          "gcsSource": {"class": "oneof", "oneof": "source"},
+          "error": {"class": "message"}
+        }
+      },
+      "ImportYumArtifactsGcsSource": {
+        "message": "google.devtools.artifactregistry.v1.ImportYumArtifactsGcsSource",
+        "members": {
+          "useWildcards": {"class": "scalar"},
+          "uris": {"class": "repeated"}
+        }
+      },
+      "ImportYumArtifactsRequest": {
+        "message": "google.devtools.artifactregistry.v1.ImportYumArtifactsRequest",
+        "members": {
+          "gcsSource": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "ImportYumArtifactsResponse": {
+        "message": "google.devtools.artifactregistry.v1.ImportYumArtifactsResponse",
+        "members": {
+          "errors": {"class": "repeated"},
+          "yumArtifacts": {"class": "repeated"}
+        }
+      },
+      "KfpArtifact": {
+        "message": "google.devtools.artifactregistry.v1.KfpArtifact",
+        "members": {
+          "version": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ListAttachmentsResponse": {
+        "message": "google.devtools.artifactregistry.v1.ListAttachmentsResponse",
+        "members": {
+          "attachments": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDockerImagesResponse": {
+        "message": "google.devtools.artifactregistry.v1.ListDockerImagesResponse",
+        "members": {
+          "dockerImages": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListFilesResponse": {
+        "message": "google.devtools.artifactregistry.v1.ListFilesResponse",
+        "members": {
+          "files": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListMavenArtifactsResponse": {
+        "message": "google.devtools.artifactregistry.v1.ListMavenArtifactsResponse",
+        "members": {
+          "mavenArtifacts": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListNpmPackagesResponse": {
+        "message": "google.devtools.artifactregistry.v1.ListNpmPackagesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "npmPackages": {"class": "repeated"}
+        }
+      },
+      "ListPackagesResponse": {
+        "message": "google.devtools.artifactregistry.v1.ListPackagesResponse",
+        "members": {
+          "packages": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListPrewarmedArtifactsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "prewarmedArtifacts"]
+      },
+      "ListPythonPackagesResponse": {
+        "message": "google.devtools.artifactregistry.v1.ListPythonPackagesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "pythonPackages": {"class": "repeated"}
+        }
+      },
+      "ListRepositoriesResponse": {
+        "message": "google.devtools.artifactregistry.v1.ListRepositoriesResponse",
+        "members": {
+          "repositories": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListRulesResponse": {
+        "message": "google.devtools.artifactregistry.v1.ListRulesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "rules": {"class": "repeated"}
+        }
+      },
+      "ListTagsResponse": {
+        "message": "google.devtools.artifactregistry.v1.ListTagsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "tags": {"class": "repeated"}
+        }
+      },
+      "ListVersionsResponse": {
+        "message": "google.devtools.artifactregistry.v1.ListVersionsResponse",
+        "members": {
+          "versions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "MavenArtifact": {
+        "message": "google.devtools.artifactregistry.v1.MavenArtifact",
+        "members": {
+          "artifactId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "pomUri": {"class": "scalar"},
+          "groupId": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "MavenRepository": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository",
+        "members": {
+          "publicRepository": {"class": "oneof", "oneof": "upstream", "zero": "PUBLIC_REPOSITORY_UNSPECIFIED"},
+          "customRepository": {"class": "oneof", "oneof": "upstream"}
+        }
+      },
+      "MavenRepositoryConfig": {
+        "message": "google.devtools.artifactregistry.v1.Repository.MavenRepositoryConfig",
+        "members": {
+          "versionPolicy": {"class": "enum", "zero": "VERSION_POLICY_UNSPECIFIED"},
+          "allowSnapshotOverwrites": {"class": "scalar"}
+        }
+      },
+      "NpmPackage": {
+        "message": "google.devtools.artifactregistry.v1.NpmPackage",
+        "members": {
+          "packageName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "tags": {"class": "repeated"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "NpmRepository": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository",
+        "members": {
+          "publicRepository": {"class": "oneof", "oneof": "upstream", "zero": "PUBLIC_REPOSITORY_UNSPECIFIED"},
+          "customRepository": {"class": "oneof", "oneof": "upstream"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Package": {
+        "message": "google.devtools.artifactregistry.v1.Package",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "annotations": {"class": "map"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "PlatformLogsConfig": {
+        "message": null,
+        "unmatched": ["loggingState", "severityLevel"]
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "version": {"class": "scalar"},
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "PrewarmArtifactRequest": {
+        "message": null,
+        "unmatched": ["force", "platform", "retentionDays", "streamLocation", "tag", "version"]
+      },
+      "PrewarmArtifactResponse": {
+        "message": null,
+        "unmatched": ["prewarmedArtifact"]
+      },
+      "PrewarmPlatform": {
+        "message": null,
+        "unmatched": ["architecture", "os"]
+      },
+      "PrewarmedArtifact": {
+        "message": null,
+        "unmatched": ["createTime", "errorMessage", "expirationTime", "location", "sizeBytes", "state", "uri"]
+      },
+      "ProjectConfig": {
+        "message": null,
+        "unmatched": ["name", "platformLogsConfig"]
+      },
+      "ProjectSettings": {
+        "message": "google.devtools.artifactregistry.v1.ProjectSettings",
+        "members": {
+          "pullPercent": {"class": "scalar"},
+          "legacyRedirectionState": {"class": "enum", "zero": "REDIRECTION_STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "PythonPackage": {
+        "message": "google.devtools.artifactregistry.v1.PythonPackage",
+        "members": {
+          "name": {"class": "scalar"},
+          "uri": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "version": {"class": "scalar"},
+          "packageName": {"class": "scalar"}
+        }
+      },
+      "PythonRepository": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository",
+        "members": {
+          "publicRepository": {"class": "oneof", "oneof": "upstream", "zero": "PUBLIC_REPOSITORY_UNSPECIFIED"},
+          "customRepository": {"class": "oneof", "oneof": "upstream"}
+        }
+      },
+      "RemoteRepositoryConfig": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig",
+        "members": {
+          "pythonRepository": {"class": "oneof", "oneof": "remote_source"},
+          "dockerRepository": {"class": "oneof", "oneof": "remote_source"},
+          "commonRepository": {"class": "oneof", "oneof": "remote_source"},
+          "yumRepository": {"class": "oneof", "oneof": "remote_source"},
+          "description": {"class": "scalar"},
+          "mavenRepository": {"class": "oneof", "oneof": "remote_source"},
+          "upstreamCredentials": {"class": "message"},
+          "npmRepository": {"class": "oneof", "oneof": "remote_source"},
+          "aptRepository": {"class": "oneof", "oneof": "remote_source"},
+          "disableUpstreamValidation": {"class": "scalar"}
+        },
+        "unmatched": ["noCache"]
+      },
+      "RemovePrewarmedArtifactRequest": {
+        "message": null,
+        "unmatched": ["streamLocation", "tag", "version"]
+      },
+      "RemovePrewarmedArtifactResponse": {
+        "message": null,
+        "unmatched": ["prewarmedArtifact"]
+      },
+      "Repository": {
+        "message": "google.devtools.artifactregistry.v1.Repository",
+        "members": {
+          "disallowUnspecifiedMode": {"class": "scalar"},
+          "remoteRepositoryConfig": {"class": "oneof", "oneof": "mode_config"},
+          "cleanupPolicies": {"class": "map"},
+          "vulnerabilityScanningConfig": {"class": "message"},
+          "mavenConfig": {"class": "oneof", "oneof": "format_config"},
+          "labels": {"class": "map"},
+          "cleanupPolicyDryRun": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "mode": {"class": "enum", "zero": "MODE_UNSPECIFIED"},
+          "satisfiesPzi": {"class": "scalar"},
+          "dockerConfig": {"class": "oneof", "oneof": "format_config"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "sizeBytes": {"class": "scalar"},
+          "kmsKeyName": {"class": "scalar"},
+          "virtualRepositoryConfig": {"class": "oneof", "oneof": "mode_config"},
+          "satisfiesPzs": {"class": "scalar"},
+          "format": {"class": "enum", "zero": "FORMAT_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "registryUri": {"class": "scalar"}
+        },
+        "unmatched": ["platformLogsConfig"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "Tag": {
+        "message": "google.devtools.artifactregistry.v1.Tag",
+        "members": {
+          "name": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "UploadAptArtifactMediaResponse": {
+        "message": null,
+        "unmatched": ["operation"]
+      },
+      "UploadAptArtifactResponse": {
+        "message": null,
+        "unmatched": ["aptArtifacts"]
+      },
+      "UploadFileMediaResponse": {
+        "message": null,
+        "unmatched": ["operation"]
+      },
+      "UploadFileRequest": {
+        "message": null,
+        "unmatched": ["fileId", "fileType"]
+      },
+      "UploadGenericArtifactMediaResponse": {
+        "message": null,
+        "unmatched": ["operation"]
+      },
+      "UploadGenericArtifactRequest": {
+        "message": null,
+        "unmatched": ["filename", "packageId", "versionAnnotations", "versionId"]
+      },
+      "UploadGoModuleMediaResponse": {
+        "message": null,
+        "unmatched": ["operation"]
+      },
+      "UploadGoogetArtifactMediaResponse": {
+        "message": null,
+        "unmatched": ["operation"]
+      },
+      "UploadGoogetArtifactResponse": {
+        "message": null,
+        "unmatched": ["googetArtifacts"]
+      },
+      "UploadKfpArtifactMediaResponse": {
+        "message": null,
+        "unmatched": ["operation"]
+      },
+      "UploadKfpArtifactRequest": {
+        "message": null,
+        "unmatched": ["description", "tags"]
+      },
+      "UploadYumArtifactMediaResponse": {
+        "message": null,
+        "unmatched": ["operation"]
+      },
+      "UploadYumArtifactResponse": {
+        "message": null,
+        "unmatched": ["yumArtifacts"]
+      },
+      "UpstreamCredentials": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.UpstreamCredentials",
+        "members": {
+          "usernamePasswordCredentials": {"class": "oneof", "oneof": "credentials"}
+        }
+      },
+      "UpstreamPolicy": {
+        "message": "google.devtools.artifactregistry.v1.UpstreamPolicy",
+        "members": {
+          "id": {"class": "scalar"},
+          "repository": {"class": "scalar"},
+          "priority": {"class": "scalar"}
+        }
+      },
+      "UsernamePasswordCredentials": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.UpstreamCredentials.UsernamePasswordCredentials",
+        "members": {
+          "username": {"class": "scalar"},
+          "passwordSecretVersion": {"class": "scalar"}
+        }
+      },
+      "VPCSCConfig": {
+        "message": "google.devtools.artifactregistry.v1.VPCSCConfig",
+        "members": {
+          "name": {"class": "scalar"},
+          "vpcscPolicy": {"class": "enum", "zero": "VPCSC_POLICY_UNSPECIFIED"}
+        }
+      },
+      "Version": {
+        "message": "google.devtools.artifactregistry.v1.Version",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "metadata": {"class": "message", "wkt": "Struct"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "relatedTags": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "fingerprints": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "annotations": {"class": "map"}
+        }
+      },
+      "VirtualRepositoryConfig": {
+        "message": "google.devtools.artifactregistry.v1.VirtualRepositoryConfig",
+        "members": {
+          "upstreamPolicies": {"class": "repeated"}
+        }
+      },
+      "VulnerabilityScanningConfig": {
+        "message": "google.devtools.artifactregistry.v1.Repository.VulnerabilityScanningConfig",
+        "members": {
+          "enablementConfig": {"class": "enum", "zero": "ENABLEMENT_CONFIG_UNSPECIFIED"},
+          "enablementState": {"class": "enum", "zero": "ENABLEMENT_STATE_UNSPECIFIED"},
+          "enablementStateReason": {"class": "scalar"},
+          "lastEnableTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "YumArtifact": {
+        "message": "google.devtools.artifactregistry.v1.YumArtifact",
+        "members": {
+          "name": {"class": "scalar"},
+          "architecture": {"class": "scalar"},
+          "packageType": {"class": "enum", "zero": "PACKAGE_TYPE_UNSPECIFIED"},
+          "packageName": {"class": "scalar"}
+        }
+      },
+      "YumRepository": {
+        "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository",
+        "members": {
+          "publicRepository": {"class": "oneof", "oneof": "upstream"},
+          "customRepository": {"class": "oneof", "oneof": "upstream"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of artifactregistry:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "artifactregistry.projects.locations.repositories.aptArtifacts.import": {
+      "response": "ImportAptArtifactsResponse",
+      "metadata": "ImportAptArtifactsMetadata",
+      "rpc": "google.devtools.artifactregistry.v1.ArtifactRegistry/ImportAptArtifacts",
+      "match": "path"
+    },
+    "artifactregistry.projects.locations.repositories.attachments.create": {
+      "response": "Attachment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.devtools.artifactregistry.v1.ArtifactRegistry/CreateAttachment",
+      "match": "path"
+    },
+    "artifactregistry.projects.locations.repositories.attachments.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.devtools.artifactregistry.v1.ArtifactRegistry/DeleteAttachment",
+      "match": "path"
+    },
+    "artifactregistry.projects.locations.repositories.create": {
+      "response": "Repository",
+      "metadata": "OperationMetadata",
+      "rpc": "google.devtools.artifactregistry.v1.ArtifactRegistry/CreateRepository",
+      "match": "path"
+    },
+    "artifactregistry.projects.locations.repositories.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.devtools.artifactregistry.v1.ArtifactRegistry/DeleteRepository",
+      "match": "path"
+    },
+    "artifactregistry.projects.locations.repositories.exportArtifact": {
+      "response": "ExportArtifactResponse",
+      "metadata": "ExportArtifactMetadata",
+      "rpc": "google.devtools.artifactregistry.v1.ArtifactRegistry/ExportArtifact",
+      "match": "path"
+    },
+    "artifactregistry.projects.locations.repositories.files.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.devtools.artifactregistry.v1.ArtifactRegistry/DeleteFile",
+      "match": "path"
+    },
+    "artifactregistry.projects.locations.repositories.googetArtifacts.import": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "artifactregistry.projects.locations.repositories.packages.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.devtools.artifactregistry.v1.ArtifactRegistry/DeletePackage",
+      "match": "path"
+    },
+    "artifactregistry.projects.locations.repositories.packages.versions.batchDelete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "BatchDeleteVersionsMetadata",
+      "rpc": "google.devtools.artifactregistry.v1.ArtifactRegistry/BatchDeleteVersions",
+      "match": "path"
+    },
+    "artifactregistry.projects.locations.repositories.packages.versions.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.devtools.artifactregistry.v1.ArtifactRegistry/DeleteVersion",
+      "match": "path"
+    },
+    "artifactregistry.projects.locations.repositories.prewarmArtifact": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "artifactregistry.projects.locations.repositories.yumArtifacts.import": {
+      "response": "ImportYumArtifactsResponse",
+      "metadata": "ImportYumArtifactsMetadata",
+      "rpc": "google.devtools.artifactregistry.v1.ArtifactRegistry/ImportYumArtifacts",
+      "match": "path"
+    }
+  }
+}

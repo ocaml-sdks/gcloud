@@ -1,0 +1,158 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of blockchainnodeengine:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.blockchainnodeengine.v1"
+    ],
+    "schemas": {
+      "BlockchainNode": {
+        "message": "google.cloud.blockchainnodeengine.v1.BlockchainNode",
+        "members": {
+          "blockchainType": {"class": "optional", "zero": "BLOCKCHAIN_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "ethereumDetails": {"class": "oneof", "oneof": "blockchain_type_details"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "privateServiceConnectEnabled": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "connectionInfo": {"class": "message"},
+          "labels": {"class": "map"}
+        }
+      },
+      "ConnectionInfo": {
+        "message": "google.cloud.blockchainnodeengine.v1.BlockchainNode.ConnectionInfo",
+        "members": {
+          "endpointInfo": {"class": "message"},
+          "serviceAttachment": {"class": "scalar"}
+        }
+      },
+      "EndpointInfo": {
+        "message": "google.cloud.blockchainnodeengine.v1.BlockchainNode.ConnectionInfo.EndpointInfo",
+        "members": {
+          "websocketsApiEndpoint": {"class": "scalar"},
+          "jsonRpcApiEndpoint": {"class": "scalar"}
+        }
+      },
+      "EthereumDetails": {
+        "message": "google.cloud.blockchainnodeengine.v1.BlockchainNode.EthereumDetails",
+        "members": {
+          "gethDetails": {"class": "oneof", "oneof": "execution_client_details"},
+          "executionClient": {"class": "optional", "zero": "EXECUTION_CLIENT_UNSPECIFIED"},
+          "consensusClient": {"class": "optional", "zero": "CONSENSUS_CLIENT_UNSPECIFIED"},
+          "network": {"class": "optional", "zero": "NETWORK_UNSPECIFIED"},
+          "apiEnableDebug": {"class": "optional"},
+          "nodeType": {"class": "optional", "zero": "NODE_TYPE_UNSPECIFIED"},
+          "additionalEndpoints": {"class": "optional"},
+          "validatorConfig": {"class": "optional"},
+          "apiEnableAdmin": {"class": "optional"}
+        }
+      },
+      "EthereumEndpoints": {
+        "message": "google.cloud.blockchainnodeengine.v1.BlockchainNode.EthereumDetails.EthereumEndpoints",
+        "members": {
+          "beaconPrometheusMetricsApiEndpoint": {"class": "scalar"},
+          "executionClientPrometheusMetricsApiEndpoint": {"class": "scalar"},
+          "beaconApiEndpoint": {"class": "scalar"}
+        }
+      },
+      "GethDetails": {
+        "message": "google.cloud.blockchainnodeengine.v1.BlockchainNode.EthereumDetails.GethDetails",
+        "members": {
+          "garbageCollectionMode": {"class": "optional", "zero": "GARBAGE_COLLECTION_MODE_UNSPECIFIED"}
+        }
+      },
+      "ListBlockchainNodesResponse": {
+        "message": "google.cloud.blockchainnodeengine.v1.ListBlockchainNodesResponse",
+        "members": {
+          "blockchainNodes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.blockchainnodeengine.v1.OperationMetadata",
+        "members": {
+          "statusMessage": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "verb": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "ValidatorConfig": {
+        "message": "google.cloud.blockchainnodeengine.v1.BlockchainNode.EthereumDetails.ValidatorConfig",
+        "members": {
+          "mevRelayUrls": {"class": "repeated"},
+          "managedValidatorClient": {"class": "scalar"},
+          "beaconFeeRecipient": {"class": "optional"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of blockchainnodeengine:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "blockchainnodeengine.projects.locations.blockchainNodes.create": {
+      "response": "BlockchainNode",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.blockchainnodeengine.v1.BlockchainNodeEngine/CreateBlockchainNode",
+      "match": "path"
+    },
+    "blockchainnodeengine.projects.locations.blockchainNodes.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.blockchainnodeengine.v1.BlockchainNodeEngine/DeleteBlockchainNode",
+      "match": "path"
+    },
+    "blockchainnodeengine.projects.locations.blockchainNodes.patch": {
+      "response": "BlockchainNode",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.blockchainnodeengine.v1.BlockchainNodeEngine/UpdateBlockchainNode",
+      "match": "path"
+    }
+  }
+}

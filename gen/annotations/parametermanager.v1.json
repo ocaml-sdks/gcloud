@@ -1,0 +1,143 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of parametermanager:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.parametermanager.v1"
+    ],
+    "schemas": {
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListParameterVersionsResponse": {
+        "message": "google.cloud.parametermanager.v1.ListParameterVersionsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "parameterVersions": {"class": "repeated"}
+        }
+      },
+      "ListParametersResponse": {
+        "message": "google.cloud.parametermanager.v1.ListParametersResponse",
+        "members": {
+          "parameters": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListTemplateVersionsResponse": {
+        "message": "google.cloud.parametermanager.v1.ListTemplateVersionsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "templateVersions": {"class": "repeated"}
+        }
+      },
+      "ListTemplatesResponse": {
+        "message": "google.cloud.parametermanager.v1.ListTemplatesResponse",
+        "members": {
+          "templates": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "Parameter": {
+        "message": "google.cloud.parametermanager.v1.Parameter",
+        "members": {
+          "format": {"class": "enum", "zero": "PARAMETER_FORMAT_UNSPECIFIED"},
+          "kmsKey": {"class": "optional"},
+          "name": {"class": "scalar"},
+          "policyMember": {"class": "message"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "tags": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ParameterVersion": {
+        "message": "google.cloud.parametermanager.v1.ParameterVersion",
+        "members": {
+          "checksumSource": {"class": "optional", "zero": "CHECKSUM_SOURCE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "kmsKeyVersion": {"class": "optional"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "disabled": {"class": "scalar"},
+          "payload": {"class": "message"}
+        }
+      },
+      "ParameterVersionPayload": {
+        "message": "google.cloud.parametermanager.v1.ParameterVersionPayload",
+        "members": {
+          "dataCrc32c": {"class": "optional"},
+          "data": {"class": "scalar"}
+        }
+      },
+      "RenderParameterVersionResponse": {
+        "message": "google.cloud.parametermanager.v1.RenderParameterVersionResponse",
+        "members": {
+          "parameterVersion": {"class": "scalar"},
+          "payload": {"class": "message"},
+          "renderedPayload": {"class": "scalar"}
+        }
+      },
+      "RenderTemplateVersionResponse": {
+        "message": "google.cloud.parametermanager.v1.RenderTemplateVersionResponse",
+        "members": {
+          "parameterVersion": {"class": "scalar"},
+          "templateVersion": {"class": "scalar"},
+          "payload": {"class": "message"},
+          "renderedPayload": {"class": "scalar"},
+          "templateFormat": {"class": "enum", "zero": "TEMPLATE_FORMAT_UNSPECIFIED"}
+        }
+      },
+      "ResourcePolicyMember": {
+        "message": "google.iam.v1.ResourcePolicyMember",
+        "members": {
+          "iamPolicyUidPrincipal": {"class": "scalar"},
+          "iamPolicyNamePrincipal": {"class": "scalar"}
+        }
+      },
+      "Template": {
+        "message": "google.cloud.parametermanager.v1.Template",
+        "members": {
+          "format": {"class": "enum", "zero": "TEMPLATE_FORMAT_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "TemplateVersion": {
+        "message": "google.cloud.parametermanager.v1.TemplateVersion",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "disabled": {"class": "scalar"},
+          "payload": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "TemplateVersionPayload": {
+        "message": "google.cloud.parametermanager.v1.TemplateVersionPayload",
+        "members": {
+          "data": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

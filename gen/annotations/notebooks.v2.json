@@ -1,0 +1,427 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of notebooks:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.notebooks.v2"
+    ],
+    "schemas": {
+      "AcceleratorConfig": {
+        "message": "google.cloud.notebooks.v2.AcceleratorConfig",
+        "members": {
+          "type": {"class": "enum", "zero": "ACCELERATOR_TYPE_UNSPECIFIED"},
+          "coreCount": {"class": "scalar"}
+        }
+      },
+      "AccessConfig": {
+        "message": null,
+        "unmatched": ["externalIp"]
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"}
+        }
+      },
+      "BootDisk": {
+        "message": "google.cloud.notebooks.v2.BootDisk",
+        "members": {
+          "diskType": {"class": "enum", "zero": "DISK_TYPE_UNSPECIFIED"},
+          "kmsKey": {"class": "scalar"},
+          "diskSizeGb": {"class": "scalar"},
+          "diskEncryption": {"class": "enum", "zero": "DISK_ENCRYPTION_UNSPECIFIED"}
+        }
+      },
+      "CheckAuthorizationRequest": {
+        "message": null,
+        "unmatched": ["authorizationDetails"]
+      },
+      "CheckAuthorizationResponse": {
+        "message": null,
+        "unmatched": ["createTime", "oauth_uri", "success"]
+      },
+      "CheckInstanceUpgradabilityResponse": {
+        "message": "google.cloud.notebooks.v2.CheckInstanceUpgradabilityResponse",
+        "members": {
+          "upgradeable": {"class": "scalar"},
+          "upgradeVersion": {"class": "scalar"},
+          "upgradeInfo": {"class": "scalar"},
+          "upgradeImage": {"class": "scalar"}
+        }
+      },
+      "ConfidentialInstanceConfig": {
+        "message": null,
+        "unmatched": ["confidentialInstanceType"]
+      },
+      "Config": {
+        "message": null,
+        "unmatched": ["availableImages", "defaultValues", "disableWorkbenchLegacyCreation", "supportedValues"]
+      },
+      "ContainerImage": {
+        "message": "google.cloud.notebooks.v2.ContainerImage",
+        "members": {
+          "tag": {"class": "scalar"},
+          "repository": {"class": "scalar"}
+        }
+      },
+      "DataDisk": {
+        "message": "google.cloud.notebooks.v2.DataDisk",
+        "members": {
+          "diskType": {"class": "enum", "zero": "DISK_TYPE_UNSPECIFIED"},
+          "diskSizeGb": {"class": "scalar"},
+          "diskEncryption": {"class": "enum", "zero": "DISK_ENCRYPTION_UNSPECIFIED"},
+          "kmsKey": {"class": "scalar"}
+        },
+        "unmatched": ["resourcePolicies"]
+      },
+      "DefaultValues": {
+        "message": null,
+        "unmatched": ["machineType"]
+      },
+      "DiagnoseInstanceRequest": {
+        "message": "google.cloud.notebooks.v2.DiagnoseInstanceRequest",
+        "members": {
+          "diagnosticConfig": {"class": "message"},
+          "timeoutMinutes": {"class": "scalar"}
+        }
+      },
+      "DiagnosticConfig": {
+        "message": "google.cloud.notebooks.v2.DiagnosticConfig",
+        "members": {
+          "relativePath": {"class": "scalar"},
+          "enablePacketCaptureFlag": {"class": "scalar"},
+          "enableCopyHomeFilesFlag": {"class": "scalar"},
+          "gcsBucket": {"class": "scalar"},
+          "enableRepairFlag": {"class": "scalar"}
+        }
+      },
+      "Event": {
+        "message": "google.cloud.notebooks.v2.Event",
+        "members": {
+          "reportTime": {"class": "message", "wkt": "Timestamp"},
+          "type": {"class": "enum", "zero": "EVENT_TYPE_UNSPECIFIED"},
+          "details": {"class": "map"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "expression": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GPUDriverConfig": {
+        "message": "google.cloud.notebooks.v2.GPUDriverConfig",
+        "members": {
+          "enableGpuDriver": {"class": "scalar"},
+          "customGpuDriverPath": {"class": "scalar"}
+        }
+      },
+      "GceSetup": {
+        "message": "google.cloud.notebooks.v2.GceSetup",
+        "members": {
+          "shieldedInstanceConfig": {"class": "message"},
+          "vmImage": {"class": "oneof", "oneof": "image"},
+          "tags": {"class": "repeated"},
+          "networkInterfaces": {"class": "repeated"},
+          "bootDisk": {"class": "message"},
+          "gpuDriverConfig": {"class": "message"},
+          "dataDisks": {"class": "repeated"},
+          "metadata": {"class": "map"},
+          "acceleratorConfigs": {"class": "repeated"},
+          "containerImage": {"class": "oneof", "oneof": "image"},
+          "serviceAccounts": {"class": "repeated"},
+          "disablePublicIp": {"class": "scalar"},
+          "enableIpForwarding": {"class": "scalar"},
+          "machineType": {"class": "scalar"}
+        },
+        "unmatched": ["confidentialInstanceConfig", "instanceId", "minCpuPlatform", "reservationAffinity", "systemMetadata"]
+      },
+      "GenerateAccessTokenRequest": {
+        "message": null,
+        "unmatched": ["vmToken"]
+      },
+      "GenerateAccessTokenResponse": {
+        "message": null,
+        "unmatched": ["access_token", "expires_in", "scope", "token_type"]
+      },
+      "ImageRelease": {
+        "message": null,
+        "unmatched": ["description", "imageFamily", "imageName", "releaseName"]
+      },
+      "Instance": {
+        "message": "google.cloud.notebooks.v2.Instance",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "proxyUri": {"class": "scalar"},
+          "creator": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "healthState": {"class": "enum", "zero": "HEALTH_STATE_UNSPECIFIED"},
+          "gceSetup": {"class": "oneof", "oneof": "infrastructure"},
+          "disableProxyAccess": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "upgradeHistory": {"class": "repeated"},
+          "instanceOwners": {"class": "repeated"},
+          "healthInfo": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["enableDeletionProtection", "enableManagedEuc", "enableThirdPartyIdentity", "satisfiesPzi", "satisfiesPzs", "thirdPartyProxyUrl"]
+      },
+      "ListInstancesResponse": {
+        "message": "google.cloud.notebooks.v2.ListInstancesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "instances": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"},
+          "locationId": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "NetworkInterface": {
+        "message": "google.cloud.notebooks.v2.NetworkInterface",
+        "members": {
+          "nicType": {"class": "enum", "zero": "NIC_TYPE_UNSPECIFIED"},
+          "network": {"class": "scalar"},
+          "subnet": {"class": "scalar"}
+        },
+        "unmatched": ["accessConfigs", "internalIp"]
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.notebooks.v2.OperationMetadata",
+        "members": {
+          "verb": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "endpoint": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "ReportInstanceInfoSystemRequest": {
+        "message": null,
+        "unmatched": ["event", "vmId"]
+      },
+      "ReservationAffinity": {
+        "message": null,
+        "unmatched": ["consumeReservationType", "key", "values"]
+      },
+      "ResizeDiskRequest": {
+        "message": null,
+        "unmatched": ["bootDisk", "dataDisk"]
+      },
+      "RestoreInstanceRequest": {
+        "message": null,
+        "unmatched": ["snapshot"]
+      },
+      "RollbackInstanceRequest": {
+        "message": "google.cloud.notebooks.v2.RollbackInstanceRequest",
+        "members": {
+          "revisionId": {"class": "scalar"},
+          "targetSnapshot": {"class": "scalar"}
+        }
+      },
+      "ServiceAccount": {
+        "message": "google.cloud.notebooks.v2.ServiceAccount",
+        "members": {
+          "scopes": {"class": "repeated"},
+          "email": {"class": "scalar"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"}
+        }
+      },
+      "ShieldedInstanceConfig": {
+        "message": "google.cloud.notebooks.v2.ShieldedInstanceConfig",
+        "members": {
+          "enableIntegrityMonitoring": {"class": "scalar"},
+          "enableSecureBoot": {"class": "scalar"},
+          "enableVtpm": {"class": "scalar"}
+        }
+      },
+      "Snapshot": {
+        "message": null,
+        "unmatched": ["projectId", "snapshotId"]
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "SupportedValues": {
+        "message": null,
+        "unmatched": ["acceleratorTypes", "machineTypes"]
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "UpgradeHistoryEntry": {
+        "message": "google.cloud.notebooks.v2.UpgradeHistoryEntry",
+        "members": {
+          "version": {"class": "scalar"},
+          "framework": {"class": "scalar"},
+          "snapshot": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "action": {"class": "enum", "zero": "ACTION_UNSPECIFIED"},
+          "vmImage": {"class": "scalar"},
+          "containerImage": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "targetVersion": {"class": "scalar"}
+        }
+      },
+      "UpgradeInstanceRequest": {
+        "message": null,
+        "unmatched": ["imageFamily"]
+      },
+      "UpgradeInstanceSystemRequest": {
+        "message": null,
+        "unmatched": ["vmId"]
+      },
+      "VmImage": {
+        "message": "google.cloud.notebooks.v2.VmImage",
+        "members": {
+          "project": {"class": "scalar"},
+          "name": {"class": "oneof", "oneof": "image"},
+          "family": {"class": "oneof", "oneof": "image"}
+        },
+        "unmatched": ["imageDescription", "imageId"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of notebooks:v2, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "notebooks.projects.locations.instances.create": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.notebooks.v2.NotebookService/CreateInstance",
+      "match": "path"
+    },
+    "notebooks.projects.locations.instances.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.notebooks.v2.NotebookService/DeleteInstance",
+      "match": "path"
+    },
+    "notebooks.projects.locations.instances.diagnose": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.notebooks.v2.NotebookService/DiagnoseInstance",
+      "match": "path"
+    },
+    "notebooks.projects.locations.instances.patch": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.notebooks.v2.NotebookService/UpdateInstance",
+      "match": "path"
+    },
+    "notebooks.projects.locations.instances.reportInfoSystem": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "notebooks.projects.locations.instances.reset": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.notebooks.v2.NotebookService/ResetInstance",
+      "match": "path"
+    },
+    "notebooks.projects.locations.instances.resizeDisk": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "notebooks.projects.locations.instances.restore": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "notebooks.projects.locations.instances.rollback": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.notebooks.v2.NotebookService/RollbackInstance",
+      "match": "path"
+    },
+    "notebooks.projects.locations.instances.start": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.notebooks.v2.NotebookService/StartInstance",
+      "match": "path"
+    },
+    "notebooks.projects.locations.instances.stop": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.notebooks.v2.NotebookService/StopInstance",
+      "match": "path"
+    },
+    "notebooks.projects.locations.instances.upgrade": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.notebooks.v2.NotebookService/UpgradeInstance",
+      "match": "path"
+    },
+    "notebooks.projects.locations.instances.upgradeSystem": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

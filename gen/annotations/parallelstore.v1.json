@@ -1,0 +1,185 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of parallelstore:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.parallelstore.v1"
+    ],
+    "schemas": {
+      "DestinationGcsBucket": {
+        "message": "google.cloud.parallelstore.v1.DestinationGcsBucket",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "DestinationParallelstore": {
+        "message": "google.cloud.parallelstore.v1.DestinationParallelstore",
+        "members": {
+          "path": {"class": "scalar"}
+        }
+      },
+      "ExportDataRequest": {
+        "message": "google.cloud.parallelstore.v1.ExportDataRequest",
+        "members": {
+          "metadataOptions": {"class": "message"},
+          "requestId": {"class": "scalar"},
+          "sourceParallelstore": {"class": "oneof", "oneof": "source"},
+          "destinationGcsBucket": {"class": "oneof", "oneof": "destination"},
+          "serviceAccount": {"class": "scalar"}
+        }
+      },
+      "ImportDataRequest": {
+        "message": "google.cloud.parallelstore.v1.ImportDataRequest",
+        "members": {
+          "destinationParallelstore": {"class": "oneof", "oneof": "destination"},
+          "serviceAccount": {"class": "scalar"},
+          "requestId": {"class": "scalar"},
+          "sourceGcsBucket": {"class": "oneof", "oneof": "source"},
+          "metadataOptions": {"class": "message"}
+        }
+      },
+      "Instance": {
+        "message": "google.cloud.parallelstore.v1.Instance",
+        "members": {
+          "directoryStripeLevel": {"class": "enum", "zero": "DIRECTORY_STRIPE_LEVEL_UNSPECIFIED"},
+          "capacityGib": {"class": "scalar"},
+          "fileStripeLevel": {"class": "enum", "zero": "FILE_STRIPE_LEVEL_UNSPECIFIED"},
+          "daosVersion": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "accessPoints": {"class": "repeated"},
+          "reservedIpRange": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "deploymentType": {"class": "enum", "zero": "DEPLOYMENT_TYPE_UNSPECIFIED"},
+          "network": {"class": "scalar"},
+          "effectiveReservedIpRange": {"class": "scalar"}
+        }
+      },
+      "ListInstancesResponse": {
+        "message": "google.cloud.parallelstore.v1.ListInstancesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "instances": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"},
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.parallelstore.v1.OperationMetadata",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ReconciliationOperationMetadata": {
+        "message": null,
+        "unmatched": ["deleteResource", "exclusiveAction"]
+      },
+      "SourceGcsBucket": {
+        "message": "google.cloud.parallelstore.v1.SourceGcsBucket",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "SourceParallelstore": {
+        "message": "google.cloud.parallelstore.v1.SourceParallelstore",
+        "members": {
+          "path": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "TransferMetadataOptions": {
+        "message": "google.cloud.parallelstore.v1.TransferMetadataOptions",
+        "members": {
+          "uid": {"class": "enum", "zero": "UID_UNSPECIFIED"},
+          "mode": {"class": "enum", "zero": "MODE_UNSPECIFIED"},
+          "gid": {"class": "enum", "zero": "GID_UNSPECIFIED"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of parallelstore:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "parallelstore.projects.locations.instances.create": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.parallelstore.v1.Parallelstore/CreateInstance",
+      "match": "path"
+    },
+    "parallelstore.projects.locations.instances.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.parallelstore.v1.Parallelstore/DeleteInstance",
+      "match": "path"
+    },
+    "parallelstore.projects.locations.instances.exportData": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.parallelstore.v1.Parallelstore/ExportData",
+      "match": "path",
+      "why": "response_type ExportDataResponse is not a schema of the document"
+    },
+    "parallelstore.projects.locations.instances.importData": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.parallelstore.v1.Parallelstore/ImportData",
+      "match": "path",
+      "why": "response_type ImportDataResponse is not a schema of the document"
+    },
+    "parallelstore.projects.locations.instances.patch": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.parallelstore.v1.Parallelstore/UpdateInstance",
+      "match": "path"
+    }
+  }
+}

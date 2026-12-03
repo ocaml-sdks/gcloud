@@ -1,0 +1,579 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of composer:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.orchestration.airflow.service.v1"
+    ],
+    "schemas": {
+      "AirflowMetadataRetentionPolicyConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.AirflowMetadataRetentionPolicyConfig",
+        "members": {
+          "retentionDays": {"class": "scalar"},
+          "retentionMode": {"class": "enum", "zero": "RETENTION_MODE_UNSPECIFIED"}
+        }
+      },
+      "AllowedIpRange": {
+        "message": "google.cloud.orchestration.airflow.service.v1.WebServerNetworkAccessControl.AllowedIpRange",
+        "members": {
+          "description": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "CheckUpgradeRequest": {
+        "message": "google.cloud.orchestration.airflow.service.v1.CheckUpgradeRequest",
+        "members": {
+          "imageVersion": {"class": "scalar"}
+        }
+      },
+      "CheckUpgradeResponse": {
+        "message": "google.cloud.orchestration.airflow.service.v1.CheckUpgradeResponse",
+        "members": {
+          "containsPypiModulesConflict": {"class": "enum", "zero": "CONFLICT_RESULT_UNSPECIFIED"},
+          "imageVersion": {"class": "scalar"},
+          "pypiDependencies": {"class": "map"},
+          "pypiConflictBuildLogExtract": {"class": "scalar"},
+          "buildLogUri": {"class": "scalar"}
+        },
+        "unmatched": ["configConflicts"]
+      },
+      "CidrBlock": {
+        "message": "google.cloud.orchestration.airflow.service.v1.MasterAuthorizedNetworksConfig.CidrBlock",
+        "members": {
+          "cidrBlock": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "CloudDataLineageIntegration": {
+        "message": "google.cloud.orchestration.airflow.service.v1.CloudDataLineageIntegration",
+        "members": {
+          "enabled": {"class": "scalar"}
+        }
+      },
+      "ComposerWorkload": {
+        "message": "google.cloud.orchestration.airflow.service.v1.ListWorkloadsResponse.ComposerWorkload",
+        "members": {
+          "status": {"class": "message"},
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "COMPOSER_WORKLOAD_TYPE_UNSPECIFIED"}
+        }
+      },
+      "ComposerWorkloadStatus": {
+        "message": "google.cloud.orchestration.airflow.service.v1.ListWorkloadsResponse.ComposerWorkloadStatus",
+        "members": {
+          "detailedStatusMessage": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "COMPOSER_WORKLOAD_STATE_UNSPECIFIED"},
+          "statusMessage": {"class": "scalar"}
+        }
+      },
+      "ConfigConflict": {
+        "message": null,
+        "unmatched": ["message", "type"]
+      },
+      "DagProcessorResource": {
+        "message": "google.cloud.orchestration.airflow.service.v1.WorkloadsConfig.DagProcessorResource",
+        "members": {
+          "count": {"class": "scalar"},
+          "cpu": {"class": "scalar"},
+          "storageGb": {"class": "scalar"},
+          "memoryGb": {"class": "scalar"}
+        }
+      },
+      "DataRetentionConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.DataRetentionConfig",
+        "members": {
+          "taskLogsRetentionConfig": {"class": "message"},
+          "airflowMetadataRetentionConfig": {"class": "message"}
+        }
+      },
+      "DatabaseConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.DatabaseConfig",
+        "members": {
+          "machineType": {"class": "scalar"},
+          "zone": {"class": "scalar"}
+        }
+      },
+      "Date": {
+        "message": "google.type.Date",
+        "members": {
+          "day": {"class": "scalar"},
+          "year": {"class": "scalar"},
+          "month": {"class": "scalar"}
+        }
+      },
+      "EncryptionConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.EncryptionConfig",
+        "members": {
+          "kmsKeyName": {"class": "scalar"}
+        }
+      },
+      "Environment": {
+        "message": "google.cloud.orchestration.airflow.service.v1.Environment",
+        "members": {
+          "storageConfig": {"class": "message"},
+          "satisfiesPzi": {"class": "scalar"},
+          "uuid": {"class": "scalar"},
+          "satisfiesPzs": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "config": {"class": "message"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["mode"]
+      },
+      "EnvironmentConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.EnvironmentConfig",
+        "members": {
+          "databaseConfig": {"class": "message"},
+          "recoveryConfig": {"class": "message"},
+          "airflowUri": {"class": "scalar"},
+          "environmentSize": {"class": "enum", "zero": "ENVIRONMENT_SIZE_UNSPECIFIED"},
+          "maintenanceWindow": {"class": "message"},
+          "dataRetentionConfig": {"class": "message"},
+          "airflowByoidUri": {"class": "scalar"},
+          "resilienceMode": {"class": "enum", "zero": "RESILIENCE_MODE_UNSPECIFIED"},
+          "nodeCount": {"class": "scalar"},
+          "workloadsConfig": {"class": "message"},
+          "webServerNetworkAccessControl": {"class": "message"},
+          "gkeCluster": {"class": "scalar"},
+          "privateEnvironmentConfig": {"class": "message"},
+          "dagGcsPrefix": {"class": "scalar"},
+          "nodeConfig": {"class": "message"},
+          "webServerConfig": {"class": "message"},
+          "softwareConfig": {"class": "message"},
+          "masterAuthorizedNetworksConfig": {"class": "message"},
+          "encryptionConfig": {"class": "message"}
+        }
+      },
+      "ExecuteAirflowCommandRequest": {
+        "message": "google.cloud.orchestration.airflow.service.v1.ExecuteAirflowCommandRequest",
+        "members": {
+          "command": {"class": "scalar"},
+          "parameters": {"class": "repeated"},
+          "subcommand": {"class": "scalar"}
+        }
+      },
+      "ExecuteAirflowCommandResponse": {
+        "message": "google.cloud.orchestration.airflow.service.v1.ExecuteAirflowCommandResponse",
+        "members": {
+          "executionId": {"class": "scalar"},
+          "pod": {"class": "scalar"},
+          "podNamespace": {"class": "scalar"},
+          "error": {"class": "scalar"}
+        }
+      },
+      "ExitInfo": {
+        "message": "google.cloud.orchestration.airflow.service.v1.PollAirflowCommandResponse.ExitInfo",
+        "members": {
+          "exitCode": {"class": "scalar"},
+          "error": {"class": "scalar"}
+        }
+      },
+      "FetchDatabasePropertiesResponse": {
+        "message": "google.cloud.orchestration.airflow.service.v1.FetchDatabasePropertiesResponse",
+        "members": {
+          "secondaryGceZone": {"class": "scalar"},
+          "primaryGceZone": {"class": "scalar"},
+          "isFailoverReplicaAvailable": {"class": "scalar"}
+        }
+      },
+      "IPAllocationPolicy": {
+        "message": "google.cloud.orchestration.airflow.service.v1.IPAllocationPolicy",
+        "members": {
+          "servicesIpv4CidrBlock": {"class": "oneof", "oneof": "services_ip_allocation"},
+          "useIpAliases": {"class": "scalar"},
+          "servicesSecondaryRangeName": {"class": "oneof", "oneof": "services_ip_allocation"},
+          "clusterSecondaryRangeName": {"class": "oneof", "oneof": "cluster_ip_allocation"},
+          "clusterIpv4CidrBlock": {"class": "oneof", "oneof": "cluster_ip_allocation"}
+        }
+      },
+      "ImageVersion": {
+        "message": "google.cloud.orchestration.airflow.service.v1.ImageVersion",
+        "members": {
+          "isDefault": {"class": "scalar"},
+          "upgradeDisabled": {"class": "scalar"},
+          "imageVersionId": {"class": "scalar"},
+          "creationDisabled": {"class": "scalar"},
+          "releaseDate": {"class": "message"},
+          "supportedPythonVersions": {"class": "repeated"}
+        },
+        "unmatched": ["devModeSupported"]
+      },
+      "ImageVersionRollbackTarget": {
+        "message": null,
+        "unmatched": ["imageVersion", "lastActiveTime"]
+      },
+      "Line": {
+        "message": "google.cloud.orchestration.airflow.service.v1.PollAirflowCommandResponse.Line",
+        "members": {
+          "content": {"class": "scalar"},
+          "lineNumber": {"class": "scalar"}
+        }
+      },
+      "ListEnvironmentsResponse": {
+        "message": "google.cloud.orchestration.airflow.service.v1.ListEnvironmentsResponse",
+        "members": {
+          "environments": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListImageVersionsResponse": {
+        "message": "google.cloud.orchestration.airflow.service.v1.ListImageVersionsResponse",
+        "members": {
+          "imageVersions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListUserWorkloadsConfigMapsResponse": {
+        "message": "google.cloud.orchestration.airflow.service.v1.ListUserWorkloadsConfigMapsResponse",
+        "members": {
+          "userWorkloadsConfigMaps": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListUserWorkloadsSecretsResponse": {
+        "message": "google.cloud.orchestration.airflow.service.v1.ListUserWorkloadsSecretsResponse",
+        "members": {
+          "userWorkloadsSecrets": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListWorkloadsResponse": {
+        "message": "google.cloud.orchestration.airflow.service.v1.ListWorkloadsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "workloads": {"class": "repeated"}
+        }
+      },
+      "LoadSnapshotRequest": {
+        "message": "google.cloud.orchestration.airflow.service.v1.LoadSnapshotRequest",
+        "members": {
+          "snapshotPath": {"class": "scalar"},
+          "skipAirflowOverridesSetting": {"class": "scalar"},
+          "skipGcsDataCopying": {"class": "scalar"},
+          "skipPypiPackagesInstallation": {"class": "scalar"},
+          "skipEnvironmentVariablesSetting": {"class": "scalar"}
+        }
+      },
+      "MaintenanceWindow": {
+        "message": "google.cloud.orchestration.airflow.service.v1.MaintenanceWindow",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "recurrence": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "MasterAuthorizedNetworksConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.MasterAuthorizedNetworksConfig",
+        "members": {
+          "cidrBlocks": {"class": "repeated"},
+          "enabled": {"class": "scalar"}
+        }
+      },
+      "NetworkingConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.NetworkingConfig",
+        "members": {
+          "connectionType": {"class": "enum", "zero": "CONNECTION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "NodeConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.NodeConfig",
+        "members": {
+          "location": {"class": "scalar"},
+          "oauthScopes": {"class": "repeated"},
+          "enableIpMasqAgent": {"class": "scalar"},
+          "network": {"class": "scalar"},
+          "composerInternalIpv4CidrBlock": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "composerNetworkAttachment": {"class": "scalar"},
+          "tags": {"class": "repeated"},
+          "machineType": {"class": "scalar"},
+          "diskSizeGb": {"class": "scalar"},
+          "subnetwork": {"class": "scalar"},
+          "ipAllocationPolicy": {"class": "message"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.orchestration.airflow.service.v1.OperationMetadata",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "resourceUuid": {"class": "scalar"},
+          "resource": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "operationType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "PollAirflowCommandRequest": {
+        "message": "google.cloud.orchestration.airflow.service.v1.PollAirflowCommandRequest",
+        "members": {
+          "podNamespace": {"class": "scalar"},
+          "executionId": {"class": "scalar"},
+          "nextLineNumber": {"class": "scalar"},
+          "pod": {"class": "scalar"}
+        }
+      },
+      "PollAirflowCommandResponse": {
+        "message": "google.cloud.orchestration.airflow.service.v1.PollAirflowCommandResponse",
+        "members": {
+          "exitInfo": {"class": "message"},
+          "output": {"class": "repeated"},
+          "outputEnd": {"class": "scalar"}
+        }
+      },
+      "PrivateClusterConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.PrivateClusterConfig",
+        "members": {
+          "enablePrivateEndpoint": {"class": "scalar"},
+          "masterIpv4CidrBlock": {"class": "scalar"},
+          "masterIpv4ReservedRange": {"class": "scalar"}
+        }
+      },
+      "PrivateEnvironmentConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.PrivateEnvironmentConfig",
+        "members": {
+          "enablePrivatelyUsedPublicIps": {"class": "scalar"},
+          "webServerIpv4ReservedRange": {"class": "scalar"},
+          "webServerIpv4CidrBlock": {"class": "scalar"},
+          "networkingConfig": {"class": "message"},
+          "cloudSqlIpv4CidrBlock": {"class": "scalar"},
+          "cloudComposerNetworkIpv4CidrBlock": {"class": "scalar"},
+          "cloudComposerConnectionSubnetwork": {"class": "scalar"},
+          "enablePrivateEnvironment": {"class": "scalar"},
+          "cloudComposerNetworkIpv4ReservedRange": {"class": "scalar"},
+          "enablePrivateBuildsOnly": {"class": "scalar"},
+          "privateClusterConfig": {"class": "message"}
+        },
+        "unmatched": ["networkingType"]
+      },
+      "RecoveryConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.RecoveryConfig",
+        "members": {
+          "scheduledSnapshotsConfig": {"class": "message"}
+        }
+      },
+      "SaveSnapshotRequest": {
+        "message": "google.cloud.orchestration.airflow.service.v1.SaveSnapshotRequest",
+        "members": {
+          "snapshotLocation": {"class": "scalar"}
+        }
+      },
+      "SaveSnapshotResponse": {
+        "message": "google.cloud.orchestration.airflow.service.v1.SaveSnapshotResponse",
+        "members": {
+          "snapshotPath": {"class": "scalar"}
+        }
+      },
+      "ScheduledSnapshotsConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.ScheduledSnapshotsConfig",
+        "members": {
+          "timeZone": {"class": "scalar"},
+          "snapshotCreationSchedule": {"class": "scalar"},
+          "snapshotLocation": {"class": "scalar"},
+          "enabled": {"class": "scalar"}
+        }
+      },
+      "SchedulerResource": {
+        "message": "google.cloud.orchestration.airflow.service.v1.WorkloadsConfig.SchedulerResource",
+        "members": {
+          "storageGb": {"class": "scalar"},
+          "memoryGb": {"class": "scalar"},
+          "count": {"class": "scalar"},
+          "cpu": {"class": "scalar"}
+        }
+      },
+      "SoftwareConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.SoftwareConfig",
+        "members": {
+          "imageVersion": {"class": "scalar"},
+          "pythonVersion": {"class": "scalar"},
+          "airflowConfigOverrides": {"class": "map"},
+          "pypiPackages": {"class": "map"},
+          "cloudDataLineageIntegration": {"class": "message"},
+          "envVariables": {"class": "map"},
+          "webServerPluginsMode": {"class": "enum", "zero": "WEB_SERVER_PLUGINS_MODE_UNSPECIFIED"},
+          "schedulerCount": {"class": "scalar"}
+        },
+        "unmatched": ["auditLogsReplicationMode", "imageVersionRollbackTargets"]
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "StopAirflowCommandRequest": {
+        "message": "google.cloud.orchestration.airflow.service.v1.StopAirflowCommandRequest",
+        "members": {
+          "podNamespace": {"class": "scalar"},
+          "pod": {"class": "scalar"},
+          "executionId": {"class": "scalar"},
+          "force": {"class": "scalar"}
+        }
+      },
+      "StopAirflowCommandResponse": {
+        "message": "google.cloud.orchestration.airflow.service.v1.StopAirflowCommandResponse",
+        "members": {
+          "isDone": {"class": "scalar"},
+          "output": {"class": "repeated"}
+        }
+      },
+      "StorageConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.StorageConfig",
+        "members": {
+          "bucket": {"class": "scalar"}
+        }
+      },
+      "TaskLogsRetentionConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.TaskLogsRetentionConfig",
+        "members": {
+          "storageMode": {"class": "enum", "zero": "TASK_LOGS_STORAGE_MODE_UNSPECIFIED"}
+        }
+      },
+      "TriggererResource": {
+        "message": "google.cloud.orchestration.airflow.service.v1.WorkloadsConfig.TriggererResource",
+        "members": {
+          "memoryGb": {"class": "scalar"},
+          "count": {"class": "scalar"},
+          "cpu": {"class": "scalar"}
+        }
+      },
+      "UserWorkloadsConfigMap": {
+        "message": "google.cloud.orchestration.airflow.service.v1.UserWorkloadsConfigMap",
+        "members": {
+          "name": {"class": "scalar"},
+          "data": {"class": "map"}
+        }
+      },
+      "UserWorkloadsSecret": {
+        "message": "google.cloud.orchestration.airflow.service.v1.UserWorkloadsSecret",
+        "members": {
+          "name": {"class": "scalar"},
+          "data": {"class": "map"}
+        }
+      },
+      "WebServerConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.WebServerConfig",
+        "members": {
+          "machineType": {"class": "scalar"}
+        }
+      },
+      "WebServerNetworkAccessControl": {
+        "message": "google.cloud.orchestration.airflow.service.v1.WebServerNetworkAccessControl",
+        "members": {
+          "allowedIpRanges": {"class": "repeated"}
+        }
+      },
+      "WebServerResource": {
+        "message": "google.cloud.orchestration.airflow.service.v1.WorkloadsConfig.WebServerResource",
+        "members": {
+          "cpu": {"class": "scalar"},
+          "memoryGb": {"class": "scalar"},
+          "storageGb": {"class": "scalar"}
+        }
+      },
+      "WorkerResource": {
+        "message": "google.cloud.orchestration.airflow.service.v1.WorkloadsConfig.WorkerResource",
+        "members": {
+          "minCount": {"class": "scalar"},
+          "cpu": {"class": "scalar"},
+          "storageGb": {"class": "scalar"},
+          "maxCount": {"class": "scalar"},
+          "memoryGb": {"class": "scalar"}
+        }
+      },
+      "WorkloadsConfig": {
+        "message": "google.cloud.orchestration.airflow.service.v1.WorkloadsConfig",
+        "members": {
+          "scheduler": {"class": "message"},
+          "dagProcessor": {"class": "message"},
+          "webServer": {"class": "message"},
+          "triggerer": {"class": "message"},
+          "worker": {"class": "message"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of composer:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "composer.projects.locations.environments.checkUpgrade": {
+      "response": "CheckUpgradeResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.orchestration.airflow.service.v1.Environments/CheckUpgrade",
+      "match": "path"
+    },
+    "composer.projects.locations.environments.create": {
+      "response": "Environment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.orchestration.airflow.service.v1.Environments/CreateEnvironment",
+      "match": "path"
+    },
+    "composer.projects.locations.environments.databaseFailover": {
+      "response": "DatabaseFailoverResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.orchestration.airflow.service.v1.Environments/DatabaseFailover",
+      "match": "path"
+    },
+    "composer.projects.locations.environments.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.orchestration.airflow.service.v1.Environments/DeleteEnvironment",
+      "match": "path"
+    },
+    "composer.projects.locations.environments.hibernate": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "composer.projects.locations.environments.loadSnapshot": {
+      "response": "LoadSnapshotResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.orchestration.airflow.service.v1.Environments/LoadSnapshot",
+      "match": "path"
+    },
+    "composer.projects.locations.environments.patch": {
+      "response": "Environment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.orchestration.airflow.service.v1.Environments/UpdateEnvironment",
+      "match": "path"
+    },
+    "composer.projects.locations.environments.restartWebServer": {
+      "response": null,
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.orchestration.airflow.service.v1beta1.Environments/RestartWebServer",
+      "match": "name, other version",
+      "why": "an RPC of google.cloud.orchestration.airflow.service.v1beta1, its type not checked live against the document's"
+    },
+    "composer.projects.locations.environments.resume": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "composer.projects.locations.environments.saveSnapshot": {
+      "response": "SaveSnapshotResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.orchestration.airflow.service.v1.Environments/SaveSnapshot",
+      "match": "path"
+    }
+  }
+}

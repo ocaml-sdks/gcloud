@@ -5,7 +5,14 @@
    file (unless --no-dune: in a dune rule). FILE gives the items member of
    the paginated methods the rule does not resolve (gen/pages.json); DIR
    the result types of long-running operations and the presence of members
-   (gen/annotations, API.VERSION.json). Prints what was not generated. *)
+   (gen/annotations, API.VERSION.json); without either, those installed
+   with gcloud-gen (or in $GCLOUD_GEN_DATA). Prints what was not generated.
+
+   gcloud-gen [options] --dune-inc DISCOVERY.json LIBRARY: the dune stanzas
+   generating and building that library in a user's project
+   (doc/generating.md). gcloud-gen --package PACKAGE DIR DISCOVERY.json...:
+   the dune-project stanza of an API's package and its odoc index
+   (gen/gen-api.sh). *)
 
 module N = Openapi_gen.Normalise
 module E = Openapi_gen.Emit
@@ -13,6 +20,10 @@ module E = Openapi_gen.Emit
 (* What generated code calls; no [@canonical] paths in the groups'
    modules (the schemas' are Shared's). *)
 let env = E.env ~runtime:Profile_google.rt ()
+
+(* Where the report goes: stdout, or stderr with --dune-inc, whose output
+   is a dune file. *)
+let report = ref stdout
 
 let write dir f s =
   Out_channel.with_open_bin (Filename.concat dir f) (fun oc ->
@@ -234,7 +245,7 @@ let custom_responses ~(d : Discovery.t) ~(shared : Openapi_gen.Shared.t)
           match page op ~items ~next ~token with
           | Some r -> { op with response = r }
           | None ->
-              Printf.printf "  pages not typed %s.%s\n" g.group op.fn;
+              Printf.fprintf !report "  pages not typed %s.%s\n" g.group op.fn;
               op)
       | Some (_, { operation = Some o; _ }) -> (
           match operation op o with
@@ -840,7 +851,7 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
         skipped := !skipped + List.length gskipped;
         List.iter
           (fun (s : N.skipped) ->
-            Printf.printf "  skipped %s.%s (%s %s): %s\n" group s.sk_fn
+            Printf.fprintf !report "  skipped %s.%s (%s %s): %s\n" group s.sk_fn
               s.sk_meth s.sk_path s.reason)
           gskipped;
         ( String.split_on_char '.' group,
@@ -849,32 +860,35 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
   in
   List.iter
     (fun (s : Discovery.skipped) ->
-      Printf.printf "  not generated %s.%s (%s %s): %s\n" s.group s.name s.meth
-        s.path s.reason)
+      Printf.fprintf !report "  not generated %s.%s (%s %s): %s\n" s.group
+        s.name s.meth s.path s.reason)
     d.skipped;
   List.iter
     (function
       | id, Discovery.Unresolved why ->
-          Printf.printf "  pages unresolved %s: %s\n" id why
+          Printf.fprintf !report "  pages unresolved %s: %s\n" id why
       | _, Discovery.Pages _ -> ())
     d.pages;
   List.iter
     (fun (id, t) ->
-      Printf.printf "  operation result %s: %s not in the document\n" id t)
+      Printf.fprintf !report "  operation result %s: %s not in the document\n"
+        id t)
     d.unresolved_results;
   (match d.poller with
-  | Some (No_poll why) -> Printf.printf "  operations not pollable: %s\n" why
+  | Some (No_poll why) ->
+      Printf.fprintf !report "  operations not pollable: %s\n" why
   | _ -> ());
   List.iter
     (fun (group, (s : N.skipped)) ->
-      Printf.printf "  media variant not generated %s.%s: %s\n" group s.sk_fn
-        s.reason)
+      Printf.fprintf !report "  media variant not generated %s.%s: %s\n" group
+        s.sk_fn s.reason)
     !variants_not;
   List.iter
-    (fun (m, why) -> Printf.printf "  presence not applied %s: %s\n" m why)
+    (fun (m, why) ->
+      Printf.fprintf !report "  presence not applied %s: %s\n" m why)
     d.presence_ignored;
   if presence file <> [] then
-    Option.iter (Printf.printf "  presence not applied: %s\n") excluded;
+    Option.iter (Printf.fprintf !report "  presence not applied: %s\n") excluded;
   (* Nesting: each module ends with aliases to its subgroups, and the main
      module holds the top-level ones (intermediate resources without
      methods become plain structures), as cloudflare-gen --tree does. *)
@@ -1002,7 +1016,7 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
          (function _, Discovery.Pages _ -> true | _ -> false)
          d.pages)
   in
-  Printf.printf
+  Printf.fprintf !report
     "%s:%s: %d schemas (%d renamed), %d types, %d resources, %d methods \
      generated, %d skipped, media variants: %d uploads, %d downloads, %d not \
      generated, %d paginated (%d resolved), %d of %d members plain\n"
@@ -1015,27 +1029,207 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
     (List.length !variants_not)
     (List.length d.pages) resolved d.plain d.members
 
+(* The data installed with gcloud-gen (share/gcloud-gen: pages.json and
+   annotations/ for the preferred versions of the Discovery directory),
+   used when --pages and --annotations are not given. *)
+let data_dir () =
+  let installed =
+    Filename.concat
+      (Filename.dirname (Filename.dirname Sys.executable_name))
+      (Filename.concat "share" "gcloud-gen")
+  in
+  match Sys.getenv_opt "GCLOUD_GEN_DATA" with
+  | Some d when d <> "" -> Some d
+  | _ ->
+      if Sys.file_exists (Filename.concat installed "pages.json") then
+        Some installed
+      else None
+
+let rec rm_rf f =
+  if Sys.is_directory f then (
+    Array.iter (fun g -> rm_rf (Filename.concat f g)) (Sys.readdir f);
+    Sys.rmdir f)
+  else Sys.remove f
+
+let quote s =
+  let b = Buffer.create (String.length s + 2) in
+  Buffer.add_char b '"';
+  String.iter
+    (function
+      | '"' -> Buffer.add_string b "\\\""
+      | '\\' -> Buffer.add_string b "\\\\"
+      | '\n' -> Buffer.add_char b ' '
+      | c -> Buffer.add_char b c)
+    s;
+  Buffer.add_char b '"';
+  Buffer.contents b
+
+(* --dune-inc: the dune stanzas that generate and build the library in a
+   user's project (a rule with the files as targets, and the library),
+   found by generating once into a temporary directory. *)
+let dune_inc ~pages ~annotations_dir ~names_file ~flags file lib =
+  let tmp = Filename.temp_dir "gcloud-gen" "" in
+  Fun.protect
+    ~finally:(fun () -> rm_rf tmp)
+    (fun () ->
+      report := stderr;
+      generate ~dune:true ~pages ~annotations_dir ~names_file file tmp lib lib;
+      let files =
+        List.sort compare
+          (List.filter (fun f -> f <> "dune") (Array.to_list (Sys.readdir tmp)))
+      in
+      let dune =
+        In_channel.with_open_bin
+          (Filename.concat tmp "dune")
+          In_channel.input_all
+      in
+      let has s sub =
+        let n = String.length sub in
+        let rec go i =
+          i + n <= String.length s && (String.sub s i n = sub || go (i + 1))
+        in
+        go 0
+      in
+      Printf.printf
+        "; Generated by gcloud-gen --dune-inc (dune build @regen \
+         --auto-promote); do not edit.\n\n\
+         (rule\n\
+        \ (targets\n\
+         %s)\n\
+        \ (deps %s)\n\
+        \ (action\n\
+        \  (run gcloud-gen --no-dune%s %%{deps} . %s %s)))\n\n\
+         (library\n\
+        \ (name %s)\n\
+        \ (libraries gcloud.runtime%s jsont ptime)\n\
+        \ (flags\n\
+        \  (:standard -w -a)))\n"
+        (String.concat "\n" (List.map (fun f -> "  " ^ f) files))
+        (Filename.basename file)
+        (String.concat "" (List.map (fun f -> " " ^ f) flags))
+        lib lib lib
+        (if has dune "gcloud.media" then " gcloud.media" else ""))
+
+(* --package: the dune-project stanza of an API's package (printed), and
+   DIR/index.mld, its odoc page, from the documents of its versions. *)
+let package name dir files =
+  let docs = List.map (fun f -> (f, Yojson.Safe.from_file f)) files in
+  let str k j = Option.value ~default:"" (Discovery.str k j) in
+  let title = str "title" (snd (List.hd docs)) in
+  let libs =
+    List.map
+      (fun (_, j) ->
+        let v = str "version" j in
+        let lib =
+          String.map
+            (function
+              | ('a' .. 'z' | 'A' .. 'Z' | '0' .. '9') as c -> c | _ -> '_')
+            (Printf.sprintf "gcloud_%s_%s" (str "name" j) v)
+        in
+        ( Printf.sprintf "%s.%s" name v,
+          String.capitalize_ascii lib,
+          str "description" j,
+          str "documentationLink" j,
+          str "name" j ^ ":" ^ v ))
+      docs
+  in
+  let api = String.concat ", " (List.map (fun (_, _, _, _, id) -> id) libs) in
+  let description =
+    match libs with (_, _, d, _, _) :: _ -> String.trim d | [] -> ""
+  in
+  let modules =
+    String.concat ", "
+      (List.map (fun (pub, m, _, _, _) -> Printf.sprintf "%s (%s)" m pub) libs)
+  in
+  Printf.printf
+    "(package\n\
+    \ (name %s)\n\
+    \ (synopsis %s)\n\
+    \ (description %s)\n\
+    \ (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (jsont (>= 0.4.0))\n\
+    \  (ptime (>= 1.1.0))))\n"
+    name
+    (quote
+       (Printf.sprintf "%s (%s), generated from its Discovery document" title
+          api))
+    (quote
+       (Printf.sprintf
+          "%s%s Bindings generated by gcloud-gen: one library per API version, \
+           %s. Operations are values, run with gcloud-lwt, gcloud-eio or \
+           gcloud-async."
+          description
+          (if
+             description = ""
+             || description.[String.length description - 1] = '.'
+           then ""
+           else ".")
+          modules));
+  Out_channel.with_open_bin (Filename.concat dir "index.mld") (fun oc ->
+      Printf.fprintf oc
+        "{0 %s}\n\n\
+         %s ([%s]), generated from its Discovery document by [gcloud-gen]; see \
+         the guides in the documentation of [gcloud].\n\n\
+         {1 Libraries}\n\n\
+         {ul\n\
+         %s}\n"
+        name title api
+        (String.concat ""
+           (List.map
+              (fun (pub, m, _, link, _) ->
+                Printf.sprintf "{- [%s]: {!%s}%s}\n" pub m
+                  (if link = "" then ""
+                   else
+                     Printf.sprintf " (Google's documentation: {{:%s}%s})" link
+                       link))
+              libs)));
+  Out_channel.with_open_bin (Filename.concat dir "dune") (fun oc ->
+      Printf.fprintf oc
+        "; Generated by gen/gen-api.sh; do not edit.\n\n\
+         (documentation\n\
+        \ (package %s))\n"
+        name)
+
 let () =
   let annotations_dir = ref None in
+  let explicit = ref [] in
   let rec args ~dune ~pages ~names_file = function
     | "--no-dune" :: rest -> args ~dune:false ~pages ~names_file rest
-    | "--pages" :: f :: rest -> args ~dune ~pages:(Some f) ~names_file rest
+    | "--pages" :: f :: rest ->
+        explicit := !explicit @ [ "--pages"; f ];
+        args ~dune ~pages:(Some f) ~names_file rest
     | "--names" :: f :: rest -> args ~dune ~pages ~names_file:(Some f) rest
     | "--annotations" :: d :: rest ->
+        explicit := !explicit @ [ "--annotations"; d ];
         annotations_dir := Some d;
         args ~dune ~pages ~names_file rest
     | "--chunk" :: n :: rest ->
+        explicit := !explicit @ [ "--chunk"; n ];
         chunk := int_of_string n;
         args ~dune ~pages ~names_file rest
-    | [ file; outdir; lib; public_name ] ->
-        generate ~dune ~pages ~annotations_dir:!annotations_dir ~names_file file
-          outdir lib public_name
-    | _ ->
-        prerr_endline
-          "usage: gcloud-gen [--no-dune] [--pages FILE] [--annotations DIR] \
-           [--names FILE] [--chunk N] DISCOVERY.json OUTDIR LIBRARY \
-           PUBLIC_NAME";
-        exit 2
+    | "--package" :: name :: dir :: (_ :: _ as files) -> package name dir files
+    | rest -> (
+        let pages, annotations_dir =
+          match (pages, !annotations_dir, data_dir ()) with
+          | None, None, Some d ->
+              ( Some (Filename.concat d "pages.json"),
+                Some (Filename.concat d "annotations") )
+          | p, a, _ -> (p, a)
+        in
+        match rest with
+        | [ "--dune-inc"; file; lib ] ->
+            dune_inc ~pages ~annotations_dir ~names_file ~flags:!explicit file
+              lib
+        | [ file; outdir; lib; public_name ] ->
+            generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
+              public_name
+        | _ ->
+            prerr_endline
+              "usage: gcloud-gen [--no-dune] [--pages FILE] [--annotations \
+               DIR] [--names FILE] [--chunk N] DISCOVERY.json OUTDIR LIBRARY \
+               PUBLIC_NAME\n\
+              \       gcloud-gen [options] --dune-inc DISCOVERY.json LIBRARY\n\
+              \       gcloud-gen --package PACKAGE DIR DISCOVERY.json...";
+            exit 2)
   in
   args ~dune:true ~pages:None ~names_file:None
     (List.tl (Array.to_list Sys.argv))

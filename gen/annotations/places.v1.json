@@ -1,0 +1,761 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of places:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.maps.places.v1"
+    ],
+    "schemas": {
+      "GoogleGeoTypeViewport": {
+        "message": "google.geo.type.Viewport",
+        "members": {
+          "low": {"class": "message"},
+          "high": {"class": "message"}
+        }
+      },
+      "GoogleMapsPlacesV1AddressDescriptor": {
+        "message": "google.maps.places.v1.AddressDescriptor",
+        "members": {
+          "areas": {"class": "repeated"},
+          "landmarks": {"class": "repeated"}
+        }
+      },
+      "GoogleMapsPlacesV1AddressDescriptorArea": {
+        "message": "google.maps.places.v1.AddressDescriptor.Area",
+        "members": {
+          "name": {"class": "scalar"},
+          "containment": {"class": "enum", "zero": "CONTAINMENT_UNSPECIFIED"},
+          "displayName": {"class": "message"},
+          "placeId": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1AddressDescriptorLandmark": {
+        "message": "google.maps.places.v1.AddressDescriptor.Landmark",
+        "members": {
+          "displayName": {"class": "message"},
+          "name": {"class": "scalar"},
+          "straightLineDistanceMeters": {"class": "scalar"},
+          "types": {"class": "repeated"},
+          "spatialRelationship": {"class": "enum", "zero": "NEAR"},
+          "placeId": {"class": "scalar"},
+          "travelDistanceMeters": {"class": "optional"}
+        }
+      },
+      "GoogleMapsPlacesV1AuthorAttribution": {
+        "message": "google.maps.places.v1.AuthorAttribution",
+        "members": {
+          "uri": {"class": "scalar"},
+          "photoUri": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1AutocompletePlacesRequest": {
+        "message": "google.maps.places.v1.AutocompletePlacesRequest",
+        "members": {
+          "locationBias": {"class": "message"},
+          "includedPrimaryTypes": {"class": "repeated"},
+          "includeQueryPredictions": {"class": "scalar"},
+          "includedRegionCodes": {"class": "repeated"},
+          "includeFutureOpeningBusinesses": {"class": "scalar"},
+          "input": {"class": "scalar"},
+          "languageCode": {"class": "scalar"},
+          "inputOffset": {"class": "scalar"},
+          "regionCode": {"class": "scalar"},
+          "origin": {"class": "message"},
+          "locationRestriction": {"class": "message"},
+          "sessionToken": {"class": "scalar"},
+          "includePureServiceAreaBusinesses": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1AutocompletePlacesRequestLocationBias": {
+        "message": "google.maps.places.v1.AutocompletePlacesRequest.LocationBias",
+        "members": {
+          "rectangle": {"class": "oneof", "oneof": "type"},
+          "circle": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "GoogleMapsPlacesV1AutocompletePlacesRequestLocationRestriction": {
+        "message": "google.maps.places.v1.AutocompletePlacesRequest.LocationRestriction",
+        "members": {
+          "rectangle": {"class": "oneof", "oneof": "type"},
+          "circle": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "GoogleMapsPlacesV1AutocompletePlacesResponse": {
+        "message": "google.maps.places.v1.AutocompletePlacesResponse",
+        "members": {
+          "suggestions": {"class": "repeated"}
+        }
+      },
+      "GoogleMapsPlacesV1AutocompletePlacesResponseSuggestion": {
+        "message": "google.maps.places.v1.AutocompletePlacesResponse.Suggestion",
+        "members": {
+          "placePrediction": {"class": "oneof", "oneof": "kind"},
+          "queryPrediction": {"class": "oneof", "oneof": "kind"}
+        }
+      },
+      "GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionFormattableText": {
+        "message": "google.maps.places.v1.AutocompletePlacesResponse.Suggestion.FormattableText",
+        "members": {
+          "matches": {"class": "repeated"},
+          "text": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionPlacePrediction": {
+        "message": "google.maps.places.v1.AutocompletePlacesResponse.Suggestion.PlacePrediction",
+        "members": {
+          "distanceMeters": {"class": "scalar"},
+          "structuredFormat": {"class": "message"},
+          "types": {"class": "repeated"},
+          "placeId": {"class": "scalar"},
+          "place": {"class": "scalar"},
+          "text": {"class": "message"}
+        }
+      },
+      "GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionQueryPrediction": {
+        "message": "google.maps.places.v1.AutocompletePlacesResponse.Suggestion.QueryPrediction",
+        "members": {
+          "structuredFormat": {"class": "message"},
+          "text": {"class": "message"}
+        }
+      },
+      "GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionStringRange": {
+        "message": "google.maps.places.v1.AutocompletePlacesResponse.Suggestion.StringRange",
+        "members": {
+          "startOffset": {"class": "scalar"},
+          "endOffset": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionStructuredFormat": {
+        "message": "google.maps.places.v1.AutocompletePlacesResponse.Suggestion.StructuredFormat",
+        "members": {
+          "secondaryText": {"class": "message"},
+          "mainText": {"class": "message"}
+        }
+      },
+      "GoogleMapsPlacesV1Circle": {
+        "message": "google.maps.places.v1.Circle",
+        "members": {
+          "center": {"class": "message"},
+          "radius": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1ContentBlock": {
+        "message": "google.maps.places.v1.ContentBlock",
+        "members": {
+          "referencedPlaces": {"class": "repeated"},
+          "content": {"class": "message"}
+        }
+      },
+      "GoogleMapsPlacesV1ContextualContent": {
+        "message": "google.maps.places.v1.ContextualContent",
+        "members": {
+          "reviews": {"class": "repeated"},
+          "photos": {"class": "repeated"},
+          "justifications": {"class": "repeated"}
+        }
+      },
+      "GoogleMapsPlacesV1ContextualContentJustification": {
+        "message": "google.maps.places.v1.ContextualContent.Justification",
+        "members": {
+          "businessAvailabilityAttributesJustification": {"class": "oneof", "oneof": "justification"},
+          "reviewJustification": {"class": "oneof", "oneof": "justification"}
+        }
+      },
+      "GoogleMapsPlacesV1ContextualContentJustificationBusinessAvailabilityAttributesJustification": {
+        "message": "google.maps.places.v1.ContextualContent.Justification.BusinessAvailabilityAttributesJustification",
+        "members": {
+          "takeout": {"class": "scalar"},
+          "delivery": {"class": "scalar"},
+          "dineIn": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1ContextualContentJustificationReviewJustification": {
+        "message": "google.maps.places.v1.ContextualContent.Justification.ReviewJustification",
+        "members": {
+          "review": {"class": "message"},
+          "highlightedText": {"class": "message"}
+        }
+      },
+      "GoogleMapsPlacesV1ContextualContentJustificationReviewJustificationHighlightedText": {
+        "message": "google.maps.places.v1.ContextualContent.Justification.ReviewJustification.HighlightedText",
+        "members": {
+          "text": {"class": "scalar"},
+          "highlightedTextRanges": {"class": "repeated"}
+        }
+      },
+      "GoogleMapsPlacesV1ContextualContentJustificationReviewJustificationHighlightedTextHighlightedTextRange": {
+        "message": "google.maps.places.v1.ContextualContent.Justification.ReviewJustification.HighlightedText.HighlightedTextRange",
+        "members": {
+          "startIndex": {"class": "scalar"},
+          "endIndex": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1EVChargeOptions": {
+        "message": "google.maps.places.v1.EVChargeOptions",
+        "members": {
+          "connectorCount": {"class": "scalar"},
+          "connectorAggregation": {"class": "repeated"}
+        }
+      },
+      "GoogleMapsPlacesV1EVChargeOptionsConnectorAggregation": {
+        "message": "google.maps.places.v1.EVChargeOptions.ConnectorAggregation",
+        "members": {
+          "maxChargeRateKw": {"class": "scalar"},
+          "availableCount": {"class": "optional"},
+          "outOfServiceCount": {"class": "optional"},
+          "type": {"class": "enum", "zero": "EV_CONNECTOR_TYPE_UNSPECIFIED"},
+          "availabilityLastUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "count": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1FuelOptions": {
+        "message": "google.maps.places.v1.FuelOptions",
+        "members": {
+          "fuelPrices": {"class": "repeated"}
+        }
+      },
+      "GoogleMapsPlacesV1FuelOptionsFuelPrice": {
+        "message": "google.maps.places.v1.FuelOptions.FuelPrice",
+        "members": {
+          "type": {"class": "enum", "zero": "FUEL_TYPE_UNSPECIFIED"},
+          "price": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleMapsPlacesV1Photo": {
+        "message": "google.maps.places.v1.Photo",
+        "members": {
+          "heightPx": {"class": "scalar"},
+          "googleMapsUri": {"class": "scalar"},
+          "widthPx": {"class": "scalar"},
+          "flagContentUri": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "authorAttributions": {"class": "repeated"}
+        }
+      },
+      "GoogleMapsPlacesV1PhotoMedia": {
+        "message": "google.maps.places.v1.PhotoMedia",
+        "members": {
+          "name": {"class": "scalar"},
+          "photoUri": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1Place": {
+        "message": "google.maps.places.v1.Place",
+        "members": {
+          "id": {"class": "scalar"},
+          "formattedAddress": {"class": "scalar"},
+          "businessStatus": {"class": "enum", "zero": "BUSINESS_STATUS_UNSPECIFIED"},
+          "googleMapsLinks": {"class": "message"},
+          "servesDinner": {"class": "optional"},
+          "servesCoffee": {"class": "optional"},
+          "googleMapsUri": {"class": "scalar"},
+          "consumerAlert": {"class": "message"},
+          "timeZone": {"class": "message"},
+          "dineIn": {"class": "optional"},
+          "iconBackgroundColor": {"class": "scalar"},
+          "servesBeer": {"class": "optional"},
+          "servesWine": {"class": "optional"},
+          "internationalPhoneNumber": {"class": "scalar"},
+          "allowsDogs": {"class": "optional"},
+          "shortFormattedAddress": {"class": "scalar"},
+          "restroom": {"class": "optional"},
+          "goodForChildren": {"class": "optional"},
+          "currentOpeningHours": {"class": "message"},
+          "outdoorSeating": {"class": "optional"},
+          "goodForGroups": {"class": "optional"},
+          "addressDescriptor": {"class": "message"},
+          "reservable": {"class": "optional"},
+          "accessibilityOptions": {"class": "optional"},
+          "location": {"class": "message"},
+          "iconMaskBaseUri": {"class": "scalar"},
+          "evChargeOptions": {"class": "message"},
+          "goodForWatchingSports": {"class": "optional"},
+          "types": {"class": "repeated"},
+          "addressComponents": {"class": "repeated"},
+          "delivery": {"class": "optional"},
+          "primaryType": {"class": "scalar"},
+          "reviewSummary": {"class": "message"},
+          "subDestinations": {"class": "repeated"},
+          "viewport": {"class": "message"},
+          "evChargeAmenitySummary": {"class": "message"},
+          "servesDessert": {"class": "optional"},
+          "websiteUri": {"class": "scalar"},
+          "priceLevel": {"class": "enum", "zero": "PRICE_LEVEL_UNSPECIFIED"},
+          "menuForChildren": {"class": "optional"},
+          "regularSecondaryOpeningHours": {"class": "repeated"},
+          "currentSecondaryOpeningHours": {"class": "repeated"},
+          "attributions": {"class": "repeated"},
+          "openingDate": {"class": "message"},
+          "pureServiceAreaBusiness": {"class": "optional"},
+          "nationalPhoneNumber": {"class": "scalar"},
+          "regularOpeningHours": {"class": "message"},
+          "utcOffsetMinutes": {"class": "optional"},
+          "servesCocktails": {"class": "optional"},
+          "servesLunch": {"class": "optional"},
+          "userRatingCount": {"class": "optional"},
+          "servesVegetarianFood": {"class": "optional"},
+          "takeout": {"class": "optional"},
+          "rating": {"class": "scalar"},
+          "plusCode": {"class": "message"},
+          "reviews": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "liveMusic": {"class": "optional"},
+          "postalAddress": {"class": "message"},
+          "editorialSummary": {"class": "message"},
+          "movedPlaceId": {"class": "scalar"},
+          "adrFormatAddress": {"class": "scalar"},
+          "curbsidePickup": {"class": "optional"},
+          "displayName": {"class": "message"},
+          "servesBrunch": {"class": "optional"},
+          "photos": {"class": "repeated"},
+          "paymentOptions": {"class": "message"},
+          "transitStation": {"class": "message"},
+          "generativeSummary": {"class": "message"},
+          "fuelOptions": {"class": "message"},
+          "priceRange": {"class": "message"},
+          "googleMapsTypeLabel": {"class": "message"},
+          "parkingOptions": {"class": "message"},
+          "containingPlaces": {"class": "repeated"},
+          "neighborhoodSummary": {"class": "message"},
+          "movedPlace": {"class": "scalar"},
+          "servesBreakfast": {"class": "optional"},
+          "primaryTypeDisplayName": {"class": "message"}
+        },
+        "unmatched": ["entrances", "navigationPoints"]
+      },
+      "GoogleMapsPlacesV1PlaceAccessibilityOptions": {
+        "message": "google.maps.places.v1.Place.AccessibilityOptions",
+        "members": {
+          "wheelchairAccessibleEntrance": {"class": "optional"},
+          "wheelchairAccessibleRestroom": {"class": "optional"},
+          "wheelchairAccessibleParking": {"class": "optional"},
+          "wheelchairAccessibleSeating": {"class": "optional"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceAddressComponent": {
+        "message": "google.maps.places.v1.Place.AddressComponent",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "longText": {"class": "scalar"},
+          "types": {"class": "repeated"},
+          "shortText": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceAttribution": {
+        "message": "google.maps.places.v1.Place.Attribution",
+        "members": {
+          "providerUri": {"class": "scalar"},
+          "provider": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceConsumerAlert": {
+        "message": "google.maps.places.v1.Place.ConsumerAlert",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "overview": {"class": "scalar"},
+          "details": {"class": "message"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceConsumerAlertDetails": {
+        "message": "google.maps.places.v1.Place.ConsumerAlert.Details",
+        "members": {
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "aboutLink": {"class": "message"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceConsumerAlertDetailsLink": {
+        "message": "google.maps.places.v1.Place.ConsumerAlert.Details.Link",
+        "members": {
+          "title": {"class": "scalar"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceContainingPlace": {
+        "message": "google.maps.places.v1.Place.ContainingPlace",
+        "members": {
+          "id": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceEntrance": {
+        "message": null,
+        "unmatched": ["location", "tags"]
+      },
+      "GoogleMapsPlacesV1PlaceEvChargeAmenitySummary": {
+        "message": "google.maps.places.v1.Place.EvChargeAmenitySummary",
+        "members": {
+          "flagContentUri": {"class": "scalar"},
+          "restaurant": {"class": "message"},
+          "store": {"class": "message"},
+          "disclosureText": {"class": "message"},
+          "overview": {"class": "message"},
+          "coffee": {"class": "message"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceGenerativeSummary": {
+        "message": "google.maps.places.v1.Place.GenerativeSummary",
+        "members": {
+          "overview": {"class": "message"},
+          "disclosureText": {"class": "message"},
+          "overviewFlagContentUri": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceGoogleMapsLinks": {
+        "message": "google.maps.places.v1.Place.GoogleMapsLinks",
+        "members": {
+          "writeAReviewUri": {"class": "scalar"},
+          "directionsUri": {"class": "scalar"},
+          "reviewsUri": {"class": "scalar"},
+          "photosUri": {"class": "scalar"},
+          "placeUri": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceNavigationPoint": {
+        "message": null,
+        "unmatched": ["displayName", "location", "navigationPointToken", "travelModes", "usages"]
+      },
+      "GoogleMapsPlacesV1PlaceNeighborhoodSummary": {
+        "message": "google.maps.places.v1.Place.NeighborhoodSummary",
+        "members": {
+          "disclosureText": {"class": "message"},
+          "overview": {"class": "message"},
+          "flagContentUri": {"class": "scalar"},
+          "description": {"class": "message"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceOpeningHours": {
+        "message": "google.maps.places.v1.Place.OpeningHours",
+        "members": {
+          "openNow": {"class": "optional"},
+          "specialDays": {"class": "repeated"},
+          "periods": {"class": "repeated"},
+          "weekdayDescriptions": {"class": "repeated"},
+          "secondaryHoursType": {"class": "enum", "zero": "SECONDARY_HOURS_TYPE_UNSPECIFIED"},
+          "nextCloseTime": {"class": "message", "wkt": "Timestamp"},
+          "nextOpenTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceOpeningHoursPeriod": {
+        "message": "google.maps.places.v1.Place.OpeningHours.Period",
+        "members": {
+          "open": {"class": "message"},
+          "close": {"class": "message"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceOpeningHoursPeriodPoint": {
+        "message": "google.maps.places.v1.Place.OpeningHours.Period.Point",
+        "members": {
+          "date": {"class": "message"},
+          "hour": {"class": "optional"},
+          "minute": {"class": "optional"},
+          "day": {"class": "optional"},
+          "truncated": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceOpeningHoursSpecialDay": {
+        "message": "google.maps.places.v1.Place.OpeningHours.SpecialDay",
+        "members": {
+          "date": {"class": "message"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceParkingOptions": {
+        "message": "google.maps.places.v1.Place.ParkingOptions",
+        "members": {
+          "paidGarageParking": {"class": "optional"},
+          "freeGarageParking": {"class": "optional"},
+          "valetParking": {"class": "optional"},
+          "freeStreetParking": {"class": "optional"},
+          "freeParkingLot": {"class": "optional"},
+          "paidParkingLot": {"class": "optional"},
+          "paidStreetParking": {"class": "optional"}
+        }
+      },
+      "GoogleMapsPlacesV1PlacePaymentOptions": {
+        "message": "google.maps.places.v1.Place.PaymentOptions",
+        "members": {
+          "acceptsCreditCards": {"class": "optional"},
+          "acceptsNfc": {"class": "optional"},
+          "acceptsDebitCards": {"class": "optional"},
+          "acceptsCashOnly": {"class": "optional"}
+        }
+      },
+      "GoogleMapsPlacesV1PlacePlusCode": {
+        "message": "google.maps.places.v1.Place.PlusCode",
+        "members": {
+          "globalCode": {"class": "scalar"},
+          "compoundCode": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceReviewSummary": {
+        "message": "google.maps.places.v1.Place.ReviewSummary",
+        "members": {
+          "text": {"class": "message"},
+          "reviewsUri": {"class": "scalar"},
+          "disclosureText": {"class": "message"},
+          "flagContentUri": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1PlaceSubDestination": {
+        "message": "google.maps.places.v1.Place.SubDestination",
+        "members": {
+          "id": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1Polyline": {
+        "message": "google.maps.places.v1.Polyline",
+        "members": {
+          "encodedPolyline": {"class": "oneof", "oneof": "polyline_type"}
+        }
+      },
+      "GoogleMapsPlacesV1PriceRange": {
+        "message": "google.maps.places.v1.PriceRange",
+        "members": {
+          "startPrice": {"class": "message"},
+          "endPrice": {"class": "message"}
+        }
+      },
+      "GoogleMapsPlacesV1Review": {
+        "message": "google.maps.places.v1.Review",
+        "members": {
+          "flagContentUri": {"class": "scalar"},
+          "text": {"class": "message"},
+          "publishTime": {"class": "message", "wkt": "Timestamp"},
+          "visitDate": {"class": "message"},
+          "relativePublishTimeDescription": {"class": "scalar"},
+          "originalText": {"class": "message"},
+          "authorAttribution": {"class": "message"},
+          "googleMapsUri": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "rating": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1RouteModifiers": {
+        "message": "google.maps.places.v1.RouteModifiers",
+        "members": {
+          "avoidIndoor": {"class": "scalar"},
+          "avoidHighways": {"class": "scalar"},
+          "avoidTolls": {"class": "scalar"},
+          "avoidFerries": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1RoutingParameters": {
+        "message": "google.maps.places.v1.RoutingParameters",
+        "members": {
+          "routingPreference": {"class": "enum", "zero": "ROUTING_PREFERENCE_UNSPECIFIED"},
+          "origin": {"class": "message"},
+          "routeModifiers": {"class": "message"},
+          "travelMode": {"class": "enum", "zero": "TRAVEL_MODE_UNSPECIFIED"}
+        }
+      },
+      "GoogleMapsPlacesV1RoutingSummary": {
+        "message": "google.maps.places.v1.RoutingSummary",
+        "members": {
+          "legs": {"class": "repeated"},
+          "directionsUri": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1RoutingSummaryLeg": {
+        "message": "google.maps.places.v1.RoutingSummary.Leg",
+        "members": {
+          "duration": {"class": "message", "wkt": "Duration"},
+          "distanceMeters": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1SearchNearbyRequest": {
+        "message": "google.maps.places.v1.SearchNearbyRequest",
+        "members": {
+          "maxResultCount": {"class": "scalar"},
+          "rankPreference": {"class": "enum", "zero": "RANK_PREFERENCE_UNSPECIFIED"},
+          "languageCode": {"class": "scalar"},
+          "locationRestriction": {"class": "message"},
+          "includeFutureOpeningBusinesses": {"class": "scalar"},
+          "includedPrimaryTypes": {"class": "repeated"},
+          "regionCode": {"class": "scalar"},
+          "excludedPrimaryTypes": {"class": "repeated"},
+          "routingParameters": {"class": "message"},
+          "excludedTypes": {"class": "repeated"},
+          "includedTypes": {"class": "repeated"}
+        }
+      },
+      "GoogleMapsPlacesV1SearchNearbyRequestLocationRestriction": {
+        "message": "google.maps.places.v1.SearchNearbyRequest.LocationRestriction",
+        "members": {
+          "circle": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "GoogleMapsPlacesV1SearchNearbyResponse": {
+        "message": "google.maps.places.v1.SearchNearbyResponse",
+        "members": {
+          "places": {"class": "repeated"},
+          "routingSummaries": {"class": "repeated"}
+        }
+      },
+      "GoogleMapsPlacesV1SearchTextRequest": {
+        "message": "google.maps.places.v1.SearchTextRequest",
+        "members": {
+          "includedType": {"class": "scalar"},
+          "openNow": {"class": "scalar"},
+          "languageCode": {"class": "scalar"},
+          "strictTypeFiltering": {"class": "scalar"},
+          "maxResultCount": {"class": "scalar"},
+          "includePureServiceAreaBusinesses": {"class": "scalar"},
+          "locationBias": {"class": "message"},
+          "priceLevels": {"class": "repeated"},
+          "regionCode": {"class": "scalar"},
+          "rankPreference": {"class": "enum", "zero": "RANK_PREFERENCE_UNSPECIFIED"},
+          "minRating": {"class": "scalar"},
+          "includeFutureOpeningBusinesses": {"class": "scalar"},
+          "routingParameters": {"class": "message"},
+          "locationRestriction": {"class": "message"},
+          "searchAlongRouteParameters": {"class": "message"},
+          "textQuery": {"class": "scalar"},
+          "evOptions": {"class": "message"}
+        },
+        "unmatched": ["pageSize", "pageToken"]
+      },
+      "GoogleMapsPlacesV1SearchTextRequestEVOptions": {
+        "message": "google.maps.places.v1.SearchTextRequest.EVOptions",
+        "members": {
+          "connectorTypes": {"class": "repeated"},
+          "minimumChargingRateKw": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1SearchTextRequestLocationBias": {
+        "message": "google.maps.places.v1.SearchTextRequest.LocationBias",
+        "members": {
+          "rectangle": {"class": "oneof", "oneof": "type"},
+          "circle": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "GoogleMapsPlacesV1SearchTextRequestLocationRestriction": {
+        "message": "google.maps.places.v1.SearchTextRequest.LocationRestriction",
+        "members": {
+          "rectangle": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "GoogleMapsPlacesV1SearchTextRequestSearchAlongRouteParameters": {
+        "message": "google.maps.places.v1.SearchTextRequest.SearchAlongRouteParameters",
+        "members": {
+          "polyline": {"class": "message"}
+        }
+      },
+      "GoogleMapsPlacesV1SearchTextResponse": {
+        "message": "google.maps.places.v1.SearchTextResponse",
+        "members": {
+          "routingSummaries": {"class": "repeated"},
+          "places": {"class": "repeated"},
+          "contextualContents": {"class": "repeated"}
+        },
+        "unmatched": ["nextPageToken", "searchUri"]
+      },
+      "GoogleMapsPlacesV1TransitAgency": {
+        "message": "google.maps.places.v1.TransitAgency",
+        "members": {
+          "icon": {"class": "message"},
+          "lines": {"class": "repeated"},
+          "displayName": {"class": "message"},
+          "fareUrl": {"class": "scalar"},
+          "url": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1TransitIcon": {
+        "message": "google.maps.places.v1.TransitIcon",
+        "members": {
+          "nameIncluded": {"class": "scalar"},
+          "url": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1TransitLine": {
+        "message": "google.maps.places.v1.TransitLine",
+        "members": {
+          "shortDisplayName": {"class": "message"},
+          "backgroundColor": {"class": "scalar"},
+          "vehicleIcon": {"class": "message"},
+          "vehicleType": {"class": "enum", "zero": "VEHICLE_TYPE_UNSPECIFIED"},
+          "displayName": {"class": "message"},
+          "icon": {"class": "message"},
+          "url": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "textColor": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsPlacesV1TransitStation": {
+        "message": "google.maps.places.v1.TransitStation",
+        "members": {
+          "agencies": {"class": "repeated"},
+          "displayName": {"class": "message"},
+          "stops": {"class": "repeated"}
+        }
+      },
+      "GoogleMapsPlacesV1TransitStop": {
+        "message": "google.maps.places.v1.TransitStop",
+        "members": {
+          "displayName": {"class": "message"},
+          "stopCode": {"class": "message"},
+          "signageText": {"class": "message"},
+          "platformCode": {"class": "message"},
+          "location": {"class": "message"},
+          "wheelchairAccessibleEntrance": {"class": "optional"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeDate": {
+        "message": "google.type.Date",
+        "members": {
+          "day": {"class": "scalar"},
+          "year": {"class": "scalar"},
+          "month": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeLatLng": {
+        "message": "google.type.LatLng",
+        "members": {
+          "longitude": {"class": "scalar"},
+          "latitude": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeLocalizedText": {
+        "message": "google.type.LocalizedText",
+        "members": {
+          "text": {"class": "scalar"},
+          "languageCode": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeMoney": {
+        "message": "google.type.Money",
+        "members": {
+          "currencyCode": {"class": "scalar"},
+          "nanos": {"class": "scalar"},
+          "units": {"class": "scalar"}
+        }
+      },
+      "GoogleTypePostalAddress": {
+        "message": "google.type.PostalAddress",
+        "members": {
+          "recipients": {"class": "repeated"},
+          "revision": {"class": "scalar"},
+          "sublocality": {"class": "scalar"},
+          "administrativeArea": {"class": "scalar"},
+          "locality": {"class": "scalar"},
+          "organization": {"class": "scalar"},
+          "regionCode": {"class": "scalar"},
+          "postalCode": {"class": "scalar"},
+          "sortingCode": {"class": "scalar"},
+          "languageCode": {"class": "scalar"},
+          "addressLines": {"class": "repeated"}
+        }
+      },
+      "GoogleTypeTimeZone": {
+        "message": "google.type.TimeZone",
+        "members": {
+          "version": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

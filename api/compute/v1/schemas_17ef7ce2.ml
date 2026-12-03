@@ -55,6 +55,23 @@ module Grpc_health_check = struct
 
   let make ?grpc_service_name ?port ?port_name ?port_specification () =
     { grpc_service_name; port; port_name; port_specification }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?grpc_service_name ?port ?port_name ?port_specification () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "grpcServiceName" Jsont.string
+          grpc_service_name;
+        Gcloud_runtime.Patch.value "port" Jsont.int port;
+        Gcloud_runtime.Patch.value "portName" Jsont.string port_name;
+        Gcloud_runtime.Patch.value "portSpecification"
+          Grpc_health_check_port_specification.jsont port_specification;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Grpctls_health_check_port_specification = struct
@@ -106,6 +123,22 @@ module Grpctls_health_check = struct
 
   let make ?grpc_service_name ?port ?port_specification () =
     { grpc_service_name; port; port_specification }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?grpc_service_name ?port ?port_specification () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "grpcServiceName" Jsont.string
+          grpc_service_name;
+        Gcloud_runtime.Patch.value "port" Jsont.int port;
+        Gcloud_runtime.Patch.value "portSpecification"
+          Grpctls_health_check_port_specification.jsont port_specification;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Http2_health_check_port_specification = struct
@@ -217,6 +250,27 @@ module Http2_health_check = struct
       request_path;
       response;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?host ?port ?port_name ?port_specification ?proxy_header
+      ?request_path ?response () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "host" Jsont.string host;
+        Gcloud_runtime.Patch.value "port" Jsont.int port;
+        Gcloud_runtime.Patch.value "portName" Jsont.string port_name;
+        Gcloud_runtime.Patch.value "portSpecification"
+          Http2_health_check_port_specification.jsont port_specification;
+        Gcloud_runtime.Patch.value "proxyHeader"
+          Http2_health_check_proxy_header.jsont proxy_header;
+        Gcloud_runtime.Patch.value "requestPath" Jsont.string request_path;
+        Gcloud_runtime.Patch.value "response" Jsont.string response;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Http_health_check_port_specification = struct
@@ -328,6 +382,27 @@ module Http_health_check = struct
       request_path;
       response;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?host ?port ?port_name ?port_specification ?proxy_header
+      ?request_path ?response () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "host" Jsont.string host;
+        Gcloud_runtime.Patch.value "port" Jsont.int port;
+        Gcloud_runtime.Patch.value "portName" Jsont.string port_name;
+        Gcloud_runtime.Patch.value "portSpecification"
+          Http_health_check_port_specification.jsont port_specification;
+        Gcloud_runtime.Patch.value "proxyHeader"
+          Http_health_check_proxy_header.jsont proxy_header;
+        Gcloud_runtime.Patch.value "requestPath" Jsont.string request_path;
+        Gcloud_runtime.Patch.value "response" Jsont.string response;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Https_health_check_port_specification = struct
@@ -439,6 +514,27 @@ module Https_health_check = struct
       request_path;
       response;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?host ?port ?port_name ?port_specification ?proxy_header
+      ?request_path ?response () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "host" Jsont.string host;
+        Gcloud_runtime.Patch.value "port" Jsont.int port;
+        Gcloud_runtime.Patch.value "portName" Jsont.string port_name;
+        Gcloud_runtime.Patch.value "portSpecification"
+          Https_health_check_port_specification.jsont port_specification;
+        Gcloud_runtime.Patch.value "proxyHeader"
+          Https_health_check_proxy_header.jsont proxy_header;
+        Gcloud_runtime.Patch.value "requestPath" Jsont.string request_path;
+        Gcloud_runtime.Patch.value "response" Jsont.string response;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Health_check_log_config = struct
@@ -452,6 +548,16 @@ module Health_check_log_config = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?enable () = { enable }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enable () =
+    Gcloud_runtime.Patch.make
+      [ Gcloud_runtime.Patch.value "enable" Jsont.bool enable ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Ssl_health_check_port_specification = struct
@@ -535,6 +641,26 @@ module Ssl_health_check = struct
   let make ?port ?port_name ?port_specification ?proxy_header ?request ?response
       () =
     { port; port_name; port_specification; proxy_header; request; response }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?port ?port_name ?port_specification ?proxy_header ?request
+      ?response () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "port" Jsont.int port;
+        Gcloud_runtime.Patch.value "portName" Jsont.string port_name;
+        Gcloud_runtime.Patch.value "portSpecification"
+          Ssl_health_check_port_specification.jsont port_specification;
+        Gcloud_runtime.Patch.value "proxyHeader"
+          Ssl_health_check_proxy_header.jsont proxy_header;
+        Gcloud_runtime.Patch.value "request" Jsont.string request;
+        Gcloud_runtime.Patch.value "response" Jsont.string response;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Tcp_health_check_port_specification = struct
@@ -618,6 +744,26 @@ module Tcp_health_check = struct
   let make ?port ?port_name ?port_specification ?proxy_header ?request ?response
       () =
     { port; port_name; port_specification; proxy_header; request; response }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?port ?port_name ?port_specification ?proxy_header ?request
+      ?response () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "port" Jsont.int port;
+        Gcloud_runtime.Patch.value "portName" Jsont.string port_name;
+        Gcloud_runtime.Patch.value "portSpecification"
+          Tcp_health_check_port_specification.jsont port_specification;
+        Gcloud_runtime.Patch.value "proxyHeader"
+          Tcp_health_check_proxy_header.jsont proxy_header;
+        Gcloud_runtime.Patch.value "request" Jsont.string request;
+        Gcloud_runtime.Patch.value "response" Jsont.string response;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Health_check_type = struct
@@ -829,6 +975,51 @@ module Health_check = struct
       type_;
       unhealthy_threshold;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?check_interval_sec ?description ?grpc_health_check
+      ?grpc_tls_health_check ?healthy_threshold ?http2_health_check
+      ?http_health_check ?https_health_check ?id ?log_config ?name ?self_link
+      ?source_regions ?ssl_health_check ?tcp_health_check ?timeout_sec ?type_
+      ?unhealthy_threshold () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "checkIntervalSec" Jsont.int
+          check_interval_sec;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "grpcHealthCheck"
+          Grpc_health_check.patch_jsont grpc_health_check;
+        Gcloud_runtime.Patch.value "grpcTlsHealthCheck"
+          Grpctls_health_check.patch_jsont grpc_tls_health_check;
+        Gcloud_runtime.Patch.value "healthyThreshold" Jsont.int
+          healthy_threshold;
+        Gcloud_runtime.Patch.value "http2HealthCheck"
+          Http2_health_check.patch_jsont http2_health_check;
+        Gcloud_runtime.Patch.value "httpHealthCheck"
+          Http_health_check.patch_jsont http_health_check;
+        Gcloud_runtime.Patch.value "httpsHealthCheck"
+          Https_health_check.patch_jsont https_health_check;
+        Gcloud_runtime.Patch.value "id" Gcloud_runtime.uint64_string id;
+        Gcloud_runtime.Patch.value "logConfig"
+          Health_check_log_config.patch_jsont log_config;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+        Gcloud_runtime.Patch.value "sourceRegions" (Jsont.list Jsont.string)
+          source_regions;
+        Gcloud_runtime.Patch.value "sslHealthCheck" Ssl_health_check.patch_jsont
+          ssl_health_check;
+        Gcloud_runtime.Patch.value "tcpHealthCheck" Tcp_health_check.patch_jsont
+          tcp_health_check;
+        Gcloud_runtime.Patch.value "timeoutSec" Jsont.int timeout_sec;
+        Gcloud_runtime.Patch.value "type" Health_check_type.jsont type_;
+        Gcloud_runtime.Patch.value "unhealthyThreshold" Jsont.int
+          unhealthy_threshold;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Health_check_list_warning_code = struct

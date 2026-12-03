@@ -166,7 +166,8 @@ let patch ~project_id ~dataset_id ?access_policy_version ?update_mode ~body () =
            Gcloud_runtime.Query.opt "updateMode" Update_mode.to_string
              update_mode;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_datasets.Dataset.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_datasets.Dataset.patch_jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_datasets.Dataset.jsont) ()
 
 let undelete ~project_id ~dataset_id ~body () =

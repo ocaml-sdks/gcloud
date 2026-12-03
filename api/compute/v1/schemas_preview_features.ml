@@ -91,6 +91,21 @@ module Preview_feature_rollout_operation_rollout_input = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?name ?predefined_rollout_plan () = { name; predefined_rollout_plan }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?name ?predefined_rollout_plan () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "predefinedRolloutPlan"
+          Preview_feature_rollout_operation_rollout_input_predefined_rollout_plan
+          .jsont predefined_rollout_plan;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Preview_feature_rollout_operation = struct
@@ -108,6 +123,20 @@ module Preview_feature_rollout_operation = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?rollout_input () = { rollout_input }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?rollout_input () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "rolloutInput"
+          Preview_feature_rollout_operation_rollout_input.patch_jsont
+          rollout_input;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Preview_feature_status_release_status_stage = struct
@@ -261,6 +290,22 @@ module Preview_feature = struct
       self_link;
       status;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?activation_status ?name ?rollout_operation () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "activationStatus"
+          Preview_feature_activation_status.jsont activation_status;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "rolloutOperation"
+          Preview_feature_rollout_operation.patch_jsont rollout_operation;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Preview_feature_list_warning_code = struct

@@ -16,4 +16,17 @@ module Duration = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?nanos ?seconds () = { nanos; seconds }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?nanos ?seconds () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "nanos" Jsont.int nanos;
+        Gcloud_runtime.Patch.value "seconds" Gcloud_runtime.int64_string seconds;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end

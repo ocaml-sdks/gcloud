@@ -279,7 +279,7 @@ val update :
   project:string ->
   global_vm_extension_policy:string ->
   ?request_id:string ->
-  body:Schemas_global_vm_extension_policies.Global_vm_extension_policy.t ->
+  body:Schemas_global_vm_extension_policies.Global_vm_extension_policy.patch ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates a global VM extension policy.
@@ -287,6 +287,8 @@ val update :
 {b Request:} [PATCH /compute/v1/projects/{project}/global/vmExtensionPolicies/{globalVmExtensionPolicy}]
 
 {b Method:} [compute.globalVmExtensionPolicies.update].
+
+{b Merge patch:} [body] says what changes ({!Gcloud_compute_v1.Global_vm_extension_policy.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 

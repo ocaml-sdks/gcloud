@@ -226,7 +226,8 @@ let patch ~project ~network ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_networks.Network.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_networks.Network.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -327,7 +328,7 @@ let update_peering ~project ~network ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_networks.Networks_update_peering_request.jsont, body))
+         (Schemas_networks.Networks_update_peering_request.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

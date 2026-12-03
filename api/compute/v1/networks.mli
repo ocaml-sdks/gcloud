@@ -355,7 +355,7 @@ val patch :
   project:string ->
   network:string ->
   ?request_id:string ->
-  body:Schemas_networks.Network.t ->
+  body:Schemas_networks.Network.patch ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified network with the data included in the request. Only routingConfig can be modified.
@@ -364,7 +364,7 @@ val patch :
 
 {b Method:} [compute.networks.patch].
 
-{b Removing members:} a merge patch: a member, or a map's entry, sent as [null] is removed (some scalars are cleared with their zero value instead); see [Gcloud_runtime.with_nulls].
+{b Merge patch:} [body] says what changes ({!Gcloud_compute_v1.Network.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
@@ -464,7 +464,7 @@ val update_peering :
   project:string ->
   network:string ->
   ?request_id:string ->
-  body:Schemas_networks.Networks_update_peering_request.t ->
+  body:Schemas_networks.Networks_update_peering_request.patch ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified network peering with the data included in the request. You can only modify the NetworkPeering.export_custom_routes field and the NetworkPeering.import_custom_routes field.
@@ -472,6 +472,8 @@ val update_peering :
 {b Request:} [PATCH /compute/v1/projects/{project}/global/networks/{network}/updatePeering]
 
 {b Method:} [compute.networks.updatePeering].
+
+{b Merge patch:} [body] says what changes ({!Gcloud_compute_v1.Networks_update_peering_request.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 

@@ -348,7 +348,8 @@ let patch ~project ~firewall_policy ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_082eca30.Firewall_policy.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_082eca30.Firewall_policy.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

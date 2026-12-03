@@ -59,6 +59,22 @@ module Distribution_policy = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?target_shape ?zones () = { target_shape; zones }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?target_shape ?zones () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "targetShape"
+          Distribution_policy_target_shape.jsont target_shape;
+        Gcloud_runtime.Patch.value "zones"
+          (Jsont.list Distribution_policy_zone_configuration.jsont)
+          zones;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_properties_patch = struct
@@ -87,6 +103,21 @@ module Instance_properties_patch = struct
 
   let make ?expose_host_topology ?labels ?metadata () =
     { expose_host_topology; labels; metadata }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?expose_host_topology ?labels ?metadata () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "exposeHostTopology" Jsont.bool
+          expose_host_topology;
+        Gcloud_runtime.Patch.map "labels" Jsont.string labels;
+        Gcloud_runtime.Patch.map "metadata" Jsont.string metadata;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_group_manager_all_instances_config = struct
@@ -102,6 +133,19 @@ module Instance_group_manager_all_instances_config = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?properties () = { properties }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?properties () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "properties"
+          Instance_properties_patch.patch_jsont properties;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_group_manager_auto_healing_policy = struct
@@ -289,6 +333,20 @@ module Instance_group_manager_instance_flexibility_policy = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?instance_selections () = { instance_selections }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?instance_selections () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.map "instanceSelections"
+          Instance_group_manager_instance_flexibility_policy_instance_selection
+          .jsont instance_selections;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module
@@ -386,6 +444,20 @@ module Instance_group_manager_instance_lifecycle_policy_on_repair = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allow_changing_zone () = { allow_changing_zone }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?allow_changing_zone () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "allowChangingZone"
+          Instance_group_manager_instance_lifecycle_policy_on_repair_allow_changing_zone
+          .jsont allow_changing_zone;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_group_manager_instance_lifecycle_policy = struct
@@ -451,6 +523,30 @@ module Instance_group_manager_instance_lifecycle_policy = struct
       on_failed_health_check;
       on_repair;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?default_action_on_failure ?force_update_on_repair
+      ?on_failed_health_check ?on_repair () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "defaultActionOnFailure"
+          Instance_group_manager_instance_lifecycle_policy_default_action_on_failure
+          .jsont default_action_on_failure;
+        Gcloud_runtime.Patch.value "forceUpdateOnRepair"
+          Instance_group_manager_instance_lifecycle_policy_force_update_on_repair
+          .jsont force_update_on_repair;
+        Gcloud_runtime.Patch.value "onFailedHealthCheck"
+          Instance_group_manager_instance_lifecycle_policy_on_failed_health_check
+          .jsont on_failed_health_check;
+        Gcloud_runtime.Patch.value "onRepair"
+          Instance_group_manager_instance_lifecycle_policy_on_repair.patch_jsont
+          on_repair;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_group_manager_list_managed_instances_results = struct
@@ -483,6 +579,18 @@ module Instance_group_manager_resource_policies = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?workload_policy () = { workload_policy }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?workload_policy () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "workloadPolicy" Jsont.string workload_policy;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_group_manager_standby_policy_mode = struct
@@ -522,6 +630,20 @@ module Instance_group_manager_standby_policy = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?initial_delay_sec ?mode () = { initial_delay_sec; mode }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?initial_delay_sec ?mode () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "initialDelaySec" Jsont.int initial_delay_sec;
+        Gcloud_runtime.Patch.value "mode"
+          Instance_group_manager_standby_policy_mode.jsont mode;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Stateful_policy_preserved_state_disk_device_auto_delete = struct
@@ -637,6 +759,23 @@ module Stateful_policy_preserved_state = struct
 
   let make ?disks ?external_i_ps ?internal_i_ps () =
     { disks; external_i_ps; internal_i_ps }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?disks ?external_i_ps ?internal_i_ps () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.map "disks"
+          Stateful_policy_preserved_state_disk_device.jsont disks;
+        Gcloud_runtime.Patch.map "externalIPs"
+          Stateful_policy_preserved_state_network_ip.jsont external_i_ps;
+        Gcloud_runtime.Patch.map "internalIPs"
+          Stateful_policy_preserved_state_network_ip.jsont internal_i_ps;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Stateful_policy = struct
@@ -652,6 +791,19 @@ module Stateful_policy = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?preserved_state () = { preserved_state }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?preserved_state () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "preservedState"
+          Stateful_policy_preserved_state.patch_jsont preserved_state;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_group_manager_status_all_instances_config = struct
@@ -1331,6 +1483,19 @@ module Instance_group_manager_target_size_policy = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?mode () = { mode }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?mode () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "mode"
+          Instance_group_manager_target_size_policy_mode.jsont mode;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_group_manager_update_policy_instance_redistribution_type =
@@ -1519,6 +1684,37 @@ module Instance_group_manager_update_policy = struct
       replacement_method;
       type_;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?instance_redistribution_type ?max_surge ?max_unavailable
+      ?minimal_action ?most_disruptive_allowed_action ?replacement_method ?type_
+      () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "instanceRedistributionType"
+          Instance_group_manager_update_policy_instance_redistribution_type
+          .jsont instance_redistribution_type;
+        Gcloud_runtime.Patch.value "maxSurge"
+          Schemas_40a85162.Fixed_or_percent.patch_jsont max_surge;
+        Gcloud_runtime.Patch.value "maxUnavailable"
+          Schemas_40a85162.Fixed_or_percent.patch_jsont max_unavailable;
+        Gcloud_runtime.Patch.value "minimalAction"
+          Instance_group_manager_update_policy_minimal_action.jsont
+          minimal_action;
+        Gcloud_runtime.Patch.value "mostDisruptiveAllowedAction"
+          Instance_group_manager_update_policy_most_disruptive_allowed_action
+          .jsont most_disruptive_allowed_action;
+        Gcloud_runtime.Patch.value "replacementMethod"
+          Instance_group_manager_update_policy_replacement_method.jsont
+          replacement_method;
+        Gcloud_runtime.Patch.value "type"
+          Instance_group_manager_update_policy_type.jsont type_;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_group_manager_version = struct
@@ -1823,6 +2019,72 @@ module Instance_group_manager = struct
       versions;
       zone;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?all_instances_config ?auto_healing_policies ?base_instance_name
+      ?description ?distribution_policy ?fingerprint
+      ?instance_flexibility_policy ?instance_lifecycle_policy ?instance_template
+      ?list_managed_instances_results ?name ?named_ports ?resource_policies
+      ?standby_policy ?stateful_policy ?target_pools ?target_size
+      ?target_size_policy ?target_stopped_size ?target_suspended_size
+      ?update_policy ?versions () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "allInstancesConfig"
+          Instance_group_manager_all_instances_config.patch_jsont
+          all_instances_config;
+        Gcloud_runtime.Patch.value "autoHealingPolicies"
+          (Jsont.list Instance_group_manager_auto_healing_policy.jsont)
+          auto_healing_policies;
+        Gcloud_runtime.Patch.value "baseInstanceName" Jsont.string
+          base_instance_name;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "distributionPolicy"
+          Distribution_policy.patch_jsont distribution_policy;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "instanceFlexibilityPolicy"
+          Instance_group_manager_instance_flexibility_policy.patch_jsont
+          instance_flexibility_policy;
+        Gcloud_runtime.Patch.value "instanceLifecyclePolicy"
+          Instance_group_manager_instance_lifecycle_policy.patch_jsont
+          instance_lifecycle_policy;
+        Gcloud_runtime.Patch.value "instanceTemplate" Jsont.string
+          instance_template;
+        Gcloud_runtime.Patch.value "listManagedInstancesResults"
+          Instance_group_manager_list_managed_instances_results.jsont
+          list_managed_instances_results;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "namedPorts"
+          (Jsont.list Schemas_322e2ac5.Named_port.jsont)
+          named_ports;
+        Gcloud_runtime.Patch.value "resourcePolicies"
+          Instance_group_manager_resource_policies.patch_jsont resource_policies;
+        Gcloud_runtime.Patch.value "standbyPolicy"
+          Instance_group_manager_standby_policy.patch_jsont standby_policy;
+        Gcloud_runtime.Patch.value "statefulPolicy" Stateful_policy.patch_jsont
+          stateful_policy;
+        Gcloud_runtime.Patch.value "targetPools" (Jsont.list Jsont.string)
+          target_pools;
+        Gcloud_runtime.Patch.value "targetSize" Jsont.int target_size;
+        Gcloud_runtime.Patch.value "targetSizePolicy"
+          Instance_group_manager_target_size_policy.patch_jsont
+          target_size_policy;
+        Gcloud_runtime.Patch.value "targetStoppedSize" Jsont.int
+          target_stopped_size;
+        Gcloud_runtime.Patch.value "targetSuspendedSize" Jsont.int
+          target_suspended_size;
+        Gcloud_runtime.Patch.value "updatePolicy"
+          Instance_group_manager_update_policy.patch_jsont update_policy;
+        Gcloud_runtime.Patch.value "versions"
+          (Jsont.list Instance_group_manager_version.jsont)
+          versions;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_managed_by_igm_error_managed_instance_error = struct

@@ -116,7 +116,8 @@ let patch ~project ~region ~target_https_proxy ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_1a0cbf85.Target_https_proxy.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_1a0cbf85.Target_https_proxy.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

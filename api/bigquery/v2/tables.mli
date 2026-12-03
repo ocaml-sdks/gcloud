@@ -145,7 +145,7 @@ val patch :
   dataset_id:string ->
   table_id:string ->
   ?autodetect_schema:bool ->
-  body:Schemas_tables.Table.t ->
+  body:Schemas_tables.Table.patch ->
   unit ->
   Schemas_tables.Table.t Gcloud_runtime.op
 (** Updates information in an existing table. The update method replaces the entire table resource, whereas the patch method only replaces fields that are provided in the submitted table resource. This method supports RFC5789 patch semantics. # IAM Permissions Requires the following IAM permission(s) on the table: - [bigquery.tables.update] - [bigquery.tables.get]
@@ -154,7 +154,7 @@ val patch :
 
 {b Method:} [bigquery.tables.patch].
 
-{b Removing members:} a merge patch: a member, or a map's entry, sent as [null] is removed (some scalars are cleared with their zero value instead); see [Gcloud_runtime.with_nulls].
+{b Merge patch:} [body] says what changes ({!Gcloud_bigquery_v2.Table.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], [https://www.googleapis.com/auth/cloud-platform].
 

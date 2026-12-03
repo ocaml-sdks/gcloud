@@ -180,6 +180,20 @@ module External_catalog_dataset_options = struct
 
   let make ?default_storage_location_uri ?parameters () =
     { default_storage_location_uri; parameters }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?default_storage_location_uri ?parameters () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "defaultStorageLocationUri" Jsont.string
+          default_storage_location_uri;
+        Gcloud_runtime.Patch.map "parameters" Jsont.string parameters;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module External_dataset_reference = struct
@@ -197,6 +211,19 @@ module External_dataset_reference = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?connection ?external_source () = { connection; external_source }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?connection ?external_source () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "connection" Jsont.string connection;
+        Gcloud_runtime.Patch.value "externalSource" Jsont.string external_source;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Linked_dataset_metadata_link_state = struct
@@ -247,6 +274,19 @@ module Linked_dataset_source = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?source_dataset () = { source_dataset }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?source_dataset () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "sourceDataset"
+          Schemas_772cd1af.Dataset_reference.patch_jsont source_dataset;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Replica_options = struct
@@ -700,6 +740,61 @@ module Dataset = struct
       tags;
       type_;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?access ?dataset_reference ?default_collation
+      ?default_encryption_configuration ?default_partition_expiration_ms
+      ?default_rounding_mode ?default_table_expiration_ms ?description
+      ?external_catalog_dataset_options ?external_dataset_reference
+      ?failover_reservation_id ?friendly_name ?is_case_insensitive ?labels
+      ?linked_dataset_source ?location ?max_time_travel_hours ?replicas
+      ?resource_tags ?storage_billing_model () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "access"
+          (Jsont.list Dataset_access_item.jsont)
+          access;
+        Gcloud_runtime.Patch.value "datasetReference"
+          Schemas_772cd1af.Dataset_reference.patch_jsont dataset_reference;
+        Gcloud_runtime.Patch.value "defaultCollation" Jsont.string
+          default_collation;
+        Gcloud_runtime.Patch.value "defaultEncryptionConfiguration"
+          Schemas_3602571c.Encryption_configuration.patch_jsont
+          default_encryption_configuration;
+        Gcloud_runtime.Patch.value "defaultPartitionExpirationMs"
+          Gcloud_runtime.int64_string default_partition_expiration_ms;
+        Gcloud_runtime.Patch.value "defaultRoundingMode"
+          Dataset_default_rounding_mode.jsont default_rounding_mode;
+        Gcloud_runtime.Patch.value "defaultTableExpirationMs"
+          Gcloud_runtime.int64_string default_table_expiration_ms;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "externalCatalogDatasetOptions"
+          External_catalog_dataset_options.patch_jsont
+          external_catalog_dataset_options;
+        Gcloud_runtime.Patch.value "externalDatasetReference"
+          External_dataset_reference.patch_jsont external_dataset_reference;
+        Gcloud_runtime.Patch.value "failoverReservationId" Jsont.string
+          failover_reservation_id;
+        Gcloud_runtime.Patch.value "friendlyName" Jsont.string friendly_name;
+        Gcloud_runtime.Patch.value "isCaseInsensitive" Jsont.bool
+          is_case_insensitive;
+        Gcloud_runtime.Patch.map "labels" Jsont.string labels;
+        Gcloud_runtime.Patch.value "linkedDatasetSource"
+          Linked_dataset_source.patch_jsont linked_dataset_source;
+        Gcloud_runtime.Patch.value "location" Jsont.string location;
+        Gcloud_runtime.Patch.value "maxTimeTravelHours"
+          Gcloud_runtime.int64_string max_time_travel_hours;
+        Gcloud_runtime.Patch.value "replicas" (Jsont.list Replica.jsont)
+          replicas;
+        Gcloud_runtime.Patch.map "resourceTags" Jsont.string resource_tags;
+        Gcloud_runtime.Patch.value "storageBillingModel"
+          Dataset_storage_billing_model.jsont storage_billing_model;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Dataset_list_datasets_item = struct

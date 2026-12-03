@@ -103,7 +103,8 @@ let patch ~project ~firewall ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_71970457.Firewall.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_71970457.Firewall.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

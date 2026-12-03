@@ -98,6 +98,21 @@ module Node_group_autoscaling_policy = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?max_nodes ?min_nodes ?mode () = { max_nodes; min_nodes; mode }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?max_nodes ?min_nodes ?mode () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "maxNodes" Jsont.int max_nodes;
+        Gcloud_runtime.Patch.value "minNodes" Jsont.int min_nodes;
+        Gcloud_runtime.Patch.value "mode"
+          Node_group_autoscaling_policy_mode.jsont mode;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Node_group_maintenance_interval = struct
@@ -166,6 +181,16 @@ module Node_group_maintenance_window = struct
 
   let make ?maintenance_duration ?start_time () =
     { maintenance_duration; start_time }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?start_time () =
+    Gcloud_runtime.Patch.make
+      [ Gcloud_runtime.Patch.value "startTime" Jsont.string start_time ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Node_group_status = struct
@@ -332,6 +357,35 @@ module Node_group = struct
       status;
       zone;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?autoscaling_policy ?description ?fingerprint ?location_hint
+      ?maintenance_interval ?maintenance_policy ?maintenance_window ?name
+      ?node_template ?share_settings () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "autoscalingPolicy"
+          Node_group_autoscaling_policy.patch_jsont autoscaling_policy;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "locationHint" Jsont.string location_hint;
+        Gcloud_runtime.Patch.value "maintenanceInterval"
+          Node_group_maintenance_interval.jsont maintenance_interval;
+        Gcloud_runtime.Patch.value "maintenancePolicy"
+          Node_group_maintenance_policy.jsont maintenance_policy;
+        Gcloud_runtime.Patch.value "maintenanceWindow"
+          Node_group_maintenance_window.patch_jsont maintenance_window;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "nodeTemplate" Jsont.string node_template;
+        Gcloud_runtime.Patch.value "shareSettings"
+          Schemas_7b68a5fa.Share_settings.patch_jsont share_settings;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Node_groups_scoped_list_warning_code = struct

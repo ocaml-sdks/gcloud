@@ -26,6 +26,20 @@ module Table_reference = struct
 
   let make ?dataset_id ?project_id ?table_id () =
     { dataset_id; project_id; table_id }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?dataset_id ?project_id ?table_id () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "datasetId" Jsont.string dataset_id;
+        Gcloud_runtime.Patch.value "projectId" Jsont.string project_id;
+        Gcloud_runtime.Patch.value "tableId" Jsont.string table_id;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Encryption_configuration = struct
@@ -40,4 +54,14 @@ module Encryption_configuration = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?kms_key_name () = { kms_key_name }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?kms_key_name () =
+    Gcloud_runtime.Patch.make
+      [ Gcloud_runtime.Patch.value "kmsKeyName" Jsont.string kms_key_name ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end

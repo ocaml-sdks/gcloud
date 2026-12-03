@@ -101,7 +101,8 @@ let update ~bucket ~rapid_cache_id ~body () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id rapid_cache_id);
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_rapid_caches.Rapid_cache.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_rapid_caches.Rapid_cache.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

@@ -171,7 +171,8 @@ let patch ~project ~region ~backend_bucket ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_910aa540.Backend_bucket.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_910aa540.Backend_bucket.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

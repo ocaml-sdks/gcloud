@@ -109,7 +109,7 @@ let update ~bucket ~anywhere_cache_id ~body () =
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_anywhere_caches.Anywhere_cache.jsont, body))
+         (Schemas_anywhere_caches.Anywhere_cache.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

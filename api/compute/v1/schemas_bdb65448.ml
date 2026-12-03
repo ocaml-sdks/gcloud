@@ -43,6 +43,22 @@ module Autoscaling_policy_cpu_utilization = struct
 
   let make ?predictive_method ?utilization_target () =
     { predictive_method; utilization_target }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?predictive_method ?utilization_target () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "predictiveMethod"
+          Autoscaling_policy_cpu_utilization_predictive_method.jsont
+          predictive_method;
+        Gcloud_runtime.Patch.value "utilizationTarget" Jsont.number
+          utilization_target;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Autoscaling_policy_custom_metric_utilization_utilization_target_type =
@@ -138,6 +154,19 @@ module Autoscaling_policy_load_balancing_utilization = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?utilization_target () = { utilization_target }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?utilization_target () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "utilizationTarget" Jsont.number
+          utilization_target;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Autoscaling_policy_mode = struct
@@ -183,6 +212,20 @@ module Autoscaling_policy_scale_in_control = struct
 
   let make ?max_scaled_in_replicas ?time_window_sec () =
     { max_scaled_in_replicas; time_window_sec }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?max_scaled_in_replicas ?time_window_sec () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "maxScaledInReplicas"
+          Schemas_40a85162.Fixed_or_percent.patch_jsont max_scaled_in_replicas;
+        Gcloud_runtime.Patch.value "timeWindowSec" Jsont.int time_window_sec;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Autoscaling_policy_scaling_schedule = struct
@@ -343,6 +386,38 @@ module Autoscaling_policy = struct
       scaling_schedules;
       stabilization_period_sec;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?cool_down_period_sec ?cpu_utilization ?custom_metric_utilizations
+      ?load_balancing_utilization ?max_num_replicas ?min_num_replicas ?mode
+      ?scale_in_control ?scaling_schedules ?stabilization_period_sec () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "coolDownPeriodSec" Jsont.int
+          cool_down_period_sec;
+        Gcloud_runtime.Patch.value "cpuUtilization"
+          Autoscaling_policy_cpu_utilization.patch_jsont cpu_utilization;
+        Gcloud_runtime.Patch.value "customMetricUtilizations"
+          (Jsont.list Autoscaling_policy_custom_metric_utilization.jsont)
+          custom_metric_utilizations;
+        Gcloud_runtime.Patch.value "loadBalancingUtilization"
+          Autoscaling_policy_load_balancing_utilization.patch_jsont
+          load_balancing_utilization;
+        Gcloud_runtime.Patch.value "maxNumReplicas" Jsont.int max_num_replicas;
+        Gcloud_runtime.Patch.value "minNumReplicas" Jsont.int min_num_replicas;
+        Gcloud_runtime.Patch.value "mode" Autoscaling_policy_mode.jsont mode;
+        Gcloud_runtime.Patch.value "scaleInControl"
+          Autoscaling_policy_scale_in_control.patch_jsont scale_in_control;
+        Gcloud_runtime.Patch.map "scalingSchedules"
+          Autoscaling_policy_scaling_schedule.jsont scaling_schedules;
+        Gcloud_runtime.Patch.value "stabilizationPeriodSec" Jsont.int
+          stabilization_period_sec;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Scaling_schedule_status_state = struct
@@ -640,4 +715,26 @@ module Autoscaler = struct
       target;
       zone;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?autoscaling_policy ?description ?name ?self_link ?status
+      ?status_details ?target () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "autoscalingPolicy"
+          Autoscaling_policy.patch_jsont autoscaling_policy;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+        Gcloud_runtime.Patch.value "status" Autoscaler_status.jsont status;
+        Gcloud_runtime.Patch.value "statusDetails"
+          (Jsont.list Autoscaler_status_details.jsont)
+          status_details;
+        Gcloud_runtime.Patch.value "target" Jsont.string target;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end

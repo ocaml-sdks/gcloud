@@ -263,6 +263,30 @@ module Network_attachment = struct
       self_link_with_id;
       subnetworks;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?connection_preference ?description ?fingerprint ?name
+      ?producer_accept_lists ?producer_reject_lists ?subnetworks () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "connectionPreference"
+          Network_attachment_connection_preference.jsont connection_preference;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "producerAcceptLists"
+          (Jsont.list Jsont.string) producer_accept_lists;
+        Gcloud_runtime.Patch.value "producerRejectLists"
+          (Jsont.list Jsont.string) producer_reject_lists;
+        Gcloud_runtime.Patch.value "subnetworks" (Jsont.list Jsont.string)
+          subnetworks;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Network_attachments_scoped_list_warning_code = struct

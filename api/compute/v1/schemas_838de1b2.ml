@@ -345,6 +345,29 @@ module Ssl_policy = struct
       self_link;
       warnings;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?custom_features ?description ?fingerprint ?min_tls_version ?name
+      ?post_quantum_key_exchange ?profile () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "customFeatures" (Jsont.list Jsont.string)
+          custom_features;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "minTlsVersion"
+          Ssl_policy_min_tls_version.jsont min_tls_version;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "postQuantumKeyExchange"
+          Ssl_policy_post_quantum_key_exchange.jsont post_quantum_key_exchange;
+        Gcloud_runtime.Patch.value "profile" Ssl_policy_profile.jsont profile;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Ssl_policies_list_warning_code = struct

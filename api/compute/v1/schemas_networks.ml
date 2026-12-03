@@ -283,6 +283,19 @@ module Network_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?resource_manager_tags () = { resource_manager_tags }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?resource_manager_tags () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.map "resourceManagerTags" Jsont.string
+          resource_manager_tags;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Network_peering_connection_status_consensus_state_delete_status = struct
@@ -687,6 +700,38 @@ module Network_peering = struct
       state_details;
       update_strategy;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?auto_create_routes ?exchange_subnet_routes ?export_custom_routes
+      ?export_subnet_routes_with_public_ip ?import_custom_routes
+      ?import_subnet_routes_with_public_ip ?name ?network ?stack_type
+      ?update_strategy () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "autoCreateRoutes" Jsont.bool
+          auto_create_routes;
+        Gcloud_runtime.Patch.value "exchangeSubnetRoutes" Jsont.bool
+          exchange_subnet_routes;
+        Gcloud_runtime.Patch.value "exportCustomRoutes" Jsont.bool
+          export_custom_routes;
+        Gcloud_runtime.Patch.value "exportSubnetRoutesWithPublicIp" Jsont.bool
+          export_subnet_routes_with_public_ip;
+        Gcloud_runtime.Patch.value "importCustomRoutes" Jsont.bool
+          import_custom_routes;
+        Gcloud_runtime.Patch.value "importSubnetRoutesWithPublicIp" Jsont.bool
+          import_subnet_routes_with_public_ip;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "network" Jsont.string network;
+        Gcloud_runtime.Patch.value "stackType" Network_peering_stack_type.jsont
+          stack_type;
+        Gcloud_runtime.Patch.value "updateStrategy"
+          Network_peering_update_strategy.jsont update_strategy;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Network_routing_config_bgp_best_path_selection_mode = struct
@@ -828,6 +873,28 @@ module Network_routing_config = struct
       effective_bgp_inter_region_cost;
       routing_mode;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?bgp_always_compare_med ?bgp_best_path_selection_mode
+      ?bgp_inter_region_cost ?routing_mode () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "bgpAlwaysCompareMed" Jsont.bool
+          bgp_always_compare_med;
+        Gcloud_runtime.Patch.value "bgpBestPathSelectionMode"
+          Network_routing_config_bgp_best_path_selection_mode.jsont
+          bgp_best_path_selection_mode;
+        Gcloud_runtime.Patch.value "bgpInterRegionCost"
+          Network_routing_config_bgp_inter_region_cost.jsont
+          bgp_inter_region_cost;
+        Gcloud_runtime.Patch.value "routingMode"
+          Network_routing_config_routing_mode.jsont routing_mode;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Network = struct
@@ -1002,6 +1069,41 @@ module Network = struct
       self_link_with_id;
       subnetworks;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?i_pv4_range ?auto_create_subnetworks ?description
+      ?enable_ula_internal_ipv6 ?gateway_i_pv4 ?internal_ipv6_range ?mtu ?name
+      ?network_firewall_policy_enforcement_order ?network_profile ?params
+      ?routing_config ?self_link ?subnetworks () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "IPv4Range" Jsont.string i_pv4_range;
+        Gcloud_runtime.Patch.value "autoCreateSubnetworks" Jsont.bool
+          auto_create_subnetworks;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "enableUlaInternalIpv6" Jsont.bool
+          enable_ula_internal_ipv6;
+        Gcloud_runtime.Patch.value "gatewayIPv4" Jsont.string gateway_i_pv4;
+        Gcloud_runtime.Patch.value "internalIpv6Range" Jsont.string
+          internal_ipv6_range;
+        Gcloud_runtime.Patch.value "mtu" Jsont.int mtu;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "networkFirewallPolicyEnforcementOrder"
+          Network_network_firewall_policy_enforcement_order.jsont
+          network_firewall_policy_enforcement_order;
+        Gcloud_runtime.Patch.value "networkProfile" Jsont.string network_profile;
+        Gcloud_runtime.Patch.value "params" Network_params.patch_jsont params;
+        Gcloud_runtime.Patch.value "routingConfig"
+          Network_routing_config.patch_jsont routing_config;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+        Gcloud_runtime.Patch.value "subnetworks" (Jsont.list Jsont.string)
+          subnetworks;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Network_list_warning_code = struct
@@ -1407,4 +1509,17 @@ module Networks_update_peering_request = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?network_peering () = { network_peering }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?network_peering () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "networkPeering" Network_peering.patch_jsont
+          network_peering;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end

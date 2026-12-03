@@ -39,6 +39,21 @@ module Backend_bucket_cdn_policy_cache_key_policy = struct
 
   let make ?include_http_headers ?query_string_whitelist () =
     { include_http_headers; query_string_whitelist }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?include_http_headers ?query_string_whitelist () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "includeHttpHeaders"
+          (Jsont.list Jsont.string) include_http_headers;
+        Gcloud_runtime.Patch.value "queryStringWhitelist"
+          (Jsont.list Jsont.string) query_string_whitelist;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Backend_bucket_cdn_policy_cache_mode = struct
@@ -198,6 +213,43 @@ module Backend_bucket_cdn_policy = struct
       signed_url_cache_max_age_sec;
       signed_url_key_names;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?bypass_cache_on_request_headers ?cache_key_policy ?cache_mode
+      ?client_ttl ?default_ttl ?max_ttl ?negative_caching
+      ?negative_caching_policy ?request_coalescing ?serve_while_stale
+      ?signed_url_cache_max_age_sec ?signed_url_key_names () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "bypassCacheOnRequestHeaders"
+          (Jsont.list
+             Backend_bucket_cdn_policy_bypass_cache_on_request_header.jsont)
+          bypass_cache_on_request_headers;
+        Gcloud_runtime.Patch.value "cacheKeyPolicy"
+          Backend_bucket_cdn_policy_cache_key_policy.patch_jsont
+          cache_key_policy;
+        Gcloud_runtime.Patch.value "cacheMode"
+          Backend_bucket_cdn_policy_cache_mode.jsont cache_mode;
+        Gcloud_runtime.Patch.value "clientTtl" Jsont.int client_ttl;
+        Gcloud_runtime.Patch.value "defaultTtl" Jsont.int default_ttl;
+        Gcloud_runtime.Patch.value "maxTtl" Jsont.int max_ttl;
+        Gcloud_runtime.Patch.value "negativeCaching" Jsont.bool negative_caching;
+        Gcloud_runtime.Patch.value "negativeCachingPolicy"
+          (Jsont.list Backend_bucket_cdn_policy_negative_caching_policy.jsont)
+          negative_caching_policy;
+        Gcloud_runtime.Patch.value "requestCoalescing" Jsont.bool
+          request_coalescing;
+        Gcloud_runtime.Patch.value "serveWhileStale" Jsont.int serve_while_stale;
+        Gcloud_runtime.Patch.value "signedUrlCacheMaxAgeSec"
+          Gcloud_runtime.int64_string signed_url_cache_max_age_sec;
+        Gcloud_runtime.Patch.value "signedUrlKeyNames" (Jsont.list Jsont.string)
+          signed_url_key_names;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Backend_bucket_compression_mode = struct
@@ -249,6 +301,19 @@ module Backend_bucket_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?resource_manager_tags () = { resource_manager_tags }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?resource_manager_tags () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.map "resourceManagerTags" Jsont.string
+          resource_manager_tags;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Backend_bucket_used_by = struct
@@ -400,6 +465,39 @@ module Backend_bucket = struct
       self_link;
       used_by;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?bucket_name ?cdn_policy ?compression_mode ?creation_timestamp
+      ?custom_response_headers ?description ?edge_security_policy ?enable_cdn
+      ?id ?load_balancing_scheme ?name ?params ?self_link () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "bucketName" Jsont.string bucket_name;
+        Gcloud_runtime.Patch.value "cdnPolicy"
+          Backend_bucket_cdn_policy.patch_jsont cdn_policy;
+        Gcloud_runtime.Patch.value "compressionMode"
+          Backend_bucket_compression_mode.jsont compression_mode;
+        Gcloud_runtime.Patch.value "creationTimestamp" Jsont.string
+          creation_timestamp;
+        Gcloud_runtime.Patch.value "customResponseHeaders"
+          (Jsont.list Jsont.string) custom_response_headers;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "edgeSecurityPolicy" Jsont.string
+          edge_security_policy;
+        Gcloud_runtime.Patch.value "enableCdn" Jsont.bool enable_cdn;
+        Gcloud_runtime.Patch.value "id" Gcloud_runtime.uint64_string id;
+        Gcloud_runtime.Patch.value "loadBalancingScheme"
+          Backend_bucket_load_balancing_scheme.jsont load_balancing_scheme;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "params" Backend_bucket_params.patch_jsont
+          params;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Backend_bucket_list_warning_code = struct

@@ -188,7 +188,7 @@ let patch ~project ~region ~network_attachment ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_network_attachments.Network_attachment.jsont, body))
+         (Schemas_network_attachments.Network_attachment.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

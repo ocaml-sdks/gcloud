@@ -105,6 +105,22 @@ module Firewall_log_config : sig
   val make :
     ?enable:bool -> ?metadata:Firewall_log_config_metadata.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?enable:bool option ->
+    ?metadata:Firewall_log_config_metadata.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Additional firewall parameters.
@@ -135,6 +151,21 @@ module Firewall_params : sig
   val make :
     ?resource_manager_tags:string Gcloud_runtime.String_map.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?resource_manager_tags:string option Gcloud_runtime.String_map.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Represents a Firewall Rule resource.
@@ -222,4 +253,35 @@ If you choose to specify this field, you can specify the network as a full or pa
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?allowed:Firewall_allowed_item.t list option ->
+    ?denied:Firewall_denied_item.t list option ->
+    ?description:string option ->
+    ?destination_ranges:string list option ->
+    ?direction:Firewall_direction.t option ->
+    ?disabled:bool option ->
+    ?log_config:Firewall_log_config.patch option ->
+    ?name:string option ->
+    ?network:string option ->
+    ?params:Firewall_params.patch option ->
+    ?priority:int option ->
+    ?self_link:string option ->
+    ?source_ranges:string list option ->
+    ?source_service_accounts:string list option ->
+    ?source_tags:string list option ->
+    ?target_service_accounts:string list option ->
+    ?target_tags:string list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end

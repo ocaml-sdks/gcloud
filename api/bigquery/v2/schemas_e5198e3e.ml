@@ -3113,4 +3113,18 @@ module Model_reference = struct
 
   let make ?dataset_id ?model_id ?project_id () =
     { dataset_id; model_id; project_id }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?dataset_id ?model_id ?project_id () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "datasetId" Jsont.string dataset_id;
+        Gcloud_runtime.Patch.value "modelId" Jsont.string model_id;
+        Gcloud_runtime.Patch.value "projectId" Jsont.string project_id;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end

@@ -23,6 +23,21 @@ module Aggregation_threshold_policy = struct
 
   let make ?privacy_unit_columns ?threshold () =
     { privacy_unit_columns; threshold }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?privacy_unit_columns ?threshold () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "privacyUnitColumns"
+          (Jsont.list Jsont.string) privacy_unit_columns;
+        Gcloud_runtime.Patch.value "threshold" Gcloud_runtime.int64_string
+          threshold;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Big_lake_configuration_file_format = struct
@@ -135,6 +150,26 @@ module Big_lake_configuration = struct
       storage_uri;
       table_format;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?connection_id ?file_format ?metadata_export_mode ?storage_uri
+      ?table_format () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "connectionId" Jsont.string connection_id;
+        Gcloud_runtime.Patch.value "fileFormat"
+          Big_lake_configuration_file_format.jsont file_format;
+        Gcloud_runtime.Patch.value "metadataExportMode"
+          Big_lake_configuration_metadata_export_mode.jsont metadata_export_mode;
+        Gcloud_runtime.Patch.value "storageUri" Jsont.string storage_uri;
+        Gcloud_runtime.Patch.value "tableFormat"
+          Big_lake_configuration_table_format.jsont table_format;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bqml_iteration_result = struct
@@ -385,6 +420,27 @@ module Differential_privacy_policy = struct
       max_groups_contributed;
       privacy_unit_column;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?delta_budget ?delta_per_query ?epsilon_budget
+      ?max_epsilon_per_query ?max_groups_contributed ?privacy_unit_column () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "deltaBudget" Jsont.number delta_budget;
+        Gcloud_runtime.Patch.value "deltaPerQuery" Jsont.number delta_per_query;
+        Gcloud_runtime.Patch.value "epsilonBudget" Jsont.number epsilon_budget;
+        Gcloud_runtime.Patch.value "maxEpsilonPerQuery" Jsont.number
+          max_epsilon_per_query;
+        Gcloud_runtime.Patch.value "maxGroupsContributed"
+          Gcloud_runtime.int64_string max_groups_contributed;
+        Gcloud_runtime.Patch.value "privacyUnitColumn" Jsont.string
+          privacy_unit_column;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Ser_de_info = struct
@@ -412,6 +468,21 @@ module Ser_de_info = struct
 
   let make ?name ?parameters ?serialization_library () =
     { name; parameters; serialization_library }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?name ?parameters ?serialization_library () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.map "parameters" Jsont.string parameters;
+        Gcloud_runtime.Patch.value "serializationLibrary" Jsont.string
+          serialization_library;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Storage_descriptor = struct
@@ -442,6 +513,22 @@ module Storage_descriptor = struct
 
   let make ?input_format ?location_uri ?output_format ?serde_info () =
     { input_format; location_uri; output_format; serde_info }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?input_format ?location_uri ?output_format ?serde_info () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "inputFormat" Jsont.string input_format;
+        Gcloud_runtime.Patch.value "locationUri" Jsont.string location_uri;
+        Gcloud_runtime.Patch.value "outputFormat" Jsont.string output_format;
+        Gcloud_runtime.Patch.value "serdeInfo" Ser_de_info.patch_jsont
+          serde_info;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module External_catalog_table_options = struct
@@ -470,6 +557,21 @@ module External_catalog_table_options = struct
 
   let make ?connection_id ?parameters ?storage_descriptor () =
     { connection_id; parameters; storage_descriptor }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?connection_id ?parameters ?storage_descriptor () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "connectionId" Jsont.string connection_id;
+        Gcloud_runtime.Patch.map "parameters" Jsont.string parameters;
+        Gcloud_runtime.Patch.value "storageDescriptor"
+          Storage_descriptor.patch_jsont storage_descriptor;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Foreign_view_definition = struct
@@ -541,6 +643,21 @@ module Join_restriction_policy = struct
 
   let make ?join_allowed_columns ?join_condition () =
     { join_allowed_columns; join_condition }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?join_allowed_columns ?join_condition () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "joinAllowedColumns"
+          (Jsont.list Jsont.string) join_allowed_columns;
+        Gcloud_runtime.Patch.value "joinCondition"
+          Join_restriction_policy_join_condition.jsont join_condition;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Materialized_view_definition = struct
@@ -604,6 +721,26 @@ module Materialized_view_definition = struct
       query;
       refresh_interval_ms;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?allow_non_incremental_definition ?enable_refresh ?max_staleness
+      ?query ?refresh_interval_ms () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "allowNonIncrementalDefinition" Jsont.bool
+          allow_non_incremental_definition;
+        Gcloud_runtime.Patch.value "enableRefresh" Jsont.bool enable_refresh;
+        Gcloud_runtime.Patch.value "maxStaleness" Gcloud_runtime.base64
+          max_staleness;
+        Gcloud_runtime.Patch.value "query" Jsont.string query;
+        Gcloud_runtime.Patch.value "refreshIntervalMs"
+          Gcloud_runtime.int64_string refresh_interval_ms;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Materialized_view_status = struct
@@ -653,6 +790,20 @@ module Model_definition_model_options = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?labels ?loss_type ?model_type () = { labels; loss_type; model_type }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?labels ?loss_type ?model_type () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "labels" (Jsont.list Jsont.string) labels;
+        Gcloud_runtime.Patch.value "lossType" Jsont.string loss_type;
+        Gcloud_runtime.Patch.value "modelType" Jsont.string model_type;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Model_definition = struct
@@ -675,6 +826,22 @@ module Model_definition = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?model_options ?training_runs () = { model_options; training_runs }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?model_options ?training_runs () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "modelOptions"
+          Model_definition_model_options.patch_jsont model_options;
+        Gcloud_runtime.Patch.value "trainingRuns"
+          (Jsont.list Bqml_training_run.jsont)
+          training_runs;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Partitioned_column = struct
@@ -703,6 +870,20 @@ module Partitioning_definition = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?partitioned_column () = { partitioned_column }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?partitioned_column () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "partitionedColumn"
+          (Jsont.list Partitioned_column.jsont)
+          partitioned_column;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Privacy_policy = struct
@@ -745,6 +926,24 @@ module Privacy_policy = struct
       differential_privacy_policy;
       join_restriction_policy;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?aggregation_threshold_policy ?differential_privacy_policy
+      ?join_restriction_policy () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "aggregationThresholdPolicy"
+          Aggregation_threshold_policy.patch_jsont aggregation_threshold_policy;
+        Gcloud_runtime.Patch.value "differentialPrivacyPolicy"
+          Differential_privacy_policy.patch_jsont differential_privacy_policy;
+        Gcloud_runtime.Patch.value "joinRestrictionPolicy"
+          Join_restriction_policy.patch_jsont join_restriction_policy;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Resource_policy_member = struct
@@ -962,6 +1161,16 @@ module Table_constraints_primary_key = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?columns () = { columns }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?columns () =
+    Gcloud_runtime.Patch.make
+      [ Gcloud_runtime.Patch.value "columns" (Jsont.list Jsont.string) columns ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Table_constraints = struct
@@ -984,6 +1193,22 @@ module Table_constraints = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?foreign_keys ?primary_key () = { foreign_keys; primary_key }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?foreign_keys ?primary_key () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "foreignKeys"
+          (Jsont.list Table_constraints_foreign_keys_item.jsont)
+          foreign_keys;
+        Gcloud_runtime.Patch.value "primaryKey"
+          Table_constraints_primary_key.patch_jsont primary_key;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Table_replication_info_replication_status = struct
@@ -1072,6 +1297,21 @@ module Table_replication_info = struct
       replication_status;
       source_table;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?replication_interval_ms ?source_table () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "replicationIntervalMs"
+          Gcloud_runtime.int64_string replication_interval_ms;
+        Gcloud_runtime.Patch.value "sourceTable"
+          Schemas_3602571c.Table_reference.patch_jsont source_table;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module View_definition = struct
@@ -1137,6 +1377,31 @@ module View_definition = struct
       use_legacy_sql;
       user_defined_function_resources;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?foreign_definitions ?privacy_policy ?query
+      ?use_explicit_column_names ?use_legacy_sql
+      ?user_defined_function_resources () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "foreignDefinitions"
+          (Jsont.list Foreign_view_definition.jsont)
+          foreign_definitions;
+        Gcloud_runtime.Patch.value "privacyPolicy" Privacy_policy.patch_jsont
+          privacy_policy;
+        Gcloud_runtime.Patch.value "query" Jsont.string query;
+        Gcloud_runtime.Patch.value "useExplicitColumnNames" Jsont.bool
+          use_explicit_column_names;
+        Gcloud_runtime.Patch.value "useLegacySql" Jsont.bool use_legacy_sql;
+        Gcloud_runtime.Patch.value "userDefinedFunctionResources"
+          (Jsont.list Schemas_849f0641.User_defined_function_resource.jsont)
+          user_defined_function_resources;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Table = struct
@@ -1577,6 +1842,71 @@ module Table = struct
       type_;
       view;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?biglake_configuration ?clustering ?default_collation
+      ?default_rounding_mode ?description ?encryption_configuration
+      ?expiration_time ?external_catalog_table_options
+      ?external_data_configuration ?friendly_name ?kind ?labels
+      ?managed_table_type ?materialized_view ?max_staleness ?model
+      ?partition_definition ?range_partitioning ?require_partition_filter
+      ?resource_tags ?schema ?table_constraints ?table_reference
+      ?table_replication_info ?time_partitioning ?view () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "biglakeConfiguration"
+          Big_lake_configuration.patch_jsont biglake_configuration;
+        Gcloud_runtime.Patch.value "clustering"
+          Schemas_849f0641.Clustering.patch_jsont clustering;
+        Gcloud_runtime.Patch.value "defaultCollation" Jsont.string
+          default_collation;
+        Gcloud_runtime.Patch.value "defaultRoundingMode"
+          Table_default_rounding_mode.jsont default_rounding_mode;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "encryptionConfiguration"
+          Schemas_3602571c.Encryption_configuration.patch_jsont
+          encryption_configuration;
+        Gcloud_runtime.Patch.value "expirationTime" Gcloud_runtime.int64_string
+          expiration_time;
+        Gcloud_runtime.Patch.value "externalCatalogTableOptions"
+          External_catalog_table_options.patch_jsont
+          external_catalog_table_options;
+        Gcloud_runtime.Patch.value "externalDataConfiguration"
+          Schemas_849f0641.External_data_configuration.patch_jsont
+          external_data_configuration;
+        Gcloud_runtime.Patch.value "friendlyName" Jsont.string friendly_name;
+        Gcloud_runtime.Patch.value "kind" Jsont.string kind;
+        Gcloud_runtime.Patch.map "labels" Jsont.string labels;
+        Gcloud_runtime.Patch.value "managedTableType"
+          Table_managed_table_type.jsont managed_table_type;
+        Gcloud_runtime.Patch.value "materializedView"
+          Materialized_view_definition.patch_jsont materialized_view;
+        Gcloud_runtime.Patch.value "maxStaleness" Jsont.string max_staleness;
+        Gcloud_runtime.Patch.value "model" Model_definition.patch_jsont model;
+        Gcloud_runtime.Patch.value "partitionDefinition"
+          Partitioning_definition.patch_jsont partition_definition;
+        Gcloud_runtime.Patch.value "rangePartitioning"
+          Schemas_849f0641.Range_partitioning.patch_jsont range_partitioning;
+        Gcloud_runtime.Patch.value "requirePartitionFilter" Jsont.bool
+          require_partition_filter;
+        Gcloud_runtime.Patch.map "resourceTags" Jsont.string resource_tags;
+        Gcloud_runtime.Patch.value "schema"
+          Schemas_849f0641.Table_schema.patch_jsont schema;
+        Gcloud_runtime.Patch.value "tableConstraints"
+          Table_constraints.patch_jsont table_constraints;
+        Gcloud_runtime.Patch.value "tableReference"
+          Schemas_3602571c.Table_reference.patch_jsont table_reference;
+        Gcloud_runtime.Patch.value "tableReplicationInfo"
+          Table_replication_info.patch_jsont table_replication_info;
+        Gcloud_runtime.Patch.value "timePartitioning"
+          Schemas_849f0641.Time_partitioning.patch_jsont time_partitioning;
+        Gcloud_runtime.Patch.value "view" View_definition.patch_jsont view;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Table_list_tables_item_view = struct

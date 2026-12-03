@@ -46,6 +46,21 @@ module Image_params : sig
   val make :
     ?resource_manager_tags:string Gcloud_runtime.String_map.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?resource_manager_tags:string option Gcloud_runtime.String_map.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The parameters of the raw disk image.
@@ -87,6 +102,23 @@ In order to create an image, you must provide the full or partial URL of one of 
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?container_type:string option ->
+    ?sha1_checksum:string option ->
+    ?source:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Output only. \[Output Only\] The status of the image. An image can be used to create other resources, such as instances, only after the image has been successfully created and the status is set to READY. Possible values are FAILED, PENDING, orREADY.
@@ -280,4 +312,45 @@ In order to create an image, you must provide the full or partial URL of one of 
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?architecture:Image_architecture.t option ->
+    ?archive_size_bytes:int64 option ->
+    ?description:string option ->
+    ?disk_size_gb:int64 option ->
+    ?family:string option ->
+    ?guest_os_features:Schemas_7e35206f.Guest_os_feature.t list option ->
+    ?image_encryption_key:Schemas_7e35206f.Customer_encryption_key.patch option ->
+    ?label_fingerprint:string option ->
+    ?labels:string option Gcloud_runtime.String_map.t option ->
+    ?license_codes:int64 list option ->
+    ?licenses:string list option ->
+    ?name:string option ->
+    ?params:Image_params.patch option ->
+    ?raw_disk:Image_raw_disk.patch option ->
+    ?shielded_instance_initial_state:
+      Schemas_035f57aa.Initial_state_config.patch option ->
+    ?source_disk:string option ->
+    ?source_disk_encryption_key:
+      Schemas_7e35206f.Customer_encryption_key.patch option ->
+    ?source_image:string option ->
+    ?source_image_encryption_key:
+      Schemas_7e35206f.Customer_encryption_key.patch option ->
+    ?source_snapshot:string option ->
+    ?source_snapshot_encryption_key:
+      Schemas_7e35206f.Customer_encryption_key.patch option ->
+    ?source_type:string option ->
+    ?storage_locations:string list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end

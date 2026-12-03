@@ -124,6 +124,28 @@ module Health_aggregation_policy = struct
       self_link;
       self_link_with_id;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?description ?fingerprint ?healthy_percent_threshold
+      ?min_healthy_threshold ?name ?policy_type () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "healthyPercentThreshold"
+          Gcloud_runtime.Uint32.jsont healthy_percent_threshold;
+        Gcloud_runtime.Patch.value "minHealthyThreshold"
+          Gcloud_runtime.Uint32.jsont min_healthy_threshold;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "policyType"
+          Health_aggregation_policy_policy_type.jsont policy_type;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Health_aggregation_policies_scoped_list_warning_code = struct

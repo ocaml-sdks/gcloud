@@ -88,6 +88,25 @@ module Target_grpc_proxy = struct
       url_map;
       validate_for_proxyless;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?description ?fingerprint ?name ?url_map ?validate_for_proxyless ()
+      =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "urlMap" Jsont.string url_map;
+        Gcloud_runtime.Patch.value "validateForProxyless" Jsont.bool
+          validate_for_proxyless;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Target_grpc_proxy_list_warning_code = struct

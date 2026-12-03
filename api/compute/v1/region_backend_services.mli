@@ -319,7 +319,7 @@ val patch :
   region:string ->
   backend_service:string ->
   ?request_id:string ->
-  body:Schemas_aff28c45.Backend_service.t ->
+  body:Schemas_aff28c45.Backend_service.patch ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the specified regional BackendService resource with the data included in the request. For more information, see Understanding backend services This method supports PATCH semantics and uses the JSON merge patch format and processing rules.
@@ -328,7 +328,7 @@ val patch :
 
 {b Method:} [compute.regionBackendServices.patch].
 
-{b Removing members:} a merge patch: a member, or a map's entry, sent as [null] is removed (some scalars are cleared with their zero value instead); see [Gcloud_runtime.with_nulls].
+{b Merge patch:} [body] says what changes ({!Gcloud_compute_v1.Backend_service.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 

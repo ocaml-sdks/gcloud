@@ -123,6 +123,26 @@ module Subnetwork_log_config : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?aggregation_interval:Subnetwork_log_config_aggregation_interval.t option ->
+    ?enable:bool option ->
+    ?filter_expr:string option ->
+    ?flow_sampling:float option ->
+    ?metadata:Subnetwork_log_config_metadata.t option ->
+    ?metadata_fields:string list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Additional subnetwork parameters.
@@ -153,6 +173,21 @@ module Subnetwork_params : sig
   val make :
     ?resource_manager_tags:string Gcloud_runtime.String_map.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?resource_manager_tags:string option Gcloud_runtime.String_map.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** This field is for internal use.
@@ -572,6 +607,43 @@ This field can be both set at resource creation time and updated usingpatch. *)
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?allow_subnet_cidr_routes_overlap:bool option ->
+    ?description:string option ->
+    ?enable_flow_logs:bool option ->
+    ?external_ipv6_prefix:string option ->
+    ?fingerprint:string option ->
+    ?internal_ipv6_prefix:string option ->
+    ?ip_cidr_range:string option ->
+    ?ip_collection:string option ->
+    ?ipv6_access_type:Subnetwork_ipv6_access_type.t option ->
+    ?log_config:Subnetwork_log_config.patch option ->
+    ?name:string option ->
+    ?network:string option ->
+    ?params:Subnetwork_params.patch option ->
+    ?private_ip_google_access:bool option ->
+    ?private_ipv6_google_access:Subnetwork_private_ipv6_google_access.t option ->
+    ?purpose:Subnetwork_purpose.t option ->
+    ?region:string option ->
+    ?reserved_internal_range:string option ->
+    ?resolve_subnet_mask:Subnetwork_resolve_subnet_mask.t option ->
+    ?role:Subnetwork_role.t option ->
+    ?secondary_ip_ranges:Subnetwork_secondary_range.t list option ->
+    ?self_link:string option ->
+    ?stack_type:Subnetwork_stack_type.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response.

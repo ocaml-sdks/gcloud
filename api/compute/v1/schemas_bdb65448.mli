@@ -56,6 +56,23 @@ If the average CPU is above the target utilization, the autoscaler scales out un
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?predictive_method:
+      Autoscaling_policy_cpu_utilization_predictive_method.t option ->
+    ?utilization_target:float option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Defines how target utilization value is expressed for a Stackdriver Monitoring metric. Either GAUGE,DELTA_PER_SECOND, or DELTA_PER_MINUTE.
@@ -163,6 +180,18 @@ module Autoscaling_policy_load_balancing_utilization : sig
 
   val make : ?utilization_target:float -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?utilization_target:float option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 module Autoscaling_policy_mode : sig
@@ -215,6 +244,22 @@ module Autoscaling_policy_scale_in_control : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?max_scaled_in_replicas:Schemas_40a85162.Fixed_or_percent.patch option ->
+    ?time_window_sec:int option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Scaling based on user-defined schedule. The message describes a single scaling schedule. A scaling schedule changes the minimum number of VM instances an autoscaler can recommend, which can trigger scaling out.
@@ -316,6 +361,34 @@ The default stabilization period is 600 seconds. *)
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?cool_down_period_sec:int option ->
+    ?cpu_utilization:Autoscaling_policy_cpu_utilization.patch option ->
+    ?custom_metric_utilizations:
+      Autoscaling_policy_custom_metric_utilization.t list option ->
+    ?load_balancing_utilization:
+      Autoscaling_policy_load_balancing_utilization.patch option ->
+    ?max_num_replicas:int option ->
+    ?min_num_replicas:int option ->
+    ?mode:Autoscaling_policy_mode.t option ->
+    ?scale_in_control:Autoscaling_policy_scale_in_control.patch option ->
+    ?scaling_schedules:
+      Autoscaling_policy_scaling_schedule.t option Gcloud_runtime.String_map.t
+      option ->
+    ?stabilization_period_sec:int option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** \[Output Only\] The current state of a scaling schedule.
@@ -642,4 +715,25 @@ New values might be added in the future. *)
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?autoscaling_policy:Autoscaling_policy.patch option ->
+    ?description:string option ->
+    ?name:string option ->
+    ?self_link:string option ->
+    ?status:Autoscaler_status.t option ->
+    ?status_details:Autoscaler_status_details.t list option ->
+    ?target:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end

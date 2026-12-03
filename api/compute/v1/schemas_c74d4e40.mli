@@ -47,6 +47,27 @@ Note: This setting is only applicable to routes that use a Backend Service. It d
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?excluded_query_parameters:string list option ->
+    ?include_host:bool option ->
+    ?include_protocol:bool option ->
+    ?include_query_string:bool option ->
+    ?included_cookie_names:string list option ->
+    ?included_header_names:string list option ->
+    ?included_query_parameters:string list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Specifies the cache setting for all responses from this route. If not specified, Cloud CDN uses [CACHE_ALL_STATIC] mode.
@@ -193,6 +214,30 @@ These defaults can be overridden in [negativeCachingPolicy]. If not specified, C
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?cache_bypass_request_header_names:string list option ->
+    ?cache_key_policy:Cache_policy_cache_key_policy.patch option ->
+    ?cache_mode:Cache_policy_cache_mode.t option ->
+    ?client_ttl:Schemas_8d29f933.Duration.patch option ->
+    ?default_ttl:Schemas_8d29f933.Duration.patch option ->
+    ?max_ttl:Schemas_8d29f933.Duration.patch option ->
+    ?negative_caching:bool option ->
+    ?negative_caching_policy:Cache_policy_negative_caching_policy.t list option ->
+    ?request_coalescing:bool option ->
+    ?serve_while_stale:Schemas_8d29f933.Duration.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The specification for allowing client-side cross-origin requests. For more information about the W3C recommendation for cross-origin resource sharing (CORS), see Fetch API Living Standard.
@@ -241,6 +286,28 @@ An origin is allowed if it matches either an item inallowOrigins or an item inal
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?allow_credentials:bool option ->
+    ?allow_headers:string list option ->
+    ?allow_methods:string list option ->
+    ?allow_origin_regexes:string list option ->
+    ?allow_origins:string list option ->
+    ?disabled:bool option ->
+    ?expose_headers:string list option ->
+    ?max_age:int option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Specifies the mapping between the response code that will be returned along with the custom error content and the response code returned by the backend service.
@@ -324,6 +391,23 @@ errorService is not supported for internal or regionalHTTP/HTTPS load balancers.
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?error_response_rules:
+      Custom_error_response_policy_custom_error_response_rule.t list option ->
+    ?error_service:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Compress text responses using Brotli or gzip compression, based on the client's Accept-Encoding header.
@@ -362,6 +446,21 @@ module Dynamic_compression_policy : sig
   val make :
     ?compression_mode:Dynamic_compression_policy_compression_mode.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?compression_mode:Dynamic_compression_policy_compression_mode.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** UrlMaps A host-matching rule for a URL. If matched, will use the namedPathMatcher to select the BackendService.
@@ -421,6 +520,22 @@ The value must be from 0.0 to 100.0 inclusive. *)
   val make :
     ?http_status:Gcloud_runtime.Uint32.t -> ?percentage:float -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?http_status:Gcloud_runtime.Uint32.t option ->
+    ?percentage:float option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Specifies the delay introduced by the load balancer before forwarding the request to the backend service as part of fault injection.
@@ -442,6 +557,22 @@ The value must be from 0.0 to 100.0 inclusive. *)
   val make :
     ?fixed_delay:Schemas_8d29f933.Duration.t -> ?percentage:float -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?fixed_delay:Schemas_8d29f933.Duration.patch option ->
+    ?percentage:float option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The specification for fault injection introduced into traffic to test the resiliency of clients to backend service failure. As part of fault injection, when clients send requests to a backend service, delays can be introduced by the load balancer on a percentage of requests before sending those request to the backend service. Similarly requests from clients can be aborted by the load balancer for a percentage of requests.
@@ -460,6 +591,22 @@ module Http_fault_injection : sig
 
   val make : ?abort:Http_fault_abort.t -> ?delay:Http_fault_delay.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?abort:Http_fault_abort.patch option ->
+    ?delay:Http_fault_delay.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Specification determining how headers are added to requests or responses.
@@ -509,6 +656,24 @@ module Http_header_action : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?request_headers_to_add:Http_header_option.t list option ->
+    ?request_headers_to_remove:string list option ->
+    ?response_headers_to_add:Http_header_option.t list option ->
+    ?response_headers_to_remove:string list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** HttpRouteRuleMatch criteria for field values that must stay within the specified integer range.
@@ -739,6 +904,26 @@ The default is set to false. *)
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?host_redirect:string option ->
+    ?https_redirect:bool option ->
+    ?path_redirect:string option ->
+    ?prefix_redirect:string option ->
+    ?redirect_response_code:Http_redirect_action_redirect_response_code.t option ->
+    ?strip_query:bool option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The retry policy associates with HttpRouteRule
@@ -789,6 +974,23 @@ Only the following codes are supported when the URL map is bound to target gRPC 
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?num_retries:Gcloud_runtime.Uint32.t option ->
+    ?per_try_timeout:Schemas_8d29f933.Duration.patch option ->
+    ?retry_conditions:string list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Specifies whether to interpret query parameters for image optimization.
@@ -831,6 +1033,22 @@ module Image_optimization_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?query_parameter_interpretation:
+      Image_optimization_policy_query_parameter_interpretation.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** A policy that specifies how requests intended for the route's backends are shadowed to a separate mirrored backend service. The load balancer doesn't wait for responses from the shadow service. Before sending traffic to the shadow service, the host or authority header is suffixed with-shadow.
@@ -853,6 +1071,22 @@ Serverless NEG backends are not currently supported as a mirrored backend servic
 
   val make : ?backend_service:string -> ?mirror_percent:float -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?backend_service:string option ->
+    ?mirror_percent:float option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The spec for modifying the path using a regular expression.
@@ -894,6 +1128,22 @@ module Regex_rewrite : sig
 
   val make : ?path_pattern:string -> ?path_substitution:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?path_pattern:string option ->
+    ?path_substitution:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The spec for modifying the path before sending the request to the matched backend service.
@@ -945,6 +1195,24 @@ Only one of path_prefix_rewrite orpath_template_rewrite may be specified. *)
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?host_rewrite:string option ->
+    ?path_prefix_rewrite:string option ->
+    ?path_template_rewrite:string option ->
+    ?regex_rewrite:Regex_rewrite.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** In contrast to a single BackendService in HttpRouteAction to which all matching traffic is directed to,WeightedBackendService allows traffic to be split across multiple backend services. The volume of traffic for each backend service is proportional to the weight specified in each WeightedBackendService
@@ -1051,6 +1319,31 @@ After a backend service is identified and before forwarding the request to the b
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?cache_policy:Cache_policy.patch option ->
+    ?cors_policy:Cors_policy.patch option ->
+    ?dynamic_compression_policy:Dynamic_compression_policy.patch option ->
+    ?fault_injection_policy:Http_fault_injection.patch option ->
+    ?image_optimization_policy:Image_optimization_policy.patch option ->
+    ?max_stream_duration:Schemas_8d29f933.Duration.patch option ->
+    ?request_mirror_policy:Request_mirror_policy.patch option ->
+    ?retry_policy:Http_retry_policy.patch option ->
+    ?timeout:Schemas_8d29f933.Duration.patch option ->
+    ?url_rewrite:Url_rewrite.patch option ->
+    ?weighted_backend_services:Weighted_backend_service.t list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** HttpRouteRuleMatch specifies a set of criteria for matching requests to an HttpRouteRule. All specified criteria must be satisfied for a match to occur.
@@ -1600,6 +1893,34 @@ Not supported when the URL map is bound to a target gRPC proxy that has validate
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?default_custom_error_response_policy:
+      Custom_error_response_policy.patch option ->
+    ?default_route_action:Http_route_action.patch option ->
+    ?default_service:string option ->
+    ?default_url_redirect:Http_redirect_action.patch option ->
+    ?description:string option ->
+    ?fingerprint:string option ->
+    ?header_action:Http_header_action.patch option ->
+    ?host_rules:Host_rule.t list option ->
+    ?id:int64 option ->
+    ?name:string option ->
+    ?path_matchers:Path_matcher.t list option ->
+    ?self_link:string option ->
+    ?tests:Url_map_test.t list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [testFailures] member of {!Gcloud_compute_v1.Url_map_validation_result.t}.

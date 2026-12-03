@@ -293,6 +293,26 @@ struct
 
   let make ?enable ?rule_visibility ?threshold_configs () =
     { enable; rule_visibility; threshold_configs }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enable ?rule_visibility ?threshold_configs () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "enable" Jsont.bool enable;
+        Gcloud_runtime.Patch.value "ruleVisibility"
+          Security_policy_adaptive_protection_config_layer7_ddos_defense_config_rule_visibility
+          .jsont rule_visibility;
+        Gcloud_runtime.Patch.value "thresholdConfigs"
+          (Jsont.list
+             Security_policy_adaptive_protection_config_layer7_ddos_defense_config_threshold_config
+             .jsont)
+          threshold_configs;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Security_policy_adaptive_protection_config = struct
@@ -314,6 +334,20 @@ module Security_policy_adaptive_protection_config = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?layer7_ddos_defense_config () = { layer7_ddos_defense_config }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?layer7_ddos_defense_config () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "layer7DdosDefenseConfig"
+          Security_policy_adaptive_protection_config_layer7_ddos_defense_config
+          .patch_jsont layer7_ddos_defense_config;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Security_policy_advanced_options_config_json_custom_config = struct
@@ -330,6 +364,19 @@ module Security_policy_advanced_options_config_json_custom_config = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?content_types () = { content_types }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?content_types () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "contentTypes" (Jsont.list Jsont.string)
+          content_types;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Security_policy_advanced_options_config_json_parsing = struct
@@ -429,6 +476,30 @@ module Security_policy_advanced_options_config = struct
       request_body_inspection_size;
       user_ip_request_headers;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?json_custom_config ?json_parsing ?log_level
+      ?request_body_inspection_size ?user_ip_request_headers () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "jsonCustomConfig"
+          Security_policy_advanced_options_config_json_custom_config.patch_jsont
+          json_custom_config;
+        Gcloud_runtime.Patch.value "jsonParsing"
+          Security_policy_advanced_options_config_json_parsing.jsont
+          json_parsing;
+        Gcloud_runtime.Patch.value "logLevel"
+          Security_policy_advanced_options_config_log_level.jsont log_level;
+        Gcloud_runtime.Patch.value "requestBodyInspectionSize" Jsont.string
+          request_body_inspection_size;
+        Gcloud_runtime.Patch.value "userIpRequestHeaders"
+          (Jsont.list Jsont.string) user_ip_request_headers;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Security_policy_ddos_protection_config_ddos_adaptive_protection = struct
@@ -529,6 +600,26 @@ module Security_policy_ddos_protection_config = struct
       ddos_impacted_baseline_threshold;
       ddos_protection;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?ddos_adaptive_protection ?ddos_impacted_baseline_threshold
+      ?ddos_protection () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "ddosAdaptiveProtection"
+          Security_policy_ddos_protection_config_ddos_adaptive_protection.jsont
+          ddos_adaptive_protection;
+        Gcloud_runtime.Patch.value "ddosImpactedBaselineThreshold" Jsont.number
+          ddos_impacted_baseline_threshold;
+        Gcloud_runtime.Patch.value "ddosProtection"
+          Security_policy_ddos_protection_config_ddos_protection.jsont
+          ddos_protection;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Security_policy_recaptcha_options_config = struct
@@ -543,6 +634,19 @@ module Security_policy_recaptcha_options_config = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?redirect_site_key () = { redirect_site_key }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?redirect_site_key () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "redirectSiteKey" Jsont.string
+          redirect_site_key;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Security_policy_rule_http_header_action_http_header_option = struct
@@ -1603,6 +1707,50 @@ module Security_policy = struct
       type_;
       user_defined_fields;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?adaptive_protection_config ?advanced_options_config ?associations
+      ?ddos_protection_config ?description ?fingerprint ?label_fingerprint
+      ?labels ?name ?recaptcha_options_config ?rules ?short_name ?type_
+      ?user_defined_fields () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "adaptiveProtectionConfig"
+          Security_policy_adaptive_protection_config.patch_jsont
+          adaptive_protection_config;
+        Gcloud_runtime.Patch.value "advancedOptionsConfig"
+          Security_policy_advanced_options_config.patch_jsont
+          advanced_options_config;
+        Gcloud_runtime.Patch.value "associations"
+          (Jsont.list Security_policy_association.jsont)
+          associations;
+        Gcloud_runtime.Patch.value "ddosProtectionConfig"
+          Security_policy_ddos_protection_config.patch_jsont
+          ddos_protection_config;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "labelFingerprint" Gcloud_runtime.base64
+          label_fingerprint;
+        Gcloud_runtime.Patch.map "labels" Jsont.string labels;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "recaptchaOptionsConfig"
+          Security_policy_recaptcha_options_config.patch_jsont
+          recaptcha_options_config;
+        Gcloud_runtime.Patch.value "rules"
+          (Jsont.list Security_policy_rule.jsont)
+          rules;
+        Gcloud_runtime.Patch.value "shortName" Jsont.string short_name;
+        Gcloud_runtime.Patch.value "type" Security_policy_type.jsont type_;
+        Gcloud_runtime.Patch.value "userDefinedFields"
+          (Jsont.list Security_policy_user_defined_field.jsont)
+          user_defined_fields;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Security_policy_list_warning_code = struct

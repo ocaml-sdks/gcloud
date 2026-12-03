@@ -569,6 +569,55 @@ If the network specified is in auto subnet mode, this field is optional. However
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?ip_address:string option ->
+    ?ip_addresses:string list option ->
+    ?ip_protocol:Forwarding_rule_ip_protocol.t option ->
+    ?all_ports:bool option ->
+    ?allow_global_access:bool option ->
+    ?allow_psc_global_access:bool option ->
+    ?backend_service:string option ->
+    ?description:string option ->
+    ?external_managed_backend_bucket_migration_state:
+      Forwarding_rule_external_managed_backend_bucket_migration_state.t option ->
+    ?external_managed_backend_bucket_migration_testing_percentage:float option ->
+    ?fingerprint:string option ->
+    ?id:int64 option ->
+    ?ip_collection:string option ->
+    ?ip_version:Forwarding_rule_ip_version.t option ->
+    ?is_mirroring_collector:bool option ->
+    ?label_fingerprint:string option ->
+    ?labels:string option Gcloud_runtime.String_map.t option ->
+    ?load_balancing_scheme:Forwarding_rule_load_balancing_scheme.t option ->
+    ?metadata_filters:Schemas_08b1b19b.Metadata_filter.t list option ->
+    ?name:string option ->
+    ?network:string option ->
+    ?network_tier:Forwarding_rule_network_tier.t option ->
+    ?no_automate_dns_zone:bool option ->
+    ?port_range:string option ->
+    ?ports:string list option ->
+    ?psc_connection_id:int64 option ->
+    ?self_link:string option ->
+    ?service_directory_registrations:
+      Forwarding_rule_service_directory_registration.t list option ->
+    ?service_label:string option ->
+    ?service_name:string option ->
+    ?source_ip_ranges:string list option ->
+    ?subnetwork:string option ->
+    ?target:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response.

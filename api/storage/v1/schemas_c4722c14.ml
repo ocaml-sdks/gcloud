@@ -17,6 +17,19 @@ module Bucket_access_control_project_team = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?project_number ?team () = { project_number; team }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?project_number ?team () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "projectNumber" Jsont.string project_number;
+        Gcloud_runtime.Patch.value "team" Jsont.string team;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_access_control = struct
@@ -113,4 +126,28 @@ module Bucket_access_control = struct
       role;
       self_link;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?bucket ?domain ?email ?entity ?entity_id ?etag ?id ?kind
+      ?project_team ?role ?self_link () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "bucket" Jsont.string bucket;
+        Gcloud_runtime.Patch.value "domain" Jsont.string domain;
+        Gcloud_runtime.Patch.value "email" Jsont.string email;
+        Gcloud_runtime.Patch.value "entity" Jsont.string entity;
+        Gcloud_runtime.Patch.value "entityId" Jsont.string entity_id;
+        Gcloud_runtime.Patch.value "etag" Jsont.string etag;
+        Gcloud_runtime.Patch.value "id" Jsont.string id;
+        Gcloud_runtime.Patch.value "kind" Jsont.string kind;
+        Gcloud_runtime.Patch.value "projectTeam"
+          Bucket_access_control_project_team.patch_jsont project_team;
+        Gcloud_runtime.Patch.value "role" Jsont.string role;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end

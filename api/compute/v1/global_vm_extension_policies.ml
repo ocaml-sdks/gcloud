@@ -177,7 +177,8 @@ let update ~project ~global_vm_extension_policy ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_global_vm_extension_policies.Global_vm_extension_policy.jsont,
+         ( Schemas_global_vm_extension_policies.Global_vm_extension_policy
+           .patch_jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json

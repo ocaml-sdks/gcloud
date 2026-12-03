@@ -93,6 +93,20 @@ module Firewall_log_config = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?enable ?metadata () = { enable; metadata }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enable ?metadata () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "enable" Jsont.bool enable;
+        Gcloud_runtime.Patch.value "metadata" Firewall_log_config_metadata.jsont
+          metadata;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Firewall_params = struct
@@ -108,6 +122,19 @@ module Firewall_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?resource_manager_tags () = { resource_manager_tags }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?resource_manager_tags () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.map "resourceManagerTags" Jsont.string
+          resource_manager_tags;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Firewall = struct
@@ -276,4 +303,47 @@ module Firewall = struct
       target_service_accounts;
       target_tags;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?allowed ?denied ?description ?destination_ranges ?direction
+      ?disabled ?log_config ?name ?network ?params ?priority ?self_link
+      ?source_ranges ?source_service_accounts ?source_tags
+      ?target_service_accounts ?target_tags () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "allowed"
+          (Jsont.list Firewall_allowed_item.jsont)
+          allowed;
+        Gcloud_runtime.Patch.value "denied"
+          (Jsont.list Firewall_denied_item.jsont)
+          denied;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "destinationRanges" (Jsont.list Jsont.string)
+          destination_ranges;
+        Gcloud_runtime.Patch.value "direction" Firewall_direction.jsont
+          direction;
+        Gcloud_runtime.Patch.value "disabled" Jsont.bool disabled;
+        Gcloud_runtime.Patch.value "logConfig" Firewall_log_config.patch_jsont
+          log_config;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "network" Jsont.string network;
+        Gcloud_runtime.Patch.value "params" Firewall_params.patch_jsont params;
+        Gcloud_runtime.Patch.value "priority" Jsont.int priority;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+        Gcloud_runtime.Patch.value "sourceRanges" (Jsont.list Jsont.string)
+          source_ranges;
+        Gcloud_runtime.Patch.value "sourceServiceAccounts"
+          (Jsont.list Jsont.string) source_service_accounts;
+        Gcloud_runtime.Patch.value "sourceTags" (Jsont.list Jsont.string)
+          source_tags;
+        Gcloud_runtime.Patch.value "targetServiceAccounts"
+          (Jsont.list Jsont.string) target_service_accounts;
+        Gcloud_runtime.Patch.value "targetTags" (Jsont.list Jsont.string)
+          target_tags;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end

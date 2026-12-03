@@ -65,4 +65,19 @@ module Share_settings = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?project_map ?share_type () = { project_map; share_type }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?project_map ?share_type () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.map "projectMap"
+          Share_settings_project_config.jsont project_map;
+        Gcloud_runtime.Patch.value "shareType" Share_settings_share_type.jsont
+          share_type;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end

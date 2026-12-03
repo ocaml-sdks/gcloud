@@ -465,7 +465,7 @@ val patch :
   subnetwork:string ->
   ?drain_timeout_seconds:int ->
   ?request_id:string ->
-  body:Schemas_subnetworks.Subnetwork.t ->
+  body:Schemas_subnetworks.Subnetwork.patch ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Patches the specified subnetwork with the data included in the request. Only certain fields can be updated with a patch request as indicated in the field descriptions. You must specify the current fingerprint of the subnetwork resource being patched.
@@ -474,7 +474,7 @@ val patch :
 
 {b Method:} [compute.subnetworks.patch].
 
-{b Removing members:} a merge patch: a member, or a map's entry, sent as [null] is removed (some scalars are cleared with their zero value instead); see [Gcloud_runtime.with_nulls].
+{b Merge patch:} [body] says what changes ({!Gcloud_compute_v1.Subnetwork.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 

@@ -187,7 +187,8 @@ let patch ~project ~ssl_policy ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_838de1b2.Ssl_policy.jsont, body))
+    ~body:
+      (Gcloud_runtime.Json_body (Schemas_838de1b2.Ssl_policy.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

@@ -113,7 +113,7 @@ val patch :
   entity:string ->
   ?generation:int64 ->
   ?user_project:string ->
-  body:Schemas_84ff86a7.Object_access_control.t ->
+  body:Schemas_84ff86a7.Object_access_control.patch ->
   unit ->
   Schemas_84ff86a7.Object_access_control.t Gcloud_runtime.op
 (** Patches an ACL entry on the specified object.
@@ -122,7 +122,7 @@ val patch :
 
 {b Method:} [storage.objectAccessControls.patch].
 
-{b Removing members:} a merge patch: a member, or a map's entry, sent as [null] is removed (some scalars are cleared with their zero value instead); see [Gcloud_runtime.with_nulls].
+{b Merge patch:} [body] says what changes ({!Gcloud_storage_v1.Object_access_control.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control].
 

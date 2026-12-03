@@ -17,6 +17,16 @@ module Packet_mirroring_forwarding_rule_info = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?canonical_url ?url () = { canonical_url; url }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?url () =
+    Gcloud_runtime.Patch.make
+      [ Gcloud_runtime.Patch.value "url" Jsont.string url ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Packet_mirroring_enable = struct
@@ -77,6 +87,23 @@ module Packet_mirroring_filter = struct
 
   let make ?ip_protocols ?cidr_ranges ?direction () =
     { ip_protocols; cidr_ranges; direction }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?ip_protocols ?cidr_ranges ?direction () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "IPProtocols" (Jsont.list Jsont.string)
+          ip_protocols;
+        Gcloud_runtime.Patch.value "cidrRanges" (Jsont.list Jsont.string)
+          cidr_ranges;
+        Gcloud_runtime.Patch.value "direction"
+          Packet_mirroring_filter_direction.jsont direction;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Packet_mirroring_mirrored_resource_info_instance_info = struct
@@ -145,6 +172,25 @@ module Packet_mirroring_mirrored_resource_info = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?instances ?subnetworks ?tags () = { instances; subnetworks; tags }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?instances ?subnetworks ?tags () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "instances"
+          (Jsont.list
+             Packet_mirroring_mirrored_resource_info_instance_info.jsont)
+          instances;
+        Gcloud_runtime.Patch.value "subnetworks"
+          (Jsont.list Packet_mirroring_mirrored_resource_info_subnet_info.jsont)
+          subnetworks;
+        Gcloud_runtime.Patch.value "tags" (Jsont.list Jsont.string) tags;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Packet_mirroring_network_info = struct
@@ -162,6 +208,16 @@ module Packet_mirroring_network_info = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?canonical_url ?url () = { canonical_url; url }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?url () =
+    Gcloud_runtime.Patch.make
+      [ Gcloud_runtime.Patch.value "url" Jsont.string url ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Packet_mirroring = struct
@@ -274,6 +330,32 @@ module Packet_mirroring = struct
       region;
       self_link;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?collector_ilb ?description ?enable ?filter ?mirrored_resources
+      ?name ?network ?priority ?region () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "collectorIlb"
+          Packet_mirroring_forwarding_rule_info.patch_jsont collector_ilb;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "enable" Packet_mirroring_enable.jsont enable;
+        Gcloud_runtime.Patch.value "filter" Packet_mirroring_filter.patch_jsont
+          filter;
+        Gcloud_runtime.Patch.value "mirroredResources"
+          Packet_mirroring_mirrored_resource_info.patch_jsont mirrored_resources;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "network"
+          Packet_mirroring_network_info.patch_jsont network;
+        Gcloud_runtime.Patch.value "priority" Gcloud_runtime.Uint32.jsont
+          priority;
+        Gcloud_runtime.Patch.value "region" Jsont.string region;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Packet_mirrorings_scoped_list_warning_code = struct

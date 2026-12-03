@@ -114,6 +114,24 @@ module Global_vm_extension_policy_rollout_operation_rollout_input = struct
 
   let make ?conflict_behavior ?name ?predefined_rollout_plan ?retry_uuid () =
     { conflict_behavior; name; predefined_rollout_plan; retry_uuid }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?conflict_behavior ?name ?predefined_rollout_plan ?retry_uuid () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "conflictBehavior" Jsont.string
+          conflict_behavior;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "predefinedRolloutPlan"
+          Global_vm_extension_policy_rollout_operation_rollout_input_predefined_rollout_plan
+          .jsont predefined_rollout_plan;
+        Gcloud_runtime.Patch.value "retryUuid" Jsont.string retry_uuid;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module
@@ -325,6 +343,20 @@ module Global_vm_extension_policy_rollout_operation = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?rollout_input ?rollout_status () = { rollout_input; rollout_status }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?rollout_input () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "rolloutInput"
+          Global_vm_extension_policy_rollout_operation_rollout_input.patch_jsont
+          rollout_input;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Global_vm_extension_policy_scoped_resource_status = struct
@@ -468,6 +500,29 @@ module Global_vm_extension_policy = struct
       self_link_with_id;
       update_timestamp;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?description ?extension_policies ?instance_selectors ?name ?priority
+      ?rollout_operation () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.map "extensionPolicies"
+          Global_vm_extension_policy_extension_policy.jsont extension_policies;
+        Gcloud_runtime.Patch.value "instanceSelectors"
+          (Jsont.list Global_vm_extension_policy_instance_selector.jsont)
+          instance_selectors;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "priority" Jsont.int priority;
+        Gcloud_runtime.Patch.value "rolloutOperation"
+          Global_vm_extension_policy_rollout_operation.patch_jsont
+          rollout_operation;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Global_vm_extension_policy_list_warning_code = struct

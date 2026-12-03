@@ -72,6 +72,31 @@ module Cache_policy_cache_key_policy = struct
       included_header_names;
       included_query_parameters;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?excluded_query_parameters ?include_host ?include_protocol
+      ?include_query_string ?included_cookie_names ?included_header_names
+      ?included_query_parameters () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "excludedQueryParameters"
+          (Jsont.list Jsont.string) excluded_query_parameters;
+        Gcloud_runtime.Patch.value "includeHost" Jsont.bool include_host;
+        Gcloud_runtime.Patch.value "includeProtocol" Jsont.bool include_protocol;
+        Gcloud_runtime.Patch.value "includeQueryString" Jsont.bool
+          include_query_string;
+        Gcloud_runtime.Patch.value "includedCookieNames"
+          (Jsont.list Jsont.string) included_cookie_names;
+        Gcloud_runtime.Patch.value "includedHeaderNames"
+          (Jsont.list Jsont.string) included_header_names;
+        Gcloud_runtime.Patch.value "includedQueryParameters"
+          (Jsont.list Jsont.string) included_query_parameters;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Cache_policy_cache_mode = struct
@@ -212,6 +237,39 @@ module Cache_policy = struct
       request_coalescing;
       serve_while_stale;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?cache_bypass_request_header_names ?cache_key_policy ?cache_mode
+      ?client_ttl ?default_ttl ?max_ttl ?negative_caching
+      ?negative_caching_policy ?request_coalescing ?serve_while_stale () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "cacheBypassRequestHeaderNames"
+          (Jsont.list Jsont.string) cache_bypass_request_header_names;
+        Gcloud_runtime.Patch.value "cacheKeyPolicy"
+          Cache_policy_cache_key_policy.patch_jsont cache_key_policy;
+        Gcloud_runtime.Patch.value "cacheMode" Cache_policy_cache_mode.jsont
+          cache_mode;
+        Gcloud_runtime.Patch.value "clientTtl"
+          Schemas_8d29f933.Duration.patch_jsont client_ttl;
+        Gcloud_runtime.Patch.value "defaultTtl"
+          Schemas_8d29f933.Duration.patch_jsont default_ttl;
+        Gcloud_runtime.Patch.value "maxTtl"
+          Schemas_8d29f933.Duration.patch_jsont max_ttl;
+        Gcloud_runtime.Patch.value "negativeCaching" Jsont.bool negative_caching;
+        Gcloud_runtime.Patch.value "negativeCachingPolicy"
+          (Jsont.list Cache_policy_negative_caching_policy.jsont)
+          negative_caching_policy;
+        Gcloud_runtime.Patch.value "requestCoalescing" Jsont.bool
+          request_coalescing;
+        Gcloud_runtime.Patch.value "serveWhileStale"
+          Schemas_8d29f933.Duration.patch_jsont serve_while_stale;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Cors_policy = struct
@@ -292,6 +350,33 @@ module Cors_policy = struct
       expose_headers;
       max_age;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?allow_credentials ?allow_headers ?allow_methods
+      ?allow_origin_regexes ?allow_origins ?disabled ?expose_headers ?max_age ()
+      =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "allowCredentials" Jsont.bool
+          allow_credentials;
+        Gcloud_runtime.Patch.value "allowHeaders" (Jsont.list Jsont.string)
+          allow_headers;
+        Gcloud_runtime.Patch.value "allowMethods" (Jsont.list Jsont.string)
+          allow_methods;
+        Gcloud_runtime.Patch.value "allowOriginRegexes"
+          (Jsont.list Jsont.string) allow_origin_regexes;
+        Gcloud_runtime.Patch.value "allowOrigins" (Jsont.list Jsont.string)
+          allow_origins;
+        Gcloud_runtime.Patch.value "disabled" Jsont.bool disabled;
+        Gcloud_runtime.Patch.value "exposeHeaders" (Jsont.list Jsont.string)
+          expose_headers;
+        Gcloud_runtime.Patch.value "maxAge" Jsont.int max_age;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Custom_error_response_policy_custom_error_response_rule = struct
@@ -346,6 +431,22 @@ module Custom_error_response_policy = struct
 
   let make ?error_response_rules ?error_service () =
     { error_response_rules; error_service }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?error_response_rules ?error_service () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "errorResponseRules"
+          (Jsont.list
+             Custom_error_response_policy_custom_error_response_rule.jsont)
+          error_response_rules;
+        Gcloud_runtime.Patch.value "errorService" Jsont.string error_service;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Dynamic_compression_policy_compression_mode = struct
@@ -381,6 +482,19 @@ module Dynamic_compression_policy = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?compression_mode () = { compression_mode }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?compression_mode () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "compressionMode"
+          Dynamic_compression_policy_compression_mode.jsont compression_mode;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Host_rule = struct
@@ -427,6 +541,20 @@ module Http_fault_abort = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?http_status ?percentage () = { http_status; percentage }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?http_status ?percentage () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "httpStatus" Gcloud_runtime.Uint32.jsont
+          http_status;
+        Gcloud_runtime.Patch.value "percentage" Jsont.number percentage;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Http_fault_delay = struct
@@ -448,6 +576,20 @@ module Http_fault_delay = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?fixed_delay ?percentage () = { fixed_delay; percentage }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?fixed_delay ?percentage () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "fixedDelay"
+          Schemas_8d29f933.Duration.patch_jsont fixed_delay;
+        Gcloud_runtime.Patch.value "percentage" Jsont.number percentage;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Http_fault_injection = struct
@@ -468,6 +610,19 @@ module Http_fault_injection = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?abort ?delay () = { abort; delay }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?abort ?delay () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "abort" Http_fault_abort.patch_jsont abort;
+        Gcloud_runtime.Patch.value "delay" Http_fault_delay.patch_jsont delay;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Http_header_option = struct
@@ -544,6 +699,28 @@ module Http_header_action = struct
       response_headers_to_add;
       response_headers_to_remove;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?request_headers_to_add ?request_headers_to_remove
+      ?response_headers_to_add ?response_headers_to_remove () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "requestHeadersToAdd"
+          (Jsont.list Http_header_option.jsont)
+          request_headers_to_add;
+        Gcloud_runtime.Patch.value "requestHeadersToRemove"
+          (Jsont.list Jsont.string) request_headers_to_remove;
+        Gcloud_runtime.Patch.value "responseHeadersToAdd"
+          (Jsont.list Http_header_option.jsont)
+          response_headers_to_add;
+        Gcloud_runtime.Patch.value "responseHeadersToRemove"
+          (Jsont.list Jsont.string) response_headers_to_remove;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Int64_range_match = struct
@@ -757,6 +934,26 @@ module Http_redirect_action = struct
       redirect_response_code;
       strip_query;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?host_redirect ?https_redirect ?path_redirect ?prefix_redirect
+      ?redirect_response_code ?strip_query () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "hostRedirect" Jsont.string host_redirect;
+        Gcloud_runtime.Patch.value "httpsRedirect" Jsont.bool https_redirect;
+        Gcloud_runtime.Patch.value "pathRedirect" Jsont.string path_redirect;
+        Gcloud_runtime.Patch.value "prefixRedirect" Jsont.string prefix_redirect;
+        Gcloud_runtime.Patch.value "redirectResponseCode"
+          Http_redirect_action_redirect_response_code.jsont
+          redirect_response_code;
+        Gcloud_runtime.Patch.value "stripQuery" Jsont.bool strip_query;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Http_retry_policy = struct
@@ -785,6 +982,23 @@ module Http_retry_policy = struct
 
   let make ?num_retries ?per_try_timeout ?retry_conditions () =
     { num_retries; per_try_timeout; retry_conditions }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?num_retries ?per_try_timeout ?retry_conditions () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "numRetries" Gcloud_runtime.Uint32.jsont
+          num_retries;
+        Gcloud_runtime.Patch.value "perTryTimeout"
+          Schemas_8d29f933.Duration.patch_jsont per_try_timeout;
+        Gcloud_runtime.Patch.value "retryConditions" (Jsont.list Jsont.string)
+          retry_conditions;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Image_optimization_policy_query_parameter_interpretation = struct
@@ -831,6 +1045,20 @@ module Image_optimization_policy = struct
 
   let make ?query_parameter_interpretation () =
     { query_parameter_interpretation }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?query_parameter_interpretation () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "queryParameterInterpretation"
+          Image_optimization_policy_query_parameter_interpretation.jsont
+          query_parameter_interpretation;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Request_mirror_policy = struct
@@ -850,6 +1078,19 @@ module Request_mirror_policy = struct
 
   let make ?backend_service ?mirror_percent () =
     { backend_service; mirror_percent }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?backend_service ?mirror_percent () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "backendService" Jsont.string backend_service;
+        Gcloud_runtime.Patch.value "mirrorPercent" Jsont.number mirror_percent;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Regex_rewrite = struct
@@ -869,6 +1110,20 @@ module Regex_rewrite = struct
 
   let make ?path_pattern ?path_substitution () =
     { path_pattern; path_substitution }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?path_pattern ?path_substitution () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "pathPattern" Jsont.string path_pattern;
+        Gcloud_runtime.Patch.value "pathSubstitution" Jsont.string
+          path_substitution;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Url_rewrite = struct
@@ -906,6 +1161,25 @@ module Url_rewrite = struct
   let make ?host_rewrite ?path_prefix_rewrite ?path_template_rewrite
       ?regex_rewrite () =
     { host_rewrite; path_prefix_rewrite; path_template_rewrite; regex_rewrite }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?host_rewrite ?path_prefix_rewrite ?path_template_rewrite
+      ?regex_rewrite () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "hostRewrite" Jsont.string host_rewrite;
+        Gcloud_runtime.Patch.value "pathPrefixRewrite" Jsont.string
+          path_prefix_rewrite;
+        Gcloud_runtime.Patch.value "pathTemplateRewrite" Jsont.string
+          path_template_rewrite;
+        Gcloud_runtime.Patch.value "regexRewrite" Regex_rewrite.patch_jsont
+          regex_rewrite;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Weighted_backend_service = struct
@@ -1035,6 +1309,43 @@ module Http_route_action = struct
       url_rewrite;
       weighted_backend_services;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?cache_policy ?cors_policy ?dynamic_compression_policy
+      ?fault_injection_policy ?image_optimization_policy ?max_stream_duration
+      ?request_mirror_policy ?retry_policy ?timeout ?url_rewrite
+      ?weighted_backend_services () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "cachePolicy" Cache_policy.patch_jsont
+          cache_policy;
+        Gcloud_runtime.Patch.value "corsPolicy" Cors_policy.patch_jsont
+          cors_policy;
+        Gcloud_runtime.Patch.value "dynamicCompressionPolicy"
+          Dynamic_compression_policy.patch_jsont dynamic_compression_policy;
+        Gcloud_runtime.Patch.value "faultInjectionPolicy"
+          Http_fault_injection.patch_jsont fault_injection_policy;
+        Gcloud_runtime.Patch.value "imageOptimizationPolicy"
+          Image_optimization_policy.patch_jsont image_optimization_policy;
+        Gcloud_runtime.Patch.value "maxStreamDuration"
+          Schemas_8d29f933.Duration.patch_jsont max_stream_duration;
+        Gcloud_runtime.Patch.value "requestMirrorPolicy"
+          Request_mirror_policy.patch_jsont request_mirror_policy;
+        Gcloud_runtime.Patch.value "retryPolicy" Http_retry_policy.patch_jsont
+          retry_policy;
+        Gcloud_runtime.Patch.value "timeout"
+          Schemas_8d29f933.Duration.patch_jsont timeout;
+        Gcloud_runtime.Patch.value "urlRewrite" Url_rewrite.patch_jsont
+          url_rewrite;
+        Gcloud_runtime.Patch.value "weightedBackendServices"
+          (Jsont.list Weighted_backend_service.jsont)
+          weighted_backend_services;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Http_route_rule_match = struct
@@ -1582,6 +1893,42 @@ module Url_map = struct
       status;
       tests;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?default_custom_error_response_policy ?default_route_action
+      ?default_service ?default_url_redirect ?description ?fingerprint
+      ?header_action ?host_rules ?id ?name ?path_matchers ?self_link ?tests () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "defaultCustomErrorResponsePolicy"
+          Custom_error_response_policy.patch_jsont
+          default_custom_error_response_policy;
+        Gcloud_runtime.Patch.value "defaultRouteAction"
+          Http_route_action.patch_jsont default_route_action;
+        Gcloud_runtime.Patch.value "defaultService" Jsont.string default_service;
+        Gcloud_runtime.Patch.value "defaultUrlRedirect"
+          Http_redirect_action.patch_jsont default_url_redirect;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "headerAction" Http_header_action.patch_jsont
+          header_action;
+        Gcloud_runtime.Patch.value "hostRules"
+          (Jsont.list Host_rule.jsont)
+          host_rules;
+        Gcloud_runtime.Patch.value "id" Gcloud_runtime.uint64_string id;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "pathMatchers"
+          (Jsont.list Path_matcher.jsont)
+          path_matchers;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+        Gcloud_runtime.Patch.value "tests" (Jsont.list Url_map_test.jsont) tests;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Test_failure = struct

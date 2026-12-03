@@ -548,6 +548,40 @@ This field can be both set at instance creation and update network interface ope
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?access_configs:Access_config.t list option ->
+    ?alias_ip_ranges:Alias_ip_range.t list option ->
+    ?alias_ipv6_ranges:Alias_ip_range.t list option ->
+    ?enable_vpc_scoped_dns:bool option ->
+    ?fingerprint:string option ->
+    ?igmp_query:Network_interface_igmp_query.t option ->
+    ?internal_ipv6_prefix_length:int option ->
+    ?ipv6_access_configs:Access_config.t list option ->
+    ?ipv6_address:string option ->
+    ?name:string option ->
+    ?network:string option ->
+    ?network_attachment:string option ->
+    ?network_ip:string option ->
+    ?nic_type:Network_interface_nic_type.t option ->
+    ?parent_nic_name:string option ->
+    ?queue_count:int option ->
+    ?service_class_id:string option ->
+    ?stack_type:Network_interface_stack_type.t option ->
+    ?subnetwork:string option ->
+    ?vlan:int option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [totalEgressBandwidthTier] member of {!Gcloud_compute_v1.Network_performance_config.t}.
@@ -950,6 +984,23 @@ module Shielded_instance_config : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?enable_integrity_monitoring:bool option ->
+    ?enable_secure_boot:bool option ->
+    ?enable_vtpm:bool option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** A set of instance tags.

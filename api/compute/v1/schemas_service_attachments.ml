@@ -347,6 +347,47 @@ module Service_attachment = struct
       self_link;
       target_service;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?connection_preference ?consumer_accept_lists ?consumer_reject_lists
+      ?description ?domain_names ?enable_proxy_protocol ?fingerprint ?metadata
+      ?name ?nat_ips_per_endpoint ?nat_subnets ?producer_forwarding_rule
+      ?propagated_connection_limit ?reconcile_connections ?target_service () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "connectionPreference"
+          Service_attachment_connection_preference.jsont connection_preference;
+        Gcloud_runtime.Patch.value "consumerAcceptLists"
+          (Jsont.list Service_attachment_consumer_project_limit.jsont)
+          consumer_accept_lists;
+        Gcloud_runtime.Patch.value "consumerRejectLists"
+          (Jsont.list Jsont.string) consumer_reject_lists;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "domainNames" (Jsont.list Jsont.string)
+          domain_names;
+        Gcloud_runtime.Patch.value "enableProxyProtocol" Jsont.bool
+          enable_proxy_protocol;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.map "metadata" Jsont.string metadata;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "natIpsPerEndpoint"
+          Gcloud_runtime.Uint32.jsont nat_ips_per_endpoint;
+        Gcloud_runtime.Patch.value "natSubnets" (Jsont.list Jsont.string)
+          nat_subnets;
+        Gcloud_runtime.Patch.value "producerForwardingRule" Jsont.string
+          producer_forwarding_rule;
+        Gcloud_runtime.Patch.value "propagatedConnectionLimit"
+          Gcloud_runtime.Uint32.jsont propagated_connection_limit;
+        Gcloud_runtime.Patch.value "reconcileConnections" Jsont.bool
+          reconcile_connections;
+        Gcloud_runtime.Patch.value "targetService" Jsont.string target_service;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Service_attachments_scoped_list_warning_code = struct

@@ -181,7 +181,7 @@ let patch ~project ~region ~health_aggregation_policy ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          ( Schemas_region_health_aggregation_policies.Health_aggregation_policy
-           .jsont,
+           .patch_jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json

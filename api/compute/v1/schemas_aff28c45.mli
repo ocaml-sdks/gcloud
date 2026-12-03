@@ -34,6 +34,24 @@ module Awsv4_signature : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?access_key:string option ->
+    ?access_key_id:string option ->
+    ?access_key_version:string option ->
+    ?origin_region:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Specifies how to determine whether the backend of a load balancer can handle additional traffic or is fully loaded. For usage guidelines, see Connection balancing mode.
@@ -310,6 +328,27 @@ module Cache_key_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?include_host:bool option ->
+    ?include_http_headers:string list option ->
+    ?include_named_cookies:string list option ->
+    ?include_protocol:bool option ->
+    ?include_query_string:bool option ->
+    ?query_string_blacklist:string list option ->
+    ?query_string_whitelist:string list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 module Backend_service_cdn_policy_cache_mode : sig
@@ -489,6 +528,34 @@ module Backend_service_cdn_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?bypass_cache_on_request_headers:
+      Backend_service_cdn_policy_bypass_cache_on_request_header.t list option ->
+    ?cache_key_policy:Cache_key_policy.patch option ->
+    ?cache_mode:Backend_service_cdn_policy_cache_mode.t option ->
+    ?client_ttl:int option ->
+    ?default_ttl:int option ->
+    ?max_ttl:int option ->
+    ?negative_caching:bool option ->
+    ?negative_caching_policy:
+      Backend_service_cdn_policy_negative_caching_policy.t list option ->
+    ?request_coalescing:bool option ->
+    ?serve_while_stale:int option ->
+    ?signed_url_cache_max_age_sec:int64 option ->
+    ?signed_url_key_names:string list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Settings controlling the volume of requests, connections and retries to this backend service.
@@ -528,6 +595,25 @@ Not supported when the backend service is referenced by a URL map that is bound 
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?max_connections:int option ->
+    ?max_pending_requests:int option ->
+    ?max_requests:int option ->
+    ?max_requests_per_connection:int option ->
+    ?max_retries:int option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Compress text responses using Brotli or gzip compression, based on the client's Accept-Encoding header.
@@ -565,6 +651,18 @@ module Connection_draining : sig
 
   val make : ?draining_timeout_sec:int -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?draining_timeout_sec:int option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Specifies connection persistence when backends are unhealthy. The default value is DEFAULT_FOR_PROTOCOL.
@@ -676,6 +774,28 @@ For more details, see {{:https://cloud.google.com/load-balancing/docs/network/ne
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?connection_persistence_on_unhealthy_backends:
+      Backend_service_connection_tracking_policy_connection_persistence_on_unhealthy_backends
+      .t
+      option ->
+    ?enable_strong_affinity:bool option ->
+    ?idle_timeout_sec:int option ->
+    ?tracking_mode:
+      Backend_service_connection_tracking_policy_tracking_mode.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The information about the HTTP Cookie on which the hash function is based for load balancing policies that use a consistent hash.
@@ -698,6 +818,23 @@ module Consistent_hash_load_balancer_settings_http_cookie : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?name:string option ->
+    ?path:string option ->
+    ?ttl:Schemas_8d29f933.Duration.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** This message defines settings for a consistent hash style load balancer.
@@ -725,6 +862,23 @@ Not supported when the backend service is referenced by a URL map that is bound 
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?http_cookie:Consistent_hash_load_balancer_settings_http_cookie.patch option ->
+    ?http_header_name:string option ->
+    ?minimum_ring_size:int64 option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Custom Metrics are used for WEIGHTED_ROUND_ROBIN locality_lb_policy.
@@ -786,6 +940,23 @@ module Backend_service_dynamic_forwarding_forward_proxy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?enabled:bool option ->
+    ?proxy_mode:
+      Backend_service_dynamic_forwarding_forward_proxy_proxy_mode.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Defines a IP:PORT based dynamic forwarding configuration for the backend service. Some ranges are restricted: Restricted ranges.
@@ -802,6 +973,18 @@ module Backend_service_dynamic_forwarding_ip_port_selection : sig
 
   val make : ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?enabled:bool option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Defines a dynamic forwarding configuration for the backend service.
@@ -825,6 +1008,23 @@ module Backend_service_dynamic_forwarding : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?forward_proxy:Backend_service_dynamic_forwarding_forward_proxy.patch option ->
+    ?ip_port_selection:
+      Backend_service_dynamic_forwarding_ip_port_selection.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Specifies the canary migration state. Possible values are PREPARE, TEST_BY_PERCENTAGE, and TEST_ALL_TRAFFIC.
@@ -876,6 +1076,23 @@ The default is false. *)
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?disable_connection_drain_on_failover:bool option ->
+    ?drop_traffic_if_unhealthy:bool option ->
+    ?failover_ratio:float option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Specifies whether fast IP move is enabled, and if so, the mechanism to achieve it.
@@ -945,6 +1162,18 @@ The value must be a valid RFC1035 name (1-63 characters) or a valid instance URL
 
   val make : ?instance:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?instance:string option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [leader] member of {!Gcloud_compute_v1.Backend_service_ha_policy.t}.
@@ -972,6 +1201,23 @@ This network endpoint cannot be detached from the NEG specified in the haPolicy.
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?backend_group:string option ->
+    ?network_endpoint:
+      Backend_service_ha_policy_leader_network_endpoint.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [haPolicy] member of {!Gcloud_compute_v1.Backend_service.t}.
@@ -1030,6 +1276,22 @@ You are responsible for selecting a suitable endpoint as the leader. For example
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?fast_ip_move:Backend_service_ha_policy_fast_ip_move.t option ->
+    ?leader:Backend_service_ha_policy_leader.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Identity-Aware Proxy
@@ -1060,6 +1322,23 @@ module Backend_service_iap : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?enabled:bool option ->
+    ?oauth2_client_id:string option ->
+    ?oauth2_client_secret:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Specifies a preference for traffic sent from the proxy to the backend (or from the client to the backend for proxyless gRPC). The possible values are:
@@ -1373,6 +1652,28 @@ module Backend_service_log_config : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?enable:bool option ->
+    ?logging_http_request_headers:
+      Backend_service_log_config_logging_http_header.t list option ->
+    ?logging_http_response_headers:
+      Backend_service_log_config_logging_http_header.t list option ->
+    ?optional_fields:string list option ->
+    ?optional_mode:Backend_service_log_config_optional_mode.t option ->
+    ?sample_rate:float option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** This field indicates whether zonal affinity is enabled or not. The possible values are:
@@ -1431,6 +1732,25 @@ module Backend_service_network_pass_through_lb_traffic_policy_zonal_affinity : s
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?spillover:
+      Backend_service_network_pass_through_lb_traffic_policy_zonal_affinity_spillover
+      .t
+      option ->
+    ?spillover_ratio:float option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [networkPassThroughLbTrafficPolicy] member of {!Gcloud_compute_v1.Backend_service.t}.
@@ -1453,6 +1773,24 @@ module Backend_service_network_pass_through_lb_traffic_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?zonal_affinity:
+      Backend_service_network_pass_through_lb_traffic_policy_zonal_affinity
+      .patch
+      option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** A message containing information about the resource or system that manages the backend service.
@@ -1469,6 +1807,18 @@ module Backend_service_orchestration_info : sig
 
   val make : ?resource_uri:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?resource_uri:string option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Settings controlling the eviction of unhealthy hosts from the load balancing pool for the backend service.
@@ -1528,6 +1878,31 @@ Not supported when the backend service uses Serverless NEG. *)
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?base_ejection_time:Schemas_8d29f933.Duration.patch option ->
+    ?consecutive_errors:int option ->
+    ?consecutive_gateway_failure:int option ->
+    ?enforcing_consecutive_errors:int option ->
+    ?enforcing_consecutive_gateway_failure:int option ->
+    ?enforcing_success_rate:int option ->
+    ?interval:Schemas_8d29f933.Duration.patch option ->
+    ?max_ejection_percent:int option ->
+    ?success_rate_minimum_hosts:int option ->
+    ?success_rate_request_volume:int option ->
+    ?success_rate_stdev_factor:int option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Additional Backend Service parameters.
@@ -1558,6 +1933,21 @@ module Backend_service_params : sig
   val make :
     ?resource_manager_tags:string Gcloud_runtime.String_map.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?resource_manager_tags:string option Gcloud_runtime.String_map.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The protocol this BackendService uses to communicate with backends.
@@ -1622,6 +2012,23 @@ Only applies to a global BackendService withloadBalancingScheme set to INTERNAL_
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?aws_v4_authentication:Awsv4_signature.patch option ->
+    ?client_tls_policy:string option ->
+    ?subject_alt_names:string list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of session affinity to use. The default is NONE.
@@ -1683,6 +2090,23 @@ module Backend_service_http_cookie : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?name:string option ->
+    ?path:string option ->
+    ?ttl:Schemas_8d29f933.Duration.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [policy] member of {!Gcloud_compute_v1.Subsetting.t}.
@@ -1727,6 +2151,18 @@ module Subsetting : sig
 
   val make : ?policy:Subsetting_policy.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?policy:Subsetting_policy.t option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** A Subject Alternative Name that the load balancer matches against the SAN field in the TLS certificate provided by the backend, specified as either a DNS name or a URI, in accordance with RFC 5280 4.2.1.6
@@ -1801,6 +2237,25 @@ The system will set up a read-onlytlsSettings.authenticationConfig for the Manag
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?authentication_config:string option ->
+    ?identity:string option ->
+    ?sni:string option ->
+    ?subject_alt_names:
+      Backend_service_tls_settings_subject_alt_name.t list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [usedBy] member of {!Gcloud_compute_v1.Backend_service.t}.
@@ -2139,6 +2594,74 @@ Not supported when the backend service is referenced by a URL map that is bound 
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?affinity_cookie_ttl_sec:int option ->
+    ?backends:Backend.t list option ->
+    ?cdn_policy:Backend_service_cdn_policy.patch option ->
+    ?circuit_breakers:Circuit_breakers.patch option ->
+    ?compression_mode:Backend_service_compression_mode.t option ->
+    ?connection_draining:Connection_draining.patch option ->
+    ?connection_tracking_policy:
+      Backend_service_connection_tracking_policy.patch option ->
+    ?consistent_hash:Consistent_hash_load_balancer_settings.patch option ->
+    ?custom_metrics:Backend_service_custom_metric.t list option ->
+    ?custom_request_headers:string list option ->
+    ?custom_response_headers:string list option ->
+    ?description:string option ->
+    ?dynamic_forwarding:Backend_service_dynamic_forwarding.patch option ->
+    ?edge_security_policy:string option ->
+    ?enable_cdn:bool option ->
+    ?external_managed_migration_state:
+      Backend_service_external_managed_migration_state.t option ->
+    ?external_managed_migration_testing_percentage:float option ->
+    ?failover_policy:Backend_service_failover_policy.patch option ->
+    ?fingerprint:string option ->
+    ?ha_policy:Backend_service_ha_policy.patch option ->
+    ?health_checks:string list option ->
+    ?iap:Backend_service_iap.patch option ->
+    ?id:int64 option ->
+    ?ip_address_selection_policy:
+      Backend_service_ip_address_selection_policy.t option ->
+    ?load_balancing_scheme:Backend_service_load_balancing_scheme.t option ->
+    ?locality_lb_policies:
+      Backend_service_locality_load_balancing_policy_config.t list option ->
+    ?locality_lb_policy:Backend_service_locality_lb_policy.t option ->
+    ?log_config:Backend_service_log_config.patch option ->
+    ?max_stream_duration:Schemas_8d29f933.Duration.patch option ->
+    ?metadatas:string option Gcloud_runtime.String_map.t option ->
+    ?name:string option ->
+    ?network:string option ->
+    ?network_pass_through_lb_traffic_policy:
+      Backend_service_network_pass_through_lb_traffic_policy.patch option ->
+    ?orchestration_info:Backend_service_orchestration_info.patch option ->
+    ?outlier_detection:Outlier_detection.patch option ->
+    ?params:Backend_service_params.patch option ->
+    ?port:int option ->
+    ?port_name:string option ->
+    ?protocol:Backend_service_protocol.t option ->
+    ?security_policy:string option ->
+    ?security_settings:Security_settings.patch option ->
+    ?self_link:string option ->
+    ?service_bindings:string list option ->
+    ?service_lb_policy:string option ->
+    ?session_affinity:Backend_service_session_affinity.t option ->
+    ?strong_session_affinity_cookie:Backend_service_http_cookie.patch option ->
+    ?subsetting:Subsetting.patch option ->
+    ?timeout_sec:int option ->
+    ?tls_settings:Backend_service_tls_settings.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** @canonical Gcloud_compute_v1.Backend_service_group_health *)

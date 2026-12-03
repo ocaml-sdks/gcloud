@@ -716,45 +716,80 @@ module Make (R : RUNNER) = struct
     w.waiters <- wake :: w.waiters;
     await
 
+  (* The switch cannot run anything any more (Eio's, finished): the writer
+     is closed, what it holds dropped and reported, not raised to the code
+     writing. *)
+  let dead w =
+    w.closed <- true;
+    let rec drain n =
+      match Batch.take ~force:true w.batch ~now:(R.now w.t.client) with
+      | Some batch ->
+          Batch.sent w.batch batch;
+          w.finished <- w.finished + List.length batch;
+          drain (n + List.length batch)
+      | None -> n
+    in
+    let n = drain 0 in
+    if n > 0 then report w (Dropped { entries = n });
+    wake w
+
+  let spawn w f =
+    match R.spawn w.switch f with () -> true | exception _ -> false
+
   let rec kick ?(force = false) w =
     if not w.sending then
       match Batch.take ~force w.batch ~now:(R.now w.t.client) with
       | None -> arm w
       | Some batch ->
           w.sending <- true;
-          R.spawn w.switch (fun () ->
-              R.own @@ fun () ->
-              let* r =
-                R.catch
-                  (fun () ->
-                    R.bind
-                      (write_entries ~log_name:w.log_name ?resource:w.w_resource
-                         ~labels:w.w_labels w.t batch) (fun () -> return None))
-                  (fun e -> return (Some e))
-              in
-              (match r with
-              | Some error ->
-                  report w (Write_failed { error; entries = List.length batch })
-              | None -> ());
-              Batch.sent w.batch batch;
-              w.finished <- w.finished + List.length batch;
-              w.sending <- false;
-              wake w;
-              kick w;
-              return ())
+          if
+            not
+            @@ spawn w (fun () ->
+                R.own @@ fun () ->
+                let* r =
+                  R.catch
+                    (fun () ->
+                      R.bind
+                        (write_entries ~log_name:w.log_name
+                           ?resource:w.w_resource ~labels:w.w_labels w.t batch)
+                        (fun () -> return None))
+                    (fun e -> return (Some e))
+                in
+                (match r with
+                | Some error ->
+                    report w
+                      (Write_failed { error; entries = List.length batch })
+                | None -> ());
+                Batch.sent w.batch batch;
+                w.finished <- w.finished + List.length batch;
+                w.sending <- false;
+                wake w;
+                kick w;
+                return ())
+          then (
+            Batch.sent w.batch batch;
+            w.finished <- w.finished + List.length batch;
+            w.sending <- false;
+            report w (Dropped { entries = List.length batch });
+            dead w)
 
   (* A timer for the oldest entry's delay, unless one runs. *)
   and arm w =
     match Batch.due w.batch with
     | Some due when not w.timer ->
         w.timer <- true;
-        R.spawn w.switch (fun () ->
-            let* () =
-              R.sleep w.t.client (Float.max 0. (due -. R.now w.t.client))
-            in
-            w.timer <- false;
-            kick w;
-            return ())
+        if
+          not
+          @@ spawn w (fun () ->
+              let* () =
+                R.sleep w.t.client (Float.max 0. (due -. R.now w.t.client))
+              in
+              w.timer <- false;
+              kick w;
+              return ())
+        then (
+          w.timer <- false;
+          dead w)
     | _ -> ()
 
   let stamp w (e : Entry.t) =

@@ -30,3 +30,33 @@ let () =
   close_out oc;
   print_string (In_channel.with_open_bin out In_channel.input_all);
   Sys.remove out
+
+(* The transport's details are not forwarded by default (review 2,
+   finding 1): cohttp's IO logs tokens and bodies at Debug. *)
+let () =
+  let got = ref [] in
+  let report ?filter () =
+    got := [];
+    Logs.set_reporter (LL.reporter ?filter (fun e -> got := e :: !got));
+    List.iter
+      (fun (name, level) ->
+        let src = Logs.Src.create name in
+        Logs.msg ~src level (fun m ->
+            m "%s %s" name (Logs.level_to_string (Some level))))
+      [
+        ("cohttp.eio.io", Logs.Debug);
+        ("cohttp.lwt.io", Logs.Debug);
+        ("tls.tracing", Logs.Info);
+        ("cohttp.lwt.io", Logs.Warning);
+        ("cohttpx", Logs.Debug);
+        ("my.lib", Logs.Debug);
+      ];
+    List.iter
+      (fun (e : L.Entry.t) ->
+        match e.payload with Text s -> Printf.printf "  %s\n" s | _ -> ())
+      (List.rev !got)
+  in
+  print_endline "default filter:";
+  report ();
+  print_endline "everything:";
+  report ~filter:(fun _ _ -> true) ()

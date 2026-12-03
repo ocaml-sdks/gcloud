@@ -133,6 +133,27 @@ let call_run_service ~url =
   | Error e -> Lwt.fail (Gcloud_runtime.Error (Auth e))
 ```
 
+## Tokens in logs
+
+gcloud's own request log (`GCLOUD_LOG`, a client's `~log`) has methods,
+URLs (secret query parameters redacted: `Gcloud_runtime.log_redact`),
+statuses and errors, never headers or bodies. What reaches `Logs`
+depends on the runner's HTTP stack (openapi-gen 8c9140e, the pinned
+version; `test/io/test_logs_*`, a recording reporter at `Debug`):
+
+- Lwt with curl (`openapi-lwt-curl`) and Async: nothing.
+- Eio: every line openapi-eio writes and reads, at `Debug`, source
+  `cohttp.eio.io` (cohttp-eio's IO, which it uses): the `Authorization:
+  Bearer` header, request and response bodies (a secret's payload
+  included).
+- Lwt with cohttp (`openapi-lwt-cohttp`): the same through
+  cohttp-lwt-unix's IO, source `cohttp.lwt.io`.
+
+With `Logs` at `Debug`, keep these sources at `Info` or above
+(`Logs.Src.set_level`) wherever the messages go; the Cloud Logging
+reporter leaves them out by default
+([Cloud Logging](services/logging.md)).
+
 ## Emulators
 
 An emulator takes an anonymous client whose `~base_url` replaces every

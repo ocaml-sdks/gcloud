@@ -4,3 +4,14 @@
 {"severity":"INFO","message":"tagged","logging.googleapis.com/labels":{"logs_src":"my.lib","user":"42","k":"v"},"logging.googleapis.com/trace":"projects/p/traces/abc","logging.googleapis.com/spanId":"0011223344556677"}
 {"severity":"DEBUG","message":"HDR with a header"}
 {"severity":"ERROR","message":"on stdout \"quoted\"","logging.googleapis.com/labels":{"logs_src":"my.lib"},"logging.googleapis.com/trace":"projects/p/traces/t1"}
+default filter:
+  cohttp.lwt.io warning
+  cohttpx debug
+  my.lib debug
+everything:
+  cohttp.eio.io debug
+  cohttp.lwt.io debug
+  tls.tracing info
+  cohttp.lwt.io warning
+  cohttpx debug
+  my.lib debug

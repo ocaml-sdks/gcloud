@@ -38,7 +38,16 @@ the monitored resource this program runs as, and a `Logs` reporter
   `logs`): `reporter emit` maps levels to severities (`App` is `DEFAULT`),
   the source to a label (`logs_src`), the tags `trace`, `span_id` and
   `labels` to the entry's, other tags to labels; `emit` is a writer's
-  `add`, or `stdout_reporter` for structured lines.
+  `add`, or `stdout_reporter` for structured lines. It leaves out the
+  `Info` and `Debug` messages of the HTTP stacks' sources (cohttp, TLS,
+  certificates: `is_transport`), which can carry access tokens and bodies
+  ([Tokens in logs](../authentication.md#tokens-in-logs)); `~filter`
+  chooses otherwise. A writer drops, unreported, the entries written from
+  its own work while it sends a batch (its requests' transport and client
+  log messages, an `on_error` that logs) and from `on_error`: a reporter
+  over its `add` does not feed on its own requests, whatever the runner
+  (an Eio fibre binding, an Lwt key, an Async execution-context local
+  mark that work).
 - **Reading**: `list_entries ?filter ?since ?until ?order ?max` (all pages,
   or the first `max` entries), the instances' `entries` (a stream), and
   `list_entries_op` for the runners' paging helpers. Without a time,

@@ -733,24 +733,40 @@ let patch_items ~is_patch ~resolve ~qualify ~rec_names (e : N.entry) =
   (mli, ml)
 
 (* [s] with [items] inserted before the [end] closing module [m]'s
-   signature or structure (the first line, at column 0, of [heads]). *)
+   signature or structure: the first line [end] (alone: an attribute
+   follows on the next line) after the one of [heads], at column 0, that
+   [s] has (once). *)
 let insert_items s ~heads ~what items =
-  let find_head () =
-    List.find_map
+  let fail why =
+    failwith (Printf.sprintf "patch constructors: %s %s" why what)
+  in
+  let find_from i sub =
+    match Str.search_forward (Str.regexp_string sub) s i with
+    | j -> Some j
+    | exception Not_found -> None
+  in
+  let heads =
+    List.filter_map
       (fun h ->
         let h = h ^ "\n" in
-        if String.starts_with ~prefix:h s then Some 0
+        if String.starts_with ~prefix:h s then Some (0, String.length h)
         else
-          match Str.search_forward (Str.regexp_string ("\n" ^ h)) s 0 with
-          | i -> Some (i + 1)
-          | exception Not_found -> None)
+          Option.map
+            (fun i -> (i + 1, String.length h))
+            (find_from 0 ("\n" ^ h)))
       heads
   in
-  match find_head () with
-  | None -> failwith ("patch constructors: no module " ^ what)
-  | Some i ->
-      let j = Str.search_forward (Str.regexp_string "\nend") s i + 1 in
-      String.sub s 0 j ^ items ^ String.sub s j (String.length s - j)
+  match heads with
+  | [ (i, n) ] -> (
+      if find_from (i + n) ("\n" ^ String.sub s i n) <> None then
+        fail "two modules";
+      match find_from i "\nend\n" with
+      | Some j ->
+          let j = j + 1 in
+          String.sub s 0 j ^ items ^ String.sub s j (String.length s - j)
+      | None -> fail "no end of module")
+  | [] -> fail "no module"
+  | _ -> fail "two modules"
 
 let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file file outdir
     lib public_name =

@@ -109,6 +109,11 @@ insert, wait: op-3, target i
   > POST /compute/v1/projects/p/zones/z/operations/op-3/wait
   > POST /compute/v1/projects/p/zones/z/operations/op-3/wait
 insert, failed: error: operation op-3 failed: HTTP 403: Quota 'CPUS' exceeded. (QUOTA_EXCEEDED)
+== operations, Compute's merge patches
+firewalls.patch: op-3
+securityPolicies.patch (updateMask: a record): op-3
+  > PATCH /compute/v1/projects/p/global/firewalls/f {"description":null,"logConfig":{"enable":true},"params":{"resourceManagerTags":{"tagKeys/1":null,"tagKeys/2":"tagValues/3"}},"sourceRanges":["10.0.0.0/8"]}
+  > PATCH /compute/v1/projects/p/global/securityPolicies/sp?updateMask=description {"description":"d"}
 == operations, not a match of the pattern
 rename, wait: error: Invalid_argument: Gcloud_runtime.Operation: the name "elsewhere/op" does not match "projects/_/buckets/{bucket}/operations/{operationId}"
 == operations, deadlines

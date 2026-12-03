@@ -1,10 +1,8 @@
 ; Async: Openapi_async's runner (libcurl), and Gcloud_auth over Async.
-; Optional: built only where Async is installed.
 
 (library
  (name gcloud_async)
  (public_name gcloud-async)
- (optional)
  (libraries
   gcloud.runtime
   gcloud.auth

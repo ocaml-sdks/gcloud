@@ -1,5 +1,5 @@
 (** Secret Manager: secrets and their versions, over the generated API
-    ([gcloud-api.secretmanager.v1], {!Gcloud_secretmanager_v1}).
+    ([gcloud-api-secretmanager.v1], {!Gcloud_secretmanager_v1}).
 
     Instances: [Gcloud_secretmanager_lwt], [Gcloud_secretmanager_eio],
     [Gcloud_secretmanager_async] ({!Make} applied to a runner, with streams

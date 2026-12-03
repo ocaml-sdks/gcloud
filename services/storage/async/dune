@@ -1,10 +1,8 @@
-; Gcloud_storage over Gcloud_async, with Async pipes. Optional: built only
-; where Async is installed.
+; Gcloud_storage over Gcloud_async, with Async pipes.
 
 (library
  (name gcloud_storage_async)
  (public_name gcloud-services-async.storage)
- (optional)
  (libraries
   async_kernel
   gcloud-async

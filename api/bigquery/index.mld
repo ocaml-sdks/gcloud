@@ -1,0 +1,9 @@
+{0 gcloud-api-bigquery}
+
+BigQuery API ([bigquery:v2]), generated from its Discovery document by [gcloud-gen]; see the guides in the documentation of [gcloud].
+
+{1 Libraries}
+
+{ul
+{- [gcloud-api-bigquery.v2]: {!Gcloud_bigquery_v2} (Google's documentation: {{:https://cloud.google.com/bigquery/}https://cloud.google.com/bigquery/})}
+}

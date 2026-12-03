@@ -13,11 +13,11 @@
  (libraries
   fake_api
   gcloud.runtime
-  gcloud-api.pubsub.v1
-  gcloud-api.logging.v2
-  gcloud-api.run.v2
-  gcloud-api.storage.v1
-  gcloud-api.compute.v1
+  gcloud-api-pubsub.v1
+  gcloud-api-logging.v2
+  gcloud-api-run.v2
+  gcloud-api-storage.v1
+  gcloud-api-compute.v1
   jsont
   jsont.bytesrw
   unix))
@@ -25,13 +25,13 @@
 (test
  (name test_io_lwt)
  (modules test_io_lwt)
- (package gcloud-api)
+ (package gcloud-lwt)
  (libraries
   io_scenarios
   fake_api
   gcloud.runtime
   gcloud-lwt
-  gcloud-api.run.v2
+  gcloud-api-run.v2
   openapi-lwt-curl
   lwt
   lwt.unix))
@@ -39,26 +39,26 @@
 (test
  (name test_io_eio)
  (modules test_io_eio)
- (package gcloud-api)
+ (package gcloud-eio)
  (libraries
   io_scenarios
   fake_api
   gcloud.runtime
   gcloud-eio
-  gcloud-api.run.v2
+  gcloud-api-run.v2
   eio
   eio_main))
 
 (test
  (name test_io_async)
  (modules test_io_async)
- (package gcloud-api)
+ (package gcloud-async)
  (libraries
   io_scenarios
   fake_api
   gcloud.runtime
   gcloud-async
-  gcloud-api.pubsub.v1
+  gcloud-api-pubsub.v1
   async_kernel
   async_unix
   core))

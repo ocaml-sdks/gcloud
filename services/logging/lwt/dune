@@ -1,4 +1,4 @@
 (library
  (name gcloud_logging_lwt)
  (public_name gcloud-services-lwt.logging)
- (libraries gcloud_logging gcloud.runtime gcloud-lwt lwt))
+ (libraries gcloud-services.logging gcloud.runtime gcloud-lwt lwt))

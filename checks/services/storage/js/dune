@@ -12,7 +12,7 @@
   gcloud-services-lwt.storage
   gcloud-services.storage
   gcloud-lwt
-  gcloud-api.storage.v1
+  gcloud-api-storage.v1
   gcloud.media
   gcloud.runtime
   openapi-lwt-js

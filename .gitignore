@@ -2,3 +2,5 @@
 _build/
 _build_*/
 *.install
+# A checkout of openapi-gen for development (optional, see README.md)
+/vendor/openapi-gen

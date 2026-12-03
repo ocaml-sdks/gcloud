@@ -1,4 +1,4 @@
 (library
  (name gcloud_bigquery_lwt)
  (public_name gcloud-services-lwt.bigquery)
- (libraries gcloud_bigquery gcloud.runtime gcloud-lwt lwt))
+ (libraries gcloud-services.bigquery gcloud.runtime gcloud-lwt lwt))

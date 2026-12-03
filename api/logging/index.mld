@@ -1,0 +1,9 @@
+{0 gcloud-api-logging}
+
+Cloud Logging API ([logging:v2]), generated from its Discovery document by [gcloud-gen]; see the guides in the documentation of [gcloud].
+
+{1 Libraries}
+
+{ul
+{- [gcloud-api-logging.v2]: {!Gcloud_logging_v2} (Google's documentation: {{:https://cloud.google.com/logging/docs/}https://cloud.google.com/logging/docs/})}
+}

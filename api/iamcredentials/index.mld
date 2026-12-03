@@ -1,0 +1,9 @@
+{0 gcloud-api-iamcredentials}
+
+IAM Service Account Credentials API ([iamcredentials:v1]), generated from its Discovery document by [gcloud-gen]; see the guides in the documentation of [gcloud].
+
+{1 Libraries}
+
+{ul
+{- [gcloud-api-iamcredentials.v1]: {!Gcloud_iamcredentials_v1} (Google's documentation: {{:https://cloud.google.com/iam/docs/creating-short-lived-service-account-credentials}https://cloud.google.com/iam/docs/creating-short-lived-service-account-credentials})}
+}

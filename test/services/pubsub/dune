@@ -8,7 +8,7 @@
  (libraries
   gcloud.runtime
   gcloud-services.pubsub
-  gcloud-api.pubsub.v1
+  gcloud-api-pubsub.v1
   jsont
   jsont.bytesrw
   ptime))
@@ -33,7 +33,7 @@
   fake_api
   gcloud.runtime
   gcloud-services.pubsub
-  gcloud-api.pubsub.v1
+  gcloud-api-pubsub.v1
   unix))
 
 (test
@@ -46,7 +46,7 @@
   gcloud.runtime
   gcloud-lwt
   gcloud-services-lwt.pubsub
-  gcloud-api.pubsub.v1
+  gcloud-api-pubsub.v1
   openapi-lwt-curl
   lwt
   lwt.unix))
@@ -61,7 +61,7 @@
   gcloud.runtime
   gcloud-eio
   gcloud-services-eio.pubsub
-  gcloud-api.pubsub.v1
+  gcloud-api-pubsub.v1
   eio
   eio_main))
 
@@ -75,7 +75,7 @@
   gcloud.runtime
   gcloud-async
   gcloud-services-async.pubsub
-  gcloud-api.pubsub.v1
+  gcloud-api-pubsub.v1
   async_kernel
   async_unix
   core))

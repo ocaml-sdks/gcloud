@@ -11,7 +11,7 @@
  (name media_scenarios)
  (wrapped false)
  (modules scenarios)
- (libraries fake_gcs gcloud.media gcloud.runtime gcloud-api.storage.v1))
+ (libraries fake_gcs gcloud.media gcloud.runtime gcloud-api-storage.v1))
 
 (library
  (name media_lwt)
@@ -21,25 +21,25 @@
 (test
  (name test_media_lwt)
  (modules test_media_lwt)
- (package gcloud-api)
+ (package gcloud-lwt)
  (libraries media_lwt openapi-lwt-curl))
 
 (test
  (name test_media_cohttp)
  (modules test_media_cohttp)
- (package gcloud-api)
+ (package gcloud-lwt)
  (libraries media_lwt openapi-lwt-cohttp))
 
 (test
  (name test_media_eio)
  (modules test_media_eio)
- (package gcloud-api)
+ (package gcloud-eio)
  (libraries media_scenarios fake_gcs gcloud.runtime gcloud-eio eio eio_main))
 
 (test
  (name test_media_async)
  (modules test_media_async)
- (package gcloud-api)
+ (package gcloud-async)
  (libraries
   media_scenarios
   fake_gcs

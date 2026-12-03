@@ -4,7 +4,7 @@
 request, or a batching writer), structured logs on stdout, reading entries,
 the monitored resource this program runs as, and a `Logs` reporter
 (`gcloud-services.logging-logs`), over Logging's REST API
-(`gcloud-api.logging.v2`). Written once as a functor
+(`gcloud-api-logging.v2`). Written once as a functor
 (`Gcloud_logging.Make`), with an instance per runner: `Gcloud_logging_lwt`
 (`gcloud-services-lwt.logging`), `Gcloud_logging_eio`
 (`gcloud-services-eio.logging`), `Gcloud_logging_async`

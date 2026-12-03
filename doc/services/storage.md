@@ -1,7 +1,7 @@
 # Cloud Storage: `Gcloud_storage`
 
 A small interface for the common Cloud Storage tasks, over the generated
-API (`gcloud-api.storage.v1`) and the same clients:
+API (`gcloud-api-storage.v1`) and the same clients:
 
 | Library | Module | Streams |
 |---|---|---|

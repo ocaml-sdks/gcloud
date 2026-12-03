@@ -2,7 +2,7 @@
 
 `gcloud-services.bigquery` (`Gcloud_bigquery`): queries with typed rows and
 parameters, datasets and tables, streaming inserts and load jobs, jobs, over
-BigQuery's REST API (`gcloud-api.bigquery.v2`). Written once as a functor
+BigQuery's REST API (`gcloud-api-bigquery.v2`). Written once as a functor
 (`Gcloud_bigquery.Make`), with an instance per runner: `Gcloud_bigquery_lwt`
 (`gcloud-services-lwt.bigquery`), `Gcloud_bigquery_eio`
 (`gcloud-services-eio.bigquery`), `Gcloud_bigquery_async`

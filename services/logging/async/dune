@@ -1,5 +1,9 @@
 (library
  (name gcloud_logging_async)
  (public_name gcloud-services-async.logging)
- (optional)
- (libraries gcloud_logging gcloud.runtime gcloud-async async_kernel core))
+ (libraries
+  gcloud-services.logging
+  gcloud.runtime
+  gcloud-async
+  async_kernel
+  core))

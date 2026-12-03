@@ -4,4 +4,4 @@
 (library
  (name gcloud_bigquery)
  (public_name gcloud-services.bigquery)
- (libraries gcloud.runtime gcloud.media gcloud-api.bigquery.v2 jsont ptime))
+ (libraries gcloud.runtime gcloud.media gcloud-api-bigquery.v2 jsont ptime))

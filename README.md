@@ -29,7 +29,7 @@ sizes: `dev/notes/size.md`.
     (`dev/tools/presence_annotations.py`), from the protos.
   - `test/`: the generator on a synthetic Discovery document.
 - `api/<api>/<version>/`: the generated libraries (committed), e.g.
-  `gcloud-api.storage.v1` (`Gcloud_storage_v1.Objects.list`): 12 API
+  `gcloud-api-storage.v1` (`Gcloud_storage_v1.Objects.list`): 12 API
   versions (`gen/apis`), Compute's included. Every Discovery document
   generates (`dev/notes/phase1.md`). Operations perform no I/O: they
   return a `Gcloud_runtime.op`.
@@ -253,7 +253,7 @@ vendored ones):
 | `gcloud-eio` | `gcloud-eio` | gcloud, openapi-runtime, openapi-eio, eio, x509 |
 | `gcloud-async` | `gcloud-async` | gcloud, openapi-runtime, openapi-async, async_kernel, core |
 | `gcloud-auth-service-account` | `gcloud-auth-service-account` | gcloud, mirage-crypto-pk, mirage-crypto-rng, x509 |
-| `gcloud-api` | `gcloud-api.<api>.<version>` | gcloud, jsont, ptime |
+| `gcloud-api` | `gcloud-api-<api>.<version>` | gcloud, jsont, ptime |
 | `gcloud-gen` | `gcloud-gen` (executable) | openapi-gen, yojson |
 
 Tests are in the package of what they exercise: `test/auth` in

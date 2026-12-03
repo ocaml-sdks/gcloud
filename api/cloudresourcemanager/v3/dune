@@ -2,7 +2,7 @@
 
 (library
  (name gcloud_cloudresourcemanager_v3)
- (public_name gcloud-api.cloudresourcemanager.v3)
+ (public_name gcloud-api-cloudresourcemanager.v3)
  (libraries gcloud.runtime jsont ptime)
  (flags
   (:standard -w -a)))

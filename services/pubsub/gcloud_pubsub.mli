@@ -1,5 +1,5 @@
 (** Pub/Sub: topics and subscriptions, publishing with batching, pulling
-    with a subscriber loop, over the REST API ([gcloud-api.pubsub.v1],
+    with a subscriber loop, over the REST API ([gcloud-api-pubsub.v1],
     {!Gcloud_pubsub_v1}).
 
     Instances: [Gcloud_pubsub_lwt], [Gcloud_pubsub_eio],

@@ -3,6 +3,6 @@
  (public_name gcloud-services-eio.secretmanager)
  (libraries
   gcloud-services.secretmanager
-  gcloud-api.secretmanager.v1
+  gcloud-api-secretmanager.v1
   gcloud.runtime
   gcloud-eio))

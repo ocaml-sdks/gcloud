@@ -2,7 +2,7 @@
 
 (library
  (name gcloud_sts_v1)
- (public_name gcloud-api.sts.v1)
+ (public_name gcloud-api-sts.v1)
  (libraries gcloud.runtime jsont ptime)
  (flags
   (:standard -w -a)))

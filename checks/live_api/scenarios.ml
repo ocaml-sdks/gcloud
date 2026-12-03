@@ -1099,6 +1099,80 @@ module Make (R : RUNNER) = struct
     in
     R.return ()
 
+  (* Log names ({+logName}): a log id with a slash is percent-encoded in
+     the name (projects/P/logs/a%2Fb, as Logging documents it). An entry
+     is written to each of two such logs, which are then deleted with
+     logs.delete, one at the path path_reserved writes (a%252Fb: the name
+     as a raw string, as google-api-go-client's logging/v2 sends it), the
+     other at the name as it is (a%2Fb). The status of each delete, and
+     whether the log is still listed, say which path names the log. *)
+  let log_names () =
+    let parent = "projects/" ^ project in
+    let log tag = Printf.sprintf "%s/logs/%s-%s%%2Fsub" parent prefix tag in
+    let write name =
+      R.run
+        (Lg.Entries.write
+           ~body:
+             (Lg.Write_log_entries_request.make ~log_name:name
+                ~resource:(Lg.Monitored_resource.make ~type_:"global" ())
+                ~entries:
+                  [ Lg.Log_entry.make ~text_payload:"gcloud-ocaml check" () ]
+                ())
+           ())
+    in
+    let listed () = R.all (Lg.Projects.Logs.list ~parent ()) in
+    let short n =
+      match String.index_opt n '%' with
+      | Some _ ->
+          "PREFIX"
+          ^ String.sub n
+              (String.length (parent ^ "/logs/" ^ prefix))
+              (String.length n - String.length (parent ^ "/logs/" ^ prefix))
+      | None -> n
+    in
+    let a = log "la" and b = log "lb" in
+    let* _ = write a in
+    let* _ = write b in
+    on_cleanup ("log " ^ a) (fun () ->
+        R.run
+          { (Lg.Projects.Logs.delete ~log_name:a ()) with path = "/v2/" ^ a });
+    on_cleanup ("log " ^ b) (fun () ->
+        R.run
+          { (Lg.Projects.Logs.delete ~log_name:b ()) with path = "/v2/" ^ b });
+    (* Listed within a minute or so. *)
+    let rec until_listed n =
+      let* l = listed () in
+      if (List.mem a l && List.mem b l) || n = 0 then R.return l
+      else
+        let* () = R.sleep 5. in
+        until_listed (n - 1)
+    in
+    let* l = until_listed 24 in
+    pr "log names: written and listed as %s, %s: %b %b" (short a) (short b)
+      (List.mem a l) (List.mem b l);
+    let delete what (op : unit G.op) =
+      let* r = attempt (fun () -> R.run op) in
+      pr "log names: delete %s, path .../logs/%s: %s" what
+        (short (parent ^ "/logs/" ^ Filename.basename op.path))
+        (match r with
+        | Ok () -> "ok"
+        | Error e -> Format.asprintf "%a" G.pp_error e);
+      R.return r
+    in
+    let ga = Lg.Projects.Logs.delete ~log_name:a () in
+    let* ra = delete "a, path_reserved" ga in
+    let* rb =
+      delete "b, the name as is"
+        { (Lg.Projects.Logs.delete ~log_name:b ()) with path = "/v2/" ^ b }
+    in
+    if Result.is_ok ra then cleaned ("log " ^ a);
+    if Result.is_ok rb then cleaned ("log " ^ b);
+    let* () = R.sleep 10. in
+    let* l = listed () in
+    pr "log names: still listed after the deletes: a %b, b %b" (List.mem a l)
+      (List.mem b l);
+    R.return ()
+
   let leftovers () =
     let parent = "projects/" ^ project in
     let ours n = has_prefix prefix (Filename.basename n) in
@@ -1144,20 +1218,34 @@ module Make (R : RUNNER) = struct
   (* Each part, with the cleanup at the end whatever happens. *)
   let main () =
     pr "== %s, resources %s-*" R.name prefix;
+    (* GCLOUD_CHECK_PARTS=names,log names: those parts only. *)
+    let only =
+      match Sys.getenv_opt "GCLOUD_CHECK_PARTS" with
+      | Some l when l <> "" -> Some (String.split_on_char ',' l)
+      | _ -> None
+    in
     let part name f =
-      let* r = attempt f in
-      (match r with
-      | Ok () -> ()
-      | Error e ->
-          incr failures;
-          Format.printf "%s FAILED: %a@." name G.pp_error e);
-      R.return ()
+      let skip =
+        match only with
+        | Some l -> not (List.mem name l || name = "leftovers")
+        | None -> false
+      in
+      if skip then R.return ()
+      else
+        let* r = attempt f in
+        (match r with
+        | Ok () -> ()
+        | Error e ->
+            incr failures;
+            Format.printf "%s FAILED: %a@." name G.pp_error e);
+        R.return ()
     in
     let* () =
       R.catch
         (fun () ->
           let* () = part "pubsub" pubsub in
           let* () = part "names" reserved_names in
+          let* () = part "log names" log_names in
           let* () = part "secretmanager" secretmanager in
           let* () = part "storage" storage in
           let* () = part "logging" logging in

@@ -118,9 +118,7 @@ Sinks, exclusions, metrics, buckets, views and `entries.copy` are in
   `list_entries` with `~since` instead; entries take seconds to be
   readable (10 to 15 s in the live check).
 - `delete_log` deletes the entries received so far; entries arriving later
-  recreate the log. The generated `Projects.Logs.delete` encodes an
-  encoded log id again (`a%2Fb` sent as `a%252Fb`): `delete_log` sends
-  the path itself.
+  recreate the log.
 - JSON payloads are sent with their members in name order (the generated
   type is a map).
 - A failed batch is lost (after the client's retries), reported to

@@ -36,6 +36,6 @@
   read back: severity NOTICE, payload members a,b, message none
   unknown severity read as DEFAULT, text hi, receiveTimestamp kept: true
   log_name: projects/p/logs/a%2Fb%20c
-  logs.delete of a/b sends the path /v2/projects/p/logs/a%252Fb (the %2F encoded again)
+  logs.delete of a/b sends the path /v2/projects/p/logs/a%252Fb (the name's %2F as %252F)
   logs.delete of a plain id: /v2/projects/p/logs/gcloud-ocaml-check-x
   severities in order: DEFAULT < DEBUG < INFO < NOTICE < WARNING < ERROR < CRITICAL < ALERT < EMERGENCY

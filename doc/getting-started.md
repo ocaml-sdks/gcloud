@@ -16,7 +16,7 @@ Pick what you need:
 
 - a runner: `gcloud-lwt` (with a backend: `openapi-lwt-curl` or
   `openapi-lwt-cohttp` natively, `openapi-lwt-js` under js_of_ocaml and
-  wasm_of_ocaml), `gcloud-eio` or `gcloud-async`;
+  wasm_of_ocaml: see [JavaScript](javascript.md) for its pin), `gcloud-eio` or `gcloud-async`;
 - the APIs, one package each: `gcloud-api-storage` (library
   `gcloud-api-storage.v1`, module `Gcloud_storage_v1`), `gcloud-api-pubsub`,
   ... (the list is in the [README](../README.md#packages)); any other API is

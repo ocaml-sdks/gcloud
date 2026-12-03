@@ -2,13 +2,7 @@ include Gcloud_storage.Make (struct
   include Gcloud_eio.Runner
   module Media = Gcloud_eio.Media
 
-  let default_project c =
-    match Gcloud_eio.Client.credentials c with
-    | None -> None
-    | Some cr -> (
-        match Gcloud_eio.Auth.project_id cr with
-        | Some p -> Some p
-        | None -> Gcloud_eio.Auth.quota_project cr)
+  let default_project = Gcloud_eio.Client.project
 end)
 
 let to_seq s =

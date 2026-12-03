@@ -1,13 +1,7 @@
 module Runner = struct
   include Gcloud_eio.Runner
 
-  let default_project c =
-    match Gcloud_eio.Client.credentials c with
-    | None -> None
-    | Some cr -> (
-        match Gcloud_eio.Auth.project_id cr with
-        | Some p -> Some p
-        | None -> Gcloud_eio.Auth.quota_project cr)
+  let default_project = Gcloud_eio.Client.project
 
   type 'a promise = 'a Eio.Promise.or_exn
   type 'a resolver = ('a, exn) result Eio.Promise.u

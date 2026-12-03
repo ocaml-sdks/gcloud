@@ -38,11 +38,12 @@ module Client = struct
     runner : R.Client.t;
     credentials : credentials;
     quota_project : string option;
+    project : string option;
     allow_http : bool;
   }
 
   let make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?quota_project
-      ?(allow_http = false) auth =
+      ?project ?(allow_http = false) auth =
     {
       allow_http;
       runner =
@@ -50,9 +51,10 @@ module Client = struct
           (Gcloud_runtime.runner_auth auth);
       credentials = Static auth;
       quota_project;
+      project;
     }
 
-  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache
+  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache ?project
       ?(allow_http = false) c =
     {
       allow_http;
@@ -61,21 +63,38 @@ module Client = struct
           (Openapi_runtime.Headers []);
       credentials = Provider c;
       quota_project = None;
+      project;
     }
 
   let default ?base_url ?timeout ?retry ?log ?user_agent ?cache ?allow_http
-      ?trust_urls ?universe_domain ?scopes ?quota_project ?signer_of_pem () =
+      ?trust_urls ?universe_domain ?scopes ?quota_project ?project
+      ?signer_of_pem () =
     Deferred.map
       (Auth.default (http ?log ?user_agent ()) ?trust_urls ?universe_domain
          ?scopes ?quota_project ?signer_of_pem ())
       ~f:(function
         | Ok c ->
             of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache
-              ?allow_http c
+              ?project ?allow_http c
         | Error e -> raise (Gcloud_runtime.Error (Gcloud_runtime.Auth e)))
 
   let credentials c =
     match c.credentials with Provider p -> Some p | Static _ -> None
+
+  (* The explicit project, the credentials' (environment, key file, gcloud's
+     configuration, metadata server: Gcloud_auth), else the quota
+     project. *)
+  let project c =
+    match (c.project, c.credentials) with
+    | Some p, _ -> Deferred.return (Some p)
+    | None, Provider cr ->
+        Deferred.map (Auth.project_id cr) ~f:(function
+          | Some p -> Some p
+          | None -> Auth.quota_project cr)
+    | None, Static _ -> (
+        match Gcloud_auth.env_project () with
+        | Some p -> Deferred.return (Some p)
+        | None -> Deferred.return c.quota_project)
 end
 
 (* An operation with static credentials: the API key, the quota project. *)

@@ -571,6 +571,12 @@ let ini_core_project s =
         | _ -> None)
     (String.split_on_char '\n' s)
 
+let env_project ?(getenv = Sys.getenv_opt) () =
+  let nonempty k = match getenv k with Some "" -> None | v -> v in
+  match nonempty "GOOGLE_CLOUD_PROJECT" with
+  | Some p -> Some p
+  | None -> nonempty "GCLOUD_PROJECT"
+
 let gcloud_project ?(getenv = Sys.getenv_opt) ?(read_file = read_file_default)
     ?windows () =
   match nonempty getenv "CLOUDSDK_CORE_PROJECT" with

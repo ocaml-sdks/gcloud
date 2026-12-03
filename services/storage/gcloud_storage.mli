@@ -233,7 +233,9 @@ module type RUNNER = sig
   module Media : Gcloud_media.S with type 'a io = 'a io and type client = client
 
   val default_project : client -> string option io
-  (** The credentials' project id, else their quota project, if any. *)
+  (** The client's project: the instances give
+      [Gcloud_lwt.Client.project] and the like (its [~project], else the
+      credentials', else their quota project). *)
 end
 
 module type S = sig

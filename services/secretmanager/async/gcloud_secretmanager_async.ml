@@ -3,13 +3,7 @@ open Async_kernel
 module Runner = struct
   include Gcloud_async.Runner
 
-  let default_project c =
-    match Gcloud_async.Client.credentials c with
-    | None -> return None
-    | Some cr ->
-        Deferred.map (Gcloud_async.Auth.project_id cr) ~f:(function
-          | Some p -> Some p
-          | None -> Gcloud_async.Auth.quota_project cr)
+  let default_project = Gcloud_async.Client.project
 end
 
 include Gcloud_secretmanager.Make (Runner)

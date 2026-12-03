@@ -10,7 +10,8 @@ an instance per runner: `Gcloud_pubsub_lwt` (`gcloud-services-lwt.pubsub`),
 ## What it offers
 
 - **Names**: an id (`orders`) with `~project` (default: the client's
-  project, from the credentials, else their quota project) or a full name
+  project, `Gcloud_lwt.Client.project`: its `~project`, else the
+  credentials', else their quota project) or a full name
   (`projects/P/topics/orders`).
 - **Admin**: `create_topic` (labels, message retention, any other member
   through `~config:Topic.t`), `get_topic`, `topic_exists`, `delete_topic`,

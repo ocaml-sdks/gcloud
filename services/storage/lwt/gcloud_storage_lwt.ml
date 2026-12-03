@@ -2,14 +2,7 @@ include Gcloud_storage.Make (struct
   include Gcloud_lwt.Runner
   module Media = Gcloud_lwt.Media
 
-  let default_project c =
-    match Gcloud_lwt.Client.credentials c with
-    | None -> Lwt.return None
-    | Some cr ->
-        Lwt.map
-          (function
-            | Some p -> Some p | None -> Gcloud_lwt.Auth.quota_project cr)
-          (Gcloud_lwt.Auth.project_id cr)
+  let default_project = Gcloud_lwt.Client.project
 end)
 
 let to_stream s = Lwt_stream.from s

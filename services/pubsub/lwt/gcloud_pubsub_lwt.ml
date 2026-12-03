@@ -1,14 +1,7 @@
 module Runner = struct
   include Gcloud_lwt.Runner
 
-  let default_project c =
-    match Gcloud_lwt.Client.credentials c with
-    | None -> Lwt.return None
-    | Some cr ->
-        Lwt.map
-          (function
-            | Some p -> Some p | None -> Gcloud_lwt.Auth.quota_project cr)
-          (Gcloud_lwt.Auth.project_id cr)
+  let default_project = Gcloud_lwt.Client.project
 
   type 'a promise = 'a Lwt.t
   type 'a resolver = 'a Lwt.u

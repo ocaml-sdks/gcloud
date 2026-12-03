@@ -471,7 +471,7 @@ module Document : sig
            [9], or [_], and must not start with [0] to [9]. For example, \
            [foo_bar_17]. A quoted field name starts and ends with [`] and may \
            contain any character. Some characters, including [`], must be \
-           escaped using a [\\\\]. For example, [`x&y`] represents [x&y] and \
+           escaped using a [\\\\ ]. For example, [`x&y`] represents [x&y] and \
            [`bak\\\\`tik`] represents [bak`tik]."]
     name : string;
         [@ocaml.doc

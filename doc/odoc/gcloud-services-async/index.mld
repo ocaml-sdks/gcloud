@@ -1,0 +1,5 @@
+{0 gcloud-services-async}
+
+The service layers over [gcloud-async], with Async pipes.
+
+{!modules: Gcloud_storage_async Gcloud_pubsub_async Gcloud_secretmanager_async Gcloud_bigquery_async Gcloud_logging_async}

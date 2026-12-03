@@ -1,0 +1,5 @@
+{0 gcloud-services-lwt}
+
+The service layers over [gcloud-lwt], with Lwt streams.
+
+{!modules: Gcloud_storage_lwt Gcloud_pubsub_lwt Gcloud_secretmanager_lwt Gcloud_bigquery_lwt Gcloud_logging_lwt}

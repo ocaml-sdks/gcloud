@@ -1,0 +1,228 @@
+{0 Calling the generated API}
+
+Each API version is a library generated from its Discovery document: [gcloud-api-storage.v1] is [Gcloud_storage_v1]. Its operations perform no I/O: they return a ['a Gcloud_runtime.op], which a runner sends ([Gcloud_lwt.run], [Gcloud_eio.run], [Gcloud_async.run]) with a client.
+
+{1 Names}
+
+{ul
+{- Resources are modules, nested as in the API: [Gcloud_pubsub_v1.Projects.Topics], [Gcloud_run_v2.Projects.Locations.Services]. Methods are functions in snake case ([get_iam_policy]), with their parameters labelled: path parameters and required ones plain ([~bucket]), the others optional ([?max_results]), the request body [~body], and a final [()].}
+{- Schemas are modules of the library's main module, with a type [t], a [make] function and a [jsont] codec ([Gcloud_pubsub_v1.Topic]). Long prefixes are removed ([GoogleCloudRunV2Service] is [Gcloud_run_v2.Service]); members are in snake case ([messageRetentionDuration] is [message_retention_duration]), OCaml keywords get a [_] ([object_]).}
+{- Enums are variants with an [Other of string] case for values added later. Documentation, deprecation, scopes, the HTTP request and the method's id are in each function's comment.}
+{- The library also lists its API's endpoints ([endpoints], [endpoint], [locations]).}}
+
+{1 Records: options and plain members}
+
+Discovery says nothing of which members are always there. Members are [option]s, except in APIs defined by hand-written protos (Pub/Sub, Secret Manager, Cloud Run, IAM, IAM Credentials, Resource Manager, Logging, Firestore, Datastore, Cloud KMS, Cloud Tasks, Cloud Scheduler, Cloud Functions, Monitoring, Artifact Registry), where a member matched to a proto3 field without presence (a plain scalar, enum, list or map) is a plain value. Such servers omit zero values from their JSON (checked live on Pub/Sub, Secret Manager, Logging and Cloud Run), so absent means zero: [""], [0], [false], [[]], an empty map, the enum's first value (usually [*_UNSPECIFIED]). The proto's [optional] fields, messages, [oneof] members, timestamps, durations and field masks stay options. REST-first APIs (Storage, Compute, BigQuery) keep options everywhere. [make] takes every member as an optional argument.
+
+<!-- example: generated_api.ml records -->
+
+{@ocaml[
+let topic =
+  Gcloud_pubsub_v1.Topic.make ~name:"projects/p/topics/t"
+    ~labels:(Gcloud_runtime.String_map.singleton "env" "dev")
+    ()
+
+(* Plain members (proto3 fields without presence): *)
+let _ : string = topic.name
+let _ : string Gcloud_runtime.String_map.t = topic.labels
+
+(* A message, a duration: options. *)
+let _ : Ptime.Span.t option = topic.message_retention_duration
+
+(* Storage is REST-first: every member is an option. *)
+let bucket = Gcloud_storage_v1.Bucket.make ~name:"b" ~location:"EU" ()
+let _ : string option = bucket.name
+]}
+
+Consequences: a zero value is not sent, so setting a plain member to zero in an update needs its name in the [updateMask]; and a response trimmed by [fields], a view or a read mask reads as zero where a member was left out.
+
+{1 Types}
+
+{t
+| Discovery | OCaml |
+|---|---|
+| [google-datetime], [date-time] | [Ptime.t] (RFC 3339, nanoseconds kept) |
+| [date] | [Ptime.date] |
+| [google-duration] | [Ptime.Span.t] (["3.5s"] on the wire) |
+| [google-fieldmask] | [string list] ([updateMask]) |
+| [int64], [uint64] | [int64] (strings on the wire) |
+| [uint32] | [Gcloud_runtime.Uint32.t] in records, [int] for parameters |
+| [byte] | decoded bytes, a [string] |
+| [any], [google.protobuf.Struct] | [Jsont.json] |
+}
+
+A malformed value fails decoding; a value read back is the same instant or number, not the same text. [Gcloud_runtime.date_time], [duration], [field_mask] and their [_of_string] and [_to_string] convert.
+
+{1 Pages}
+
+A paginated method returns a [('response, 'item) Gcloud_runtime.Page.t op]: one page, with [items], [next_page_token] and the whole [response] (Storage's [prefixes], say). [all] and [items] follow the tokens, in the query or in the request body as the method takes them, and fail with [Page_cycle] on a token already sent; [fold_pages] gives each page.
+
+<!-- example: generated_api.ml pages -->
+
+{@ocaml[
+let topics client ~project =
+  (* One page: the items, the next page token and the whole response. *)
+  let* page =
+    Gcloud_lwt.run client
+      (Gcloud_pubsub_v1.Projects.Topics.list ~project ~page_size:10 ())
+  in
+  Printf.printf "%d topics on the first page\n" (List.length page.items);
+  (* Every page, as a list or as they come. *)
+  let* all =
+    Gcloud_lwt.all client (Gcloud_pubsub_v1.Projects.Topics.list ~project ())
+  in
+  let* () =
+    Lwt_seq.iter
+      (fun (t : Gcloud_pubsub_v1.Topic.t) -> print_endline t.name)
+      (Gcloud_lwt.items client
+         (Gcloud_pubsub_v1.Projects.Topics.list ~project ()))
+  in
+  Lwt.return all
+]}
+
+Where Discovery does not say which member holds the items, [gen/pages.json] does; Compute's [aggregatedList] pages have the map's bindings as items.
+
+{1 Long-running operations}
+
+A method starting a long-running operation returns an ['a Gcloud_runtime.Operation.t], typed by its result where Google's protos say it ([unit] for [google.protobuf.Empty], [Jsont.json] otherwise: [Gcloud_runtime.Operation.with_result] types it). [Operation.wait] polls the API's [operations.get] with backoff and jitter until it is done or a deadline passes; [run_and_wait] starts and waits; [cancel] where the API can. Compute's operations are waited for with its blocking [wait] method.
+
+<!-- example: generated_api.ml operations -->
+
+{@ocaml[
+let deploy client ~parent ~image =
+  let service =
+    Gcloud_run_v2.Service.make
+      ~template:
+        (Gcloud_run_v2.Revision_template.make
+           ~containers:[ Gcloud_run_v2.Container.make ~image () ]
+           ())
+      ()
+  in
+  (* Gcloud_runtime.Operation.t, typed by its result: the service. *)
+  let* (s : Gcloud_run_v2.Service.t) =
+    Gcloud_lwt.Operation.run_and_wait ~deadline:600. client
+      (Gcloud_run_v2.Projects.Locations.Services.create ~parent
+         ~service_id:"hello" ~body:service ())
+  in
+  Lwt.return s.uri
+]}
+
+{1 Errors and retries}
+
+[Gcloud_runtime.Error] carries:
+
+{ul
+{- [Api e]: [e.code] (the HTTP status), [e.message], [e.status] ([NOT_FOUND], [ALREADY_EXISTS], ...), [e.details] and, for Storage, Compute and BigQuery, the older [e.errors] items; [Gcloud_runtime.Details] decodes the details ([ErrorInfo], [RetryInfo], [BadRequest], [QuotaFailure], ...) and [error_reason] the reason;}
+{- [Auth _], [Other _] (transport, timeout, decoding), [Page_cycle _], [Operation_failed _], [Operation_timeout _].}}
+
+<!-- example: generated_api.ml errors -->
+
+{@ocaml[
+let create_topic client ~name =
+  Lwt.catch
+    (fun () ->
+      Gcloud_lwt.run client
+        (Gcloud_pubsub_v1.Projects.Topics.create ~name
+           ~body:(Gcloud_pubsub_v1.Topic.make ~name ())
+           ()))
+    (function
+      | Gcloud_runtime.Error (Api e) when e.status = Some "ALREADY_EXISTS" ->
+          Gcloud_lwt.run client
+            (Gcloud_pubsub_v1.Projects.Topics.get ~topic:name ())
+      | Gcloud_runtime.Error (Api e) ->
+          (match Gcloud_runtime.Details.error_info e with
+          | Some { reason = "SERVICE_DISABLED"; metadata; _ } ->
+              prerr_endline
+                ("enable "
+                ^ Option.value
+                    (List.assoc_opt "service" metadata)
+                    ~default:"?")
+          | _ -> ());
+          Format.eprintf "%a@." Gcloud_runtime.pp_api_error e;
+          Lwt.fail (Gcloud_runtime.Error (Api e))
+      | e -> Lwt.fail e)
+]}
+
+Retries (the client's policy, [Openapi_runtime.Retry.default]: 2 retries): rate limits (429, and a 403 whose older-form reason is [rateLimitExceeded], [userRateLimitExceeded] or [apiLimitExceeded]) whatever the method; transport errors, 408 and 5xx only if the request is idempotent by its HTTP method ([GET], [PUT], [DELETE]), unless the call says [~idempotent:true]; never another 403 or a 409. The delay is [Retry-After], else [RetryInfo], else exponential backoff with jitter.
+
+{1 Removing members in a patch}
+
+Merge patches (Storage, Compute, BigQuery) remove a member sent as [null]; records have no way to say it, so [Gcloud_runtime.with_nulls] adds the paths (map keys included) to the request. A generated constructor for patch bodies is planned to replace most uses of it.
+
+<!-- example: generated_api.ml nulls -->
+
+{@ocaml[
+(* A merge patch (Storage, Compute, BigQuery): remove a label and the
+   lifecycle rules, change nothing else. *)
+let clean client ~bucket =
+  Gcloud_lwt.run client
+    (Gcloud_runtime.with_nulls
+       [ [ "labels"; "env" ]; [ "lifecycle" ] ]
+       (Gcloud_storage_v1.Buckets.patch ~bucket
+          ~body:(Gcloud_storage_v1.Bucket.make ())
+          ()))
+]}
+
+APIs defined by protos take an [updateMask] instead: the members it names are set, zero values included.
+
+<!-- example: generated_api.ml mask -->
+
+{@ocaml[
+(* Proto-backed APIs update what the mask names, zero values included. *)
+let clear_labels client ~name =
+  Gcloud_lwt.run client
+    (Gcloud_pubsub_v1.Projects.Topics.patch ~name
+       ~body:
+         (Gcloud_pubsub_v1.Update_topic_request.make
+            ~topic:(Gcloud_pubsub_v1.Topic.make ~name ())
+            ~update_mask:[ "labels" ] ())
+       ())
+]}
+
+{1 Endpoints}
+
+Operations go to their API's root URL ([https://pubsub.googleapis.com/]), except:
+
+{ul
+{- Secret Manager: a request naming a location ([projects/P/locations/europe-west1/secrets/S]) goes to that location's regional endpoint, which alone serves it; its other requests go to the global endpoint.}
+{- A client made with [~location:"europe-west1"] sends every request to its API's regional endpoint there, and fails with [Invalid_argument], before any request, for an API that lists none (use another client for those).}
+{- [Gcloud_runtime.Endpoint.at] chooses the endpoint of one operation.}
+{- [~universe_domain] (else [GOOGLE_CLOUD_UNIVERSE_DOMAIN], else the credentials') moves [*.googleapis.com] hosts to another universe (offline tests only); [~base_url] replaces everything (emulators).}}
+
+<!-- example: generated_api.ml endpoints -->
+
+{@ocaml[
+let regional creds ~topic ~body =
+  (* Every request of this client goes to its API's endpoint in
+     europe-west1 (or fails if the API has none there). *)
+  let client =
+    Gcloud_lwt.Client.of_credentials ~location:"europe-west1" creds
+  in
+  Gcloud_lwt.run client
+    (Gcloud_pubsub_v1.Projects.Topics.publish ~topic ~body ())
+
+(* One operation at a chosen endpoint. *)
+let one client ~topic ~body =
+  Gcloud_lwt.run client
+    (Gcloud_runtime.Endpoint.at "europe-west1"
+       (Gcloud_pubsub_v1.Projects.Topics.publish ~topic ~body ()))
+]}
+
+mTLS endpoints are not supported.
+
+{1 Per-call settings}
+
+[run] takes [?timeout] (per attempt), [?retry], [?idempotent], [?headers] (added, replacing the operation's of the same name) and [?on_response] (the status and headers of every response). [Client.make ?cache] keeps [ETag]ged answers and sends [If-None-Match] (entries keyed by the request's headers, the token included).
+
+<!-- example: generated_api.ml per-call -->
+
+{@ocaml[
+let get client ~bucket =
+  Gcloud_lwt.run ~timeout:5. ~idempotent:true
+    ~headers:[ ("x-goog-request-params", "bucket=" ^ bucket) ]
+    ~on_response:(fun ~status ~headers:_ -> Printf.eprintf "%d\n" status)
+    client
+    (Gcloud_storage_v1.Buckets.get ~bucket ())
+]}
+
+[GCLOUD_LOG=info] logs retries and failures on stderr, [GCLOUD_LOG=debug] every request; API keys, upload session URIs and other secrets in URLs are redacted ([Gcloud_runtime.log_redact]).

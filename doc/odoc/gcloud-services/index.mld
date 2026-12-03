@@ -1,0 +1,5 @@
+{0 gcloud-services}
+
+The service layers, each a functor over a runner: Cloud Storage, Pub/Sub, Secret Manager, BigQuery, Cloud Logging, and a [Logs] reporter. Instances: [gcloud-services-lwt], [gcloud-services-eio], [gcloud-services-async]. The guides (one per service) are in the documentation of [gcloud].
+
+{!modules: Gcloud_storage Gcloud_pubsub Gcloud_secretmanager Gcloud_bigquery Gcloud_logging Gcloud_logging_logs}

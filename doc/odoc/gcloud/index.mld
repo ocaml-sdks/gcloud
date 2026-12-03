@@ -1,0 +1,27 @@
+{0 gcloud}
+
+Google Cloud APIs from OCaml: the runtime of the generated APIs, credentials
+and media. The APIs are the [gcloud-api-*] packages (one library per API
+version, such as [gcloud-api-storage.v1], module [Gcloud_storage_v1]); run
+their operations with [gcloud-lwt] ([Gcloud_lwt]), [gcloud-eio]
+([Gcloud_eio]) or [gcloud-async] ([Gcloud_async]).
+
+{1 Guides}
+
+{ul
+{- {!page-getting_started}: installing, credentials, a first call.}
+{- {!page-authentication}: credential sources, checks on credential
+   files, impersonation, ID tokens, emulators.}
+{- {!page-generated_api}: names, records, types, pages, long-running
+   operations, errors and retries, patches, endpoints, per-call settings.}
+{- {!page-media}: uploads and downloads.}
+{- {!page-services}: the service layers: {!page-storage},
+   {!page-pubsub}, {!page-secretmanager}, {!page-bigquery},
+   {!page-logging}.}
+{- {!page-generating}: generating other APIs with [gcloud-gen].}
+{- {!page-javascript}: js_of_ocaml and wasm_of_ocaml.}
+{- {!page-limits}: what is not done or not tested.}}
+
+{1 Modules}
+
+{!modules: Gcloud_runtime Gcloud_auth Gcloud_media}

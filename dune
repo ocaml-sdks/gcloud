@@ -1,1 +1,16 @@
 (vendored_dirs vendor)
+
+; The README's OCaml blocks against doc/examples/readme.ml (doc/dune).
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files doc/examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    README.md.checked
+    (run doc/snippets.exe %{dep:README.md} doc/examples))
+   (diff README.md README.md.checked))))

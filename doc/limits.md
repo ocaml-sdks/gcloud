@@ -1,0 +1,47 @@
+# Limits
+
+## REST only: no gRPC
+
+Everything here goes through Google's REST (HTTP/JSON) interfaces, from
+their Discovery documents. What exists only over gRPC is out of reach:
+
+- BigQuery Storage Read and Write (Arrow/Avro reads of large results,
+  exactly-once streaming writes): query results come page by page as JSON;
+- Pub/Sub `StreamingPull`: subscribers pull, one request at a time;
+- Cloud Logging `entries.tail`, Firestore `Listen` and other server or
+  bidirectional streams, Speech streaming recognition;
+- Spanner sessions at scale, Bigtable's data API (not in the Discovery
+  directory).
+
+Server-sent events over REST (`alt=sse`, e.g. Vertex AI's
+`streamGenerateContent`) are not wired either: Discovery does not mark
+which methods stream.
+
+## Not tested, or not supported
+
+- **Service-account keys** against Google: tested offline only (the test
+  project's organisation forbids keys). The metadata server, workload
+  identity federation and federated users: offline only.
+- **Async** live: the Storage layer only; the runner itself and the other
+  layers against fakes.
+- **mTLS endpoints** (and certificate-bound tokens): not supported; the
+  endpoints are listed (`mtls_root_url`), not used.
+- **Universe domains** other than `googleapis.com`: offline only.
+- **Batch requests** (`batchPath`): not supported (concurrency does the
+  same job).
+- **Executable and AWS subject tokens** of `external_account` files:
+  refused (`Unsupported`).
+- **Emulators**: the Pub/Sub and Datastore emulators were not tried.
+- The APIs beyond those the checks call: generated, compiled and their
+  codecs tested on synthetic documents; the APIs with hand-written protos
+  are assumed to follow proto3 JSON as the ones checked do.
+- Record members of REST-first APIs are all options; a member that a
+  partial response (`fields`, a view) leaves out reads as zero in
+  proto-backed APIs.
+
+## Packages
+
+20 APIs are packaged; the others are generated in your project
+([Generating other APIs](generating.md)). Versions other than the
+preferred one of each API are not annotated (their members are options,
+their operations' results JSON) unless their annotations are given.

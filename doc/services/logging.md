@@ -53,8 +53,10 @@ the monitored resource this program runs as, and a `Logs` reporter
 
 Lwt, a writer and the reporter:
 
+<!-- example: logging.ml lwt -->
 ```ocaml
 let ( let* ) = Lwt.bind
+
 module Lg = Gcloud_logging_lwt
 
 let main () =
@@ -81,6 +83,7 @@ let () = Lwt_main.run (main ())
 
 Eio, reading the last hour's errors:
 
+<!-- example: logging.ml eio -->
 ```ocaml
 let () =
   Eio_main.run @@ fun env ->
@@ -90,16 +93,21 @@ let () =
   let since = Option.get (Ptime.of_float_s (Eio.Time.now clock -. 3600.)) in
   Seq.iter
     (fun (e : Gcloud_logging.Entry.t) ->
-      print_endline (Option.value (Gcloud_logging.Entry.message e) ~default:"-"))
-    (Gcloud_logging_eio.entries ~filter:"severity>=ERROR" ~since ~order:`Desc lg)
+      print_endline
+        (Option.value (Gcloud_logging.Entry.message e) ~default:"-"))
+    (Gcloud_logging_eio.entries ~filter:"severity>=ERROR" ~since ~order:`Desc
+       lg)
 ```
 
 Without a client, on Cloud Run or GKE:
 
+<!-- example: logging.ml stdout -->
 ```ocaml
 let () =
-  Logs.set_reporter (Gcloud_logging_logs.stdout_reporter ~project:"my-project" ());
-  Logs.err (fun m -> m "request failed" ~tags:(Gcloud_logging_logs.with_trace "4bf92f35"))
+  Logs.set_reporter
+    (Gcloud_logging_logs.stdout_reporter ~project:"my-project" ());
+  Logs.err (fun m ->
+      m "request failed" ~tags:(Gcloud_logging_logs.with_trace "4bf92f35"))
 ```
 
 With Async, the writer's switch is `()` as with Lwt; with Eio it is the

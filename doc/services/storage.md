@@ -78,11 +78,13 @@ answer 409 for its own earlier success, a retried deletion 404.
 Lwt (link a backend, e.g. `openapi-lwt-curl`; `openapi-lwt-js` under
 js_of_ocaml):
 
+<!-- example: storage.ml lwt -->
 ```ocaml
 let ( let* ) = Lwt.bind
+
 module St = Gcloud_storage_lwt
 
-let main ~project ~bucket =
+let main ~project ~bucket ~chunks =
   let* c = Gcloud_lwt.Client.default () in
   let* _ = St.Buckets.create ~project ~location:"US-EAST1" c bucket in
   let* _ =
@@ -91,9 +93,14 @@ let main ~project ~bucket =
   in
   let* _ = St.Objects.put c ~bucket ~name:"big.bin" (St.of_stream chunks) in
   let* s = St.Objects.get_string c ~bucket ~name:"notes/a.txt" in
-  let* entries = Lwt_stream.to_list (St.to_stream (St.Objects.list ~delimiter:"/" c ~bucket)) in
+  let* entries =
+    Lwt_stream.to_list
+      (St.to_stream (St.Objects.list ~delimiter:"/" c ~bucket))
+  in
   List.iter
-    (function Gcloud_storage.Object o -> print_endline o.name | Prefix p -> print_endline p)
+    (function
+      | Gcloud_storage.Object o -> print_endline o.name
+      | Prefix p -> print_endline p)
     entries;
   let* () = St.Buckets.delete ~contents:true c bucket in
   Lwt.return s
@@ -101,57 +108,80 @@ let main ~project ~bucket =
 
 Eio (direct style):
 
+<!-- example: storage.ml eio -->
 ```ocaml
 module St = Gcloud_storage_eio
 
 let main env ~project ~bucket =
-  let conn = Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
+  let conn =
+    Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
+  in
   let c = Gcloud_eio.Client.default conn in
   ignore (St.Buckets.create ~project c bucket);
-  Eio.Path.with_open_in Eio.Path.(Eio.Stdenv.fs env / "big.bin") (fun src ->
+  Eio.Path.with_open_in
+    Eio.Path.(Eio.Stdenv.fs env / "big.bin")
+    (fun src ->
       ignore (St.Objects.put c ~bucket ~name:"big.bin" (St.of_flow src)));
-  Eio.Path.with_open_out ~create:(`Or_truncate 0o644) Eio.Path.(Eio.Stdenv.fs env / "copy.bin")
+  Eio.Path.with_open_out ~create:(`Or_truncate 0o644)
+    Eio.Path.(Eio.Stdenv.fs env / "copy.bin")
     (fun sink -> ignore (St.get_into c ~bucket ~name:"big.bin" sink));
   St.to_seq (St.Objects.list ~prefix:"logs/" c ~bucket)
-  |> Seq.iter (function Gcloud_storage.Object o -> print_endline o.name | Prefix _ -> ());
+  |> Seq.iter (function
+    | Gcloud_storage.Object o -> print_endline o.name
+    | Prefix _ -> ());
   St.Buckets.delete ~contents:true c bucket
 ```
 
 Async:
 
+<!-- example: storage.ml async -->
 ```ocaml
 open Async
 module St = Gcloud_storage_async
 
 let main ~project ~bucket =
-  let%bind c = Gcloud_async.Client.default () in
-  let%bind _ = St.Buckets.create ~project c bucket in
-  let%bind _ = St.Objects.put_string c ~bucket ~name:"a.txt" "hello" in
-  let%bind body = St.get_pipe c ~bucket ~name:"a.txt" in
+  Gcloud_async.Client.default () >>= fun c ->
+  St.Buckets.create ~project c bucket >>= fun _ ->
+  St.Objects.put_string c ~bucket ~name:"a.txt" "hello" >>= fun _ ->
+  St.get_pipe c ~bucket ~name:"a.txt" >>= fun body ->
   (match body with
-   | Some (_, pipe) -> Pipe.iter_without_pushback pipe ~f:(function Ok s -> print_string s | Error e -> raise e)
-   | None -> return ())
+    | Some (_, pipe) ->
+        Pipe.iter_without_pushback pipe ~f:(function
+          | Ok s -> print_string s
+          | Error e -> raise e)
+    | None -> return ())
   >>= fun () -> St.Buckets.delete ~contents:true c bucket
 ```
 
 A resumable upload that survives the process:
 
+<!-- example: storage.ml session -->
 ```ocaml
-let* s = St.Uploads.start ~crc32c:(Gcloud_media.Crc32c.string data) c ~bucket ~name () in
-save (St.Uploads.to_string s);                      (* as secret as a token *)
+let* s =
+  St.Uploads.start
+    ~crc32c:(Gcloud_media.Crc32c.string data)
+    c ~bucket ~name ()
+in
+let* () = save (St.Uploads.to_string s) (* as secret as a token *) in
 (* ... later, maybe elsewhere ... *)
-let s = Result.get_ok (St.Uploads.of_string (load ())) in
-St.Uploads.resume c s (fun offset -> Lwt.return (St.String (String.sub data (Int64.to_int offset) ...)))
+let* saved = load () in
+let s = Result.get_ok (St.Uploads.of_string saved) in
+St.Uploads.resume c s (fun offset ->
+    let off = Int64.to_int offset in
+    Lwt.return (St.String (String.sub data off (String.length data - off))))
 ```
 
 A signed URL:
 
+<!-- example: storage.ml signed -->
 ```ocaml
 let signer =
-  Result.get_ok (St.key_signer ~signer_of_pem:Gcloud_auth_service_account.signer key_json)
+  Result.get_ok
+    (St.key_signer ~signer_of_pem:Gcloud_auth_service_account.signer
+       key_json)
   (* or: St.iam_signer c ~email:"signer@project.iam.gserviceaccount.com" *)
 in
-St.signed_url ~expires:600 c signer ~bucket ~name:"a.txt" ()
+St.signed_url ~expires:600 c signer ~bucket:"b" ~name:"a.txt" ()
 ```
 
 ## Dropping down to the generated API
@@ -161,13 +191,16 @@ The records keep the generated ones (`obj.raw : Gcloud_storage_v1.Object.t`,
 `get_to` runs (for `Gcloud_lwt.Media.download` and the like), and anything
 else is a generated operation run with the same client:
 
+<!-- example: storage.ml generated -->
 ```ocaml
 let* policy =
   Gcloud_lwt.run c (Gcloud_storage_v1.Buckets.get_iam_policy ~bucket ())
 in
 let* _ =
   Gcloud_lwt.run c
-    (Gcloud_storage_v1.Objects.restore ~bucket ~object_:"a.txt" ~generation ())
+    (Gcloud_storage_v1.Objects.restore ~bucket ~object_:"a.txt" ~generation
+       ())
+in
 ```
 
 ## Limits

@@ -1,0 +1,66 @@
+; The service guides' OCaml blocks against doc/examples (see ../dune).
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files ../examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    storage.md.checked
+    (run ../snippets.exe %{dep:storage.md} ../examples))
+   (diff storage.md storage.md.checked))))
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files ../examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    pubsub.md.checked
+    (run ../snippets.exe %{dep:pubsub.md} ../examples))
+   (diff pubsub.md pubsub.md.checked))))
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files ../examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    secretmanager.md.checked
+    (run ../snippets.exe %{dep:secretmanager.md} ../examples))
+   (diff secretmanager.md secretmanager.md.checked))))
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files ../examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    bigquery.md.checked
+    (run ../snippets.exe %{dep:bigquery.md} ../examples))
+   (diff bigquery.md bigquery.md.checked))))
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files ../examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    logging.md.checked
+    (run ../snippets.exe %{dep:logging.md} ../examples))
+   (diff logging.md logging.md.checked))))

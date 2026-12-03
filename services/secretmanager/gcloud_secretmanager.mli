@@ -3,7 +3,7 @@
 
     Instances: [Gcloud_secretmanager_lwt], [Gcloud_secretmanager_eio],
     [Gcloud_secretmanager_async] ({!Make} applied to a runner, with streams
-    of secrets and versions). Failures are {!Gcloud_runtime.Error}, in the
+    of secrets and versions). Failures are {!Gcloud_runtime.exception-Error}, in the
     runner's I/O.
 
     {b Names.} A secret is named by its id ([db-password]) with
@@ -111,7 +111,7 @@ module type S = sig
       defaults to [Automatic] for a global secret and must be left out for
       a regional one. [ttl] and [expire_time] (at most one): when the
       secret and its versions are deleted. Fails with [ALREADY_EXISTS]
-      ({!is_already_exists}) if it exists. Not retried. *)
+      ({!Gcloud_secretmanager.is_already_exists}) if it exists. Not retried. *)
 
   val get_secret :
     ?project:string -> ?location:string -> client -> string -> V1.Secret.t io
@@ -293,7 +293,7 @@ module type S = sig
 
   val regional : string -> 'a Gcloud_runtime.op -> 'a Gcloud_runtime.op
   (** [regional name op]: [op] sent to the endpoint of [name]'s location,
-      if it has one (for operations of {!V1.Projects.Locations}). *)
+      if it has one (for operations of {!Gcloud_secretmanager.V1.Projects.Locations}). *)
 end
 
 module Make (R : RUNNER) :

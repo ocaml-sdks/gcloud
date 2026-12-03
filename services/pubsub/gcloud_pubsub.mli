@@ -4,13 +4,13 @@
 
     Instances: [Gcloud_pubsub_lwt], [Gcloud_pubsub_eio],
     [Gcloud_pubsub_async] ({!Make} applied to a runner). Failures are
-    {!Gcloud_runtime.Error}, in the runner's I/O, but for the few local
+    {!Gcloud_runtime.exception-Error}, in the runner's I/O, but for the few local
     exceptions below ({!Paused}, {!Overflow}, [Invalid_argument]).
 
     {b REST only.} Messages are received with [pull] (unary), not with
     gRPC's [StreamingPull], which this library does not have (no HTTP/2 or
     gRPC). What it costs, compared with the official clients: one request
-    per batch of messages pulled (up to {!Subscriber.settings} [pull_max]
+    per batch of messages pulled (up to {!S.Subscriber.settings} [pull_max]
     at a time) rather than a stream; when there are no messages, a pull
     waits on the server (about 20 s, measured 2026-12-03) and answers
     empty; lease extensions, acks and nacks are separate requests (batched
@@ -22,7 +22,7 @@
     {b Delivery.} At least once: a message is redelivered if it is not
     acknowledged before its deadline, if it is nacked, or if an ack is lost;
     duplicates are possible, also with exactly-once delivery when an ack
-    fails (reported: {!Subscriber.event}). Publishing is retried (as the
+    fails (reported: {!S.Subscriber.event}). Publishing is retried (as the
     official clients do), so a message can also be published twice.
 
     {b Names.} A topic, subscription or snapshot is its id ([orders]),
@@ -144,11 +144,11 @@ exception Closed
     key per request), the key [""] being unordered: a batch is cut when
     it reaches [max_messages] or [max_bytes] (before a message that would
     exceed [max_bytes]: a message larger than it is sent alone), when its
-    first message is [max_delay] old ({!expire}), or on {!flush}. Batches
+    first message is [max_delay] old ({!Batching.expire}), or on {!Batching.flush}. Batches
     are sent in the order cut, at most [max_requests] at once, and for an
     ordering key one at a time. When a batch of an ordering key fails, the
     key is paused: its pending messages are failed and new ones refused
-    until {!resume}. *)
+    until {!Batching.resume}. *)
 module Batching : sig
   type settings = {
     max_messages : int;
@@ -159,7 +159,7 @@ module Batching : sig
         (** Seconds a message may wait for others (default 0.01). *)
     max_requests : int;  (** Publish requests in flight (default 10). *)
     max_pending_bytes : int;
-        (** Bytes held, waiting or in flight, beyond which {!add} refuses
+        (** Bytes held, waiting or in flight, beyond which {!val-add} refuses
             messages (default 100 MB). *)
   }
 
@@ -297,7 +297,7 @@ module type S = sig
       [config]: the other members of the topic (schema settings, storage
       policy, KMS key, ingestion), sent as given ([labels] and
       [message_retention] override its members). Fails with
-      [ALREADY_EXISTS] ({!is_already_exists}) if it exists. Retried ([PUT]):
+      [ALREADY_EXISTS] ({!Gcloud_pubsub.is_already_exists}) if it exists. Retried ([PUT]):
       a first attempt that went through makes the retry fail with
       [ALREADY_EXISTS]. *)
 
@@ -369,10 +369,10 @@ module type S = sig
       many times (5 to 100) are forwarded to [topic] (which needs Pub/Sub's
       service account to be allowed to publish there, and to pull from
       this subscription: IAM, not done here); it also makes
-      {!message.delivery_attempt} available. [retry_backoff (min, max)]:
+      {!Gcloud_pubsub.message.delivery_attempt} available. [retry_backoff (min, max)]:
       redelivery after a nack or an expired deadline is delayed
       exponentially between them (default: at once). [exactly_once]: acks
-      are confirmed ({!ack_failure}). [ordering]: messages of an ordering
+      are confirmed ({!Gcloud_pubsub.ack_failure}). [ordering]: messages of an ordering
       key are delivered in order. [expiration]: [None] never expires,
       [Some d] after [d] without activity (default 31 days). [config]: the
       other members, as given. Retried as {!create_topic}. *)
@@ -448,7 +448,7 @@ module type S = sig
   (** [publish_one client topic data]: its message id. *)
 
   (** A batching publisher, as the official clients have: messages
-      accumulate in batches per ordering key ({!Batching}), sent
+      accumulate in batches per ordering key ({!Gcloud_pubsub.Batching}), sent
       concurrently; each {!publish} gives a promise of the message id.
       With an ordering key, batches are sent one at a time, in order; a
       failure (after the runner's retries) pauses the key. *)
@@ -467,8 +467,8 @@ module type S = sig
 
     val publish : t -> outgoing -> string promise
     (** Queue a message: the promise is fulfilled with its id once
-        published, or fails with the request's error, {!Paused} (its
-        ordering key is paused), {!Overflow} or {!Closed}. Does not
+        published, or fails with the request's error, {!Gcloud_pubsub.exception-Paused} (its
+        ordering key is paused), {!Gcloud_pubsub.exception-Overflow} or {!Gcloud_pubsub.exception-Closed}. Does not
         block. *)
 
     val resume : t -> string -> unit
@@ -479,7 +479,7 @@ module type S = sig
         (failed ones included). *)
 
     val close : t -> unit io
-    (** Refuse new messages ({!Closed}), then {!flush}. *)
+    (** Refuse new messages ({!Gcloud_pubsub.exception-Closed}), then {!flush}. *)
 
     val pending_bytes : t -> int
     (** Bytes queued or in flight. *)
@@ -509,7 +509,7 @@ module type S = sig
     string list ->
     (string * ack_failure) list io
   (** Acknowledge messages by ack id (in requests of at most 1,000): the
-      ids refused, with exactly-once delivery ({!ack_failure}); any other
+      ids refused, with exactly-once delivery ({!Gcloud_pubsub.ack_failure}); any other
       error fails. Retried. *)
 
   val nack :
@@ -556,8 +556,8 @@ module type S = sig
         end. A pull failing with a rate limit, 408, 5xx or a transport
         error is retried with backoff (0.1 s doubling to 10 s); any other
         error (the subscription does not exist, permission denied) stops
-        the loop, and {!wait} fails with it.
-      - {b Stop.} {!stop} stops pulling, nacks the messages not handed to a
+        the loop, and {!Subscriber.wait} fails with it.
+      - {b Stop.} {!Subscriber.stop} stops pulling, nacks the messages not handed to a
         handler, waits for the handlers running, sends their acks and
         nacks, and returns. A pull in flight is not waited for: its
         messages are nacked when it answers (Lwt, Async) or, its fiber

@@ -1,6 +1,6 @@
 (** Secret Manager with Async ({!Gcloud_secretmanager}): e.g.
     [Gcloud_secretmanager_async.get client "db-password"]. Failures raise
-    {!Gcloud_runtime.Error} to the current monitor; pipes carry them as their
+    {!Gcloud_runtime.exception-Error} to the current monitor; pipes carry them as their
     last element. *)
 
 include

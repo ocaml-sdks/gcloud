@@ -159,12 +159,7 @@ module Instance : sig
     expire_time : Ptime.t option;
         (** Output only. For a deleted resource, the time after which it will be permamently deleted. *)
     generation : int64;
-        [@ocaml.doc
-          "Output only. A number that monotonically increases every time the \
-           user modifies the desired state. Please note that unlike v1, this \
-           is an [int64] value. As with most Google APIs, its JSON \
-           representation will be a [string] instead of an [integer]. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Output only. A number that monotonically increases every time the user modifies the desired state. Please note that unlike v1, this is an [int64] value. As with most Google APIs, its JSON representation will be a [string] instead of an [integer]. *)
     gpu_zonal_redundancy_disabled : bool option;
         (** Optional. True if GPU zonal redundancy is disabled on this instance. *)
     iap_enabled : bool;  (** Optional. IAP settings on the Instance. *)
@@ -193,13 +188,7 @@ module Instance : sig
     node_selector : Schemas_21b6faff.Node_selector.t option;
         (** Optional. The node selector for the instance. *)
     observed_generation : int64;
-        [@ocaml.doc
-          "Output only. The generation of this Instance currently serving \
-           traffic. See comments in [reconciling] for additional information \
-           on reconciliation process in Cloud Run. Please note that unlike v1, \
-           this is an [int64] value. As with most Google APIs, its JSON \
-           representation will be a [string] instead of an [integer]. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Output only. The generation of this Instance currently serving traffic. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. Please note that unlike v1, this is an [int64] value. As with most Google APIs, its JSON representation will be a [string] instead of an [integer]. *)
     reconciling : bool;
         (** Output only. Returns [true] if the Instance is currently being acted upon by the system to bring it into the desired state. When a new Instance is created, or an existing one is updated, Cloud Run will asynchronously perform all necessary steps to bring the Instance to the desired serving state. This process is called reconciliation. While reconciliation is in process, [observed_generation] will have a transient value that might mismatch the intended state. Once reconciliation is over (and this field is [false]), there are two possible outcomes: reconciliation succeeded and the serving state matches the Instance, or there was an error, and reconciliation failed. This state can be found in [terminal_condition.state]. *)
     restart_policy : Instance_restart_policy.t;

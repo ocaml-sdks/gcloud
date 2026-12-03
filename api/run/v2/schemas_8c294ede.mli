@@ -147,10 +147,7 @@ module Revision : sig
     expire_time : Ptime.t option;
         (** Output only. For a deleted resource, the time after which it will be permamently deleted. It is only populated as a response to a Delete request. *)
     generation : int64;
-        [@ocaml.doc
-          "Output only. A number that monotonically increases every time the \
-           user modifies the desired state. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Output only. A number that monotonically increases every time the user modifies the desired state. *)
     gpu_zonal_redundancy_disabled : bool option;
         (** Optional. Output only. True if GPU zonal redundancy is disabled on this revision. *)
     labels : string Gcloud_runtime.String_map.t;
@@ -170,11 +167,7 @@ module Revision : sig
     node_selector : Schemas_21b6faff.Node_selector.t option;
         (** The node selector for the revision. *)
     observed_generation : int64;
-        [@ocaml.doc
-          "Output only. The generation of this Revision currently serving \
-           traffic. See comments in [reconciling] for additional information \
-           on reconciliation process in Cloud Run. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. The generation of this Revision currently serving traffic. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
     reconciling : bool;
         (** Output only. Indicates whether the resource's reconciliation is still in progress. See comments in [Service.reconciling] for additional information on reconciliation process in Cloud Run. *)
     sandboxes : Schemas_21b6faff.Sandbox_configuration.t option;

@@ -81,10 +81,7 @@ module Storage_source : sig
            Bucket Name Requirements}). Absent or null in a response: [\"\"], \
            as an empty value."]
     generation : int64;
-        [@ocaml.doc
-          "Optional. Google Cloud Storage generation for the object. If the \
-           generation is omitted, the latest generation will be used. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Optional. Google Cloud Storage generation for the object. If the generation is omitted, the latest generation will be used. *)
     object_ : string;
         [@ocaml.doc
           "Required. Google Cloud Storage object containing the source. This \

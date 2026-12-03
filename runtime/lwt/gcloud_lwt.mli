@@ -70,11 +70,13 @@ module Client : sig
       root URL ([https://pubsub.googleapis.com/]), but for an API that
       serves located resources only on their location's regional endpoint
       (Secret Manager), whose request names one
-      ([projects/P/locations/europe-west1/secrets/S]): that endpoint. With
-      [location], every other operation goes to its API's regional
-      endpoint for [location] ([https://pubsub.europe-west1.rep.googleapis.com/]),
-      and fails with [Invalid_argument] (before any request) if its API
-      lists none there: use a client without [location] for such APIs.
+      ([projects/P/locations/europe-west1/secrets/S]): that endpoint (and
+      the global one for its other requests, whatever [location]: such an
+      API serves each resource on one endpoint only). With [location], an
+      operation of any other API goes to its regional endpoint for
+      [location] ([https://pubsub.europe-west1.rep.googleapis.com/]), and
+      fails with [Invalid_argument] (before any request) if the API lists
+      none there: use a client without [location] for such APIs.
       ({!Gcloud_runtime.Endpoint.at} picks an endpoint per operation.)
       [universe_domain] (default [GOOGLE_CLOUD_UNIVERSE_DOMAIN], else
       [googleapis.com]; for credentials, theirs): hosts ending in

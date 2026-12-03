@@ -160,10 +160,7 @@ module Execution : sig
     failed_count : int;
         (** Output only. The number of tasks which reached phase Failed. *)
     generation : int64;
-        [@ocaml.doc
-          "Output only. A number that monotonically increases every time the \
-           user modifies the desired state. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Output only. A number that monotonically increases every time the user modifies the desired state. *)
     job : string;
         [@ocaml.doc
           "Output only. The name of the parent Job. Absent or null in a \
@@ -182,11 +179,7 @@ module Execution : sig
           "Output only. The unique name of this Execution. Absent or null in a \
            response: [\"\"], as an empty value."]
     observed_generation : int64;
-        [@ocaml.doc
-          "Output only. The generation of this Execution. See comments in \
-           [reconciling] for additional information on reconciliation process \
-           in Cloud Run. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Output only. The generation of this Execution. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
     parallelism : int;
         (** Output only. Specifies the maximum desired number of tasks the execution should run at any given time. Must be <= task_count. The actual number of tasks running in steady state will be less than this number when ((.spec.task_count - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. *)
     reconciling : bool;

@@ -7,7 +7,8 @@
    same generation, a precondition failing, a gzip object transcoded.
    Data is pseudo-random, generated here (about 4 MiB per run). Every
    object and the bucket are deleted at the end, also on failure; session
-   URIs are never printed. *)
+   URIs are never printed. With GCLOUD_CHECK_LOCATION=L, the bucket is in
+   L and the client made with ~location:L (Storage's regional endpoint). *)
 
 module S = Gcloud_storage_v1
 module G = Gcloud_runtime
@@ -226,7 +227,11 @@ module Make (R : RUNNER) = struct
       R.run
         (S.Buckets.insert ~project
            ~body:
-             (S.Bucket.make ~name:bucket ~location:"US-CENTRAL1"
+             (S.Bucket.make ~name:bucket
+                ~location:
+                  (match Sys.getenv_opt "GCLOUD_CHECK_LOCATION" with
+                  | Some l when l <> "" -> String.uppercase_ascii l
+                  | _ -> "US-CENTRAL1")
                 ~soft_delete_policy:
                   (S.Bucket_soft_delete_policy.make
                      ~retention_duration_seconds:0L ())

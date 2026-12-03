@@ -67,10 +67,17 @@ Logging log names carry a percent-encoded id (`projects/p/logs/a%2Fb` for
 `a%252Fb`. Live (`checks/live_api`, "log names", Lwt and Eio): an entry
 written to `PREFIX-la%2Fsub` and one to `PREFIX-lb%2Fsub`, both listed
 by `logs.list` under those names; `logs.delete` at `.../logs/PREFIX-la%252Fsub`
-(the generated operation) and at `.../logs/PREFIX-lb%2Fsub` both answer
-200, and neither log is listed 10 s later. The server decodes the path
-once and finds the name as documented; `%2F` works too. google-api-go-client
-sends `%252F` (its `{+logName}` expansion encodes `%`, `review.md`). So
+(the generated operation) and at `.../logs/PREFIX-lb%2Fsub` both succeed
+(an empty answer, no error), and neither log is listed 10 s later. The
+server decodes the path once and finds the name as documented; `%2F`
+works too. Google's clients, read 2026-12-03: google-api-go-client's
+`logging/v2/logging-gen.go` (`ProjectsLogsDeleteCall.doRequest`:
+`ResolveRelative(c.s.BasePath, "v2/{+logName}")`, then `googleapi.Expand`)
+sends the name with `%` encoded: `googleapi.go` `Expand` sets `u.RawPath`
+to `uritemplates.Expand`'s escaped form, whose reserved set
+(`[^A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=]`, `pairWriter.Escape`) encodes `%`,
+so `a%252Fb`; cloud.google.com/go/logging (gRPC, no path) builds the name
+with `internal.LogPath`, the id's `/` as `%2F`. So
 raw-name semantics stay everywhere, the Logging layer's `delete_log` uses
 the generated operation (its path override removed), and upstream's
 `path_reserved` needs no variant. Other documents whose path parameters
@@ -140,6 +147,15 @@ Lwt and Eio, `europe-west1`):
 | Run services list in europe-west1: global, regional, locational | ok, ok, ok |
 | Resource Manager, client in europe-west1 | `Invalid_argument` (no endpoint), no request |
 | Storage, a US bucket's metadata, client in europe-west1 | 404 "Request specified endpoint location europe-west1, but bucket ... was created in a different location" |
+
+Media with a located client (`GCLOUD_CHECK_LOCATION=europe-west1
+checks/media/live_{lwt,eio}.exe`: the bucket in `EUROPE-WEST1`, the client
+made with `~location`): all checks passed with both runners (simple,
+multipart, resumable in 9 chunks, a session interrupted and resumed from
+its URI, a session cancelled, downloads whole, by range, interrupted and
+resumed, gzip); every request went to
+`storage.europe-west1.rep.googleapis.com` (and the token endpoint):
+session URIs come back on the regional host.
 
 So Secret Manager is regional-only both ways (by name, automatic); Run
 accepts located names everywhere (not `by_name`); Storage's regional

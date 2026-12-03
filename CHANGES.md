@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `2f40a4f` (pinned).
+`gcloud-services-async`. On openapi-gen `07887a9` (pinned).
 
 ### The generated APIs
 
@@ -38,11 +38,16 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   built by their body schema's generated `patch` constructor (a member
   left out is unchanged, `None` removes it, `Some v` sets it; map entries
   set or removed one by one; nested objects patched) or `patch_of ~before
-  after` (the difference of two records); `Gcloud_runtime.with_nulls` adds
+  after` (the difference of two records; read-only members left out, as
+  `patch` leaves them out); `Gcloud_runtime.with_nulls` adds
   `null`s to any body.
 - Endpoints: regional endpoints by the resource's location (Secret
-  Manager), by the client's `~location` (strict), or per operation;
-  universe domains.
+  Manager; a location without one refused), by the client's `~location`
+  (strict; the APIs without any regional endpoint, such as IAM
+  Credentials, stay global), or per operation; universe domains (host
+  names only).
+- Path parameters `.` or `..` are refused (openapi-runtime's
+  `path_segment`, `path_reserved`): curl and fetch would resolve them.
 
 ### Running them
 
@@ -52,7 +57,10 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   do (rate limits whatever the method, transport errors and 5xx for
   idempotent requests, `Retry-After` and `RetryInfo`), per-call headers,
   timeouts and response hooks, conditional requests, logs with secrets
-  redacted.
+  redacted. `Gcloud_runtime.Retry`, `Log`, `Cache`, `Config` and the
+  other runner settings are openapi-gen's `Openapi_runner`'s, aliased.
+  With `Logs` at `Debug`, Lwt's cohttp backend logs tokens and bodies
+  (cohttp-lwt-unix's IO; the curl backend, Eio and Async log nothing).
 - Application default credentials (`Gcloud_auth`, written once over the
   runners): user credentials, the metadata server, service-account keys
   (`gcloud-auth-service-account`), impersonation, workload identity
@@ -74,3 +82,12 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   checksums), BigQuery (queries with parameters into typed rows, datasets
   and tables, loads, jobs), Cloud Logging (a batching writer, structured
   logs on stdout, a `Logs` reporter, the monitored resource detected).
+- Ids and names checked before any request: no `/` in an id, no `.` or
+  `..` segment in a name (Pub/Sub, Secret Manager, Logging), object names
+  by Storage's rules.
+- The Logging writer never feeds on its own requests (their log messages
+  and `on_error`'s are dropped), the reporter leaves out the HTTP stacks'
+  `Debug` and `Info` messages, entries are made valid UTF-8, a filter
+  stays one group under `~since`/`~until`; `flush` (Logging, Pub/Sub)
+  waits for what was pending at the call only. BigQuery `load` reads a
+  job back after a 409 only when the job id is its own.

@@ -4,7 +4,8 @@ The plan and the decisions are in [PLAN.md](../PLAN.md); notes on each
 phase and study in `dev/notes/` (`phase0.md`, `phase1.md`, `auth.md`,
 `phase3.md`, `media.md`, `port.md` (the move to openapi-gen),
 `presence-impl.md`, `generator-pass-2.md`, `patch-constructors.md`,
-`ocaml-414.md`, `services-*.md`; sizes: `size.md`); releasing in [RELEASE.md](RELEASE.md).
+`ocaml-414.md`, `review.md` (the reviews' findings and their fixes),
+`services-*.md`; sizes: `size.md`); releasing in [RELEASE.md](RELEASE.md).
 
 ## openapi-gen
 

@@ -381,7 +381,7 @@ request, escaped again at each round).
 
 | # | Finding | Status | Commit | Test |
 |---|---|---|---|---|
-| 1 | Eio: tokens and bodies in `Logs` at Debug; the reporter over a writer feeds on its own requests | fixed: the writer drops the entries of its own work (`RUNNER.own`/`in_own`: an Eio fibre binding, an Lwt key, an Async execution-context local, around each send) and those written from `on_error` (a flag); `Gcloud_logging_logs.reporter ?filter`, by default no `Info`/`Debug` of the HTTP stacks' sources (`is_transport`); upstream `ec58257` (openapi-eio's own IO), pinned | `6000155`, `3b0a64f`, `63b40e6`, `99178ec` | `test/io/test_logs_{lwt,cohttp,eio,async}` (plain HTTP: Eio over TLS still logs through `tls.tracing`, measured live, documented; below) (a recording reporter at Debug, counts only); `test/services/logging/test_loop_{lwt,eio,async,cohttp}` (four vectors: the transport, a client `~log` forwarded to Logs, `on_error` on failed writes, `on_error` after close; before: more than 5 requests in 1.5 s with each runner for the last three, Eio for all four, the token in 6; after: 1 request, `on_error` once; with cohttp every source kept, the mark alone); `test_logging_logs` (the filter) |
+| 1 | Eio: tokens and bodies in `Logs` at Debug; the reporter over a writer feeds on its own requests | fixed: the writer drops the entries of its own work (`RUNNER.own`/`in_own`: an Eio fibre binding, an Lwt key, an Async execution-context local, around each send) and those written from `on_error` (run under the same mark; a flag only outside the runner's context); `Gcloud_logging_logs.reporter ?filter`, by default no `Info`/`Debug` of the HTTP stacks' sources (`is_transport`); upstream `ec58257` (openapi-eio's own IO), pinned | `6000155`, `3b0a64f`, `63b40e6`, `99178ec`, `697fe8d` | `test/io/test_logs_{lwt,cohttp,eio,async}` (plain HTTP: Eio over TLS still logs through `tls.tracing`, measured live, documented; below) (a recording reporter at Debug, counts only); `test/services/logging/test_loop_{lwt,eio,async,cohttp}` (four vectors: the transport, a client `~log` forwarded to Logs, `on_error` on failed writes, `on_error` after close; before: more than 5 requests in 1.5 s with each runner for the last three, Eio for all four, the token in 6; after: 1 request, `on_error` once; with cohttp every source kept, the mark alone); `test_logging_logs` (the filter) |
 | 2 | BigQuery `load`: any 409 taken for its own job | fixed: read back only with the call's own random job id, and only a load into the call's table; a job id given that is taken fails with the 409 (as google-cloud-python's `query_jobs_insert`) | `fd9307b` | `test/services/bigquery`: yesterday's id (another table: was returned as success; the same table), a lost answer (503) then 409 (read back), a 409 whose job loads another table |
 | 3 | Dot segments in ids and names | fixed: Pub/Sub and Secret Manager ids (no `/`, not `.`/`..`; full names without such segments), Storage object names (`check_object_name`, every object operation, `public_url`, signed URLs, with bucket names there), Logging log ids; the generated API: `Gcloud_runtime.path_segment`/`path_reserved` refused them until upstream's `ec58257` (pinned: removed) | `8227cb7`, `63b40e6`, `0ce0360` | `test/services/names` (Lwt with curl, Eio, against the fake): the review's examples, refused with `Invalid_argument` and no request (before: `GET .../tenant-b/secrets/db-password/...`, `DELETE /storage/v1/b/my-bucket/`, raw `..` with Eio) |
 | 4 | Invalid UTF-8 in entries | fixed: U+FFFD for each invalid sequence, `Entry.to_raw` (all strings, payloads, HTTP request, resource) and `Structured.to_json` | `c89574d` | `test_logging_pure` "invalid UTF-8" |
@@ -409,8 +409,13 @@ does not know the runner); "while" a send is the send's own fibre and
 what it starts, which each runner can mark (Lwt's key is captured by the
 callbacks registered under it, the curl worker thread logs nothing; Async's
 local likewise; Eio's binding is inherited by forked fibres), so other
-fibres' messages are kept; a message logged synchronously inside
-`on_error` is dropped (flag). The source filter keeps transport details
+fibres' messages are kept; `on_error` runs under the mark too (a
+first version used a writer-wide flag, which dropped other fibres'
+entries while an Eio `on_error` yielded: `test_logging_eio`, "an
+on_error that yields", 1 request then 2). Assumed, not tested at this
+pin: the Eio mark through `tls.tracing` with the filter off (the fake is
+plain HTTP; not probed live: a failure would write tokens into Cloud
+Logging). The source filter keeps transport details
 out of Cloud Logging for the user's own requests too. 2: the caller's id
 cannot be told from an earlier job, so it gets the 409 even when the
 first attempt was its own (documented: `get_job`). 3: Storage refuses an
@@ -491,6 +496,8 @@ unit removed; 4.14 set and js links checked).
    `gcloud-scratch/fix2/tls-eio-evidence.txt`). Not openapi-eio's code,
    but its users' exposure: worth a warning in its README, and
    `checks/robust`'s Eio run over TLS would show it (it is plain HTTP).
+   The Lwt cohttp backend over ocaml-tls (conduit's choice) would log the
+   same way: not measured.
 3. `Openapi_runtime.lock`/`locked` (now documented) replace gcloud's copy.
 4. The merge-patch port (`4bf4c75`): gcloud's `patch_of` now leaves out
    read-only members (finding 9, `Patch.diff ?omit` with the schema's

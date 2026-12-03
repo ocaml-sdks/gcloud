@@ -48,8 +48,8 @@ val is_transport : Logs.src -> bool
     or [_] ([cohttp.eio.io], [cohttp.lwt.io], [tls.tracing]...). Their
     [Debug] messages can carry what a request sends and receives:
     cohttp-lwt-unix's IO (the Lwt cohttp backend) logs every line written
-    and read, access tokens and bodies included (and cohttp-eio's, which
-    openapi-eio used before openapi-gen ec58257). *)
+    and read, and [tls.tracing] (Eio over TLS) hex-dumps every record,
+    decrypted: access tokens and bodies included. *)
 
 val default_filter : Logs.src -> Logs.level -> bool
 (** Every message but the [Info] and [Debug] ones of {!is_transport}

@@ -92,7 +92,8 @@ What the compiler found, besides `rng`:
     no lock on 4.14, where `gcloud.runtime` must link without threads
     (js_of_ocaml has no `caml_thread_initialize` there). The registry is
     written when the generated libraries are initialised, before any
-    thread starts.
+    thread starts. (Since branch `split-and-fixes`: upstream's
+    `Openapi_runtime.lock`, the same choice; gcloud's unit removed.)
   - `gcloud-auth-service-account` (native only: `Mirage_crypto_rng_unix`):
     links `threads.posix` and uses `Mutex.lock`/`unlock` (no
     `Mutex.protect` before 5.1): a real lock on both versions.
@@ -211,7 +212,8 @@ Nothing blocking.
 
 - `Compat` (per-domain values, the lock) is not exported: gcloud has its
   own copy of the lock part; exporting it (or an `Openapi_runtime.Lock`)
-  would serve SDKs on 4.14 and in JavaScript.
+  would serve SDKs on 4.14 and in JavaScript. (Done upstream:
+  `Openapi_runtime.lock`, used since `split-and-fixes`.)
 - `Env_api`'s `NAME_BASE_URL` now applies to the API's default: an SDK
   whose documentation promises no default base URL has to set
   `base_url` back after the include (gcloud does). Worth a line in
@@ -228,4 +230,4 @@ Nothing blocking.
   of `2f40a4f`; the runners' (`Openapi_http.send ?idempotent`).
 - gcloud's own `.mli` files: unchanged (the fakes' are tests').
   `gcloud.runtime` now has a second unit, `Gcloud_runtime__Compat`
-  (hidden); `gcloud-auth-service-account` links `threads.posix`.
+  (hidden; removed since, `split-and-fixes`); `gcloud-auth-service-account` links `threads.posix`.

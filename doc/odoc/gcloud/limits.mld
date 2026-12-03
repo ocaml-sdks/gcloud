@@ -22,7 +22,7 @@ Server-sent events over REST ([alt=sse], e.g. Vertex AI's [streamGenerateContent
 {- {b Batch requests} ([batchPath]): not supported (concurrency does the same job).}
 {- {b Executable and AWS subject tokens} of [external_account] files: refused ([Unsupported]).}
 {- {b Emulators}: the Pub/Sub and Datastore emulators were not tried.}
-{- {b [Logs] at [Debug]} with Lwt's cohttp backend: the transport's messages carry access tokens and bodies ({{!page-authentication} Tokens in logs}).}
+{- {b [Logs] at [Debug]} with Eio over TLS ([tls.tracing]) or Lwt's cohttp backend ([cohttp.lwt.io]): the transport's messages carry access tokens and bodies ({{!page-authentication} Tokens in logs}).}
 {- The APIs beyond those the checks call: generated, compiled and their codecs tested on synthetic documents; the APIs with hand-written protos are assumed to follow proto3 JSON as the ones checked do.}
 {- Record members of REST-first APIs are all options; a member that a partial response ([fields], a view) leaves out reads as zero in proto-backed APIs.}}
 

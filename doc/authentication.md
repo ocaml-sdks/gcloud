@@ -141,16 +141,22 @@ statuses and errors, never headers or bodies. What reaches `Logs`
 depends on the runner's HTTP stack (openapi-gen 07887a9, the pinned
 version; `test/io/test_logs_*`, a recording reporter at `Debug`):
 
-- Lwt with curl (`openapi-lwt-curl`), Eio and Async: nothing. (Before
-  openapi-gen ec58257, openapi-eio wrote and read through cohttp-eio's IO,
-  which logs every line at `Debug`, source `cohttp.eio.io`: tokens and
-  bodies.)
+- Lwt with curl (`openapi-lwt-curl`) and Async: nothing.
+- Eio: nothing from openapi-eio (before openapi-gen ec58257 it wrote and
+  read through cohttp-eio's IO, which logs every line at `Debug`, source
+  `cohttp.eio.io`); but over TLS, the `tls` library's `tls.tracing`
+  source hex-dumps every record at `Debug`, the decrypted application
+  data included (`application-data-out`, `application-data-in`): the
+  `Authorization: Bearer` header, request and response bodies, and the
+  session's traffic secrets. Measured live (2026-12-03): the access token
+  and a response's body found in its hexdumps of one request.
 - Lwt with cohttp (`openapi-lwt-cohttp`): every line written and read, at
   `Debug`, source `cohttp.lwt.io` (cohttp-lwt-unix's `Io`): the
   `Authorization: Bearer` header, request and response bodies (a
   secret's payload included).
 
-With `Logs` at `Debug` and the cohttp backend, keep that source at `Info`
+With `Logs` at `Debug` (`Logs.set_level (Some Debug)` sets every source),
+keep `tls.tracing` (Eio) and `cohttp.lwt.io` (Lwt with cohttp) at `Info`
 or above (`Logs.Src.set_level`) wherever the messages go; the Cloud
 Logging reporter leaves the HTTP stacks' details out by default
 ([Cloud Logging](services/logging.md)).

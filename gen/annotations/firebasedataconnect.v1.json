@@ -1,0 +1,45 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of firebasedataconnect:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "firebasedataconnect.projects.locations.services.connectors.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "firebasedataconnect.projects.locations.services.connectors.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "firebasedataconnect.projects.locations.services.connectors.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "firebasedataconnect.projects.locations.services.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "firebasedataconnect.projects.locations.services.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "firebasedataconnect.projects.locations.services.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "firebasedataconnect.projects.locations.services.schemas.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "firebasedataconnect.projects.locations.services.schemas.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "firebasedataconnect.projects.locations.services.schemas.migrate": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "firebasedataconnect.projects.locations.services.schemas.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

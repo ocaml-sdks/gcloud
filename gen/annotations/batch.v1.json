@@ -1,0 +1,503 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of batch:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.batch.v1"
+    ],
+    "schemas": {
+      "Accelerator": {
+        "message": "google.cloud.batch.v1.AllocationPolicy.Accelerator",
+        "members": {
+          "driverVersion": {"class": "scalar"},
+          "installGpuDrivers": {"class": "scalar"},
+          "count": {"class": "scalar"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "ActionCondition": {
+        "message": "google.cloud.batch.v1.LifecyclePolicy.ActionCondition",
+        "members": {
+          "exitCodes": {"class": "repeated"}
+        }
+      },
+      "AgentContainer": {
+        "message": null,
+        "unmatched": ["commands", "entrypoint", "imageUri", "options", "volumes"]
+      },
+      "AgentEnvironment": {
+        "message": null,
+        "unmatched": ["encryptedVariables", "secretVariables", "variables"]
+      },
+      "AgentInfo": {
+        "message": null,
+        "unmatched": ["jobId", "reportTime", "state", "taskGroupId", "tasks"]
+      },
+      "AgentKMSEnvMap": {
+        "message": null,
+        "unmatched": ["cipherText", "keyName"]
+      },
+      "AgentMetadata": {
+        "message": null,
+        "unmatched": ["creationTime", "creator", "imageVersion", "instance", "instanceId", "instancePreemptionNoticeReceived", "machineType", "osRelease", "version", "zone"]
+      },
+      "AgentScript": {
+        "message": null,
+        "unmatched": ["path", "text"]
+      },
+      "AgentTask": {
+        "message": null,
+        "unmatched": ["agentTaskSpec", "intendedState", "reachedBarrier", "spec", "status", "task", "taskSource"]
+      },
+      "AgentTaskInfo": {
+        "message": null,
+        "unmatched": ["runnable", "taskId", "taskStatus"]
+      },
+      "AgentTaskLoggingOption": {
+        "message": null,
+        "unmatched": ["labels"]
+      },
+      "AgentTaskRunnable": {
+        "message": null,
+        "unmatched": ["alwaysRun", "background", "container", "environment", "ignoreExitStatus", "script", "timeout"]
+      },
+      "AgentTaskSpec": {
+        "message": null,
+        "unmatched": ["environment", "loggingOption", "maxRunDuration", "runnables", "userAccount"]
+      },
+      "AgentTaskUserAccount": {
+        "message": null,
+        "unmatched": ["gid", "uid"]
+      },
+      "AgentTimingInfo": {
+        "message": null,
+        "unmatched": ["agentStartupTime", "bootTime", "scriptStartupTime"]
+      },
+      "AllocationPolicy": {
+        "message": "google.cloud.batch.v1.AllocationPolicy",
+        "members": {
+          "placement": {"class": "message"},
+          "tags": {"class": "repeated"},
+          "network": {"class": "message"},
+          "labels": {"class": "map"},
+          "serviceAccount": {"class": "message"},
+          "location": {"class": "message"},
+          "instances": {"class": "repeated"},
+          "instanceFlexibilityPolicy": {"class": "message"}
+        }
+      },
+      "AttachedDisk": {
+        "message": "google.cloud.batch.v1.AllocationPolicy.AttachedDisk",
+        "members": {
+          "existingDisk": {"class": "oneof", "oneof": "attached"},
+          "newDisk": {"class": "oneof", "oneof": "attached"},
+          "deviceName": {"class": "scalar"}
+        }
+      },
+      "Barrier": {
+        "message": "google.cloud.batch.v1.Runnable.Barrier",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "CancelJobRequest": {
+        "message": "google.cloud.batch.v1.CancelJobRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "CloudLoggingOption": {
+        "message": "google.cloud.batch.v1.LogsPolicy.CloudLoggingOption",
+        "members": {
+          "useGenericTaskMonitoredResource": {"class": "scalar"}
+        }
+      },
+      "ComputeResource": {
+        "message": "google.cloud.batch.v1.ComputeResource",
+        "members": {
+          "bootDiskMib": {"class": "scalar"},
+          "memoryMib": {"class": "scalar"},
+          "cpuMilli": {"class": "scalar"}
+        }
+      },
+      "Container": {
+        "message": "google.cloud.batch.v1.Runnable.Container",
+        "members": {
+          "volumes": {"class": "repeated"},
+          "password": {"class": "scalar"},
+          "imageUri": {"class": "scalar"},
+          "options": {"class": "scalar"},
+          "username": {"class": "scalar"},
+          "enableImageStreaming": {"class": "scalar"},
+          "commands": {"class": "repeated"},
+          "entrypoint": {"class": "scalar"},
+          "blockExternalNetwork": {"class": "scalar"}
+        }
+      },
+      "Disk": {
+        "message": "google.cloud.batch.v1.AllocationPolicy.Disk",
+        "members": {
+          "type": {"class": "scalar"},
+          "image": {"class": "oneof", "oneof": "data_source"},
+          "diskInterface": {"class": "scalar"},
+          "sizeGb": {"class": "scalar"},
+          "snapshot": {"class": "oneof", "oneof": "data_source"}
+        }
+      },
+      "Environment": {
+        "message": "google.cloud.batch.v1.Environment",
+        "members": {
+          "encryptedVariables": {"class": "message"},
+          "secretVariables": {"class": "map"},
+          "variables": {"class": "map"}
+        }
+      },
+      "GCS": {
+        "message": "google.cloud.batch.v1.GCS",
+        "members": {
+          "remotePath": {"class": "scalar"}
+        }
+      },
+      "InstanceFlexibilityPolicy": {
+        "message": "google.cloud.batch.v1.AllocationPolicy.InstanceFlexibilityPolicy",
+        "members": {
+          "instanceSelections": {"class": "map"}
+        }
+      },
+      "InstancePolicy": {
+        "message": "google.cloud.batch.v1.AllocationPolicy.InstancePolicy",
+        "members": {
+          "reservation": {"class": "scalar"},
+          "disks": {"class": "repeated"},
+          "provisioningModel": {"class": "enum", "zero": "PROVISIONING_MODEL_UNSPECIFIED"},
+          "machineType": {"class": "scalar"},
+          "minCpuPlatform": {"class": "scalar"},
+          "bootDisk": {"class": "message"},
+          "accelerators": {"class": "repeated"}
+        }
+      },
+      "InstancePolicyOrTemplate": {
+        "message": "google.cloud.batch.v1.AllocationPolicy.InstancePolicyOrTemplate",
+        "members": {
+          "installOpsAgent": {"class": "scalar"},
+          "blockProjectSshKeys": {"class": "scalar"},
+          "instanceTemplate": {"class": "oneof", "oneof": "policy_template"},
+          "installGpuDrivers": {"class": "scalar"},
+          "policy": {"class": "oneof", "oneof": "policy_template"}
+        }
+      },
+      "InstanceSelection": {
+        "message": "google.cloud.batch.v1.AllocationPolicy.InstanceSelection",
+        "members": {
+          "rank": {"class": "optional"},
+          "machineTypes": {"class": "repeated"}
+        }
+      },
+      "InstanceStatus": {
+        "message": "google.cloud.batch.v1.JobStatus.InstanceStatus",
+        "members": {
+          "bootDisk": {"class": "message"},
+          "taskPack": {"class": "scalar"},
+          "provisioningModel": {"class": "enum", "zero": "PROVISIONING_MODEL_UNSPECIFIED"},
+          "machineType": {"class": "scalar"}
+        }
+      },
+      "Job": {
+        "message": "google.cloud.batch.v1.Job",
+        "members": {
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "allocationPolicy": {"class": "message"},
+          "taskGroups": {"class": "repeated"},
+          "notifications": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"},
+          "status": {"class": "message"},
+          "priority": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "logsPolicy": {"class": "message"}
+        }
+      },
+      "JobNotification": {
+        "message": "google.cloud.batch.v1.JobNotification",
+        "members": {
+          "message": {"class": "message"},
+          "pubsubTopic": {"class": "scalar"}
+        }
+      },
+      "JobStatus": {
+        "message": "google.cloud.batch.v1.JobStatus",
+        "members": {
+          "taskGroups": {"class": "map"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "statusEvents": {"class": "repeated"},
+          "runDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "KMSEnvMap": {
+        "message": "google.cloud.batch.v1.Environment.KMSEnvMap",
+        "members": {
+          "keyName": {"class": "scalar"},
+          "cipherText": {"class": "scalar"}
+        }
+      },
+      "LifecyclePolicy": {
+        "message": "google.cloud.batch.v1.LifecyclePolicy",
+        "members": {
+          "actionCondition": {"class": "message"},
+          "action": {"class": "enum", "zero": "ACTION_UNSPECIFIED"}
+        }
+      },
+      "ListJobsResponse": {
+        "message": "google.cloud.batch.v1.ListJobsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "jobs": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListTasksResponse": {
+        "message": "google.cloud.batch.v1.ListTasksResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "tasks": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"}
+        }
+      },
+      "LocationPolicy": {
+        "message": "google.cloud.batch.v1.AllocationPolicy.LocationPolicy",
+        "members": {
+          "allowedLocations": {"class": "repeated"}
+        }
+      },
+      "LogsPolicy": {
+        "message": "google.cloud.batch.v1.LogsPolicy",
+        "members": {
+          "logsPath": {"class": "scalar"},
+          "destination": {"class": "enum", "zero": "DESTINATION_UNSPECIFIED"},
+          "cloudLoggingOption": {"class": "message"}
+        }
+      },
+      "Message": {
+        "message": "google.cloud.batch.v1.JobNotification.Message",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "newJobState": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "newTaskState": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "NFS": {
+        "message": "google.cloud.batch.v1.NFS",
+        "members": {
+          "server": {"class": "scalar"},
+          "remotePath": {"class": "scalar"}
+        }
+      },
+      "NetworkInterface": {
+        "message": "google.cloud.batch.v1.AllocationPolicy.NetworkInterface",
+        "members": {
+          "noExternalIpAddress": {"class": "scalar"},
+          "network": {"class": "scalar"},
+          "subnetwork": {"class": "scalar"},
+          "nicType": {"class": "optional", "zero": "NIC_TYPE_UNSPECIFIED"}
+        }
+      },
+      "NetworkPolicy": {
+        "message": "google.cloud.batch.v1.AllocationPolicy.NetworkPolicy",
+        "members": {
+          "networkInterfaces": {"class": "repeated"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.batch.v1.OperationMetadata",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedCancellation": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "target": {"class": "scalar"}
+        }
+      },
+      "PlacementPolicy": {
+        "message": "google.cloud.batch.v1.AllocationPolicy.PlacementPolicy",
+        "members": {
+          "maxDistance": {"class": "scalar"},
+          "collocation": {"class": "scalar"}
+        }
+      },
+      "ReportAgentStateRequest": {
+        "message": null,
+        "unmatched": ["agentInfo", "agentTimingInfo", "metadata"]
+      },
+      "ReportAgentStateResponse": {
+        "message": null,
+        "unmatched": ["defaultReportInterval", "minReportInterval", "tasks", "useBatchMonitoredResource"]
+      },
+      "Runnable": {
+        "message": "google.cloud.batch.v1.Runnable",
+        "members": {
+          "container": {"class": "oneof", "oneof": "executable"},
+          "background": {"class": "scalar"},
+          "alwaysRun": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "ignoreExitStatus": {"class": "scalar"},
+          "environment": {"class": "message"},
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "barrier": {"class": "oneof", "oneof": "executable"},
+          "displayName": {"class": "scalar"},
+          "script": {"class": "oneof", "oneof": "executable"}
+        }
+      },
+      "Script": {
+        "message": "google.cloud.batch.v1.Runnable.Script",
+        "members": {
+          "path": {"class": "oneof", "oneof": "command"},
+          "text": {"class": "oneof", "oneof": "command"}
+        }
+      },
+      "ServiceAccount": {
+        "message": "google.cloud.batch.v1.ServiceAccount",
+        "members": {
+          "scopes": {"class": "repeated"},
+          "email": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "StatusEvent": {
+        "message": "google.cloud.batch.v1.StatusEvent",
+        "members": {
+          "eventTime": {"class": "message", "wkt": "Timestamp"},
+          "taskState": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "taskExecution": {"class": "message"},
+          "description": {"class": "scalar"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "Task": {
+        "message": "google.cloud.batch.v1.Task",
+        "members": {
+          "name": {"class": "scalar"},
+          "status": {"class": "message"}
+        }
+      },
+      "TaskExecution": {
+        "message": "google.cloud.batch.v1.TaskExecution",
+        "members": {
+          "exitCode": {"class": "scalar"}
+        }
+      },
+      "TaskGroup": {
+        "message": "google.cloud.batch.v1.TaskGroup",
+        "members": {
+          "taskEnvironments": {"class": "repeated"},
+          "taskCount": {"class": "scalar"},
+          "taskSpec": {"class": "message"},
+          "name": {"class": "scalar"},
+          "taskCountPerNode": {"class": "scalar"},
+          "requireHostsFile": {"class": "scalar"},
+          "parallelism": {"class": "scalar"},
+          "runAsNonRoot": {"class": "scalar"},
+          "permissiveSsh": {"class": "scalar"},
+          "schedulingPolicy": {"class": "enum", "zero": "SCHEDULING_POLICY_UNSPECIFIED"}
+        }
+      },
+      "TaskGroupStatus": {
+        "message": "google.cloud.batch.v1.JobStatus.TaskGroupStatus",
+        "members": {
+          "counts": {"class": "map"},
+          "instances": {"class": "repeated"}
+        }
+      },
+      "TaskSpec": {
+        "message": "google.cloud.batch.v1.TaskSpec",
+        "members": {
+          "computeResource": {"class": "message"},
+          "environment": {"class": "message"},
+          "lifecyclePolicies": {"class": "repeated"},
+          "maxRunDuration": {"class": "message", "wkt": "Duration"},
+          "maxRetryCount": {"class": "scalar"},
+          "volumes": {"class": "repeated"},
+          "runnables": {"class": "repeated"},
+          "environments": {"class": "map"}
+        }
+      },
+      "TaskStatus": {
+        "message": "google.cloud.batch.v1.TaskStatus",
+        "members": {
+          "statusEvents": {"class": "repeated"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "Volume": {
+        "message": "google.cloud.batch.v1.Volume",
+        "members": {
+          "mountOptions": {"class": "repeated"},
+          "gcs": {"class": "oneof", "oneof": "source"},
+          "nfs": {"class": "oneof", "oneof": "source"},
+          "mountPath": {"class": "scalar"},
+          "deviceName": {"class": "oneof", "oneof": "source"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of batch:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "batch.projects.locations.jobs.cancel": {
+      "response": null,
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.batch.v1.BatchService/CancelJob",
+      "match": "path",
+      "why": "response_type google.cloud.batch.v1.CancelJobResponse is not a schema of the document"
+    },
+    "batch.projects.locations.jobs.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.batch.v1.BatchService/DeleteJob",
+      "match": "path"
+    }
+  }
+}

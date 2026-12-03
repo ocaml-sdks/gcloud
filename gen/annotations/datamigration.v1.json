@@ -1,0 +1,1473 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of datamigration:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.clouddms.v1"
+    ],
+    "schemas": {
+      "AlloyDbConnectionProfile": {
+        "message": "google.cloud.clouddms.v1.AlloyDbConnectionProfile",
+        "members": {
+          "clusterId": {"class": "scalar"},
+          "settings": {"class": "message"}
+        }
+      },
+      "AlloyDbSettings": {
+        "message": "google.cloud.clouddms.v1.AlloyDbSettings",
+        "members": {
+          "vpcNetwork": {"class": "scalar"},
+          "encryptionConfig": {"class": "message"},
+          "initialUser": {"class": "message"},
+          "labels": {"class": "map"},
+          "primaryInstanceSettings": {"class": "message"}
+        },
+        "unmatched": ["databaseVersion"]
+      },
+      "ApplyConversionWorkspaceRequest": {
+        "message": "google.cloud.clouddms.v1.ApplyConversionWorkspaceRequest",
+        "members": {
+          "autoCommit": {"class": "scalar"},
+          "connectionProfile": {"class": "oneof", "oneof": "destination"},
+          "filter": {"class": "scalar"},
+          "dryRun": {"class": "scalar"}
+        }
+      },
+      "ApplyHash": {
+        "message": "google.cloud.clouddms.v1.ApplyHash",
+        "members": {
+          "uuidFromBytes": {"class": "oneof", "wkt": "Empty", "oneof": "hash_function"}
+        }
+      },
+      "ApplyJobDetails": {
+        "message": "google.cloud.clouddms.v1.BackgroundJobLogEntry.ApplyJobDetails",
+        "members": {
+          "connectionProfile": {"class": "scalar"},
+          "filter": {"class": "scalar"}
+        }
+      },
+      "AssignSpecificValue": {
+        "message": "google.cloud.clouddms.v1.AssignSpecificValue",
+        "members": {
+          "value": {"class": "scalar"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "exemptedMembers": {"class": "repeated"},
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"}
+        }
+      },
+      "AuthorizedNetwork": {
+        "message": null,
+        "unmatched": ["cidrRange"]
+      },
+      "BackgroundJobLogEntry": {
+        "message": "google.cloud.clouddms.v1.BackgroundJobLogEntry",
+        "members": {
+          "finishTime": {"class": "message", "wkt": "Timestamp"},
+          "completionComment": {"class": "scalar"},
+          "seedJobDetails": {"class": "oneof", "oneof": "job_details"},
+          "completionState": {"class": "enum", "zero": "JOB_COMPLETION_STATE_UNSPECIFIED"},
+          "jobType": {"class": "enum", "zero": "BACKGROUND_JOB_TYPE_UNSPECIFIED"},
+          "convertJobDetails": {"class": "oneof", "oneof": "job_details"},
+          "applyJobDetails": {"class": "oneof", "oneof": "job_details"},
+          "requestAutocommit": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "importRulesJobDetails": {"class": "oneof", "oneof": "job_details"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "BadRequest": {
+        "message": null,
+        "unmatched": ["fieldViolations"]
+      },
+      "BinaryLogParser": {
+        "message": null,
+        "unmatched": ["logFileDirectories", "oracleAsmLogFileAccess"]
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "CloudSqlConnectionProfile": {
+        "message": "google.cloud.clouddms.v1.CloudSqlConnectionProfile",
+        "members": {
+          "publicIp": {"class": "scalar"},
+          "privateIp": {"class": "scalar"},
+          "settings": {"class": "message"},
+          "cloudSqlId": {"class": "scalar"},
+          "additionalPublicIp": {"class": "scalar"}
+        }
+      },
+      "CloudSqlSettings": {
+        "message": "google.cloud.clouddms.v1.CloudSqlSettings",
+        "members": {
+          "secondaryZone": {"class": "scalar"},
+          "autoStorageIncrease": {"class": "message", "wrapper": "BoolValue"},
+          "rootPassword": {"class": "scalar"},
+          "cmekKeyName": {"class": "scalar"},
+          "databaseVersion": {"class": "enum", "zero": "SQL_DATABASE_VERSION_UNSPECIFIED"},
+          "databaseFlags": {"class": "map"},
+          "zone": {"class": "scalar"},
+          "userLabels": {"class": "map"},
+          "collation": {"class": "scalar"},
+          "rootPasswordSet": {"class": "scalar"},
+          "edition": {"class": "enum", "zero": "EDITION_UNSPECIFIED"},
+          "dataDiskType": {"class": "enum", "zero": "SQL_DATA_DISK_TYPE_UNSPECIFIED"},
+          "availabilityType": {"class": "enum", "zero": "SQL_AVAILABILITY_TYPE_UNSPECIFIED"},
+          "ipConfig": {"class": "message"},
+          "tier": {"class": "scalar"},
+          "dataDiskSizeGb": {"class": "message", "wrapper": "Int64Value"},
+          "sourceId": {"class": "scalar"},
+          "activationPolicy": {"class": "enum", "zero": "SQL_ACTIVATION_POLICY_UNSPECIFIED"},
+          "storageAutoResizeLimit": {"class": "message", "wrapper": "Int64Value"}
+        },
+        "unmatched": ["dataCacheConfig", "dataDiskProvisionedIops", "dataDiskProvisionedThroughput", "databaseVersionName"]
+      },
+      "ColumnEntity": {
+        "message": "google.cloud.clouddms.v1.ColumnEntity",
+        "members": {
+          "autoGenerated": {"class": "scalar"},
+          "fractionalSecondsPrecision": {"class": "scalar"},
+          "collation": {"class": "scalar"},
+          "precision": {"class": "scalar"},
+          "dataType": {"class": "scalar"},
+          "setValues": {"class": "repeated"},
+          "array": {"class": "scalar"},
+          "arrayLength": {"class": "scalar"},
+          "customFeatures": {"class": "message", "wkt": "Struct"},
+          "comment": {"class": "scalar"},
+          "ordinalPosition": {"class": "scalar"},
+          "udt": {"class": "scalar"},
+          "scale": {"class": "scalar"},
+          "charset": {"class": "scalar"},
+          "length": {"class": "scalar"},
+          "nullable": {"class": "scalar"},
+          "defaultValue": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["computed"]
+      },
+      "CommitConversionWorkspaceRequest": {
+        "message": "google.cloud.clouddms.v1.CommitConversionWorkspaceRequest",
+        "members": {
+          "commitName": {"class": "scalar"}
+        }
+      },
+      "ConditionalColumnSetValue": {
+        "message": "google.cloud.clouddms.v1.ConditionalColumnSetValue",
+        "members": {
+          "valueTransformation": {"class": "message"},
+          "customFeatures": {"class": "message", "wkt": "Struct"},
+          "sourceNumericFilter": {"class": "oneof", "oneof": "source_filter"},
+          "sourceTextFilter": {"class": "oneof", "oneof": "source_filter"}
+        }
+      },
+      "ConnectionProfile": {
+        "message": "google.cloud.clouddms.v1.ConnectionProfile",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "mysql": {"class": "oneof", "oneof": "connection_profile"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "postgresql": {"class": "oneof", "oneof": "connection_profile"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "cloudsql": {"class": "oneof", "oneof": "connection_profile"},
+          "provider": {"class": "enum", "zero": "DATABASE_PROVIDER_UNSPECIFIED"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "alloydb": {"class": "oneof", "oneof": "connection_profile"},
+          "error": {"class": "message"},
+          "oracle": {"class": "oneof", "oneof": "connection_profile"}
+        },
+        "unmatched": ["role", "satisfiesPzi", "satisfiesPzs", "sqlserver"]
+      },
+      "ConstraintEntity": {
+        "message": "google.cloud.clouddms.v1.ConstraintEntity",
+        "members": {
+          "tableColumns": {"class": "repeated"},
+          "type": {"class": "scalar"},
+          "referenceColumns": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "referenceTable": {"class": "scalar"},
+          "customFeatures": {"class": "message", "wkt": "Struct"},
+          "tableName": {"class": "scalar"}
+        }
+      },
+      "ConversionWorkspace": {
+        "message": "google.cloud.clouddms.v1.ConversionWorkspace",
+        "members": {
+          "source": {"class": "message"},
+          "destination": {"class": "message"},
+          "latestCommitId": {"class": "scalar"},
+          "latestCommitTime": {"class": "message", "wkt": "Timestamp"},
+          "hasUncommittedChanges": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "globalSettings": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["destinationProvider", "latestApplyTime", "latestConvertTime", "sourceProvider"]
+      },
+      "ConversionWorkspaceInfo": {
+        "message": "google.cloud.clouddms.v1.ConversionWorkspaceInfo",
+        "members": {
+          "name": {"class": "scalar"},
+          "commitId": {"class": "scalar"}
+        }
+      },
+      "ConvertConversionWorkspaceRequest": {
+        "message": "google.cloud.clouddms.v1.ConvertConversionWorkspaceRequest",
+        "members": {
+          "autoCommit": {"class": "scalar"},
+          "filter": {"class": "scalar"},
+          "convertFullPath": {"class": "scalar"}
+        }
+      },
+      "ConvertJobDetails": {
+        "message": "google.cloud.clouddms.v1.BackgroundJobLogEntry.ConvertJobDetails",
+        "members": {
+          "filter": {"class": "scalar"}
+        }
+      },
+      "ConvertRowIdToColumn": {
+        "message": "google.cloud.clouddms.v1.ConvertRowIdToColumn",
+        "members": {
+          "onlyIfNoPrimaryKey": {"class": "scalar"}
+        }
+      },
+      "DataCacheConfig": {
+        "message": null,
+        "unmatched": ["dataCacheEnabled"]
+      },
+      "DatabaseEngineInfo": {
+        "message": "google.cloud.clouddms.v1.DatabaseEngineInfo",
+        "members": {
+          "engine": {"class": "enum", "zero": "DATABASE_ENGINE_UNSPECIFIED"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "DatabaseEntity": {
+        "message": "google.cloud.clouddms.v1.DatabaseEntity",
+        "members": {
+          "databaseFunction": {"class": "oneof", "oneof": "entity_body"},
+          "databasePackage": {"class": "oneof", "oneof": "entity_body"},
+          "storedProcedure": {"class": "oneof", "oneof": "entity_body"},
+          "sequence": {"class": "oneof", "oneof": "entity_body"},
+          "synonym": {"class": "oneof", "oneof": "entity_body"},
+          "issues": {"class": "repeated"},
+          "schema": {"class": "oneof", "oneof": "entity_body"},
+          "parentEntity": {"class": "scalar"},
+          "database": {"class": "oneof", "oneof": "entity_body"},
+          "entityDdl": {"class": "repeated"},
+          "entityType": {"class": "enum", "zero": "DATABASE_ENTITY_TYPE_UNSPECIFIED"},
+          "shortName": {"class": "scalar"},
+          "view": {"class": "oneof", "oneof": "entity_body"},
+          "mappings": {"class": "repeated"},
+          "table": {"class": "oneof", "oneof": "entity_body"},
+          "udt": {"class": "oneof", "oneof": "entity_body"},
+          "tree": {"class": "enum", "zero": "TREE_TYPE_UNSPECIFIED"},
+          "materializedView": {"class": "oneof", "oneof": "entity_body"}
+        }
+      },
+      "DatabaseInstanceEntity": {
+        "message": "google.cloud.clouddms.v1.DatabaseInstanceEntity",
+        "members": {
+          "customFeatures": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "DatabaseType": {
+        "message": "google.cloud.clouddms.v1.DatabaseType",
+        "members": {
+          "engine": {"class": "enum", "zero": "DATABASE_ENGINE_UNSPECIFIED"},
+          "provider": {"class": "enum", "zero": "DATABASE_PROVIDER_UNSPECIFIED"}
+        }
+      },
+      "DebugInfo": {
+        "message": null,
+        "unmatched": ["detail", "stackEntries"]
+      },
+      "DescribeConversionWorkspaceRevisionsResponse": {
+        "message": "google.cloud.clouddms.v1.DescribeConversionWorkspaceRevisionsResponse",
+        "members": {
+          "revisions": {"class": "repeated"}
+        }
+      },
+      "DescribeDatabaseEntitiesResponse": {
+        "message": "google.cloud.clouddms.v1.DescribeDatabaseEntitiesResponse",
+        "members": {
+          "databaseEntities": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "DoubleComparisonFilter": {
+        "message": "google.cloud.clouddms.v1.DoubleComparisonFilter",
+        "members": {
+          "value": {"class": "scalar"},
+          "valueComparison": {"class": "enum", "zero": "VALUE_COMPARISON_UNSPECIFIED"}
+        }
+      },
+      "DumpFlag": {
+        "message": "google.cloud.clouddms.v1.MigrationJob.DumpFlag",
+        "members": {
+          "name": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "DumpFlags": {
+        "message": "google.cloud.clouddms.v1.MigrationJob.DumpFlags",
+        "members": {
+          "dumpFlags": {"class": "repeated"}
+        }
+      },
+      "EncryptionConfig": {
+        "message": "google.cloud.clouddms.v1.AlloyDbSettings.EncryptionConfig",
+        "members": {
+          "kmsKeyName": {"class": "scalar"}
+        }
+      },
+      "EntityDdl": {
+        "message": "google.cloud.clouddms.v1.EntityDdl",
+        "members": {
+          "issueId": {"class": "repeated"},
+          "entity": {"class": "scalar"},
+          "ddl": {"class": "scalar"},
+          "ddlType": {"class": "scalar"},
+          "entityType": {"class": "enum", "zero": "DATABASE_ENTITY_TYPE_UNSPECIFIED"}
+        },
+        "unmatched": ["ddlKind", "editedDdlKind"]
+      },
+      "EntityId": {
+        "message": null,
+        "unmatched": ["parentName", "parentType", "shortName", "type"]
+      },
+      "EntityIssue": {
+        "message": "google.cloud.clouddms.v1.EntityIssue",
+        "members": {
+          "severity": {"class": "enum", "zero": "ISSUE_SEVERITY_UNSPECIFIED"},
+          "id": {"class": "scalar"},
+          "position": {"class": "optional"},
+          "message": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "ISSUE_TYPE_UNSPECIFIED"},
+          "code": {"class": "scalar"},
+          "entityType": {"class": "enum", "zero": "DATABASE_ENTITY_TYPE_UNSPECIFIED"},
+          "ddl": {"class": "optional"}
+        }
+      },
+      "EntityMapping": {
+        "message": "google.cloud.clouddms.v1.EntityMapping",
+        "members": {
+          "sourceType": {"class": "enum", "zero": "DATABASE_ENTITY_TYPE_UNSPECIFIED"},
+          "draftType": {"class": "enum", "zero": "DATABASE_ENTITY_TYPE_UNSPECIFIED"},
+          "draftEntity": {"class": "scalar"},
+          "sourceEntity": {"class": "scalar"},
+          "mappingLog": {"class": "repeated"}
+        }
+      },
+      "EntityMappingLogEntry": {
+        "message": "google.cloud.clouddms.v1.EntityMappingLogEntry",
+        "members": {
+          "ruleRevisionId": {"class": "scalar"},
+          "ruleId": {"class": "scalar"},
+          "mappingComment": {"class": "scalar"}
+        }
+      },
+      "EntityMove": {
+        "message": "google.cloud.clouddms.v1.EntityMove",
+        "members": {
+          "newSchema": {"class": "scalar"}
+        }
+      },
+      "EntityStatusView": {
+        "message": null,
+        "unmatched": ["dependencies", "draftDdlKind", "draftEntity", "editedDdlKind", "issues", "resolvedIssues", "sourceEntity", "testedEntity", "wasApplied"]
+      },
+      "ErrorInfo": {
+        "message": null,
+        "unmatched": ["domain", "metadata", "reason"]
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"}
+        }
+      },
+      "FetchEntitiesStatusViewResponse": {
+        "message": null,
+        "unmatched": ["entities", "nextPageToken"]
+      },
+      "FetchIssuesResponse": {
+        "message": null,
+        "unmatched": ["issues", "nextPageToken"]
+      },
+      "FetchIssuesResponseIssuePosition": {
+        "message": null,
+        "unmatched": ["column", "length", "line", "offset"]
+      },
+      "FetchStaticIpsResponse": {
+        "message": "google.cloud.clouddms.v1.FetchStaticIpsResponse",
+        "members": {
+          "staticIps": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "FieldViolation": {
+        "message": null,
+        "unmatched": ["description", "field", "localizedMessage", "reason"]
+      },
+      "FilterTableColumns": {
+        "message": "google.cloud.clouddms.v1.FilterTableColumns",
+        "members": {
+          "includeColumns": {"class": "repeated"},
+          "excludeColumns": {"class": "repeated"}
+        }
+      },
+      "ForwardSshTunnelConnectivity": {
+        "message": "google.cloud.clouddms.v1.ForwardSshTunnelConnectivity",
+        "members": {
+          "password": {"class": "oneof", "oneof": "authentication_method"},
+          "username": {"class": "scalar"},
+          "privateKey": {"class": "oneof", "oneof": "authentication_method"},
+          "port": {"class": "scalar"},
+          "hostname": {"class": "scalar"}
+        }
+      },
+      "FunctionEntity": {
+        "message": "google.cloud.clouddms.v1.FunctionEntity",
+        "members": {
+          "customFeatures": {"class": "message", "wkt": "Struct"},
+          "sqlCode": {"class": "scalar"}
+        }
+      },
+      "GcsSource": {
+        "message": null,
+        "unmatched": ["bucket", "prefix"]
+      },
+      "GenerateSshScriptRequest": {
+        "message": "google.cloud.clouddms.v1.GenerateSshScriptRequest",
+        "members": {
+          "vmSelectionConfig": {"class": "oneof", "oneof": "vm_config"},
+          "vmCreationConfig": {"class": "oneof", "oneof": "vm_config"},
+          "vmPort": {"class": "scalar"},
+          "vm": {"class": "scalar"}
+        }
+      },
+      "GenerateTcpProxyScriptRequest": {
+        "message": "google.cloud.clouddms.v1.GenerateTcpProxyScriptRequest",
+        "members": {
+          "vmMachineType": {"class": "scalar"},
+          "vmName": {"class": "scalar"},
+          "vmSubnet": {"class": "scalar"},
+          "vmZone": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudClouddmsV1OperationMetadata": {
+        "message": "google.cloud.clouddms.v1.OperationMetadata",
+        "members": {
+          "statusMessage": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["metadata"]
+      },
+      "Help": {
+        "message": null,
+        "unmatched": ["links"]
+      },
+      "HeterogeneousMetadata": {
+        "message": null,
+        "unmatched": ["unsupportedEventsCount"]
+      },
+      "ImportMappingRulesRequest": {
+        "message": "google.cloud.clouddms.v1.ImportMappingRulesRequest",
+        "members": {
+          "rulesFormat": {"class": "enum", "zero": "IMPORT_RULES_FILE_FORMAT_UNSPECIFIED"},
+          "autoCommit": {"class": "scalar"},
+          "rulesFiles": {"class": "repeated"}
+        }
+      },
+      "ImportRulesJobDetails": {
+        "message": "google.cloud.clouddms.v1.BackgroundJobLogEntry.ImportRulesJobDetails",
+        "members": {
+          "files": {"class": "repeated"},
+          "fileFormat": {"class": "enum", "zero": "IMPORT_RULES_FILE_FORMAT_UNSPECIFIED"}
+        }
+      },
+      "IndexEntity": {
+        "message": "google.cloud.clouddms.v1.IndexEntity",
+        "members": {
+          "customFeatures": {"class": "message", "wkt": "Struct"},
+          "name": {"class": "scalar"},
+          "tableColumns": {"class": "repeated"},
+          "type": {"class": "scalar"},
+          "unique": {"class": "scalar"}
+        },
+        "unmatched": ["tableColumnsDescending"]
+      },
+      "InstanceNetworkConfig": {
+        "message": null,
+        "unmatched": ["authorizedExternalNetworks", "enableOutboundPublicIp", "enablePublicIp"]
+      },
+      "IntComparisonFilter": {
+        "message": "google.cloud.clouddms.v1.IntComparisonFilter",
+        "members": {
+          "valueComparison": {"class": "enum", "zero": "VALUE_COMPARISON_UNSPECIFIED"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "Issue": {
+        "message": null,
+        "unmatched": ["categoryId", "entityFullName", "entityType", "groupId", "id", "issueOrigin", "issueState", "message", "position", "severity", "type"]
+      },
+      "IssueAggregateData": {
+        "message": null,
+        "unmatched": ["errorCount", "infoCount", "warningCount"]
+      },
+      "Link": {
+        "message": null,
+        "unmatched": ["description", "url"]
+      },
+      "ListConnectionProfilesResponse": {
+        "message": "google.cloud.clouddms.v1.ListConnectionProfilesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "connectionProfiles": {"class": "repeated"}
+        }
+      },
+      "ListConversionWorkspacesResponse": {
+        "message": "google.cloud.clouddms.v1.ListConversionWorkspacesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "conversionWorkspaces": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListMappingRulesResponse": {
+        "message": "google.cloud.clouddms.v1.ListMappingRulesResponse",
+        "members": {
+          "mappingRules": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListMigrationJobObjectsResponse": {
+        "message": null,
+        "unmatched": ["migrationJobObjects", "nextPageToken"]
+      },
+      "ListMigrationJobsResponse": {
+        "message": "google.cloud.clouddms.v1.ListMigrationJobsResponse",
+        "members": {
+          "migrationJobs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListPrivateConnectionsResponse": {
+        "message": "google.cloud.clouddms.v1.ListPrivateConnectionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "privateConnections": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "LocalizedMessage": {
+        "message": null,
+        "unmatched": ["locale", "message"]
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "LogFileDirectories": {
+        "message": null,
+        "unmatched": ["archivedLogDirectory", "onlineLogDirectory"]
+      },
+      "LookupMigrationJobObjectRequest": {
+        "message": null,
+        "unmatched": ["sourceObjectIdentifier"]
+      },
+      "MachineConfig": {
+        "message": "google.cloud.clouddms.v1.AlloyDbSettings.PrimaryInstanceSettings.MachineConfig",
+        "members": {
+          "cpuCount": {"class": "scalar"}
+        },
+        "unmatched": ["machineType"]
+      },
+      "MappingRule": {
+        "message": "google.cloud.clouddms.v1.MappingRule",
+        "members": {
+          "multiEntityRename": {"class": "oneof", "oneof": "details"},
+          "entityMove": {"class": "oneof", "oneof": "details"},
+          "convertRowidColumn": {"class": "oneof", "oneof": "details"},
+          "setTablePrimaryKey": {"class": "oneof", "oneof": "details"},
+          "name": {"class": "scalar"},
+          "filterTableColumns": {"class": "oneof", "oneof": "details"},
+          "revisionCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "singleEntityRename": {"class": "oneof", "oneof": "details"},
+          "conditionalColumnSetValue": {"class": "oneof", "oneof": "details"},
+          "revisionId": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "multiColumnDataTypeChange": {"class": "oneof", "oneof": "details"},
+          "ruleOrder": {"class": "scalar"},
+          "singleColumnChange": {"class": "oneof", "oneof": "details"},
+          "singlePackageChange": {"class": "oneof", "oneof": "details"},
+          "displayName": {"class": "scalar"},
+          "filter": {"class": "message"},
+          "sourceSqlChange": {"class": "oneof", "oneof": "details"},
+          "ruleScope": {"class": "enum", "zero": "DATABASE_ENTITY_TYPE_UNSPECIFIED"}
+        }
+      },
+      "MappingRuleFilter": {
+        "message": "google.cloud.clouddms.v1.MappingRuleFilter",
+        "members": {
+          "parentEntity": {"class": "scalar"},
+          "entityNamePrefix": {"class": "scalar"},
+          "entityNameSuffix": {"class": "scalar"},
+          "entityNameContains": {"class": "scalar"},
+          "entities": {"class": "repeated"}
+        }
+      },
+      "MaterializedViewEntity": {
+        "message": "google.cloud.clouddms.v1.MaterializedViewEntity",
+        "members": {
+          "customFeatures": {"class": "message", "wkt": "Struct"},
+          "sqlCode": {"class": "scalar"}
+        },
+        "unmatched": ["indices"]
+      },
+      "MigrationJob": {
+        "message": "google.cloud.clouddms.v1.MigrationJob",
+        "members": {
+          "performanceConfig": {"class": "message"},
+          "error": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "filter": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "cmekKeyName": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "dumpFlags": {"class": "message"},
+          "phase": {"class": "enum", "zero": "PHASE_UNSPECIFIED"},
+          "destinationDatabase": {"class": "message"},
+          "conversionWorkspace": {"class": "message"},
+          "reverseSshConnectivity": {"class": "oneof", "oneof": "connectivity"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "duration": {"class": "message", "wkt": "Duration"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "destination": {"class": "scalar"},
+          "dumpPath": {"class": "scalar"},
+          "staticIpConnectivity": {"class": "oneof", "oneof": "connectivity"},
+          "sourceDatabase": {"class": "message"},
+          "vpcPeeringConnectivity": {"class": "oneof", "oneof": "connectivity"},
+          "source": {"class": "scalar"}
+        },
+        "unmatched": ["dumpType", "mysqlHomogeneousConfig", "objectsConfig", "oracleToPostgresConfig", "originalMigrationName", "postgresHomogeneousConfig", "postgresToSqlserverConfig", "purpose", "satisfiesPzi", "satisfiesPzs", "sqlserverHomogeneousMigrationJobConfig", "sqlserverToPostgresConfig"]
+      },
+      "MigrationJobObject": {
+        "message": null,
+        "unmatched": ["createTime", "error", "heterogeneousMetadata", "name", "phase", "sourceObject", "state", "updateTime"]
+      },
+      "MigrationJobObjectsConfig": {
+        "message": null,
+        "unmatched": ["sourceObjectsConfig"]
+      },
+      "MigrationJobVerificationError": {
+        "message": "google.cloud.clouddms.v1.MigrationJobVerificationError",
+        "members": {
+          "errorDetailMessage": {"class": "scalar"},
+          "errorCode": {"class": "enum", "zero": "ERROR_CODE_UNSPECIFIED"},
+          "errorMessage": {"class": "scalar"}
+        }
+      },
+      "MultiColumnDatatypeChange": {
+        "message": "google.cloud.clouddms.v1.MultiColumnDatatypeChange",
+        "members": {
+          "sourceTextFilter": {"class": "oneof", "oneof": "source_filter"},
+          "overrideScale": {"class": "scalar"},
+          "sourceDataTypeFilter": {"class": "scalar"},
+          "overridePrecision": {"class": "scalar"},
+          "overrideLength": {"class": "scalar"},
+          "customFeatures": {"class": "message", "wkt": "Struct"},
+          "overrideFractionalSecondsPrecision": {"class": "scalar"},
+          "sourceNumericFilter": {"class": "oneof", "oneof": "source_filter"},
+          "newDataType": {"class": "scalar"}
+        }
+      },
+      "MultiEntityRename": {
+        "message": "google.cloud.clouddms.v1.MultiEntityRename",
+        "members": {
+          "newNamePattern": {"class": "scalar"},
+          "sourceNameTransformation": {"class": "enum", "zero": "ENTITY_NAME_TRANSFORMATION_UNSPECIFIED"}
+        }
+      },
+      "MySqlConnectionProfile": {
+        "message": "google.cloud.clouddms.v1.MySqlConnectionProfile",
+        "members": {
+          "username": {"class": "scalar"},
+          "passwordSet": {"class": "scalar"},
+          "cloudSqlId": {"class": "scalar"},
+          "password": {"class": "scalar"},
+          "host": {"class": "scalar"},
+          "port": {"class": "scalar"},
+          "ssl": {"class": "message"}
+        },
+        "unmatched": ["privateConnectivity", "privateServiceConnectConnectivity", "staticServiceIpConnectivity"]
+      },
+      "MySqlHomogeneousConfig": {
+        "message": null,
+        "unmatched": ["isPrimaryDestination"]
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "OracleAsmConfig": {
+        "message": null,
+        "unmatched": ["asmService", "hostname", "password", "passwordSet", "port", "ssl", "username"]
+      },
+      "OracleConnectionProfile": {
+        "message": "google.cloud.clouddms.v1.OracleConnectionProfile",
+        "members": {
+          "password": {"class": "scalar"},
+          "port": {"class": "scalar"},
+          "passwordSet": {"class": "scalar"},
+          "ssl": {"class": "message"},
+          "databaseService": {"class": "scalar"},
+          "host": {"class": "scalar"},
+          "username": {"class": "scalar"},
+          "staticServiceIpConnectivity": {"class": "oneof", "oneof": "connectivity"},
+          "forwardSshConnectivity": {"class": "oneof", "oneof": "connectivity"},
+          "privateConnectivity": {"class": "oneof", "oneof": "connectivity"}
+        },
+        "unmatched": ["oracleAsmConfig"]
+      },
+      "OracleSourceConfig": {
+        "message": null,
+        "unmatched": ["binaryLogParser", "cdcStartPosition", "logMiner", "maxConcurrentCdcConnections", "maxConcurrentFullDumpConnections", "skipFullDump"]
+      },
+      "OracleToPostgresConfig": {
+        "message": null,
+        "unmatched": ["oracleSourceConfig", "postgresDestinationConfig"]
+      },
+      "PackageEntity": {
+        "message": "google.cloud.clouddms.v1.PackageEntity",
+        "members": {
+          "customFeatures": {"class": "message", "wkt": "Struct"},
+          "packageSqlCode": {"class": "scalar"},
+          "packageBody": {"class": "scalar"}
+        }
+      },
+      "PerformanceConfig": {
+        "message": "google.cloud.clouddms.v1.MigrationJob.PerformanceConfig",
+        "members": {
+          "dumpParallelLevel": {"class": "enum", "zero": "DUMP_PARALLEL_LEVEL_UNSPECIFIED"}
+        },
+        "unmatched": ["loadParallelLevel"]
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "version": {"class": "scalar"},
+          "bindings": {"class": "repeated"},
+          "auditConfigs": {"class": "repeated"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "Position": {
+        "message": "google.cloud.clouddms.v1.EntityIssue.Position",
+        "members": {
+          "line": {"class": "scalar"},
+          "column": {"class": "scalar"},
+          "offset": {"class": "scalar"},
+          "length": {"class": "scalar"}
+        }
+      },
+      "PostgreSqlConnectionProfile": {
+        "message": "google.cloud.clouddms.v1.PostgreSqlConnectionProfile",
+        "members": {
+          "staticIpConnectivity": {"class": "oneof", "oneof": "connectivity"},
+          "cloudSqlId": {"class": "scalar"},
+          "password": {"class": "scalar"},
+          "networkArchitecture": {"class": "enum", "zero": "NETWORK_ARCHITECTURE_UNSPECIFIED"},
+          "passwordSet": {"class": "scalar"},
+          "privateServiceConnectConnectivity": {"class": "oneof", "oneof": "connectivity"},
+          "username": {"class": "scalar"},
+          "ssl": {"class": "message"},
+          "host": {"class": "scalar"},
+          "port": {"class": "scalar"}
+        },
+        "unmatched": ["alloydbClusterId", "database", "enableIamAuthentication", "forwardSshConnectivity", "privateConnectivity"]
+      },
+      "PostgresDestinationConfig": {
+        "message": null,
+        "unmatched": ["maxConcurrentConnections", "transactionTimeout"]
+      },
+      "PostgresHomogeneousConfig": {
+        "message": null,
+        "unmatched": ["isNativeLogical", "maxAdditionalSubscriptions"]
+      },
+      "PostgresSourceConfig": {
+        "message": null,
+        "unmatched": ["skipFullDump"]
+      },
+      "PostgresToSqlServerConfig": {
+        "message": null,
+        "unmatched": ["postgresSourceConfig", "sqlserverDestinationConfig"]
+      },
+      "PreconditionFailure": {
+        "message": null,
+        "unmatched": ["violations"]
+      },
+      "PreconditionFailureViolation": {
+        "message": null,
+        "unmatched": ["description", "subject", "type"]
+      },
+      "PrimaryInstanceSettings": {
+        "message": "google.cloud.clouddms.v1.AlloyDbSettings.PrimaryInstanceSettings",
+        "members": {
+          "labels": {"class": "map"},
+          "databaseFlags": {"class": "map"},
+          "machineConfig": {"class": "message"},
+          "privateIp": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        },
+        "unmatched": ["instanceNetworkConfig", "outboundPublicIpAddresses"]
+      },
+      "PrivateConnection": {
+        "message": "google.cloud.clouddms.v1.PrivateConnection",
+        "members": {
+          "labels": {"class": "map"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "displayName": {"class": "scalar"},
+          "error": {"class": "message"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "vpcPeeringConfig": {"class": "oneof", "oneof": "connectivity"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["pscInterfaceConfig", "reservedPublicIpConfig", "satisfiesPzi", "satisfiesPzs"]
+      },
+      "PrivateConnectivity": {
+        "message": "google.cloud.clouddms.v1.PrivateConnectivity",
+        "members": {
+          "privateConnection": {"class": "scalar"}
+        }
+      },
+      "PrivateServiceConnectConnectivity": {
+        "message": "google.cloud.clouddms.v1.PrivateServiceConnectConnectivity",
+        "members": {
+          "serviceAttachment": {"class": "scalar"}
+        }
+      },
+      "PromoteMigrationJobRequest": {
+        "message": null,
+        "unmatched": ["failback", "objectsFilter"]
+      },
+      "PscInterfaceConfig": {
+        "message": null,
+        "unmatched": ["networkAttachment"]
+      },
+      "QuotaFailure": {
+        "message": null,
+        "unmatched": ["violations"]
+      },
+      "QuotaFailureViolation": {
+        "message": null,
+        "unmatched": ["apiService", "description", "futureQuotaValue", "quotaDimensions", "quotaId", "quotaMetric", "quotaValue", "subject"]
+      },
+      "RequestInfo": {
+        "message": null,
+        "unmatched": ["requestId", "servingData"]
+      },
+      "ReservedPublicIpConfig": {
+        "message": null,
+        "unmatched": ["egressPublicIps", "natIpsCount"]
+      },
+      "ResourceInfo": {
+        "message": null,
+        "unmatched": ["description", "owner", "resourceName", "resourceType"]
+      },
+      "RestartMigrationJobRequest": {
+        "message": "google.cloud.clouddms.v1.RestartMigrationJobRequest",
+        "members": {
+          "skipValidation": {"class": "scalar"}
+        },
+        "unmatched": ["objectsFilter", "restartFailedObjects"]
+      },
+      "ResumeMigrationJobRequest": {
+        "message": null,
+        "unmatched": ["skipValidation"]
+      },
+      "RetryInfo": {
+        "message": null,
+        "unmatched": ["retryDelay"]
+      },
+      "ReverseSshConnectivity": {
+        "message": "google.cloud.clouddms.v1.ReverseSshConnectivity",
+        "members": {
+          "vmPort": {"class": "scalar"},
+          "vmIp": {"class": "scalar"},
+          "vpc": {"class": "scalar"},
+          "vm": {"class": "scalar"}
+        }
+      },
+      "RoundToScale": {
+        "message": "google.cloud.clouddms.v1.RoundToScale",
+        "members": {
+          "scale": {"class": "scalar"}
+        }
+      },
+      "RulesFile": {
+        "message": "google.cloud.clouddms.v1.ImportMappingRulesRequest.RulesFile",
+        "members": {
+          "rulesSourceFilename": {"class": "scalar"},
+          "rulesContent": {"class": "scalar"}
+        }
+      },
+      "SchemaEntity": {
+        "message": "google.cloud.clouddms.v1.SchemaEntity",
+        "members": {
+          "customFeatures": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "SearchBackgroundJobsResponse": {
+        "message": "google.cloud.clouddms.v1.SearchBackgroundJobsResponse",
+        "members": {
+          "jobs": {"class": "repeated"}
+        }
+      },
+      "SeedConversionWorkspaceRequest": {
+        "message": "google.cloud.clouddms.v1.SeedConversionWorkspaceRequest",
+        "members": {
+          "sourceConnectionProfile": {"class": "oneof", "oneof": "seed_from"},
+          "destinationConnectionProfile": {"class": "oneof", "oneof": "seed_from"},
+          "autoCommit": {"class": "scalar"}
+        },
+        "unmatched": ["gcsSource"]
+      },
+      "SeedJobDetails": {
+        "message": "google.cloud.clouddms.v1.BackgroundJobLogEntry.SeedJobDetails",
+        "members": {
+          "connectionProfile": {"class": "scalar"}
+        }
+      },
+      "SequenceEntity": {
+        "message": "google.cloud.clouddms.v1.SequenceEntity",
+        "members": {
+          "startValue": {"class": "scalar"},
+          "cache": {"class": "scalar"},
+          "customFeatures": {"class": "message", "wkt": "Struct"},
+          "cycle": {"class": "scalar"},
+          "maxValue": {"class": "scalar"},
+          "minValue": {"class": "scalar"},
+          "increment": {"class": "scalar"}
+        }
+      },
+      "SetDraftEntityDdlRequest": {
+        "message": null,
+        "unmatched": ["basedOnDdlKind", "ddl", "ddlKind", "entityName", "entityType", "explanation"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "policy": {"class": "message"}
+        }
+      },
+      "SetTablePrimaryKey": {
+        "message": "google.cloud.clouddms.v1.SetTablePrimaryKey",
+        "members": {
+          "primaryKeyColumns": {"class": "repeated"},
+          "primaryKey": {"class": "scalar"}
+        }
+      },
+      "SingleColumnChange": {
+        "message": "google.cloud.clouddms.v1.SingleColumnChange",
+        "members": {
+          "nullable": {"class": "scalar"},
+          "udt": {"class": "scalar"},
+          "charset": {"class": "scalar"},
+          "customFeatures": {"class": "message", "wkt": "Struct"},
+          "array": {"class": "scalar"},
+          "arrayLength": {"class": "scalar"},
+          "autoGenerated": {"class": "scalar"},
+          "precision": {"class": "scalar"},
+          "dataType": {"class": "scalar"},
+          "fractionalSecondsPrecision": {"class": "scalar"},
+          "comment": {"class": "scalar"},
+          "collation": {"class": "scalar"},
+          "scale": {"class": "scalar"},
+          "length": {"class": "scalar"},
+          "setValues": {"class": "repeated"}
+        }
+      },
+      "SingleEntityRename": {
+        "message": "google.cloud.clouddms.v1.SingleEntityRename",
+        "members": {
+          "newName": {"class": "scalar"}
+        }
+      },
+      "SinglePackageChange": {
+        "message": "google.cloud.clouddms.v1.SinglePackageChange",
+        "members": {
+          "packageBody": {"class": "scalar"},
+          "packageDescription": {"class": "scalar"}
+        }
+      },
+      "SourceNumericFilter": {
+        "message": "google.cloud.clouddms.v1.SourceNumericFilter",
+        "members": {
+          "sourceMinScaleFilter": {"class": "scalar"},
+          "sourceMinPrecisionFilter": {"class": "scalar"},
+          "sourceMaxScaleFilter": {"class": "scalar"},
+          "numericFilterOption": {"class": "enum", "zero": "NUMERIC_FILTER_OPTION_UNSPECIFIED"},
+          "sourceMaxPrecisionFilter": {"class": "scalar"}
+        }
+      },
+      "SourceObjectConfig": {
+        "message": null,
+        "unmatched": ["objectIdentifier"]
+      },
+      "SourceObjectIdentifier": {
+        "message": null,
+        "unmatched": ["database", "schema", "table", "type"]
+      },
+      "SourceObjectsConfig": {
+        "message": null,
+        "unmatched": ["excludedObjectConfigs", "objectConfigs", "objectsSelectionType"]
+      },
+      "SourceSqlChange": {
+        "message": "google.cloud.clouddms.v1.SourceSqlChange",
+        "members": {
+          "sqlCode": {"class": "scalar"}
+        }
+      },
+      "SourceTextFilter": {
+        "message": "google.cloud.clouddms.v1.SourceTextFilter",
+        "members": {
+          "sourceMinLengthFilter": {"class": "scalar"},
+          "sourceMaxLengthFilter": {"class": "scalar"}
+        }
+      },
+      "SqlAclEntry": {
+        "message": "google.cloud.clouddms.v1.SqlAclEntry",
+        "members": {
+          "value": {"class": "scalar"},
+          "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"},
+          "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"},
+          "label": {"class": "scalar"}
+        }
+      },
+      "SqlIpConfig": {
+        "message": "google.cloud.clouddms.v1.SqlIpConfig",
+        "members": {
+          "authorizedNetworks": {"class": "repeated"},
+          "requireSsl": {"class": "message", "wrapper": "BoolValue"},
+          "privateNetwork": {"class": "scalar"},
+          "enableIpv4": {"class": "message", "wrapper": "BoolValue"},
+          "allocatedIpRange": {"class": "scalar"}
+        }
+      },
+      "SqlServerBackups": {
+        "message": null,
+        "unmatched": ["gcsBucket", "gcsPrefix"]
+      },
+      "SqlServerConnectionProfile": {
+        "message": null,
+        "unmatched": ["backups", "cloudSqlId", "cloudSqlProjectId", "database", "dbmPort", "forwardSshConnectivity", "host", "password", "passwordSet", "port", "privateConnectivity", "privateServiceConnectConnectivity", "ssl", "staticIpConnectivity", "username"]
+      },
+      "SqlServerDagConfig": {
+        "message": null,
+        "unmatched": ["linkedServer", "sourceAg"]
+      },
+      "SqlServerDatabaseBackup": {
+        "message": null,
+        "unmatched": ["database", "encryptionOptions"]
+      },
+      "SqlServerDestinationConfig": {
+        "message": null,
+        "unmatched": ["maxConcurrentConnections", "transactionTimeout"]
+      },
+      "SqlServerEncryptionOptions": {
+        "message": null,
+        "unmatched": ["certPath", "pvkPassword", "pvkPath"]
+      },
+      "SqlServerHomogeneousMigrationJobConfig": {
+        "message": null,
+        "unmatched": ["backupFilePattern", "dagConfig", "databaseBackups", "promoteWhenReady", "useDiffBackup"]
+      },
+      "SqlServerSourceConfig": {
+        "message": null,
+        "unmatched": ["cdcStartPosition", "maxConcurrentCdcConnections", "maxConcurrentFullDumpConnections", "skipFullDump"]
+      },
+      "SqlServerToPostgresConfig": {
+        "message": null,
+        "unmatched": ["postgresDestinationConfig", "sqlserverSourceConfig"]
+      },
+      "SshScript": {
+        "message": "google.cloud.clouddms.v1.SshScript",
+        "members": {
+          "script": {"class": "scalar"}
+        }
+      },
+      "SslConfig": {
+        "message": "google.cloud.clouddms.v1.SslConfig",
+        "members": {
+          "clientKey": {"class": "scalar"},
+          "caCertificate": {"class": "scalar"},
+          "clientCertificate": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "SSL_TYPE_UNSPECIFIED"}
+        },
+        "unmatched": ["sslFlags"]
+      },
+      "StartMigrationJobRequest": {
+        "message": "google.cloud.clouddms.v1.StartMigrationJobRequest",
+        "members": {
+          "skipValidation": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "StoredProcedureEntity": {
+        "message": "google.cloud.clouddms.v1.StoredProcedureEntity",
+        "members": {
+          "customFeatures": {"class": "message", "wkt": "Struct"},
+          "sqlCode": {"class": "scalar"}
+        }
+      },
+      "SynonymEntity": {
+        "message": "google.cloud.clouddms.v1.SynonymEntity",
+        "members": {
+          "customFeatures": {"class": "message", "wkt": "Struct"},
+          "sourceEntity": {"class": "scalar"},
+          "sourceType": {"class": "enum", "zero": "DATABASE_ENTITY_TYPE_UNSPECIFIED"}
+        }
+      },
+      "TableEntity": {
+        "message": "google.cloud.clouddms.v1.TableEntity",
+        "members": {
+          "columns": {"class": "repeated"},
+          "comment": {"class": "scalar"},
+          "indices": {"class": "repeated"},
+          "constraints": {"class": "repeated"},
+          "customFeatures": {"class": "message", "wkt": "Struct"},
+          "triggers": {"class": "repeated"}
+        }
+      },
+      "TcpProxyScript": {
+        "message": "google.cloud.clouddms.v1.TcpProxyScript",
+        "members": {
+          "script": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TriggerEntity": {
+        "message": "google.cloud.clouddms.v1.TriggerEntity",
+        "members": {
+          "sqlCode": {"class": "scalar"},
+          "triggerType": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "triggeringEvents": {"class": "repeated"},
+          "customFeatures": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "UDTEntity": {
+        "message": "google.cloud.clouddms.v1.UDTEntity",
+        "members": {
+          "customFeatures": {"class": "message", "wkt": "Struct"},
+          "udtBody": {"class": "scalar"},
+          "udtSqlCode": {"class": "scalar"}
+        }
+      },
+      "UserPassword": {
+        "message": "google.cloud.clouddms.v1.AlloyDbSettings.UserPassword",
+        "members": {
+          "user": {"class": "scalar"},
+          "passwordSet": {"class": "scalar"},
+          "password": {"class": "scalar"}
+        }
+      },
+      "ValueListFilter": {
+        "message": "google.cloud.clouddms.v1.ValueListFilter",
+        "members": {
+          "valuePresentList": {"class": "enum", "zero": "VALUE_PRESENT_IN_LIST_UNSPECIFIED"},
+          "ignoreCase": {"class": "scalar"},
+          "values": {"class": "repeated"}
+        }
+      },
+      "ValueTransformation": {
+        "message": "google.cloud.clouddms.v1.ValueTransformation",
+        "members": {
+          "valueList": {"class": "oneof", "oneof": "filter"},
+          "doubleComparison": {"class": "oneof", "oneof": "filter"},
+          "isNull": {"class": "oneof", "wkt": "Empty", "oneof": "filter"},
+          "assignMinValue": {"class": "oneof", "wkt": "Empty", "oneof": "action"},
+          "assignMaxValue": {"class": "oneof", "wkt": "Empty", "oneof": "action"},
+          "roundScale": {"class": "oneof", "oneof": "action"},
+          "assignNull": {"class": "oneof", "wkt": "Empty", "oneof": "action"},
+          "intComparison": {"class": "oneof", "oneof": "filter"},
+          "applyHash": {"class": "oneof", "oneof": "action"},
+          "assignSpecificValue": {"class": "oneof", "oneof": "action"}
+        }
+      },
+      "VerifyMigrationJobRequest": {
+        "message": "google.cloud.clouddms.v1.VerifyMigrationJobRequest",
+        "members": {
+          "migrationJob": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "ViewEntity": {
+        "message": "google.cloud.clouddms.v1.ViewEntity",
+        "members": {
+          "sqlCode": {"class": "scalar"},
+          "constraints": {"class": "repeated"},
+          "customFeatures": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "VmCreationConfig": {
+        "message": "google.cloud.clouddms.v1.VmCreationConfig",
+        "members": {
+          "vmZone": {"class": "scalar"},
+          "vmMachineType": {"class": "scalar"},
+          "subnet": {"class": "scalar"}
+        }
+      },
+      "VmSelectionConfig": {
+        "message": "google.cloud.clouddms.v1.VmSelectionConfig",
+        "members": {
+          "vmZone": {"class": "scalar"}
+        }
+      },
+      "VpcPeeringConfig": {
+        "message": "google.cloud.clouddms.v1.VpcPeeringConfig",
+        "members": {
+          "subnet": {"class": "scalar"},
+          "vpcName": {"class": "scalar"}
+        }
+      },
+      "VpcPeeringConnectivity": {
+        "message": "google.cloud.clouddms.v1.VpcPeeringConnectivity",
+        "members": {
+          "vpc": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of datamigration:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "datamigration.projects.locations.connectionProfiles.create": {
+      "response": "ConnectionProfile",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/CreateConnectionProfile",
+      "match": "path"
+    },
+    "datamigration.projects.locations.connectionProfiles.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/DeleteConnectionProfile",
+      "match": "path"
+    },
+    "datamigration.projects.locations.connectionProfiles.patch": {
+      "response": "ConnectionProfile",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/UpdateConnectionProfile",
+      "match": "path"
+    },
+    "datamigration.projects.locations.conversionWorkspaces.apply": {
+      "response": "ConversionWorkspace",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/ApplyConversionWorkspace",
+      "match": "path"
+    },
+    "datamigration.projects.locations.conversionWorkspaces.commit": {
+      "response": "ConversionWorkspace",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/CommitConversionWorkspace",
+      "match": "path"
+    },
+    "datamigration.projects.locations.conversionWorkspaces.convert": {
+      "response": "ConversionWorkspace",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/ConvertConversionWorkspace",
+      "match": "path"
+    },
+    "datamigration.projects.locations.conversionWorkspaces.create": {
+      "response": "ConversionWorkspace",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/CreateConversionWorkspace",
+      "match": "path"
+    },
+    "datamigration.projects.locations.conversionWorkspaces.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/DeleteConversionWorkspace",
+      "match": "path"
+    },
+    "datamigration.projects.locations.conversionWorkspaces.mappingRules.import": {
+      "response": "ConversionWorkspace",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/ImportMappingRules",
+      "match": "path"
+    },
+    "datamigration.projects.locations.conversionWorkspaces.patch": {
+      "response": "ConversionWorkspace",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/UpdateConversionWorkspace",
+      "match": "path"
+    },
+    "datamigration.projects.locations.conversionWorkspaces.rollback": {
+      "response": "ConversionWorkspace",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/RollbackConversionWorkspace",
+      "match": "path"
+    },
+    "datamigration.projects.locations.conversionWorkspaces.seed": {
+      "response": "ConversionWorkspace",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/SeedConversionWorkspace",
+      "match": "path"
+    },
+    "datamigration.projects.locations.migrationJobs.create": {
+      "response": "MigrationJob",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/CreateMigrationJob",
+      "match": "path"
+    },
+    "datamigration.projects.locations.migrationJobs.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/DeleteMigrationJob",
+      "match": "path"
+    },
+    "datamigration.projects.locations.migrationJobs.demoteDestination": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "datamigration.projects.locations.migrationJobs.fetchSourceObjects": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "datamigration.projects.locations.migrationJobs.patch": {
+      "response": "MigrationJob",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/UpdateMigrationJob",
+      "match": "path"
+    },
+    "datamigration.projects.locations.migrationJobs.promote": {
+      "response": "MigrationJob",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/PromoteMigrationJob",
+      "match": "path"
+    },
+    "datamigration.projects.locations.migrationJobs.restart": {
+      "response": "MigrationJob",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/RestartMigrationJob",
+      "match": "path"
+    },
+    "datamigration.projects.locations.migrationJobs.resume": {
+      "response": "MigrationJob",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/ResumeMigrationJob",
+      "match": "path"
+    },
+    "datamigration.projects.locations.migrationJobs.start": {
+      "response": "MigrationJob",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/StartMigrationJob",
+      "match": "path"
+    },
+    "datamigration.projects.locations.migrationJobs.stop": {
+      "response": "MigrationJob",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/StopMigrationJob",
+      "match": "path"
+    },
+    "datamigration.projects.locations.migrationJobs.verify": {
+      "response": "MigrationJob",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/VerifyMigrationJob",
+      "match": "path"
+    },
+    "datamigration.projects.locations.privateConnections.create": {
+      "response": "PrivateConnection",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/CreatePrivateConnection",
+      "match": "path"
+    },
+    "datamigration.projects.locations.privateConnections.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudClouddmsV1OperationMetadata",
+      "rpc": "google.cloud.clouddms.v1.DataMigrationService/DeletePrivateConnection",
+      "match": "path"
+    }
+  }
+}

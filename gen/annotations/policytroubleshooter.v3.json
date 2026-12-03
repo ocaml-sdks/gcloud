@@ -1,0 +1,271 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of policytroubleshooter:v3 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.policytroubleshooter.iam.v3"
+    ],
+    "schemas": {
+      "GoogleCloudPolicytroubleshooterIamV3AccessTuple": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.AccessTuple",
+        "members": {
+          "permissionFqdn": {"class": "scalar"},
+          "conditionContext": {"class": "message"},
+          "permission": {"class": "scalar"},
+          "principal": {"class": "scalar"},
+          "fullResourceName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3AllowBindingExplanation": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.AllowBindingExplanation",
+        "members": {
+          "role": {"class": "scalar"},
+          "rolePermissionRelevance": {"class": "enum", "zero": "HEURISTIC_RELEVANCE_UNSPECIFIED"},
+          "combinedMembership": {"class": "message"},
+          "conditionExplanation": {"class": "message"},
+          "condition": {"class": "message"},
+          "memberships": {"class": "map"},
+          "allowAccessState": {"class": "enum", "zero": "ALLOW_ACCESS_STATE_UNSPECIFIED"},
+          "relevance": {"class": "enum", "zero": "HEURISTIC_RELEVANCE_UNSPECIFIED"},
+          "rolePermission": {"class": "enum", "zero": "ROLE_PERMISSION_INCLUSION_STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3AllowBindingExplanationAnnotatedAllowMembership": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.AllowBindingExplanation.AnnotatedAllowMembership",
+        "members": {
+          "relevance": {"class": "enum", "zero": "HEURISTIC_RELEVANCE_UNSPECIFIED"},
+          "membership": {"class": "enum", "zero": "MEMBERSHIP_MATCHING_STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3AllowPolicyExplanation": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.AllowPolicyExplanation",
+        "members": {
+          "explainedPolicies": {"class": "repeated"},
+          "allowAccessState": {"class": "enum", "zero": "ALLOW_ACCESS_STATE_UNSPECIFIED"},
+          "relevance": {"class": "enum", "zero": "HEURISTIC_RELEVANCE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3ConditionContext": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.ConditionContext",
+        "members": {
+          "resource": {"class": "message"},
+          "request": {"class": "message"},
+          "effectiveTags": {"class": "repeated"},
+          "destination": {"class": "message"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3ConditionContextEffectiveTag": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.ConditionContext.EffectiveTag",
+        "members": {
+          "inherited": {"class": "scalar"},
+          "tagKey": {"class": "scalar"},
+          "namespacedTagKey": {"class": "scalar"},
+          "tagValue": {"class": "scalar"},
+          "namespacedTagValue": {"class": "scalar"},
+          "tagKeyParentName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3ConditionContextPeer": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.ConditionContext.Peer",
+        "members": {
+          "ip": {"class": "scalar"},
+          "port": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3ConditionContextRequest": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.ConditionContext.Request",
+        "members": {
+          "receiveTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3ConditionContextResource": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.ConditionContext.Resource",
+        "members": {
+          "name": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3ConditionExplanation": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.ConditionExplanation",
+        "members": {
+          "evaluationStates": {"class": "repeated"},
+          "value": {"class": "message", "wkt": "Value"},
+          "errors": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3ConditionExplanationEvaluationState": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.ConditionExplanation.EvaluationState",
+        "members": {
+          "end": {"class": "scalar"},
+          "start": {"class": "scalar"},
+          "value": {"class": "message", "wkt": "Value"},
+          "errors": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3DenyPolicyExplanation": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.DenyPolicyExplanation",
+        "members": {
+          "explainedResources": {"class": "repeated"},
+          "denyAccessState": {"class": "enum", "zero": "DENY_ACCESS_STATE_UNSPECIFIED"},
+          "relevance": {"class": "enum", "zero": "HEURISTIC_RELEVANCE_UNSPECIFIED"},
+          "permissionDeniable": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3DenyRuleExplanation": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.DenyRuleExplanation",
+        "members": {
+          "exceptionPermissions": {"class": "map"},
+          "condition": {"class": "message"},
+          "combinedExceptionPrincipal": {"class": "message"},
+          "exceptionPrincipals": {"class": "map"},
+          "denyAccessState": {"class": "enum", "zero": "DENY_ACCESS_STATE_UNSPECIFIED"},
+          "deniedPrincipals": {"class": "map"},
+          "combinedExceptionPermission": {"class": "message"},
+          "conditionExplanation": {"class": "message"},
+          "relevance": {"class": "enum", "zero": "HEURISTIC_RELEVANCE_UNSPECIFIED"},
+          "combinedDeniedPermission": {"class": "message"},
+          "deniedPermissions": {"class": "map"},
+          "combinedDeniedPrincipal": {"class": "message"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3DenyRuleExplanationAnnotatedDenyPrincipalMatching": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.DenyRuleExplanation.AnnotatedDenyPrincipalMatching",
+        "members": {
+          "membership": {"class": "enum", "zero": "MEMBERSHIP_MATCHING_STATE_UNSPECIFIED"},
+          "relevance": {"class": "enum", "zero": "HEURISTIC_RELEVANCE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3DenyRuleExplanationAnnotatedPermissionMatching": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.DenyRuleExplanation.AnnotatedPermissionMatching",
+        "members": {
+          "permissionMatchingState": {"class": "enum", "zero": "PERMISSION_PATTERN_MATCHING_STATE_UNSPECIFIED"},
+          "relevance": {"class": "enum", "zero": "HEURISTIC_RELEVANCE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3ExplainedAllowPolicy": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.ExplainedAllowPolicy",
+        "members": {
+          "fullResourceName": {"class": "scalar"},
+          "policy": {"class": "message"},
+          "allowAccessState": {"class": "enum", "zero": "ALLOW_ACCESS_STATE_UNSPECIFIED"},
+          "bindingExplanations": {"class": "repeated"},
+          "relevance": {"class": "enum", "zero": "HEURISTIC_RELEVANCE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3ExplainedDenyPolicy": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.ExplainedDenyPolicy",
+        "members": {
+          "policy": {"class": "message"},
+          "ruleExplanations": {"class": "repeated"},
+          "relevance": {"class": "enum", "zero": "HEURISTIC_RELEVANCE_UNSPECIFIED"},
+          "denyAccessState": {"class": "enum", "zero": "DENY_ACCESS_STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3ExplainedDenyResource": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.ExplainedDenyResource",
+        "members": {
+          "explainedPolicies": {"class": "repeated"},
+          "fullResourceName": {"class": "scalar"},
+          "denyAccessState": {"class": "enum", "zero": "DENY_ACCESS_STATE_UNSPECIFIED"},
+          "relevance": {"class": "enum", "zero": "HEURISTIC_RELEVANCE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3TroubleshootIamPolicyRequest": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.TroubleshootIamPolicyRequest",
+        "members": {
+          "accessTuple": {"class": "message"}
+        }
+      },
+      "GoogleCloudPolicytroubleshooterIamV3TroubleshootIamPolicyResponse": {
+        "message": "google.cloud.policytroubleshooter.iam.v3.TroubleshootIamPolicyResponse",
+        "members": {
+          "overallAccessState": {"class": "enum", "zero": "OVERALL_ACCESS_STATE_UNSPECIFIED"},
+          "allowPolicyExplanation": {"class": "message"},
+          "denyPolicyExplanation": {"class": "message"},
+          "accessTuple": {"class": "message"}
+        }
+      },
+      "GoogleIamV1AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "bindings": {"class": "repeated"},
+          "auditConfigs": {"class": "repeated"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV2DenyRule": {
+        "message": "google.iam.v2.DenyRule",
+        "members": {
+          "deniedPrincipals": {"class": "repeated"},
+          "deniedPermissions": {"class": "repeated"},
+          "exceptionPermissions": {"class": "repeated"},
+          "exceptionPrincipals": {"class": "repeated"},
+          "denialCondition": {"class": "message"}
+        }
+      },
+      "GoogleIamV2Policy": {
+        "message": "google.iam.v2.Policy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "rules": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "annotations": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "kind": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleIamV2PolicyRule": {
+        "message": "google.iam.v2.PolicyRule",
+        "members": {
+          "denyRule": {"class": "oneof", "oneof": "kind"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeExpr": {
+        "message": "google.type.Expr",
+        "members": {
+          "expression": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of accessapproval:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.accessapproval.v1"
+    ],
+    "schemas": {
+      "AccessApprovalServiceAccount": {
+        "message": "google.cloud.accessapproval.v1.AccessApprovalServiceAccount",
+        "members": {
+          "name": {"class": "scalar"},
+          "accountEmail": {"class": "scalar"}
+        }
+      },
+      "AccessApprovalSettings": {
+        "message": "google.cloud.accessapproval.v1.AccessApprovalSettings",
+        "members": {
+          "activeKeyVersion": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "invalidKeyVersion": {"class": "scalar"},
+          "notificationEmails": {"class": "repeated"},
+          "enrolledAncestor": {"class": "scalar"},
+          "ancestorHasActiveKeyVersion": {"class": "scalar"},
+          "enrolledServices": {"class": "repeated"}
+        },
+        "unmatched": ["ancestorsEnrolledServices", "approvalPolicy", "effectiveApprovalPolicy", "notificationPubsubTopic", "preferNoBroadApprovalRequests", "preferredRequestExpirationDays", "requestScopeMaxWidthPreference", "requireCustomerVisibleJustification"]
+      },
+      "AccessLocations": {
+        "message": "google.cloud.accessapproval.v1.AccessLocations",
+        "members": {
+          "principalPhysicalLocationCountry": {"class": "scalar"},
+          "principalOfficeCountry": {"class": "scalar"}
+        }
+      },
+      "AccessReason": {
+        "message": "google.cloud.accessapproval.v1.AccessReason",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "detail": {"class": "scalar"}
+        }
+      },
+      "ApprovalRequest": {
+        "message": "google.cloud.accessapproval.v1.ApprovalRequest",
+        "members": {
+          "requestedResourceProperties": {"class": "message"},
+          "requestedReason": {"class": "message"},
+          "requestedExpiration": {"class": "message", "wkt": "Timestamp"},
+          "dismiss": {"class": "oneof", "oneof": "decision"},
+          "approve": {"class": "oneof", "oneof": "decision"},
+          "requestTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedLocations": {"class": "message"},
+          "name": {"class": "scalar"},
+          "requestedResourceName": {"class": "scalar"}
+        },
+        "unmatched": ["requestedAugmentedInfo", "requestedDuration"]
+      },
+      "ApproveApprovalRequestMessage": {
+        "message": "google.cloud.accessapproval.v1.ApproveApprovalRequestMessage",
+        "members": {
+          "expireTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ApproveDecision": {
+        "message": "google.cloud.accessapproval.v1.ApproveDecision",
+        "members": {
+          "signatureInfo": {"class": "message"},
+          "invalidateTime": {"class": "message", "wkt": "Timestamp"},
+          "approveTime": {"class": "message", "wkt": "Timestamp"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "autoApproved": {"class": "scalar"}
+        },
+        "unmatched": ["policyApproved"]
+      },
+      "AugmentedInfo": {
+        "message": null,
+        "unmatched": ["command"]
+      },
+      "CustomerApprovalApprovalPolicy": {
+        "message": null,
+        "unmatched": ["justificationBasedApprovalPolicy"]
+      },
+      "DismissDecision": {
+        "message": "google.cloud.accessapproval.v1.DismissDecision",
+        "members": {
+          "implicit": {"class": "scalar"},
+          "dismissTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "EnrolledService": {
+        "message": "google.cloud.accessapproval.v1.EnrolledService",
+        "members": {
+          "cloudProduct": {"class": "scalar"},
+          "enrollmentLevel": {"class": "enum", "zero": "ENROLLMENT_LEVEL_UNSPECIFIED"}
+        }
+      },
+      "ListApprovalRequestsResponse": {
+        "message": "google.cloud.accessapproval.v1.ListApprovalRequestsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "approvalRequests": {"class": "repeated"}
+        }
+      },
+      "ResourceProperties": {
+        "message": "google.cloud.accessapproval.v1.ResourceProperties",
+        "members": {
+          "excludesDescendants": {"class": "scalar"}
+        }
+      },
+      "SignatureInfo": {
+        "message": "google.cloud.accessapproval.v1.SignatureInfo",
+        "members": {
+          "googlePublicKeyPem": {"class": "oneof", "oneof": "verification_info"},
+          "customerKmsKeyVersion": {"class": "oneof", "oneof": "verification_info"},
+          "signature": {"class": "scalar"}
+        },
+        "unmatched": ["googleKeyAlgorithm", "serializedApprovalRequest"]
+      }
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of apigee:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "apigee.organizations.apimServiceExtensions.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.apimServiceExtensions.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.apimServiceExtensions.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.dnsZones.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.dnsZones.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.endpointAttachments.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.endpointAttachments.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.envgroups.attachments.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.envgroups.attachments.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.envgroups.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.envgroups.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.envgroups.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.environments.addonsConfig.setAddonEnablement": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.environments.archiveDeployments.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.environments.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.environments.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.environments.modifyEnvironment": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.instances.attachments.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.instances.attachments.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.instances.canaryevaluations.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.instances.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.instances.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.instances.natAddresses.activate": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.instances.natAddresses.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.instances.natAddresses.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.instances.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.setAddons": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.organizations.updateControlPlaneAccess": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apigee.projects.provisionOrganization": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

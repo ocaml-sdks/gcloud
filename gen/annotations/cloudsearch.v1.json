@@ -1,0 +1,73 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of cloudsearch:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "cloudsearch.indexing.datasources.deleteSchema": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.indexing.datasources.items.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.indexing.datasources.items.deleteQueueItems": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.indexing.datasources.items.index": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.indexing.datasources.items.unreserve": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.indexing.datasources.updateSchema": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.initializeCustomer": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.settings.datasources.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.settings.datasources.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.settings.datasources.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.settings.datasources.update": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.settings.searchapplications.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.settings.searchapplications.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.settings.searchapplications.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.settings.searchapplications.reset": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.settings.searchapplications.update": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudsearch.settings.updateCustomer": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

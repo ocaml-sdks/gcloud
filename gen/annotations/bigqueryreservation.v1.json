@@ -1,0 +1,264 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of bigqueryreservation:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.bigquery.reservation.v1"
+    ],
+    "schemas": {
+      "Assignment": {
+        "message": "google.cloud.bigquery.reservation.v1.Assignment",
+        "members": {
+          "principal": {"class": "scalar"},
+          "enableGeminiInBigquery": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "condition": {"class": "message"},
+          "precedence": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "jobType": {"class": "enum", "zero": "JOB_TYPE_UNSPECIFIED"},
+          "schedulingPolicy": {"class": "message"},
+          "assignee": {"class": "scalar"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "exemptedMembers": {"class": "repeated"},
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Autoscale": {
+        "message": "google.cloud.bigquery.reservation.v1.Reservation.Autoscale",
+        "members": {
+          "maxSlots": {"class": "scalar"},
+          "currentSlots": {"class": "scalar"}
+        }
+      },
+      "BiReservation": {
+        "message": "google.cloud.bigquery.reservation.v1.BiReservation",
+        "members": {
+          "name": {"class": "scalar"},
+          "preferredTables": {"class": "repeated"},
+          "size": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "CapacityCommitment": {
+        "message": "google.cloud.bigquery.reservation.v1.CapacityCommitment",
+        "members": {
+          "renewalPlan": {"class": "enum", "zero": "COMMITMENT_PLAN_UNSPECIFIED"},
+          "multiRegionAuxiliary": {"class": "scalar"},
+          "slotCount": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "failureStatus": {"class": "message"},
+          "edition": {"class": "enum", "zero": "EDITION_UNSPECIFIED"},
+          "commitmentEndTime": {"class": "message", "wkt": "Timestamp"},
+          "plan": {"class": "enum", "zero": "COMMITMENT_PLAN_UNSPECIFIED"},
+          "commitmentStartTime": {"class": "message", "wkt": "Timestamp"},
+          "isFlatRate": {"class": "scalar"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "FailoverReservationRequest": {
+        "message": "google.cloud.bigquery.reservation.v1.FailoverReservationRequest",
+        "members": {
+          "failoverMode": {"class": "enum", "zero": "FAILOVER_MODE_UNSPECIFIED"}
+        }
+      },
+      "ListAssignmentsResponse": {
+        "message": "google.cloud.bigquery.reservation.v1.ListAssignmentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "assignments": {"class": "repeated"}
+        }
+      },
+      "ListCapacityCommitmentsResponse": {
+        "message": "google.cloud.bigquery.reservation.v1.ListCapacityCommitmentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "capacityCommitments": {"class": "repeated"}
+        }
+      },
+      "ListReservationGroupsResponse": {
+        "message": "google.cloud.bigquery.reservation.v1.ListReservationGroupsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "reservationGroups": {"class": "repeated"}
+        }
+      },
+      "ListReservationsResponse": {
+        "message": "google.cloud.bigquery.reservation.v1.ListReservationsResponse",
+        "members": {
+          "reservations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "MergeCapacityCommitmentsRequest": {
+        "message": "google.cloud.bigquery.reservation.v1.MergeCapacityCommitmentsRequest",
+        "members": {
+          "capacityCommitmentId": {"class": "scalar"},
+          "capacityCommitmentIds": {"class": "repeated"}
+        }
+      },
+      "MoveAssignmentRequest": {
+        "message": "google.cloud.bigquery.reservation.v1.MoveAssignmentRequest",
+        "members": {
+          "destinationId": {"class": "scalar"},
+          "assignmentId": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "auditConfigs": {"class": "repeated"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "ReplicationStatus": {
+        "message": "google.cloud.bigquery.reservation.v1.Reservation.ReplicationStatus",
+        "members": {
+          "lastErrorTime": {"class": "message", "wkt": "Timestamp"},
+          "softFailoverStartTime": {"class": "message", "wkt": "Timestamp"},
+          "error": {"class": "message"},
+          "lastReplicationTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Reservation": {
+        "message": "google.cloud.bigquery.reservation.v1.Reservation",
+        "members": {
+          "originalPrimaryLocation": {"class": "scalar"},
+          "multiRegionAuxiliary": {"class": "scalar"},
+          "creationTime": {"class": "message", "wkt": "Timestamp"},
+          "autoscale": {"class": "message"},
+          "primaryLocation": {"class": "scalar"},
+          "reservationGroup": {"class": "scalar"},
+          "schedulingPolicy": {"class": "message"},
+          "labels": {"class": "map"},
+          "reservationGroupPath": {"class": "repeated"},
+          "concurrency": {"class": "scalar"},
+          "replicationStatus": {"class": "message"},
+          "edition": {"class": "enum", "zero": "EDITION_UNSPECIFIED"},
+          "scalingMode": {"class": "enum", "zero": "SCALING_MODE_UNSPECIFIED"},
+          "ignoreIdleSlots": {"class": "scalar"},
+          "slotCapacity": {"class": "scalar"},
+          "secondaryLocation": {"class": "scalar"},
+          "maxSlots": {"class": "optional"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ReservationGroup": {
+        "message": "google.cloud.bigquery.reservation.v1.ReservationGroup",
+        "members": {
+          "parentGroup": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "creationTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "SchedulingPolicy": {
+        "message": "google.cloud.bigquery.reservation.v1.SchedulingPolicy",
+        "members": {
+          "maxSlots": {"class": "optional"},
+          "concurrency": {"class": "optional"}
+        }
+      },
+      "SearchAllAssignmentsResponse": {
+        "message": "google.cloud.bigquery.reservation.v1.SearchAllAssignmentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "assignments": {"class": "repeated"}
+        }
+      },
+      "SearchAssignmentsResponse": {
+        "message": "google.cloud.bigquery.reservation.v1.SearchAssignmentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "assignments": {"class": "repeated"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "policy": {"class": "message"}
+        }
+      },
+      "SplitCapacityCommitmentRequest": {
+        "message": "google.cloud.bigquery.reservation.v1.SplitCapacityCommitmentRequest",
+        "members": {
+          "slotCount": {"class": "scalar"}
+        }
+      },
+      "SplitCapacityCommitmentResponse": {
+        "message": "google.cloud.bigquery.reservation.v1.SplitCapacityCommitmentResponse",
+        "members": {
+          "first": {"class": "message"},
+          "second": {"class": "message"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "TableReference": {
+        "message": "google.cloud.bigquery.reservation.v1.TableReference",
+        "members": {
+          "projectId": {"class": "scalar"},
+          "datasetId": {"class": "scalar"},
+          "tableId": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "UpgradeEditionRequest": {
+        "message": null,
+        "unmatched": ["capacityCommitments", "reservations", "targetEdition"]
+      },
+      "UpgradeEditionResponse": {
+        "message": null,
+        "unmatched": ["capacityCommitments", "reservations"]
+      }
+    }
+  }
+}

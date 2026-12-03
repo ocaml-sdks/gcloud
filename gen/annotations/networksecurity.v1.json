@@ -1,0 +1,1653 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of networksecurity:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.networksecurity.v1"
+    ],
+    "schemas": {
+      "AddAddressGroupItemsRequest": {
+        "message": "google.cloud.networksecurity.v1.AddAddressGroupItemsRequest",
+        "members": {
+          "items": {"class": "repeated"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "AddressGroup": {
+        "message": "google.cloud.networksecurity.v1.AddressGroup",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "capacity": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "selfLink": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "purpose": {"class": "repeated"},
+          "items": {"class": "repeated"}
+        }
+      },
+      "AntivirusOverride": {
+        "message": "google.cloud.networksecurity.v1.AntivirusOverride",
+        "members": {
+          "protocol": {"class": "enum", "zero": "PROTOCOL_UNSPECIFIED"},
+          "action": {"class": "enum", "zero": "THREAT_ACTION_UNSPECIFIED"}
+        }
+      },
+      "AuthorizationPolicy": {
+        "message": "google.cloud.networksecurity.v1.AuthorizationPolicy",
+        "members": {
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "action": {"class": "enum", "zero": "ACTION_UNSPECIFIED"},
+          "rules": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "AuthzPolicy": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy",
+        "members": {
+          "description": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "message"},
+          "policyProfile": {"class": "enum", "zero": "POLICY_PROFILE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "action": {"class": "enum", "zero": "AUTHZ_ACTION_UNSPECIFIED"},
+          "httpRules": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "networkRules": {"class": "repeated"},
+          "customProvider": {"class": "message"}
+        }
+      },
+      "AuthzPolicyAuthzRule": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.AuthzRule",
+        "members": {
+          "when": {"class": "scalar"},
+          "from": {"class": "message"},
+          "to": {"class": "message"}
+        }
+      },
+      "AuthzPolicyAuthzRuleFrom": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.AuthzRule.From",
+        "members": {
+          "sources": {"class": "repeated"},
+          "notSources": {"class": "repeated"}
+        }
+      },
+      "AuthzPolicyAuthzRuleFromRequestSource": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.AuthzRule.From.RequestSource",
+        "members": {
+          "principals": {"class": "repeated"},
+          "resources": {"class": "repeated"},
+          "ipBlocks": {"class": "repeated"}
+        }
+      },
+      "AuthzPolicyAuthzRuleHeaderMatch": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.AuthzRule.HeaderMatch",
+        "members": {
+          "value": {"class": "message"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "AuthzPolicyAuthzRuleIpBlock": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.AuthzRule.IpBlock",
+        "members": {
+          "prefix": {"class": "scalar"},
+          "length": {"class": "scalar"}
+        }
+      },
+      "AuthzPolicyAuthzRulePrincipal": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.AuthzRule.Principal",
+        "members": {
+          "principal": {"class": "message"},
+          "principalSelector": {"class": "enum", "zero": "PRINCIPAL_SELECTOR_UNSPECIFIED"}
+        }
+      },
+      "AuthzPolicyAuthzRuleRequestResource": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.AuthzRule.RequestResource",
+        "members": {
+          "iamServiceAccount": {"class": "message"},
+          "tagValueIdSet": {"class": "message"}
+        }
+      },
+      "AuthzPolicyAuthzRuleRequestResourceTagValueIdSet": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.AuthzRule.RequestResource.TagValueIdSet",
+        "members": {
+          "ids": {"class": "repeated"}
+        }
+      },
+      "AuthzPolicyAuthzRuleStringMatch": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.AuthzRule.StringMatch",
+        "members": {
+          "contains": {"class": "oneof", "oneof": "match_pattern"},
+          "exact": {"class": "oneof", "oneof": "match_pattern"},
+          "prefix": {"class": "oneof", "oneof": "match_pattern"},
+          "suffix": {"class": "oneof", "oneof": "match_pattern"},
+          "ignoreCase": {"class": "scalar"}
+        }
+      },
+      "AuthzPolicyAuthzRuleTo": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.AuthzRule.To",
+        "members": {
+          "notOperations": {"class": "repeated"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "AuthzPolicyAuthzRuleToRequestOperation": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.AuthzRule.To.RequestOperation",
+        "members": {
+          "methods": {"class": "repeated"},
+          "snis": {"class": "repeated"},
+          "hosts": {"class": "repeated"},
+          "mcp": {"class": "message"},
+          "paths": {"class": "repeated"},
+          "headerSet": {"class": "message"}
+        }
+      },
+      "AuthzPolicyAuthzRuleToRequestOperationHeaderSet": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.AuthzRule.To.RequestOperation.HeaderSet",
+        "members": {
+          "headers": {"class": "repeated"}
+        }
+      },
+      "AuthzPolicyAuthzRuleToRequestOperationMCP": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.AuthzRule.To.RequestOperation.MCP",
+        "members": {
+          "methods": {"class": "repeated"},
+          "baseProtocolMethodsOption": {"class": "enum", "zero": "BASE_PROTOCOL_METHODS_OPTION_UNSPECIFIED"}
+        }
+      },
+      "AuthzPolicyAuthzRuleToRequestOperationMCPMethod": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.AuthzRule.To.RequestOperation.MCPMethod",
+        "members": {
+          "params": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "AuthzPolicyCustomProvider": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.CustomProvider",
+        "members": {
+          "authzExtension": {"class": "message"},
+          "cloudIap": {"class": "message"}
+        }
+      },
+      "AuthzPolicyCustomProviderAuthzExtension": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.CustomProvider.AuthzExtension",
+        "members": {
+          "resources": {"class": "repeated"}
+        }
+      },
+      "AuthzPolicyTarget": {
+        "message": "google.cloud.networksecurity.v1.AuthzPolicy.Target",
+        "members": {
+          "resources": {"class": "repeated"},
+          "loadBalancingScheme": {"class": "enum", "zero": "LOAD_BALANCING_SCHEME_UNSPECIFIED"}
+        }
+      },
+      "BackendAuthenticationConfig": {
+        "message": "google.cloud.networksecurity.v1.BackendAuthenticationConfig",
+        "members": {
+          "description": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "wellKnownRoots": {"class": "enum", "zero": "WELL_KNOWN_ROOTS_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "clientCertificate": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "trustConfig": {"class": "scalar"}
+        }
+      },
+      "CertificateProviderInstance": {
+        "message": "google.cloud.networksecurity.v1.CertificateProviderInstance",
+        "members": {
+          "pluginInstance": {"class": "scalar"}
+        }
+      },
+      "ClientTlsPolicy": {
+        "message": "google.cloud.networksecurity.v1.ClientTlsPolicy",
+        "members": {
+          "clientCertificate": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "serverValidationCa": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "sni": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "CloneAddressGroupItemsRequest": {
+        "message": "google.cloud.networksecurity.v1.CloneAddressGroupItemsRequest",
+        "members": {
+          "sourceAddressGroup": {"class": "scalar"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "CustomInterceptProfile": {
+        "message": "google.cloud.networksecurity.v1.CustomInterceptProfile",
+        "members": {
+          "interceptEndpointGroup": {"class": "scalar"}
+        }
+      },
+      "CustomMirroringProfile": {
+        "message": "google.cloud.networksecurity.v1.CustomMirroringProfile",
+        "members": {
+          "mirroringEndpointGroup": {"class": "scalar"}
+        }
+      },
+      "Destination": {
+        "message": "google.cloud.networksecurity.v1.AuthorizationPolicy.Rule.Destination",
+        "members": {
+          "ports": {"class": "repeated"},
+          "httpHeaderMatch": {"class": "message"},
+          "hosts": {"class": "repeated"},
+          "methods": {"class": "repeated"}
+        }
+      },
+      "DnsThreatDetector": {
+        "message": "google.cloud.networksecurity.v1.DnsThreatDetector",
+        "members": {
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "excludedNetworks": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "provider": {"class": "enum", "zero": "PROVIDER_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "expression": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "FirewallEndpoint": {
+        "message": "google.cloud.networksecurity.v1.FirewallEndpoint",
+        "members": {
+          "associations": {"class": "repeated"},
+          "satisfiesPzs": {"class": "optional"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "endpointSettings": {"class": "message"},
+          "reconciling": {"class": "scalar"},
+          "billingProjectId": {"class": "scalar"},
+          "associatedNetworks": {"class": "repeated"},
+          "satisfiesPzi": {"class": "optional"},
+          "description": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        },
+        "unmatched": ["wildfireSettings"]
+      },
+      "FirewallEndpointAssociation": {
+        "message": "google.cloud.networksecurity.v1.FirewallEndpointAssociation",
+        "members": {
+          "tlsInspectionPolicy": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "reconciling": {"class": "scalar"},
+          "network": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "firewallEndpoint": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "disabled": {"class": "scalar"}
+        }
+      },
+      "FirewallEndpointAssociationReference": {
+        "message": "google.cloud.networksecurity.v1.FirewallEndpoint.AssociationReference",
+        "members": {
+          "network": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "FirewallEndpointEndpointSettings": {
+        "message": "google.cloud.networksecurity.v1.FirewallEndpoint.EndpointSettings",
+        "members": {
+          "jumboFramesEnabled": {"class": "scalar"}
+        },
+        "unmatched": ["contentCloudRegion", "httpPartialResponseBlocked"]
+      },
+      "FirewallEndpointWildfireSettings": {
+        "message": null,
+        "unmatched": ["enabled", "wildfireInlineCloudAnalysisSettings", "wildfireRealtimeLookupDuration", "wildfireRealtimeLookupTimeoutAction", "wildfireRegion"]
+      },
+      "FirewallEndpointWildfireSettingsWildfireInlineCloudAnalysisSettings": {
+        "message": null,
+        "unmatched": ["maxAnalysisDuration", "submissionTimeoutLoggingDisabled", "timeoutAction"]
+      },
+      "GatewaySecurityPolicy": {
+        "message": "google.cloud.networksecurity.v1.GatewaySecurityPolicy",
+        "members": {
+          "tlsInspectionPolicy": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GatewaySecurityPolicyRule": {
+        "message": "google.cloud.networksecurity.v1.GatewaySecurityPolicyRule",
+        "members": {
+          "applicationMatcher": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "enabled": {"class": "scalar"},
+          "priority": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "tlsInspectionEnabled": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "sessionMatcher": {"class": "scalar"},
+          "basicProfile": {"class": "oneof", "oneof": "profile", "zero": "BASIC_PROFILE_UNSPECIFIED"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudNetworksecurityV1CertificateProvider": {
+        "message": "google.cloud.networksecurity.v1.CertificateProvider",
+        "members": {
+          "certificateProviderInstance": {"class": "oneof", "oneof": "type"},
+          "grpcEndpoint": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "GoogleCloudNetworksecurityV1GrpcEndpoint": {
+        "message": "google.cloud.networksecurity.v1.GrpcEndpoint",
+        "members": {
+          "targetUri": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "auditConfigs": {"class": "repeated"},
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "policy": {"class": "message"}
+        }
+      },
+      "GoogleIamV1TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "HttpHeaderMatch": {
+        "message": "google.cloud.networksecurity.v1.AuthorizationPolicy.Rule.Destination.HttpHeaderMatch",
+        "members": {
+          "regexMatch": {"class": "oneof", "oneof": "type"},
+          "headerName": {"class": "scalar"}
+        }
+      },
+      "InterceptDeployment": {
+        "message": "google.cloud.networksecurity.v1.InterceptDeployment",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "interceptDeploymentGroup": {"class": "scalar"},
+          "forwardingRule": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "reconciling": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "InterceptDeploymentGroup": {
+        "message": "google.cloud.networksecurity.v1.InterceptDeploymentGroup",
+        "members": {
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "connectedEndpointGroups": {"class": "repeated"},
+          "locations": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "network": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "reconciling": {"class": "scalar"},
+          "nestedDeployments": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "InterceptDeploymentGroupConnectedEndpointGroup": {
+        "message": "google.cloud.networksecurity.v1.InterceptDeploymentGroup.ConnectedEndpointGroup",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "InterceptDeploymentGroupDeployment": {
+        "message": "google.cloud.networksecurity.v1.InterceptDeploymentGroup.Deployment",
+        "members": {
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "InterceptEndpointGroup": {
+        "message": "google.cloud.networksecurity.v1.InterceptEndpointGroup",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "connectedDeploymentGroup": {"class": "message"},
+          "associations": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "interceptDeploymentGroup": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"}
+        }
+      },
+      "InterceptEndpointGroupAssociation": {
+        "message": "google.cloud.networksecurity.v1.InterceptEndpointGroupAssociation",
+        "members": {
+          "networkCookie": {"class": "scalar"},
+          "locations": {"class": "repeated"},
+          "locationsDetails": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "reconciling": {"class": "scalar"},
+          "interceptEndpointGroup": {"class": "scalar"},
+          "network": {"class": "scalar"}
+        }
+      },
+      "InterceptEndpointGroupAssociationDetails": {
+        "message": "google.cloud.networksecurity.v1.InterceptEndpointGroup.AssociationDetails",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "network": {"class": "scalar"}
+        }
+      },
+      "InterceptEndpointGroupAssociationLocationDetails": {
+        "message": "google.cloud.networksecurity.v1.InterceptEndpointGroupAssociation.LocationDetails",
+        "members": {
+          "location": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "InterceptEndpointGroupConnectedDeploymentGroup": {
+        "message": "google.cloud.networksecurity.v1.InterceptEndpointGroup.ConnectedDeploymentGroup",
+        "members": {
+          "locations": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "InterceptLocation": {
+        "message": "google.cloud.networksecurity.v1.InterceptLocation",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "ListAddressGroupReferencesResponse": {
+        "message": "google.cloud.networksecurity.v1.ListAddressGroupReferencesResponse",
+        "members": {
+          "addressGroupReferences": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListAddressGroupReferencesResponseAddressGroupReference": {
+        "message": "google.cloud.networksecurity.v1.ListAddressGroupReferencesResponse.AddressGroupReference",
+        "members": {
+          "firewallPolicy": {"class": "scalar"},
+          "securityPolicy": {"class": "scalar"},
+          "rulePriority": {"class": "scalar"}
+        }
+      },
+      "ListAddressGroupsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListAddressGroupsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "addressGroups": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListAuthorizationPoliciesResponse": {
+        "message": "google.cloud.networksecurity.v1.ListAuthorizationPoliciesResponse",
+        "members": {
+          "authorizationPolicies": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListAuthzPoliciesResponse": {
+        "message": "google.cloud.networksecurity.v1.ListAuthzPoliciesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "authzPolicies": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListBackendAuthenticationConfigsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListBackendAuthenticationConfigsResponse",
+        "members": {
+          "backendAuthenticationConfigs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListClientTlsPoliciesResponse": {
+        "message": "google.cloud.networksecurity.v1.ListClientTlsPoliciesResponse",
+        "members": {
+          "clientTlsPolicies": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDnsThreatDetectorsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListDnsThreatDetectorsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "dnsThreatDetectors": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListFirewallEndpointAssociationsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListFirewallEndpointAssociationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "firewallEndpointAssociations": {"class": "repeated"}
+        }
+      },
+      "ListFirewallEndpointsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListFirewallEndpointsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "firewallEndpoints": {"class": "repeated"}
+        }
+      },
+      "ListGatewaySecurityPoliciesResponse": {
+        "message": "google.cloud.networksecurity.v1.ListGatewaySecurityPoliciesResponse",
+        "members": {
+          "gatewaySecurityPolicies": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListGatewaySecurityPolicyRulesResponse": {
+        "message": "google.cloud.networksecurity.v1.ListGatewaySecurityPolicyRulesResponse",
+        "members": {
+          "gatewaySecurityPolicyRules": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListInterceptDeploymentGroupsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListInterceptDeploymentGroupsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "interceptDeploymentGroups": {"class": "repeated"}
+        }
+      },
+      "ListInterceptDeploymentsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListInterceptDeploymentsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "interceptDeployments": {"class": "repeated"}
+        }
+      },
+      "ListInterceptEndpointGroupAssociationsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListInterceptEndpointGroupAssociationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "interceptEndpointGroupAssociations": {"class": "repeated"}
+        }
+      },
+      "ListInterceptEndpointGroupsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListInterceptEndpointGroupsResponse",
+        "members": {
+          "interceptEndpointGroups": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListMirroringDeploymentGroupsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListMirroringDeploymentGroupsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "mirroringDeploymentGroups": {"class": "repeated"}
+        }
+      },
+      "ListMirroringDeploymentsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListMirroringDeploymentsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "mirroringDeployments": {"class": "repeated"}
+        }
+      },
+      "ListMirroringEndpointGroupAssociationsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListMirroringEndpointGroupAssociationsResponse",
+        "members": {
+          "mirroringEndpointGroupAssociations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListMirroringEndpointGroupsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListMirroringEndpointGroupsResponse",
+        "members": {
+          "mirroringEndpointGroups": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListSACAttachmentsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListSACAttachmentsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "sacAttachments": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSACRealmsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListSACRealmsResponse",
+        "members": {
+          "sacRealms": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSecurityProfileGroupsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListSecurityProfileGroupsResponse",
+        "members": {
+          "securityProfileGroups": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSecurityProfilesResponse": {
+        "message": "google.cloud.networksecurity.v1.ListSecurityProfilesResponse",
+        "members": {
+          "securityProfiles": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListServerTlsPoliciesResponse": {
+        "message": "google.cloud.networksecurity.v1.ListServerTlsPoliciesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "serverTlsPolicies": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListTlsInspectionPoliciesResponse": {
+        "message": "google.cloud.networksecurity.v1.ListTlsInspectionPoliciesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "tlsInspectionPolicies": {"class": "repeated"}
+        }
+      },
+      "ListUrlListsResponse": {
+        "message": "google.cloud.networksecurity.v1.ListUrlListsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "urlLists": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListWildfireVerdictChangeRequestsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "unreachable", "wildfireVerdictChangeRequests"]
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "MTLSPolicy": {
+        "message": "google.cloud.networksecurity.v1.ServerTlsPolicy.MTLSPolicy",
+        "members": {
+          "clientValidationTrustConfig": {"class": "scalar"},
+          "clientValidationCa": {"class": "repeated"},
+          "clientValidationMode": {"class": "enum", "zero": "CLIENT_VALIDATION_MODE_UNSPECIFIED"}
+        },
+        "unmatched": ["clientValidationRelaxations"]
+      },
+      "MirroringDeployment": {
+        "message": "google.cloud.networksecurity.v1.MirroringDeployment",
+        "members": {
+          "forwardingRule": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "mirroringDeploymentGroup": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "MirroringDeploymentGroup": {
+        "message": "google.cloud.networksecurity.v1.MirroringDeploymentGroup",
+        "members": {
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "reconciling": {"class": "scalar"},
+          "network": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "nestedDeployments": {"class": "repeated"},
+          "locations": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "connectedEndpointGroups": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "MirroringDeploymentGroupConnectedEndpointGroup": {
+        "message": "google.cloud.networksecurity.v1.MirroringDeploymentGroup.ConnectedEndpointGroup",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "MirroringDeploymentGroupDeployment": {
+        "message": "google.cloud.networksecurity.v1.MirroringDeploymentGroup.Deployment",
+        "members": {
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "MirroringEndpointGroup": {
+        "message": "google.cloud.networksecurity.v1.MirroringEndpointGroup",
+        "members": {
+          "reconciling": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "associations": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "mirroringDeploymentGroup": {"class": "scalar"},
+          "connectedDeploymentGroups": {"class": "repeated"}
+        }
+      },
+      "MirroringEndpointGroupAssociation": {
+        "message": "google.cloud.networksecurity.v1.MirroringEndpointGroupAssociation",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "network": {"class": "scalar"},
+          "mirroringEndpointGroup": {"class": "scalar"},
+          "locationsDetails": {"class": "repeated"},
+          "locations": {"class": "repeated"}
+        },
+        "unmatched": ["networkCookie"]
+      },
+      "MirroringEndpointGroupAssociationDetails": {
+        "message": "google.cloud.networksecurity.v1.MirroringEndpointGroup.AssociationDetails",
+        "members": {
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "network": {"class": "scalar"}
+        }
+      },
+      "MirroringEndpointGroupAssociationLocationDetails": {
+        "message": "google.cloud.networksecurity.v1.MirroringEndpointGroupAssociation.LocationDetails",
+        "members": {
+          "location": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "MirroringEndpointGroupConnectedDeploymentGroup": {
+        "message": "google.cloud.networksecurity.v1.MirroringEndpointGroup.ConnectedDeploymentGroup",
+        "members": {
+          "name": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "MirroringLocation": {
+        "message": "google.cloud.networksecurity.v1.MirroringLocation",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.networksecurity.v1.OperationMetadata",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "statusMessage": {"class": "scalar"}
+        }
+      },
+      "RemoveAddressGroupItemsRequest": {
+        "message": "google.cloud.networksecurity.v1.RemoveAddressGroupItemsRequest",
+        "members": {
+          "items": {"class": "repeated"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "Rule": {
+        "message": "google.cloud.networksecurity.v1.AuthorizationPolicy.Rule",
+        "members": {
+          "sources": {"class": "repeated"},
+          "destinations": {"class": "repeated"}
+        }
+      },
+      "SACAttachment": {
+        "message": "google.cloud.networksecurity.v1.SACAttachment",
+        "members": {
+          "sacRealm": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "nccGateway": {"class": "scalar"}
+        }
+      },
+      "SACRealm": {
+        "message": "google.cloud.networksecurity.v1.SACRealm",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "pairingKey": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "securityService": {"class": "enum", "zero": "SECURITY_SERVICE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "SACRealmPairingKey": {
+        "message": "google.cloud.networksecurity.v1.SACRealm.PairingKey",
+        "members": {
+          "key": {"class": "scalar"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "SecurityProfile": {
+        "message": "google.cloud.networksecurity.v1.SecurityProfile",
+        "members": {
+          "urlFilteringProfile": {"class": "oneof", "oneof": "profile"},
+          "type": {"class": "enum", "zero": "PROFILE_TYPE_UNSPECIFIED"},
+          "etag": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "customInterceptProfile": {"class": "oneof", "oneof": "profile"},
+          "customMirroringProfile": {"class": "oneof", "oneof": "profile"},
+          "threatPreventionProfile": {"class": "oneof", "oneof": "profile"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["wildfireAnalysisProfile"]
+      },
+      "SecurityProfileGroup": {
+        "message": "google.cloud.networksecurity.v1.SecurityProfileGroup",
+        "members": {
+          "description": {"class": "scalar"},
+          "customMirroringProfile": {"class": "scalar"},
+          "customInterceptProfile": {"class": "scalar"},
+          "urlFilteringProfile": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "dataPathId": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "threatPreventionProfile": {"class": "scalar"},
+          "etag": {"class": "scalar"}
+        },
+        "unmatched": ["wildfireAnalysisProfile"]
+      },
+      "ServerTlsPolicy": {
+        "message": "google.cloud.networksecurity.v1.ServerTlsPolicy",
+        "members": {
+          "mtlsPolicy": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "serverCertificate": {"class": "message"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "allowOpen": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "SeverityOverride": {
+        "message": "google.cloud.networksecurity.v1.SeverityOverride",
+        "members": {
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"},
+          "action": {"class": "enum", "zero": "THREAT_ACTION_UNSPECIFIED"}
+        }
+      },
+      "Source": {
+        "message": "google.cloud.networksecurity.v1.AuthorizationPolicy.Rule.Source",
+        "members": {
+          "ipBlocks": {"class": "repeated"},
+          "principals": {"class": "repeated"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "ThreatOverride": {
+        "message": "google.cloud.networksecurity.v1.ThreatOverride",
+        "members": {
+          "threatId": {"class": "scalar"},
+          "action": {"class": "enum", "zero": "THREAT_ACTION_UNSPECIFIED"},
+          "type": {"class": "enum", "zero": "THREAT_TYPE_UNSPECIFIED"}
+        }
+      },
+      "ThreatPreventionProfile": {
+        "message": "google.cloud.networksecurity.v1.ThreatPreventionProfile",
+        "members": {
+          "antivirusOverrides": {"class": "repeated"},
+          "threatOverrides": {"class": "repeated"},
+          "severityOverrides": {"class": "repeated"}
+        }
+      },
+      "TlsInspectionPolicy": {
+        "message": "google.cloud.networksecurity.v1.TlsInspectionPolicy",
+        "members": {
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "caPool": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "tlsFeatureProfile": {"class": "enum", "zero": "PROFILE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "minTlsVersion": {"class": "enum", "zero": "TLS_VERSION_UNSPECIFIED"},
+          "excludePublicCaSet": {"class": "optional"},
+          "trustConfig": {"class": "scalar"},
+          "customTlsFeatures": {"class": "repeated"}
+        },
+        "unmatched": ["certificateIssuanceMode"]
+      },
+      "UrlFilter": {
+        "message": "google.cloud.networksecurity.v1.UrlFilter",
+        "members": {
+          "urls": {"class": "repeated"},
+          "priority": {"class": "optional"},
+          "filteringAction": {"class": "enum", "zero": "URL_FILTERING_ACTION_UNSPECIFIED"}
+        }
+      },
+      "UrlFilteringProfile": {
+        "message": "google.cloud.networksecurity.v1.UrlFilteringProfile",
+        "members": {
+          "urlFilters": {"class": "repeated"}
+        }
+      },
+      "UrlList": {
+        "message": "google.cloud.networksecurity.v1.UrlList",
+        "members": {
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "values": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "ValidationCA": {
+        "message": "google.cloud.networksecurity.v1.ValidationCA",
+        "members": {
+          "grpcEndpoint": {"class": "oneof", "oneof": "type"},
+          "certificateProviderInstance": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "WildfireAnalysisProfile": {
+        "message": null,
+        "unmatched": ["wildfireInlineCloudAnalysisRules", "wildfireInlineMlOverrides", "wildfireInlineMlSetting", "wildfireInlineMlSettings", "wildfireOverrides", "wildfireRealtimeLookup", "wildfireSubmissionRules", "wildfireThreatOverrides"]
+      },
+      "WildfireInlineCloudAnalysisRule": {
+        "message": null,
+        "unmatched": ["action", "customFileTypes", "direction", "fileSelectionMode"]
+      },
+      "WildfireInlineCloudAnalysisRuleCustomFileTypes": {
+        "message": null,
+        "unmatched": ["fileTypes"]
+      },
+      "WildfireInlineMlFileException": {
+        "message": null,
+        "unmatched": ["filename", "partialHash"]
+      },
+      "WildfireInlineMlOverride": {
+        "message": null,
+        "unmatched": ["action", "protocol"]
+      },
+      "WildfireInlineMlSettings": {
+        "message": null,
+        "unmatched": ["fileExceptions", "inlineMlConfigs"]
+      },
+      "WildfireInlineMlSettingsInlineMlConfig": {
+        "message": null,
+        "unmatched": ["action", "fileType"]
+      },
+      "WildfireOverride": {
+        "message": null,
+        "unmatched": ["action", "protocol"]
+      },
+      "WildfireSubmissionRule": {
+        "message": null,
+        "unmatched": ["customFileTypes", "direction", "fileSelectionMode"]
+      },
+      "WildfireSubmissionRuleCustomFileTypes": {
+        "message": null,
+        "unmatched": ["fileTypes"]
+      },
+      "WildfireThreatOverride": {
+        "message": null,
+        "unmatched": ["action", "threatId"]
+      },
+      "WildfireVerdictChangeRequest": {
+        "message": null,
+        "unmatched": ["comment", "createTime", "fileName", "fileType", "finalVerdict", "name", "newVerdict", "oldVerdict", "resolutionTime", "sha256", "sourceRegion", "state", "updateTime", "wildfireVerdictChangeRequestId"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of networksecurity:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "networksecurity.organizations.locations.addressGroups.addItems": {
+      "response": "AddressGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.OrganizationAddressGroupService/AddAddressGroupItems",
+      "match": "path"
+    },
+    "networksecurity.organizations.locations.addressGroups.cloneItems": {
+      "response": "AddressGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.OrganizationAddressGroupService/CloneAddressGroupItems",
+      "match": "path"
+    },
+    "networksecurity.organizations.locations.addressGroups.create": {
+      "response": "AddressGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.OrganizationAddressGroupService/CreateAddressGroup",
+      "match": "path"
+    },
+    "networksecurity.organizations.locations.addressGroups.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.OrganizationAddressGroupService/DeleteAddressGroup",
+      "match": "path"
+    },
+    "networksecurity.organizations.locations.addressGroups.patch": {
+      "response": "AddressGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.OrganizationAddressGroupService/UpdateAddressGroup",
+      "match": "path"
+    },
+    "networksecurity.organizations.locations.addressGroups.removeItems": {
+      "response": "AddressGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.OrganizationAddressGroupService/RemoveAddressGroupItems",
+      "match": "path"
+    },
+    "networksecurity.organizations.locations.firewallEndpoints.create": {
+      "response": "FirewallEndpoint",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.FirewallActivation/CreateFirewallEndpoint",
+      "match": "path"
+    },
+    "networksecurity.organizations.locations.firewallEndpoints.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.FirewallActivation/DeleteFirewallEndpoint",
+      "match": "path"
+    },
+    "networksecurity.organizations.locations.firewallEndpoints.patch": {
+      "response": "FirewallEndpoint",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.FirewallActivation/UpdateFirewallEndpoint",
+      "match": "path"
+    },
+    "networksecurity.organizations.locations.securityProfileGroups.create": {
+      "response": "SecurityProfileGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.OrganizationSecurityProfileGroupService/CreateSecurityProfileGroup",
+      "match": "path"
+    },
+    "networksecurity.organizations.locations.securityProfileGroups.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.OrganizationSecurityProfileGroupService/DeleteSecurityProfileGroup",
+      "match": "path"
+    },
+    "networksecurity.organizations.locations.securityProfileGroups.patch": {
+      "response": "SecurityProfileGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.OrganizationSecurityProfileGroupService/UpdateSecurityProfileGroup",
+      "match": "path"
+    },
+    "networksecurity.organizations.locations.securityProfiles.create": {
+      "response": "SecurityProfile",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.OrganizationSecurityProfileGroupService/CreateSecurityProfile",
+      "match": "path"
+    },
+    "networksecurity.organizations.locations.securityProfiles.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.OrganizationSecurityProfileGroupService/DeleteSecurityProfile",
+      "match": "path"
+    },
+    "networksecurity.organizations.locations.securityProfiles.patch": {
+      "response": "SecurityProfile",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.OrganizationSecurityProfileGroupService/UpdateSecurityProfile",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.addressGroups.addItems": {
+      "response": "AddressGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.AddressGroupService/AddAddressGroupItems",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.addressGroups.cloneItems": {
+      "response": "AddressGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.AddressGroupService/CloneAddressGroupItems",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.addressGroups.create": {
+      "response": "AddressGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.AddressGroupService/CreateAddressGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.addressGroups.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.AddressGroupService/DeleteAddressGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.addressGroups.patch": {
+      "response": "AddressGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.AddressGroupService/UpdateAddressGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.addressGroups.removeItems": {
+      "response": "AddressGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.AddressGroupService/RemoveAddressGroupItems",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.authorizationPolicies.create": {
+      "response": "AuthorizationPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/CreateAuthorizationPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.authorizationPolicies.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/DeleteAuthorizationPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.authorizationPolicies.patch": {
+      "response": "AuthorizationPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/UpdateAuthorizationPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.authzPolicies.create": {
+      "response": "AuthzPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/CreateAuthzPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.authzPolicies.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/DeleteAuthzPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.authzPolicies.patch": {
+      "response": "AuthzPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/UpdateAuthzPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.backendAuthenticationConfigs.create": {
+      "response": "BackendAuthenticationConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/CreateBackendAuthenticationConfig",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.backendAuthenticationConfigs.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/DeleteBackendAuthenticationConfig",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.backendAuthenticationConfigs.patch": {
+      "response": "BackendAuthenticationConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/UpdateBackendAuthenticationConfig",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.clientTlsPolicies.create": {
+      "response": "ClientTlsPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/CreateClientTlsPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.clientTlsPolicies.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/DeleteClientTlsPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.clientTlsPolicies.patch": {
+      "response": "ClientTlsPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/UpdateClientTlsPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.firewallEndpointAssociations.create": {
+      "response": "FirewallEndpointAssociation",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.FirewallActivation/CreateFirewallEndpointAssociation",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.firewallEndpointAssociations.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.FirewallActivation/DeleteFirewallEndpointAssociation",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.firewallEndpointAssociations.patch": {
+      "response": "FirewallEndpointAssociation",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.FirewallActivation/UpdateFirewallEndpointAssociation",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.firewallEndpoints.create": {
+      "response": "FirewallEndpoint",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.FirewallActivation/CreateProjectFirewallEndpoint",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.firewallEndpoints.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.FirewallActivation/DeleteProjectFirewallEndpoint",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.firewallEndpoints.patch": {
+      "response": "FirewallEndpoint",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.FirewallActivation/UpdateProjectFirewallEndpoint",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.gatewaySecurityPolicies.create": {
+      "response": "GatewaySecurityPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/CreateGatewaySecurityPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.gatewaySecurityPolicies.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/DeleteGatewaySecurityPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.gatewaySecurityPolicies.patch": {
+      "response": "GatewaySecurityPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/UpdateGatewaySecurityPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.gatewaySecurityPolicies.rules.create": {
+      "response": "GatewaySecurityPolicyRule",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/CreateGatewaySecurityPolicyRule",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.gatewaySecurityPolicies.rules.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/DeleteGatewaySecurityPolicyRule",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.gatewaySecurityPolicies.rules.patch": {
+      "response": "GatewaySecurityPolicyRule",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/UpdateGatewaySecurityPolicyRule",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.interceptDeploymentGroups.create": {
+      "response": "InterceptDeploymentGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Intercept/CreateInterceptDeploymentGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.interceptDeploymentGroups.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Intercept/DeleteInterceptDeploymentGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.interceptDeploymentGroups.patch": {
+      "response": "InterceptDeploymentGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Intercept/UpdateInterceptDeploymentGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.interceptDeployments.create": {
+      "response": "InterceptDeployment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Intercept/CreateInterceptDeployment",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.interceptDeployments.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Intercept/DeleteInterceptDeployment",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.interceptDeployments.patch": {
+      "response": "InterceptDeployment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Intercept/UpdateInterceptDeployment",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.interceptEndpointGroupAssociations.create": {
+      "response": "InterceptEndpointGroupAssociation",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Intercept/CreateInterceptEndpointGroupAssociation",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.interceptEndpointGroupAssociations.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Intercept/DeleteInterceptEndpointGroupAssociation",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.interceptEndpointGroupAssociations.patch": {
+      "response": "InterceptEndpointGroupAssociation",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Intercept/UpdateInterceptEndpointGroupAssociation",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.interceptEndpointGroups.create": {
+      "response": "InterceptEndpointGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Intercept/CreateInterceptEndpointGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.interceptEndpointGroups.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Intercept/DeleteInterceptEndpointGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.interceptEndpointGroups.patch": {
+      "response": "InterceptEndpointGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Intercept/UpdateInterceptEndpointGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.mirroringDeploymentGroups.create": {
+      "response": "MirroringDeploymentGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Mirroring/CreateMirroringDeploymentGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.mirroringDeploymentGroups.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Mirroring/DeleteMirroringDeploymentGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.mirroringDeploymentGroups.patch": {
+      "response": "MirroringDeploymentGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Mirroring/UpdateMirroringDeploymentGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.mirroringDeployments.create": {
+      "response": "MirroringDeployment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Mirroring/CreateMirroringDeployment",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.mirroringDeployments.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Mirroring/DeleteMirroringDeployment",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.mirroringDeployments.patch": {
+      "response": "MirroringDeployment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Mirroring/UpdateMirroringDeployment",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.mirroringEndpointGroupAssociations.create": {
+      "response": "MirroringEndpointGroupAssociation",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Mirroring/CreateMirroringEndpointGroupAssociation",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.mirroringEndpointGroupAssociations.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Mirroring/DeleteMirroringEndpointGroupAssociation",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.mirroringEndpointGroupAssociations.patch": {
+      "response": "MirroringEndpointGroupAssociation",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Mirroring/UpdateMirroringEndpointGroupAssociation",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.mirroringEndpointGroups.create": {
+      "response": "MirroringEndpointGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Mirroring/CreateMirroringEndpointGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.mirroringEndpointGroups.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Mirroring/DeleteMirroringEndpointGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.mirroringEndpointGroups.patch": {
+      "response": "MirroringEndpointGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.Mirroring/UpdateMirroringEndpointGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.sacAttachments.create": {
+      "response": "SACAttachment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.SSERealmService/CreateSACAttachment",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.sacAttachments.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.SSERealmService/DeleteSACAttachment",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.sacRealms.create": {
+      "response": "SACRealm",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.SSERealmService/CreateSACRealm",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.sacRealms.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.SSERealmService/DeleteSACRealm",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.securityProfileGroups.create": {
+      "response": "SecurityProfileGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.SecurityProfileGroupService/CreateSecurityProfileGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.securityProfileGroups.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.SecurityProfileGroupService/DeleteSecurityProfileGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.securityProfileGroups.patch": {
+      "response": "SecurityProfileGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.SecurityProfileGroupService/UpdateSecurityProfileGroup",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.securityProfiles.create": {
+      "response": "SecurityProfile",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.SecurityProfileGroupService/CreateSecurityProfile",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.securityProfiles.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.SecurityProfileGroupService/DeleteSecurityProfile",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.securityProfiles.patch": {
+      "response": "SecurityProfile",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.SecurityProfileGroupService/UpdateSecurityProfile",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.serverTlsPolicies.create": {
+      "response": "ServerTlsPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/CreateServerTlsPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.serverTlsPolicies.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/DeleteServerTlsPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.serverTlsPolicies.patch": {
+      "response": "ServerTlsPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/UpdateServerTlsPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.tlsInspectionPolicies.create": {
+      "response": "TlsInspectionPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/CreateTlsInspectionPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.tlsInspectionPolicies.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/DeleteTlsInspectionPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.tlsInspectionPolicies.patch": {
+      "response": "TlsInspectionPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/UpdateTlsInspectionPolicy",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.urlLists.create": {
+      "response": "UrlList",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/CreateUrlList",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.urlLists.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/DeleteUrlList",
+      "match": "path"
+    },
+    "networksecurity.projects.locations.urlLists.patch": {
+      "response": "UrlList",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.networksecurity.v1.NetworkSecurity/UpdateUrlList",
+      "match": "path"
+    }
+  }
+}

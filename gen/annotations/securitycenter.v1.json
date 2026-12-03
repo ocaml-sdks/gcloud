@@ -1,0 +1,3095 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of securitycenter:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.securitycenter.v1"
+    ],
+    "schemas": {
+      "Access": {
+        "message": "google.cloud.securitycenter.v1.Access",
+        "members": {
+          "callerIp": {"class": "scalar"},
+          "serviceAccountDelegationInfo": {"class": "repeated"},
+          "userAgentFamily": {"class": "scalar"},
+          "userName": {"class": "scalar"},
+          "principalSubject": {"class": "scalar"},
+          "userAgent": {"class": "scalar"},
+          "methodName": {"class": "scalar"},
+          "serviceName": {"class": "scalar"},
+          "serviceAccountKeyName": {"class": "scalar"},
+          "principalEmail": {"class": "scalar"},
+          "callerIpGeo": {"class": "message"}
+        }
+      },
+      "AccessReview": {
+        "message": "google.cloud.securitycenter.v1.Kubernetes.AccessReview",
+        "members": {
+          "version": {"class": "scalar"},
+          "resource": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "ns": {"class": "scalar"},
+          "group": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "subresource": {"class": "scalar"}
+        }
+      },
+      "AdaptiveProtection": {
+        "message": "google.cloud.securitycenter.v1.AdaptiveProtection",
+        "members": {
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "AdcApplication": {
+        "message": null,
+        "unmatched": ["attributes", "name"]
+      },
+      "AdcApplicationTemplateRevision": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "AdcSharedTemplateRevision": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "AffectedResources": {
+        "message": "google.cloud.securitycenter.v2.AffectedResources",
+        "members": {
+          "count": {"class": "scalar"}
+        }
+      },
+      "Agent": {
+        "message": "google.cloud.securitycenter.v1.Agent",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "AgentAnomaly": {
+        "message": "google.cloud.securitycenter.v1.AgentAnomaly",
+        "members": {
+          "confidenceScore": {"class": "scalar"},
+          "detectorReferences": {"class": "repeated"},
+          "invocationReferences": {"class": "repeated"}
+        }
+      },
+      "AgentDataAccessEvent": {
+        "message": null,
+        "unmatched": ["eventId", "eventTime", "operation", "principalSubject"]
+      },
+      "AgentSession": {
+        "message": "google.cloud.securitycenter.v1.AgentSession",
+        "members": {
+          "sessionId": {"class": "scalar"}
+        }
+      },
+      "AiModel": {
+        "message": "google.cloud.securitycenter.v2.AiModel",
+        "members": {
+          "publisher": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "library": {"class": "scalar"},
+          "domain": {"class": "scalar"},
+          "deploymentPlatform": {"class": "enum", "zero": "DEPLOYMENT_PLATFORM_UNSPECIFIED"}
+        },
+        "unmatched": ["usageCategory"]
+      },
+      "Allowed": {
+        "message": "google.cloud.securitycenter.v2.Allowed",
+        "members": {
+          "ipRules": {"class": "repeated"}
+        }
+      },
+      "Application": {
+        "message": "google.cloud.securitycenter.v1.Application",
+        "members": {
+          "baseUri": {"class": "scalar"},
+          "fullUri": {"class": "scalar"}
+        }
+      },
+      "ArtifactGuardPolicies": {
+        "message": null,
+        "unmatched": ["failingPolicies", "resourceId"]
+      },
+      "ArtifactGuardPolicy": {
+        "message": null,
+        "unmatched": ["failureReason", "policyId", "type"]
+      },
+      "Asset": {
+        "message": "google.cloud.securitycenter.v1.Asset",
+        "members": {
+          "resourceProperties": {"class": "map"},
+          "iamPolicy": {"class": "message"},
+          "securityMarks": {"class": "message"},
+          "canonicalName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "securityCenterProperties": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "AssetDiscoveryConfig": {
+        "message": "google.cloud.securitycenter.v1.OrganizationSettings.AssetDiscoveryConfig",
+        "members": {
+          "folderIds": {"class": "repeated"},
+          "inclusionMode": {"class": "enum", "zero": "INCLUSION_MODE_UNSPECIFIED"},
+          "projectIds": {"class": "repeated"}
+        }
+      },
+      "Attack": {
+        "message": "google.cloud.securitycenter.v1.Attack",
+        "members": {
+          "classification": {"class": "scalar"},
+          "volumeBps": {"class": "scalar"},
+          "volumePps": {"class": "scalar"}
+        },
+        "unmatched": ["volumeBpsLong", "volumePpsLong"]
+      },
+      "AttackExposure": {
+        "message": "google.cloud.securitycenter.v1.AttackExposure",
+        "members": {
+          "score": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "exposedLowValueResourcesCount": {"class": "scalar"},
+          "exposedHighValueResourcesCount": {"class": "scalar"},
+          "latestCalculationTime": {"class": "message", "wkt": "Timestamp"},
+          "attackExposureResult": {"class": "scalar"},
+          "exposedMediumValueResourcesCount": {"class": "scalar"}
+        }
+      },
+      "AttackPath": {
+        "message": "google.cloud.securitycenter.v1.AttackPath",
+        "members": {
+          "pathNodes": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "edges": {"class": "repeated"}
+        }
+      },
+      "AttackPathEdge": {
+        "message": "google.cloud.securitycenter.v1.AttackPath.AttackPathEdge",
+        "members": {
+          "destination": {"class": "scalar"},
+          "source": {"class": "scalar"}
+        }
+      },
+      "AttackPathNode": {
+        "message": "google.cloud.securitycenter.v1.AttackPath.AttackPathNode",
+        "members": {
+          "associatedFindings": {"class": "repeated"},
+          "attackSteps": {"class": "repeated"},
+          "uuid": {"class": "scalar"},
+          "resourceType": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "resource": {"class": "scalar"}
+        }
+      },
+      "AttackStepNode": {
+        "message": "google.cloud.securitycenter.v1.AttackPath.AttackPathNode.AttackStepNode",
+        "members": {
+          "labels": {"class": "map"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "uuid": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "NODE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "AwsAccount": {
+        "message": "google.cloud.securitycenter.v1.AwsMetadata.AwsAccount",
+        "members": {
+          "id": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "AwsMetadata": {
+        "message": "google.cloud.securitycenter.v1.AwsMetadata",
+        "members": {
+          "organizationalUnits": {"class": "repeated"},
+          "organization": {"class": "message"},
+          "account": {"class": "message"}
+        }
+      },
+      "AwsOrganization": {
+        "message": "google.cloud.securitycenter.v1.AwsMetadata.AwsOrganization",
+        "members": {
+          "id": {"class": "scalar"}
+        }
+      },
+      "AwsOrganizationalUnit": {
+        "message": "google.cloud.securitycenter.v1.AwsMetadata.AwsOrganizationalUnit",
+        "members": {
+          "id": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "AzureManagementGroup": {
+        "message": "google.cloud.securitycenter.v1.AzureMetadata.AzureManagementGroup",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "AzureMetadata": {
+        "message": "google.cloud.securitycenter.v1.AzureMetadata",
+        "members": {
+          "managementGroups": {"class": "repeated"},
+          "subscription": {"class": "message"},
+          "resourceGroup": {"class": "message"}
+        },
+        "unmatched": ["tenant"]
+      },
+      "AzureResourceGroup": {
+        "message": "google.cloud.securitycenter.v1.AzureMetadata.AzureResourceGroup",
+        "members": {
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["id"]
+      },
+      "AzureSubscription": {
+        "message": "google.cloud.securitycenter.v1.AzureMetadata.AzureSubscription",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "AzureTenant": {
+        "message": "google.cloud.securitycenter.v2.AzureMetadata.AzureTenant",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "BackupDisasterRecovery": {
+        "message": "google.cloud.securitycenter.v1.BackupDisasterRecovery",
+        "members": {
+          "backupCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "appliance": {"class": "scalar"},
+          "policies": {"class": "repeated"},
+          "profile": {"class": "scalar"},
+          "backupType": {"class": "scalar"},
+          "storagePool": {"class": "scalar"},
+          "applications": {"class": "repeated"},
+          "policyOptions": {"class": "repeated"},
+          "host": {"class": "scalar"},
+          "backupTemplate": {"class": "scalar"}
+        }
+      },
+      "BatchCreateResourceValueConfigsRequest": {
+        "message": "google.cloud.securitycenter.v1.BatchCreateResourceValueConfigsRequest",
+        "members": {
+          "requests": {"class": "repeated"}
+        }
+      },
+      "BatchCreateResourceValueConfigsResponse": {
+        "message": "google.cloud.securitycenter.v1.BatchCreateResourceValueConfigsResponse",
+        "members": {
+          "resourceValueConfigs": {"class": "repeated"}
+        }
+      },
+      "BigQueryDestination": {
+        "message": "google.cloud.securitycenter.v2.BigQueryDestination",
+        "members": {
+          "dataset": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": null,
+        "unmatched": ["condition", "members", "role"]
+      },
+      "BulkMuteFindingsRequest": {
+        "message": "google.cloud.securitycenter.v1.BulkMuteFindingsRequest",
+        "members": {
+          "muteAnnotation": {"class": "scalar"},
+          "muteState": {"class": "enum", "zero": "MUTE_STATE_UNSPECIFIED"},
+          "filter": {"class": "scalar"}
+        }
+      },
+      "Chokepoint": {
+        "message": "google.cloud.securitycenter.v1.Chokepoint",
+        "members": {
+          "relatedFindings": {"class": "repeated"}
+        }
+      },
+      "CloudArmor": {
+        "message": "google.cloud.securitycenter.v1.CloudArmor",
+        "members": {
+          "threatVector": {"class": "scalar"},
+          "adaptiveProtection": {"class": "message"},
+          "duration": {"class": "message", "wkt": "Duration"},
+          "requests": {"class": "message"},
+          "securityPolicy": {"class": "message"},
+          "attack": {"class": "message"}
+        }
+      },
+      "CloudControl": {
+        "message": null,
+        "unmatched": ["cloudControlName", "policyType", "type", "version"]
+      },
+      "CloudDlpDataProfile": {
+        "message": "google.cloud.securitycenter.v1.CloudDlpDataProfile",
+        "members": {
+          "infoTypes": {"class": "repeated"},
+          "dataProfile": {"class": "scalar"},
+          "parentType": {"class": "enum", "zero": "PARENT_TYPE_UNSPECIFIED"}
+        }
+      },
+      "CloudDlpInspection": {
+        "message": "google.cloud.securitycenter.v1.CloudDlpInspection",
+        "members": {
+          "infoType": {"class": "scalar"},
+          "inspectJob": {"class": "scalar"},
+          "fullScan": {"class": "scalar"},
+          "infoTypeCount": {"class": "scalar"}
+        }
+      },
+      "CloudLoggingEntry": {
+        "message": "google.cloud.securitycenter.v1.CloudLoggingEntry",
+        "members": {
+          "resourceContainer": {"class": "scalar"},
+          "timestamp": {"class": "message", "wkt": "Timestamp"},
+          "logId": {"class": "scalar"},
+          "insertId": {"class": "scalar"}
+        }
+      },
+      "CloudRun": {
+        "message": null,
+        "unmatched": ["revisions"]
+      },
+      "Compliance": {
+        "message": "google.cloud.securitycenter.v1.Compliance",
+        "members": {
+          "ids": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "standard": {"class": "scalar"}
+        }
+      },
+      "ComplianceDetails": {
+        "message": null,
+        "unmatched": ["cloudControl", "cloudControlDeploymentNames", "frameworks"]
+      },
+      "Connection": {
+        "message": "google.cloud.securitycenter.v1.Connection",
+        "members": {
+          "protocol": {"class": "enum", "zero": "PROTOCOL_UNSPECIFIED"},
+          "destinationIp": {"class": "scalar"},
+          "sourceIp": {"class": "scalar"},
+          "destinationPort": {"class": "scalar"},
+          "sourcePort": {"class": "scalar"}
+        }
+      },
+      "Contact": {
+        "message": "google.cloud.securitycenter.v1.Contact",
+        "members": {
+          "email": {"class": "scalar"}
+        }
+      },
+      "ContactDetails": {
+        "message": "google.cloud.securitycenter.v1.ContactDetails",
+        "members": {
+          "contacts": {"class": "repeated"}
+        }
+      },
+      "Container": {
+        "message": "google.cloud.securitycenter.v1.Container",
+        "members": {
+          "name": {"class": "scalar"},
+          "imageId": {"class": "scalar"},
+          "uri": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "repeated"}
+        }
+      },
+      "Control": {
+        "message": null,
+        "unmatched": ["controlName", "displayName"]
+      },
+      "CreateResourceValueConfigRequest": {
+        "message": "google.cloud.securitycenter.v1.CreateResourceValueConfigRequest",
+        "members": {
+          "parent": {"class": "scalar"},
+          "resourceValueConfig": {"class": "message"}
+        }
+      },
+      "CustomModuleValidationError": {
+        "message": "google.cloud.securitycenter.v1.CustomModuleValidationError",
+        "members": {
+          "end": {"class": "optional"},
+          "fieldPath": {"class": "scalar"},
+          "start": {"class": "optional"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "CustomModuleValidationErrors": {
+        "message": "google.cloud.securitycenter.v1.CustomModuleValidationErrors",
+        "members": {
+          "errors": {"class": "repeated"}
+        }
+      },
+      "Cve": {
+        "message": "google.cloud.securitycenter.v1.Cve",
+        "members": {
+          "observedInTheWild": {"class": "scalar"},
+          "references": {"class": "repeated"},
+          "exploitReleaseDate": {"class": "message", "wkt": "Timestamp"},
+          "impact": {"class": "enum", "zero": "RISK_RATING_UNSPECIFIED"},
+          "upstreamFixAvailable": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "zeroDay": {"class": "scalar"},
+          "exploitationActivity": {"class": "enum", "zero": "EXPLOITATION_ACTIVITY_UNSPECIFIED"},
+          "cvssv3": {"class": "message"}
+        },
+        "unmatched": ["firstExploitationDate"]
+      },
+      "Cvssv3": {
+        "message": "google.cloud.securitycenter.v1.Cvssv3",
+        "members": {
+          "userInteraction": {"class": "enum", "zero": "USER_INTERACTION_UNSPECIFIED"},
+          "scope": {"class": "enum", "zero": "SCOPE_UNSPECIFIED"},
+          "integrityImpact": {"class": "enum", "zero": "IMPACT_UNSPECIFIED"},
+          "attackVector": {"class": "enum", "zero": "ATTACK_VECTOR_UNSPECIFIED"},
+          "attackComplexity": {"class": "enum", "zero": "ATTACK_COMPLEXITY_UNSPECIFIED"},
+          "availabilityImpact": {"class": "enum", "zero": "IMPACT_UNSPECIFIED"},
+          "baseScore": {"class": "scalar"},
+          "confidentialityImpact": {"class": "enum", "zero": "IMPACT_UNSPECIFIED"},
+          "privilegesRequired": {"class": "enum", "zero": "PRIVILEGES_REQUIRED_UNSPECIFIED"}
+        }
+      },
+      "Cwe": {
+        "message": "google.cloud.securitycenter.v2.Cwe",
+        "members": {
+          "references": {"class": "repeated"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "DataAccessEvent": {
+        "message": "google.cloud.securitycenter.v2.DataAccessEvent",
+        "members": {
+          "eventId": {"class": "scalar"},
+          "principalEmail": {"class": "scalar"},
+          "operation": {"class": "enum", "zero": "OPERATION_UNSPECIFIED"},
+          "eventTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "DataFlowEvent": {
+        "message": "google.cloud.securitycenter.v2.DataFlowEvent",
+        "members": {
+          "violatedLocation": {"class": "scalar"},
+          "operation": {"class": "enum", "zero": "OPERATION_UNSPECIFIED"},
+          "eventTime": {"class": "message", "wkt": "Timestamp"},
+          "eventId": {"class": "scalar"},
+          "principalEmail": {"class": "scalar"}
+        }
+      },
+      "DataRetentionDeletionEvent": {
+        "message": "google.cloud.securitycenter.v2.DataRetentionDeletionEvent",
+        "members": {
+          "dataObjectCount": {"class": "scalar"},
+          "eventType": {"class": "enum", "zero": "EVENT_TYPE_UNSPECIFIED"},
+          "maxRetentionAllowed": {"class": "message", "wkt": "Duration"},
+          "eventDetectionTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["minRetentionAllowed"]
+      },
+      "Database": {
+        "message": "google.cloud.securitycenter.v1.Database",
+        "members": {
+          "version": {"class": "scalar"},
+          "query": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "userName": {"class": "scalar"},
+          "grantees": {"class": "repeated"}
+        }
+      },
+      "Dataset": {
+        "message": "google.cloud.securitycenter.v2.VertexAi.Dataset",
+        "members": {
+          "source": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Denied": {
+        "message": "google.cloud.securitycenter.v2.Denied",
+        "members": {
+          "ipRules": {"class": "repeated"}
+        }
+      },
+      "Detection": {
+        "message": "google.cloud.securitycenter.v1.Indicator.ProcessSignature.MemoryHashSignature.Detection",
+        "members": {
+          "binary": {"class": "scalar"},
+          "percentPagesMatched": {"class": "scalar"}
+        }
+      },
+      "DetectorReference": {
+        "message": "google.cloud.securitycenter.v1.DetectorReference",
+        "members": {
+          "detectorId": {"class": "scalar"},
+          "recommendation": {"class": "scalar"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"},
+          "displayName": {"class": "scalar"},
+          "explanation": {"class": "scalar"}
+        }
+      },
+      "DiscoveredWorkload": {
+        "message": null,
+        "unmatched": ["confidence", "detectedRelevantHardware", "detectedRelevantKeywords", "detectedRelevantPackages", "workloadType"]
+      },
+      "Disk": {
+        "message": "google.cloud.securitycenter.v2.Disk",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "DiskPath": {
+        "message": "google.cloud.securitycenter.v1.File.DiskPath",
+        "members": {
+          "partitionUuid": {"class": "scalar"},
+          "relativePath": {"class": "scalar"}
+        }
+      },
+      "DynamicMuteRecord": {
+        "message": "google.cloud.securitycenter.v1.Finding.MuteInfo.DynamicMuteRecord",
+        "members": {
+          "muteConfig": {"class": "scalar"},
+          "matchTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "EffectiveEventThreatDetectionCustomModule": {
+        "message": "google.cloud.securitycenter.v1.EffectiveEventThreatDetectionCustomModule",
+        "members": {
+          "enablementState": {"class": "enum", "zero": "ENABLEMENT_STATE_UNSPECIFIED"},
+          "config": {"class": "message", "wkt": "Struct"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "type": {"class": "scalar"}
+        },
+        "unmatched": ["cloudProvider"]
+      },
+      "EnvironmentVariable": {
+        "message": "google.cloud.securitycenter.v1.EnvironmentVariable",
+        "members": {
+          "val": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "EventThreatDetectionCustomModule": {
+        "message": "google.cloud.securitycenter.v1.EventThreatDetectionCustomModule",
+        "members": {
+          "ancestorModule": {"class": "scalar"},
+          "config": {"class": "message", "wkt": "Struct"},
+          "description": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "lastEditor": {"class": "scalar"},
+          "enablementState": {"class": "enum", "zero": "ENABLEMENT_STATE_UNSPECIFIED"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["cloudProvider"]
+      },
+      "ExfilResource": {
+        "message": "google.cloud.securitycenter.v1.ExfilResource",
+        "members": {
+          "components": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Exfiltration": {
+        "message": "google.cloud.securitycenter.v1.Exfiltration",
+        "members": {
+          "sources": {"class": "repeated"},
+          "targets": {"class": "repeated"},
+          "totalExfiltratedBytes": {"class": "scalar"}
+        }
+      },
+      "ExportFindingsMetadata": {
+        "message": "google.cloud.securitycenter.v2.ExportFindingsMetadata",
+        "members": {
+          "exportStartTime": {"class": "message", "wkt": "Timestamp"},
+          "bigQueryDestination": {"class": "oneof", "oneof": "destination"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "expression": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "ExternalExposure": {
+        "message": "google.cloud.securitycenter.v1.ExternalExposure",
+        "members": {
+          "publicIpAddress": {"class": "scalar"},
+          "privateIpAddress": {"class": "scalar"},
+          "serviceFirewallPolicy": {"class": "scalar"},
+          "instanceGroup": {"class": "scalar"},
+          "loadBalancerFirewallPolicy": {"class": "scalar"},
+          "privatePort": {"class": "scalar"},
+          "networkEndpointGroup": {"class": "scalar"},
+          "backendService": {"class": "scalar"},
+          "publicPort": {"class": "scalar"},
+          "exposedService": {"class": "scalar"},
+          "exposedEndpoint": {"class": "scalar"},
+          "forwardingRule": {"class": "scalar"}
+        },
+        "unmatched": ["backendBucket", "exposedApplication", "hostnameUri", "httpResponse", "internalBackendService", "networkIngressFirewallPolicy", "networkPathInsightsGenerationTime", "pscNetworkAttachment", "pscServiceAttachment"]
+      },
+      "File": {
+        "message": "google.cloud.securitycenter.v1.File",
+        "members": {
+          "diskPath": {"class": "message"},
+          "sha256": {"class": "scalar"},
+          "contents": {"class": "scalar"},
+          "path": {"class": "scalar"},
+          "partiallyHashed": {"class": "scalar"},
+          "size": {"class": "scalar"},
+          "hashedSize": {"class": "scalar"}
+        },
+        "unmatched": ["fileLoadState", "operations"]
+      },
+      "FileOperation": {
+        "message": "google.cloud.securitycenter.v2.File.FileOperation",
+        "members": {
+          "type": {"class": "enum", "zero": "OPERATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Finding": {
+        "message": "google.cloud.securitycenter.v1.Finding",
+        "members": {
+          "externalExposure": {"class": "message"},
+          "indicator": {"class": "message"},
+          "containers": {"class": "repeated"},
+          "kubernetes": {"class": "message"},
+          "securityPosture": {"class": "message"},
+          "muteInitiator": {"class": "scalar"},
+          "database": {"class": "message"},
+          "orgPolicies": {"class": "repeated"},
+          "muteInfo": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "findingClass": {"class": "enum", "zero": "FINDING_CLASS_UNSPECIFIED"},
+          "agentSessions": {"class": "repeated"},
+          "processes": {"class": "repeated"},
+          "externalSystems": {"class": "map"},
+          "resourceName": {"class": "scalar"},
+          "category": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "kernelRootkit": {"class": "message"},
+          "connections": {"class": "repeated"},
+          "muteUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "moduleName": {"class": "scalar"},
+          "backupDisasterRecovery": {"class": "message"},
+          "loadBalancers": {"class": "repeated"},
+          "parentDisplayName": {"class": "scalar"},
+          "externalUri": {"class": "scalar"},
+          "cloudDlpDataProfile": {"class": "message"},
+          "nextSteps": {"class": "scalar"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"},
+          "sourceProperties": {"class": "map"},
+          "access": {"class": "message"},
+          "attackExposure": {"class": "message"},
+          "vulnerability": {"class": "message"},
+          "securityMarks": {"class": "message"},
+          "eventTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "mute": {"class": "enum", "zero": "MUTE_UNSPECIFIED"},
+          "toxicCombination": {"class": "message"},
+          "logEntries": {"class": "repeated"},
+          "agentAnomaly": {"class": "message"},
+          "canonicalName": {"class": "scalar"},
+          "agent": {"class": "message"},
+          "compliances": {"class": "repeated"},
+          "iamBindings": {"class": "repeated"},
+          "parent": {"class": "scalar"},
+          "files": {"class": "repeated"},
+          "cloudArmor": {"class": "message"},
+          "notebook": {"class": "message"},
+          "chokepoint": {"class": "message"},
+          "mitreAttack": {"class": "message"},
+          "groupMemberships": {"class": "repeated"},
+          "exfiltration": {"class": "message"},
+          "contacts": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "cloudDlpInspection": {"class": "message"},
+          "application": {"class": "message"}
+        },
+        "unmatched": ["affectedResources", "agentDataAccessEvents", "aiModel", "artifactGuardPolicies", "cloudRun", "complianceDetails", "dataAccessEvents", "dataFlowEvents", "dataRetentionDeletionEvents", "discoveredWorkload", "disk", "iamDetails", "ipRules", "job", "networks", "policyViolationSummary", "secret", "vertexAi"]
+      },
+      "Folder": {
+        "message": "google.cloud.securitycenter.v1.Folder",
+        "members": {
+          "resourceFolderDisplayName": {"class": "scalar"},
+          "resourceFolder": {"class": "scalar"}
+        }
+      },
+      "Framework": {
+        "message": null,
+        "unmatched": ["category", "controls", "displayName", "name", "type"]
+      },
+      "GcpMetadata": {
+        "message": "google.cloud.securitycenter.v2.GcpMetadata",
+        "members": {
+          "projectDisplayName": {"class": "scalar"},
+          "parentDisplayName": {"class": "scalar"},
+          "project": {"class": "scalar"},
+          "folders": {"class": "repeated"},
+          "parent": {"class": "scalar"},
+          "organization": {"class": "scalar"}
+        }
+      },
+      "Geolocation": {
+        "message": "google.cloud.securitycenter.v1.Geolocation",
+        "members": {
+          "regionCode": {"class": "scalar"}
+        }
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1BigQueryExport": {
+        "message": "google.cloud.securitycenter.v1.BigQueryExport",
+        "members": {
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "mostRecentEditor": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "deletionNotificationsEnabled": {"class": "scalar"},
+          "principal": {"class": "scalar"},
+          "dataset": {"class": "scalar"},
+          "filter": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1Binding": {
+        "message": "google.cloud.securitycenter.v1.Kubernetes.Binding",
+        "members": {
+          "role": {"class": "message"},
+          "name": {"class": "scalar"},
+          "ns": {"class": "scalar"},
+          "subjects": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1CustomConfig": {
+        "message": "google.cloud.securitycenter.v1.CustomConfig",
+        "members": {
+          "description": {"class": "scalar"},
+          "recommendation": {"class": "scalar"},
+          "predicate": {"class": "message"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"},
+          "resourceSelector": {"class": "message"},
+          "customOutput": {"class": "message"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1CustomOutputSpec": {
+        "message": "google.cloud.securitycenter.v1.CustomConfig.CustomOutputSpec",
+        "members": {
+          "properties": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule": {
+        "message": "google.cloud.securitycenter.v1.EffectiveSecurityHealthAnalyticsCustomModule",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "customConfig": {"class": "message"},
+          "name": {"class": "scalar"},
+          "enablementState": {"class": "enum", "zero": "ENABLEMENT_STATE_UNSPECIFIED"}
+        },
+        "unmatched": ["cloudProvider"]
+      },
+      "GoogleCloudSecuritycenterV1ExternalSystem": {
+        "message": "google.cloud.securitycenter.v1.ExternalSystem",
+        "members": {
+          "externalSystemUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "assignees": {"class": "repeated"},
+          "caseSla": {"class": "message", "wkt": "Timestamp"},
+          "status": {"class": "scalar"},
+          "caseCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "casePriority": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "ticketInfo": {"class": "message"},
+          "externalUid": {"class": "scalar"},
+          "caseCloseTime": {"class": "message", "wkt": "Timestamp"},
+          "caseUri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1IamDetails": {
+        "message": null,
+        "unmatched": ["iamRolePermissions"]
+      },
+      "GoogleCloudSecuritycenterV1IamRolePermission": {
+        "message": null,
+        "unmatched": ["name", "role"]
+      },
+      "GoogleCloudSecuritycenterV1MuteConfig": {
+        "message": "google.cloud.securitycenter.v1.MuteConfig",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "filter": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "mostRecentEditor": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "MUTE_CONFIG_TYPE_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "expiryTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1NotificationMessage": {
+        "message": "google.cloud.securitycenter.v1.NotificationMessage",
+        "members": {
+          "finding": {"class": "oneof", "oneof": "event"},
+          "notificationConfigName": {"class": "scalar"},
+          "resource": {"class": "message"},
+          "deletedFinding": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1Property": {
+        "message": "google.cloud.securitycenter.v1.CustomConfig.CustomOutputSpec.Property",
+        "members": {
+          "valueExpression": {"class": "message"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1Resource": {
+        "message": "google.cloud.securitycenter.v1.Resource",
+        "members": {
+          "organization": {"class": "scalar"},
+          "projectDisplayName": {"class": "scalar"},
+          "service": {"class": "scalar"},
+          "azureMetadata": {"class": "oneof", "oneof": "cloud_provider_metadata"},
+          "name": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "awsMetadata": {"class": "oneof", "oneof": "cloud_provider_metadata"},
+          "displayName": {"class": "scalar"},
+          "folders": {"class": "repeated"},
+          "parent": {"class": "scalar"},
+          "resourcePath": {"class": "message"},
+          "project": {"class": "scalar"},
+          "parentDisplayName": {"class": "scalar"},
+          "cloudProvider": {"class": "enum", "zero": "CLOUD_PROVIDER_UNSPECIFIED"},
+          "resourcePathString": {"class": "scalar"}
+        },
+        "unmatched": ["adcApplication", "adcApplicationTemplate", "adcSharedTemplate", "application"]
+      },
+      "GoogleCloudSecuritycenterV1ResourceApplication": {
+        "message": null,
+        "unmatched": ["attributes", "name"]
+      },
+      "GoogleCloudSecuritycenterV1ResourceApplicationAttributes": {
+        "message": null,
+        "unmatched": ["businessOwners", "criticality", "developerOwners", "environment", "operatorOwners"]
+      },
+      "GoogleCloudSecuritycenterV1ResourceApplicationAttributesContactInfo": {
+        "message": null,
+        "unmatched": ["email"]
+      },
+      "GoogleCloudSecuritycenterV1ResourceApplicationAttributesCriticality": {
+        "message": null,
+        "unmatched": ["type"]
+      },
+      "GoogleCloudSecuritycenterV1ResourceApplicationAttributesEnvironment": {
+        "message": null,
+        "unmatched": ["type"]
+      },
+      "GoogleCloudSecuritycenterV1ResourceSelector": {
+        "message": "google.cloud.securitycenter.v1.CustomConfig.ResourceSelector",
+        "members": {
+          "resourceTypes": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1ResourceValueConfig": {
+        "message": "google.cloud.securitycenter.v1.ResourceValueConfig",
+        "members": {
+          "resourceLabelsSelector": {"class": "map"},
+          "description": {"class": "scalar"},
+          "cloudProvider": {"class": "enum", "zero": "CLOUD_PROVIDER_UNSPECIFIED"},
+          "resourceType": {"class": "scalar"},
+          "sensitiveDataProtectionMapping": {"class": "message"},
+          "resourceValue": {"class": "enum", "zero": "RESOURCE_VALUE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "tagValues": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "scope": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1RunAssetDiscoveryResponse": {
+        "message": "google.cloud.securitycenter.v1.RunAssetDiscoveryResponse",
+        "members": {
+          "duration": {"class": "message", "wkt": "Duration"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule": {
+        "message": "google.cloud.securitycenter.v1.SecurityHealthAnalyticsCustomModule",
+        "members": {
+          "enablementState": {"class": "enum", "zero": "ENABLEMENT_STATE_UNSPECIFIED"},
+          "ancestorModule": {"class": "scalar"},
+          "lastEditor": {"class": "scalar"},
+          "customConfig": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        },
+        "unmatched": ["cloudProvider"]
+      },
+      "GoogleCloudSecuritycenterV1SensitiveDataProtectionMapping": {
+        "message": "google.cloud.securitycenter.v1.ResourceValueConfig.SensitiveDataProtectionMapping",
+        "members": {
+          "highSensitivityMapping": {"class": "enum", "zero": "RESOURCE_VALUE_UNSPECIFIED"},
+          "mediumSensitivityMapping": {"class": "enum", "zero": "RESOURCE_VALUE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1beta1RunAssetDiscoveryResponse": {
+        "message": "google.cloud.securitycenter.v1beta1.RunAssetDiscoveryResponse",
+        "members": {
+          "duration": {"class": "message", "wkt": "Duration"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1p1beta1Finding": {
+        "message": "google.cloud.securitycenter.v1p1beta1.Finding",
+        "members": {
+          "name": {"class": "scalar"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"},
+          "sourceProperties": {"class": "map"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "category": {"class": "scalar"},
+          "securityMarks": {"class": "message"},
+          "parent": {"class": "scalar"},
+          "eventTime": {"class": "message", "wkt": "Timestamp"},
+          "externalUri": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "canonicalName": {"class": "scalar"},
+          "resourceName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1p1beta1Folder": {
+        "message": "google.cloud.securitycenter.v1p1beta1.Folder",
+        "members": {
+          "resourceFolderDisplayName": {"class": "scalar"},
+          "resourceFolder": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1p1beta1NotificationMessage": {
+        "message": "google.cloud.securitycenter.v1p1beta1.NotificationMessage",
+        "members": {
+          "resource": {"class": "message"},
+          "notificationConfigName": {"class": "scalar"},
+          "finding": {"class": "oneof", "oneof": "event"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1p1beta1Resource": {
+        "message": "google.cloud.securitycenter.v1p1beta1.Resource",
+        "members": {
+          "parent": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "project": {"class": "scalar"},
+          "folders": {"class": "repeated"},
+          "parentDisplayName": {"class": "scalar"},
+          "projectDisplayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1p1beta1RunAssetDiscoveryResponse": {
+        "message": "google.cloud.securitycenter.v1p1beta1.RunAssetDiscoveryResponse",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "duration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "GoogleCloudSecuritycenterV1p1beta1SecurityMarks": {
+        "message": "google.cloud.securitycenter.v1p1beta1.SecurityMarks",
+        "members": {
+          "name": {"class": "scalar"},
+          "canonicalName": {"class": "scalar"},
+          "marks": {"class": "map"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Access": {
+        "message": "google.cloud.securitycenter.v2.Access",
+        "members": {
+          "serviceAccountKeyName": {"class": "scalar"},
+          "callerIpGeo": {"class": "message"},
+          "principalSubject": {"class": "scalar"},
+          "serviceName": {"class": "scalar"},
+          "callerIp": {"class": "scalar"},
+          "principalEmail": {"class": "scalar"},
+          "userAgentFamily": {"class": "scalar"},
+          "userAgent": {"class": "scalar"},
+          "userName": {"class": "scalar"},
+          "serviceAccountDelegationInfo": {"class": "repeated"},
+          "methodName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AccessReview": {
+        "message": "google.cloud.securitycenter.v2.Kubernetes.AccessReview",
+        "members": {
+          "verb": {"class": "scalar"},
+          "group": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "ns": {"class": "scalar"},
+          "subresource": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "resource": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AdaptiveProtection": {
+        "message": "google.cloud.securitycenter.v2.AdaptiveProtection",
+        "members": {
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AdcApplication": {
+        "message": null,
+        "unmatched": ["attributes", "name"]
+      },
+      "GoogleCloudSecuritycenterV2AdcApplicationTemplateRevision": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudSecuritycenterV2AdcSharedTemplateRevision": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudSecuritycenterV2AffectedResources": {
+        "message": "google.cloud.securitycenter.v2.AffectedResources",
+        "members": {
+          "count": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Agent": {
+        "message": "google.cloud.securitycenter.v2.Agent",
+        "members": {
+          "id": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AgentAnomaly": {
+        "message": "google.cloud.securitycenter.v2.AgentAnomaly",
+        "members": {
+          "invocationReferences": {"class": "repeated"},
+          "confidenceScore": {"class": "scalar"},
+          "detectorReferences": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AgentDataAccessEvent": {
+        "message": null,
+        "unmatched": ["eventId", "eventTime", "operation", "principalSubject"]
+      },
+      "GoogleCloudSecuritycenterV2AgentSession": {
+        "message": "google.cloud.securitycenter.v2.AgentSession",
+        "members": {
+          "sessionId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AiModel": {
+        "message": "google.cloud.securitycenter.v2.AiModel",
+        "members": {
+          "deploymentPlatform": {"class": "enum", "zero": "DEPLOYMENT_PLATFORM_UNSPECIFIED"},
+          "domain": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "library": {"class": "scalar"},
+          "publisher": {"class": "scalar"}
+        },
+        "unmatched": ["usageCategory"]
+      },
+      "GoogleCloudSecuritycenterV2Allowed": {
+        "message": "google.cloud.securitycenter.v2.Allowed",
+        "members": {
+          "ipRules": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Application": {
+        "message": "google.cloud.securitycenter.v2.Application",
+        "members": {
+          "fullUri": {"class": "scalar"},
+          "baseUri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2ArtifactGuardPolicies": {
+        "message": null,
+        "unmatched": ["failingPolicies", "resourceId"]
+      },
+      "GoogleCloudSecuritycenterV2ArtifactGuardPolicy": {
+        "message": null,
+        "unmatched": ["failureReason", "policyId", "type"]
+      },
+      "GoogleCloudSecuritycenterV2Attack": {
+        "message": "google.cloud.securitycenter.v2.Attack",
+        "members": {
+          "classification": {"class": "scalar"},
+          "volumePps": {"class": "scalar"},
+          "volumePpsLong": {"class": "scalar"},
+          "volumeBps": {"class": "scalar"},
+          "volumeBpsLong": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AttackExposure": {
+        "message": "google.cloud.securitycenter.v2.AttackExposure",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "score": {"class": "scalar"},
+          "exposedLowValueResourcesCount": {"class": "scalar"},
+          "attackExposureResult": {"class": "scalar"},
+          "latestCalculationTime": {"class": "message", "wkt": "Timestamp"},
+          "exposedMediumValueResourcesCount": {"class": "scalar"},
+          "exposedHighValueResourcesCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AwsAccount": {
+        "message": "google.cloud.securitycenter.v2.AwsMetadata.AwsAccount",
+        "members": {
+          "name": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AwsMetadata": {
+        "message": "google.cloud.securitycenter.v2.AwsMetadata",
+        "members": {
+          "organization": {"class": "message"},
+          "organizationalUnits": {"class": "repeated"},
+          "account": {"class": "message"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AwsOrganization": {
+        "message": "google.cloud.securitycenter.v2.AwsMetadata.AwsOrganization",
+        "members": {
+          "id": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AwsOrganizationalUnit": {
+        "message": "google.cloud.securitycenter.v2.AwsMetadata.AwsOrganizationalUnit",
+        "members": {
+          "id": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AzureManagementGroup": {
+        "message": "google.cloud.securitycenter.v2.AzureMetadata.AzureManagementGroup",
+        "members": {
+          "id": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AzureMetadata": {
+        "message": "google.cloud.securitycenter.v2.AzureMetadata",
+        "members": {
+          "resourceGroup": {"class": "message"},
+          "managementGroups": {"class": "repeated"},
+          "tenant": {"class": "message"},
+          "subscription": {"class": "message"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AzureResourceGroup": {
+        "message": "google.cloud.securitycenter.v2.AzureMetadata.AzureResourceGroup",
+        "members": {
+          "id": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AzureSubscription": {
+        "message": "google.cloud.securitycenter.v2.AzureMetadata.AzureSubscription",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2AzureTenant": {
+        "message": "google.cloud.securitycenter.v2.AzureMetadata.AzureTenant",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2BackupDisasterRecovery": {
+        "message": "google.cloud.securitycenter.v2.BackupDisasterRecovery",
+        "members": {
+          "host": {"class": "scalar"},
+          "policies": {"class": "repeated"},
+          "backupCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "policyOptions": {"class": "repeated"},
+          "appliance": {"class": "scalar"},
+          "backupType": {"class": "scalar"},
+          "applications": {"class": "repeated"},
+          "profile": {"class": "scalar"},
+          "backupTemplate": {"class": "scalar"},
+          "storagePool": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2BigQueryExport": {
+        "message": "google.cloud.securitycenter.v2.BigQueryExport",
+        "members": {
+          "dataset": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "principal": {"class": "scalar"},
+          "mostRecentEditor": {"class": "scalar"},
+          "deletionNotificationsEnabled": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "filter": {"class": "scalar"}
+        },
+        "unmatched": ["cryptoKeyName"]
+      },
+      "GoogleCloudSecuritycenterV2Binding": {
+        "message": "google.cloud.securitycenter.v2.Kubernetes.Binding",
+        "members": {
+          "ns": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "subjects": {"class": "repeated"},
+          "role": {"class": "message"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Chokepoint": {
+        "message": "google.cloud.securitycenter.v2.Chokepoint",
+        "members": {
+          "relatedFindings": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2CloudArmor": {
+        "message": "google.cloud.securitycenter.v2.CloudArmor",
+        "members": {
+          "securityPolicy": {"class": "message"},
+          "duration": {"class": "message", "wkt": "Duration"},
+          "adaptiveProtection": {"class": "message"},
+          "threatVector": {"class": "scalar"},
+          "attack": {"class": "message"},
+          "requests": {"class": "message"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2CloudControl": {
+        "message": null,
+        "unmatched": ["cloudControlName", "policyType", "type", "version"]
+      },
+      "GoogleCloudSecuritycenterV2CloudDlpDataProfile": {
+        "message": "google.cloud.securitycenter.v2.CloudDlpDataProfile",
+        "members": {
+          "dataProfile": {"class": "scalar"},
+          "parentType": {"class": "enum", "zero": "PARENT_TYPE_UNSPECIFIED"}
+        },
+        "unmatched": ["infoTypes"]
+      },
+      "GoogleCloudSecuritycenterV2CloudDlpInspection": {
+        "message": "google.cloud.securitycenter.v2.CloudDlpInspection",
+        "members": {
+          "inspectJob": {"class": "scalar"},
+          "infoTypeCount": {"class": "scalar"},
+          "fullScan": {"class": "scalar"},
+          "infoType": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2CloudLoggingEntry": {
+        "message": "google.cloud.securitycenter.v2.CloudLoggingEntry",
+        "members": {
+          "logId": {"class": "scalar"},
+          "insertId": {"class": "scalar"},
+          "timestamp": {"class": "message", "wkt": "Timestamp"},
+          "resourceContainer": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2CloudRun": {
+        "message": null,
+        "unmatched": ["revisions"]
+      },
+      "GoogleCloudSecuritycenterV2Compliance": {
+        "message": "google.cloud.securitycenter.v2.Compliance",
+        "members": {
+          "version": {"class": "scalar"},
+          "standard": {"class": "scalar"},
+          "ids": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2ComplianceDetails": {
+        "message": null,
+        "unmatched": ["cloudControl", "cloudControlDeploymentNames", "frameworks"]
+      },
+      "GoogleCloudSecuritycenterV2Connection": {
+        "message": "google.cloud.securitycenter.v2.Connection",
+        "members": {
+          "sourceIp": {"class": "scalar"},
+          "protocol": {"class": "enum", "zero": "PROTOCOL_UNSPECIFIED"},
+          "sourcePort": {"class": "scalar"},
+          "destinationIp": {"class": "scalar"},
+          "destinationPort": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Contact": {
+        "message": "google.cloud.securitycenter.v2.Contact",
+        "members": {
+          "email": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2ContactDetails": {
+        "message": "google.cloud.securitycenter.v2.ContactDetails",
+        "members": {
+          "contacts": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Container": {
+        "message": "google.cloud.securitycenter.v2.Container",
+        "members": {
+          "imageId": {"class": "scalar"},
+          "uri": {"class": "scalar"},
+          "labels": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Control": {
+        "message": null,
+        "unmatched": ["controlName", "displayName"]
+      },
+      "GoogleCloudSecuritycenterV2Cve": {
+        "message": "google.cloud.securitycenter.v2.Cve",
+        "members": {
+          "exploitationActivity": {"class": "enum", "zero": "EXPLOITATION_ACTIVITY_UNSPECIFIED"},
+          "zeroDay": {"class": "scalar"},
+          "exploitReleaseDate": {"class": "message", "wkt": "Timestamp"},
+          "observedInTheWild": {"class": "scalar"},
+          "impact": {"class": "enum", "zero": "RISK_RATING_UNSPECIFIED"},
+          "references": {"class": "repeated"},
+          "id": {"class": "scalar"},
+          "cvssv3": {"class": "message"},
+          "firstExploitationDate": {"class": "message", "wkt": "Timestamp"},
+          "upstreamFixAvailable": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Cvssv3": {
+        "message": "google.cloud.securitycenter.v2.Cvssv3",
+        "members": {
+          "scope": {"class": "enum", "zero": "SCOPE_UNSPECIFIED"},
+          "confidentialityImpact": {"class": "enum", "zero": "IMPACT_UNSPECIFIED"},
+          "integrityImpact": {"class": "enum", "zero": "IMPACT_UNSPECIFIED"},
+          "baseScore": {"class": "scalar"},
+          "userInteraction": {"class": "enum", "zero": "USER_INTERACTION_UNSPECIFIED"},
+          "availabilityImpact": {"class": "enum", "zero": "IMPACT_UNSPECIFIED"},
+          "attackVector": {"class": "enum", "zero": "ATTACK_VECTOR_UNSPECIFIED"},
+          "attackComplexity": {"class": "enum", "zero": "ATTACK_COMPLEXITY_UNSPECIFIED"},
+          "privilegesRequired": {"class": "enum", "zero": "PRIVILEGES_REQUIRED_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Cwe": {
+        "message": "google.cloud.securitycenter.v2.Cwe",
+        "members": {
+          "id": {"class": "scalar"},
+          "references": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2DataAccessEvent": {
+        "message": "google.cloud.securitycenter.v2.DataAccessEvent",
+        "members": {
+          "operation": {"class": "enum", "zero": "OPERATION_UNSPECIFIED"},
+          "eventTime": {"class": "message", "wkt": "Timestamp"},
+          "principalEmail": {"class": "scalar"},
+          "eventId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2DataFlowEvent": {
+        "message": "google.cloud.securitycenter.v2.DataFlowEvent",
+        "members": {
+          "principalEmail": {"class": "scalar"},
+          "eventId": {"class": "scalar"},
+          "violatedLocation": {"class": "scalar"},
+          "operation": {"class": "enum", "zero": "OPERATION_UNSPECIFIED"},
+          "eventTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2DataRetentionDeletionEvent": {
+        "message": "google.cloud.securitycenter.v2.DataRetentionDeletionEvent",
+        "members": {
+          "eventType": {"class": "enum", "zero": "EVENT_TYPE_UNSPECIFIED"},
+          "maxRetentionAllowed": {"class": "message", "wkt": "Duration"},
+          "eventDetectionTime": {"class": "message", "wkt": "Timestamp"},
+          "dataObjectCount": {"class": "scalar"}
+        },
+        "unmatched": ["minRetentionAllowed"]
+      },
+      "GoogleCloudSecuritycenterV2Database": {
+        "message": "google.cloud.securitycenter.v2.Database",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "grantees": {"class": "repeated"},
+          "userName": {"class": "scalar"},
+          "query": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Dataset": {
+        "message": "google.cloud.securitycenter.v2.VertexAi.Dataset",
+        "members": {
+          "name": {"class": "scalar"},
+          "source": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Denied": {
+        "message": "google.cloud.securitycenter.v2.Denied",
+        "members": {
+          "ipRules": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Detection": {
+        "message": "google.cloud.securitycenter.v2.Indicator.ProcessSignature.MemoryHashSignature.Detection",
+        "members": {
+          "binary": {"class": "scalar"},
+          "percentPagesMatched": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2DetectorReference": {
+        "message": "google.cloud.securitycenter.v2.DetectorReference",
+        "members": {
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"},
+          "detectorId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "recommendation": {"class": "scalar"},
+          "explanation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2DiscoveredWorkload": {
+        "message": null,
+        "unmatched": ["confidence", "detectedRelevantHardware", "detectedRelevantKeywords", "detectedRelevantPackages", "workloadType"]
+      },
+      "GoogleCloudSecuritycenterV2Disk": {
+        "message": "google.cloud.securitycenter.v2.Disk",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2DiskPath": {
+        "message": "google.cloud.securitycenter.v2.File.DiskPath",
+        "members": {
+          "relativePath": {"class": "scalar"},
+          "partitionUuid": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2DynamicMuteRecord": {
+        "message": "google.cloud.securitycenter.v2.Finding.MuteInfo.DynamicMuteRecord",
+        "members": {
+          "muteConfig": {"class": "scalar"},
+          "matchTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2EnvironmentVariable": {
+        "message": "google.cloud.securitycenter.v2.EnvironmentVariable",
+        "members": {
+          "name": {"class": "scalar"},
+          "val": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2ExfilResource": {
+        "message": "google.cloud.securitycenter.v2.ExfilResource",
+        "members": {
+          "components": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Exfiltration": {
+        "message": "google.cloud.securitycenter.v2.Exfiltration",
+        "members": {
+          "sources": {"class": "repeated"},
+          "totalExfiltratedBytes": {"class": "scalar"},
+          "targets": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2ExternalExposure": {
+        "message": null,
+        "unmatched": ["backendBucket", "backendService", "exposedApplication", "exposedEndpoint", "exposedService", "forwardingRule", "hostnameUri", "httpResponse", "instanceGroup", "internalBackendService", "loadBalancerFirewallPolicy", "networkEndpointGroup", "networkIngressFirewallPolicy", "networkPathInsightsGenerationTime", "privateIpAddress", "privatePort", "pscNetworkAttachment", "pscServiceAttachment", "publicIpAddress", "publicPort", "serviceFirewallPolicy"]
+      },
+      "GoogleCloudSecuritycenterV2ExternalSystem": {
+        "message": "google.cloud.securitycenter.v2.ExternalSystem",
+        "members": {
+          "assignees": {"class": "repeated"},
+          "caseUri": {"class": "scalar"},
+          "ticketInfo": {"class": "message"},
+          "externalUid": {"class": "scalar"},
+          "externalSystemUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "status": {"class": "scalar"},
+          "caseCloseTime": {"class": "message", "wkt": "Timestamp"},
+          "caseCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "casePriority": {"class": "scalar"},
+          "caseSla": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2File": {
+        "message": "google.cloud.securitycenter.v2.File",
+        "members": {
+          "size": {"class": "scalar"},
+          "partiallyHashed": {"class": "scalar"},
+          "diskPath": {"class": "message"},
+          "path": {"class": "scalar"},
+          "hashedSize": {"class": "scalar"},
+          "operations": {"class": "repeated"},
+          "contents": {"class": "scalar"},
+          "sha256": {"class": "scalar"}
+        },
+        "unmatched": ["fileLoadState"]
+      },
+      "GoogleCloudSecuritycenterV2FileOperation": {
+        "message": "google.cloud.securitycenter.v2.File.FileOperation",
+        "members": {
+          "type": {"class": "enum", "zero": "OPERATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Finding": {
+        "message": "google.cloud.securitycenter.v2.Finding",
+        "members": {
+          "mitreAttack": {"class": "message"},
+          "dataAccessEvents": {"class": "repeated"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"},
+          "exfiltration": {"class": "message"},
+          "access": {"class": "message"},
+          "muteUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "application": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "cloudDlpInspection": {"class": "message"},
+          "attackExposure": {"class": "message"},
+          "containers": {"class": "repeated"},
+          "kubernetes": {"class": "message"},
+          "canonicalName": {"class": "scalar"},
+          "affectedResources": {"class": "message"},
+          "eventTime": {"class": "message", "wkt": "Timestamp"},
+          "agentAnomaly": {"class": "message"},
+          "category": {"class": "scalar"},
+          "compliances": {"class": "repeated"},
+          "iamBindings": {"class": "repeated"},
+          "networks": {"class": "repeated"},
+          "moduleName": {"class": "scalar"},
+          "sourceProperties": {"class": "map"},
+          "database": {"class": "message"},
+          "dataRetentionDeletionEvents": {"class": "repeated"},
+          "muteInfo": {"class": "message"},
+          "cloudDlpDataProfile": {"class": "message"},
+          "externalUri": {"class": "scalar"},
+          "job": {"class": "message"},
+          "contacts": {"class": "map"},
+          "processes": {"class": "repeated"},
+          "toxicCombination": {"class": "message"},
+          "muteInitiator": {"class": "scalar"},
+          "connections": {"class": "repeated"},
+          "notebook": {"class": "message"},
+          "agentSessions": {"class": "repeated"},
+          "aiModel": {"class": "message"},
+          "logEntries": {"class": "repeated"},
+          "mute": {"class": "enum", "zero": "MUTE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "agent": {"class": "message"},
+          "parent": {"class": "scalar"},
+          "indicator": {"class": "message"},
+          "kernelRootkit": {"class": "message"},
+          "loadBalancers": {"class": "repeated"},
+          "findingClass": {"class": "enum", "zero": "FINDING_CLASS_UNSPECIFIED"},
+          "nextSteps": {"class": "scalar"},
+          "ipRules": {"class": "message"},
+          "resourceName": {"class": "scalar"},
+          "files": {"class": "repeated"},
+          "securityPosture": {"class": "message"},
+          "parentDisplayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "dataFlowEvents": {"class": "repeated"},
+          "vertexAi": {"class": "message"},
+          "externalSystems": {"class": "map"},
+          "backupDisasterRecovery": {"class": "message"},
+          "disk": {"class": "message"},
+          "groupMemberships": {"class": "repeated"},
+          "securityMarks": {"class": "message"},
+          "orgPolicies": {"class": "repeated"},
+          "chokepoint": {"class": "message"},
+          "cloudArmor": {"class": "message"},
+          "vulnerability": {"class": "message"}
+        },
+        "unmatched": ["agentDataAccessEvents", "artifactGuardPolicies", "cloudRun", "complianceDetails", "cryptoKeyName", "discoveredWorkload", "externalExposure", "iamDetails", "policyViolationSummary", "secret"]
+      },
+      "GoogleCloudSecuritycenterV2Folder": {
+        "message": "google.cloud.securitycenter.v2.Folder",
+        "members": {
+          "resourceFolder": {"class": "scalar"},
+          "resourceFolderDisplayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Framework": {
+        "message": null,
+        "unmatched": ["category", "controls", "displayName", "name", "type"]
+      },
+      "GoogleCloudSecuritycenterV2Geolocation": {
+        "message": "google.cloud.securitycenter.v2.Geolocation",
+        "members": {
+          "regionCode": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2GroupMembership": {
+        "message": "google.cloud.securitycenter.v2.GroupMembership",
+        "members": {
+          "groupId": {"class": "scalar"},
+          "groupType": {"class": "enum", "zero": "GROUP_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2HttpResponse": {
+        "message": null,
+        "unmatched": ["path", "statusCode"]
+      },
+      "GoogleCloudSecuritycenterV2IamBinding": {
+        "message": "google.cloud.securitycenter.v2.IamBinding",
+        "members": {
+          "role": {"class": "scalar"},
+          "action": {"class": "enum", "zero": "ACTION_UNSPECIFIED"},
+          "member": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2IamDetails": {
+        "message": null,
+        "unmatched": ["iamRolePermissions"]
+      },
+      "GoogleCloudSecuritycenterV2IamRolePermission": {
+        "message": null,
+        "unmatched": ["name", "role"]
+      },
+      "GoogleCloudSecuritycenterV2Indicator": {
+        "message": "google.cloud.securitycenter.v2.Indicator",
+        "members": {
+          "ipAddresses": {"class": "repeated"},
+          "uris": {"class": "repeated"},
+          "signatures": {"class": "repeated"},
+          "domains": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2InfoType": {
+        "message": null,
+        "unmatched": ["name", "sensitivityScore", "version"]
+      },
+      "GoogleCloudSecuritycenterV2InvocationReference": {
+        "message": "google.cloud.securitycenter.v2.InvocationReference",
+        "members": {
+          "invocationId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2IpRule": {
+        "message": "google.cloud.securitycenter.v2.IpRule",
+        "members": {
+          "portRanges": {"class": "repeated"},
+          "protocol": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2IpRules": {
+        "message": "google.cloud.securitycenter.v2.IpRules",
+        "members": {
+          "direction": {"class": "enum", "zero": "DIRECTION_UNSPECIFIED"},
+          "allowed": {"class": "oneof", "oneof": "rules"},
+          "sourceIpRanges": {"class": "repeated"},
+          "denied": {"class": "oneof", "oneof": "rules"},
+          "destinationIpRanges": {"class": "repeated"},
+          "exposedServices": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Issue": {
+        "message": null,
+        "unmatched": ["createTime", "description", "detection", "domains", "exposureScore", "issueType", "lastObservationTime", "mute", "name", "primaryResource", "relatedFindings", "remediations", "secondaryResources", "securityContexts", "severity", "state", "updateTime"]
+      },
+      "GoogleCloudSecuritycenterV2IssueDomain": {
+        "message": null,
+        "unmatched": ["domainCategory"]
+      },
+      "GoogleCloudSecuritycenterV2IssueFinding": {
+        "message": null,
+        "unmatched": ["cve", "name", "securityBulletin"]
+      },
+      "GoogleCloudSecuritycenterV2IssueFindingCve": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudSecuritycenterV2IssueFindingSecurityBulletin": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudSecuritycenterV2IssueMute": {
+        "message": null,
+        "unmatched": ["muteInitiator", "muteReason", "muteState", "muteUpdateTime"]
+      },
+      "GoogleCloudSecuritycenterV2IssueResource": {
+        "message": null,
+        "unmatched": ["adcApplication", "adcApplicationTemplate", "adcSharedTemplate", "application", "awsMetadata", "azureMetadata", "cloudProvider", "displayName", "googleCloudMetadata", "name", "type"]
+      },
+      "GoogleCloudSecuritycenterV2IssueResourceAdcApplication": {
+        "message": null,
+        "unmatched": ["attributes", "name"]
+      },
+      "GoogleCloudSecuritycenterV2IssueResourceAdcApplicationTemplateRevision": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudSecuritycenterV2IssueResourceAdcSharedTemplateRevision": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudSecuritycenterV2IssueResourceApplication": {
+        "message": null,
+        "unmatched": ["attributes", "name"]
+      },
+      "GoogleCloudSecuritycenterV2IssueResourceApplicationAttributes": {
+        "message": null,
+        "unmatched": ["businessOwners", "criticality", "developerOwners", "environment", "operatorOwners"]
+      },
+      "GoogleCloudSecuritycenterV2IssueResourceApplicationAttributesContactInfo": {
+        "message": null,
+        "unmatched": ["email"]
+      },
+      "GoogleCloudSecuritycenterV2IssueResourceApplicationAttributesCriticality": {
+        "message": null,
+        "unmatched": ["type"]
+      },
+      "GoogleCloudSecuritycenterV2IssueResourceApplicationAttributesEnvironment": {
+        "message": null,
+        "unmatched": ["type"]
+      },
+      "GoogleCloudSecuritycenterV2IssueResourceAwsMetadata": {
+        "message": null,
+        "unmatched": ["account"]
+      },
+      "GoogleCloudSecuritycenterV2IssueResourceAwsMetadataAwsAccount": {
+        "message": null,
+        "unmatched": ["id", "name"]
+      },
+      "GoogleCloudSecuritycenterV2IssueResourceAzureMetadata": {
+        "message": null,
+        "unmatched": ["subscription"]
+      },
+      "GoogleCloudSecuritycenterV2IssueResourceAzureMetadataAzureSubscription": {
+        "message": null,
+        "unmatched": ["displayName", "id"]
+      },
+      "GoogleCloudSecuritycenterV2IssueResourceGoogleCloudMetadata": {
+        "message": null,
+        "unmatched": ["projectId"]
+      },
+      "GoogleCloudSecuritycenterV2IssueSecurityContext": {
+        "message": null,
+        "unmatched": ["aggregatedCount", "context"]
+      },
+      "GoogleCloudSecuritycenterV2IssueSecurityContextAggregatedCount": {
+        "message": null,
+        "unmatched": ["key", "value"]
+      },
+      "GoogleCloudSecuritycenterV2IssueSecurityContextContext": {
+        "message": null,
+        "unmatched": ["type", "values"]
+      },
+      "GoogleCloudSecuritycenterV2Job": {
+        "message": "google.cloud.securitycenter.v2.Job",
+        "members": {
+          "state": {"class": "enum", "zero": "JOB_STATE_UNSPECIFIED"},
+          "location": {"class": "scalar"},
+          "errorCode": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2KernelRootkit": {
+        "message": "google.cloud.securitycenter.v2.KernelRootkit",
+        "members": {
+          "unexpectedReadOnlyDataModification": {"class": "scalar"},
+          "unexpectedFtraceHandler": {"class": "scalar"},
+          "unexpectedInterruptHandler": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "unexpectedProcessesInRunqueue": {"class": "scalar"},
+          "unexpectedSystemCallHandler": {"class": "scalar"},
+          "unexpectedKprobeHandler": {"class": "scalar"},
+          "unexpectedKernelCodePages": {"class": "scalar"},
+          "unexpectedCodeModification": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Kubernetes": {
+        "message": "google.cloud.securitycenter.v2.Kubernetes",
+        "members": {
+          "roles": {"class": "repeated"},
+          "accessReviews": {"class": "repeated"},
+          "nodes": {"class": "repeated"},
+          "bindings": {"class": "repeated"},
+          "pods": {"class": "repeated"},
+          "objects": {"class": "repeated"},
+          "nodePools": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Label": {
+        "message": "google.cloud.securitycenter.v2.Label",
+        "members": {
+          "name": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2LoadBalancer": {
+        "message": "google.cloud.securitycenter.v2.LoadBalancer",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2LogEntry": {
+        "message": "google.cloud.securitycenter.v2.LogEntry",
+        "members": {
+          "cloudLoggingEntry": {"class": "oneof", "oneof": "log_entry"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2MemoryHashSignature": {
+        "message": "google.cloud.securitycenter.v2.Indicator.ProcessSignature.MemoryHashSignature",
+        "members": {
+          "detections": {"class": "repeated"},
+          "binaryFamily": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2MitreAttack": {
+        "message": "google.cloud.securitycenter.v2.MitreAttack",
+        "members": {
+          "additionalTechniques": {"class": "repeated"},
+          "primaryTechniques": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "additionalTactics": {"class": "repeated"},
+          "primaryTactic": {"class": "enum", "zero": "TACTIC_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2MuteConfig": {
+        "message": "google.cloud.securitycenter.v2.MuteConfig",
+        "members": {
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "expiryTime": {"class": "message", "wkt": "Timestamp"},
+          "type": {"class": "enum", "zero": "MUTE_CONFIG_TYPE_UNSPECIFIED"},
+          "mostRecentEditor": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "filter": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        },
+        "unmatched": ["cryptoKeyName"]
+      },
+      "GoogleCloudSecuritycenterV2MuteInfo": {
+        "message": "google.cloud.securitycenter.v2.Finding.MuteInfo",
+        "members": {
+          "staticMute": {"class": "message"},
+          "dynamicMuteRecords": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Network": {
+        "message": "google.cloud.securitycenter.v2.Network",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Node": {
+        "message": "google.cloud.securitycenter.v2.Kubernetes.Node",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2NodePool": {
+        "message": "google.cloud.securitycenter.v2.Kubernetes.NodePool",
+        "members": {
+          "name": {"class": "scalar"},
+          "nodes": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Notebook": {
+        "message": "google.cloud.securitycenter.v2.Notebook",
+        "members": {
+          "notebookUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "lastAuthor": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2NotificationMessage": {
+        "message": "google.cloud.securitycenter.v2.NotificationMessage",
+        "members": {
+          "resource": {"class": "message"},
+          "deletedFinding": {"class": "scalar"},
+          "notificationConfigName": {"class": "scalar"},
+          "finding": {"class": "oneof", "oneof": "event"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Object": {
+        "message": "google.cloud.securitycenter.v2.Kubernetes.Object",
+        "members": {
+          "ns": {"class": "scalar"},
+          "group": {"class": "scalar"},
+          "containers": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "kind": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2OrgPolicy": {
+        "message": "google.cloud.securitycenter.v2.OrgPolicy",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Package": {
+        "message": "google.cloud.securitycenter.v2.Package",
+        "members": {
+          "packageName": {"class": "scalar"},
+          "packageVersion": {"class": "scalar"},
+          "cpeUri": {"class": "scalar"},
+          "packageType": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Pipeline": {
+        "message": "google.cloud.securitycenter.v2.VertexAi.Pipeline",
+        "members": {
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Pod": {
+        "message": "google.cloud.securitycenter.v2.Kubernetes.Pod",
+        "members": {
+          "labels": {"class": "repeated"},
+          "containers": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "ns": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2PolicyDriftDetails": {
+        "message": "google.cloud.securitycenter.v2.SecurityPosture.PolicyDriftDetails",
+        "members": {
+          "detectedValue": {"class": "scalar"},
+          "field": {"class": "scalar"},
+          "expectedValue": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2PolicyViolationSummary": {
+        "message": null,
+        "unmatched": ["conformantResourcesCount", "evaluationErrorsCount", "outOfScopeResourcesCount", "policyViolationsCount"]
+      },
+      "GoogleCloudSecuritycenterV2PortRange": {
+        "message": "google.cloud.securitycenter.v2.IpRule.PortRange",
+        "members": {
+          "min": {"class": "scalar"},
+          "max": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Process": {
+        "message": "google.cloud.securitycenter.v2.Process",
+        "members": {
+          "userId": {"class": "scalar"},
+          "pid": {"class": "scalar"},
+          "envVariables": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "args": {"class": "repeated"},
+          "binary": {"class": "message"},
+          "argumentsTruncated": {"class": "scalar"},
+          "libraries": {"class": "repeated"},
+          "parentPid": {"class": "scalar"},
+          "envVariablesTruncated": {"class": "scalar"},
+          "script": {"class": "message"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2ProcessSignature": {
+        "message": "google.cloud.securitycenter.v2.Indicator.ProcessSignature",
+        "members": {
+          "memoryHashSignature": {"class": "oneof", "oneof": "signature"},
+          "signatureType": {"class": "enum", "zero": "SIGNATURE_TYPE_UNSPECIFIED"},
+          "yaraRuleSignature": {"class": "oneof", "oneof": "signature"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Reference": {
+        "message": "google.cloud.securitycenter.v2.Reference",
+        "members": {
+          "uri": {"class": "scalar"},
+          "source": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Requests": {
+        "message": "google.cloud.securitycenter.v2.Requests",
+        "members": {
+          "longTermDenied": {"class": "scalar"},
+          "shortTermAllowed": {"class": "scalar"},
+          "ratio": {"class": "scalar"},
+          "longTermAllowed": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Resource": {
+        "message": "google.cloud.securitycenter.v2.Resource",
+        "members": {
+          "cloudProvider": {"class": "enum", "zero": "CLOUD_PROVIDER_UNSPECIFIED"},
+          "resourcePath": {"class": "message"},
+          "resourcePathString": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "service": {"class": "scalar"},
+          "gcpMetadata": {"class": "oneof", "oneof": "cloud_provider_metadata"},
+          "azureMetadata": {"class": "oneof", "oneof": "cloud_provider_metadata"},
+          "awsMetadata": {"class": "oneof", "oneof": "cloud_provider_metadata"},
+          "type": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["adcApplication", "adcApplicationTemplate", "adcSharedTemplate", "application"]
+      },
+      "GoogleCloudSecuritycenterV2ResourceApplication": {
+        "message": null,
+        "unmatched": ["attributes", "name"]
+      },
+      "GoogleCloudSecuritycenterV2ResourceApplicationAttributes": {
+        "message": null,
+        "unmatched": ["businessOwners", "criticality", "developerOwners", "environment", "operatorOwners"]
+      },
+      "GoogleCloudSecuritycenterV2ResourceApplicationAttributesContactInfo": {
+        "message": null,
+        "unmatched": ["email"]
+      },
+      "GoogleCloudSecuritycenterV2ResourceApplicationAttributesCriticality": {
+        "message": null,
+        "unmatched": ["type"]
+      },
+      "GoogleCloudSecuritycenterV2ResourceApplicationAttributesEnvironment": {
+        "message": null,
+        "unmatched": ["type"]
+      },
+      "GoogleCloudSecuritycenterV2ResourcePath": {
+        "message": "google.cloud.securitycenter.v2.ResourcePath",
+        "members": {
+          "nodes": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2ResourcePathNode": {
+        "message": "google.cloud.securitycenter.v2.ResourcePath.ResourcePathNode",
+        "members": {
+          "id": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "nodeType": {"class": "enum", "zero": "RESOURCE_PATH_NODE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2ResourceValueConfig": {
+        "message": "google.cloud.securitycenter.v2.ResourceValueConfig",
+        "members": {
+          "tagValues": {"class": "repeated"},
+          "resourceLabelsSelector": {"class": "map"},
+          "sensitiveDataProtectionMapping": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "scope": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "cloudProvider": {"class": "enum", "zero": "CLOUD_PROVIDER_UNSPECIFIED"},
+          "resourceType": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "resourceValue": {"class": "enum", "zero": "RESOURCE_VALUE_UNSPECIFIED"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Role": {
+        "message": "google.cloud.securitycenter.v2.Kubernetes.Role",
+        "members": {
+          "kind": {"class": "enum", "zero": "KIND_UNSPECIFIED"},
+          "ns": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2RuntimeInfo": {
+        "message": null,
+        "unmatched": ["evidence", "firstObservedTime", "impact", "lastObservedTime"]
+      },
+      "GoogleCloudSecuritycenterV2Secret": {
+        "message": null,
+        "unmatched": ["environmentVariable", "filePath", "status", "type"]
+      },
+      "GoogleCloudSecuritycenterV2SecretEnvironmentVariable": {
+        "message": null,
+        "unmatched": ["key"]
+      },
+      "GoogleCloudSecuritycenterV2SecretFilePath": {
+        "message": null,
+        "unmatched": ["path"]
+      },
+      "GoogleCloudSecuritycenterV2SecretStatus": {
+        "message": null,
+        "unmatched": ["lastUpdatedTime", "validity"]
+      },
+      "GoogleCloudSecuritycenterV2SecurityBulletin": {
+        "message": "google.cloud.securitycenter.v2.SecurityBulletin",
+        "members": {
+          "bulletinId": {"class": "scalar"},
+          "submissionTime": {"class": "message", "wkt": "Timestamp"},
+          "suggestedUpgradeVersion": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2SecurityMarks": {
+        "message": "google.cloud.securitycenter.v2.SecurityMarks",
+        "members": {
+          "name": {"class": "scalar"},
+          "marks": {"class": "map"},
+          "canonicalName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2SecurityPolicy": {
+        "message": "google.cloud.securitycenter.v2.SecurityPolicy",
+        "members": {
+          "name": {"class": "scalar"},
+          "preview": {"class": "scalar"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2SecurityPosture": {
+        "message": "google.cloud.securitycenter.v2.SecurityPosture",
+        "members": {
+          "policy": {"class": "scalar"},
+          "postureDeployment": {"class": "scalar"},
+          "changedPolicy": {"class": "scalar"},
+          "revisionId": {"class": "scalar"},
+          "postureDeploymentResource": {"class": "scalar"},
+          "policySet": {"class": "scalar"},
+          "policyDriftDetails": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2SensitiveDataProtectionMapping": {
+        "message": "google.cloud.securitycenter.v2.ResourceValueConfig.SensitiveDataProtectionMapping",
+        "members": {
+          "highSensitivityMapping": {"class": "enum", "zero": "RESOURCE_VALUE_UNSPECIFIED"},
+          "mediumSensitivityMapping": {"class": "enum", "zero": "RESOURCE_VALUE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2SensitivityScore": {
+        "message": null,
+        "unmatched": ["score"]
+      },
+      "GoogleCloudSecuritycenterV2ServiceAccountDelegationInfo": {
+        "message": "google.cloud.securitycenter.v2.ServiceAccountDelegationInfo",
+        "members": {
+          "principalEmail": {"class": "scalar"},
+          "principalSubject": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2StaticMute": {
+        "message": "google.cloud.securitycenter.v2.Finding.MuteInfo.StaticMute",
+        "members": {
+          "state": {"class": "enum", "zero": "MUTE_UNSPECIFIED"},
+          "applyTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Subject": {
+        "message": "google.cloud.securitycenter.v2.Kubernetes.Subject",
+        "members": {
+          "ns": {"class": "scalar"},
+          "kind": {"class": "enum", "zero": "AUTH_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2TicketInfo": {
+        "message": "google.cloud.securitycenter.v2.ExternalSystem.TicketInfo",
+        "members": {
+          "assignee": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "uri": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "status": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2ToxicCombination": {
+        "message": "google.cloud.securitycenter.v2.ToxicCombination",
+        "members": {
+          "relatedFindings": {"class": "repeated"},
+          "attackExposureScore": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2VertexAi": {
+        "message": "google.cloud.securitycenter.v2.VertexAi",
+        "members": {
+          "datasets": {"class": "repeated"},
+          "pipelines": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudSecuritycenterV2Vulnerability": {
+        "message": "google.cloud.securitycenter.v2.Vulnerability",
+        "members": {
+          "securityBulletin": {"class": "message"},
+          "cwes": {"class": "repeated"},
+          "reachable": {"class": "scalar"},
+          "cve": {"class": "message"},
+          "fixedPackage": {"class": "message"},
+          "providerRiskScore": {"class": "scalar"},
+          "offendingPackage": {"class": "message"}
+        },
+        "unmatched": ["runtimeInfo"]
+      },
+      "GoogleCloudSecuritycenterV2YaraRuleSignature": {
+        "message": "google.cloud.securitycenter.v2.Indicator.ProcessSignature.YaraRuleSignature",
+        "members": {
+          "yaraRule": {"class": "scalar"}
+        }
+      },
+      "GroupAssetsRequest": {
+        "message": "google.cloud.securitycenter.v1.GroupAssetsRequest",
+        "members": {
+          "pageSize": {"class": "scalar"},
+          "compareDuration": {"class": "message", "wkt": "Duration"},
+          "filter": {"class": "scalar"},
+          "pageToken": {"class": "scalar"},
+          "groupBy": {"class": "scalar"},
+          "readTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GroupAssetsResponse": {
+        "message": "google.cloud.securitycenter.v1.GroupAssetsResponse",
+        "members": {
+          "totalSize": {"class": "scalar"},
+          "groupByResults": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "readTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GroupFindingsRequest": {
+        "message": "google.cloud.securitycenter.v1.GroupFindingsRequest",
+        "members": {
+          "pageSize": {"class": "scalar"},
+          "groupBy": {"class": "scalar"},
+          "filter": {"class": "scalar"},
+          "pageToken": {"class": "scalar"},
+          "compareDuration": {"class": "message", "wkt": "Duration"},
+          "readTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GroupFindingsResponse": {
+        "message": "google.cloud.securitycenter.v1.GroupFindingsResponse",
+        "members": {
+          "totalSize": {"class": "scalar"},
+          "nextPageToken": {"class": "scalar"},
+          "groupByResults": {"class": "repeated"},
+          "readTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GroupMembership": {
+        "message": "google.cloud.securitycenter.v1.GroupMembership",
+        "members": {
+          "groupId": {"class": "scalar"},
+          "groupType": {"class": "enum", "zero": "GROUP_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GroupResult": {
+        "message": "google.cloud.securitycenter.v1.GroupResult",
+        "members": {
+          "properties": {"class": "map"},
+          "count": {"class": "scalar"}
+        }
+      },
+      "HttpResponse": {
+        "message": null,
+        "unmatched": ["path", "statusCode"]
+      },
+      "IamBinding": {
+        "message": "google.cloud.securitycenter.v1.IamBinding",
+        "members": {
+          "role": {"class": "scalar"},
+          "action": {"class": "enum", "zero": "ACTION_UNSPECIFIED"},
+          "member": {"class": "scalar"}
+        }
+      },
+      "IamPolicy": {
+        "message": "google.cloud.securitycenter.v1.Asset.IamPolicy",
+        "members": {
+          "policyBlob": {"class": "scalar"}
+        }
+      },
+      "Indicator": {
+        "message": "google.cloud.securitycenter.v1.Indicator",
+        "members": {
+          "signatures": {"class": "repeated"},
+          "domains": {"class": "repeated"},
+          "uris": {"class": "repeated"},
+          "ipAddresses": {"class": "repeated"}
+        }
+      },
+      "InfoType": {
+        "message": "google.cloud.securitycenter.v1.InfoType",
+        "members": {
+          "version": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "sensitivityScore": {"class": "message"}
+        }
+      },
+      "InvocationReference": {
+        "message": "google.cloud.securitycenter.v1.InvocationReference",
+        "members": {
+          "invocationId": {"class": "scalar"}
+        }
+      },
+      "IpRule": {
+        "message": "google.cloud.securitycenter.v2.IpRule",
+        "members": {
+          "portRanges": {"class": "repeated"},
+          "protocol": {"class": "scalar"}
+        }
+      },
+      "IpRules": {
+        "message": "google.cloud.securitycenter.v2.IpRules",
+        "members": {
+          "exposedServices": {"class": "repeated"},
+          "direction": {"class": "enum", "zero": "DIRECTION_UNSPECIFIED"},
+          "denied": {"class": "oneof", "oneof": "rules"},
+          "sourceIpRanges": {"class": "repeated"},
+          "allowed": {"class": "oneof", "oneof": "rules"},
+          "destinationIpRanges": {"class": "repeated"}
+        }
+      },
+      "Job": {
+        "message": "google.cloud.securitycenter.v2.Job",
+        "members": {
+          "state": {"class": "enum", "zero": "JOB_STATE_UNSPECIFIED"},
+          "location": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "errorCode": {"class": "scalar"}
+        }
+      },
+      "KernelRootkit": {
+        "message": "google.cloud.securitycenter.v1.KernelRootkit",
+        "members": {
+          "unexpectedProcessesInRunqueue": {"class": "scalar"},
+          "unexpectedCodeModification": {"class": "scalar"},
+          "unexpectedSystemCallHandler": {"class": "scalar"},
+          "unexpectedFtraceHandler": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "unexpectedInterruptHandler": {"class": "scalar"},
+          "unexpectedKernelCodePages": {"class": "scalar"},
+          "unexpectedKprobeHandler": {"class": "scalar"},
+          "unexpectedReadOnlyDataModification": {"class": "scalar"}
+        }
+      },
+      "Kubernetes": {
+        "message": "google.cloud.securitycenter.v1.Kubernetes",
+        "members": {
+          "objects": {"class": "repeated"},
+          "accessReviews": {"class": "repeated"},
+          "pods": {"class": "repeated"},
+          "roles": {"class": "repeated"},
+          "nodePools": {"class": "repeated"},
+          "bindings": {"class": "repeated"},
+          "nodes": {"class": "repeated"}
+        }
+      },
+      "Label": {
+        "message": "google.cloud.securitycenter.v1.Label",
+        "members": {
+          "value": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ListAssetsResponse": {
+        "message": "google.cloud.securitycenter.v1.ListAssetsResponse",
+        "members": {
+          "readTime": {"class": "message", "wkt": "Timestamp"},
+          "totalSize": {"class": "scalar"},
+          "nextPageToken": {"class": "scalar"},
+          "listAssetsResults": {"class": "repeated"}
+        }
+      },
+      "ListAssetsResult": {
+        "message": "google.cloud.securitycenter.v1.ListAssetsResponse.ListAssetsResult",
+        "members": {
+          "asset": {"class": "message"},
+          "stateChange": {"class": "enum", "zero": "UNUSED"}
+        }
+      },
+      "ListAttackPathsResponse": {
+        "message": "google.cloud.securitycenter.v1.ListAttackPathsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "attackPaths": {"class": "repeated"}
+        }
+      },
+      "ListBigQueryExportsResponse": {
+        "message": "google.cloud.securitycenter.v1.ListBigQueryExportsResponse",
+        "members": {
+          "bigQueryExports": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDescendantEventThreatDetectionCustomModulesResponse": {
+        "message": "google.cloud.securitycenter.v1.ListDescendantEventThreatDetectionCustomModulesResponse",
+        "members": {
+          "eventThreatDetectionCustomModules": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDescendantSecurityHealthAnalyticsCustomModulesResponse": {
+        "message": "google.cloud.securitycenter.v1.ListDescendantSecurityHealthAnalyticsCustomModulesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "securityHealthAnalyticsCustomModules": {"class": "repeated"}
+        }
+      },
+      "ListEffectiveEventThreatDetectionCustomModulesResponse": {
+        "message": "google.cloud.securitycenter.v1.ListEffectiveEventThreatDetectionCustomModulesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "effectiveEventThreatDetectionCustomModules": {"class": "repeated"}
+        }
+      },
+      "ListEffectiveSecurityHealthAnalyticsCustomModulesResponse": {
+        "message": "google.cloud.securitycenter.v1.ListEffectiveSecurityHealthAnalyticsCustomModulesResponse",
+        "members": {
+          "effectiveSecurityHealthAnalyticsCustomModules": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListEventThreatDetectionCustomModulesResponse": {
+        "message": "google.cloud.securitycenter.v1.ListEventThreatDetectionCustomModulesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "eventThreatDetectionCustomModules": {"class": "repeated"}
+        }
+      },
+      "ListFindingsResponse": {
+        "message": "google.cloud.securitycenter.v1.ListFindingsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "listFindingsResults": {"class": "repeated"},
+          "totalSize": {"class": "scalar"},
+          "readTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ListFindingsResult": {
+        "message": "google.cloud.securitycenter.v1.ListFindingsResponse.ListFindingsResult",
+        "members": {
+          "stateChange": {"class": "enum", "zero": "UNUSED"},
+          "resource": {"class": "message"},
+          "finding": {"class": "message"}
+        }
+      },
+      "ListMuteConfigsResponse": {
+        "message": "google.cloud.securitycenter.v1.ListMuteConfigsResponse",
+        "members": {
+          "muteConfigs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListNotificationConfigsResponse": {
+        "message": "google.cloud.securitycenter.v1.ListNotificationConfigsResponse",
+        "members": {
+          "notificationConfigs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListResourceValueConfigsResponse": {
+        "message": "google.cloud.securitycenter.v1.ListResourceValueConfigsResponse",
+        "members": {
+          "resourceValueConfigs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSecurityHealthAnalyticsCustomModulesResponse": {
+        "message": "google.cloud.securitycenter.v1.ListSecurityHealthAnalyticsCustomModulesResponse",
+        "members": {
+          "securityHealthAnalyticsCustomModules": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSourcesResponse": {
+        "message": "google.cloud.securitycenter.v1.ListSourcesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "sources": {"class": "repeated"}
+        }
+      },
+      "ListValuedResourcesResponse": {
+        "message": "google.cloud.securitycenter.v1.ListValuedResourcesResponse",
+        "members": {
+          "valuedResources": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "totalSize": {"class": "scalar"}
+        }
+      },
+      "LoadBalancer": {
+        "message": "google.cloud.securitycenter.v1.LoadBalancer",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "LogEntry": {
+        "message": "google.cloud.securitycenter.v1.LogEntry",
+        "members": {
+          "cloudLoggingEntry": {"class": "oneof", "oneof": "log_entry"}
+        }
+      },
+      "MemoryHashSignature": {
+        "message": "google.cloud.securitycenter.v1.Indicator.ProcessSignature.MemoryHashSignature",
+        "members": {
+          "binaryFamily": {"class": "scalar"},
+          "detections": {"class": "repeated"}
+        }
+      },
+      "MitreAttack": {
+        "message": "google.cloud.securitycenter.v1.MitreAttack",
+        "members": {
+          "additionalTactics": {"class": "repeated"},
+          "additionalTechniques": {"class": "repeated"},
+          "primaryTechniques": {"class": "repeated"},
+          "primaryTactic": {"class": "enum", "zero": "TACTIC_UNSPECIFIED"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "MuteInfo": {
+        "message": "google.cloud.securitycenter.v1.Finding.MuteInfo",
+        "members": {
+          "dynamicMuteRecords": {"class": "repeated"},
+          "staticMute": {"class": "message"}
+        }
+      },
+      "Network": {
+        "message": "google.cloud.securitycenter.v2.Network",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "Node": {
+        "message": "google.cloud.securitycenter.v1.Kubernetes.Node",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "NodePool": {
+        "message": "google.cloud.securitycenter.v1.Kubernetes.NodePool",
+        "members": {
+          "name": {"class": "scalar"},
+          "nodes": {"class": "repeated"}
+        }
+      },
+      "Notebook": {
+        "message": "google.cloud.securitycenter.v1.Notebook",
+        "members": {
+          "lastAuthor": {"class": "scalar"},
+          "service": {"class": "scalar"},
+          "notebookUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "NotificationConfig": {
+        "message": "google.cloud.securitycenter.v1.NotificationConfig",
+        "members": {
+          "name": {"class": "scalar"},
+          "pubsubTopic": {"class": "scalar"},
+          "streamingConfig": {"class": "oneof", "oneof": "notify_config"},
+          "description": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "deletionNotificationsEnabled": {"class": "scalar"}
+        }
+      },
+      "Object": {
+        "message": "google.cloud.securitycenter.v1.Kubernetes.Object",
+        "members": {
+          "containers": {"class": "repeated"},
+          "kind": {"class": "scalar"},
+          "group": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "ns": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "OrgPolicy": {
+        "message": "google.cloud.securitycenter.v1.OrgPolicy",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "OrganizationSettings": {
+        "message": "google.cloud.securitycenter.v1.OrganizationSettings",
+        "members": {
+          "name": {"class": "scalar"},
+          "enableAssetDiscovery": {"class": "scalar"},
+          "assetDiscoveryConfig": {"class": "message"}
+        }
+      },
+      "Package": {
+        "message": "google.cloud.securitycenter.v1.Package",
+        "members": {
+          "cpeUri": {"class": "scalar"},
+          "packageVersion": {"class": "scalar"},
+          "packageName": {"class": "scalar"},
+          "packageType": {"class": "scalar"}
+        }
+      },
+      "PathNodeAssociatedFinding": {
+        "message": "google.cloud.securitycenter.v1.AttackPath.AttackPathNode.PathNodeAssociatedFinding",
+        "members": {
+          "findingCategory": {"class": "scalar"},
+          "canonicalFinding": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Pipeline": {
+        "message": "google.cloud.securitycenter.v2.VertexAi.Pipeline",
+        "members": {
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "Pod": {
+        "message": "google.cloud.securitycenter.v1.Kubernetes.Pod",
+        "members": {
+          "name": {"class": "scalar"},
+          "containers": {"class": "repeated"},
+          "labels": {"class": "repeated"},
+          "ns": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "auditConfigs": {"class": "repeated"},
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "PolicyDriftDetails": {
+        "message": "google.cloud.securitycenter.v1.SecurityPosture.PolicyDriftDetails",
+        "members": {
+          "expectedValue": {"class": "scalar"},
+          "field": {"class": "scalar"},
+          "detectedValue": {"class": "scalar"}
+        }
+      },
+      "PolicyViolationSummary": {
+        "message": null,
+        "unmatched": ["conformantResourcesCount", "evaluationErrorsCount", "outOfScopeResourcesCount", "policyViolationsCount"]
+      },
+      "PortRange": {
+        "message": "google.cloud.securitycenter.v2.IpRule.PortRange",
+        "members": {
+          "min": {"class": "scalar"},
+          "max": {"class": "scalar"}
+        }
+      },
+      "Position": {
+        "message": "google.cloud.securitycenter.v1.Position",
+        "members": {
+          "columnNumber": {"class": "scalar"},
+          "lineNumber": {"class": "scalar"}
+        }
+      },
+      "Process": {
+        "message": "google.cloud.securitycenter.v1.Process",
+        "members": {
+          "envVariables": {"class": "repeated"},
+          "envVariablesTruncated": {"class": "scalar"},
+          "binary": {"class": "message"},
+          "argumentsTruncated": {"class": "scalar"},
+          "args": {"class": "repeated"},
+          "libraries": {"class": "repeated"},
+          "parentPid": {"class": "scalar"},
+          "pid": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "script": {"class": "message"}
+        },
+        "unmatched": ["userId"]
+      },
+      "ProcessSignature": {
+        "message": "google.cloud.securitycenter.v1.Indicator.ProcessSignature",
+        "members": {
+          "memoryHashSignature": {"class": "oneof", "oneof": "signature"},
+          "yaraRuleSignature": {"class": "oneof", "oneof": "signature"},
+          "signatureType": {"class": "enum", "zero": "SIGNATURE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Reference": {
+        "message": "google.cloud.securitycenter.v1.Reference",
+        "members": {
+          "source": {"class": "scalar"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "Requests": {
+        "message": "google.cloud.securitycenter.v1.Requests",
+        "members": {
+          "longTermDenied": {"class": "scalar"},
+          "shortTermAllowed": {"class": "scalar"},
+          "ratio": {"class": "scalar"},
+          "longTermAllowed": {"class": "scalar"}
+        }
+      },
+      "Resource": {
+        "message": "google.cloud.securitycenter.v1.Resource",
+        "members": {
+          "location": {"class": "scalar"},
+          "folders": {"class": "repeated"},
+          "resourcePath": {"class": "message"},
+          "name": {"class": "scalar"},
+          "resourcePathString": {"class": "scalar"},
+          "azureMetadata": {"class": "oneof", "oneof": "cloud_provider_metadata"},
+          "type": {"class": "scalar"},
+          "projectDisplayName": {"class": "scalar"},
+          "parentDisplayName": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "cloudProvider": {"class": "enum", "zero": "CLOUD_PROVIDER_UNSPECIFIED"},
+          "awsMetadata": {"class": "oneof", "oneof": "cloud_provider_metadata"},
+          "organization": {"class": "scalar"},
+          "service": {"class": "scalar"}
+        },
+        "unmatched": ["adcApplication", "adcApplicationTemplate", "adcSharedTemplate", "application", "parentName", "projectName"]
+      },
+      "ResourcePath": {
+        "message": "google.cloud.securitycenter.v1.ResourcePath",
+        "members": {
+          "nodes": {"class": "repeated"}
+        }
+      },
+      "ResourcePathNode": {
+        "message": "google.cloud.securitycenter.v1.ResourcePath.ResourcePathNode",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "nodeType": {"class": "enum", "zero": "RESOURCE_PATH_NODE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "ResourceValueConfigMetadata": {
+        "message": "google.cloud.securitycenter.v1.ResourceValueConfigMetadata",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "Role": {
+        "message": "google.cloud.securitycenter.v1.Kubernetes.Role",
+        "members": {
+          "kind": {"class": "enum", "zero": "KIND_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "ns": {"class": "scalar"}
+        }
+      },
+      "RuntimeInfo": {
+        "message": null,
+        "unmatched": ["evidence", "firstObservedTime", "impact", "lastObservedTime"]
+      },
+      "Secret": {
+        "message": null,
+        "unmatched": ["environmentVariable", "filePath", "status", "type"]
+      },
+      "SecretEnvironmentVariable": {
+        "message": null,
+        "unmatched": ["key"]
+      },
+      "SecretFilePath": {
+        "message": null,
+        "unmatched": ["path"]
+      },
+      "SecretStatus": {
+        "message": null,
+        "unmatched": ["lastUpdatedTime", "validity"]
+      },
+      "SecurityBulletin": {
+        "message": "google.cloud.securitycenter.v1.SecurityBulletin",
+        "members": {
+          "suggestedUpgradeVersion": {"class": "scalar"},
+          "submissionTime": {"class": "message", "wkt": "Timestamp"},
+          "bulletinId": {"class": "scalar"}
+        }
+      },
+      "SecurityCenterProperties": {
+        "message": "google.cloud.securitycenter.v1.Asset.SecurityCenterProperties",
+        "members": {
+          "resourceParent": {"class": "scalar"},
+          "resourceOwners": {"class": "repeated"},
+          "resourceProjectDisplayName": {"class": "scalar"},
+          "resourceProject": {"class": "scalar"},
+          "resourceName": {"class": "scalar"},
+          "resourceDisplayName": {"class": "scalar"},
+          "resourceParentDisplayName": {"class": "scalar"},
+          "resourceType": {"class": "scalar"},
+          "folders": {"class": "repeated"}
+        }
+      },
+      "SecurityMarks": {
+        "message": "google.cloud.securitycenter.v1.SecurityMarks",
+        "members": {
+          "canonicalName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "marks": {"class": "map"}
+        }
+      },
+      "SecurityPolicy": {
+        "message": "google.cloud.securitycenter.v1.SecurityPolicy",
+        "members": {
+          "type": {"class": "scalar"},
+          "preview": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "SecurityPosture": {
+        "message": "google.cloud.securitycenter.v1.SecurityPosture",
+        "members": {
+          "postureDeploymentResource": {"class": "scalar"},
+          "policySet": {"class": "scalar"},
+          "postureDeployment": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "policy": {"class": "scalar"},
+          "policyDriftDetails": {"class": "repeated"},
+          "changedPolicy": {"class": "scalar"},
+          "revisionId": {"class": "scalar"}
+        }
+      },
+      "SensitivityScore": {
+        "message": "google.cloud.securitycenter.v1.SensitivityScore",
+        "members": {
+          "score": {"class": "enum", "zero": "SENSITIVITY_SCORE_LEVEL_UNSPECIFIED"}
+        }
+      },
+      "ServiceAccountDelegationInfo": {
+        "message": "google.cloud.securitycenter.v1.ServiceAccountDelegationInfo",
+        "members": {
+          "principalEmail": {"class": "scalar"},
+          "principalSubject": {"class": "scalar"}
+        }
+      },
+      "SetFindingStateRequest": {
+        "message": "google.cloud.securitycenter.v1.SetFindingStateRequest",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "SetMuteRequest": {
+        "message": "google.cloud.securitycenter.v1.SetMuteRequest",
+        "members": {
+          "mute": {"class": "enum", "zero": "MUTE_UNSPECIFIED"}
+        }
+      },
+      "SimulateSecurityHealthAnalyticsCustomModuleRequest": {
+        "message": "google.cloud.securitycenter.v1.SimulateSecurityHealthAnalyticsCustomModuleRequest",
+        "members": {
+          "customConfig": {"class": "message"},
+          "resource": {"class": "message"}
+        }
+      },
+      "SimulateSecurityHealthAnalyticsCustomModuleResponse": {
+        "message": "google.cloud.securitycenter.v1.SimulateSecurityHealthAnalyticsCustomModuleResponse",
+        "members": {
+          "result": {"class": "message"}
+        }
+      },
+      "SimulatedResource": {
+        "message": "google.cloud.securitycenter.v1.SimulateSecurityHealthAnalyticsCustomModuleRequest.SimulatedResource",
+        "members": {
+          "iamPolicyData": {"class": "message"},
+          "resourceData": {"class": "message", "wkt": "Struct"},
+          "resourceType": {"class": "scalar"}
+        }
+      },
+      "SimulatedResult": {
+        "message": "google.cloud.securitycenter.v1.SimulateSecurityHealthAnalyticsCustomModuleResponse.SimulatedResult",
+        "members": {
+          "noViolation": {"class": "oneof", "wkt": "Empty", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "finding": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "Simulation": {
+        "message": "google.cloud.securitycenter.v1.Simulation",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "resourceValueConfigsMetadata": {"class": "repeated"},
+          "cloudProvider": {"class": "enum", "zero": "CLOUD_PROVIDER_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Source": {
+        "message": "google.cloud.securitycenter.v1.Source",
+        "members": {
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "canonicalName": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "StaticMute": {
+        "message": "google.cloud.securitycenter.v1.Finding.MuteInfo.StaticMute",
+        "members": {
+          "state": {"class": "enum", "zero": "MUTE_UNSPECIFIED"},
+          "applyTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "StreamingConfig": {
+        "message": "google.cloud.securitycenter.v1.NotificationConfig.StreamingConfig",
+        "members": {
+          "filter": {"class": "scalar"}
+        }
+      },
+      "Subject": {
+        "message": "google.cloud.securitycenter.v1.Kubernetes.Subject",
+        "members": {
+          "name": {"class": "scalar"},
+          "kind": {"class": "enum", "zero": "AUTH_TYPE_UNSPECIFIED"},
+          "ns": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TicketInfo": {
+        "message": "google.cloud.securitycenter.v1.ExternalSystem.TicketInfo",
+        "members": {
+          "id": {"class": "scalar"},
+          "assignee": {"class": "scalar"},
+          "uri": {"class": "scalar"},
+          "status": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ToxicCombination": {
+        "message": "google.cloud.securitycenter.v1.ToxicCombination",
+        "members": {
+          "relatedFindings": {"class": "repeated"},
+          "attackExposureScore": {"class": "scalar"}
+        }
+      },
+      "ValidateEventThreatDetectionCustomModuleRequest": {
+        "message": "google.cloud.securitycenter.v1.ValidateEventThreatDetectionCustomModuleRequest",
+        "members": {
+          "rawText": {"class": "scalar"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "ValidateEventThreatDetectionCustomModuleResponse": {
+        "message": "google.cloud.securitycenter.v1.ValidateEventThreatDetectionCustomModuleResponse",
+        "members": {
+          "errors": {"class": "message"}
+        }
+      },
+      "ValuedResource": {
+        "message": "google.cloud.securitycenter.v1.ValuedResource",
+        "members": {
+          "resourceValue": {"class": "enum", "zero": "RESOURCE_VALUE_UNSPECIFIED"},
+          "exposedScore": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "resourceValueConfigsUsed": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "resource": {"class": "scalar"},
+          "resourceType": {"class": "scalar"}
+        }
+      },
+      "VertexAi": {
+        "message": "google.cloud.securitycenter.v2.VertexAi",
+        "members": {
+          "pipelines": {"class": "repeated"},
+          "datasets": {"class": "repeated"}
+        }
+      },
+      "Vulnerability": {
+        "message": "google.cloud.securitycenter.v1.Vulnerability",
+        "members": {
+          "securityBulletin": {"class": "message"},
+          "cve": {"class": "message"},
+          "offendingPackage": {"class": "message"},
+          "fixedPackage": {"class": "message"}
+        },
+        "unmatched": ["cwes", "providerRiskScore", "reachable", "runtimeInfo"]
+      },
+      "VulnerabilityCountBySeverity": {
+        "message": null,
+        "unmatched": ["severityToFindingCount"]
+      },
+      "VulnerabilitySnapshot": {
+        "message": null,
+        "unmatched": ["cloudProvider", "findingCount", "name", "snapshotTime"]
+      },
+      "YaraRuleSignature": {
+        "message": "google.cloud.securitycenter.v1.Indicator.ProcessSignature.YaraRuleSignature",
+        "members": {
+          "yaraRule": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of securitycenter:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "securitycenter.folders.findings.bulkMute": {
+      "response": "GoogleCloudSecuritycenterV1BulkMuteFindingsResponse",
+      "metadata": "google.protobuf.Empty",
+      "rpc": "google.cloud.securitycenter.v1.SecurityCenter/BulkMuteFindings",
+      "match": "path"
+    },
+    "securitycenter.organizations.assets.runDiscovery": {
+      "response": "GoogleCloudSecuritycenterV1RunAssetDiscoveryResponse",
+      "metadata": "google.protobuf.Empty",
+      "rpc": "google.cloud.securitycenter.v1.SecurityCenter/RunAssetDiscovery",
+      "match": "path"
+    },
+    "securitycenter.organizations.findings.bulkMute": {
+      "response": "GoogleCloudSecuritycenterV1BulkMuteFindingsResponse",
+      "metadata": "google.protobuf.Empty",
+      "rpc": "google.cloud.securitycenter.v1.SecurityCenter/BulkMuteFindings",
+      "match": "path"
+    },
+    "securitycenter.projects.findings.bulkMute": {
+      "response": "GoogleCloudSecuritycenterV1BulkMuteFindingsResponse",
+      "metadata": "google.protobuf.Empty",
+      "rpc": "google.cloud.securitycenter.v1.SecurityCenter/BulkMuteFindings",
+      "match": "path"
+    }
+  }
+}

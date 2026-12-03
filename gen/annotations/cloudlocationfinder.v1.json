@@ -1,0 +1,59 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of cloudlocationfinder:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.locationfinder.v1"
+    ],
+    "schemas": {
+      "CloudLocation": {
+        "message": "google.cloud.locationfinder.v1.CloudLocation",
+        "members": {
+          "containingCloudLocation": {"class": "scalar"},
+          "cloudLocationType": {"class": "enum", "zero": "CLOUD_LOCATION_TYPE_UNSPECIFIED"},
+          "cloudProvider": {"class": "enum", "zero": "CLOUD_PROVIDER_UNSPECIFIED"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "carbonFreeEnergyPercentage": {"class": "optional"},
+          "territoryCode": {"class": "scalar"}
+        },
+        "unmatched": ["gcpAttributes"]
+      },
+      "GcpAttributes": {
+        "message": null,
+        "unmatched": ["zoneType"]
+      },
+      "ListCloudLocationsResponse": {
+        "message": "google.cloud.locationfinder.v1.ListCloudLocationsResponse",
+        "members": {
+          "cloudLocations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "displayName": {"class": "scalar"},
+          "locationId": {"class": "scalar"}
+        }
+      },
+      "SearchCloudLocationsResponse": {
+        "message": "google.cloud.locationfinder.v1.SearchCloudLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "cloudLocations": {"class": "repeated"}
+        }
+      }
+    }
+  }
+}

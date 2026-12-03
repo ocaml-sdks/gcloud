@@ -1,0 +1,133 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of bigquerydatapolicy:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.bigquery.datapolicies.v2"
+    ],
+    "schemas": {
+      "AddGranteesRequest": {
+        "message": "google.cloud.bigquery.datapolicies.v2.AddGranteesRequest",
+        "members": {
+          "grantees": {"class": "repeated"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "exemptedMembers": {"class": "repeated"},
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "CreateDataPolicyRequest": {
+        "message": "google.cloud.bigquery.datapolicies.v2.CreateDataPolicyRequest",
+        "members": {
+          "dataPolicy": {"class": "message"},
+          "dataPolicyId": {"class": "scalar"}
+        }
+      },
+      "DataGovernanceTag": {
+        "message": null,
+        "unmatched": ["key", "value"]
+      },
+      "DataMaskingPolicy": {
+        "message": "google.cloud.bigquery.datapolicies.v2.DataMaskingPolicy",
+        "members": {
+          "predefinedExpression": {"class": "oneof", "oneof": "masking_expression", "zero": "PREDEFINED_EXPRESSION_UNSPECIFIED"},
+          "routine": {"class": "oneof", "oneof": "masking_expression"}
+        }
+      },
+      "DataPolicy": {
+        "message": "google.cloud.bigquery.datapolicies.v2.DataPolicy",
+        "members": {
+          "dataPolicyType": {"class": "enum", "zero": "DATA_POLICY_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "dataMaskingPolicy": {"class": "oneof", "oneof": "policy"},
+          "dataPolicyId": {"class": "scalar"},
+          "grantees": {"class": "repeated"},
+          "policyTag": {"class": "scalar"},
+          "etag": {"class": "optional"},
+          "version": {"class": "enum", "zero": "VERSION_UNSPECIFIED"}
+        },
+        "unmatched": ["dataGovernanceTag", "matchingCondition"]
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "ListDataPoliciesResponse": {
+        "message": "google.cloud.bigquery.datapolicies.v2.ListDataPoliciesResponse",
+        "members": {
+          "dataPolicies": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "version": {"class": "scalar"},
+          "bindings": {"class": "repeated"},
+          "auditConfigs": {"class": "repeated"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "RemoveGranteesRequest": {
+        "message": "google.cloud.bigquery.datapolicies.v2.RemoveGranteesRequest",
+        "members": {
+          "grantees": {"class": "repeated"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of file:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.filestore.v1"
+    ],
+    "schemas": {
+      "Backup": {
+        "message": "google.cloud.filestore.v1.Backup",
+        "members": {
+          "storageBytes": {"class": "scalar"},
+          "downloadBytes": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "kmsKey": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "capacityGb": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "satisfiesPzi": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "fileSystemProtocol": {"class": "enum", "zero": "FILE_PROTOCOL_UNSPECIFIED"},
+          "sourceInstanceTier": {"class": "enum", "zero": "TIER_UNSPECIFIED"},
+          "sourceFileShare": {"class": "scalar"},
+          "sourceInstance": {"class": "scalar"},
+          "tags": {"class": "map"},
+          "satisfiesPzs": {"class": "message", "wrapper": "BoolValue"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "CreateFromSourceRequest": {
+        "message": null,
+        "unmatched": ["backup", "ipAcls", "quota", "requestId", "volumeId"]
+      },
+      "DailyCycle": {
+        "message": null,
+        "unmatched": ["duration", "startTime"]
+      },
+      "Date": {
+        "message": null,
+        "unmatched": ["day", "month", "year"]
+      },
+      "DenyMaintenancePeriod": {
+        "message": null,
+        "unmatched": ["endDate", "startDate", "time"]
+      },
+      "DirectoryServicesConfig": {
+        "message": null,
+        "unmatched": ["ldap"]
+      },
+      "FileShareConfig": {
+        "message": "google.cloud.filestore.v1.FileShareConfig",
+        "members": {
+          "sourceBackup": {"class": "oneof", "oneof": "source"},
+          "capacityGb": {"class": "scalar"},
+          "nfsExportOptions": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["sourceBackupdrBackup"]
+      },
+      "FixedIOPS": {
+        "message": "google.cloud.filestore.v1.Instance.FixedIOPS",
+        "members": {
+          "maxIops": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1Instance": {
+        "message": null,
+        "unmatched": ["consumerDefinedName", "consumerProjectNumber", "createTime", "instanceType", "labels", "maintenancePolicyNames", "maintenanceSchedules", "maintenanceSettings", "name", "notificationParameters", "producerMetadata", "provisionedResources", "slmInstanceTemplate", "sloMetadata", "softwareVersions", "state", "tenantProjectId", "updateTime"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1MaintenanceSchedule": {
+        "message": null,
+        "unmatched": ["canReschedule", "endTime", "rolloutManagementPolicy", "scheduleDeadlineTime", "startTime"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1MaintenanceSettings": {
+        "message": null,
+        "unmatched": ["exclude", "isRollback", "maintenancePolicies"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1NodeSloMetadata": {
+        "message": null,
+        "unmatched": ["location", "nodeId", "perSliEligibility"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1NotificationParameter": {
+        "message": null,
+        "unmatched": ["values"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1PerSliSloEligibility": {
+        "message": null,
+        "unmatched": ["eligibilities"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1ProvisionedResource": {
+        "message": null,
+        "unmatched": ["resourceType", "resourceUrl"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1SloEligibility": {
+        "message": null,
+        "unmatched": ["eligible", "reason"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1SloMetadata": {
+        "message": null,
+        "unmatched": ["nodes", "perSliEligibility", "tier"]
+      },
+      "IOPSPerTB": {
+        "message": "google.cloud.filestore.v1.Instance.IOPSPerTB",
+        "members": {
+          "maxIopsPerTb": {"class": "scalar"}
+        }
+      },
+      "Instance": {
+        "message": "google.cloud.filestore.v1.Instance",
+        "members": {
+          "networks": {"class": "repeated"},
+          "statusMessage": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "suspensionReasons": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "etag": {"class": "scalar"},
+          "customPerformanceSupported": {"class": "scalar"},
+          "performanceConfig": {"class": "message"},
+          "satisfiesPzs": {"class": "message", "wrapper": "BoolValue"},
+          "deletionProtectionReason": {"class": "scalar"},
+          "deletionProtectionEnabled": {"class": "scalar"},
+          "satisfiesPzi": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "tags": {"class": "map"},
+          "replication": {"class": "message"},
+          "performanceLimits": {"class": "message"},
+          "fileShares": {"class": "repeated"},
+          "tier": {"class": "enum", "zero": "TIER_UNSPECIFIED"},
+          "kmsKeyName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "protocol": {"class": "enum", "zero": "FILE_PROTOCOL_UNSPECIFIED"}
+        },
+        "unmatched": ["capacityStepSizeGb", "directoryServices", "maxCapacityGb", "minCapacityGb"]
+      },
+      "LdapConfig": {
+        "message": null,
+        "unmatched": ["domain", "groupsOu", "servers", "usersOu"]
+      },
+      "ListBackupsResponse": {
+        "message": "google.cloud.filestore.v1.ListBackupsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "backups": {"class": "repeated"}
+        }
+      },
+      "ListInstancesResponse": {
+        "message": "google.cloud.filestore.v1.ListInstancesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "instances": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSnapshotsResponse": {
+        "message": "google.cloud.filestore.v1.ListSnapshotsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "snapshots": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListVolumePoolsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "unreachable", "volumePools"]
+      },
+      "ListVolumesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "unreachable", "volumes"]
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "MaintenancePolicy": {
+        "message": null,
+        "unmatched": ["createTime", "description", "labels", "name", "state", "updatePolicy", "updateTime"]
+      },
+      "MaintenanceWindow": {
+        "message": null,
+        "unmatched": ["dailyCycle", "weeklyCycle"]
+      },
+      "MountPoint": {
+        "message": null,
+        "unmatched": ["ipAddress", "mountName"]
+      },
+      "NetworkConfig": {
+        "message": "google.cloud.filestore.v1.NetworkConfig",
+        "members": {
+          "reservedIpRange": {"class": "scalar"},
+          "modes": {"class": "repeated"},
+          "connectMode": {"class": "enum", "zero": "CONNECT_MODE_UNSPECIFIED"},
+          "network": {"class": "scalar"},
+          "ipAddresses": {"class": "repeated"}
+        },
+        "unmatched": ["pscConfig"]
+      },
+      "NfsExportOptions": {
+        "message": "google.cloud.filestore.v1.NfsExportOptions",
+        "members": {
+          "anonUid": {"class": "scalar"},
+          "ipRanges": {"class": "repeated"},
+          "squashMode": {"class": "enum", "zero": "SQUASH_MODE_UNSPECIFIED"},
+          "accessMode": {"class": "enum", "zero": "ACCESS_MODE_UNSPECIFIED"},
+          "anonGid": {"class": "scalar"}
+        },
+        "unmatched": ["network"]
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.common.OperationMetadata",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "cancelRequested": {"class": "scalar"},
+          "statusDetail": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"}
+        }
+      },
+      "PerformanceConfig": {
+        "message": "google.cloud.filestore.v1.Instance.PerformanceConfig",
+        "members": {
+          "fixedIops": {"class": "oneof", "oneof": "mode"},
+          "iopsPerTb": {"class": "oneof", "oneof": "mode"}
+        }
+      },
+      "PerformanceLimits": {
+        "message": "google.cloud.filestore.v1.Instance.PerformanceLimits",
+        "members": {
+          "maxWriteIops": {"class": "scalar"},
+          "maxReadIops": {"class": "scalar"},
+          "maxWriteThroughputBps": {"class": "scalar"},
+          "maxIops": {"class": "scalar"},
+          "maxReadThroughputBps": {"class": "scalar"}
+        }
+      },
+      "PromoteReplicaRequest": {
+        "message": "google.cloud.filestore.v1.PromoteReplicaRequest",
+        "members": {
+          "peerInstance": {"class": "scalar"}
+        }
+      },
+      "PscConfig": {
+        "message": null,
+        "unmatched": ["endpointProject", "requestedIpAddress"]
+      },
+      "ReplicaConfig": {
+        "message": "google.cloud.filestore.v1.ReplicaConfig",
+        "members": {
+          "lastActiveSyncTime": {"class": "message", "wkt": "Timestamp"},
+          "stateReasons": {"class": "repeated"},
+          "peerInstance": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        },
+        "unmatched": ["stateUpdateTime"]
+      },
+      "Replication": {
+        "message": "google.cloud.filestore.v1.Replication",
+        "members": {
+          "replicas": {"class": "repeated"},
+          "role": {"class": "enum", "zero": "ROLE_UNSPECIFIED"}
+        }
+      },
+      "RestoreInstanceRequest": {
+        "message": "google.cloud.filestore.v1.RestoreInstanceRequest",
+        "members": {
+          "sourceBackup": {"class": "oneof", "oneof": "source"},
+          "fileShare": {"class": "scalar"}
+        }
+      },
+      "RevertInstanceRequest": {
+        "message": "google.cloud.filestore.v1.RevertInstanceRequest",
+        "members": {
+          "targetSnapshotId": {"class": "scalar"}
+        }
+      },
+      "Schedule": {
+        "message": null,
+        "unmatched": ["day", "duration", "startTime"]
+      },
+      "Snapshot": {
+        "message": "google.cloud.filestore.v1.Snapshot",
+        "members": {
+          "filesystemUsedBytes": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "tags": {"class": "map"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "TimeOfDay": {
+        "message": null,
+        "unmatched": ["hours", "minutes", "nanos", "seconds"]
+      },
+      "UnfreezeVolumeRequest": {
+        "message": null,
+        "unmatched": ["ipAcls", "quota", "requestId"]
+      },
+      "UpdatePolicy": {
+        "message": null,
+        "unmatched": ["channel", "denyMaintenancePeriods", "window"]
+      },
+      "Volume": {
+        "message": null,
+        "unmatched": ["createTime", "description", "ipAcls", "labels", "mountPoint", "name", "quotaMib", "state"]
+      },
+      "VolumePool": {
+        "message": null,
+        "unmatched": ["activeVolumeCount", "activeVolumeIops", "autoFreezeDelay", "createTime", "defaultVolumeQuotaMib", "description", "labels", "name", "network", "state", "uid"]
+      },
+      "WeeklyCycle": {
+        "message": null,
+        "unmatched": ["schedule"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of file:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "file.projects.locations.backups.create": {
+      "response": "Backup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.filestore.v1.CloudFilestoreManager/CreateBackup",
+      "match": "path"
+    },
+    "file.projects.locations.backups.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.filestore.v1.CloudFilestoreManager/DeleteBackup",
+      "match": "path"
+    },
+    "file.projects.locations.backups.patch": {
+      "response": "Backup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.filestore.v1.CloudFilestoreManager/UpdateBackup",
+      "match": "path"
+    },
+    "file.projects.locations.instances.create": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.filestore.v1.CloudFilestoreManager/CreateInstance",
+      "match": "path"
+    },
+    "file.projects.locations.instances.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.filestore.v1.CloudFilestoreManager/DeleteInstance",
+      "match": "path"
+    },
+    "file.projects.locations.instances.patch": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.filestore.v1.CloudFilestoreManager/UpdateInstance",
+      "match": "path"
+    },
+    "file.projects.locations.instances.pauseReplica": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "file.projects.locations.instances.promoteReplica": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.filestore.v1.CloudFilestoreManager/PromoteReplica",
+      "match": "path"
+    },
+    "file.projects.locations.instances.restore": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.filestore.v1.CloudFilestoreManager/RestoreInstance",
+      "match": "path"
+    },
+    "file.projects.locations.instances.resumeReplica": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "file.projects.locations.instances.revert": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.filestore.v1.CloudFilestoreManager/RevertInstance",
+      "match": "path"
+    },
+    "file.projects.locations.instances.snapshots.create": {
+      "response": "Snapshot",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.filestore.v1.CloudFilestoreManager/CreateSnapshot",
+      "match": "path"
+    },
+    "file.projects.locations.instances.snapshots.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.filestore.v1.CloudFilestoreManager/DeleteSnapshot",
+      "match": "path"
+    },
+    "file.projects.locations.instances.snapshots.patch": {
+      "response": "Snapshot",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.filestore.v1.CloudFilestoreManager/UpdateSnapshot",
+      "match": "path"
+    },
+    "file.projects.locations.volumePools.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "file.projects.locations.volumePools.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "file.projects.locations.volumePools.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "file.projects.locations.volumePools.volumes.createFromSource": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "file.projects.locations.volumePools.volumes.unfreeze": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

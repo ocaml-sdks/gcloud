@@ -1,0 +1,520 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of beyondcorp:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.beyondcorp.appconnections.v1",
+      "google.cloud.beyondcorp.appconnectors.v1",
+      "google.cloud.beyondcorp.appgateways.v1",
+      "google.cloud.beyondcorp.clientconnectorservices.v1",
+      "google.cloud.beyondcorp.clientgateways.v1"
+    ],
+    "schemas": {
+      "AllocatedConnection": {
+        "message": "google.cloud.beyondcorp.appgateways.v1.AppGateway.AllocatedConnection",
+        "members": {
+          "ingressPort": {"class": "scalar"},
+          "pscUri": {"class": "scalar"}
+        }
+      },
+      "AppGateway": {
+        "message": "google.cloud.beyondcorp.appgateways.v1.AppGateway",
+        "members": {
+          "satisfiesPzi": {"class": "optional"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "uid": {"class": "scalar"},
+          "uri": {"class": "scalar"},
+          "hostType": {"class": "enum", "zero": "HOST_TYPE_UNSPECIFIED"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "allocatedConnections": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "satisfiesPzs": {"class": "optional"}
+        }
+      },
+      "AppGatewayOperationMetadata": {
+        "message": "google.cloud.beyondcorp.appgateways.v1.AppGatewayOperationMetadata",
+        "members": {
+          "verb": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CloudSecurityZerotrustApplinkAppConnectorProtoConnectionConfig": {
+        "message": null,
+        "unmatched": ["applicationEndpoint", "applicationName", "gateway", "name", "project", "tunnelsPerGateway", "userPort"]
+      },
+      "CloudSecurityZerotrustApplinkAppConnectorProtoGateway": {
+        "message": null,
+        "unmatched": ["interface", "name", "port", "project", "selfLink", "zone"]
+      },
+      "GoogleCloudBeyondcorpAppconnectionsV1AppConnection": {
+        "message": "google.cloud.beyondcorp.appconnections.v1.AppConnection",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "satisfiesPzs": {"class": "optional"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "applicationEndpoint": {"class": "message"},
+          "connectors": {"class": "repeated"},
+          "satisfiesPzi": {"class": "optional"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "gateway": {"class": "message"},
+          "uid": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectionsV1AppConnectionApplicationEndpoint": {
+        "message": "google.cloud.beyondcorp.appconnections.v1.AppConnection.ApplicationEndpoint",
+        "members": {
+          "port": {"class": "scalar"},
+          "host": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectionsV1AppConnectionGateway": {
+        "message": "google.cloud.beyondcorp.appconnections.v1.AppConnection.Gateway",
+        "members": {
+          "l7psc": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "appGateway": {"class": "scalar"},
+          "uri": {"class": "scalar"},
+          "ingressPort": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectionsV1AppConnectionOperationMetadata": {
+        "message": "google.cloud.beyondcorp.appconnections.v1.AppConnectionOperationMetadata",
+        "members": {
+          "apiVersion": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectionsV1ListAppConnectionsResponse": {
+        "message": "google.cloud.beyondcorp.appconnections.v1.ListAppConnectionsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "appConnections": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectionsV1ResolveAppConnectionsResponse": {
+        "message": "google.cloud.beyondcorp.appconnections.v1.ResolveAppConnectionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "appConnectionDetails": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectionsV1ResolveAppConnectionsResponseAppConnectionDetails": {
+        "message": "google.cloud.beyondcorp.appconnections.v1.ResolveAppConnectionsResponse.AppConnectionDetails",
+        "members": {
+          "appConnection": {"class": "message"},
+          "recentMigVms": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectionsV1alphaAppConnectionOperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "createTime", "endTime", "requestedCancellation", "statusMessage", "target", "verb"]
+      },
+      "GoogleCloudBeyondcorpAppconnectorsV1AppConnector": {
+        "message": "google.cloud.beyondcorp.appconnectors.v1.AppConnector",
+        "members": {
+          "labels": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "resourceInfo": {"class": "message"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "principalInfo": {"class": "message"},
+          "uid": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectorsV1AppConnectorInstanceConfig": {
+        "message": "google.cloud.beyondcorp.appconnectors.v1.AppConnectorInstanceConfig",
+        "members": {
+          "instanceConfig": {"class": "message", "wkt": "Any"},
+          "notificationConfig": {"class": "message"},
+          "sequenceNumber": {"class": "scalar"},
+          "imageConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectorsV1AppConnectorOperationMetadata": {
+        "message": "google.cloud.beyondcorp.appconnectors.v1.AppConnectorOperationMetadata",
+        "members": {
+          "verb": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectorsV1AppConnectorPrincipalInfo": {
+        "message": "google.cloud.beyondcorp.appconnectors.v1.AppConnector.PrincipalInfo",
+        "members": {
+          "serviceAccount": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectorsV1AppConnectorPrincipalInfoServiceAccount": {
+        "message": "google.cloud.beyondcorp.appconnectors.v1.AppConnector.PrincipalInfo.ServiceAccount",
+        "members": {
+          "email": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectorsV1ContainerHealthDetails": {
+        "message": "google.cloud.beyondcorp.appconnectors.v1.ContainerHealthDetails",
+        "members": {
+          "expectedConfigVersion": {"class": "scalar"},
+          "extendedStatus": {"class": "map"},
+          "errorMsg": {"class": "scalar"},
+          "currentConfigVersion": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectorsV1ImageConfig": {
+        "message": "google.cloud.beyondcorp.appconnectors.v1.ImageConfig",
+        "members": {
+          "targetImage": {"class": "scalar"},
+          "stableImage": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectorsV1ListAppConnectorsResponse": {
+        "message": "google.cloud.beyondcorp.appconnectors.v1.ListAppConnectorsResponse",
+        "members": {
+          "appConnectors": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectorsV1NotificationConfig": {
+        "message": "google.cloud.beyondcorp.appconnectors.v1.NotificationConfig",
+        "members": {
+          "pubsubNotification": {"class": "oneof", "oneof": "config"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectorsV1NotificationConfigCloudPubSubNotificationConfig": {
+        "message": "google.cloud.beyondcorp.appconnectors.v1.NotificationConfig.CloudPubSubNotificationConfig",
+        "members": {
+          "pubsubSubscription": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectorsV1ResolveInstanceConfigResponse": {
+        "message": "google.cloud.beyondcorp.appconnectors.v1.ResolveInstanceConfigResponse",
+        "members": {
+          "instanceConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectorsV1ResourceInfo": {
+        "message": "google.cloud.beyondcorp.appconnectors.v1.ResourceInfo",
+        "members": {
+          "sub": {"class": "repeated"},
+          "resource": {"class": "message", "wkt": "Any"},
+          "id": {"class": "scalar"},
+          "status": {"class": "enum", "zero": "HEALTH_STATUS_UNSPECIFIED"},
+          "time": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudBeyondcorpAppconnectorsV1alphaAppConnectorOperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "createTime", "endTime", "requestedCancellation", "statusMessage", "target", "verb"]
+      },
+      "GoogleCloudBeyondcorpAppconnectorsV1alphaContainerHealthDetails": {
+        "message": null,
+        "unmatched": ["currentConfigVersion", "errorMsg", "expectedConfigVersion", "extendedStatus"]
+      },
+      "GoogleCloudBeyondcorpAppgatewaysV1alphaAppGatewayOperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "createTime", "endTime", "requestedCancellation", "statusMessage", "target", "verb"]
+      },
+      "GoogleCloudBeyondcorpConnectionsV1alphaConnectionOperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "createTime", "endTime", "requestedCancellation", "statusMessage", "target", "verb"]
+      },
+      "GoogleCloudBeyondcorpConnectorsV1alphaConnectorOperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "createTime", "endTime", "requestedCancellation", "statusMessage", "target", "verb"]
+      },
+      "GoogleCloudBeyondcorpConnectorsV1alphaContainerHealthDetails": {
+        "message": null,
+        "unmatched": ["currentConfigVersion", "errorMsg", "expectedConfigVersion", "extendedStatus"]
+      },
+      "GoogleCloudBeyondcorpPartnerservicesV1alphaPartnerServiceOperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "createTime", "endTime", "requestedCancellation", "statusMessage", "target", "verb"]
+      },
+      "GoogleCloudBeyondcorpPartnerservicesV1mainPartnerServiceOperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "createTime", "endTime", "requestedCancellation", "statusMessage", "target", "verb"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1Application": {
+        "message": null,
+        "unmatched": ["createTime", "displayName", "endpointMatchers", "name", "schema", "updateTime", "upstreams"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstream": {
+        "message": null,
+        "unmatched": ["egressPolicy", "external", "network", "proxyProtocol"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstreamExternal": {
+        "message": null,
+        "unmatched": ["endpoints"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1ApplicationUpstreamNetwork": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeaders": {
+        "message": null,
+        "unmatched": ["deviceInfo", "dispatchInfo", "groupInfo", "outputType", "userInfo"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedDeviceInfo": {
+        "message": null,
+        "unmatched": ["outputType"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedDispatchInfo": {
+        "message": null,
+        "unmatched": ["outputType"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedGroupInfo": {
+        "message": null,
+        "unmatched": ["outputType"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1ContextualHeadersDelegatedUserInfo": {
+        "message": null,
+        "unmatched": ["outputType"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1EgressPolicy": {
+        "message": null,
+        "unmatched": ["regions"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1Endpoint": {
+        "message": null,
+        "unmatched": ["hostname", "port"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1EndpointMatcher": {
+        "message": null,
+        "unmatched": ["hostname", "ports"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1Hub": {
+        "message": null,
+        "unmatched": ["internetGateway"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1InternetGateway": {
+        "message": null,
+        "unmatched": ["assignedIps"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1ListApplicationsResponse": {
+        "message": null,
+        "unmatched": ["applications", "nextPageToken", "unreachable"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1ListSecurityGatewaysResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "securityGateways", "unreachable"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1ProxyProtocolConfig": {
+        "message": null,
+        "unmatched": ["allowedClientHeaders", "clientIp", "contextualHeaders", "gatewayIdentity", "metadataHeaders"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1SecurityGateway": {
+        "message": null,
+        "unmatched": ["createTime", "delegatingServiceAccount", "displayName", "externalIps", "hubs", "logging", "name", "proxyProtocolConfig", "serviceDiscovery", "state", "updateTime"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1SecurityGatewayOperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "createTime", "endTime", "requestedCancellation", "statusMessage", "target", "verb"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscovery": {
+        "message": null,
+        "unmatched": ["apiGateway"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscoveryApiGateway": {
+        "message": null,
+        "unmatched": ["resourceOverride"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1ServiceDiscoveryApiGatewayOperationDescriptor": {
+        "message": null,
+        "unmatched": ["path"]
+      },
+      "GoogleCloudBeyondcorpSecuritygatewaysV1alphaSecurityGatewayOperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "createTime", "endTime", "requestedCancellation", "statusMessage", "target", "verb"]
+      },
+      "GoogleCloudLocationListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudLocationLocation": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "locationId": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "GoogleIamV1AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "auditConfigs": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "policy": {"class": "message"}
+        }
+      },
+      "GoogleIamV1TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "GoogleTypeExpr": {
+        "message": "google.type.Expr",
+        "members": {
+          "expression": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "ListAppGatewaysResponse": {
+        "message": "google.cloud.beyondcorp.appgateways.v1.ListAppGatewaysResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "appGateways": {"class": "repeated"}
+        }
+      },
+      "Tunnelv1ProtoTunnelerError": {
+        "message": null,
+        "unmatched": ["err", "retryable"]
+      },
+      "Tunnelv1ProtoTunnelerInfo": {
+        "message": null,
+        "unmatched": ["backoffRetryCount", "id", "latestErr", "latestRetryTime", "totalRetryCount"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of beyondcorp:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "beyondcorp.projects.locations.appConnections.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudBeyondcorpAppconnectionsV1AppConnectionOperationMetadata",
+      "rpc": "google.cloud.beyondcorp.appconnections.v1.AppConnectionsService/DeleteAppConnection",
+      "match": "path"
+    },
+    "beyondcorp.projects.locations.appConnectors.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudBeyondcorpAppconnectorsV1AppConnectorOperationMetadata",
+      "rpc": "google.cloud.beyondcorp.appconnectors.v1.AppConnectorsService/DeleteAppConnector",
+      "match": "path"
+    },
+    "beyondcorp.projects.locations.appGateways.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "AppGatewayOperationMetadata",
+      "rpc": "google.cloud.beyondcorp.appgateways.v1.AppGatewaysService/DeleteAppGateway",
+      "match": "path"
+    },
+    "beyondcorp.projects.locations.securityGateways.applications.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "beyondcorp.projects.locations.securityGateways.applications.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "beyondcorp.projects.locations.securityGateways.applications.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "beyondcorp.projects.locations.securityGateways.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "beyondcorp.projects.locations.securityGateways.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "beyondcorp.projects.locations.securityGateways.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

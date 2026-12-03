@@ -1,0 +1,373 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of securityposture:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.securityposture.v1"
+    ],
+    "schemas": {
+      "AssetDetails": {
+        "message": null,
+        "unmatched": ["asset", "assetType"]
+      },
+      "ComplianceStandard": {
+        "message": "google.cloud.securityposture.v1.Policy.ComplianceStandard",
+        "members": {
+          "control": {"class": "scalar"},
+          "standard": {"class": "scalar"}
+        }
+      },
+      "Constraint": {
+        "message": "google.cloud.securityposture.v1.Constraint",
+        "members": {
+          "securityHealthAnalyticsCustomModule": {"class": "oneof", "oneof": "implementation"},
+          "orgPolicyConstraintCustom": {"class": "oneof", "oneof": "implementation"},
+          "orgPolicyConstraint": {"class": "oneof", "oneof": "implementation"},
+          "securityHealthAnalyticsModule": {"class": "oneof", "oneof": "implementation"}
+        }
+      },
+      "CreateIaCValidationReportRequest": {
+        "message": null,
+        "unmatched": ["iac"]
+      },
+      "CustomConfig": {
+        "message": "google.cloud.securityposture.v1.CustomConfig",
+        "members": {
+          "predicate": {"class": "message"},
+          "customOutput": {"class": "message"},
+          "recommendation": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "resourceSelector": {"class": "message"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"}
+        }
+      },
+      "CustomOutputSpec": {
+        "message": "google.cloud.securityposture.v1.CustomConfig.CustomOutputSpec",
+        "members": {
+          "properties": {"class": "repeated"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "title": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "ExtractPostureRequest": {
+        "message": "google.cloud.securityposture.v1.ExtractPostureRequest",
+        "members": {
+          "postureId": {"class": "scalar"},
+          "workload": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritypostureV1CustomConstraint": {
+        "message": "google.cloud.securityposture.v1.CustomConstraint",
+        "members": {
+          "resourceTypes": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "actionType": {"class": "enum", "zero": "ACTION_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "methodTypes": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "condition": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSecuritypostureV1PolicyRule": {
+        "message": "google.cloud.securityposture.v1.PolicyRule",
+        "members": {
+          "values": {"class": "oneof", "oneof": "kind"},
+          "allowAll": {"class": "oneof", "oneof": "kind"},
+          "denyAll": {"class": "oneof", "oneof": "kind"},
+          "enforce": {"class": "oneof", "oneof": "kind"},
+          "condition": {"class": "message"}
+        },
+        "unmatched": ["parameters", "resourceTypes"]
+      },
+      "GoogleCloudSecuritypostureV1PolicyRuleStringValues": {
+        "message": "google.cloud.securityposture.v1.PolicyRule.StringValues",
+        "members": {
+          "deniedValues": {"class": "repeated"},
+          "allowedValues": {"class": "repeated"}
+        }
+      },
+      "IaC": {
+        "message": null,
+        "unmatched": ["tfPlan"]
+      },
+      "IaCValidationReport": {
+        "message": null,
+        "unmatched": ["note", "violations"]
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListPostureDeploymentsResponse": {
+        "message": "google.cloud.securityposture.v1.ListPostureDeploymentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "postureDeployments": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListPostureRevisionsResponse": {
+        "message": "google.cloud.securityposture.v1.ListPostureRevisionsResponse",
+        "members": {
+          "revisions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListPostureTemplatesResponse": {
+        "message": "google.cloud.securityposture.v1.ListPostureTemplatesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "postureTemplates": {"class": "repeated"}
+        }
+      },
+      "ListPosturesResponse": {
+        "message": "google.cloud.securityposture.v1.ListPosturesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "postures": {"class": "repeated"}
+        }
+      },
+      "ListReportsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "reports", "unreachable"]
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.securityposture.v1.OperationMetadata",
+        "members": {
+          "target": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "errorMessage": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedCancellation": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"}
+        }
+      },
+      "OrgPolicyConstraint": {
+        "message": "google.cloud.securityposture.v1.OrgPolicyConstraint",
+        "members": {
+          "cannedConstraintId": {"class": "scalar"},
+          "policyRules": {"class": "repeated"}
+        }
+      },
+      "OrgPolicyConstraintCustom": {
+        "message": "google.cloud.securityposture.v1.OrgPolicyConstraintCustom",
+        "members": {
+          "customConstraint": {"class": "message"},
+          "policyRules": {"class": "repeated"}
+        }
+      },
+      "Policy": {
+        "message": "google.cloud.securityposture.v1.Policy",
+        "members": {
+          "description": {"class": "scalar"},
+          "policyId": {"class": "scalar"},
+          "constraint": {"class": "message"},
+          "complianceStandards": {"class": "repeated"}
+        }
+      },
+      "PolicyDetails": {
+        "message": null,
+        "unmatched": ["complianceStandards", "constraint", "constraintType", "description"]
+      },
+      "PolicySet": {
+        "message": "google.cloud.securityposture.v1.PolicySet",
+        "members": {
+          "policies": {"class": "repeated"},
+          "policySetId": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "Posture": {
+        "message": "google.cloud.securityposture.v1.Posture",
+        "members": {
+          "name": {"class": "scalar"},
+          "revisionId": {"class": "scalar"},
+          "policySets": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "annotations": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["categories"]
+      },
+      "PostureDeployment": {
+        "message": "google.cloud.securityposture.v1.PostureDeployment",
+        "members": {
+          "postureId": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "etag": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "failureMessage": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "annotations": {"class": "map"},
+          "desiredPostureId": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "desiredPostureRevisionId": {"class": "scalar"},
+          "postureRevisionId": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "targetResource": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["categories"]
+      },
+      "PostureDetails": {
+        "message": null,
+        "unmatched": ["policySet", "posture", "postureDeployment", "postureDeploymentTargetResource", "postureRevisionId"]
+      },
+      "PostureTemplate": {
+        "message": "google.cloud.securityposture.v1.PostureTemplate",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "revisionId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "policySets": {"class": "repeated"}
+        },
+        "unmatched": ["categories"]
+      },
+      "Property": {
+        "message": "google.cloud.securityposture.v1.CustomConfig.CustomOutputSpec.Property",
+        "members": {
+          "name": {"class": "scalar"},
+          "valueExpression": {"class": "message"}
+        }
+      },
+      "Report": {
+        "message": null,
+        "unmatched": ["createTime", "iacValidationReport", "name", "updateTime"]
+      },
+      "ResourceSelector": {
+        "message": "google.cloud.securityposture.v1.CustomConfig.ResourceSelector",
+        "members": {
+          "resourceTypes": {"class": "repeated"}
+        }
+      },
+      "ResourceTypes": {
+        "message": null,
+        "unmatched": ["included"]
+      },
+      "SecurityHealthAnalyticsCustomModule": {
+        "message": "google.cloud.securityposture.v1.SecurityHealthAnalyticsCustomModule",
+        "members": {
+          "moduleEnablementState": {"class": "enum", "zero": "ENABLEMENT_STATE_UNSPECIFIED"},
+          "config": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "SecurityHealthAnalyticsModule": {
+        "message": "google.cloud.securityposture.v1.SecurityHealthAnalyticsModule",
+        "members": {
+          "moduleEnablementState": {"class": "enum", "zero": "ENABLEMENT_STATE_UNSPECIFIED"},
+          "moduleName": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "Violation": {
+        "message": null,
+        "unmatched": ["assetId", "nextSteps", "policyId", "severity", "violatedAsset", "violatedPolicy", "violatedPosture"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of securityposture:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "securityposture.organizations.locations.postureDeployments.create": {
+      "response": "PostureDeployment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securityposture.v1.SecurityPosture/CreatePostureDeployment",
+      "match": "path"
+    },
+    "securityposture.organizations.locations.postureDeployments.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securityposture.v1.SecurityPosture/DeletePostureDeployment",
+      "match": "path"
+    },
+    "securityposture.organizations.locations.postureDeployments.patch": {
+      "response": "PostureDeployment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securityposture.v1.SecurityPosture/UpdatePostureDeployment",
+      "match": "path"
+    },
+    "securityposture.organizations.locations.postures.create": {
+      "response": "Posture",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securityposture.v1.SecurityPosture/CreatePosture",
+      "match": "path"
+    },
+    "securityposture.organizations.locations.postures.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securityposture.v1.SecurityPosture/DeletePosture",
+      "match": "path"
+    },
+    "securityposture.organizations.locations.postures.extract": {
+      "response": "Posture",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securityposture.v1.SecurityPosture/ExtractPosture",
+      "match": "path"
+    },
+    "securityposture.organizations.locations.postures.patch": {
+      "response": "Posture",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.securityposture.v1.SecurityPosture/UpdatePosture",
+      "match": "path"
+    },
+    "securityposture.organizations.locations.reports.createIaCValidationReport": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

@@ -1,0 +1,1382 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of health:v4 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.devicesandservices.health.v4"
+    ],
+    "schemas": {
+      "ActiveEnergyBurned": {
+        "message": "google.devicesandservices.health.v4.ActiveEnergyBurned",
+        "members": {
+          "kcal": {"class": "optional"},
+          "interval": {"class": "message"}
+        }
+      },
+      "ActiveEnergyBurnedRollupValue": {
+        "message": "google.devicesandservices.health.v4.ActiveEnergyBurnedRollupValue",
+        "members": {
+          "kcalSum": {"class": "optional"}
+        }
+      },
+      "ActiveMinutes": {
+        "message": "google.devicesandservices.health.v4.ActiveMinutes",
+        "members": {
+          "activeMinutesByActivityLevel": {"class": "repeated"},
+          "interval": {"class": "message"}
+        }
+      },
+      "ActiveMinutesByActivityLevel": {
+        "message": "google.devicesandservices.health.v4.ActiveMinutes.ActiveMinutesByActivityLevel",
+        "members": {
+          "activityLevel": {"class": "enum", "zero": "ACTIVITY_LEVEL_UNSPECIFIED"},
+          "activeMinutes": {"class": "optional"}
+        }
+      },
+      "ActiveMinutesRollupByActivityLevel": {
+        "message": "google.devicesandservices.health.v4.ActiveMinutesRollupValue.ActiveMinutesRollupByActivityLevel",
+        "members": {
+          "activityLevel": {"class": "enum", "zero": "ACTIVITY_LEVEL_UNSPECIFIED"},
+          "activeMinutesSum": {"class": "optional"}
+        }
+      },
+      "ActiveMinutesRollupValue": {
+        "message": "google.devicesandservices.health.v4.ActiveMinutesRollupValue",
+        "members": {
+          "activeMinutesRollupByActivityLevel": {"class": "repeated"}
+        }
+      },
+      "ActiveZoneMinutes": {
+        "message": "google.devicesandservices.health.v4.ActiveZoneMinutes",
+        "members": {
+          "activeZoneMinutes": {"class": "optional"},
+          "heartRateZone": {"class": "enum", "zero": "HEART_RATE_ZONE_UNSPECIFIED"},
+          "interval": {"class": "message"}
+        }
+      },
+      "ActiveZoneMinutesRollupValue": {
+        "message": "google.devicesandservices.health.v4.ActiveZoneMinutesRollupValue",
+        "members": {
+          "sumInFatBurnHeartZone": {"class": "optional"},
+          "sumInPeakHeartZone": {"class": "optional"},
+          "sumInCardioHeartZone": {"class": "optional"}
+        }
+      },
+      "ActivityLevel": {
+        "message": "google.devicesandservices.health.v4.ActivityLevel",
+        "members": {
+          "interval": {"class": "message"},
+          "activityLevelType": {"class": "enum", "zero": "ACTIVITY_LEVEL_TYPE_UNSPECIFIED"}
+        }
+      },
+      "ActivityLevelRollupByActivityLevelType": {
+        "message": "google.devicesandservices.health.v4.ActivityLevelRollupValue.ActivityLevelRollupByActivityLevelType",
+        "members": {
+          "totalDuration": {"class": "message", "wkt": "Duration"},
+          "activityLevelType": {"class": "enum", "zero": "ACTIVITY_LEVEL_TYPE_UNSPECIFIED"}
+        }
+      },
+      "ActivityLevelRollupValue": {
+        "message": "google.devicesandservices.health.v4.ActivityLevelRollupValue",
+        "members": {
+          "activityLevelRollupsByActivityLevelType": {"class": "repeated"}
+        }
+      },
+      "AlertWindow": {
+        "message": "google.devicesandservices.health.v4.IrregularRhythmNotification.AlertWindow",
+        "members": {
+          "civilEndTime": {"class": "message"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "heartBeats": {"class": "repeated"},
+          "endUtcOffset": {"class": "message", "wkt": "Duration"},
+          "positive": {"class": "scalar"},
+          "civilStartTime": {"class": "message"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startUtcOffset": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "Altitude": {
+        "message": "google.devicesandservices.health.v4.Altitude",
+        "members": {
+          "interval": {"class": "message"},
+          "gainMillimeters": {"class": "optional"}
+        }
+      },
+      "AltitudeRollupValue": {
+        "message": "google.devicesandservices.health.v4.AltitudeRollupValue",
+        "members": {
+          "gainMillimetersSum": {"class": "optional"}
+        }
+      },
+      "Application": {
+        "message": "google.devicesandservices.health.v4.DataSource.Application",
+        "members": {
+          "googleWebClientId": {"class": "scalar"},
+          "webClientId": {"class": "scalar"},
+          "packageName": {"class": "scalar"}
+        }
+      },
+      "BasalEnergyBurned": {
+        "message": "google.devicesandservices.health.v4.BasalEnergyBurned",
+        "members": {
+          "interval": {"class": "message"},
+          "kcal": {"class": "optional"}
+        }
+      },
+      "BatchDeleteDataPointsRequest": {
+        "message": "google.devicesandservices.health.v4.BatchDeleteDataPointsRequest",
+        "members": {
+          "names": {"class": "repeated"}
+        }
+      },
+      "BloodGlucose": {
+        "message": "google.devicesandservices.health.v4.BloodGlucose",
+        "members": {
+          "specimen": {"class": "enum", "zero": "SPECIMEN_UNSPECIFIED"},
+          "measurementSource": {"class": "enum", "zero": "MEASUREMENT_SOURCE_UNSPECIFIED"},
+          "notes": {"class": "scalar"},
+          "measurementTiming": {"class": "enum", "zero": "MEASUREMENT_TIMING_UNSPECIFIED"},
+          "bloodGlucoseMilligramsPerDeciliter": {"class": "optional"},
+          "mealType": {"class": "enum", "zero": "MEAL_TYPE_UNSPECIFIED"},
+          "sampleTime": {"class": "message"}
+        }
+      },
+      "BloodGlucoseRollupValue": {
+        "message": "google.devicesandservices.health.v4.BloodGlucoseRollupValue",
+        "members": {
+          "bloodGlucoseMilligramsPerDeciliterAvg": {"class": "optional"}
+        }
+      },
+      "BodyFat": {
+        "message": "google.devicesandservices.health.v4.BodyFat",
+        "members": {
+          "sampleTime": {"class": "message"},
+          "percentage": {"class": "optional"}
+        }
+      },
+      "BodyFatRollupValue": {
+        "message": "google.devicesandservices.health.v4.BodyFatRollupValue",
+        "members": {
+          "bodyFatPercentageAvg": {"class": "optional"}
+        }
+      },
+      "CaloriesInHeartRateZoneRollupValue": {
+        "message": "google.devicesandservices.health.v4.CaloriesInHeartRateZoneRollupValue",
+        "members": {
+          "caloriesInHeartRateZones": {"class": "repeated"}
+        }
+      },
+      "CaloriesInHeartRateZoneValue": {
+        "message": "google.devicesandservices.health.v4.CaloriesInHeartRateZoneRollupValue.CaloriesInHeartRateZoneValue",
+        "members": {
+          "heartRateZone": {"class": "enum", "zero": "HEART_RATE_ZONE_TYPE_UNSPECIFIED"},
+          "kcal": {"class": "optional"}
+        }
+      },
+      "CivilDateTime": {
+        "message": "google.devicesandservices.health.v4.CivilDateTime",
+        "members": {
+          "date": {"class": "message"},
+          "time": {"class": "message"}
+        }
+      },
+      "CivilTimeInterval": {
+        "message": "google.devicesandservices.health.v4.CivilTimeInterval",
+        "members": {
+          "end": {"class": "message"},
+          "start": {"class": "message"}
+        }
+      },
+      "CoreBodyTemperature": {
+        "message": "google.devicesandservices.health.v4.CoreBodyTemperature",
+        "members": {
+          "sampleTime": {"class": "message"},
+          "measurementLocation": {"class": "enum", "zero": "MEASUREMENT_LOCATION_UNSPECIFIED"},
+          "temperatureCelsius": {"class": "optional"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "CoreBodyTemperatureRollupValue": {
+        "message": "google.devicesandservices.health.v4.CoreBodyTemperatureRollupValue",
+        "members": {
+          "temperatureCelsiusMax": {"class": "optional"},
+          "temperatureCelsiusAvg": {"class": "optional"},
+          "temperatureCelsiusMin": {"class": "optional"}
+        }
+      },
+      "CreateSubscriberPayload": {
+        "message": "google.devicesandservices.health.v4.CreateSubscriberPayload",
+        "members": {
+          "subscriberConfigs": {"class": "repeated"},
+          "endpointAuthorization": {"class": "message"},
+          "endpointUri": {"class": "scalar"}
+        }
+      },
+      "CreateSubscriptionPayload": {
+        "message": "google.devicesandservices.health.v4.CreateSubscriptionPayload",
+        "members": {
+          "dataTypes": {"class": "repeated"},
+          "user": {"class": "scalar"}
+        }
+      },
+      "DailyHeartRateVariability": {
+        "message": "google.devicesandservices.health.v4.DailyHeartRateVariability",
+        "members": {
+          "nonRemHeartRateBeatsPerMinute": {"class": "optional"},
+          "averageHeartRateVariabilityMilliseconds": {"class": "optional"},
+          "deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds": {"class": "optional"},
+          "date": {"class": "message"},
+          "entropy": {"class": "optional"}
+        }
+      },
+      "DailyHeartRateZones": {
+        "message": "google.devicesandservices.health.v4.DailyHeartRateZones",
+        "members": {
+          "date": {"class": "message"},
+          "heartRateZones": {"class": "repeated"}
+        }
+      },
+      "DailyOxygenSaturation": {
+        "message": "google.devicesandservices.health.v4.DailyOxygenSaturation",
+        "members": {
+          "lowerBoundPercentage": {"class": "optional"},
+          "standardDeviationPercentage": {"class": "optional"},
+          "date": {"class": "message"},
+          "averagePercentage": {"class": "optional"},
+          "upperBoundPercentage": {"class": "optional"}
+        }
+      },
+      "DailyRespiratoryRate": {
+        "message": "google.devicesandservices.health.v4.DailyRespiratoryRate",
+        "members": {
+          "date": {"class": "message"},
+          "breathsPerMinute": {"class": "optional"}
+        }
+      },
+      "DailyRestingHeartRate": {
+        "message": "google.devicesandservices.health.v4.DailyRestingHeartRate",
+        "members": {
+          "dailyRestingHeartRateMetadata": {"class": "message"},
+          "date": {"class": "message"},
+          "beatsPerMinute": {"class": "optional"}
+        }
+      },
+      "DailyRestingHeartRateMetadata": {
+        "message": "google.devicesandservices.health.v4.DailyRestingHeartRate.DailyRestingHeartRateMetadata",
+        "members": {
+          "calculationMethod": {"class": "enum", "zero": "CALCULATION_METHOD_UNSPECIFIED"}
+        }
+      },
+      "DailyRollUpDataPointsRequest": {
+        "message": "google.devicesandservices.health.v4.DailyRollUpDataPointsRequest",
+        "members": {
+          "dataSourceFamily": {"class": "scalar"},
+          "range": {"class": "message"},
+          "pageToken": {"class": "scalar"},
+          "windowSizeDays": {"class": "scalar"},
+          "pageSize": {"class": "scalar"}
+        }
+      },
+      "DailyRollUpDataPointsResponse": {
+        "message": "google.devicesandservices.health.v4.DailyRollUpDataPointsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "rollupDataPoints": {"class": "repeated"}
+        }
+      },
+      "DailyRollupDataPoint": {
+        "message": "google.devicesandservices.health.v4.DailyRollupDataPoint",
+        "members": {
+          "swimLengthsData": {"class": "oneof", "oneof": "value"},
+          "caloriesInHeartRateZone": {"class": "oneof", "oneof": "value"},
+          "floors": {"class": "oneof", "oneof": "value"},
+          "altitude": {"class": "oneof", "oneof": "value"},
+          "sedentaryPeriod": {"class": "oneof", "oneof": "value"},
+          "activeMinutes": {"class": "oneof", "oneof": "value"},
+          "nutritionLog": {"class": "oneof", "oneof": "value"},
+          "activeZoneMinutes": {"class": "oneof", "oneof": "value"},
+          "civilEndTime": {"class": "message"},
+          "restingHeartRatePersonalRange": {"class": "oneof", "oneof": "value"},
+          "distance": {"class": "oneof", "oneof": "value"},
+          "heartRateVariabilityPersonalRange": {"class": "oneof", "oneof": "value"},
+          "timeInHeartRateZone": {"class": "oneof", "oneof": "value"},
+          "heartRate": {"class": "oneof", "oneof": "value"},
+          "weight": {"class": "oneof", "oneof": "value"},
+          "bodyFat": {"class": "oneof", "oneof": "value"},
+          "bloodGlucose": {"class": "oneof", "oneof": "value"},
+          "activeEnergyBurned": {"class": "oneof", "oneof": "value"},
+          "coreBodyTemperature": {"class": "oneof", "oneof": "value"},
+          "hydrationLog": {"class": "oneof", "oneof": "value"},
+          "runVo2Max": {"class": "oneof", "oneof": "value"},
+          "totalCalories": {"class": "oneof", "oneof": "value"},
+          "activityLevel": {"class": "oneof", "oneof": "value"},
+          "steps": {"class": "oneof", "oneof": "value"},
+          "civilStartTime": {"class": "message"}
+        }
+      },
+      "DailySleepTemperatureDerivations": {
+        "message": "google.devicesandservices.health.v4.DailySleepTemperatureDerivations",
+        "members": {
+          "relativeNightlyStddev30dCelsius": {"class": "optional"},
+          "baselineTemperatureCelsius": {"class": "optional"},
+          "date": {"class": "message"},
+          "nightlyTemperatureCelsius": {"class": "optional"}
+        }
+      },
+      "DailyVO2Max": {
+        "message": "google.devicesandservices.health.v4.DailyVO2Max",
+        "members": {
+          "date": {"class": "message"},
+          "estimated": {"class": "scalar"},
+          "vo2MaxCovariance": {"class": "optional"},
+          "vo2Max": {"class": "optional"},
+          "cardioFitnessLevel": {"class": "enum", "zero": "CARDIO_FITNESS_LEVEL_UNSPECIFIED"}
+        }
+      },
+      "DataPoint": {
+        "message": "google.devicesandservices.health.v4.DataPoint",
+        "members": {
+          "symptoms": {"class": "oneof", "oneof": "data"},
+          "basalEnergyBurned": {"class": "oneof", "oneof": "data"},
+          "activeMinutes": {"class": "oneof", "oneof": "data"},
+          "dailyHeartRateZones": {"class": "oneof", "oneof": "data"},
+          "dailyHeartRateVariability": {"class": "oneof", "oneof": "data"},
+          "respiratoryRateSleepSummary": {"class": "oneof", "oneof": "data"},
+          "name": {"class": "scalar"},
+          "dailyRespiratoryRate": {"class": "oneof", "oneof": "data"},
+          "weight": {"class": "oneof", "oneof": "data"},
+          "runVo2Max": {"class": "oneof", "oneof": "data"},
+          "steps": {"class": "oneof", "oneof": "data"},
+          "floors": {"class": "oneof", "oneof": "data"},
+          "heartRateVariability": {"class": "oneof", "oneof": "data"},
+          "coreBodyTemperature": {"class": "oneof", "oneof": "data"},
+          "activeZoneMinutes": {"class": "oneof", "oneof": "data"},
+          "vo2Max": {"class": "oneof", "oneof": "data"},
+          "height": {"class": "oneof", "oneof": "data"},
+          "hydrationLog": {"class": "oneof", "oneof": "data"},
+          "electrocardiogram": {"class": "oneof", "oneof": "data"},
+          "moods": {"class": "oneof", "oneof": "data"},
+          "heartRate": {"class": "oneof", "oneof": "data"},
+          "swimLengthsData": {"class": "oneof", "oneof": "data"},
+          "bloodGlucose": {"class": "oneof", "oneof": "data"},
+          "irregularRhythmNotification": {"class": "oneof", "oneof": "data"},
+          "timeInHeartRateZone": {"class": "oneof", "oneof": "data"},
+          "sedentaryPeriod": {"class": "oneof", "oneof": "data"},
+          "dailySleepTemperatureDerivations": {"class": "oneof", "oneof": "data"},
+          "dailyOxygenSaturation": {"class": "oneof", "oneof": "data"},
+          "sleep": {"class": "oneof", "oneof": "data"},
+          "ovulationTest": {"class": "oneof", "oneof": "data"},
+          "oxygenSaturation": {"class": "oneof", "oneof": "data"},
+          "nutritionLog": {"class": "oneof", "oneof": "data"},
+          "foodMeasurementUnit": {"class": "oneof", "oneof": "data"},
+          "menstrualPeriod": {"class": "oneof", "oneof": "data"},
+          "activeEnergyBurned": {"class": "oneof", "oneof": "data"},
+          "altitude": {"class": "oneof", "oneof": "data"},
+          "dataSource": {"class": "message"},
+          "exercise": {"class": "oneof", "oneof": "data"},
+          "bodyFat": {"class": "oneof", "oneof": "data"},
+          "activityLevel": {"class": "oneof", "oneof": "data"},
+          "dailyVo2Max": {"class": "oneof", "oneof": "data"},
+          "distance": {"class": "oneof", "oneof": "data"},
+          "food": {"class": "oneof", "oneof": "data"},
+          "dailyRestingHeartRate": {"class": "oneof", "oneof": "data"}
+        }
+      },
+      "DataSource": {
+        "message": "google.devicesandservices.health.v4.DataSource",
+        "members": {
+          "application": {"class": "message"},
+          "recordingMethod": {"class": "enum", "zero": "RECORDING_METHOD_UNSPECIFIED"},
+          "platform": {"class": "enum", "zero": "PLATFORM_UNSPECIFIED"},
+          "device": {"class": "message"}
+        }
+      },
+      "Date": {
+        "message": "google.type.Date",
+        "members": {
+          "day": {"class": "scalar"},
+          "year": {"class": "scalar"},
+          "month": {"class": "scalar"}
+        }
+      },
+      "DateTime": {
+        "message": null,
+        "unmatched": ["day", "hours", "minutes", "month", "nanos", "seconds", "timeZone", "utcOffset", "year"]
+      },
+      "Device": {
+        "message": "google.devicesandservices.health.v4.DataSource.Device",
+        "members": {
+          "formFactor": {"class": "enum", "zero": "FORM_FACTOR_UNSPECIFIED"},
+          "manufacturer": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "Distance": {
+        "message": "google.devicesandservices.health.v4.Distance",
+        "members": {
+          "millimeters": {"class": "optional"},
+          "interval": {"class": "message"}
+        }
+      },
+      "DistanceRollupValue": {
+        "message": "google.devicesandservices.health.v4.DistanceRollupValue",
+        "members": {
+          "millimetersSum": {"class": "optional"}
+        }
+      },
+      "Electrocardiogram": {
+        "message": "google.devicesandservices.health.v4.Electrocardiogram",
+        "members": {
+          "beatsPerMinuteAvg": {"class": "optional"},
+          "medicalDeviceInfo": {"class": "message"},
+          "leadNumber": {"class": "optional"},
+          "interval": {"class": "message"},
+          "resultClassification": {"class": "enum", "zero": "RESULT_CLASSIFICATION_UNSPECIFIED"},
+          "samplingFrequencyHertz": {"class": "optional"},
+          "millivoltsScalingFactor": {"class": "optional"},
+          "waveformSamples": {"class": "repeated"}
+        }
+      },
+      "EndpointAuthorization": {
+        "message": "google.devicesandservices.health.v4.EndpointAuthorization",
+        "members": {
+          "secretSet": {"class": "scalar"},
+          "secret": {"class": "scalar"}
+        }
+      },
+      "EnergyQuantity": {
+        "message": "google.devicesandservices.health.v4.EnergyQuantity",
+        "members": {
+          "kcal": {"class": "optional"},
+          "userProvidedUnit": {"class": "enum", "zero": "ENERGY_UNIT_UNSPECIFIED"}
+        }
+      },
+      "EnergyQuantityRollup": {
+        "message": "google.devicesandservices.health.v4.NutritionLogRollupValue.EnergyQuantityRollup",
+        "members": {
+          "kcalSum": {"class": "optional"},
+          "userProvidedUnitLast": {"class": "enum", "zero": "ENERGY_UNIT_UNSPECIFIED"}
+        }
+      },
+      "Exercise": {
+        "message": "google.devicesandservices.health.v4.Exercise",
+        "members": {
+          "exerciseEvents": {"class": "repeated"},
+          "metricsSummary": {"class": "message"},
+          "exerciseMetadata": {"class": "message"},
+          "interval": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "notes": {"class": "scalar"},
+          "splitSummaries": {"class": "repeated"},
+          "exerciseType": {"class": "enum", "zero": "EXERCISE_TYPE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "activeDuration": {"class": "message", "wkt": "Duration"},
+          "splits": {"class": "repeated"}
+        }
+      },
+      "ExerciseEvent": {
+        "message": "google.devicesandservices.health.v4.Exercise.ExerciseEvent",
+        "members": {
+          "eventUtcOffset": {"class": "message", "wkt": "Duration"},
+          "exerciseEventType": {"class": "enum", "zero": "EXERCISE_EVENT_TYPE_UNSPECIFIED"},
+          "eventTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ExerciseMetadata": {
+        "message": "google.devicesandservices.health.v4.Exercise.ExerciseMetadata",
+        "members": {
+          "hasGps": {"class": "scalar"},
+          "poolLengthMillimeters": {"class": "optional"}
+        }
+      },
+      "ExportExerciseTcxResponse": {
+        "message": "google.devicesandservices.health.v4.ExportExerciseTcxResponse",
+        "members": {
+          "tcxData": {"class": "scalar"}
+        }
+      },
+      "Floors": {
+        "message": "google.devicesandservices.health.v4.Floors",
+        "members": {
+          "count": {"class": "optional"},
+          "interval": {"class": "message"}
+        }
+      },
+      "FloorsRollupValue": {
+        "message": "google.devicesandservices.health.v4.FloorsRollupValue",
+        "members": {
+          "countSum": {"class": "optional"}
+        }
+      },
+      "Food": {
+        "message": "google.devicesandservices.health.v4.Food",
+        "members": {
+          "defaultServing": {"class": "message"},
+          "languageCode": {"class": "scalar"},
+          "accessLevel": {"class": "enum", "zero": "FOOD_ACCESS_LEVEL_UNSPECIFIED"},
+          "servings": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "energyAvg": {"class": "message"},
+          "totalCarbohydrate": {"class": "message"},
+          "nutrients": {"class": "repeated"},
+          "totalFat": {"class": "message"},
+          "energyMax": {"class": "message"},
+          "energyFromFat": {"class": "message"},
+          "energyMin": {"class": "message"},
+          "description": {"class": "scalar"},
+          "mealType": {"class": "enum", "zero": "MEAL_TYPE_UNSPECIFIED"},
+          "brand": {"class": "scalar"}
+        }
+      },
+      "FoodMeasurementUnit": {
+        "message": "google.devicesandservices.health.v4.FoodMeasurementUnit",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "pluralDisplayName": {"class": "scalar"}
+        }
+      },
+      "FoodServing": {
+        "message": "google.devicesandservices.health.v4.Food.FoodServing",
+        "members": {
+          "multiplier": {"class": "scalar"},
+          "foodMeasurementUnit": {"class": "scalar"},
+          "foodMeasurementUnitDisplayNamePlural": {"class": "scalar"},
+          "amount": {"class": "optional"},
+          "foodMeasurementUnitDisplayName": {"class": "scalar"}
+        }
+      },
+      "GoogleDevicesandservicesHealthV4DataType": {
+        "message": "google.devicesandservices.health.v4.DataType",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleDevicesandservicesHealthV4User": {
+        "message": "google.devicesandservices.health.v4.User",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleDevicesandservicesHealthV4WebhookNotificationCloudLog": {
+        "message": "google.devicesandservices.health.v4.WebhookNotificationCloudLog",
+        "members": {
+          "httpResponse": {"class": "message"}
+        }
+      },
+      "GoogleDevicesandservicesHealthV4betaDataType": {
+        "message": "google.devicesandservices.health.v4beta.DataType",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleDevicesandservicesHealthV4betaUser": {
+        "message": "google.devicesandservices.health.v4beta.User",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleDevicesandservicesHealthV4betaWebhookNotificationCloudLog": {
+        "message": "google.devicesandservices.health.v4beta.WebhookNotificationCloudLog",
+        "members": {
+          "httpResponse": {"class": "message"}
+        }
+      },
+      "HeartBeat": {
+        "message": "google.devicesandservices.health.v4.IrregularRhythmNotification.HeartBeat",
+        "members": {
+          "utcOffset": {"class": "message", "wkt": "Duration"},
+          "civilTime": {"class": "message"},
+          "beatsPerMinute": {"class": "optional"},
+          "physicalTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "HeartRate": {
+        "message": "google.devicesandservices.health.v4.HeartRate",
+        "members": {
+          "sampleTime": {"class": "message"},
+          "metadata": {"class": "message"},
+          "beatsPerMinute": {"class": "optional"}
+        }
+      },
+      "HeartRateMetadata": {
+        "message": "google.devicesandservices.health.v4.HeartRate.HeartRateMetadata",
+        "members": {
+          "motionContext": {"class": "enum", "zero": "MOTION_CONTEXT_UNSPECIFIED"},
+          "sensorLocation": {"class": "enum", "zero": "SENSOR_LOCATION_UNSPECIFIED"}
+        }
+      },
+      "HeartRateRollupValue": {
+        "message": "google.devicesandservices.health.v4.HeartRateRollupValue",
+        "members": {
+          "beatsPerMinuteMax": {"class": "optional"},
+          "beatsPerMinuteAvg": {"class": "optional"},
+          "beatsPerMinuteMin": {"class": "optional"}
+        }
+      },
+      "HeartRateVariability": {
+        "message": "google.devicesandservices.health.v4.HeartRateVariability",
+        "members": {
+          "standardDeviationMilliseconds": {"class": "optional"},
+          "sampleTime": {"class": "message"},
+          "rootMeanSquareOfSuccessiveDifferencesMilliseconds": {"class": "optional"},
+          "metadata": {"class": "message"}
+        }
+      },
+      "HeartRateVariabilityMetadata": {
+        "message": "google.devicesandservices.health.v4.HeartRateVariability.HeartRateVariabilityMetadata",
+        "members": {
+          "lowFrequencyPower": {"class": "scalar"},
+          "highFrequencyPower": {"class": "scalar"}
+        }
+      },
+      "HeartRateVariabilityPersonalRangeRollupValue": {
+        "message": "google.devicesandservices.health.v4.HeartRateVariabilityPersonalRangeRollupValue",
+        "members": {
+          "averageHeartRateVariabilityMillisecondsMin": {"class": "optional"},
+          "averageHeartRateVariabilityMillisecondsMax": {"class": "optional"}
+        }
+      },
+      "HeartRateZone": {
+        "message": "google.devicesandservices.health.v4.DailyHeartRateZones.HeartRateZone",
+        "members": {
+          "heartRateZoneType": {"class": "enum", "zero": "HEART_RATE_ZONE_TYPE_UNSPECIFIED"},
+          "minBeatsPerMinute": {"class": "optional"},
+          "maxBeatsPerMinute": {"class": "optional"}
+        }
+      },
+      "Height": {
+        "message": "google.devicesandservices.health.v4.Height",
+        "members": {
+          "heightMillimeters": {"class": "optional"},
+          "sampleTime": {"class": "message"}
+        }
+      },
+      "HttpBody": {
+        "message": null,
+        "unmatched": ["contentType", "data", "extensions"]
+      },
+      "HttpHeader": {
+        "message": "google.rpc.HttpHeader",
+        "members": {
+          "key": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "HttpResponse": {
+        "message": "google.rpc.HttpResponse",
+        "members": {
+          "status": {"class": "scalar"},
+          "body": {"class": "scalar"},
+          "reason": {"class": "scalar"},
+          "headers": {"class": "repeated"}
+        }
+      },
+      "HydrationLog": {
+        "message": "google.devicesandservices.health.v4.HydrationLog",
+        "members": {
+          "amountConsumed": {"class": "message"},
+          "interval": {"class": "message"}
+        }
+      },
+      "HydrationLogRollupValue": {
+        "message": "google.devicesandservices.health.v4.HydrationLogRollupValue",
+        "members": {
+          "amountConsumed": {"class": "message"}
+        }
+      },
+      "Identity": {
+        "message": "google.devicesandservices.health.v4.Identity",
+        "members": {
+          "healthUserId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "legacyUserId": {"class": "scalar"}
+        }
+      },
+      "Interval": {
+        "message": "google.type.Interval",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "IrnProfile": {
+        "message": "google.devicesandservices.health.v4.IrnProfile",
+        "members": {
+          "onboardingStatus": {"class": "scalar"},
+          "enrollmentStatus": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "IrregularRhythmNotification": {
+        "message": "google.devicesandservices.health.v4.IrregularRhythmNotification",
+        "members": {
+          "interval": {"class": "message"},
+          "alertWindows": {"class": "repeated"},
+          "medicalDeviceInfo": {"class": "message"}
+        }
+      },
+      "ListDataPointsResponse": {
+        "message": "google.devicesandservices.health.v4.ListDataPointsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "dataPoints": {"class": "repeated"}
+        }
+      },
+      "ListPairedDevicesResponse": {
+        "message": "google.devicesandservices.health.v4.ListPairedDevicesResponse",
+        "members": {
+          "pairedDevices": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSubscribersResponse": {
+        "message": "google.devicesandservices.health.v4.ListSubscribersResponse",
+        "members": {
+          "subscribers": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "totalSize": {"class": "scalar"}
+        }
+      },
+      "ListSubscriptionsResponse": {
+        "message": "google.devicesandservices.health.v4.ListSubscriptionsResponse",
+        "members": {
+          "subscriptions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ManifestParams": {
+        "message": null,
+        "unmatched": ["embeddedLengthMax", "passcode", "recipient"]
+      },
+      "MedicalDeviceInfo": {
+        "message": "google.devicesandservices.health.v4.MedicalDeviceInfo",
+        "members": {
+          "algorithmVersion": {"class": "scalar"},
+          "featureVersion": {"class": "scalar"},
+          "deviceModel": {"class": "scalar"},
+          "serviceVersion": {"class": "scalar"},
+          "firmwareVersion": {"class": "scalar"}
+        }
+      },
+      "MenstrualPeriod": {
+        "message": "google.devicesandservices.health.v4.MenstrualPeriod",
+        "members": {
+          "notes": {"class": "scalar"},
+          "interval": {"class": "message"}
+        }
+      },
+      "MetricsSummary": {
+        "message": "google.devicesandservices.health.v4.MetricsSummary",
+        "members": {
+          "averageSpeedMillimetersPerSecond": {"class": "optional"},
+          "elevationGainMillimeters": {"class": "optional"},
+          "averageHeartRateBeatsPerMinute": {"class": "optional"},
+          "steps": {"class": "optional"},
+          "totalSwimLengths": {"class": "optional"},
+          "mobilityMetrics": {"class": "message"},
+          "runVo2Max": {"class": "optional"},
+          "distanceMillimeters": {"class": "optional"},
+          "activeZoneMinutes": {"class": "optional"},
+          "heartRateZoneDurations": {"class": "message"},
+          "caloriesKcal": {"class": "optional"},
+          "averagePaceSecondsPerMeter": {"class": "optional"}
+        }
+      },
+      "MobilityMetrics": {
+        "message": "google.devicesandservices.health.v4.MetricsSummary.MobilityMetrics",
+        "members": {
+          "avgGroundContactTimeDuration": {"class": "message", "wkt": "Duration"},
+          "avgVerticalOscillationMillimeters": {"class": "optional"},
+          "avgStrideLengthMillimeters": {"class": "optional"},
+          "avgVerticalRatio": {"class": "optional"},
+          "avgCadenceStepsPerMinute": {"class": "optional"}
+        }
+      },
+      "Moods": {
+        "message": "google.devicesandservices.health.v4.Moods",
+        "members": {
+          "valences": {"class": "repeated"},
+          "moods": {"class": "repeated"},
+          "sampleTime": {"class": "message"}
+        }
+      },
+      "NutrientQuantity": {
+        "message": "google.devicesandservices.health.v4.NutrientQuantity",
+        "members": {
+          "nutrient": {"class": "enum", "zero": "NUTRIENT_UNSPECIFIED"},
+          "quantity": {"class": "message"}
+        }
+      },
+      "NutrientQuantityRollup": {
+        "message": "google.devicesandservices.health.v4.NutritionLogRollupValue.NutrientQuantityRollup",
+        "members": {
+          "quantity": {"class": "message"},
+          "nutrient": {"class": "enum", "zero": "NUTRIENT_UNSPECIFIED"}
+        }
+      },
+      "NutritionLog": {
+        "message": "google.devicesandservices.health.v4.NutritionLog",
+        "members": {
+          "food": {"class": "scalar"},
+          "interval": {"class": "message"},
+          "mealType": {"class": "enum", "zero": "MEAL_TYPE_UNSPECIFIED"},
+          "foodDisplayName": {"class": "scalar"},
+          "energyFromFat": {"class": "message"},
+          "energy": {"class": "message"},
+          "nutrients": {"class": "repeated"},
+          "totalFat": {"class": "message"},
+          "serving": {"class": "message"},
+          "totalCarbohydrate": {"class": "message"}
+        }
+      },
+      "NutritionLogRollupValue": {
+        "message": "google.devicesandservices.health.v4.NutritionLogRollupValue",
+        "members": {
+          "totalFat": {"class": "message"},
+          "totalCarbohydrate": {"class": "message"},
+          "energyFromFat": {"class": "message"},
+          "nutrients": {"class": "repeated"},
+          "energy": {"class": "message"}
+        }
+      },
+      "ObservationSampleTime": {
+        "message": "google.devicesandservices.health.v4.ObservationSampleTime",
+        "members": {
+          "physicalTime": {"class": "message", "wkt": "Timestamp"},
+          "civilTime": {"class": "message"},
+          "utcOffset": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "ObservationTimeInterval": {
+        "message": "google.devicesandservices.health.v4.ObservationTimeInterval",
+        "members": {
+          "civilStartTime": {"class": "message"},
+          "startUtcOffset": {"class": "message", "wkt": "Duration"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "civilEndTime": {"class": "message"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endUtcOffset": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "OutOfBedSegment": {
+        "message": "google.devicesandservices.health.v4.Sleep.OutOfBedSegment",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "startUtcOffset": {"class": "message", "wkt": "Duration"},
+          "endUtcOffset": {"class": "message", "wkt": "Duration"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "OvulationTest": {
+        "message": "google.devicesandservices.health.v4.OvulationTest",
+        "members": {
+          "testType": {"class": "enum", "zero": "TEST_TYPE_UNSPECIFIED"},
+          "result": {"class": "enum", "zero": "OVULATION_TEST_RESULT_UNSPECIFIED"},
+          "sampleTime": {"class": "message"}
+        }
+      },
+      "OxygenSaturation": {
+        "message": "google.devicesandservices.health.v4.OxygenSaturation",
+        "members": {
+          "sampleTime": {"class": "message"},
+          "percentage": {"class": "optional"}
+        }
+      },
+      "PairedDevice": {
+        "message": "google.devicesandservices.health.v4.PairedDevice",
+        "members": {
+          "macAddress": {"class": "scalar"},
+          "features": {"class": "repeated"},
+          "deviceType": {"class": "enum", "zero": "DEVICE_TYPE_UNSPECIFIED"},
+          "batteryLevel": {"class": "scalar"},
+          "lastSyncTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "batteryStatus": {"class": "scalar"},
+          "deviceVersion": {"class": "scalar"}
+        }
+      },
+      "Profile": {
+        "message": "google.devicesandservices.health.v4.Profile",
+        "members": {
+          "membershipStartDate": {"class": "message"},
+          "autoWalkingStrideLengthMm": {"class": "optional"},
+          "age": {"class": "scalar"},
+          "autoRunningStrideLengthMm": {"class": "optional"},
+          "userConfiguredRunningStrideLengthMm": {"class": "optional"},
+          "userConfiguredWalkingStrideLengthMm": {"class": "optional"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ReconcileDataPointsResponse": {
+        "message": "google.devicesandservices.health.v4.ReconcileDataPointsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "dataPoints": {"class": "repeated"}
+        }
+      },
+      "ReconciledDataPoint": {
+        "message": "google.devicesandservices.health.v4.ReconciledDataPoint",
+        "members": {
+          "altitude": {"class": "oneof", "oneof": "data"},
+          "sleep": {"class": "oneof", "oneof": "data"},
+          "exercise": {"class": "oneof", "oneof": "data"},
+          "dailyVo2Max": {"class": "oneof", "oneof": "data"},
+          "oxygenSaturation": {"class": "oneof", "oneof": "data"},
+          "distance": {"class": "oneof", "oneof": "data"},
+          "nutritionLog": {"class": "oneof", "oneof": "data"},
+          "heartRate": {"class": "oneof", "oneof": "data"},
+          "dailyOxygenSaturation": {"class": "oneof", "oneof": "data"},
+          "timeInHeartRateZone": {"class": "oneof", "oneof": "data"},
+          "activeMinutes": {"class": "oneof", "oneof": "data"},
+          "dailyHeartRateVariability": {"class": "oneof", "oneof": "data"},
+          "dailySleepTemperatureDerivations": {"class": "oneof", "oneof": "data"},
+          "dailyRestingHeartRate": {"class": "oneof", "oneof": "data"},
+          "bloodGlucose": {"class": "oneof", "oneof": "data"},
+          "weight": {"class": "oneof", "oneof": "data"},
+          "respiratoryRateSleepSummary": {"class": "oneof", "oneof": "data"},
+          "activeZoneMinutes": {"class": "oneof", "oneof": "data"},
+          "hydrationLog": {"class": "oneof", "oneof": "data"},
+          "bodyFat": {"class": "oneof", "oneof": "data"},
+          "dataPointName": {"class": "scalar"},
+          "activityLevel": {"class": "oneof", "oneof": "data"},
+          "dailyRespiratoryRate": {"class": "oneof", "oneof": "data"},
+          "coreBodyTemperature": {"class": "oneof", "oneof": "data"},
+          "swimLengthsData": {"class": "oneof", "oneof": "data"},
+          "height": {"class": "oneof", "oneof": "data"},
+          "dailyHeartRateZones": {"class": "oneof", "oneof": "data"},
+          "vo2Max": {"class": "oneof", "oneof": "data"},
+          "activeEnergyBurned": {"class": "oneof", "oneof": "data"},
+          "heartRateVariability": {"class": "oneof", "oneof": "data"},
+          "basalEnergyBurned": {"class": "oneof", "oneof": "data"},
+          "floors": {"class": "oneof", "oneof": "data"},
+          "sedentaryPeriod": {"class": "oneof", "oneof": "data"},
+          "runVo2Max": {"class": "oneof", "oneof": "data"},
+          "steps": {"class": "oneof", "oneof": "data"}
+        }
+      },
+      "RespiratoryRateSleepSummary": {
+        "message": "google.devicesandservices.health.v4.RespiratoryRateSleepSummary",
+        "members": {
+          "remSleepStats": {"class": "message"},
+          "deepSleepStats": {"class": "message"},
+          "sampleTime": {"class": "message"},
+          "fullSleepStats": {"class": "message"},
+          "lightSleepStats": {"class": "message"}
+        }
+      },
+      "RespiratoryRateSleepSummaryStatistics": {
+        "message": "google.devicesandservices.health.v4.RespiratoryRateSleepSummary.RespiratoryRateSleepSummaryStatistics",
+        "members": {
+          "standardDeviation": {"class": "optional"},
+          "breathsPerMinute": {"class": "optional"},
+          "signalToNoise": {"class": "optional"}
+        }
+      },
+      "RestingHeartRatePersonalRangeRollupValue": {
+        "message": "google.devicesandservices.health.v4.RestingHeartRatePersonalRangeRollupValue",
+        "members": {
+          "beatsPerMinuteMin": {"class": "optional"},
+          "beatsPerMinuteMax": {"class": "optional"}
+        }
+      },
+      "RollUpDataPointsRequest": {
+        "message": "google.devicesandservices.health.v4.RollUpDataPointsRequest",
+        "members": {
+          "pageToken": {"class": "scalar"},
+          "range": {"class": "message"},
+          "windowSize": {"class": "message", "wkt": "Duration"},
+          "dataSourceFamily": {"class": "scalar"},
+          "pageSize": {"class": "scalar"}
+        }
+      },
+      "RollUpDataPointsResponse": {
+        "message": "google.devicesandservices.health.v4.RollUpDataPointsResponse",
+        "members": {
+          "rollupDataPoints": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "RollupDataPoint": {
+        "message": "google.devicesandservices.health.v4.RollupDataPoint",
+        "members": {
+          "swimLengthsData": {"class": "oneof", "oneof": "value"},
+          "nutritionLog": {"class": "oneof", "oneof": "value"},
+          "altitude": {"class": "oneof", "oneof": "value"},
+          "caloriesInHeartRateZone": {"class": "oneof", "oneof": "value"},
+          "timeInHeartRateZone": {"class": "oneof", "oneof": "value"},
+          "weight": {"class": "oneof", "oneof": "value"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "distance": {"class": "oneof", "oneof": "value"},
+          "runVo2Max": {"class": "oneof", "oneof": "value"},
+          "sedentaryPeriod": {"class": "oneof", "oneof": "value"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "totalCalories": {"class": "oneof", "oneof": "value"},
+          "activityLevel": {"class": "oneof", "oneof": "value"},
+          "hydrationLog": {"class": "oneof", "oneof": "value"},
+          "activeEnergyBurned": {"class": "oneof", "oneof": "value"},
+          "activeMinutes": {"class": "oneof", "oneof": "value"},
+          "bodyFat": {"class": "oneof", "oneof": "value"},
+          "bloodGlucose": {"class": "oneof", "oneof": "value"},
+          "heartRate": {"class": "oneof", "oneof": "value"},
+          "coreBodyTemperature": {"class": "oneof", "oneof": "value"},
+          "activeZoneMinutes": {"class": "oneof", "oneof": "value"},
+          "steps": {"class": "oneof", "oneof": "value"},
+          "floors": {"class": "oneof", "oneof": "value"}
+        }
+      },
+      "RunVO2Max": {
+        "message": "google.devicesandservices.health.v4.RunVO2Max",
+        "members": {
+          "sampleTime": {"class": "message"},
+          "runVo2Max": {"class": "optional"}
+        }
+      },
+      "RunVO2MaxRollupValue": {
+        "message": "google.devicesandservices.health.v4.RunVO2MaxRollupValue",
+        "members": {
+          "rateMax": {"class": "optional"},
+          "rateMin": {"class": "optional"},
+          "rateAvg": {"class": "optional"}
+        }
+      },
+      "SedentaryPeriod": {
+        "message": "google.devicesandservices.health.v4.SedentaryPeriod",
+        "members": {
+          "interval": {"class": "message"}
+        }
+      },
+      "SedentaryPeriodRollupValue": {
+        "message": "google.devicesandservices.health.v4.SedentaryPeriodRollupValue",
+        "members": {
+          "durationSum": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "Serving": {
+        "message": "google.devicesandservices.health.v4.NutritionLog.Serving",
+        "members": {
+          "foodMeasurementUnitDisplayName": {"class": "scalar"},
+          "foodMeasurementUnit": {"class": "scalar"},
+          "amount": {"class": "optional"}
+        }
+      },
+      "SessionTimeInterval": {
+        "message": "google.devicesandservices.health.v4.SessionTimeInterval",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "startUtcOffset": {"class": "message", "wkt": "Duration"},
+          "civilStartTime": {"class": "message"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "endUtcOffset": {"class": "message", "wkt": "Duration"},
+          "civilEndTime": {"class": "message"}
+        }
+      },
+      "Settings": {
+        "message": "google.devicesandservices.health.v4.Settings",
+        "members": {
+          "languageLocale": {"class": "scalar"},
+          "strideLengthRunningType": {"class": "enum", "zero": "STRIDE_LENGTH_TYPE_UNSPECIFIED"},
+          "distanceUnit": {"class": "enum", "zero": "DISTANCE_UNIT_UNSPECIFIED"},
+          "temperatureUnit": {"class": "enum", "zero": "TEMPERATURE_UNIT_UNSPECIFIED"},
+          "glucoseUnit": {"class": "enum", "zero": "GLUCOSE_UNIT_UNSPECIFIED"},
+          "timeZone": {"class": "scalar"},
+          "heightUnit": {"class": "enum", "zero": "HEIGHT_UNIT_UNSPECIFIED"},
+          "swimUnit": {"class": "enum", "zero": "SWIM_UNIT_UNSPECIFIED"},
+          "weightUnit": {"class": "enum", "zero": "WEIGHT_UNIT_UNSPECIFIED"},
+          "utcOffset": {"class": "message", "wkt": "Duration"},
+          "foodLanguageCode": {"class": "scalar"},
+          "waterUnit": {"class": "enum", "zero": "WATER_UNIT_UNSPECIFIED"},
+          "strideLengthWalkingType": {"class": "enum", "zero": "STRIDE_LENGTH_TYPE_UNSPECIFIED"},
+          "autoStrideEnabled": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Sleep": {
+        "message": "google.devicesandservices.health.v4.Sleep",
+        "members": {
+          "summary": {"class": "message"},
+          "outOfBedSegments": {"class": "repeated"},
+          "metadata": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "type": {"class": "enum", "zero": "SLEEP_TYPE_UNSPECIFIED"},
+          "shortAwakenings": {"class": "repeated"},
+          "interval": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "stages": {"class": "repeated"}
+        }
+      },
+      "SleepMetadata": {
+        "message": "google.devicesandservices.health.v4.Sleep.SleepMetadata",
+        "members": {
+          "externalId": {"class": "scalar"},
+          "manuallyEdited": {"class": "scalar"},
+          "stagesStatus": {"class": "enum", "zero": "STAGES_STATE_UNSPECIFIED"},
+          "mainSleep": {"class": "scalar"},
+          "processed": {"class": "scalar"},
+          "nap": {"class": "scalar"}
+        }
+      },
+      "SleepStage": {
+        "message": "google.devicesandservices.health.v4.Sleep.SleepStage",
+        "members": {
+          "type": {"class": "enum", "zero": "SLEEP_STAGE_TYPE_UNSPECIFIED"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endUtcOffset": {"class": "message", "wkt": "Duration"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "startUtcOffset": {"class": "message", "wkt": "Duration"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "SleepSummary": {
+        "message": "google.devicesandservices.health.v4.Sleep.SleepSummary",
+        "members": {
+          "minutesAfterWakeUp": {"class": "optional"},
+          "minutesAsleep": {"class": "optional"},
+          "stagesSummary": {"class": "repeated"},
+          "minutesToFallAsleep": {"class": "optional"},
+          "minutesAwake": {"class": "optional"},
+          "minutesInSleepPeriod": {"class": "optional"}
+        }
+      },
+      "SplitSummary": {
+        "message": "google.devicesandservices.health.v4.Exercise.SplitSummary",
+        "members": {
+          "activeDuration": {"class": "message", "wkt": "Duration"},
+          "startUtcOffset": {"class": "message", "wkt": "Duration"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "splitType": {"class": "enum", "zero": "SPLIT_TYPE_UNSPECIFIED"},
+          "metricsSummary": {"class": "message"},
+          "endUtcOffset": {"class": "message", "wkt": "Duration"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "StageSummary": {
+        "message": "google.devicesandservices.health.v4.Sleep.SleepSummary.StageSummary",
+        "members": {
+          "type": {"class": "enum", "zero": "SLEEP_STAGE_TYPE_UNSPECIFIED"},
+          "minutes": {"class": "optional"},
+          "count": {"class": "optional"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "Steps": {
+        "message": "google.devicesandservices.health.v4.Steps",
+        "members": {
+          "interval": {"class": "message"},
+          "count": {"class": "optional"}
+        }
+      },
+      "StepsRollupValue": {
+        "message": "google.devicesandservices.health.v4.StepsRollupValue",
+        "members": {
+          "countSum": {"class": "optional"}
+        }
+      },
+      "Subscriber": {
+        "message": "google.devicesandservices.health.v4.Subscriber",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "endpointAuthorization": {"class": "message"},
+          "name": {"class": "scalar"},
+          "subscriberConfigs": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "endpointUri": {"class": "scalar"}
+        }
+      },
+      "SubscriberConfig": {
+        "message": "google.devicesandservices.health.v4.SubscriberConfig",
+        "members": {
+          "dataTypes": {"class": "repeated"},
+          "subscriptionCreatePolicy": {"class": "enum", "zero": "SUBSCRIPTION_CREATE_POLICY_UNSPECIFIED"}
+        }
+      },
+      "Subscription": {
+        "message": "google.devicesandservices.health.v4.Subscription",
+        "members": {
+          "name": {"class": "scalar"},
+          "dataTypes": {"class": "repeated"},
+          "user": {"class": "scalar"}
+        }
+      },
+      "SwimLengthsData": {
+        "message": "google.devicesandservices.health.v4.SwimLengthsData",
+        "members": {
+          "swimStrokeType": {"class": "enum", "zero": "SWIM_STROKE_TYPE_UNSPECIFIED"},
+          "strokeCount": {"class": "optional"},
+          "interval": {"class": "message"}
+        }
+      },
+      "SwimLengthsDataRollupValue": {
+        "message": "google.devicesandservices.health.v4.SwimLengthsDataRollupValue",
+        "members": {
+          "strokeCountSum": {"class": "optional"}
+        }
+      },
+      "Symptoms": {
+        "message": "google.devicesandservices.health.v4.Symptoms",
+        "members": {
+          "sampleTime": {"class": "message"},
+          "symptoms": {"class": "repeated"}
+        }
+      },
+      "TimeInHeartRateZone": {
+        "message": "google.devicesandservices.health.v4.TimeInHeartRateZone",
+        "members": {
+          "heartRateZoneType": {"class": "enum", "zero": "HEART_RATE_ZONE_TYPE_UNSPECIFIED"},
+          "interval": {"class": "message"}
+        }
+      },
+      "TimeInHeartRateZoneRollupValue": {
+        "message": "google.devicesandservices.health.v4.TimeInHeartRateZoneRollupValue",
+        "members": {
+          "timeInHeartRateZones": {"class": "repeated"}
+        }
+      },
+      "TimeInHeartRateZoneValue": {
+        "message": "google.devicesandservices.health.v4.TimeInHeartRateZoneRollupValue.TimeInHeartRateZoneValue",
+        "members": {
+          "heartRateZone": {"class": "enum", "zero": "HEART_RATE_ZONE_TYPE_UNSPECIFIED"},
+          "duration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "TimeInHeartRateZones": {
+        "message": "google.devicesandservices.health.v4.MetricsSummary.TimeInHeartRateZones",
+        "members": {
+          "moderateTime": {"class": "message", "wkt": "Duration"},
+          "vigorousTime": {"class": "message", "wkt": "Duration"},
+          "lightTime": {"class": "message", "wkt": "Duration"},
+          "peakTime": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "TimeOfDay": {
+        "message": "google.type.TimeOfDay",
+        "members": {
+          "seconds": {"class": "scalar"},
+          "minutes": {"class": "scalar"},
+          "hours": {"class": "scalar"},
+          "nanos": {"class": "scalar"}
+        }
+      },
+      "TimeZone": {
+        "message": null,
+        "unmatched": ["id", "version"]
+      },
+      "TotalCaloriesRollupValue": {
+        "message": "google.devicesandservices.health.v4.TotalCaloriesRollupValue",
+        "members": {
+          "kcalSum": {"class": "optional"}
+        }
+      },
+      "VO2Max": {
+        "message": "google.devicesandservices.health.v4.VO2Max",
+        "members": {
+          "measurementMethod": {"class": "enum", "zero": "MEASUREMENT_METHOD_UNSPECIFIED"},
+          "vo2Max": {"class": "optional"},
+          "sampleTime": {"class": "message"}
+        }
+      },
+      "VolumeQuantity": {
+        "message": "google.devicesandservices.health.v4.VolumeQuantity",
+        "members": {
+          "milliliters": {"class": "optional"},
+          "userProvidedUnit": {"class": "enum", "zero": "VOLUME_UNIT_UNSPECIFIED"}
+        }
+      },
+      "VolumeQuantityRollup": {
+        "message": "google.devicesandservices.health.v4.HydrationLogRollupValue.VolumeQuantityRollup",
+        "members": {
+          "userProvidedUnitLast": {"class": "enum", "zero": "VOLUME_UNIT_UNSPECIFIED"},
+          "millilitersSum": {"class": "optional"}
+        }
+      },
+      "Weight": {
+        "message": "google.devicesandservices.health.v4.Weight",
+        "members": {
+          "notes": {"class": "scalar"},
+          "sampleTime": {"class": "message"},
+          "weightGrams": {"class": "optional"}
+        }
+      },
+      "WeightQuantity": {
+        "message": "google.devicesandservices.health.v4.WeightQuantity",
+        "members": {
+          "userProvidedUnit": {"class": "enum", "zero": "WEIGHT_UNIT_UNSPECIFIED"},
+          "grams": {"class": "optional"}
+        }
+      },
+      "WeightQuantityRollup": {
+        "message": "google.devicesandservices.health.v4.NutritionLogRollupValue.WeightQuantityRollup",
+        "members": {
+          "gramsSum": {"class": "optional"},
+          "userProvidedUnitLast": {"class": "enum", "zero": "WEIGHT_UNIT_UNSPECIFIED"}
+        }
+      },
+      "WeightRollupValue": {
+        "message": "google.devicesandservices.health.v4.WeightRollupValue",
+        "members": {
+          "weightGramsAvg": {"class": "optional"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of health:v4, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "health.projects.subscribers.create": {
+      "response": "Subscriber",
+      "metadata": null,
+      "rpc": "google.devicesandservices.health.v4.DataSubscriptionService/CreateSubscriber",
+      "match": "path"
+    },
+    "health.projects.subscribers.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.devicesandservices.health.v4.DataSubscriptionService/DeleteSubscriber",
+      "match": "path"
+    },
+    "health.projects.subscribers.patch": {
+      "response": "Subscriber",
+      "metadata": null,
+      "rpc": "google.devicesandservices.health.v4.DataSubscriptionService/UpdateSubscriber",
+      "match": "path"
+    },
+    "health.users.dataTypes.dataPoints.batchDelete": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.devicesandservices.health.v4.DataPointsService/BatchDeleteDataPoints",
+      "match": "path",
+      "why": "response_type BatchDeleteDataPointsResponse is not a schema of the document"
+    },
+    "health.users.dataTypes.dataPoints.create": {
+      "response": "DataPoint",
+      "metadata": null,
+      "rpc": "google.devicesandservices.health.v4.DataPointsService/CreateDataPoint",
+      "match": "path"
+    },
+    "health.users.dataTypes.dataPoints.patch": {
+      "response": "DataPoint",
+      "metadata": null,
+      "rpc": "google.devicesandservices.health.v4.DataPointsService/UpdateDataPoint",
+      "match": "path"
+    }
+  }
+}

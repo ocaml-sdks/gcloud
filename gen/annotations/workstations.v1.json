@@ -1,0 +1,536 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of workstations:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.workstations.v1"
+    ],
+    "schemas": {
+      "Accelerator": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig.Host.GceInstance.Accelerator",
+        "members": {
+          "type": {"class": "scalar"},
+          "count": {"class": "scalar"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "BoostConfig": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig.Host.GceInstance.BoostConfig",
+        "members": {
+          "machineType": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "bootDiskSizeGb": {"class": "scalar"},
+          "poolSize": {"class": "scalar"},
+          "accelerators": {"class": "repeated"},
+          "enableNestedVirtualization": {"class": "scalar"}
+        },
+        "unmatched": ["enableAutomaticFailover"]
+      },
+      "Container": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig.Container",
+        "members": {
+          "image": {"class": "scalar"},
+          "env": {"class": "map"},
+          "runAsUser": {"class": "scalar"},
+          "args": {"class": "repeated"},
+          "workingDir": {"class": "scalar"},
+          "command": {"class": "repeated"}
+        }
+      },
+      "CustomerEncryptionKey": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig.CustomerEncryptionKey",
+        "members": {
+          "kmsKey": {"class": "scalar"},
+          "kmsKeyServiceAccount": {"class": "scalar"}
+        }
+      },
+      "DomainConfig": {
+        "message": "google.cloud.workstations.v1.WorkstationCluster.DomainConfig",
+        "members": {
+          "domain": {"class": "scalar"}
+        }
+      },
+      "EphemeralDirectory": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig.EphemeralDirectory",
+        "members": {
+          "gcePd": {"class": "oneof", "oneof": "directory_type"},
+          "mountPath": {"class": "scalar"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GatewayConfig": {
+        "message": "google.cloud.workstations.v1.WorkstationCluster.GatewayConfig",
+        "members": {
+          "http2Enabled": {"class": "scalar"}
+        }
+      },
+      "GceConfidentialInstanceConfig": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig.Host.GceInstance.GceConfidentialInstanceConfig",
+        "members": {
+          "enableConfidentialCompute": {"class": "scalar"}
+        }
+      },
+      "GceHyperdiskBalancedHighAvailability": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig.PersistentDirectory.GceHyperdiskBalancedHighAvailability",
+        "members": {
+          "maxSizeGb": {"class": "scalar"},
+          "sourceSnapshot": {"class": "scalar"},
+          "reclaimPolicy": {"class": "enum", "zero": "RECLAIM_POLICY_UNSPECIFIED"},
+          "archiveTimeout": {"class": "message", "wkt": "Duration"},
+          "sizeGb": {"class": "scalar"}
+        },
+        "unmatched": ["provisionedIops", "provisionedThroughput"]
+      },
+      "GceInstance": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig.Host.GceInstance",
+        "members": {
+          "tags": {"class": "repeated"},
+          "bootDiskSizeGb": {"class": "scalar"},
+          "instanceMetadata": {"class": "map"},
+          "serviceAccountScopes": {"class": "repeated"},
+          "disableSsh": {"class": "scalar"},
+          "disablePublicIpAddresses": {"class": "scalar"},
+          "shieldedInstanceConfig": {"class": "message"},
+          "pooledInstances": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "accelerators": {"class": "repeated"},
+          "machineType": {"class": "scalar"},
+          "poolSize": {"class": "scalar"},
+          "startupScriptUri": {"class": "scalar"},
+          "boostConfigs": {"class": "repeated"},
+          "vmTags": {"class": "map"},
+          "enableNestedVirtualization": {"class": "scalar"},
+          "confidentialInstanceConfig": {"class": "message"}
+        }
+      },
+      "GceInstanceHost": {
+        "message": "google.cloud.workstations.v1.Workstation.RuntimeHost.GceInstanceHost",
+        "members": {
+          "id": {"class": "scalar"},
+          "zone": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GcePersistentDisk": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig.EphemeralDirectory.GcePersistentDisk",
+        "members": {
+          "sourceImage": {"class": "scalar"},
+          "readOnly": {"class": "scalar"},
+          "diskType": {"class": "scalar"},
+          "sourceSnapshot": {"class": "scalar"}
+        }
+      },
+      "GceRegionalPersistentDisk": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig.PersistentDirectory.GceRegionalPersistentDisk",
+        "members": {
+          "archiveTimeout": {"class": "message", "wkt": "Duration"},
+          "sourceSnapshot": {"class": "scalar"},
+          "sizeGb": {"class": "scalar"},
+          "diskType": {"class": "scalar"},
+          "maxSizeGb": {"class": "scalar"},
+          "fsType": {"class": "scalar"},
+          "reclaimPolicy": {"class": "enum", "zero": "RECLAIM_POLICY_UNSPECIFIED"}
+        }
+      },
+      "GceShieldedInstanceConfig": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig.Host.GceInstance.GceShieldedInstanceConfig",
+        "members": {
+          "enableSecureBoot": {"class": "scalar"},
+          "enableIntegrityMonitoring": {"class": "scalar"},
+          "enableVtpm": {"class": "scalar"}
+        }
+      },
+      "GenerateAccessTokenRequest": {
+        "message": "google.cloud.workstations.v1.GenerateAccessTokenRequest",
+        "members": {
+          "port": {"class": "scalar"},
+          "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"},
+          "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"}
+        }
+      },
+      "GenerateAccessTokenResponse": {
+        "message": "google.cloud.workstations.v1.GenerateAccessTokenResponse",
+        "members": {
+          "accessToken": {"class": "scalar"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Host": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig.Host",
+        "members": {
+          "gceInstance": {"class": "oneof", "oneof": "config"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListUsableWorkstationConfigsResponse": {
+        "message": "google.cloud.workstations.v1.ListUsableWorkstationConfigsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "workstationConfigs": {"class": "repeated"}
+        }
+      },
+      "ListUsableWorkstationsResponse": {
+        "message": "google.cloud.workstations.v1.ListUsableWorkstationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "workstations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListWorkstationClustersResponse": {
+        "message": "google.cloud.workstations.v1.ListWorkstationClustersResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "workstationClusters": {"class": "repeated"}
+        }
+      },
+      "ListWorkstationConfigsResponse": {
+        "message": "google.cloud.workstations.v1.ListWorkstationConfigsResponse",
+        "members": {
+          "workstationConfigs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListWorkstationsResponse": {
+        "message": "google.cloud.workstations.v1.ListWorkstationsResponse",
+        "members": {
+          "workstations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.workstations.v1.OperationMetadata",
+        "members": {
+          "requestedCancellation": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "statusMessage": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "target": {"class": "scalar"}
+        }
+      },
+      "PersistentDirectory": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig.PersistentDirectory",
+        "members": {
+          "gcePd": {"class": "oneof", "oneof": "directory_type"},
+          "gceHd": {"class": "oneof", "oneof": "directory_type"},
+          "mountPath": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "auditConfigs": {"class": "repeated"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "PortRange": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig.PortRange",
+        "members": {
+          "first": {"class": "scalar"},
+          "last": {"class": "scalar"}
+        }
+      },
+      "PrivateClusterConfig": {
+        "message": "google.cloud.workstations.v1.WorkstationCluster.PrivateClusterConfig",
+        "members": {
+          "serviceAttachmentUri": {"class": "scalar"},
+          "enablePrivateEndpoint": {"class": "scalar"},
+          "clusterHostname": {"class": "scalar"},
+          "allowedProjects": {"class": "repeated"}
+        }
+      },
+      "ReadinessCheck": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig.ReadinessCheck",
+        "members": {
+          "path": {"class": "scalar"},
+          "port": {"class": "scalar"}
+        }
+      },
+      "RuntimeHost": {
+        "message": "google.cloud.workstations.v1.Workstation.RuntimeHost",
+        "members": {
+          "gceInstanceHost": {"class": "oneof", "oneof": "host_type"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "policy": {"class": "message"}
+        }
+      },
+      "StartWorkstationRequest": {
+        "message": "google.cloud.workstations.v1.StartWorkstationRequest",
+        "members": {
+          "boostConfig": {"class": "scalar"},
+          "validateOnly": {"class": "scalar"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "StopWorkstationRequest": {
+        "message": "google.cloud.workstations.v1.StopWorkstationRequest",
+        "members": {
+          "validateOnly": {"class": "scalar"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "SuspendWorkstationRequest": {
+        "message": null,
+        "unmatched": ["etag", "validateOnly"]
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "Workstation": {
+        "message": "google.cloud.workstations.v1.Workstation",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "env": {"class": "map"},
+          "kmsKey": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "persistentDirectories": {"class": "repeated"},
+          "reconciling": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "host": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "sourceWorkstation": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "runtimeHost": {"class": "message"},
+          "uid": {"class": "scalar"}
+        }
+      },
+      "WorkstationCluster": {
+        "message": "google.cloud.workstations.v1.WorkstationCluster",
+        "members": {
+          "name": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "reconciling": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "workstationAuthorizationUrl": {"class": "scalar"},
+          "network": {"class": "scalar"},
+          "privateClusterConfig": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "degraded": {"class": "scalar"},
+          "tags": {"class": "map"},
+          "uid": {"class": "scalar"},
+          "workstationLaunchUrl": {"class": "scalar"},
+          "conditions": {"class": "repeated"},
+          "domainConfig": {"class": "message"},
+          "annotations": {"class": "map"},
+          "subnetwork": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "gatewayConfig": {"class": "message"},
+          "controlPlaneIp": {"class": "scalar"}
+        },
+        "unmatched": ["consoleBaseUrl"]
+      },
+      "WorkstationConfig": {
+        "message": "google.cloud.workstations.v1.WorkstationConfig",
+        "members": {
+          "host": {"class": "message"},
+          "readinessChecks": {"class": "repeated"},
+          "reconciling": {"class": "scalar"},
+          "disableTcpConnections": {"class": "scalar"},
+          "ephemeralDirectories": {"class": "repeated"},
+          "idleTimeout": {"class": "message", "wkt": "Duration"},
+          "etag": {"class": "scalar"},
+          "replicaZones": {"class": "repeated"},
+          "runningTimeout": {"class": "message", "wkt": "Duration"},
+          "allowedPorts": {"class": "repeated"},
+          "encryptionKey": {"class": "message"},
+          "uid": {"class": "scalar"},
+          "enableAuditAgent": {"class": "scalar"},
+          "degraded": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "conditions": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "grantWorkstationAdminRoleOnCreate": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "maxUsableWorkstations": {"class": "scalar"},
+          "persistentDirectories": {"class": "repeated"},
+          "container": {"class": "message"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "annotations": {"class": "map"}
+        },
+        "unmatched": ["idleAction"]
+      },
+      "WorkstationPersistentDirectory": {
+        "message": "google.cloud.workstations.v1.Workstation.WorkstationPersistentDirectory",
+        "members": {
+          "mountPath": {"class": "scalar"},
+          "sizeGb": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of workstations:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "workstations.projects.locations.workstationClusters.create": {
+      "response": "WorkstationCluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workstations.v1.Workstations/CreateWorkstationCluster",
+      "match": "path"
+    },
+    "workstations.projects.locations.workstationClusters.delete": {
+      "response": "WorkstationCluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workstations.v1.Workstations/DeleteWorkstationCluster",
+      "match": "path"
+    },
+    "workstations.projects.locations.workstationClusters.patch": {
+      "response": "WorkstationCluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workstations.v1.Workstations/UpdateWorkstationCluster",
+      "match": "path"
+    },
+    "workstations.projects.locations.workstationClusters.workstationConfigs.create": {
+      "response": "WorkstationConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workstations.v1.Workstations/CreateWorkstationConfig",
+      "match": "path"
+    },
+    "workstations.projects.locations.workstationClusters.workstationConfigs.delete": {
+      "response": "WorkstationConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workstations.v1.Workstations/DeleteWorkstationConfig",
+      "match": "path"
+    },
+    "workstations.projects.locations.workstationClusters.workstationConfigs.patch": {
+      "response": "WorkstationConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workstations.v1.Workstations/UpdateWorkstationConfig",
+      "match": "path"
+    },
+    "workstations.projects.locations.workstationClusters.workstationConfigs.workstations.create": {
+      "response": "Workstation",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workstations.v1.Workstations/CreateWorkstation",
+      "match": "path"
+    },
+    "workstations.projects.locations.workstationClusters.workstationConfigs.workstations.delete": {
+      "response": "Workstation",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workstations.v1.Workstations/DeleteWorkstation",
+      "match": "path"
+    },
+    "workstations.projects.locations.workstationClusters.workstationConfigs.workstations.patch": {
+      "response": "Workstation",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workstations.v1.Workstations/UpdateWorkstation",
+      "match": "path"
+    },
+    "workstations.projects.locations.workstationClusters.workstationConfigs.workstations.start": {
+      "response": "Workstation",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workstations.v1.Workstations/StartWorkstation",
+      "match": "path"
+    },
+    "workstations.projects.locations.workstationClusters.workstationConfigs.workstations.stop": {
+      "response": "Workstation",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.workstations.v1.Workstations/StopWorkstation",
+      "match": "path"
+    },
+    "workstations.projects.locations.workstationClusters.workstationConfigs.workstations.suspend": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

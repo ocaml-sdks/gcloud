@@ -1,0 +1,1072 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of netapp:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.netapp.v1"
+    ],
+    "schemas": {
+      "ActiveDirectory": {
+        "message": "google.cloud.netapp.v1.ActiveDirectory",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "nfsUsersWithLdap": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "dns": {"class": "scalar"},
+          "domain": {"class": "scalar"},
+          "organizationalUnit": {"class": "scalar"},
+          "username": {"class": "scalar"},
+          "securityOperators": {"class": "repeated"},
+          "ldapSigning": {"class": "scalar"},
+          "aesEncryption": {"class": "scalar"},
+          "stateDetails": {"class": "scalar"},
+          "netBiosPrefix": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "password": {"class": "scalar"},
+          "encryptDcConnections": {"class": "scalar"},
+          "kdcHostname": {"class": "scalar"},
+          "backupOperators": {"class": "repeated"},
+          "administrators": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "site": {"class": "scalar"},
+          "kdcIp": {"class": "scalar"}
+        }
+      },
+      "Backup": {
+        "message": "google.cloud.netapp.v1.Backup",
+        "members": {
+          "backupRegion": {"class": "scalar"},
+          "volumeUsageBytes": {"class": "scalar"},
+          "sourceSnapshot": {"class": "optional"},
+          "enforcedRetentionEndTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "satisfiesPzi": {"class": "scalar"},
+          "sourceVolume": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "backupType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "volumeRegion": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "description": {"class": "scalar"},
+          "ontapSource": {"class": "message"},
+          "chainStorageBytes": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "satisfiesPzs": {"class": "scalar"}
+        }
+      },
+      "BackupConfig": {
+        "message": "google.cloud.netapp.v1.BackupConfig",
+        "members": {
+          "backupVault": {"class": "scalar"},
+          "scheduledBackupEnabled": {"class": "optional"},
+          "backupChainBytes": {"class": "optional"},
+          "backupPolicies": {"class": "repeated"}
+        }
+      },
+      "BackupPolicy": {
+        "message": "google.cloud.netapp.v1.BackupPolicy",
+        "members": {
+          "dailyBackupLimit": {"class": "optional"},
+          "enabled": {"class": "optional"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "assignedVolumeCount": {"class": "optional"},
+          "weeklyBackupLimit": {"class": "optional"},
+          "description": {"class": "optional"},
+          "monthlyBackupLimit": {"class": "optional"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"}
+        }
+      },
+      "BackupRetentionPolicy": {
+        "message": "google.cloud.netapp.v1.BackupVault.BackupRetentionPolicy",
+        "members": {
+          "weeklyBackupImmutable": {"class": "scalar"},
+          "monthlyBackupImmutable": {"class": "scalar"},
+          "manualBackupImmutable": {"class": "scalar"},
+          "dailyBackupImmutable": {"class": "scalar"},
+          "backupMinimumEnforcedRetentionDays": {"class": "scalar"}
+        }
+      },
+      "BackupSource": {
+        "message": "google.cloud.netapp.v1.BackupSource",
+        "members": {
+          "backup": {"class": "scalar"},
+          "fileList": {"class": "repeated"}
+        }
+      },
+      "BackupVault": {
+        "message": "google.cloud.netapp.v1.BackupVault",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "backupRetentionPolicy": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "sourceBackupVault": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "backupRegion": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "backupVaultType": {"class": "enum", "zero": "BACKUP_VAULT_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "sourceRegion": {"class": "scalar"},
+          "backupsCryptoKeyVersion": {"class": "scalar"},
+          "kmsConfig": {"class": "scalar"},
+          "encryptionState": {"class": "enum", "zero": "ENCRYPTION_STATE_UNSPECIFIED"},
+          "destinationBackupVault": {"class": "scalar"}
+        }
+      },
+      "BlockDevice": {
+        "message": "google.cloud.netapp.v1.BlockDevice",
+        "members": {
+          "osType": {"class": "enum", "zero": "OS_TYPE_UNSPECIFIED"},
+          "hostGroups": {"class": "repeated"},
+          "identifier": {"class": "scalar"},
+          "name": {"class": "optional"},
+          "sizeGib": {"class": "optional"}
+        }
+      },
+      "CacheConfig": {
+        "message": "google.cloud.netapp.v1.CacheConfig",
+        "members": {
+          "cachePrePopulateState": {"class": "enum", "zero": "CACHE_PRE_POPULATE_STATE_UNSPECIFIED"},
+          "cachePrePopulate": {"class": "message"},
+          "writebackEnabled": {"class": "optional"},
+          "cifsChangeNotifyEnabled": {"class": "optional"}
+        }
+      },
+      "CacheParameters": {
+        "message": "google.cloud.netapp.v1.CacheParameters",
+        "members": {
+          "command": {"class": "scalar"},
+          "peerSvmName": {"class": "scalar"},
+          "cacheState": {"class": "enum", "zero": "CACHE_STATE_UNSPECIFIED"},
+          "peerIpAddresses": {"class": "repeated"},
+          "peerClusterName": {"class": "scalar"},
+          "cacheConfig": {"class": "message"},
+          "peerVolumeName": {"class": "scalar"},
+          "passphrase": {"class": "scalar"},
+          "peeringCommandExpiryTime": {"class": "message", "wkt": "Timestamp"},
+          "stateDetails": {"class": "scalar"},
+          "enableGlobalFileLock": {"class": "optional"}
+        }
+      },
+      "CachePrePopulate": {
+        "message": "google.cloud.netapp.v1.CachePrePopulate",
+        "members": {
+          "recursion": {"class": "optional"},
+          "pathList": {"class": "repeated"},
+          "excludePathList": {"class": "repeated"}
+        }
+      },
+      "CloneDetails": {
+        "message": "google.cloud.netapp.v1.Volume.CloneDetails",
+        "members": {
+          "sourceSnapshot": {"class": "scalar"},
+          "sharedSpaceGib": {"class": "scalar"},
+          "splitState": {"class": "enum", "zero": "SPLIT_STATE_UNSPECIFIED"},
+          "sourceVolume": {"class": "scalar"}
+        }
+      },
+      "DailySchedule": {
+        "message": "google.cloud.netapp.v1.DailySchedule",
+        "members": {
+          "snapshotsToKeep": {"class": "optional"},
+          "hour": {"class": "optional"},
+          "minute": {"class": "optional"}
+        }
+      },
+      "DestinationVolumeParameters": {
+        "message": "google.cloud.netapp.v1.DestinationVolumeParameters",
+        "members": {
+          "description": {"class": "optional"},
+          "tieringPolicy": {"class": "optional"},
+          "shareName": {"class": "scalar"},
+          "storagePool": {"class": "scalar"},
+          "volumeId": {"class": "scalar"}
+        }
+      },
+      "EstablishPeeringRequest": {
+        "message": "google.cloud.netapp.v1.EstablishPeeringRequest",
+        "members": {
+          "peerSvmName": {"class": "scalar"},
+          "peerVolumeName": {"class": "scalar"},
+          "peerClusterName": {"class": "scalar"},
+          "peerIpAddresses": {"class": "repeated"}
+        }
+      },
+      "EstablishVolumePeeringRequest": {
+        "message": "google.cloud.netapp.v1.EstablishVolumePeeringRequest",
+        "members": {
+          "peerVolumeName": {"class": "scalar"},
+          "peerClusterName": {"class": "scalar"},
+          "peerIpAddresses": {"class": "repeated"},
+          "peerSvmName": {"class": "scalar"}
+        }
+      },
+      "ExecuteOntapDeleteResponse": {
+        "message": "google.cloud.netapp.v1.ExecuteOntapDeleteResponse",
+        "members": {
+          "body": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "ExecuteOntapGetResponse": {
+        "message": "google.cloud.netapp.v1.ExecuteOntapGetResponse",
+        "members": {
+          "body": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "ExecuteOntapPatchRequest": {
+        "message": "google.cloud.netapp.v1.ExecuteOntapPatchRequest",
+        "members": {
+          "body": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "ExecuteOntapPatchResponse": {
+        "message": "google.cloud.netapp.v1.ExecuteOntapPatchResponse",
+        "members": {
+          "body": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "ExecuteOntapPostRequest": {
+        "message": "google.cloud.netapp.v1.ExecuteOntapPostRequest",
+        "members": {
+          "body": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "ExecuteOntapPostResponse": {
+        "message": "google.cloud.netapp.v1.ExecuteOntapPostResponse",
+        "members": {
+          "body": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "ExportPolicy": {
+        "message": "google.cloud.netapp.v1.ExportPolicy",
+        "members": {
+          "rules": {"class": "repeated"}
+        }
+      },
+      "HostGroup": {
+        "message": "google.cloud.netapp.v1.HostGroup",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "osType": {"class": "enum", "zero": "OS_TYPE_UNSPECIFIED"},
+          "hosts": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "HourlySchedule": {
+        "message": "google.cloud.netapp.v1.HourlySchedule",
+        "members": {
+          "minute": {"class": "optional"},
+          "snapshotsToKeep": {"class": "optional"}
+        }
+      },
+      "HybridPeeringDetails": {
+        "message": "google.cloud.netapp.v1.HybridPeeringDetails",
+        "members": {
+          "commandExpiryTime": {"class": "message", "wkt": "Timestamp"},
+          "command": {"class": "scalar"},
+          "peerSvmName": {"class": "scalar"},
+          "subnetIp": {"class": "scalar"},
+          "passphrase": {"class": "scalar"},
+          "peerVolumeName": {"class": "scalar"},
+          "peerClusterName": {"class": "scalar"}
+        }
+      },
+      "HybridReplicationParameters": {
+        "message": "google.cloud.netapp.v1.HybridReplicationParameters",
+        "members": {
+          "replicationSchedule": {"class": "enum", "zero": "HYBRID_REPLICATION_SCHEDULE_UNSPECIFIED"},
+          "replication": {"class": "scalar"},
+          "peerSvmName": {"class": "scalar"},
+          "clusterLocation": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "peerIpAddresses": {"class": "repeated"},
+          "hybridReplicationType": {"class": "enum", "zero": "VOLUME_HYBRID_REPLICATION_TYPE_UNSPECIFIED"},
+          "largeVolumeConstituentCount": {"class": "scalar"},
+          "peerClusterName": {"class": "scalar"},
+          "peerVolumeName": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "KmsConfig": {
+        "message": "google.cloud.netapp.v1.KmsConfig",
+        "members": {
+          "cryptoKeyName": {"class": "scalar"},
+          "instructions": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "stateDetails": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "LargeCapacityConfig": {
+        "message": "google.cloud.netapp.v1.LargeCapacityConfig",
+        "members": {
+          "constituentCount": {"class": "scalar"}
+        }
+      },
+      "ListActiveDirectoriesResponse": {
+        "message": "google.cloud.netapp.v1.ListActiveDirectoriesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "activeDirectories": {"class": "repeated"}
+        }
+      },
+      "ListBackupConfigsResponse": {
+        "message": "google.cloud.netapp.v1.ListBackupConfigsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "volumeBackupConfigs": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListBackupPoliciesResponse": {
+        "message": "google.cloud.netapp.v1.ListBackupPoliciesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "backupPolicies": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListBackupVaultsResponse": {
+        "message": "google.cloud.netapp.v1.ListBackupVaultsResponse",
+        "members": {
+          "backupVaults": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListBackupsResponse": {
+        "message": "google.cloud.netapp.v1.ListBackupsResponse",
+        "members": {
+          "backups": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListHostGroupsResponse": {
+        "message": "google.cloud.netapp.v1.ListHostGroupsResponse",
+        "members": {
+          "hostGroups": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListKmsConfigsResponse": {
+        "message": "google.cloud.netapp.v1.ListKmsConfigsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "kmsConfigs": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListQuotaRulesResponse": {
+        "message": "google.cloud.netapp.v1.ListQuotaRulesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "quotaRules": {"class": "repeated"}
+        }
+      },
+      "ListReplicationsResponse": {
+        "message": "google.cloud.netapp.v1.ListReplicationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "replications": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListSnapshotsResponse": {
+        "message": "google.cloud.netapp.v1.ListSnapshotsResponse",
+        "members": {
+          "snapshots": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListStoragePoolsResponse": {
+        "message": "google.cloud.netapp.v1.ListStoragePoolsResponse",
+        "members": {
+          "storagePools": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListVolumesResponse": {
+        "message": "google.cloud.netapp.v1.ListVolumesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "volumes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "LocationMetadata": {
+        "message": "google.cloud.netapp.v1.LocationMetadata",
+        "members": {
+          "supportedServiceLevels": {"class": "repeated"},
+          "hasOntapProxy": {"class": "scalar"},
+          "supportedFlexPerformance": {"class": "repeated"},
+          "hasVcp": {"class": "scalar"},
+          "flexPerformanceTier": {"class": "enum", "zero": "FLEX_PERFORMANCE_TIER_UNSPECIFIED"}
+        }
+      },
+      "MonthlySchedule": {
+        "message": "google.cloud.netapp.v1.MonthlySchedule",
+        "members": {
+          "minute": {"class": "optional"},
+          "hour": {"class": "optional"},
+          "snapshotsToKeep": {"class": "optional"},
+          "daysOfMonth": {"class": "optional"}
+        }
+      },
+      "MountOption": {
+        "message": "google.cloud.netapp.v1.MountOption",
+        "members": {
+          "instructions": {"class": "scalar"},
+          "exportFull": {"class": "scalar"},
+          "protocol": {"class": "enum", "zero": "PROTOCOLS_UNSPECIFIED"},
+          "ipAddress": {"class": "scalar"},
+          "export": {"class": "scalar"}
+        }
+      },
+      "OntapSource": {
+        "message": "google.cloud.netapp.v1.OntapSource",
+        "members": {
+          "snapshotUuid": {"class": "scalar"},
+          "volumeUuid": {"class": "scalar"},
+          "storagePool": {"class": "optional"}
+        }
+      },
+      "OntapVolumeTarget": {
+        "message": "google.cloud.netapp.v1.OntapVolumeTarget",
+        "members": {
+          "volumeUuid": {"class": "scalar"},
+          "restoreDestinationPath": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.netapp.v1.OperationMetadata",
+        "members": {
+          "target": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"}
+        }
+      },
+      "QuotaRule": {
+        "message": "google.cloud.netapp.v1.QuotaRule",
+        "members": {
+          "diskLimitMib": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "description": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "stateDetails": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Replication": {
+        "message": "google.cloud.netapp.v1.Replication",
+        "members": {
+          "description": {"class": "optional"},
+          "transferStats": {"class": "message"},
+          "labels": {"class": "map"},
+          "mirrorState": {"class": "enum", "zero": "MIRROR_STATE_UNSPECIFIED"},
+          "hybridPeeringDetails": {"class": "message"},
+          "healthy": {"class": "optional"},
+          "sourceVolume": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "hybridReplicationUserCommands": {"class": "message"},
+          "hybridReplicationType": {"class": "enum", "zero": "HYBRID_REPLICATION_TYPE_UNSPECIFIED"},
+          "role": {"class": "enum", "zero": "REPLICATION_ROLE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "clusterLocation": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "destinationVolumeParameters": {"class": "message"},
+          "replicationSchedule": {"class": "enum", "zero": "REPLICATION_SCHEDULE_UNSPECIFIED"},
+          "destinationVolume": {"class": "scalar"},
+          "stateDetails": {"class": "scalar"}
+        }
+      },
+      "RestoreBackupFilesRequest": {
+        "message": "google.cloud.netapp.v1.RestoreBackupFilesRequest",
+        "members": {
+          "restoreDestinationPath": {"class": "scalar"},
+          "backup": {"class": "scalar"},
+          "fileList": {"class": "repeated"}
+        }
+      },
+      "RestoreParameters": {
+        "message": "google.cloud.netapp.v1.RestoreParameters",
+        "members": {
+          "sourceSnapshot": {"class": "oneof", "oneof": "source"},
+          "sourceBackup": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "RestoreVolumeRequest": {
+        "message": "google.cloud.netapp.v1.RestoreVolumeRequest",
+        "members": {
+          "ontapVolumeTarget": {"class": "oneof", "oneof": "target"},
+          "backupSource": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "RevertVolumeRequest": {
+        "message": "google.cloud.netapp.v1.RevertVolumeRequest",
+        "members": {
+          "snapshotId": {"class": "scalar"}
+        }
+      },
+      "SimpleExportPolicyRule": {
+        "message": "google.cloud.netapp.v1.SimpleExportPolicyRule",
+        "members": {
+          "hasRootAccess": {"class": "optional"},
+          "kerberos5pReadOnly": {"class": "optional"},
+          "allowedClients": {"class": "optional"},
+          "nfsv4": {"class": "optional"},
+          "accessType": {"class": "optional", "zero": "ACCESS_TYPE_UNSPECIFIED"},
+          "nfsv3": {"class": "optional"},
+          "kerberos5pReadWrite": {"class": "optional"},
+          "kerberos5ReadWrite": {"class": "optional"},
+          "kerberos5iReadOnly": {"class": "optional"},
+          "squashMode": {"class": "optional", "zero": "SQUASH_MODE_UNSPECIFIED"},
+          "anonUid": {"class": "optional"},
+          "kerberos5iReadWrite": {"class": "optional"},
+          "kerberos5ReadOnly": {"class": "optional"}
+        }
+      },
+      "Snapshot": {
+        "message": "google.cloud.netapp.v1.Snapshot",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "usedBytes": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "stateDetails": {"class": "scalar"}
+        }
+      },
+      "SnapshotPolicy": {
+        "message": "google.cloud.netapp.v1.SnapshotPolicy",
+        "members": {
+          "weeklySchedule": {"class": "optional"},
+          "enabled": {"class": "optional"},
+          "dailySchedule": {"class": "optional"},
+          "hourlySchedule": {"class": "optional"},
+          "monthlySchedule": {"class": "optional"}
+        }
+      },
+      "SplitStatus": {
+        "message": "google.cloud.netapp.v1.SplitStatus",
+        "members": {
+          "stateDetails": {"class": "scalar"},
+          "splitState": {"class": "enum", "zero": "SPLIT_STATE_UNSPECIFIED"},
+          "progressPercent": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "StopReplicationRequest": {
+        "message": "google.cloud.netapp.v1.StopReplicationRequest",
+        "members": {
+          "force": {"class": "scalar"}
+        }
+      },
+      "StoragePool": {
+        "message": "google.cloud.netapp.v1.StoragePool",
+        "members": {
+          "coldTierSizeUsedGib": {"class": "scalar"},
+          "satisfiesPzi": {"class": "scalar"},
+          "totalIops": {"class": "scalar"},
+          "allowAutoTiering": {"class": "scalar"},
+          "availableThroughputMibps": {"class": "scalar"},
+          "network": {"class": "scalar"},
+          "volumeCapacityGib": {"class": "scalar"},
+          "globalAccessAllowed": {"class": "optional"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "stateDetails": {"class": "scalar"},
+          "capacityGib": {"class": "scalar"},
+          "psaRange": {"class": "scalar"},
+          "customPerformanceEnabled": {"class": "scalar"},
+          "totalThroughputMibps": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "hotTierSizeGib": {"class": "scalar"},
+          "mode": {"class": "optional", "zero": "MODE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "type": {"class": "optional", "zero": "STORAGE_POOL_TYPE_UNSPECIFIED"},
+          "hotTierSizeUsedGib": {"class": "scalar"},
+          "activeDirectory": {"class": "scalar"},
+          "kmsConfig": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "serviceLevel": {"class": "enum", "zero": "SERVICE_LEVEL_UNSPECIFIED"},
+          "replicaZone": {"class": "scalar"},
+          "zone": {"class": "scalar"},
+          "qosType": {"class": "enum", "zero": "QOS_TYPE_UNSPECIFIED"},
+          "volumeCount": {"class": "scalar"},
+          "ldapEnabled": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "satisfiesPzs": {"class": "scalar"},
+          "enableHotTierAutoResize": {"class": "optional"},
+          "encryptionType": {"class": "enum", "zero": "ENCRYPTION_TYPE_UNSPECIFIED"},
+          "scaleType": {"class": "enum", "zero": "SCALE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "TieringPolicy": {
+        "message": "google.cloud.netapp.v1.TieringPolicy",
+        "members": {
+          "hotTierBypassModeEnabled": {"class": "optional"},
+          "coolingThresholdDays": {"class": "optional"},
+          "tierAction": {"class": "optional", "zero": "TIER_ACTION_UNSPECIFIED"}
+        }
+      },
+      "TransferStats": {
+        "message": "google.cloud.netapp.v1.TransferStats",
+        "members": {
+          "lagDuration": {"class": "optional", "wkt": "Duration"},
+          "totalTransferDuration": {"class": "optional", "wkt": "Duration"},
+          "lastTransferBytes": {"class": "optional"},
+          "updateTime": {"class": "optional", "wkt": "Timestamp"},
+          "lastTransferError": {"class": "optional"},
+          "lastTransferDuration": {"class": "optional", "wkt": "Duration"},
+          "lastTransferEndTime": {"class": "optional", "wkt": "Timestamp"},
+          "transferBytes": {"class": "optional"}
+        }
+      },
+      "UpdateBackupConfigRequest": {
+        "message": "google.cloud.netapp.v1.UpdateBackupConfigRequest",
+        "members": {
+          "backupConfig": {"class": "message"},
+          "volumeUuid": {"class": "scalar"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "UserCommands": {
+        "message": "google.cloud.netapp.v1.UserCommands",
+        "members": {
+          "commands": {"class": "repeated"}
+        }
+      },
+      "ValidateDirectoryServiceRequest": {
+        "message": "google.cloud.netapp.v1.ValidateDirectoryServiceRequest",
+        "members": {
+          "directoryServiceType": {"class": "enum", "zero": "DIRECTORY_SERVICE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "VerifyKmsConfigResponse": {
+        "message": "google.cloud.netapp.v1.VerifyKmsConfigResponse",
+        "members": {
+          "healthy": {"class": "scalar"},
+          "healthError": {"class": "scalar"},
+          "instructions": {"class": "scalar"}
+        }
+      },
+      "Volume": {
+        "message": "google.cloud.netapp.v1.Volume",
+        "members": {
+          "snapshotDirectory": {"class": "scalar"},
+          "coldTierSizeGib": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "replicaZone": {"class": "scalar"},
+          "smbSettings": {"class": "repeated"},
+          "hybridReplicationParameters": {"class": "message"},
+          "largeCapacityConfig": {"class": "message"},
+          "psaRange": {"class": "scalar"},
+          "kmsConfig": {"class": "scalar"},
+          "hasReplication": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "kerberosEnabled": {"class": "scalar"},
+          "cacheParameters": {"class": "message"},
+          "snapReserve": {"class": "scalar"},
+          "serviceLevel": {"class": "enum", "zero": "SERVICE_LEVEL_UNSPECIFIED"},
+          "storagePool": {"class": "scalar"},
+          "securityStyle": {"class": "enum", "zero": "SECURITY_STYLE_UNSPECIFIED"},
+          "exportPolicy": {"class": "message"},
+          "restoreParameters": {"class": "message"},
+          "multipleEndpoints": {"class": "scalar"},
+          "backupConfig": {"class": "optional"},
+          "cloneDetails": {"class": "message"},
+          "labels": {"class": "map"},
+          "usedGib": {"class": "scalar"},
+          "unixPermissions": {"class": "scalar"},
+          "shareName": {"class": "scalar"},
+          "ldapEnabled": {"class": "scalar"},
+          "snapshotPolicy": {"class": "message"},
+          "stateDetails": {"class": "scalar"},
+          "encryptionType": {"class": "enum", "zero": "ENCRYPTION_TYPE_UNSPECIFIED"},
+          "mountOptions": {"class": "repeated"},
+          "blockDevices": {"class": "repeated"},
+          "hotTierSizeUsedGib": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "largeCapacity": {"class": "scalar"},
+          "tieringPolicy": {"class": "optional"},
+          "activeDirectory": {"class": "scalar"},
+          "protocols": {"class": "repeated"},
+          "throughputMibps": {"class": "scalar"},
+          "capacityGib": {"class": "scalar"},
+          "restrictedActions": {"class": "repeated"},
+          "zone": {"class": "scalar"},
+          "network": {"class": "scalar"}
+        }
+      },
+      "VolumeBackupConfig": {
+        "message": "google.cloud.netapp.v1.VolumeBackupConfig",
+        "members": {
+          "volumeUuid": {"class": "scalar"},
+          "backupConfig": {"class": "message"}
+        }
+      },
+      "WeeklySchedule": {
+        "message": "google.cloud.netapp.v1.WeeklySchedule",
+        "members": {
+          "hour": {"class": "optional"},
+          "snapshotsToKeep": {"class": "optional"},
+          "minute": {"class": "optional"},
+          "day": {"class": "optional"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of netapp:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "netapp.projects.locations.activeDirectories.create": {
+      "response": "ActiveDirectory",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/CreateActiveDirectory",
+      "match": "path"
+    },
+    "netapp.projects.locations.activeDirectories.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/DeleteActiveDirectory",
+      "match": "path"
+    },
+    "netapp.projects.locations.activeDirectories.patch": {
+      "response": "ActiveDirectory",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/UpdateActiveDirectory",
+      "match": "path"
+    },
+    "netapp.projects.locations.backupPolicies.create": {
+      "response": "BackupPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/CreateBackupPolicy",
+      "match": "path"
+    },
+    "netapp.projects.locations.backupPolicies.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/DeleteBackupPolicy",
+      "match": "path"
+    },
+    "netapp.projects.locations.backupPolicies.patch": {
+      "response": "BackupPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/UpdateBackupPolicy",
+      "match": "path"
+    },
+    "netapp.projects.locations.backupVaults.backups.create": {
+      "response": "Backup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/CreateBackup",
+      "match": "path"
+    },
+    "netapp.projects.locations.backupVaults.backups.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/DeleteBackup",
+      "match": "path"
+    },
+    "netapp.projects.locations.backupVaults.backups.patch": {
+      "response": "Backup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/UpdateBackup",
+      "match": "path"
+    },
+    "netapp.projects.locations.backupVaults.create": {
+      "response": "BackupVault",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/CreateBackupVault",
+      "match": "path"
+    },
+    "netapp.projects.locations.backupVaults.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/DeleteBackupVault",
+      "match": "path"
+    },
+    "netapp.projects.locations.backupVaults.patch": {
+      "response": "BackupVault",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/UpdateBackupVault",
+      "match": "path"
+    },
+    "netapp.projects.locations.hostGroups.create": {
+      "response": "HostGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/CreateHostGroup",
+      "match": "path"
+    },
+    "netapp.projects.locations.hostGroups.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/DeleteHostGroup",
+      "match": "path"
+    },
+    "netapp.projects.locations.hostGroups.patch": {
+      "response": "HostGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/UpdateHostGroup",
+      "match": "path"
+    },
+    "netapp.projects.locations.kmsConfigs.create": {
+      "response": "KmsConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/CreateKmsConfig",
+      "match": "path"
+    },
+    "netapp.projects.locations.kmsConfigs.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/DeleteKmsConfig",
+      "match": "path"
+    },
+    "netapp.projects.locations.kmsConfigs.encrypt": {
+      "response": "KmsConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/EncryptVolumes",
+      "match": "path"
+    },
+    "netapp.projects.locations.kmsConfigs.patch": {
+      "response": "KmsConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/UpdateKmsConfig",
+      "match": "path"
+    },
+    "netapp.projects.locations.storagePools.create": {
+      "response": "StoragePool",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/CreateStoragePool",
+      "match": "path"
+    },
+    "netapp.projects.locations.storagePools.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/DeleteStoragePool",
+      "match": "path"
+    },
+    "netapp.projects.locations.storagePools.patch": {
+      "response": "StoragePool",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/UpdateStoragePool",
+      "match": "path"
+    },
+    "netapp.projects.locations.storagePools.restoreVolume": {
+      "response": null,
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/RestoreVolume",
+      "match": "path",
+      "why": "response_type RestoreVolumeResponse is not a schema of the document"
+    },
+    "netapp.projects.locations.storagePools.switch": {
+      "response": "StoragePool",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/SwitchActiveReplicaZone",
+      "match": "path"
+    },
+    "netapp.projects.locations.storagePools.updateBackupConfig": {
+      "response": null,
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/UpdateBackupConfig",
+      "match": "path",
+      "why": "response_type UpdateBackupConfigResponse is not a schema of the document"
+    },
+    "netapp.projects.locations.storagePools.validateDirectoryService": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/ValidateDirectoryService",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.create": {
+      "response": "Volume",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/CreateVolume",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/DeleteVolume",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.establishPeering": {
+      "response": "Volume",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/EstablishVolumePeering",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.patch": {
+      "response": "Volume",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/UpdateVolume",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.quotaRules.create": {
+      "response": "QuotaRule",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/CreateQuotaRule",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.quotaRules.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/DeleteQuotaRule",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.quotaRules.patch": {
+      "response": "QuotaRule",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/UpdateQuotaRule",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.replications.create": {
+      "response": "Replication",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/CreateReplication",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.replications.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/DeleteReplication",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.replications.establishPeering": {
+      "response": "Replication",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/EstablishPeering",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.replications.patch": {
+      "response": "Replication",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/UpdateReplication",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.replications.resume": {
+      "response": "Replication",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/ResumeReplication",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.replications.reverseDirection": {
+      "response": "Replication",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/ReverseReplicationDirection",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.replications.stop": {
+      "response": "Replication",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/StopReplication",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.replications.sync": {
+      "response": "Replication",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/SyncReplication",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.restore": {
+      "response": null,
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/RestoreBackupFiles",
+      "match": "path",
+      "why": "response_type RestoreBackupFilesResponse is not a schema of the document"
+    },
+    "netapp.projects.locations.volumes.revert": {
+      "response": "Volume",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/RevertVolume",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.snapshots.create": {
+      "response": "Snapshot",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/CreateSnapshot",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.snapshots.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/DeleteSnapshot",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.snapshots.patch": {
+      "response": "Snapshot",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/UpdateSnapshot",
+      "match": "path"
+    },
+    "netapp.projects.locations.volumes.startSplit": {
+      "response": "Volume",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.netapp.v1.NetApp/StartSplit",
+      "match": "path"
+    }
+  }
+}

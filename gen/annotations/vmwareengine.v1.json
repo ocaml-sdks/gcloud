@@ -1,0 +1,1038 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of vmwareengine:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.vmwareengine.v1"
+    ],
+    "schemas": {
+      "AcceleratePrivateCloudDeletionRequest": {
+        "message": null,
+        "unmatched": ["etag", "requestId"]
+      },
+      "Announcement": {
+        "message": null,
+        "unmatched": ["activityType", "cluster", "code", "createTime", "description", "metadata", "name", "privateCloud", "state", "targetResourceType", "updateTime"]
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "AutoscalingPolicy": {
+        "message": "google.cloud.vmwareengine.v1.AutoscalingSettings.AutoscalingPolicy",
+        "members": {
+          "nodeTypeId": {"class": "scalar"},
+          "consumedMemoryThresholds": {"class": "message"},
+          "scaleOutSize": {"class": "scalar"},
+          "cpuThresholds": {"class": "message"},
+          "storageThresholds": {"class": "message"},
+          "grantedMemoryThresholds": {"class": "message"}
+        }
+      },
+      "AutoscalingSettings": {
+        "message": "google.cloud.vmwareengine.v1.AutoscalingSettings",
+        "members": {
+          "autoscalingPolicies": {"class": "map"},
+          "coolDownPeriod": {"class": "message", "wkt": "Duration"},
+          "minClusterNodeCount": {"class": "scalar"},
+          "maxClusterNodeCount": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "CapacityAllocation": {
+        "message": null,
+        "unmatched": ["allocatedCapacityCount", "consumedCapacityCount", "machineFamily", "name", "privateClouds"]
+      },
+      "Cluster": {
+        "message": "google.cloud.vmwareengine.v1.Cluster",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "autoscalingSettings": {"class": "message"},
+          "uid": {"class": "scalar"},
+          "stretchedClusterConfig": {"class": "message"},
+          "management": {"class": "scalar"},
+          "nodeTypeConfigs": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["datastoreMountConfig", "placementGroup"]
+      },
+      "Constraints": {
+        "message": null,
+        "unmatched": ["disallowedIntervals", "minHoursDay", "minHoursWeek", "rescheduleDateRange"]
+      },
+      "Credentials": {
+        "message": "google.cloud.vmwareengine.v1.Credentials",
+        "members": {
+          "username": {"class": "scalar"},
+          "password": {"class": "scalar"}
+        }
+      },
+      "Datastore": {
+        "message": null,
+        "unmatched": ["clusters", "createTime", "description", "etag", "name", "nfsDatastore", "state", "uid", "updateTime"]
+      },
+      "DatastoreMountConfig": {
+        "message": null,
+        "unmatched": ["accessMode", "datastore", "datastoreNetwork", "fileShare", "nfsVersion", "servers"]
+      },
+      "DatastoreNetwork": {
+        "message": null,
+        "unmatched": ["connectionCount", "mtu", "networkPeering", "subnet"]
+      },
+      "DnsBindPermission": {
+        "message": "google.cloud.vmwareengine.v1.DnsBindPermission",
+        "members": {
+          "name": {"class": "scalar"},
+          "principals": {"class": "repeated"}
+        }
+      },
+      "DnsForwarding": {
+        "message": "google.cloud.vmwareengine.v1.DnsForwarding",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "forwardingRules": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "EncryptionConfig": {
+        "message": null,
+        "unmatched": ["cryptoKeyName", "type"]
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "title": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "ExternalAccessRule": {
+        "message": "google.cloud.vmwareengine.v1.ExternalAccessRule",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "action": {"class": "enum", "zero": "ACTION_UNSPECIFIED"},
+          "destinationPorts": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "priority": {"class": "scalar"},
+          "sourceIpRanges": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "ipProtocol": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "sourcePorts": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "destinationIpRanges": {"class": "repeated"}
+        }
+      },
+      "ExternalAddress": {
+        "message": "google.cloud.vmwareengine.v1.ExternalAddress",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "internalIp": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "externalIp": {"class": "scalar"}
+        }
+      },
+      "FetchNetworkPolicyExternalAddressesResponse": {
+        "message": "google.cloud.vmwareengine.v1.FetchNetworkPolicyExternalAddressesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "externalAddresses": {"class": "repeated"}
+        }
+      },
+      "ForwardingRule": {
+        "message": "google.cloud.vmwareengine.v1.DnsForwarding.ForwardingRule",
+        "members": {
+          "nameServers": {"class": "repeated"},
+          "domain": {"class": "scalar"}
+        }
+      },
+      "GoogleFileService": {
+        "message": null,
+        "unmatched": ["filestoreInstance", "netappVolume"]
+      },
+      "GrantDnsBindPermissionRequest": {
+        "message": "google.cloud.vmwareengine.v1.GrantDnsBindPermissionRequest",
+        "members": {
+          "principal": {"class": "message"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "Hcx": {
+        "message": "google.cloud.vmwareengine.v1.Hcx",
+        "members": {
+          "fqdn": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "version": {"class": "scalar"},
+          "internalIp": {"class": "scalar"}
+        }
+      },
+      "HcxActivationKey": {
+        "message": "google.cloud.vmwareengine.v1.HcxActivationKey",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "activationKey": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Interval": {
+        "message": null,
+        "unmatched": ["endTime", "startTime"]
+      },
+      "IpRange": {
+        "message": "google.cloud.vmwareengine.v1.ExternalAccessRule.IpRange",
+        "members": {
+          "ipAddress": {"class": "oneof", "oneof": "ip_range"},
+          "ipAddressRange": {"class": "oneof", "oneof": "ip_range"},
+          "externalAddress": {"class": "oneof", "oneof": "ip_range"}
+        }
+      },
+      "ListAnnouncementsResponse": {
+        "message": null,
+        "unmatched": ["announcements", "nextPageToken", "unreachable"]
+      },
+      "ListCapacityAllocationsResponse": {
+        "message": null,
+        "unmatched": ["capacityAllocations", "nextPageToken", "unreachable"]
+      },
+      "ListClustersResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListClustersResponse",
+        "members": {
+          "clusters": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListDatastoresResponse": {
+        "message": null,
+        "unmatched": ["datastores", "nextPageToken", "unreachable"]
+      },
+      "ListExternalAccessRulesResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListExternalAccessRulesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "externalAccessRules": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListExternalAddressesResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListExternalAddressesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "externalAddresses": {"class": "repeated"}
+        }
+      },
+      "ListHcxActivationKeysResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListHcxActivationKeysResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "hcxActivationKeys": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListLoggingServersResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListLoggingServersResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "loggingServers": {"class": "repeated"}
+        }
+      },
+      "ListManagementDnsZoneBindingsResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListManagementDnsZoneBindingsResponse",
+        "members": {
+          "managementDnsZoneBindings": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListNetworkPeeringsResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListNetworkPeeringsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "networkPeerings": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListNetworkPoliciesResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListNetworkPoliciesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "networkPolicies": {"class": "repeated"}
+        }
+      },
+      "ListNodeTypesResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListNodeTypesResponse",
+        "members": {
+          "nodeTypes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListNodesResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListNodesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "nodes": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListPeeringRoutesResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListPeeringRoutesResponse",
+        "members": {
+          "peeringRoutes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListPrivateCloudsResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListPrivateCloudsResponse",
+        "members": {
+          "privateClouds": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListPrivateConnectionPeeringRoutesResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListPrivateConnectionPeeringRoutesResponse",
+        "members": {
+          "peeringRoutes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListPrivateConnectionsResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListPrivateConnectionsResponse",
+        "members": {
+          "privateConnections": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSubnetsResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListSubnetsResponse",
+        "members": {
+          "subnets": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListUpgradesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "unreachable", "upgrades"]
+      },
+      "ListVmwareEngineNetworksResponse": {
+        "message": "google.cloud.vmwareengine.v1.ListVmwareEngineNetworksResponse",
+        "members": {
+          "vmwareEngineNetworks": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "LocationMetadata": {
+        "message": "google.cloud.vmwareengine.v1.LocationMetadata",
+        "members": {
+          "capabilities": {"class": "repeated"}
+        }
+      },
+      "LoggingServer": {
+        "message": "google.cloud.vmwareengine.v1.LoggingServer",
+        "members": {
+          "uid": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "sourceType": {"class": "enum", "zero": "SOURCE_TYPE_UNSPECIFIED"},
+          "hostname": {"class": "scalar"},
+          "protocol": {"class": "enum", "zero": "PROTOCOL_UNSPECIFIED"},
+          "port": {"class": "scalar"}
+        }
+      },
+      "ManagementCluster": {
+        "message": "google.cloud.vmwareengine.v1.PrivateCloud.ManagementCluster",
+        "members": {
+          "stretchedClusterConfig": {"class": "message"},
+          "nodeTypeConfigs": {"class": "map"},
+          "clusterId": {"class": "scalar"}
+        },
+        "unmatched": ["placementGroup"]
+      },
+      "ManagementDnsZoneBinding": {
+        "message": "google.cloud.vmwareengine.v1.ManagementDnsZoneBinding",
+        "members": {
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "vpcNetwork": {"class": "oneof", "oneof": "bind_network"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "vmwareEngineNetwork": {"class": "oneof", "oneof": "bind_network"},
+          "uid": {"class": "scalar"}
+        }
+      },
+      "MigrateManagementVmsRequest": {
+        "message": null,
+        "unmatched": ["clusterId", "etag", "requestId"]
+      },
+      "MountDatastoreRequest": {
+        "message": null,
+        "unmatched": ["datastoreMountConfig", "ignoreColocation", "requestId", "validateOnly"]
+      },
+      "NetworkConfig": {
+        "message": "google.cloud.vmwareengine.v1.NetworkConfig",
+        "members": {
+          "dnsServerIp": {"class": "scalar"},
+          "managementCidr": {"class": "scalar"},
+          "vmwareEngineNetworkCanonical": {"class": "scalar"},
+          "managementIpAddressLayoutVersion": {"class": "scalar"},
+          "vmwareEngineNetwork": {"class": "scalar"}
+        }
+      },
+      "NetworkPeering": {
+        "message": "google.cloud.vmwareengine.v1.NetworkPeering",
+        "members": {
+          "peerNetwork": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "importCustomRoutes": {"class": "optional"},
+          "peerNetworkType": {"class": "enum", "zero": "PEER_NETWORK_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "stateDetails": {"class": "scalar"},
+          "vmwareEngineNetwork": {"class": "scalar"},
+          "exchangeSubnetRoutes": {"class": "optional"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "exportCustomRoutesWithPublicIp": {"class": "optional"},
+          "peerMtu": {"class": "scalar"},
+          "exportCustomRoutes": {"class": "optional"},
+          "importCustomRoutesWithPublicIp": {"class": "optional"}
+        }
+      },
+      "NetworkPolicy": {
+        "message": "google.cloud.vmwareengine.v1.NetworkPolicy",
+        "members": {
+          "internetAccess": {"class": "message"},
+          "name": {"class": "scalar"},
+          "edgeServicesCidr": {"class": "scalar"},
+          "vmwareEngineNetworkCanonical": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"},
+          "vmwareEngineNetwork": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "externalIp": {"class": "message"}
+        }
+      },
+      "NetworkService": {
+        "message": "google.cloud.vmwareengine.v1.NetworkPolicy.NetworkService",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "enabled": {"class": "scalar"}
+        }
+      },
+      "NfsDatastore": {
+        "message": null,
+        "unmatched": ["googleFileService", "googleVmwareFileService", "thirdPartyFileService"]
+      },
+      "Node": {
+        "message": "google.cloud.vmwareengine.v1.Node",
+        "members": {
+          "internalIp": {"class": "scalar"},
+          "nodeTypeId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "customCoreCount": {"class": "scalar"},
+          "fqdn": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "NodeType": {
+        "message": "google.cloud.vmwareengine.v1.NodeType",
+        "members": {
+          "families": {"class": "repeated"},
+          "diskSizeGb": {"class": "scalar"},
+          "virtualCpuCount": {"class": "scalar"},
+          "capabilities": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "memoryGb": {"class": "scalar"},
+          "totalCoreCount": {"class": "scalar"},
+          "nodeTypeId": {"class": "scalar"},
+          "availableCustomCoreCounts": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "kind": {"class": "enum", "zero": "KIND_UNSPECIFIED"}
+        }
+      },
+      "NodeTypeConfig": {
+        "message": "google.cloud.vmwareengine.v1.NodeTypeConfig",
+        "members": {
+          "nodeCount": {"class": "scalar"},
+          "customCoreCount": {"class": "scalar"}
+        }
+      },
+      "Nsx": {
+        "message": "google.cloud.vmwareengine.v1.Nsx",
+        "members": {
+          "internalIp": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "version": {"class": "scalar"},
+          "fqdn": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.vmwareengine.v1.OperationMetadata",
+        "members": {
+          "apiVersion": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "PeeringRoute": {
+        "message": "google.cloud.vmwareengine.v1.PeeringRoute",
+        "members": {
+          "direction": {"class": "enum", "zero": "DIRECTION_UNSPECIFIED"},
+          "priority": {"class": "scalar"},
+          "destRange": {"class": "scalar"},
+          "imported": {"class": "scalar"},
+          "nextHopRegion": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "auditConfigs": {"class": "repeated"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "Principal": {
+        "message": "google.cloud.vmwareengine.v1.Principal",
+        "members": {
+          "serviceAccount": {"class": "oneof", "oneof": "principal"},
+          "user": {"class": "oneof", "oneof": "principal"}
+        }
+      },
+      "PrivateCloud": {
+        "message": "google.cloud.vmwareengine.v1.PrivateCloud",
+        "members": {
+          "uid": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "type": {"class": "enum", "zero": "STANDARD"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "nsx": {"class": "message"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "managementCluster": {"class": "message"},
+          "description": {"class": "scalar"},
+          "vcenter": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "networkConfig": {"class": "message"},
+          "name": {"class": "scalar"},
+          "hcx": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        },
+        "unmatched": ["encryptionConfig"]
+      },
+      "PrivateConnection": {
+        "message": "google.cloud.vmwareengine.v1.PrivateConnection",
+        "members": {
+          "vmwareEngineNetwork": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "routingMode": {"class": "enum", "zero": "ROUTING_MODE_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "serviceNetwork": {"class": "scalar"},
+          "peeringId": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "peeringState": {"class": "enum", "zero": "PEERING_STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "vmwareEngineNetworkCanonical": {"class": "scalar"}
+        }
+      },
+      "RepairManagementDnsZoneBindingRequest": {
+        "message": "google.cloud.vmwareengine.v1.RepairManagementDnsZoneBindingRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "ResetNsxCredentialsRequest": {
+        "message": "google.cloud.vmwareengine.v1.ResetNsxCredentialsRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "ResetVcenterCredentialsRequest": {
+        "message": "google.cloud.vmwareengine.v1.ResetVcenterCredentialsRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "username": {"class": "scalar"}
+        }
+      },
+      "RevokeDnsBindPermissionRequest": {
+        "message": "google.cloud.vmwareengine.v1.RevokeDnsBindPermissionRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "principal": {"class": "message"}
+        }
+      },
+      "Schedule": {
+        "message": null,
+        "unmatched": ["constraints", "editWindow", "lastEditor", "startTime", "weeklyWindows"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "StretchedClusterConfig": {
+        "message": "google.cloud.vmwareengine.v1.StretchedClusterConfig",
+        "members": {
+          "preferredLocation": {"class": "scalar"},
+          "secondaryLocation": {"class": "scalar"}
+        },
+        "unmatched": ["preferredLocationPlacementGroup", "secondaryLocationPlacementGroup"]
+      },
+      "Subnet": {
+        "message": "google.cloud.vmwareengine.v1.Subnet",
+        "members": {
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "type": {"class": "scalar"},
+          "gatewayIp": {"class": "scalar"},
+          "vlanId": {"class": "scalar"},
+          "ipCidrRange": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "ThirdPartyFileService": {
+        "message": null,
+        "unmatched": ["fileShare", "network", "servers"]
+      },
+      "Thresholds": {
+        "message": "google.cloud.vmwareengine.v1.AutoscalingSettings.Thresholds",
+        "members": {
+          "scaleOut": {"class": "scalar"},
+          "scaleIn": {"class": "scalar"}
+        }
+      },
+      "TimeOfDay": {
+        "message": null,
+        "unmatched": ["hours", "minutes", "nanos", "seconds"]
+      },
+      "TimeWindow": {
+        "message": null,
+        "unmatched": ["dayOfWeek", "duration", "startTime"]
+      },
+      "UndeletePrivateCloudRequest": {
+        "message": "google.cloud.vmwareengine.v1.UndeletePrivateCloudRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "UnmountDatastoreRequest": {
+        "message": null,
+        "unmatched": ["datastore", "requestId", "validateOnly"]
+      },
+      "Upgrade": {
+        "message": null,
+        "unmatched": ["componentUpgrades", "createTime", "description", "endTime", "estimatedDuration", "etag", "name", "schedule", "startVersion", "state", "targetVersion", "type", "uid", "updateTime", "version"]
+      },
+      "Vcenter": {
+        "message": "google.cloud.vmwareengine.v1.Vcenter",
+        "members": {
+          "internalIp": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "fqdn": {"class": "scalar"}
+        }
+      },
+      "VmwareEngineNetwork": {
+        "message": "google.cloud.vmwareengine.v1.VmwareEngineNetwork",
+        "members": {
+          "name": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "vpcNetworks": {"class": "repeated"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "VmwareUpgradeComponent": {
+        "message": null,
+        "unmatched": ["componentType", "state"]
+      },
+      "VpcNetwork": {
+        "message": "google.cloud.vmwareengine.v1.VmwareEngineNetwork.VpcNetwork",
+        "members": {
+          "network": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "WeeklyTimeInterval": {
+        "message": null,
+        "unmatched": ["endDay", "endTime", "startDay", "startTime"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of vmwareengine:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "vmwareengine.projects.locations.datastores.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "vmwareengine.projects.locations.datastores.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "vmwareengine.projects.locations.datastores.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "vmwareengine.projects.locations.dnsBindPermission.grant": {
+      "response": "DnsBindPermission",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/GrantDnsBindPermission",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.dnsBindPermission.revoke": {
+      "response": "DnsBindPermission",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/RevokeDnsBindPermission",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.networkPeerings.create": {
+      "response": "NetworkPeering",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/CreateNetworkPeering",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.networkPeerings.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/DeleteNetworkPeering",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.networkPeerings.patch": {
+      "response": "NetworkPeering",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/UpdateNetworkPeering",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.networkPolicies.create": {
+      "response": "NetworkPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/CreateNetworkPolicy",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.networkPolicies.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/DeleteNetworkPolicy",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.networkPolicies.externalAccessRules.create": {
+      "response": "ExternalAccessRule",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/CreateExternalAccessRule",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.networkPolicies.externalAccessRules.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/DeleteExternalAccessRule",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.networkPolicies.externalAccessRules.patch": {
+      "response": "ExternalAccessRule",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/UpdateExternalAccessRule",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.networkPolicies.patch": {
+      "response": "NetworkPolicy",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/UpdateNetworkPolicy",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.clusters.create": {
+      "response": "Cluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/CreateCluster",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.clusters.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/DeleteCluster",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.clusters.mountDatastore": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "vmwareengine.projects.locations.privateClouds.clusters.patch": {
+      "response": "Cluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/UpdateCluster",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.clusters.unmountDatastore": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "vmwareengine.projects.locations.privateClouds.create": {
+      "response": "PrivateCloud",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/CreatePrivateCloud",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.delete": {
+      "response": "PrivateCloud",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/DeletePrivateCloud",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.externalAddresses.create": {
+      "response": "ExternalAddress",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/CreateExternalAddress",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.externalAddresses.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/DeleteExternalAddress",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.externalAddresses.patch": {
+      "response": "ExternalAddress",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/UpdateExternalAddress",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.hcxActivationKeys.create": {
+      "response": "HcxActivationKey",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/CreateHcxActivationKey",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.loggingServers.create": {
+      "response": "LoggingServer",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/CreateLoggingServer",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.loggingServers.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/DeleteLoggingServer",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.loggingServers.patch": {
+      "response": "LoggingServer",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/UpdateLoggingServer",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.managementDnsZoneBindings.create": {
+      "response": "ManagementDnsZoneBinding",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/CreateManagementDnsZoneBinding",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.managementDnsZoneBindings.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/DeleteManagementDnsZoneBinding",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.managementDnsZoneBindings.patch": {
+      "response": "ManagementDnsZoneBinding",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/UpdateManagementDnsZoneBinding",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.managementDnsZoneBindings.repair": {
+      "response": "ManagementDnsZoneBinding",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/RepairManagementDnsZoneBinding",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.migrateManagementVms": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "vmwareengine.projects.locations.privateClouds.patch": {
+      "response": "PrivateCloud",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/UpdatePrivateCloud",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.privateCloudDeletionNow": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "vmwareengine.projects.locations.privateClouds.resetNsxCredentials": {
+      "response": "PrivateCloud",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/ResetNsxCredentials",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.resetVcenterCredentials": {
+      "response": "PrivateCloud",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/ResetVcenterCredentials",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.subnets.patch": {
+      "response": "Subnet",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/UpdateSubnet",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.undelete": {
+      "response": "PrivateCloud",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/UndeletePrivateCloud",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.updateDnsForwarding": {
+      "response": "DnsForwarding",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/UpdateDnsForwarding",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateClouds.upgrades.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "vmwareengine.projects.locations.privateConnections.create": {
+      "response": "PrivateConnection",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/CreatePrivateConnection",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateConnections.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/DeletePrivateConnection",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.privateConnections.patch": {
+      "response": "PrivateConnection",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/UpdatePrivateConnection",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.vmwareEngineNetworks.create": {
+      "response": "VmwareEngineNetwork",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/CreateVmwareEngineNetwork",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.vmwareEngineNetworks.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/DeleteVmwareEngineNetwork",
+      "match": "path"
+    },
+    "vmwareengine.projects.locations.vmwareEngineNetworks.patch": {
+      "response": "VmwareEngineNetwork",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vmwareengine.v1.VmwareEngine/UpdateVmwareEngineNetwork",
+      "match": "path"
+    }
+  }
+}

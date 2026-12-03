@@ -1,0 +1,425 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of managedidentities:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.managedidentities.v1"
+    ],
+    "schemas": {
+      "AttachTrustRequest": {
+        "message": "google.cloud.managedidentities.v1.AttachTrustRequest",
+        "members": {
+          "trust": {"class": "message"}
+        }
+      },
+      "Backup": {
+        "message": null,
+        "unmatched": ["createTime", "labels", "name", "state", "statusMessage", "type", "updateTime"]
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "Certificate": {
+        "message": null,
+        "unmatched": ["expireTime", "issuingCertificate", "subject", "subjectAlternativeName", "thumbprint"]
+      },
+      "CheckMigrationPermissionResponse": {
+        "message": null,
+        "unmatched": ["onpremDomains", "state"]
+      },
+      "DailyCycle": {
+        "message": null,
+        "unmatched": ["duration", "startTime"]
+      },
+      "Date": {
+        "message": null,
+        "unmatched": ["day", "month", "year"]
+      },
+      "DenyMaintenancePeriod": {
+        "message": null,
+        "unmatched": ["endDate", "startDate", "time"]
+      },
+      "DetachTrustRequest": {
+        "message": "google.cloud.managedidentities.v1.DetachTrustRequest",
+        "members": {
+          "trust": {"class": "message"}
+        }
+      },
+      "Domain": {
+        "message": "google.cloud.managedidentities.v1.Domain",
+        "members": {
+          "reservedIpRange": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "authorizedNetworks": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "locations": {"class": "repeated"},
+          "fqdn": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "trusts": {"class": "repeated"},
+          "statusMessage": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "admin": {"class": "scalar"}
+        },
+        "unmatched": ["auditLogsEnabled"]
+      },
+      "DomainJoinMachineRequest": {
+        "message": null,
+        "unmatched": ["force", "ouName", "vmIdToken"]
+      },
+      "DomainJoinMachineResponse": {
+        "message": null,
+        "unmatched": ["domainJoinBlob"]
+      },
+      "EnableMigrationRequest": {
+        "message": null,
+        "unmatched": ["migratingDomains"]
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "title": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"}
+        }
+      },
+      "ExtendSchemaRequest": {
+        "message": null,
+        "unmatched": ["description", "fileContents", "gcsPath"]
+      },
+      "GoogleCloudManagedidentitiesV1OpMetadata": {
+        "message": "google.cloud.managedidentities.v1.OpMetadata",
+        "members": {
+          "target": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedCancellation": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudManagedidentitiesV1alpha1OpMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "createTime", "endTime", "requestedCancellation", "target", "verb"]
+      },
+      "GoogleCloudManagedidentitiesV1beta1OpMetadata": {
+        "message": "google.cloud.managedidentities.v1beta1.OpMetadata",
+        "members": {
+          "apiVersion": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedCancellation": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "target": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1Instance": {
+        "message": null,
+        "unmatched": ["consumerDefinedName", "consumerProjectNumber", "createTime", "instanceType", "labels", "maintenancePolicyNames", "maintenanceSchedules", "maintenanceSettings", "name", "notificationParameters", "producerMetadata", "provisionedResources", "slmInstanceTemplate", "sloMetadata", "softwareVersions", "state", "tenantProjectId", "updateTime"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1MaintenanceSchedule": {
+        "message": null,
+        "unmatched": ["canReschedule", "endTime", "rolloutManagementPolicy", "scheduleDeadlineTime", "startTime"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1MaintenanceSettings": {
+        "message": null,
+        "unmatched": ["exclude", "isRollback", "maintenancePolicies"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1NodeSloMetadata": {
+        "message": null,
+        "unmatched": ["location", "nodeId", "perSliEligibility"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1NotificationParameter": {
+        "message": null,
+        "unmatched": ["values"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1PerSliSloEligibility": {
+        "message": null,
+        "unmatched": ["eligibilities"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1ProvisionedResource": {
+        "message": null,
+        "unmatched": ["resourceType", "resourceUrl"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1SloEligibility": {
+        "message": null,
+        "unmatched": ["eligible", "reason"]
+      },
+      "GoogleCloudSaasacceleratorManagementProvidersV1SloMetadata": {
+        "message": null,
+        "unmatched": ["nodes", "perSliEligibility", "tier"]
+      },
+      "LDAPSSettings": {
+        "message": null,
+        "unmatched": ["certificate", "certificatePassword", "certificatePfx", "name", "state", "updateTime"]
+      },
+      "ListBackupsResponse": {
+        "message": null,
+        "unmatched": ["backups", "nextPageToken", "unreachable"]
+      },
+      "ListDomainsResponse": {
+        "message": "google.cloud.managedidentities.v1.ListDomainsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "domains": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListPeeringsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "peerings", "unreachable"]
+      },
+      "ListSqlIntegrationsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "sqlIntegrations", "unreachable"]
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "locationId": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "MaintenancePolicy": {
+        "message": null,
+        "unmatched": ["createTime", "description", "labels", "name", "state", "updatePolicy", "updateTime"]
+      },
+      "MaintenanceWindow": {
+        "message": null,
+        "unmatched": ["dailyCycle", "weeklyCycle"]
+      },
+      "OnPremDomainDetails": {
+        "message": null,
+        "unmatched": ["disableSidFiltering", "domainName"]
+      },
+      "OnPremDomainSIDDetails": {
+        "message": null,
+        "unmatched": ["name", "sidFilteringState"]
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "cancelRequested", "createTime", "endTime", "statusDetail", "target", "verb"]
+      },
+      "Peering": {
+        "message": null,
+        "unmatched": ["authorizedNetwork", "createTime", "domainResource", "labels", "name", "state", "statusMessage", "updateTime"]
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "version": {"class": "scalar"},
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "ReconfigureTrustRequest": {
+        "message": "google.cloud.managedidentities.v1.ReconfigureTrustRequest",
+        "members": {
+          "targetDomainName": {"class": "scalar"},
+          "targetDnsIpAddresses": {"class": "repeated"}
+        }
+      },
+      "ResetAdminPasswordResponse": {
+        "message": "google.cloud.managedidentities.v1.ResetAdminPasswordResponse",
+        "members": {
+          "password": {"class": "scalar"}
+        }
+      },
+      "RestoreDomainRequest": {
+        "message": null,
+        "unmatched": ["backupId"]
+      },
+      "Schedule": {
+        "message": null,
+        "unmatched": ["day", "duration", "startTime"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"}
+        }
+      },
+      "SqlIntegration": {
+        "message": null,
+        "unmatched": ["createTime", "name", "sqlInstance", "state", "updateTime"]
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TimeOfDay": {
+        "message": null,
+        "unmatched": ["hours", "minutes", "nanos", "seconds"]
+      },
+      "Trust": {
+        "message": "google.cloud.managedidentities.v1.Trust",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "targetDnsIpAddresses": {"class": "repeated"},
+          "lastTrustHeartbeatTime": {"class": "message", "wkt": "Timestamp"},
+          "trustDirection": {"class": "enum", "zero": "TRUST_DIRECTION_UNSPECIFIED"},
+          "trustHandshakeSecret": {"class": "scalar"},
+          "stateDescription": {"class": "scalar"},
+          "targetDomainName": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "trustType": {"class": "enum", "zero": "TRUST_TYPE_UNSPECIFIED"},
+          "selectiveAuthentication": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "UpdatePolicy": {
+        "message": null,
+        "unmatched": ["channel", "denyMaintenancePeriods", "window"]
+      },
+      "ValidateTrustRequest": {
+        "message": "google.cloud.managedidentities.v1.ValidateTrustRequest",
+        "members": {
+          "trust": {"class": "message"}
+        }
+      },
+      "WeeklyCycle": {
+        "message": null,
+        "unmatched": ["schedule"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of managedidentities:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "managedidentities.projects.locations.global.domains.attachTrust": {
+      "response": "Domain",
+      "metadata": "GoogleCloudManagedidentitiesV1OpMetadata",
+      "rpc": "google.cloud.managedidentities.v1.ManagedIdentitiesService/AttachTrust",
+      "match": "path"
+    },
+    "managedidentities.projects.locations.global.domains.backups.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "managedidentities.projects.locations.global.domains.backups.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "managedidentities.projects.locations.global.domains.backups.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "managedidentities.projects.locations.global.domains.create": {
+      "response": "Domain",
+      "metadata": "GoogleCloudManagedidentitiesV1OpMetadata",
+      "rpc": "google.cloud.managedidentities.v1.ManagedIdentitiesService/CreateMicrosoftAdDomain",
+      "match": "path"
+    },
+    "managedidentities.projects.locations.global.domains.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudManagedidentitiesV1OpMetadata",
+      "rpc": "google.cloud.managedidentities.v1.ManagedIdentitiesService/DeleteDomain",
+      "match": "path"
+    },
+    "managedidentities.projects.locations.global.domains.detachTrust": {
+      "response": "Domain",
+      "metadata": "GoogleCloudManagedidentitiesV1OpMetadata",
+      "rpc": "google.cloud.managedidentities.v1.ManagedIdentitiesService/DetachTrust",
+      "match": "path"
+    },
+    "managedidentities.projects.locations.global.domains.disableMigration": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "managedidentities.projects.locations.global.domains.enableMigration": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "managedidentities.projects.locations.global.domains.extendSchema": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "managedidentities.projects.locations.global.domains.patch": {
+      "response": "Domain",
+      "metadata": "GoogleCloudManagedidentitiesV1OpMetadata",
+      "rpc": "google.cloud.managedidentities.v1.ManagedIdentitiesService/UpdateDomain",
+      "match": "path"
+    },
+    "managedidentities.projects.locations.global.domains.reconfigureTrust": {
+      "response": "Domain",
+      "metadata": "GoogleCloudManagedidentitiesV1OpMetadata",
+      "rpc": "google.cloud.managedidentities.v1.ManagedIdentitiesService/ReconfigureTrust",
+      "match": "path"
+    },
+    "managedidentities.projects.locations.global.domains.restore": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "managedidentities.projects.locations.global.domains.updateLdapssettings": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "managedidentities.projects.locations.global.domains.validateTrust": {
+      "response": "Domain",
+      "metadata": "GoogleCloudManagedidentitiesV1OpMetadata",
+      "rpc": "google.cloud.managedidentities.v1.ManagedIdentitiesService/ValidateTrust",
+      "match": "path"
+    },
+    "managedidentities.projects.locations.global.peerings.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "managedidentities.projects.locations.global.peerings.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "managedidentities.projects.locations.global.peerings.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

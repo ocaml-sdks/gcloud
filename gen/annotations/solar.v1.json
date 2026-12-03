@@ -1,0 +1,232 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of solar:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.maps.solar.v1"
+    ],
+    "schemas": {
+      "BuildingInsights": {
+        "message": "google.maps.solar.v1.BuildingInsights",
+        "members": {
+          "imageryQuality": {"class": "enum", "zero": "IMAGERY_QUALITY_UNSPECIFIED"},
+          "administrativeArea": {"class": "scalar"},
+          "statisticalArea": {"class": "scalar"},
+          "center": {"class": "message"},
+          "imageryDate": {"class": "message"},
+          "detectedArrays": {"class": "message"},
+          "imageryProcessedDate": {"class": "message"},
+          "regionCode": {"class": "scalar"},
+          "postalCode": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "boundingBox": {"class": "message"},
+          "solarPotential": {"class": "message"}
+        }
+      },
+      "BuildingInsightsDetectedArrays": {
+        "message": "google.maps.solar.v1.BuildingInsights.DetectedArrays",
+        "members": {
+          "latestCaptureDate": {"class": "message"},
+          "arrays": {"class": "repeated"},
+          "detectionStatus": {"class": "enum", "zero": "DETECTION_STATUS_UNSPECIFIED"}
+        }
+      },
+      "BuildingInsightsDetectedArraysSolarArray": {
+        "message": "google.maps.solar.v1.BuildingInsights.DetectedArrays.SolarArray",
+        "members": {
+          "polygonGeojson": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "CashPurchaseSavings": {
+        "message": "google.maps.solar.v1.CashPurchaseSavings",
+        "members": {
+          "rebateValue": {"class": "message"},
+          "savings": {"class": "message"},
+          "paybackYears": {"class": "optional"},
+          "outOfPocketCost": {"class": "message"},
+          "upfrontCost": {"class": "message"}
+        }
+      },
+      "DataLayers": {
+        "message": "google.maps.solar.v1.DataLayers",
+        "members": {
+          "imageryDate": {"class": "message"},
+          "rgbUrl": {"class": "scalar"},
+          "imageryProcessedDate": {"class": "message"},
+          "monthlyFluxUrl": {"class": "scalar"},
+          "dsmUrl": {"class": "scalar"},
+          "hourlyShadeUrls": {"class": "repeated"},
+          "imageryQuality": {"class": "enum", "zero": "IMAGERY_QUALITY_UNSPECIFIED"},
+          "maskUrl": {"class": "scalar"},
+          "annualFluxUrl": {"class": "scalar"}
+        }
+      },
+      "Date": {
+        "message": "google.type.Date",
+        "members": {
+          "month": {"class": "scalar"},
+          "year": {"class": "scalar"},
+          "day": {"class": "scalar"}
+        }
+      },
+      "FinancedPurchaseSavings": {
+        "message": "google.maps.solar.v1.FinancedPurchaseSavings",
+        "members": {
+          "annualLoanPayment": {"class": "message"},
+          "rebateValue": {"class": "message"},
+          "loanInterestRate": {"class": "scalar"},
+          "savings": {"class": "message"}
+        }
+      },
+      "FinancialAnalysis": {
+        "message": "google.maps.solar.v1.FinancialAnalysis",
+        "members": {
+          "panelConfigIndex": {"class": "optional"},
+          "cashPurchaseSavings": {"class": "message"},
+          "financialDetails": {"class": "message"},
+          "defaultBill": {"class": "scalar"},
+          "leasingSavings": {"class": "message"},
+          "monthlyBill": {"class": "message"},
+          "financedPurchaseSavings": {"class": "message"},
+          "averageKwhPerMonth": {"class": "scalar"}
+        }
+      },
+      "FinancialDetails": {
+        "message": "google.maps.solar.v1.FinancialDetails",
+        "members": {
+          "netMeteringAllowed": {"class": "scalar"},
+          "federalIncentive": {"class": "message"},
+          "initialAcKwhPerYear": {"class": "scalar"},
+          "percentageExportedToGrid": {"class": "optional"},
+          "costOfElectricityWithoutSolar": {"class": "message"},
+          "remainingLifetimeUtilityBill": {"class": "message"},
+          "utilityIncentive": {"class": "message"},
+          "lifetimeSrecTotal": {"class": "message"},
+          "solarPercentage": {"class": "optional"},
+          "stateIncentive": {"class": "message"}
+        }
+      },
+      "HttpBody": {
+        "message": "google.api.HttpBody",
+        "members": {
+          "extensions": {"class": "repeated"},
+          "contentType": {"class": "scalar"},
+          "data": {"class": "scalar"}
+        }
+      },
+      "LatLng": {
+        "message": "google.type.LatLng",
+        "members": {
+          "latitude": {"class": "scalar"},
+          "longitude": {"class": "scalar"}
+        }
+      },
+      "LatLngBox": {
+        "message": "google.maps.solar.v1.LatLngBox",
+        "members": {
+          "sw": {"class": "message"},
+          "ne": {"class": "message"}
+        }
+      },
+      "LeasingSavings": {
+        "message": "google.maps.solar.v1.LeasingSavings",
+        "members": {
+          "leasesAllowed": {"class": "scalar"},
+          "leasesSupported": {"class": "scalar"},
+          "savings": {"class": "message"},
+          "annualLeasingCost": {"class": "message"}
+        }
+      },
+      "Money": {
+        "message": "google.type.Money",
+        "members": {
+          "currencyCode": {"class": "scalar"},
+          "units": {"class": "scalar"},
+          "nanos": {"class": "scalar"}
+        }
+      },
+      "Obstacle": {
+        "message": null,
+        "unmatched": ["polygonGeojson"]
+      },
+      "RoofSegmentSizeAndSunshineStats": {
+        "message": "google.maps.solar.v1.RoofSegmentSizeAndSunshineStats",
+        "members": {
+          "pitchDegrees": {"class": "optional"},
+          "azimuthDegrees": {"class": "optional"},
+          "boundingBox": {"class": "message"},
+          "planeHeightAtCenterMeters": {"class": "optional"},
+          "center": {"class": "message"},
+          "stats": {"class": "message"}
+        },
+        "unmatched": ["polygonGeojson"]
+      },
+      "RoofSegmentSummary": {
+        "message": "google.maps.solar.v1.RoofSegmentSummary",
+        "members": {
+          "segmentIndex": {"class": "optional"},
+          "yearlyEnergyDcKwh": {"class": "scalar"},
+          "azimuthDegrees": {"class": "optional"},
+          "pitchDegrees": {"class": "optional"},
+          "panelsCount": {"class": "scalar"}
+        }
+      },
+      "SavingsOverTime": {
+        "message": "google.maps.solar.v1.SavingsOverTime",
+        "members": {
+          "savingsLifetime": {"class": "message"},
+          "presentValueOfSavingsLifetime": {"class": "message"},
+          "financiallyViable": {"class": "scalar"},
+          "savingsYear1": {"class": "message"},
+          "presentValueOfSavingsYear20": {"class": "message"},
+          "savingsYear20": {"class": "message"}
+        }
+      },
+      "SizeAndSunshineStats": {
+        "message": "google.maps.solar.v1.SizeAndSunshineStats",
+        "members": {
+          "sunshineQuantiles": {"class": "repeated"},
+          "areaMeters2": {"class": "scalar"},
+          "groundAreaMeters2": {"class": "scalar"}
+        }
+      },
+      "SolarPanel": {
+        "message": "google.maps.solar.v1.SolarPanel",
+        "members": {
+          "orientation": {"class": "enum", "zero": "SOLAR_PANEL_ORIENTATION_UNSPECIFIED"},
+          "segmentIndex": {"class": "optional"},
+          "center": {"class": "message"},
+          "yearlyEnergyDcKwh": {"class": "scalar"}
+        }
+      },
+      "SolarPanelConfig": {
+        "message": "google.maps.solar.v1.SolarPanelConfig",
+        "members": {
+          "panelsCount": {"class": "scalar"},
+          "yearlyEnergyDcKwh": {"class": "scalar"},
+          "roofSegmentSummaries": {"class": "repeated"}
+        }
+      },
+      "SolarPotential": {
+        "message": "google.maps.solar.v1.SolarPotential",
+        "members": {
+          "maxArrayPanelsCount": {"class": "scalar"},
+          "financialAnalyses": {"class": "repeated"},
+          "roofSegmentStats": {"class": "repeated"},
+          "wholeRoofStats": {"class": "message"},
+          "panelCapacityWatts": {"class": "scalar"},
+          "panelLifetimeYears": {"class": "scalar"},
+          "maxSunshineHoursPerYear": {"class": "scalar"},
+          "panelHeightMeters": {"class": "scalar"},
+          "panelWidthMeters": {"class": "scalar"},
+          "maxArrayAreaMeters2": {"class": "scalar"},
+          "buildingStats": {"class": "message"},
+          "solarPanelConfigs": {"class": "repeated"},
+          "carbonOffsetFactorKgPerMwh": {"class": "scalar"},
+          "solarPanels": {"class": "repeated"}
+        },
+        "unmatched": ["obstacles"]
+      }
+    }
+  }
+}

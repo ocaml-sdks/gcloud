@@ -1,0 +1,726 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of testing:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.devtools.testing.v1"
+    ],
+    "schemas": {
+      "Account": {
+        "message": "google.devtools.testing.v1.Account",
+        "members": {
+          "googleAuto": {"class": "oneof", "oneof": "account_type"}
+        }
+      },
+      "AndroidDevice": {
+        "message": "google.devtools.testing.v1.AndroidDevice",
+        "members": {
+          "androidModelId": {"class": "scalar"},
+          "orientation": {"class": "scalar"},
+          "locale": {"class": "scalar"},
+          "androidVersionId": {"class": "scalar"}
+        }
+      },
+      "AndroidDeviceCatalog": {
+        "message": "google.devtools.testing.v1.AndroidDeviceCatalog",
+        "members": {
+          "models": {"class": "repeated"},
+          "runtimeConfiguration": {"class": "message"},
+          "versions": {"class": "repeated"}
+        }
+      },
+      "AndroidDeviceList": {
+        "message": "google.devtools.testing.v1.AndroidDeviceList",
+        "members": {
+          "androidDevices": {"class": "repeated"}
+        }
+      },
+      "AndroidInstrumentationTest": {
+        "message": "google.devtools.testing.v1.AndroidInstrumentationTest",
+        "members": {
+          "testRunnerClass": {"class": "scalar"},
+          "testTargets": {"class": "repeated"},
+          "appBundle": {"class": "oneof", "oneof": "app_under_test"},
+          "appPackageId": {"class": "scalar"},
+          "orchestratorOption": {"class": "enum", "zero": "ORCHESTRATOR_OPTION_UNSPECIFIED"},
+          "testApk": {"class": "message"},
+          "appApk": {"class": "oneof", "oneof": "app_under_test"},
+          "shardingOption": {"class": "message"},
+          "testPackageId": {"class": "scalar"}
+        },
+        "unmatched": ["instrumentInPrivateComputeCore"]
+      },
+      "AndroidMatrix": {
+        "message": "google.devtools.testing.v1.AndroidMatrix",
+        "members": {
+          "orientations": {"class": "repeated"},
+          "androidModelIds": {"class": "repeated"},
+          "androidVersionIds": {"class": "repeated"},
+          "locales": {"class": "repeated"}
+        }
+      },
+      "AndroidModel": {
+        "message": "google.devtools.testing.v1.AndroidModel",
+        "members": {
+          "accessDeniedReasons": {"class": "repeated"},
+          "supportedVersionIds": {"class": "repeated"},
+          "labInfo": {"class": "message"},
+          "name": {"class": "scalar"},
+          "perVersionInfo": {"class": "repeated"},
+          "tags": {"class": "repeated"},
+          "screenX": {"class": "scalar"},
+          "screenDensity": {"class": "scalar"},
+          "codename": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "supportedAbis": {"class": "repeated"},
+          "brand": {"class": "scalar"},
+          "screenY": {"class": "scalar"},
+          "lowFpsVideoRecording": {"class": "scalar"},
+          "thumbnailUrl": {"class": "scalar"},
+          "form": {"class": "enum", "zero": "DEVICE_FORM_UNSPECIFIED"},
+          "manufacturer": {"class": "scalar"},
+          "formFactor": {"class": "enum", "zero": "DEVICE_FORM_FACTOR_UNSPECIFIED"}
+        }
+      },
+      "AndroidRoboTest": {
+        "message": "google.devtools.testing.v1.AndroidRoboTest",
+        "members": {
+          "appBundle": {"class": "oneof", "oneof": "app_under_test"},
+          "appApk": {"class": "oneof", "oneof": "app_under_test"},
+          "appInitialActivity": {"class": "scalar"},
+          "startingIntents": {"class": "repeated"},
+          "roboDirectives": {"class": "repeated"},
+          "roboScript": {"class": "message"},
+          "appPackageId": {"class": "scalar"},
+          "maxDepth": {"class": "scalar"},
+          "maxSteps": {"class": "scalar"},
+          "roboMode": {"class": "enum", "zero": "ROBO_MODE_UNSPECIFIED"}
+        }
+      },
+      "AndroidRuntimeConfiguration": {
+        "message": "google.devtools.testing.v1.AndroidRuntimeConfiguration",
+        "members": {
+          "locales": {"class": "repeated"},
+          "orientations": {"class": "repeated"}
+        }
+      },
+      "AndroidTestLoop": {
+        "message": "google.devtools.testing.v1.AndroidTestLoop",
+        "members": {
+          "appApk": {"class": "oneof", "oneof": "app_under_test"},
+          "appPackageId": {"class": "scalar"},
+          "scenarioLabels": {"class": "repeated"},
+          "appBundle": {"class": "oneof", "oneof": "app_under_test"},
+          "scenarios": {"class": "repeated"}
+        }
+      },
+      "AndroidVersion": {
+        "message": "google.devtools.testing.v1.AndroidVersion",
+        "members": {
+          "versionString": {"class": "scalar"},
+          "codeName": {"class": "scalar"},
+          "releaseDate": {"class": "message"},
+          "tags": {"class": "repeated"},
+          "apiLevel": {"class": "scalar"},
+          "distribution": {"class": "message"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "Apk": {
+        "message": "google.devtools.testing.v1.Apk",
+        "members": {
+          "packageName": {"class": "scalar"},
+          "location": {"class": "message"}
+        }
+      },
+      "ApkDetail": {
+        "message": "google.devtools.testing.v1.ApkDetail",
+        "members": {
+          "apkManifest": {"class": "message"}
+        }
+      },
+      "ApkManifest": {
+        "message": "google.devtools.testing.v1.ApkManifest",
+        "members": {
+          "maxSdkVersion": {"class": "scalar"},
+          "minSdkVersion": {"class": "scalar"},
+          "metadata": {"class": "repeated"},
+          "versionCode": {"class": "scalar"},
+          "targetSdkVersion": {"class": "scalar"},
+          "versionName": {"class": "scalar"},
+          "usesPermission": {"class": "repeated"},
+          "applicationLabel": {"class": "scalar"},
+          "usesPermissionTags": {"class": "repeated"},
+          "usesFeature": {"class": "repeated"},
+          "services": {"class": "repeated"},
+          "packageName": {"class": "scalar"},
+          "intentFilters": {"class": "repeated"}
+        }
+      },
+      "ApkSplits": {
+        "message": null,
+        "unmatched": ["bundleSplits"]
+      },
+      "AppBundle": {
+        "message": "google.devtools.testing.v1.AppBundle",
+        "members": {
+          "bundleLocation": {"class": "oneof", "oneof": "bundle"}
+        },
+        "unmatched": ["apks"]
+      },
+      "CancelTestMatrixResponse": {
+        "message": "google.devtools.testing.v1.CancelTestMatrixResponse",
+        "members": {
+          "testState": {"class": "enum", "zero": "TEST_STATE_UNSPECIFIED"}
+        }
+      },
+      "ClientInfo": {
+        "message": "google.devtools.testing.v1.ClientInfo",
+        "members": {
+          "clientInfoDetails": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ClientInfoDetail": {
+        "message": "google.devtools.testing.v1.ClientInfoDetail",
+        "members": {
+          "value": {"class": "scalar"},
+          "key": {"class": "scalar"}
+        }
+      },
+      "Date": {
+        "message": "google.type.Date",
+        "members": {
+          "day": {"class": "scalar"},
+          "month": {"class": "scalar"},
+          "year": {"class": "scalar"}
+        }
+      },
+      "DeviceFile": {
+        "message": "google.devtools.testing.v1.DeviceFile",
+        "members": {
+          "regularFile": {"class": "oneof", "oneof": "device_file"},
+          "obbFile": {"class": "oneof", "oneof": "device_file"}
+        }
+      },
+      "DeviceIpBlock": {
+        "message": "google.devtools.testing.v1.DeviceIpBlock",
+        "members": {
+          "form": {"class": "enum", "zero": "DEVICE_FORM_UNSPECIFIED"},
+          "block": {"class": "scalar"},
+          "addedDate": {"class": "message"}
+        }
+      },
+      "DeviceIpBlockCatalog": {
+        "message": "google.devtools.testing.v1.DeviceIpBlockCatalog",
+        "members": {
+          "ipBlocks": {"class": "repeated"}
+        }
+      },
+      "DeviceSession": {
+        "message": "google.devtools.testing.v1.DeviceSession",
+        "members": {
+          "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"},
+          "stateHistories": {"class": "repeated"},
+          "inactivityTimeout": {"class": "message", "wkt": "Duration"},
+          "displayName": {"class": "scalar"},
+          "activeStartTime": {"class": "message", "wkt": "Timestamp"},
+          "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"},
+          "androidDevice": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "SESSION_STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "DirectAccessVersionInfo": {
+        "message": "google.devtools.testing.v1.DirectAccessVersionInfo",
+        "members": {
+          "directAccessSupported": {"class": "scalar"},
+          "minimumAndroidStudioVersion": {"class": "scalar"}
+        }
+      },
+      "Distribution": {
+        "message": "google.devtools.testing.v1.Distribution",
+        "members": {
+          "measurementTime": {"class": "message", "wkt": "Timestamp"},
+          "marketShare": {"class": "scalar"}
+        }
+      },
+      "Environment": {
+        "message": "google.devtools.testing.v1.Environment",
+        "members": {
+          "androidDevice": {"class": "oneof", "oneof": "environment"},
+          "iosDevice": {"class": "oneof", "oneof": "environment"}
+        }
+      },
+      "EnvironmentMatrix": {
+        "message": "google.devtools.testing.v1.EnvironmentMatrix",
+        "members": {
+          "androidMatrix": {"class": "oneof", "oneof": "environment_matrix"},
+          "iosDeviceList": {"class": "oneof", "oneof": "environment_matrix"},
+          "androidDeviceList": {"class": "oneof", "oneof": "environment_matrix"}
+        }
+      },
+      "EnvironmentVariable": {
+        "message": "google.devtools.testing.v1.EnvironmentVariable",
+        "members": {
+          "value": {"class": "scalar"},
+          "key": {"class": "scalar"}
+        }
+      },
+      "FileReference": {
+        "message": "google.devtools.testing.v1.FileReference",
+        "members": {
+          "gcsPath": {"class": "oneof", "oneof": "file"}
+        }
+      },
+      "GetApkDetailsResponse": {
+        "message": "google.devtools.testing.v1.GetApkDetailsResponse",
+        "members": {
+          "apkDetail": {"class": "message"}
+        }
+      },
+      "GoogleCloudStorage": {
+        "message": "google.devtools.testing.v1.GoogleCloudStorage",
+        "members": {
+          "gcsPath": {"class": "scalar"}
+        }
+      },
+      "IntentFilter": {
+        "message": "google.devtools.testing.v1.IntentFilter",
+        "members": {
+          "categoryNames": {"class": "repeated"},
+          "mimeType": {"class": "scalar"},
+          "actionNames": {"class": "repeated"}
+        }
+      },
+      "IosDevice": {
+        "message": "google.devtools.testing.v1.IosDevice",
+        "members": {
+          "iosVersionId": {"class": "scalar"},
+          "orientation": {"class": "scalar"},
+          "iosModelId": {"class": "scalar"},
+          "locale": {"class": "scalar"}
+        }
+      },
+      "IosDeviceCatalog": {
+        "message": "google.devtools.testing.v1.IosDeviceCatalog",
+        "members": {
+          "models": {"class": "repeated"},
+          "versions": {"class": "repeated"},
+          "runtimeConfiguration": {"class": "message"},
+          "xcodeVersions": {"class": "repeated"}
+        }
+      },
+      "IosDeviceFile": {
+        "message": "google.devtools.testing.v1.IosDeviceFile",
+        "members": {
+          "content": {"class": "message"},
+          "devicePath": {"class": "scalar"},
+          "bundleId": {"class": "scalar"}
+        }
+      },
+      "IosDeviceList": {
+        "message": "google.devtools.testing.v1.IosDeviceList",
+        "members": {
+          "iosDevices": {"class": "repeated"}
+        }
+      },
+      "IosModel": {
+        "message": "google.devtools.testing.v1.IosModel",
+        "members": {
+          "name": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "screenX": {"class": "scalar"},
+          "deviceCapabilities": {"class": "repeated"},
+          "formFactor": {"class": "enum", "zero": "DEVICE_FORM_FACTOR_UNSPECIFIED"},
+          "supportedVersionIds": {"class": "repeated"},
+          "tags": {"class": "repeated"},
+          "screenDensity": {"class": "scalar"},
+          "perVersionInfo": {"class": "repeated"},
+          "screenY": {"class": "scalar"}
+        }
+      },
+      "IosRoboTest": {
+        "message": "google.devtools.testing.v1.IosRoboTest",
+        "members": {
+          "appIpa": {"class": "message"},
+          "roboScript": {"class": "message"},
+          "appBundleId": {"class": "scalar"}
+        }
+      },
+      "IosRuntimeConfiguration": {
+        "message": "google.devtools.testing.v1.IosRuntimeConfiguration",
+        "members": {
+          "locales": {"class": "repeated"},
+          "orientations": {"class": "repeated"}
+        }
+      },
+      "IosTestLoop": {
+        "message": "google.devtools.testing.v1.IosTestLoop",
+        "members": {
+          "appBundleId": {"class": "scalar"},
+          "scenarios": {"class": "repeated"},
+          "appIpa": {"class": "message"}
+        }
+      },
+      "IosTestSetup": {
+        "message": "google.devtools.testing.v1.IosTestSetup",
+        "members": {
+          "additionalIpas": {"class": "repeated"},
+          "pullDirectories": {"class": "repeated"},
+          "pushFiles": {"class": "repeated"},
+          "networkProfile": {"class": "scalar"}
+        }
+      },
+      "IosVersion": {
+        "message": "google.devtools.testing.v1.IosVersion",
+        "members": {
+          "tags": {"class": "repeated"},
+          "minorVersion": {"class": "scalar"},
+          "supportedXcodeVersionIds": {"class": "repeated"},
+          "id": {"class": "scalar"},
+          "majorVersion": {"class": "scalar"}
+        }
+      },
+      "IosXcTest": {
+        "message": "google.devtools.testing.v1.IosXcTest",
+        "members": {
+          "testsZip": {"class": "message"},
+          "xctestrun": {"class": "message"},
+          "xcodeVersion": {"class": "scalar"},
+          "testSpecialEntitlements": {"class": "scalar"},
+          "appBundleId": {"class": "scalar"}
+        }
+      },
+      "LabInfo": {
+        "message": "google.devtools.testing.v1.LabInfo",
+        "members": {
+          "name": {"class": "scalar"},
+          "regionCode": {"class": "scalar"}
+        }
+      },
+      "ListDeviceSessionsResponse": {
+        "message": "google.devtools.testing.v1.ListDeviceSessionsResponse",
+        "members": {
+          "deviceSessions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Locale": {
+        "message": "google.devtools.testing.v1.Locale",
+        "members": {
+          "name": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "tags": {"class": "repeated"},
+          "region": {"class": "scalar"}
+        }
+      },
+      "ManualSharding": {
+        "message": "google.devtools.testing.v1.ManualSharding",
+        "members": {
+          "testTargetsForShard": {"class": "repeated"}
+        }
+      },
+      "MatrixErrorDetail": {
+        "message": "google.devtools.testing.v1.MatrixErrorDetail",
+        "members": {
+          "reason": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "Metadata": {
+        "message": "google.devtools.testing.v1.Metadata",
+        "members": {
+          "value": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "NetworkConfiguration": {
+        "message": "google.devtools.testing.v1.NetworkConfiguration",
+        "members": {
+          "upRule": {"class": "message"},
+          "id": {"class": "scalar"},
+          "downRule": {"class": "message"}
+        }
+      },
+      "NetworkConfigurationCatalog": {
+        "message": "google.devtools.testing.v1.NetworkConfigurationCatalog",
+        "members": {
+          "configurations": {"class": "repeated"}
+        }
+      },
+      "ObbFile": {
+        "message": "google.devtools.testing.v1.ObbFile",
+        "members": {
+          "obbFileName": {"class": "scalar"},
+          "obb": {"class": "message"}
+        }
+      },
+      "Orientation": {
+        "message": "google.devtools.testing.v1.Orientation",
+        "members": {
+          "id": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "tags": {"class": "repeated"}
+        }
+      },
+      "PerAndroidVersionInfo": {
+        "message": "google.devtools.testing.v1.PerAndroidVersionInfo",
+        "members": {
+          "directAccessVersionInfo": {"class": "message"},
+          "deviceCapacity": {"class": "enum", "zero": "DEVICE_CAPACITY_UNSPECIFIED"},
+          "versionId": {"class": "scalar"},
+          "interactiveDeviceAvailabilityEstimate": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "PerIosVersionInfo": {
+        "message": "google.devtools.testing.v1.PerIosVersionInfo",
+        "members": {
+          "deviceCapacity": {"class": "enum", "zero": "DEVICE_CAPACITY_UNSPECIFIED"},
+          "versionId": {"class": "scalar"}
+        }
+      },
+      "ProvidedSoftwareCatalog": {
+        "message": "google.devtools.testing.v1.ProvidedSoftwareCatalog",
+        "members": {
+          "androidxOrchestratorVersion": {"class": "scalar"},
+          "orchestratorVersion": {"class": "scalar"}
+        }
+      },
+      "RegularFile": {
+        "message": "google.devtools.testing.v1.RegularFile",
+        "members": {
+          "content": {"class": "message"},
+          "devicePath": {"class": "scalar"}
+        }
+      },
+      "ResultStorage": {
+        "message": "google.devtools.testing.v1.ResultStorage",
+        "members": {
+          "googleCloudStorage": {"class": "message"},
+          "toolResultsExecution": {"class": "message"},
+          "toolResultsHistory": {"class": "message"},
+          "resultsUrl": {"class": "scalar"}
+        }
+      },
+      "RoboDirective": {
+        "message": "google.devtools.testing.v1.RoboDirective",
+        "members": {
+          "resourceName": {"class": "scalar"},
+          "inputText": {"class": "scalar"},
+          "actionType": {"class": "enum", "zero": "ACTION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "RoboStartingIntent": {
+        "message": "google.devtools.testing.v1.RoboStartingIntent",
+        "members": {
+          "startActivity": {"class": "oneof", "oneof": "starting_intent"},
+          "launcherActivity": {"class": "oneof", "oneof": "starting_intent"},
+          "noActivity": {"class": "oneof", "oneof": "starting_intent"},
+          "timeout": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "Service": {
+        "message": "google.devtools.testing.v1.Service",
+        "members": {
+          "intentFilter": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "SessionStateEvent": {
+        "message": "google.devtools.testing.v1.DeviceSession.SessionStateEvent",
+        "members": {
+          "sessionState": {"class": "enum", "zero": "SESSION_STATE_UNSPECIFIED"},
+          "eventTime": {"class": "message", "wkt": "Timestamp"},
+          "stateMessage": {"class": "scalar"}
+        }
+      },
+      "Shard": {
+        "message": "google.devtools.testing.v1.Shard",
+        "members": {
+          "numShards": {"class": "scalar"},
+          "testTargetsForShard": {"class": "message"},
+          "estimatedShardDuration": {"class": "message", "wkt": "Duration"},
+          "shardIndex": {"class": "scalar"}
+        }
+      },
+      "ShardingOption": {
+        "message": "google.devtools.testing.v1.ShardingOption",
+        "members": {
+          "uniformSharding": {"class": "oneof", "oneof": "option"},
+          "manualSharding": {"class": "oneof", "oneof": "option"},
+          "smartSharding": {"class": "oneof", "oneof": "option"}
+        }
+      },
+      "SmartSharding": {
+        "message": "google.devtools.testing.v1.SmartSharding",
+        "members": {
+          "targetedShardDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "StartActivityIntent": {
+        "message": "google.devtools.testing.v1.StartActivityIntent",
+        "members": {
+          "uri": {"class": "scalar"},
+          "action": {"class": "scalar"},
+          "categories": {"class": "repeated"}
+        }
+      },
+      "SystraceSetup": {
+        "message": "google.devtools.testing.v1.SystraceSetup",
+        "members": {
+          "durationSeconds": {"class": "scalar"}
+        }
+      },
+      "TestDetails": {
+        "message": "google.devtools.testing.v1.TestDetails",
+        "members": {
+          "errorMessage": {"class": "scalar"},
+          "progressMessages": {"class": "repeated"}
+        }
+      },
+      "TestEnvironmentCatalog": {
+        "message": "google.devtools.testing.v1.TestEnvironmentCatalog",
+        "members": {
+          "softwareCatalog": {"class": "oneof", "oneof": "environment_catalog"},
+          "androidDeviceCatalog": {"class": "oneof", "oneof": "environment_catalog"},
+          "networkConfigurationCatalog": {"class": "oneof", "oneof": "environment_catalog"},
+          "deviceIpBlockCatalog": {"class": "oneof", "oneof": "environment_catalog"},
+          "iosDeviceCatalog": {"class": "oneof", "oneof": "environment_catalog"}
+        }
+      },
+      "TestExecution": {
+        "message": "google.devtools.testing.v1.TestExecution",
+        "members": {
+          "toolResultsStep": {"class": "message"},
+          "timestamp": {"class": "message", "wkt": "Timestamp"},
+          "testSpecification": {"class": "message"},
+          "shard": {"class": "message"},
+          "matrixId": {"class": "scalar"},
+          "testDetails": {"class": "message"},
+          "environment": {"class": "message"},
+          "state": {"class": "enum", "zero": "TEST_STATE_UNSPECIFIED"},
+          "projectId": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "TestMatrix": {
+        "message": "google.devtools.testing.v1.TestMatrix",
+        "members": {
+          "failFast": {"class": "scalar"},
+          "flakyTestAttempts": {"class": "scalar"},
+          "invalidMatrixDetails": {"class": "enum", "zero": "INVALID_MATRIX_DETAILS_UNSPECIFIED"},
+          "clientInfo": {"class": "message"},
+          "extendedInvalidMatrixDetails": {"class": "repeated"},
+          "state": {"class": "enum", "zero": "TEST_STATE_UNSPECIFIED"},
+          "testSpecification": {"class": "message"},
+          "testMatrixId": {"class": "scalar"},
+          "testExecutions": {"class": "repeated"},
+          "environmentMatrix": {"class": "message"},
+          "timestamp": {"class": "message", "wkt": "Timestamp"},
+          "projectId": {"class": "scalar"},
+          "outcomeSummary": {"class": "enum", "zero": "OUTCOME_SUMMARY_UNSPECIFIED"},
+          "resultStorage": {"class": "message"}
+        }
+      },
+      "TestSetup": {
+        "message": "google.devtools.testing.v1.TestSetup",
+        "members": {
+          "filesToPush": {"class": "repeated"},
+          "dontAutograntPermissions": {"class": "scalar"},
+          "environmentVariables": {"class": "repeated"},
+          "directoriesToPull": {"class": "repeated"},
+          "initialSetupApks": {"class": "repeated"},
+          "networkProfile": {"class": "scalar"},
+          "account": {"class": "message"},
+          "systrace": {"class": "message"},
+          "additionalApks": {"class": "repeated"}
+        }
+      },
+      "TestSpecification": {
+        "message": "google.devtools.testing.v1.TestSpecification",
+        "members": {
+          "disableVideoRecording": {"class": "scalar"},
+          "androidTestLoop": {"class": "oneof", "oneof": "test"},
+          "disablePerformanceMetrics": {"class": "scalar"},
+          "androidInstrumentationTest": {"class": "oneof", "oneof": "test"},
+          "iosRoboTest": {"class": "oneof", "oneof": "test"},
+          "iosXcTest": {"class": "oneof", "oneof": "test"},
+          "androidRoboTest": {"class": "oneof", "oneof": "test"},
+          "testTimeout": {"class": "message", "wkt": "Duration"},
+          "iosTestLoop": {"class": "oneof", "oneof": "test"},
+          "iosTestSetup": {"class": "oneof", "oneof": "setup"},
+          "testSetup": {"class": "oneof", "oneof": "setup"}
+        }
+      },
+      "TestTargetsForShard": {
+        "message": "google.devtools.testing.v1.TestTargetsForShard",
+        "members": {
+          "testTargets": {"class": "repeated"}
+        }
+      },
+      "ToolResultsExecution": {
+        "message": "google.devtools.testing.v1.ToolResultsExecution",
+        "members": {
+          "historyId": {"class": "scalar"},
+          "executionId": {"class": "scalar"},
+          "projectId": {"class": "scalar"}
+        }
+      },
+      "ToolResultsHistory": {
+        "message": "google.devtools.testing.v1.ToolResultsHistory",
+        "members": {
+          "projectId": {"class": "scalar"},
+          "historyId": {"class": "scalar"}
+        }
+      },
+      "ToolResultsStep": {
+        "message": "google.devtools.testing.v1.ToolResultsStep",
+        "members": {
+          "historyId": {"class": "scalar"},
+          "stepId": {"class": "scalar"},
+          "executionId": {"class": "scalar"},
+          "projectId": {"class": "scalar"}
+        }
+      },
+      "TrafficRule": {
+        "message": "google.devtools.testing.v1.TrafficRule",
+        "members": {
+          "packetLossRatio": {"class": "scalar"},
+          "packetDuplicationRatio": {"class": "scalar"},
+          "delay": {"class": "message", "wkt": "Duration"},
+          "bandwidth": {"class": "scalar"},
+          "burst": {"class": "scalar"}
+        }
+      },
+      "UniformSharding": {
+        "message": "google.devtools.testing.v1.UniformSharding",
+        "members": {
+          "numShards": {"class": "scalar"}
+        }
+      },
+      "UsesFeature": {
+        "message": "google.devtools.testing.v1.UsesFeature",
+        "members": {
+          "name": {"class": "scalar"},
+          "isRequired": {"class": "scalar"}
+        }
+      },
+      "UsesPermissionTag": {
+        "message": "google.devtools.testing.v1.UsesPermissionTag",
+        "members": {
+          "name": {"class": "scalar"},
+          "maxSdkVersion": {"class": "scalar"}
+        }
+      },
+      "XcodeVersion": {
+        "message": "google.devtools.testing.v1.XcodeVersion",
+        "members": {
+          "tags": {"class": "repeated"},
+          "version": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

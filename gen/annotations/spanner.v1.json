@@ -1,0 +1,1466 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of spanner:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.spanner.adapter.v1",
+      "google.spanner.admin.database.v1",
+      "google.spanner.admin.instance.v1",
+      "google.spanner.admin.omni.v1",
+      "google.spanner.auth.v1",
+      "google.spanner.v1"
+    ],
+    "schemas": {
+      "Ack": {
+        "message": "google.spanner.v1.Mutation.Ack",
+        "members": {
+          "queue": {"class": "scalar"},
+          "key": {"class": "message", "wkt": "ListValue"},
+          "ignoreNotFound": {"class": "scalar"}
+        }
+      },
+      "AdaptMessageRequest": {
+        "message": "google.spanner.adapter.v1.AdaptMessageRequest",
+        "members": {
+          "protocol": {"class": "scalar"},
+          "payload": {"class": "scalar"},
+          "attachments": {"class": "map"}
+        }
+      },
+      "AdaptMessageResponse": {
+        "message": "google.spanner.adapter.v1.AdaptMessageResponse",
+        "members": {
+          "payload": {"class": "scalar"},
+          "stateUpdates": {"class": "map"},
+          "last": {"class": "scalar"}
+        }
+      },
+      "AdapterSession": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "AddSplitPointsRequest": {
+        "message": "google.spanner.admin.database.v1.AddSplitPointsRequest",
+        "members": {
+          "splitPoints": {"class": "repeated"},
+          "initiator": {"class": "scalar"}
+        }
+      },
+      "AllowedProcessingUnits": {
+        "message": "google.spanner.admin.instance.v1.InstanceConfig.AllowedProcessingUnits",
+        "members": {
+          "processingUnitIncrement": {"class": "scalar"},
+          "maxProcessingUnits": {"class": "scalar"},
+          "minProcessingUnits": {"class": "scalar"}
+        }
+      },
+      "AsymmetricAutoscalingOption": {
+        "message": "google.spanner.admin.instance.v1.AutoscalingConfig.AsymmetricAutoscalingOption",
+        "members": {
+          "replicaSelection": {"class": "message"},
+          "overrides": {"class": "message"}
+        }
+      },
+      "AutoscalingConfig": {
+        "message": "google.spanner.admin.instance.v1.AutoscalingConfig",
+        "members": {
+          "autoscalingLimits": {"class": "message"},
+          "asymmetricAutoscalingOptions": {"class": "repeated"},
+          "autoscalingTargets": {"class": "message"}
+        }
+      },
+      "AutoscalingConfigOverrides": {
+        "message": "google.spanner.admin.instance.v1.AutoscalingConfig.AsymmetricAutoscalingOption.AutoscalingConfigOverrides",
+        "members": {
+          "autoscalingTargetHighPriorityCpuUtilizationPercent": {"class": "scalar"},
+          "autoscalingTargetTotalCpuUtilizationPercent": {"class": "scalar"},
+          "disableHighPriorityCpuAutoscaling": {"class": "scalar"},
+          "autoscalingLimits": {"class": "message"},
+          "disableTotalCpuAutoscaling": {"class": "scalar"}
+        }
+      },
+      "AutoscalingLimits": {
+        "message": "google.spanner.admin.instance.v1.AutoscalingConfig.AutoscalingLimits",
+        "members": {
+          "maxNodes": {"class": "oneof", "oneof": "max_limit"},
+          "minProcessingUnits": {"class": "oneof", "oneof": "min_limit"},
+          "minNodes": {"class": "oneof", "oneof": "min_limit"},
+          "maxProcessingUnits": {"class": "oneof", "oneof": "max_limit"}
+        }
+      },
+      "AutoscalingTargets": {
+        "message": "google.spanner.admin.instance.v1.AutoscalingConfig.AutoscalingTargets",
+        "members": {
+          "highPriorityCpuUtilizationPercent": {"class": "scalar"},
+          "storageUtilizationPercent": {"class": "scalar"},
+          "totalCpuUtilizationPercent": {"class": "scalar"}
+        }
+      },
+      "Backup": {
+        "message": "google.spanner.admin.database.v1.Backup",
+        "members": {
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "maxExpireTime": {"class": "message", "wkt": "Timestamp"},
+          "encryptionInfo": {"class": "message"},
+          "databaseDialect": {"class": "enum", "zero": "DATABASE_DIALECT_UNSPECIFIED"},
+          "sizeBytes": {"class": "scalar"},
+          "referencingBackups": {"class": "repeated"},
+          "versionTime": {"class": "message", "wkt": "Timestamp"},
+          "oldestVersionTime": {"class": "message", "wkt": "Timestamp"},
+          "instancePartitions": {"class": "repeated"},
+          "incrementalBackupChainId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "encryptionInformation": {"class": "repeated"},
+          "freeableSizeBytes": {"class": "scalar"},
+          "database": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "exclusiveSizeBytes": {"class": "scalar"},
+          "referencingDatabases": {"class": "repeated"},
+          "backupSchedules": {"class": "repeated"}
+        },
+        "unmatched": ["minimumRestorableEdition"]
+      },
+      "BackupInfo": {
+        "message": "google.spanner.admin.database.v1.BackupInfo",
+        "members": {
+          "versionTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "backup": {"class": "scalar"},
+          "sourceDatabase": {"class": "scalar"}
+        }
+      },
+      "BackupInstancePartition": {
+        "message": "google.spanner.admin.database.v1.BackupInstancePartition",
+        "members": {
+          "instancePartition": {"class": "scalar"}
+        }
+      },
+      "BackupSchedule": {
+        "message": "google.spanner.admin.database.v1.BackupSchedule",
+        "members": {
+          "encryptionConfig": {"class": "message"},
+          "incrementalBackupSpec": {"class": "oneof", "oneof": "backup_type_spec"},
+          "fullBackupSpec": {"class": "oneof", "oneof": "backup_type_spec"},
+          "spec": {"class": "message"},
+          "name": {"class": "scalar"},
+          "retentionDuration": {"class": "message", "wkt": "Duration"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "BackupScheduleSpec": {
+        "message": "google.spanner.admin.database.v1.BackupScheduleSpec",
+        "members": {
+          "cronSpec": {"class": "oneof", "oneof": "schedule_spec"}
+        }
+      },
+      "BatchCreateSessionsRequest": {
+        "message": "google.spanner.v1.BatchCreateSessionsRequest",
+        "members": {
+          "sessionTemplate": {"class": "message"},
+          "sessionCount": {"class": "scalar"}
+        }
+      },
+      "BatchCreateSessionsResponse": {
+        "message": "google.spanner.v1.BatchCreateSessionsResponse",
+        "members": {
+          "session": {"class": "repeated"}
+        }
+      },
+      "BatchWriteRequest": {
+        "message": "google.spanner.v1.BatchWriteRequest",
+        "members": {
+          "requestOptions": {"class": "message"},
+          "excludeTxnFromChangeStreams": {"class": "scalar"},
+          "mutationGroups": {"class": "repeated"}
+        }
+      },
+      "BatchWriteResponse": {
+        "message": "google.spanner.v1.BatchWriteResponse",
+        "members": {
+          "indexes": {"class": "repeated"},
+          "commitTimestamp": {"class": "message", "wkt": "Timestamp"},
+          "status": {"class": "message"}
+        }
+      },
+      "BeginTransactionRequest": {
+        "message": "google.spanner.v1.BeginTransactionRequest",
+        "members": {
+          "mutationKey": {"class": "message"},
+          "requestOptions": {"class": "message"},
+          "options": {"class": "message"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"}
+        }
+      },
+      "ChangeQuorumMetadata": {
+        "message": null,
+        "unmatched": ["endTime", "request", "startTime"]
+      },
+      "ChangeQuorumRequest": {
+        "message": null,
+        "unmatched": ["etag", "name", "quorumType"]
+      },
+      "ChangeStreamRecord": {
+        "message": "google.spanner.v1.ChangeStreamRecord",
+        "members": {
+          "heartbeatRecord": {"class": "oneof", "oneof": "record"},
+          "dataChangeRecord": {"class": "oneof", "oneof": "record"},
+          "partitionEndRecord": {"class": "oneof", "oneof": "record"},
+          "partitionStartRecord": {"class": "oneof", "oneof": "record"},
+          "partitionEventRecord": {"class": "oneof", "oneof": "record"}
+        }
+      },
+      "ChildLink": {
+        "message": "google.spanner.v1.PlanNode.ChildLink",
+        "members": {
+          "variable": {"class": "scalar"},
+          "childIndex": {"class": "scalar"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "ClientContext": {
+        "message": "google.spanner.v1.RequestOptions.ClientContext",
+        "members": {
+          "secureContext": {"class": "map"}
+        }
+      },
+      "ColumnMetadata": {
+        "message": "google.spanner.v1.ChangeStreamRecord.DataChangeRecord.ColumnMetadata",
+        "members": {
+          "ordinalPosition": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "type": {"class": "message"},
+          "isPrimaryKey": {"class": "scalar"}
+        }
+      },
+      "CommitRequest": {
+        "message": "google.spanner.v1.CommitRequest",
+        "members": {
+          "maxCommitDelay": {"class": "message", "wkt": "Duration"},
+          "precommitToken": {"class": "message"},
+          "transactionId": {"class": "oneof", "oneof": "transaction"},
+          "singleUseTransaction": {"class": "oneof", "oneof": "transaction"},
+          "mutations": {"class": "repeated"},
+          "requestOptions": {"class": "message"},
+          "returnCommitStats": {"class": "scalar"}
+        }
+      },
+      "CommitResponse": {
+        "message": "google.spanner.v1.CommitResponse",
+        "members": {
+          "commitStats": {"class": "message"},
+          "precommitToken": {"class": "oneof", "oneof": "MultiplexedSessionRetry"},
+          "readLockMode": {"class": "enum", "zero": "READ_LOCK_MODE_UNSPECIFIED"},
+          "snapshotTimestamp": {"class": "message", "wkt": "Timestamp"},
+          "isolationLevel": {"class": "enum", "zero": "ISOLATION_LEVEL_UNSPECIFIED"},
+          "commitTimestamp": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CommitStats": {
+        "message": "google.spanner.v1.CommitResponse.CommitStats",
+        "members": {
+          "mutationCount": {"class": "scalar"}
+        }
+      },
+      "CompactDatabaseMetadata": {
+        "message": null,
+        "unmatched": ["cancelTime", "database", "progress"]
+      },
+      "ContextValue": {
+        "message": null,
+        "unmatched": ["label", "severity", "unit", "value"]
+      },
+      "CopyBackupEncryptionConfig": {
+        "message": "google.spanner.admin.database.v1.CopyBackupEncryptionConfig",
+        "members": {
+          "kmsKeyName": {"class": "scalar"},
+          "kmsKeyNames": {"class": "repeated"},
+          "encryptionType": {"class": "enum", "zero": "ENCRYPTION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "CopyBackupMetadata": {
+        "message": "google.spanner.admin.database.v1.CopyBackupMetadata",
+        "members": {
+          "name": {"class": "scalar"},
+          "cancelTime": {"class": "message", "wkt": "Timestamp"},
+          "progress": {"class": "message"},
+          "sourceBackup": {"class": "scalar"}
+        }
+      },
+      "CopyBackupRequest": {
+        "message": "google.spanner.admin.database.v1.CopyBackupRequest",
+        "members": {
+          "encryptionConfig": {"class": "message"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "backupId": {"class": "scalar"},
+          "sourceBackup": {"class": "scalar"}
+        }
+      },
+      "CreateBackupEncryptionConfig": {
+        "message": "google.spanner.admin.database.v1.CreateBackupEncryptionConfig",
+        "members": {
+          "kmsKeyNames": {"class": "repeated"},
+          "encryptionType": {"class": "enum", "zero": "ENCRYPTION_TYPE_UNSPECIFIED"},
+          "kmsKeyName": {"class": "scalar"}
+        }
+      },
+      "CreateBackupMetadata": {
+        "message": "google.spanner.admin.database.v1.CreateBackupMetadata",
+        "members": {
+          "name": {"class": "scalar"},
+          "progress": {"class": "message"},
+          "cancelTime": {"class": "message", "wkt": "Timestamp"},
+          "database": {"class": "scalar"}
+        }
+      },
+      "CreateDatabaseMetadata": {
+        "message": "google.spanner.admin.database.v1.CreateDatabaseMetadata",
+        "members": {
+          "database": {"class": "scalar"}
+        }
+      },
+      "CreateDatabaseRequest": {
+        "message": "google.spanner.admin.database.v1.CreateDatabaseRequest",
+        "members": {
+          "databaseDialect": {"class": "enum", "zero": "DATABASE_DIALECT_UNSPECIFIED"},
+          "encryptionConfig": {"class": "message"},
+          "protoDescriptors": {"class": "scalar"},
+          "extraStatements": {"class": "repeated"},
+          "createStatement": {"class": "scalar"}
+        }
+      },
+      "CreateInstanceConfigMetadata": {
+        "message": "google.spanner.admin.instance.v1.CreateInstanceConfigMetadata",
+        "members": {
+          "cancelTime": {"class": "message", "wkt": "Timestamp"},
+          "instanceConfig": {"class": "message"},
+          "progress": {"class": "message"}
+        }
+      },
+      "CreateInstanceConfigRequest": {
+        "message": "google.spanner.admin.instance.v1.CreateInstanceConfigRequest",
+        "members": {
+          "validateOnly": {"class": "scalar"},
+          "instanceConfigId": {"class": "scalar"},
+          "instanceConfig": {"class": "message"}
+        }
+      },
+      "CreateInstanceMetadata": {
+        "message": "google.spanner.admin.instance.v1.CreateInstanceMetadata",
+        "members": {
+          "expectedFulfillmentPeriod": {"class": "enum", "zero": "FULFILLMENT_PERIOD_UNSPECIFIED"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "instance": {"class": "message"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "cancelTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CreateInstancePartitionMetadata": {
+        "message": "google.spanner.admin.instance.v1.CreateInstancePartitionMetadata",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "cancelTime": {"class": "message", "wkt": "Timestamp"},
+          "instancePartition": {"class": "message"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CreateInstancePartitionRequest": {
+        "message": "google.spanner.admin.instance.v1.CreateInstancePartitionRequest",
+        "members": {
+          "instancePartitionId": {"class": "scalar"},
+          "instancePartition": {"class": "message"}
+        }
+      },
+      "CreateInstanceRequest": {
+        "message": "google.spanner.admin.instance.v1.CreateInstanceRequest",
+        "members": {
+          "instance": {"class": "message"},
+          "instanceId": {"class": "scalar"}
+        }
+      },
+      "CreateSessionRequest": {
+        "message": null,
+        "unmatched": ["session"]
+      },
+      "CrontabSpec": {
+        "message": "google.spanner.admin.database.v1.CrontabSpec",
+        "members": {
+          "timeZone": {"class": "scalar"},
+          "text": {"class": "scalar"},
+          "creationWindow": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "DataChangeRecord": {
+        "message": "google.spanner.v1.ChangeStreamRecord.DataChangeRecord",
+        "members": {
+          "numberOfPartitionsInTransaction": {"class": "scalar"},
+          "isSystemTransaction": {"class": "scalar"},
+          "modType": {"class": "enum", "zero": "MOD_TYPE_UNSPECIFIED"},
+          "commitTimestamp": {"class": "message", "wkt": "Timestamp"},
+          "isLastRecordInTransactionInPartition": {"class": "scalar"},
+          "mods": {"class": "repeated"},
+          "valueCaptureType": {"class": "enum", "zero": "VALUE_CAPTURE_TYPE_UNSPECIFIED"},
+          "recordSequence": {"class": "scalar"},
+          "columnMetadata": {"class": "repeated"},
+          "transactionTag": {"class": "scalar"},
+          "numberOfRecordsInTransaction": {"class": "scalar"},
+          "serverTransactionId": {"class": "scalar"},
+          "table": {"class": "scalar"}
+        }
+      },
+      "Database": {
+        "message": "google.spanner.admin.database.v1.Database",
+        "members": {
+          "enableDropProtection": {"class": "scalar"},
+          "databaseDialect": {"class": "enum", "zero": "DATABASE_DIALECT_UNSPECIFIED"},
+          "restoreInfo": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "encryptionConfig": {"class": "message"},
+          "encryptionInfo": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "defaultLeader": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "versionRetentionPeriod": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "earliestVersionTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["defaultReadLockMode", "defaultTransactionIsolation", "quorumInfo"]
+      },
+      "DatabaseMoveConfig": {
+        "message": null,
+        "unmatched": ["databaseId", "encryptionConfig"]
+      },
+      "DatabaseRole": {
+        "message": "google.spanner.admin.database.v1.DatabaseRole",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "DdlStatementActionInfo": {
+        "message": "google.spanner.admin.database.v1.DdlStatementActionInfo",
+        "members": {
+          "action": {"class": "scalar"},
+          "entityNames": {"class": "repeated"},
+          "entityType": {"class": "scalar"}
+        }
+      },
+      "Delete": {
+        "message": "google.spanner.v1.Mutation.Delete",
+        "members": {
+          "keySet": {"class": "message"},
+          "table": {"class": "scalar"}
+        }
+      },
+      "DerivedMetric": {
+        "message": null,
+        "unmatched": ["denominator", "numerator"]
+      },
+      "DiagnosticMessage": {
+        "message": null,
+        "unmatched": ["info", "metric", "metricSpecific", "severity", "shortMessage"]
+      },
+      "DirectedReadOptions": {
+        "message": "google.spanner.v1.DirectedReadOptions",
+        "members": {
+          "includeReplicas": {"class": "oneof", "oneof": "replicas"},
+          "excludeReplicas": {"class": "oneof", "oneof": "replicas"}
+        }
+      },
+      "EncryptionConfig": {
+        "message": "google.spanner.admin.database.v1.EncryptionConfig",
+        "members": {
+          "kmsKeyNames": {"class": "repeated"},
+          "kmsKeyName": {"class": "scalar"}
+        }
+      },
+      "EncryptionInfo": {
+        "message": "google.spanner.admin.database.v1.EncryptionInfo",
+        "members": {
+          "kmsKeyVersion": {"class": "scalar"},
+          "encryptionType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "encryptionStatus": {"class": "message"}
+        }
+      },
+      "ExcludeReplicas": {
+        "message": "google.spanner.v1.DirectedReadOptions.ExcludeReplicas",
+        "members": {
+          "replicaSelections": {"class": "repeated"}
+        }
+      },
+      "ExecuteBatchDmlRequest": {
+        "message": "google.spanner.v1.ExecuteBatchDmlRequest",
+        "members": {
+          "seqno": {"class": "scalar"},
+          "transaction": {"class": "message"},
+          "lastStatements": {"class": "scalar"},
+          "statements": {"class": "repeated"},
+          "requestOptions": {"class": "message"}
+        }
+      },
+      "ExecuteBatchDmlResponse": {
+        "message": "google.spanner.v1.ExecuteBatchDmlResponse",
+        "members": {
+          "resultSets": {"class": "repeated"},
+          "status": {"class": "message"},
+          "precommitToken": {"class": "message"}
+        }
+      },
+      "ExecuteSqlRequest": {
+        "message": "google.spanner.v1.ExecuteSqlRequest",
+        "members": {
+          "transaction": {"class": "message"},
+          "queryMode": {"class": "enum", "zero": "NORMAL"},
+          "queryOptions": {"class": "message"},
+          "params": {"class": "message", "wkt": "Struct"},
+          "paramTypes": {"class": "map"},
+          "directedReadOptions": {"class": "message"},
+          "requestOptions": {"class": "message"},
+          "partitionToken": {"class": "scalar"},
+          "dataBoostEnabled": {"class": "scalar"},
+          "seqno": {"class": "scalar"},
+          "sql": {"class": "scalar"},
+          "resumeToken": {"class": "scalar"},
+          "lastStatement": {"class": "scalar"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "title": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"}
+        }
+      },
+      "Field": {
+        "message": "google.spanner.v1.StructType.Field",
+        "members": {
+          "name": {"class": "scalar"},
+          "type": {"class": "message"}
+        }
+      },
+      "FreeInstanceMetadata": {
+        "message": "google.spanner.admin.instance.v1.FreeInstanceMetadata",
+        "members": {
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "expireBehavior": {"class": "enum", "zero": "EXPIRE_BEHAVIOR_UNSPECIFIED"},
+          "upgradeTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GetDatabaseDdlResponse": {
+        "message": "google.spanner.admin.database.v1.GetDatabaseDdlResponse",
+        "members": {
+          "statements": {"class": "repeated"},
+          "protoDescriptors": {"class": "scalar"}
+        }
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "HeartbeatRecord": {
+        "message": "google.spanner.v1.ChangeStreamRecord.HeartbeatRecord",
+        "members": {
+          "timestamp": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "IncludeReplicas": {
+        "message": "google.spanner.v1.DirectedReadOptions.IncludeReplicas",
+        "members": {
+          "autoFailoverDisabled": {"class": "scalar"},
+          "replicaSelections": {"class": "repeated"}
+        }
+      },
+      "IndexAdvice": {
+        "message": "google.spanner.v1.QueryAdvisorResult.IndexAdvice",
+        "members": {
+          "ddl": {"class": "repeated"},
+          "improvementFactor": {"class": "scalar"}
+        }
+      },
+      "IndexedHotKey": {
+        "message": null,
+        "unmatched": ["sparseHotKeys"]
+      },
+      "IndexedKeyRangeInfos": {
+        "message": null,
+        "unmatched": ["keyRangeInfos"]
+      },
+      "Instance": {
+        "message": "google.spanner.admin.instance.v1.Instance",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "autoscalingConfig": {"class": "message"},
+          "config": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "instanceType": {"class": "enum", "zero": "INSTANCE_TYPE_UNSPECIFIED"},
+          "nodeCount": {"class": "scalar"},
+          "processingUnits": {"class": "scalar"},
+          "endpointUris": {"class": "repeated"},
+          "defaultBackupScheduleType": {"class": "enum", "zero": "DEFAULT_BACKUP_SCHEDULE_TYPE_UNSPECIFIED"},
+          "replicaComputeCapacity": {"class": "repeated"},
+          "freeInstanceMetadata": {"class": "message"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "edition": {"class": "enum", "zero": "EDITION_UNSPECIFIED"}
+        },
+        "unmatched": ["tags"]
+      },
+      "InstanceConfig": {
+        "message": "google.spanner.admin.instance.v1.InstanceConfig",
+        "members": {
+          "storageLimitPerProcessingUnit": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "optionalReplicas": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "configType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "replicas": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "quorumType": {"class": "enum", "zero": "QUORUM_TYPE_UNSPECIFIED"},
+          "allowedProcessingUnits": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "freeInstanceAvailability": {"class": "enum", "zero": "FREE_INSTANCE_AVAILABILITY_UNSPECIFIED"},
+          "leaderOptions": {"class": "repeated"},
+          "baseConfig": {"class": "scalar"}
+        }
+      },
+      "InstanceEncryptionConfig": {
+        "message": null,
+        "unmatched": ["kmsKeyName", "kmsKeyNames"]
+      },
+      "InstanceOperationProgress": {
+        "message": null,
+        "unmatched": ["endTime", "progressPercent", "startTime"]
+      },
+      "InstancePartition": {
+        "message": "google.spanner.admin.instance.v1.InstancePartition",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "nodeCount": {"class": "oneof", "oneof": "compute_capacity"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "referencingBackups": {"class": "repeated"},
+          "processingUnits": {"class": "oneof", "oneof": "compute_capacity"},
+          "referencingDatabases": {"class": "repeated"},
+          "autoscalingConfig": {"class": "message"},
+          "etag": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "config": {"class": "scalar"}
+        }
+      },
+      "InstanceReplicaSelection": {
+        "message": null,
+        "unmatched": ["location"]
+      },
+      "Key": {
+        "message": "google.spanner.admin.database.v1.SplitPoints.Key",
+        "members": {
+          "keyParts": {"class": "message", "wkt": "ListValue"}
+        }
+      },
+      "KeyRange": {
+        "message": "google.spanner.v1.KeyRange",
+        "members": {
+          "endClosed": {"class": "oneof", "wkt": "ListValue", "oneof": "end_key_type"},
+          "startClosed": {"class": "oneof", "wkt": "ListValue", "oneof": "start_key_type"},
+          "startOpen": {"class": "oneof", "wkt": "ListValue", "oneof": "start_key_type"},
+          "endOpen": {"class": "oneof", "wkt": "ListValue", "oneof": "end_key_type"}
+        }
+      },
+      "KeyRangeInfo": {
+        "message": null,
+        "unmatched": ["contextValues", "endKeyIndex", "info", "keysCount", "metric", "startKeyIndex", "timeOffset", "unit", "value"]
+      },
+      "KeyRangeInfos": {
+        "message": null,
+        "unmatched": ["infos", "totalSize"]
+      },
+      "KeySet": {
+        "message": "google.spanner.v1.KeySet",
+        "members": {
+          "keys": {"class": "repeated"},
+          "ranges": {"class": "repeated"},
+          "all": {"class": "scalar"}
+        }
+      },
+      "ListBackupOperationsResponse": {
+        "message": "google.spanner.admin.database.v1.ListBackupOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListBackupSchedulesResponse": {
+        "message": "google.spanner.admin.database.v1.ListBackupSchedulesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "backupSchedules": {"class": "repeated"}
+        }
+      },
+      "ListBackupsResponse": {
+        "message": "google.spanner.admin.database.v1.ListBackupsResponse",
+        "members": {
+          "backups": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDatabaseOperationsResponse": {
+        "message": "google.spanner.admin.database.v1.ListDatabaseOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListDatabaseRolesResponse": {
+        "message": "google.spanner.admin.database.v1.ListDatabaseRolesResponse",
+        "members": {
+          "databaseRoles": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDatabasesResponse": {
+        "message": "google.spanner.admin.database.v1.ListDatabasesResponse",
+        "members": {
+          "databases": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListInstanceConfigOperationsResponse": {
+        "message": "google.spanner.admin.instance.v1.ListInstanceConfigOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListInstanceConfigsResponse": {
+        "message": "google.spanner.admin.instance.v1.ListInstanceConfigsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "instanceConfigs": {"class": "repeated"}
+        }
+      },
+      "ListInstancePartitionOperationsResponse": {
+        "message": "google.spanner.admin.instance.v1.ListInstancePartitionOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachableInstancePartitions": {"class": "repeated"}
+        }
+      },
+      "ListInstancePartitionsResponse": {
+        "message": "google.spanner.admin.instance.v1.ListInstancePartitionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "instancePartitions": {"class": "repeated"}
+        }
+      },
+      "ListInstancesResponse": {
+        "message": "google.spanner.admin.instance.v1.ListInstancesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "instances": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListScansResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "scans"]
+      },
+      "ListSessionsResponse": {
+        "message": "google.spanner.v1.ListSessionsResponse",
+        "members": {
+          "sessions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "LocalizedString": {
+        "message": null,
+        "unmatched": ["args", "message", "token"]
+      },
+      "Metric": {
+        "message": null,
+        "unmatched": ["aggregation", "category", "derived", "displayLabel", "hasNonzeroData", "hotValue", "indexedHotKeys", "indexedKeyRangeInfos", "info", "matrix", "unit", "visible"]
+      },
+      "MetricMatrix": {
+        "message": null,
+        "unmatched": ["rows"]
+      },
+      "MetricMatrixRow": {
+        "message": null,
+        "unmatched": ["cols"]
+      },
+      "Mod": {
+        "message": "google.spanner.v1.ChangeStreamRecord.DataChangeRecord.Mod",
+        "members": {
+          "newValues": {"class": "repeated"},
+          "keys": {"class": "repeated"},
+          "oldValues": {"class": "repeated"}
+        }
+      },
+      "ModValue": {
+        "message": "google.spanner.v1.ChangeStreamRecord.DataChangeRecord.ModValue",
+        "members": {
+          "value": {"class": "message", "wkt": "Value"},
+          "columnMetadataIndex": {"class": "scalar"}
+        }
+      },
+      "MoveInEvent": {
+        "message": "google.spanner.v1.ChangeStreamRecord.PartitionEventRecord.MoveInEvent",
+        "members": {
+          "sourcePartitionToken": {"class": "scalar"}
+        }
+      },
+      "MoveInstanceRequest": {
+        "message": "google.spanner.admin.instance.v1.MoveInstanceRequest",
+        "members": {
+          "targetConfig": {"class": "scalar"}
+        },
+        "unmatched": ["targetDatabaseMoveConfigs"]
+      },
+      "MoveOutEvent": {
+        "message": "google.spanner.v1.ChangeStreamRecord.PartitionEventRecord.MoveOutEvent",
+        "members": {
+          "destinationPartitionToken": {"class": "scalar"}
+        }
+      },
+      "MultiplexedSessionPrecommitToken": {
+        "message": "google.spanner.v1.MultiplexedSessionPrecommitToken",
+        "members": {
+          "seqNum": {"class": "scalar"},
+          "precommitToken": {"class": "scalar"}
+        }
+      },
+      "Mutation": {
+        "message": "google.spanner.v1.Mutation",
+        "members": {
+          "insert": {"class": "oneof", "oneof": "operation"},
+          "update": {"class": "oneof", "oneof": "operation"},
+          "send": {"class": "oneof", "oneof": "operation"},
+          "delete": {"class": "oneof", "oneof": "operation"},
+          "insertOrUpdate": {"class": "oneof", "oneof": "operation"},
+          "replace": {"class": "oneof", "oneof": "operation"},
+          "ack": {"class": "oneof", "oneof": "operation"}
+        }
+      },
+      "MutationGroup": {
+        "message": "google.spanner.v1.BatchWriteRequest.MutationGroup",
+        "members": {
+          "mutations": {"class": "repeated"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "OperationProgress": {
+        "message": null,
+        "unmatched": ["endTime", "progressPercent", "startTime"]
+      },
+      "OptimizeRestoredDatabaseMetadata": {
+        "message": "google.spanner.admin.database.v1.OptimizeRestoredDatabaseMetadata",
+        "members": {
+          "progress": {"class": "message"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "PartialResultSet": {
+        "message": "google.spanner.v1.PartialResultSet",
+        "members": {
+          "precommitToken": {"class": "message"},
+          "values": {"class": "repeated"},
+          "metadata": {"class": "message"},
+          "last": {"class": "scalar"},
+          "stats": {"class": "message"},
+          "resumeToken": {"class": "scalar"},
+          "chunkedValue": {"class": "scalar"}
+        }
+      },
+      "Partition": {
+        "message": "google.spanner.v1.Partition",
+        "members": {
+          "partitionToken": {"class": "scalar"}
+        }
+      },
+      "PartitionEndRecord": {
+        "message": "google.spanner.v1.ChangeStreamRecord.PartitionEndRecord",
+        "members": {
+          "recordSequence": {"class": "scalar"},
+          "partitionToken": {"class": "scalar"},
+          "endTimestamp": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "PartitionEventRecord": {
+        "message": "google.spanner.v1.ChangeStreamRecord.PartitionEventRecord",
+        "members": {
+          "partitionToken": {"class": "scalar"},
+          "moveInEvents": {"class": "repeated"},
+          "recordSequence": {"class": "scalar"},
+          "commitTimestamp": {"class": "message", "wkt": "Timestamp"},
+          "moveOutEvents": {"class": "repeated"}
+        }
+      },
+      "PartitionOptions": {
+        "message": "google.spanner.v1.PartitionOptions",
+        "members": {
+          "maxPartitions": {"class": "scalar"},
+          "partitionSizeBytes": {"class": "scalar"}
+        }
+      },
+      "PartitionQueryRequest": {
+        "message": "google.spanner.v1.PartitionQueryRequest",
+        "members": {
+          "partitionOptions": {"class": "message"},
+          "transaction": {"class": "message"},
+          "params": {"class": "message", "wkt": "Struct"},
+          "paramTypes": {"class": "map"},
+          "sql": {"class": "scalar"}
+        }
+      },
+      "PartitionReadRequest": {
+        "message": "google.spanner.v1.PartitionReadRequest",
+        "members": {
+          "table": {"class": "scalar"},
+          "index": {"class": "scalar"},
+          "transaction": {"class": "message"},
+          "partitionOptions": {"class": "message"},
+          "columns": {"class": "repeated"},
+          "keySet": {"class": "message"}
+        }
+      },
+      "PartitionResponse": {
+        "message": "google.spanner.v1.PartitionResponse",
+        "members": {
+          "transaction": {"class": "message"},
+          "partitions": {"class": "repeated"}
+        }
+      },
+      "PartitionStartRecord": {
+        "message": "google.spanner.v1.ChangeStreamRecord.PartitionStartRecord",
+        "members": {
+          "startTimestamp": {"class": "message", "wkt": "Timestamp"},
+          "recordSequence": {"class": "scalar"},
+          "partitionTokens": {"class": "repeated"}
+        }
+      },
+      "PlanNode": {
+        "message": "google.spanner.v1.PlanNode",
+        "members": {
+          "executionStats": {"class": "message", "wkt": "Struct"},
+          "childLinks": {"class": "repeated"},
+          "index": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "shortRepresentation": {"class": "message"},
+          "kind": {"class": "enum", "zero": "KIND_UNSPECIFIED"},
+          "metadata": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "PrefixNode": {
+        "message": null,
+        "unmatched": ["dataSourceNode", "depth", "endIndex", "startIndex", "word"]
+      },
+      "QueryAdvisorResult": {
+        "message": "google.spanner.v1.QueryAdvisorResult",
+        "members": {
+          "indexAdvice": {"class": "repeated"}
+        }
+      },
+      "QueryOptions": {
+        "message": "google.spanner.v1.ExecuteSqlRequest.QueryOptions",
+        "members": {
+          "optimizerStatisticsPackage": {"class": "scalar"},
+          "optimizerVersion": {"class": "scalar"}
+        }
+      },
+      "QueryPlan": {
+        "message": "google.spanner.v1.QueryPlan",
+        "members": {
+          "planNodes": {"class": "repeated"},
+          "queryAdvice": {"class": "message"}
+        }
+      },
+      "QuorumInfo": {
+        "message": null,
+        "unmatched": ["etag", "initiator", "quorumType", "startTime"]
+      },
+      "QuorumType": {
+        "message": null,
+        "unmatched": ["dualRegion", "singleRegion"]
+      },
+      "ReadOnly": {
+        "message": "google.spanner.v1.TransactionOptions.ReadOnly",
+        "members": {
+          "exactStaleness": {"class": "oneof", "wkt": "Duration", "oneof": "timestamp_bound"},
+          "returnReadTimestamp": {"class": "scalar"},
+          "minReadTimestamp": {"class": "oneof", "wkt": "Timestamp", "oneof": "timestamp_bound"},
+          "maxStaleness": {"class": "oneof", "wkt": "Duration", "oneof": "timestamp_bound"},
+          "readTimestamp": {"class": "oneof", "wkt": "Timestamp", "oneof": "timestamp_bound"},
+          "strong": {"class": "oneof", "oneof": "timestamp_bound"}
+        }
+      },
+      "ReadRequest": {
+        "message": "google.spanner.v1.ReadRequest",
+        "members": {
+          "dataBoostEnabled": {"class": "scalar"},
+          "table": {"class": "scalar"},
+          "limit": {"class": "scalar"},
+          "requestOptions": {"class": "message"},
+          "orderBy": {"class": "enum", "zero": "ORDER_BY_UNSPECIFIED"},
+          "resumeToken": {"class": "scalar"},
+          "partitionToken": {"class": "scalar"},
+          "keySet": {"class": "message"},
+          "columns": {"class": "repeated"},
+          "transaction": {"class": "message"},
+          "lockHint": {"class": "enum", "zero": "LOCK_HINT_UNSPECIFIED"},
+          "index": {"class": "scalar"},
+          "directedReadOptions": {"class": "message"}
+        }
+      },
+      "ReadWrite": {
+        "message": "google.spanner.v1.TransactionOptions.ReadWrite",
+        "members": {
+          "multiplexedSessionPreviousTransactionId": {"class": "scalar"},
+          "readLockMode": {"class": "enum", "zero": "READ_LOCK_MODE_UNSPECIFIED"}
+        }
+      },
+      "ReplicaComputeCapacity": {
+        "message": "google.spanner.admin.instance.v1.ReplicaComputeCapacity",
+        "members": {
+          "replicaSelection": {"class": "message"},
+          "processingUnits": {"class": "oneof", "oneof": "compute_capacity"},
+          "nodeCount": {"class": "oneof", "oneof": "compute_capacity"}
+        }
+      },
+      "ReplicaInfo": {
+        "message": "google.spanner.admin.instance.v1.ReplicaInfo",
+        "members": {
+          "defaultLeaderLocation": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "ReplicaSelection": {
+        "message": "google.spanner.admin.instance.v1.ReplicaSelection",
+        "members": {
+          "location": {"class": "scalar"}
+        },
+        "unmatched": ["type"]
+      },
+      "RequestOptions": {
+        "message": "google.spanner.v1.RequestOptions",
+        "members": {
+          "transactionTag": {"class": "scalar"},
+          "priority": {"class": "enum", "zero": "PRIORITY_UNSPECIFIED"},
+          "requestTag": {"class": "scalar"},
+          "clientContext": {"class": "message"}
+        }
+      },
+      "RestoreDatabaseEncryptionConfig": {
+        "message": "google.spanner.admin.database.v1.RestoreDatabaseEncryptionConfig",
+        "members": {
+          "encryptionType": {"class": "enum", "zero": "ENCRYPTION_TYPE_UNSPECIFIED"},
+          "kmsKeyNames": {"class": "repeated"},
+          "kmsKeyName": {"class": "scalar"}
+        }
+      },
+      "RestoreDatabaseMetadata": {
+        "message": "google.spanner.admin.database.v1.RestoreDatabaseMetadata",
+        "members": {
+          "progress": {"class": "message"},
+          "backupInfo": {"class": "oneof", "oneof": "source_info"},
+          "name": {"class": "scalar"},
+          "optimizeDatabaseOperationName": {"class": "scalar"},
+          "sourceType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "cancelTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "RestoreDatabaseRequest": {
+        "message": "google.spanner.admin.database.v1.RestoreDatabaseRequest",
+        "members": {
+          "backup": {"class": "oneof", "oneof": "source"},
+          "encryptionConfig": {"class": "message"},
+          "databaseId": {"class": "scalar"}
+        }
+      },
+      "RestoreInfo": {
+        "message": "google.spanner.admin.database.v1.RestoreInfo",
+        "members": {
+          "sourceType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "backupInfo": {"class": "oneof", "oneof": "source_info"}
+        }
+      },
+      "ResultSet": {
+        "message": "google.spanner.v1.ResultSet",
+        "members": {
+          "metadata": {"class": "message"},
+          "rows": {"class": "repeated"},
+          "stats": {"class": "message"},
+          "precommitToken": {"class": "message"}
+        }
+      },
+      "ResultSetMetadata": {
+        "message": "google.spanner.v1.ResultSetMetadata",
+        "members": {
+          "undeclaredParameters": {"class": "message"},
+          "rowType": {"class": "message"},
+          "transaction": {"class": "message"}
+        }
+      },
+      "ResultSetStats": {
+        "message": "google.spanner.v1.ResultSetStats",
+        "members": {
+          "rowCountLowerBound": {"class": "oneof", "oneof": "row_count"},
+          "queryStats": {"class": "message", "wkt": "Struct"},
+          "rowCountExact": {"class": "oneof", "oneof": "row_count"},
+          "queryPlan": {"class": "message"}
+        }
+      },
+      "RollbackRequest": {
+        "message": "google.spanner.v1.RollbackRequest",
+        "members": {
+          "transactionId": {"class": "scalar"}
+        }
+      },
+      "Scan": {
+        "message": null,
+        "unmatched": ["details", "endTime", "name", "scanData", "startTime"]
+      },
+      "ScanData": {
+        "message": null,
+        "unmatched": ["data", "endTime", "startTime"]
+      },
+      "Send": {
+        "message": "google.spanner.v1.Mutation.Send",
+        "members": {
+          "queue": {"class": "scalar"},
+          "key": {"class": "message", "wkt": "ListValue"},
+          "payload": {"class": "message", "wkt": "Value"},
+          "deliverTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Session": {
+        "message": null,
+        "unmatched": ["approximateLastUseTime", "createTime", "creatorRole", "labels", "multiplexed", "name"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"}
+        }
+      },
+      "ShortRepresentation": {
+        "message": "google.spanner.v1.PlanNode.ShortRepresentation",
+        "members": {
+          "subqueries": {"class": "map"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "SingleRegionQuorum": {
+        "message": null,
+        "unmatched": ["servingLocation"]
+      },
+      "SplitPoints": {
+        "message": "google.spanner.admin.database.v1.SplitPoints",
+        "members": {
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "table": {"class": "scalar"},
+          "index": {"class": "scalar"},
+          "keys": {"class": "repeated"}
+        }
+      },
+      "Statement": {
+        "message": "google.spanner.v1.ExecuteBatchDmlRequest.Statement",
+        "members": {
+          "params": {"class": "message", "wkt": "Struct"},
+          "sql": {"class": "scalar"},
+          "paramTypes": {"class": "map"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "StructType": {
+        "message": "google.spanner.v1.StructType",
+        "members": {
+          "fields": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "Transaction": {
+        "message": "google.spanner.v1.Transaction",
+        "members": {
+          "precommitToken": {"class": "message"},
+          "readTimestamp": {"class": "message", "wkt": "Timestamp"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "TransactionOptions": {
+        "message": "google.spanner.v1.TransactionOptions",
+        "members": {
+          "partitionedDml": {"class": "oneof", "oneof": "mode"},
+          "isolationLevel": {"class": "enum", "zero": "ISOLATION_LEVEL_UNSPECIFIED"},
+          "readWrite": {"class": "oneof", "oneof": "mode"},
+          "excludeTxnFromChangeStreams": {"class": "scalar"},
+          "readOnly": {"class": "oneof", "oneof": "mode"}
+        }
+      },
+      "TransactionSelector": {
+        "message": "google.spanner.v1.TransactionSelector",
+        "members": {
+          "id": {"class": "oneof", "oneof": "selector"},
+          "begin": {"class": "oneof", "oneof": "selector"},
+          "singleUse": {"class": "oneof", "oneof": "selector"}
+        }
+      },
+      "Type": {
+        "message": "google.spanner.v1.Type",
+        "members": {
+          "structType": {"class": "message"},
+          "code": {"class": "enum", "zero": "TYPE_CODE_UNSPECIFIED"},
+          "typeAnnotation": {"class": "enum", "zero": "TYPE_ANNOTATION_CODE_UNSPECIFIED"},
+          "protoTypeFqn": {"class": "scalar"},
+          "arrayElementType": {"class": "message"}
+        }
+      },
+      "UpdateDatabaseDdlMetadata": {
+        "message": "google.spanner.admin.database.v1.UpdateDatabaseDdlMetadata",
+        "members": {
+          "progress": {"class": "repeated"},
+          "commitTimestamps": {"class": "repeated"},
+          "actions": {"class": "repeated"},
+          "statements": {"class": "repeated"},
+          "database": {"class": "scalar"},
+          "throttled": {"class": "scalar"}
+        }
+      },
+      "UpdateDatabaseDdlRequest": {
+        "message": "google.spanner.admin.database.v1.UpdateDatabaseDdlRequest",
+        "members": {
+          "statements": {"class": "repeated"},
+          "protoDescriptors": {"class": "scalar"},
+          "operationId": {"class": "scalar"}
+        }
+      },
+      "UpdateDatabaseMetadata": {
+        "message": "google.spanner.admin.database.v1.UpdateDatabaseMetadata",
+        "members": {
+          "cancelTime": {"class": "message", "wkt": "Timestamp"},
+          "request": {"class": "message"},
+          "progress": {"class": "message"}
+        }
+      },
+      "UpdateDatabaseRequest": {
+        "message": "google.spanner.admin.database.v1.UpdateDatabaseRequest",
+        "members": {
+          "database": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "UpdateInstanceConfigMetadata": {
+        "message": "google.spanner.admin.instance.v1.UpdateInstanceConfigMetadata",
+        "members": {
+          "cancelTime": {"class": "message", "wkt": "Timestamp"},
+          "progress": {"class": "message"},
+          "instanceConfig": {"class": "message"}
+        }
+      },
+      "UpdateInstanceConfigRequest": {
+        "message": "google.spanner.admin.instance.v1.UpdateInstanceConfigRequest",
+        "members": {
+          "instanceConfig": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "validateOnly": {"class": "scalar"}
+        }
+      },
+      "UpdateInstanceMetadata": {
+        "message": "google.spanner.admin.instance.v1.UpdateInstanceMetadata",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "instance": {"class": "message"},
+          "expectedFulfillmentPeriod": {"class": "enum", "zero": "FULFILLMENT_PERIOD_UNSPECIFIED"},
+          "cancelTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "UpdateInstancePartitionMetadata": {
+        "message": "google.spanner.admin.instance.v1.UpdateInstancePartitionMetadata",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "instancePartition": {"class": "message"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "cancelTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "UpdateInstancePartitionRequest": {
+        "message": "google.spanner.admin.instance.v1.UpdateInstancePartitionRequest",
+        "members": {
+          "instancePartition": {"class": "message"},
+          "fieldMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "UpdateInstanceRequest": {
+        "message": "google.spanner.admin.instance.v1.UpdateInstanceRequest",
+        "members": {
+          "instance": {"class": "message"},
+          "fieldMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "VisualizationData": {
+        "message": null,
+        "unmatched": ["dataSourceEndToken", "dataSourceSeparatorToken", "diagnosticMessages", "endKeyStrings", "hasPii", "indexedKeys", "keySeparator", "keyUnit", "metrics", "prefixNodes"]
+      },
+      "Write": {
+        "message": "google.spanner.v1.Mutation.Write",
+        "members": {
+          "table": {"class": "scalar"},
+          "columns": {"class": "repeated"},
+          "values": {"class": "repeated"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of spanner:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "spanner.projects.instanceConfigs.create": {
+      "response": "InstanceConfig",
+      "metadata": "CreateInstanceConfigMetadata",
+      "rpc": "google.spanner.admin.instance.v1.InstanceAdmin/CreateInstanceConfig",
+      "match": "path"
+    },
+    "spanner.projects.instanceConfigs.patch": {
+      "response": "InstanceConfig",
+      "metadata": "UpdateInstanceConfigMetadata",
+      "rpc": "google.spanner.admin.instance.v1.InstanceAdmin/UpdateInstanceConfig",
+      "match": "path"
+    },
+    "spanner.projects.instances.backups.copy": {
+      "response": "Backup",
+      "metadata": "CopyBackupMetadata",
+      "rpc": "google.spanner.admin.database.v1.DatabaseAdmin/CopyBackup",
+      "match": "path"
+    },
+    "spanner.projects.instances.backups.create": {
+      "response": "Backup",
+      "metadata": "CreateBackupMetadata",
+      "rpc": "google.spanner.admin.database.v1.DatabaseAdmin/CreateBackup",
+      "match": "path"
+    },
+    "spanner.projects.instances.create": {
+      "response": "Instance",
+      "metadata": "CreateInstanceMetadata",
+      "rpc": "google.spanner.admin.instance.v1.InstanceAdmin/CreateInstance",
+      "match": "path"
+    },
+    "spanner.projects.instances.databases.changequorum": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "spanner.projects.instances.databases.create": {
+      "response": "Database",
+      "metadata": "CreateDatabaseMetadata",
+      "rpc": "google.spanner.admin.database.v1.DatabaseAdmin/CreateDatabase",
+      "match": "path"
+    },
+    "spanner.projects.instances.databases.patch": {
+      "response": "Database",
+      "metadata": "UpdateDatabaseMetadata",
+      "rpc": "google.spanner.admin.database.v1.DatabaseAdmin/UpdateDatabase",
+      "match": "path"
+    },
+    "spanner.projects.instances.databases.restore": {
+      "response": "Database",
+      "metadata": "RestoreDatabaseMetadata",
+      "rpc": "google.spanner.admin.database.v1.DatabaseAdmin/RestoreDatabase",
+      "match": "path"
+    },
+    "spanner.projects.instances.databases.updateDdl": {
+      "response": "google.protobuf.Empty",
+      "metadata": "UpdateDatabaseDdlMetadata",
+      "rpc": "google.spanner.admin.database.v1.DatabaseAdmin/UpdateDatabaseDdl",
+      "match": "path"
+    },
+    "spanner.projects.instances.instancePartitions.create": {
+      "response": "InstancePartition",
+      "metadata": "CreateInstancePartitionMetadata",
+      "rpc": "google.spanner.admin.instance.v1.InstanceAdmin/CreateInstancePartition",
+      "match": "path"
+    },
+    "spanner.projects.instances.instancePartitions.patch": {
+      "response": "InstancePartition",
+      "metadata": "UpdateInstancePartitionMetadata",
+      "rpc": "google.spanner.admin.instance.v1.InstanceAdmin/UpdateInstancePartition",
+      "match": "path"
+    },
+    "spanner.projects.instances.move": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.spanner.admin.instance.v1.InstanceAdmin/MoveInstance",
+      "match": "path",
+      "why": "response_type google.spanner.admin.instance.v1.MoveInstanceResponse is not a schema of the document"
+    },
+    "spanner.projects.instances.patch": {
+      "response": "Instance",
+      "metadata": "UpdateInstanceMetadata",
+      "rpc": "google.spanner.admin.instance.v1.InstanceAdmin/UpdateInstance",
+      "match": "path"
+    }
+  }
+}

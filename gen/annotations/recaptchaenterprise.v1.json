@@ -1,0 +1,630 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of recaptchaenterprise:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.recaptchaenterprise.v1"
+    ],
+    "schemas": {
+      "GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessment": {
+        "message": "google.cloud.recaptchaenterprise.v1.AccountDefenderAssessment",
+        "members": {
+          "labels": {"class": "repeated"},
+          "accountTakeoverVerdict": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountRiskReason": {
+        "message": "google.cloud.recaptchaenterprise.v1.AccountDefenderAssessment.AccountRiskReason",
+        "members": {
+          "reason": {"class": "enum", "zero": "RISK_REASON_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTakeoverVerdict": {
+        "message": "google.cloud.recaptchaenterprise.v1.AccountDefenderAssessment.AccountTakeoverVerdict",
+        "members": {
+          "riskReasons": {"class": "repeated"},
+          "risk": {"class": "scalar"},
+          "trustReasons": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTrustReason": {
+        "message": "google.cloud.recaptchaenterprise.v1.AccountDefenderAssessment.AccountTrustReason",
+        "members": {
+          "reason": {"class": "enum", "zero": "TRUST_REASON_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1AccountVerificationInfo": {
+        "message": "google.cloud.recaptchaenterprise.v1.AccountVerificationInfo",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "username": {"class": "scalar"},
+          "latestVerificationResult": {"class": "enum", "zero": "RESULT_UNSPECIFIED"},
+          "endpoints": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1AddIpOverrideRequest": {
+        "message": "google.cloud.recaptchaenterprise.v1.AddIpOverrideRequest",
+        "members": {
+          "ipOverrideData": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1AndroidKeySettings": {
+        "message": "google.cloud.recaptchaenterprise.v1.AndroidKeySettings",
+        "members": {
+          "allowAllPackageNames": {"class": "scalar"},
+          "allowedPackageNames": {"class": "repeated"},
+          "supportNonGoogleAppStoreDistribution": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequest": {
+        "message": "google.cloud.recaptchaenterprise.v1.AnnotateAssessmentRequest",
+        "members": {
+          "reasons": {"class": "repeated"},
+          "phoneAuthenticationEvent": {"class": "message"},
+          "annotation": {"class": "enum", "zero": "ANNOTATION_UNSPECIFIED"},
+          "hashedAccountId": {"class": "scalar"},
+          "accountId": {"class": "scalar"},
+          "transactionEvent": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1AppleDeveloperId": {
+        "message": "google.cloud.recaptchaenterprise.v1.AppleDeveloperId",
+        "members": {
+          "privateKey": {"class": "scalar"},
+          "keyId": {"class": "scalar"},
+          "teamId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1Assessment": {
+        "message": "google.cloud.recaptchaenterprise.v1.Assessment",
+        "members": {
+          "name": {"class": "scalar"},
+          "privatePasswordLeakVerification": {"class": "message"},
+          "accountVerification": {"class": "message"},
+          "fraudSignals": {"class": "message"},
+          "phoneFraudAssessment": {"class": "message"},
+          "fraudPreventionAssessment": {"class": "message"},
+          "accountDefenderAssessment": {"class": "message"},
+          "assessmentEnvironment": {"class": "message"},
+          "firewallPolicyAssessment": {"class": "message"},
+          "riskAnalysis": {"class": "message"},
+          "policyEvaluation": {"class": "message"},
+          "event": {"class": "message"},
+          "tokenProperties": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1AssessmentEnvironment": {
+        "message": "google.cloud.recaptchaenterprise.v1.AssessmentEnvironment",
+        "members": {
+          "client": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1Bot": {
+        "message": "google.cloud.recaptchaenterprise.v1.Bot",
+        "members": {
+          "botType": {"class": "enum", "zero": "BOT_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1ChallengeMetrics": {
+        "message": "google.cloud.recaptchaenterprise.v1.ChallengeMetrics",
+        "members": {
+          "pageloadCount": {"class": "scalar"},
+          "passedCount": {"class": "scalar"},
+          "nocaptchaCount": {"class": "scalar"},
+          "failedCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1ChallengeRule": {
+        "message": "google.cloud.recaptchaenterprise.v1.ChallengeRule",
+        "members": {
+          "challenge": {"class": "oneof", "oneof": "outcome"},
+          "noChallenge": {"class": "oneof", "oneof": "outcome"},
+          "condition": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome": {
+        "message": "google.cloud.recaptchaenterprise.v1.ChallengeRule.ChallengeOutcome",
+        "members": {
+          "difficulty": {"class": "enum", "zero": "CHALLENGE_SECURITY_PREFERENCE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1ChallengeRuleGroup": {
+        "message": "google.cloud.recaptchaenterprise.v1.ChallengeRuleGroup",
+        "members": {
+          "challengeRules": {"class": "repeated"},
+          "actions": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1ClientSettings": {
+        "message": "google.cloud.recaptchaenterprise.v1.ClientSettings",
+        "members": {
+          "allowAllDomains": {"class": "scalar"},
+          "protectedEndpointGroup": {"class": "message"},
+          "allowedDomains": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1EndpointVerificationInfo": {
+        "message": "google.cloud.recaptchaenterprise.v1.EndpointVerificationInfo",
+        "members": {
+          "lastVerificationTime": {"class": "message", "wkt": "Timestamp"},
+          "phoneNumber": {"class": "oneof", "oneof": "endpoint"},
+          "emailAddress": {"class": "oneof", "oneof": "endpoint"},
+          "requestToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1Event": {
+        "message": "google.cloud.recaptchaenterprise.v1.Event",
+        "members": {
+          "token": {"class": "scalar"},
+          "expectedAction": {"class": "scalar"},
+          "requestedUri": {"class": "scalar"},
+          "hashedAccountId": {"class": "scalar"},
+          "express": {"class": "scalar"},
+          "userInfo": {"class": "message"},
+          "ja3": {"class": "scalar"},
+          "userIpAddress": {"class": "scalar"},
+          "transactionData": {"class": "message"},
+          "siteKey": {"class": "scalar"},
+          "firewallPolicyEvaluation": {"class": "scalar"},
+          "fraudPrevention": {"class": "enum", "zero": "FRAUD_PREVENTION_UNSPECIFIED"},
+          "headers": {"class": "repeated"},
+          "wafTokenAssessment": {"class": "scalar"},
+          "ja4": {"class": "scalar"},
+          "userAgent": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1FirewallAction": {
+        "message": "google.cloud.recaptchaenterprise.v1.FirewallAction",
+        "members": {
+          "includeRecaptchaScript": {"class": "oneof", "oneof": "firewall_action_oneof"},
+          "setHeader": {"class": "oneof", "oneof": "firewall_action_oneof"},
+          "substitute": {"class": "oneof", "oneof": "firewall_action_oneof"},
+          "redirect": {"class": "oneof", "oneof": "firewall_action_oneof"},
+          "allow": {"class": "oneof", "oneof": "firewall_action_oneof"},
+          "block": {"class": "oneof", "oneof": "firewall_action_oneof"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1FirewallActionSetHeaderAction": {
+        "message": "google.cloud.recaptchaenterprise.v1.FirewallAction.SetHeaderAction",
+        "members": {
+          "key": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1FirewallActionSubstituteAction": {
+        "message": "google.cloud.recaptchaenterprise.v1.FirewallAction.SubstituteAction",
+        "members": {
+          "path": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1FirewallPolicy": {
+        "message": "google.cloud.recaptchaenterprise.v1.FirewallPolicy",
+        "members": {
+          "name": {"class": "scalar"},
+          "actions": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "condition": {"class": "scalar"},
+          "path": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1FirewallPolicyAssessment": {
+        "message": "google.cloud.recaptchaenterprise.v1.FirewallPolicyAssessment",
+        "members": {
+          "firewallPolicy": {"class": "message"},
+          "error": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessment": {
+        "message": "google.cloud.recaptchaenterprise.v1.FraudPreventionAssessment",
+        "members": {
+          "transactionRisk": {"class": "scalar"},
+          "riskReasons": {"class": "repeated"},
+          "cardTestingVerdict": {"class": "message"},
+          "stolenInstrumentVerdict": {"class": "message"},
+          "behavioralTrustVerdict": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentBehavioralTrustVerdict": {
+        "message": "google.cloud.recaptchaenterprise.v1.FraudPreventionAssessment.BehavioralTrustVerdict",
+        "members": {
+          "trust": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentCardTestingVerdict": {
+        "message": "google.cloud.recaptchaenterprise.v1.FraudPreventionAssessment.CardTestingVerdict",
+        "members": {
+          "risk": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentRiskReason": {
+        "message": "google.cloud.recaptchaenterprise.v1.FraudPreventionAssessment.RiskReason",
+        "members": {
+          "reason": {"class": "enum", "zero": "REASON_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentStolenInstrumentVerdict": {
+        "message": "google.cloud.recaptchaenterprise.v1.FraudPreventionAssessment.StolenInstrumentVerdict",
+        "members": {
+          "risk": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1FraudSignals": {
+        "message": "google.cloud.recaptchaenterprise.v1.FraudSignals",
+        "members": {
+          "cardSignals": {"class": "message"},
+          "userSignals": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignals": {
+        "message": "google.cloud.recaptchaenterprise.v1.FraudSignals.CardSignals",
+        "members": {
+          "cardLabels": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1FraudSignalsUserSignals": {
+        "message": "google.cloud.recaptchaenterprise.v1.FraudSignals.UserSignals",
+        "members": {
+          "syntheticRisk": {"class": "scalar"},
+          "activeDaysLowerBound": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1IOSKeySettings": {
+        "message": "google.cloud.recaptchaenterprise.v1.IOSKeySettings",
+        "members": {
+          "allowedBundleIds": {"class": "repeated"},
+          "appleDeveloperId": {"class": "message"},
+          "allowAllBundleIds": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1IpOverrideData": {
+        "message": "google.cloud.recaptchaenterprise.v1.IpOverrideData",
+        "members": {
+          "overrideType": {"class": "enum", "zero": "OVERRIDE_TYPE_UNSPECIFIED"},
+          "ip": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1Key": {
+        "message": "google.cloud.recaptchaenterprise.v1.Key",
+        "members": {
+          "testingOptions": {"class": "message"},
+          "universalSettings": {"class": "oneof", "oneof": "platform_settings"},
+          "expressSettings": {"class": "oneof", "oneof": "platform_settings"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "androidSettings": {"class": "oneof", "oneof": "platform_settings"},
+          "wafSettings": {"class": "message"},
+          "name": {"class": "scalar"},
+          "iosSettings": {"class": "oneof", "oneof": "platform_settings"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "webSettings": {"class": "oneof", "oneof": "platform_settings"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1ListFirewallPoliciesResponse": {
+        "message": "google.cloud.recaptchaenterprise.v1.ListFirewallPoliciesResponse",
+        "members": {
+          "firewallPolicies": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1ListIpOverridesResponse": {
+        "message": "google.cloud.recaptchaenterprise.v1.ListIpOverridesResponse",
+        "members": {
+          "ipOverrides": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1ListKeysResponse": {
+        "message": "google.cloud.recaptchaenterprise.v1.ListKeysResponse",
+        "members": {
+          "keys": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupMembershipsResponse": {
+        "message": "google.cloud.recaptchaenterprise.v1.ListRelatedAccountGroupMembershipsResponse",
+        "members": {
+          "relatedAccountGroupMemberships": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupsResponse": {
+        "message": "google.cloud.recaptchaenterprise.v1.ListRelatedAccountGroupsResponse",
+        "members": {
+          "relatedAccountGroups": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1Metrics": {
+        "message": "google.cloud.recaptchaenterprise.v1.Metrics",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "challengeMetrics": {"class": "repeated"},
+          "scoreMetrics": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1MigrateKeyRequest": {
+        "message": "google.cloud.recaptchaenterprise.v1.MigrateKeyRequest",
+        "members": {
+          "skipBillingCheck": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1PhoneAuthenticationEvent": {
+        "message": "google.cloud.recaptchaenterprise.v1.PhoneAuthenticationEvent",
+        "members": {
+          "eventTime": {"class": "message", "wkt": "Timestamp"},
+          "phoneNumber": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1PhoneFraudAssessment": {
+        "message": "google.cloud.recaptchaenterprise.v1.PhoneFraudAssessment",
+        "members": {
+          "smsTollFraudVerdict": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1Policy": {
+        "message": "google.cloud.recaptchaenterprise.v1.Policy",
+        "members": {
+          "name": {"class": "scalar"},
+          "challengeRuleGroups": {"class": "repeated"},
+          "clientSettings": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1PolicyEvaluation": {
+        "message": "google.cloud.recaptchaenterprise.v1.PolicyEvaluation",
+        "members": {
+          "challengeRuleEvaluation": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1PrivatePasswordLeakVerification": {
+        "message": "google.cloud.recaptchaenterprise.v1.PrivatePasswordLeakVerification",
+        "members": {
+          "reencryptedUserCredentialsHash": {"class": "scalar"},
+          "encryptedLeakMatchPrefixes": {"class": "repeated"},
+          "lookupHashPrefix": {"class": "scalar"},
+          "encryptedUserCredentialsHash": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1ProtectedEndpoint": {
+        "message": "google.cloud.recaptchaenterprise.v1.ProtectedEndpoint",
+        "members": {
+          "path": {"class": "scalar"},
+          "action": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1ProtectedEndpointGroup": {
+        "message": "google.cloud.recaptchaenterprise.v1.ProtectedEndpointGroup",
+        "members": {
+          "protectedEndpoints": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1RelatedAccountGroup": {
+        "message": "google.cloud.recaptchaenterprise.v1.RelatedAccountGroup",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1RelatedAccountGroupMembership": {
+        "message": "google.cloud.recaptchaenterprise.v1.RelatedAccountGroupMembership",
+        "members": {
+          "hashedAccountId": {"class": "scalar"},
+          "accountId": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1RemoveIpOverrideRequest": {
+        "message": "google.cloud.recaptchaenterprise.v1.RemoveIpOverrideRequest",
+        "members": {
+          "ipOverrideData": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1ReorderFirewallPoliciesRequest": {
+        "message": "google.cloud.recaptchaenterprise.v1.ReorderFirewallPoliciesRequest",
+        "members": {
+          "names": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1RetrieveLegacySecretKeyResponse": {
+        "message": "google.cloud.recaptchaenterprise.v1.RetrieveLegacySecretKeyResponse",
+        "members": {
+          "legacySecretKey": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1RiskAnalysis": {
+        "message": "google.cloud.recaptchaenterprise.v1.RiskAnalysis",
+        "members": {
+          "lastChallengeType": {"class": "enum", "zero": "CHALLENGE_TYPE_UNSPECIFIED"},
+          "challenge": {"class": "enum", "zero": "CHALLENGE_UNSPECIFIED"},
+          "verifiedBots": {"class": "repeated"},
+          "extendedVerdictReasons": {"class": "repeated"},
+          "reasons": {"class": "repeated"},
+          "score": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1ScoreDistribution": {
+        "message": "google.cloud.recaptchaenterprise.v1.ScoreDistribution",
+        "members": {
+          "scoreBuckets": {"class": "map"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1ScoreMetrics": {
+        "message": "google.cloud.recaptchaenterprise.v1.ScoreMetrics",
+        "members": {
+          "overallMetrics": {"class": "message"},
+          "actionMetrics": {"class": "map"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsRequest": {
+        "message": "google.cloud.recaptchaenterprise.v1.SearchRelatedAccountGroupMembershipsRequest",
+        "members": {
+          "pageToken": {"class": "scalar"},
+          "hashedAccountId": {"class": "scalar"},
+          "pageSize": {"class": "scalar"},
+          "accountId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsResponse": {
+        "message": "google.cloud.recaptchaenterprise.v1.SearchRelatedAccountGroupMembershipsResponse",
+        "members": {
+          "relatedAccountGroupMemberships": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdict": {
+        "message": "google.cloud.recaptchaenterprise.v1.SmsTollFraudVerdict",
+        "members": {
+          "risk": {"class": "scalar"},
+          "reasons": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1TestingOptions": {
+        "message": "google.cloud.recaptchaenterprise.v1.TestingOptions",
+        "members": {
+          "testingChallenge": {"class": "enum", "zero": "TESTING_CHALLENGE_UNSPECIFIED"},
+          "testingScore": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1TokenProperties": {
+        "message": "google.cloud.recaptchaenterprise.v1.TokenProperties",
+        "members": {
+          "hostname": {"class": "scalar"},
+          "iosBundleId": {"class": "scalar"},
+          "invalidReason": {"class": "enum", "zero": "INVALID_REASON_UNSPECIFIED"},
+          "action": {"class": "scalar"},
+          "valid": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "androidPackageName": {"class": "scalar"}
+        },
+        "unmatched": ["clientProperties", "clientSignalsFailed"]
+      },
+      "GoogleCloudRecaptchaenterpriseV1TokenPropertiesClientProperties": {
+        "message": null,
+        "unmatched": ["userAgent", "userIpAddress"]
+      },
+      "GoogleCloudRecaptchaenterpriseV1TransactionData": {
+        "message": "google.cloud.recaptchaenterprise.v1.TransactionData",
+        "members": {
+          "shippingValue": {"class": "scalar"},
+          "value": {"class": "scalar"},
+          "items": {"class": "repeated"},
+          "merchants": {"class": "repeated"},
+          "cardLastFour": {"class": "scalar"},
+          "currencyCode": {"class": "scalar"},
+          "paymentMethod": {"class": "scalar"},
+          "cardBin": {"class": "scalar"},
+          "billingAddress": {"class": "message"},
+          "shippingAddress": {"class": "message"},
+          "transactionId": {"class": "optional"},
+          "user": {"class": "message"},
+          "gatewayInfo": {"class": "message"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1TransactionDataAddress": {
+        "message": "google.cloud.recaptchaenterprise.v1.TransactionData.Address",
+        "members": {
+          "locality": {"class": "scalar"},
+          "regionCode": {"class": "scalar"},
+          "administrativeArea": {"class": "scalar"},
+          "recipient": {"class": "scalar"},
+          "postalCode": {"class": "scalar"},
+          "address": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1TransactionDataGatewayInfo": {
+        "message": "google.cloud.recaptchaenterprise.v1.TransactionData.GatewayInfo",
+        "members": {
+          "cvvResponseCode": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "avsResponseCode": {"class": "scalar"},
+          "gatewayResponseCode": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1TransactionDataItem": {
+        "message": "google.cloud.recaptchaenterprise.v1.TransactionData.Item",
+        "members": {
+          "merchantAccountId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "quantity": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1TransactionDataUser": {
+        "message": "google.cloud.recaptchaenterprise.v1.TransactionData.User",
+        "members": {
+          "emailVerified": {"class": "scalar"},
+          "phoneVerified": {"class": "scalar"},
+          "email": {"class": "scalar"},
+          "accountId": {"class": "scalar"},
+          "phoneNumber": {"class": "scalar"},
+          "creationMs": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1TransactionEvent": {
+        "message": "google.cloud.recaptchaenterprise.v1.TransactionEvent",
+        "members": {
+          "eventTime": {"class": "message", "wkt": "Timestamp"},
+          "eventType": {"class": "enum", "zero": "TRANSACTION_EVENT_TYPE_UNSPECIFIED"},
+          "reason": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1UserId": {
+        "message": "google.cloud.recaptchaenterprise.v1.UserId",
+        "members": {
+          "username": {"class": "oneof", "oneof": "id_oneof"},
+          "email": {"class": "oneof", "oneof": "id_oneof"},
+          "phoneNumber": {"class": "oneof", "oneof": "id_oneof"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1UserInfo": {
+        "message": "google.cloud.recaptchaenterprise.v1.UserInfo",
+        "members": {
+          "createAccountTime": {"class": "message", "wkt": "Timestamp"},
+          "accountId": {"class": "scalar"},
+          "userIds": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1WafSettings": {
+        "message": "google.cloud.recaptchaenterprise.v1.WafSettings",
+        "members": {
+          "wafService": {"class": "enum", "zero": "WAF_SERVICE_UNSPECIFIED"},
+          "wafFeature": {"class": "enum", "zero": "WAF_FEATURE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1WebKeySettings": {
+        "message": "google.cloud.recaptchaenterprise.v1.WebKeySettings",
+        "members": {
+          "allowAllDomains": {"class": "scalar"},
+          "challengeSettings": {"class": "message"},
+          "allowAmpTraffic": {"class": "scalar"},
+          "integrationType": {"class": "enum", "zero": "INTEGRATION_TYPE_UNSPECIFIED"},
+          "challengeSecurityPreference": {"class": "enum", "zero": "CHALLENGE_SECURITY_PREFERENCE_UNSPECIFIED"},
+          "allowedDomains": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1WebKeySettingsActionSettings": {
+        "message": "google.cloud.recaptchaenterprise.v1.WebKeySettings.ActionSettings",
+        "members": {
+          "scoreThreshold": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRecaptchaenterpriseV1WebKeySettingsChallengeSettings": {
+        "message": "google.cloud.recaptchaenterprise.v1.WebKeySettings.ChallengeSettings",
+        "members": {
+          "actionSettings": {"class": "map"},
+          "defaultSettings": {"class": "message"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

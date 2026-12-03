@@ -1,0 +1,165 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of marketingplatformadmin:v1alpha matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.marketingplatform.admin.v1alpha"
+    ],
+    "schemas": {
+      "AdminAccessBinding": {
+        "message": "google.marketingplatform.admin.v1alpha.AdminAccessBinding",
+        "members": {
+          "userGroup": {"class": "oneof", "oneof": "access_target"},
+          "organizationRoles": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "userEmail": {"class": "oneof", "oneof": "access_target"}
+        }
+      },
+      "AnalyticsAccountLink": {
+        "message": "google.marketingplatform.admin.v1alpha.AnalyticsAccountLink",
+        "members": {
+          "analyticsAccount": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "linkVerificationState": {"class": "enum", "zero": "LINK_VERIFICATION_STATE_UNSPECIFIED"}
+        }
+      },
+      "BillInfo": {
+        "message": "google.marketingplatform.admin.v1alpha.ReportPropertyUsageResponse.BillInfo",
+        "members": {
+          "priceProtectionCredit": {"class": "message"},
+          "total": {"class": "message"},
+          "eventFee": {"class": "message"},
+          "baseFee": {"class": "message"}
+        }
+      },
+      "ClientData": {
+        "message": "google.marketingplatform.admin.v1alpha.FindSalesPartnerManagedClientsResponse.ClientData",
+        "members": {
+          "startDate": {"class": "message"},
+          "endDate": {"class": "message"},
+          "organization": {"class": "message"}
+        }
+      },
+      "Date": {
+        "message": "google.type.Date",
+        "members": {
+          "year": {"class": "scalar"},
+          "day": {"class": "scalar"},
+          "month": {"class": "scalar"}
+        }
+      },
+      "FindSalesPartnerManagedClientsRequest": {
+        "message": "google.marketingplatform.admin.v1alpha.FindSalesPartnerManagedClientsRequest",
+        "members": {
+          "isActive": {"class": "scalar"}
+        }
+      },
+      "FindSalesPartnerManagedClientsResponse": {
+        "message": "google.marketingplatform.admin.v1alpha.FindSalesPartnerManagedClientsResponse",
+        "members": {
+          "clientData": {"class": "repeated"}
+        }
+      },
+      "ListAdminAccessBindingsResponse": {
+        "message": "google.marketingplatform.admin.v1alpha.ListAdminAccessBindingsResponse",
+        "members": {
+          "adminAccessBindings": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListAnalyticsAccountLinksResponse": {
+        "message": "google.marketingplatform.admin.v1alpha.ListAnalyticsAccountLinksResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "analyticsAccountLinks": {"class": "repeated"}
+        }
+      },
+      "ListOrganizationsResponse": {
+        "message": "google.marketingplatform.admin.v1alpha.ListOrganizationsResponse",
+        "members": {
+          "organizations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListUserGroupMembersResponse": {
+        "message": "google.marketingplatform.admin.v1alpha.ListUserGroupMembersResponse",
+        "members": {
+          "userGroupMembers": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListUserGroupsResponse": {
+        "message": "google.marketingplatform.admin.v1alpha.ListUserGroupsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "userGroups": {"class": "repeated"}
+        }
+      },
+      "Money": {
+        "message": "google.type.Money",
+        "members": {
+          "nanos": {"class": "scalar"},
+          "currencyCode": {"class": "scalar"},
+          "units": {"class": "scalar"}
+        }
+      },
+      "Organization": {
+        "message": "google.marketingplatform.admin.v1alpha.Organization",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "PropertyUsage": {
+        "message": "google.marketingplatform.admin.v1alpha.ReportPropertyUsageResponse.PropertyUsage",
+        "members": {
+          "property": {"class": "scalar"},
+          "accountId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "totalEventCount": {"class": "scalar"},
+          "serviceLevel": {"class": "enum", "zero": "ANALYTICS_SERVICE_LEVEL_UNSPECIFIED"},
+          "propertyType": {"class": "enum", "zero": "ANALYTICS_PROPERTY_TYPE_UNSPECIFIED"},
+          "billableEventCount": {"class": "scalar"}
+        }
+      },
+      "ReportPropertyUsageRequest": {
+        "message": "google.marketingplatform.admin.v1alpha.ReportPropertyUsageRequest",
+        "members": {
+          "month": {"class": "scalar"}
+        }
+      },
+      "ReportPropertyUsageResponse": {
+        "message": "google.marketingplatform.admin.v1alpha.ReportPropertyUsageResponse",
+        "members": {
+          "propertyUsages": {"class": "repeated"},
+          "billInfo": {"class": "message"}
+        }
+      },
+      "SetPropertyServiceLevelRequest": {
+        "message": "google.marketingplatform.admin.v1alpha.SetPropertyServiceLevelRequest",
+        "members": {
+          "analyticsProperty": {"class": "scalar"},
+          "serviceLevel": {"class": "enum", "zero": "ANALYTICS_SERVICE_LEVEL_UNSPECIFIED"}
+        }
+      },
+      "UserGroup": {
+        "message": "google.marketingplatform.admin.v1alpha.UserGroup",
+        "members": {
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "UserGroupMember": {
+        "message": "google.marketingplatform.admin.v1alpha.UserGroupMember",
+        "members": {
+          "name": {"class": "scalar"},
+          "userGroup": {"class": "oneof", "oneof": "member"},
+          "membershipRole": {"class": "enum", "zero": "MEMBERSHIP_ROLE_UNSPECIFIED"},
+          "userEmail": {"class": "oneof", "oneof": "member"}
+        }
+      }
+    }
+  }
+}

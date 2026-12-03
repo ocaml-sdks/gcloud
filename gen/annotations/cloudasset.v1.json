@@ -1,0 +1,1211 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of cloudasset:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.asset.v1"
+    ],
+    "schemas": {
+      "AccessSelector": {
+        "message": "google.cloud.asset.v1.IamPolicyAnalysisQuery.AccessSelector",
+        "members": {
+          "roles": {"class": "repeated"},
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "AnalyzeIamPolicyLongrunningMetadata": {
+        "message": "google.cloud.asset.v1.AnalyzeIamPolicyLongrunningMetadata",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "AnalyzeIamPolicyLongrunningRequest": {
+        "message": "google.cloud.asset.v1.AnalyzeIamPolicyLongrunningRequest",
+        "members": {
+          "savedAnalysisQuery": {"class": "scalar"},
+          "outputConfig": {"class": "message"},
+          "analysisQuery": {"class": "message"}
+        }
+      },
+      "AnalyzeIamPolicyResponse": {
+        "message": "google.cloud.asset.v1.AnalyzeIamPolicyResponse",
+        "members": {
+          "serviceAccountImpersonationAnalysis": {"class": "repeated"},
+          "mainAnalysis": {"class": "message"},
+          "fullyExplored": {"class": "scalar"}
+        }
+      },
+      "AnalyzeMoveResponse": {
+        "message": "google.cloud.asset.v1.AnalyzeMoveResponse",
+        "members": {
+          "moveAnalysis": {"class": "repeated"}
+        }
+      },
+      "AnalyzeOrgPoliciesResponse": {
+        "message": "google.cloud.asset.v1.AnalyzeOrgPoliciesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "orgPolicyResults": {"class": "repeated"},
+          "constraint": {"class": "message"}
+        }
+      },
+      "AnalyzeOrgPolicyGovernedAssetsResponse": {
+        "message": "google.cloud.asset.v1.AnalyzeOrgPolicyGovernedAssetsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "governedAssets": {"class": "repeated"},
+          "constraint": {"class": "message"}
+        }
+      },
+      "AnalyzeOrgPolicyGovernedContainersResponse": {
+        "message": "google.cloud.asset.v1.AnalyzeOrgPolicyGovernedContainersResponse",
+        "members": {
+          "governedContainers": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "constraint": {"class": "message"}
+        }
+      },
+      "AnalyzerOrgPolicy": {
+        "message": "google.cloud.asset.v1.AnalyzerOrgPolicy",
+        "members": {
+          "reset": {"class": "scalar"},
+          "appliedResource": {"class": "scalar"},
+          "rules": {"class": "repeated"},
+          "inheritFromParent": {"class": "scalar"},
+          "attachedResource": {"class": "scalar"}
+        }
+      },
+      "AnalyzerOrgPolicyConstraint": {
+        "message": "google.cloud.asset.v1.AnalyzerOrgPolicyConstraint",
+        "members": {
+          "googleDefinedConstraint": {"class": "oneof", "oneof": "constraint_definition"},
+          "customConstraint": {"class": "oneof", "oneof": "constraint_definition"}
+        }
+      },
+      "Asset": {
+        "message": "google.cloud.asset.v1.Asset",
+        "members": {
+          "relatedAsset": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "accessPolicy": {"class": "oneof", "oneof": "access_context_policy"},
+          "assetType": {"class": "scalar"},
+          "relatedAssets": {"class": "message"},
+          "osInventory": {"class": "message"},
+          "servicePerimeter": {"class": "oneof", "oneof": "access_context_policy"},
+          "iamPolicy": {"class": "message"},
+          "accessLevel": {"class": "oneof", "oneof": "access_context_policy"},
+          "resource": {"class": "message"},
+          "name": {"class": "scalar"},
+          "ancestors": {"class": "repeated"},
+          "orgPolicy": {"class": "repeated"}
+        },
+        "unmatched": ["assetExceptions"]
+      },
+      "AssetEnrichment": {
+        "message": "google.cloud.asset.v1.AssetEnrichment",
+        "members": {
+          "resourceOwners": {"class": "oneof", "oneof": "EnrichmentData"}
+        }
+      },
+      "AssetException": {
+        "message": null,
+        "unmatched": ["details", "exceptionType"]
+      },
+      "AttachedResource": {
+        "message": "google.cloud.asset.v1.AttachedResource",
+        "members": {
+          "assetType": {"class": "scalar"},
+          "versionedResources": {"class": "repeated"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "exemptedMembers": {"class": "repeated"},
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"}
+        }
+      },
+      "BatchGetAssetsHistoryResponse": {
+        "message": "google.cloud.asset.v1.BatchGetAssetsHistoryResponse",
+        "members": {
+          "assets": {"class": "repeated"}
+        }
+      },
+      "BatchGetEffectiveIamPoliciesResponse": {
+        "message": "google.cloud.asset.v1.BatchGetEffectiveIamPoliciesResponse",
+        "members": {
+          "policyResults": {"class": "repeated"}
+        }
+      },
+      "BigQueryDestination": {
+        "message": "google.cloud.asset.v1.BigQueryDestination",
+        "members": {
+          "table": {"class": "scalar"},
+          "dataset": {"class": "scalar"},
+          "separateTablesPerAssetType": {"class": "scalar"},
+          "partitionSpec": {"class": "message"},
+          "force": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "ConditionContext": {
+        "message": "google.cloud.asset.v1.IamPolicyAnalysisQuery.ConditionContext",
+        "members": {
+          "accessTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "TimeContext"}
+        }
+      },
+      "ConditionEvaluation": {
+        "message": "google.cloud.asset.v1.ConditionEvaluation",
+        "members": {
+          "evaluationValue": {"class": "enum", "zero": "EVALUATION_VALUE_UNSPECIFIED"}
+        }
+      },
+      "CreateFeedRequest": {
+        "message": "google.cloud.asset.v1.CreateFeedRequest",
+        "members": {
+          "feedId": {"class": "scalar"},
+          "feed": {"class": "message"}
+        }
+      },
+      "Date": {
+        "message": "google.type.Date",
+        "members": {
+          "day": {"class": "scalar"},
+          "month": {"class": "scalar"},
+          "year": {"class": "scalar"}
+        }
+      },
+      "EffectiveIamPolicy": {
+        "message": "google.cloud.asset.v1.BatchGetEffectiveIamPoliciesResponse.EffectiveIamPolicy",
+        "members": {
+          "policies": {"class": "repeated"},
+          "fullResourceName": {"class": "scalar"}
+        }
+      },
+      "EffectiveTagDetails": {
+        "message": "google.cloud.asset.v1.EffectiveTagDetails",
+        "members": {
+          "effectiveTags": {"class": "repeated"},
+          "attachedResource": {"class": "optional"}
+        }
+      },
+      "Explanation": {
+        "message": "google.cloud.asset.v1.IamPolicySearchResult.Explanation",
+        "members": {
+          "matchedPermissions": {"class": "map"}
+        }
+      },
+      "ExportAssetsRequest": {
+        "message": "google.cloud.asset.v1.ExportAssetsRequest",
+        "members": {
+          "relationshipTypes": {"class": "repeated"},
+          "contentType": {"class": "enum", "zero": "CONTENT_TYPE_UNSPECIFIED"},
+          "outputConfig": {"class": "message"},
+          "readTime": {"class": "message", "wkt": "Timestamp"},
+          "assetTypes": {"class": "repeated"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "location": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "Feed": {
+        "message": "google.cloud.asset.v1.Feed",
+        "members": {
+          "condition": {"class": "message"},
+          "assetNames": {"class": "repeated"},
+          "contentType": {"class": "enum", "zero": "CONTENT_TYPE_UNSPECIFIED"},
+          "assetTypes": {"class": "repeated"},
+          "relationshipTypes": {"class": "repeated"},
+          "feedOutputConfig": {"class": "message"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "FeedOutputConfig": {
+        "message": "google.cloud.asset.v1.FeedOutputConfig",
+        "members": {
+          "pubsubDestination": {"class": "oneof", "oneof": "destination"}
+        }
+      },
+      "GcsDestination": {
+        "message": "google.cloud.asset.v1.GcsDestination",
+        "members": {
+          "uriPrefix": {"class": "oneof", "oneof": "object_uri"},
+          "uri": {"class": "oneof", "oneof": "object_uri"}
+        }
+      },
+      "GoogleCloudAssetV1Access": {
+        "message": "google.cloud.asset.v1.IamPolicyAnalysisResult.Access",
+        "members": {
+          "analysisState": {"class": "message"},
+          "role": {"class": "oneof", "oneof": "oneof_access"},
+          "permission": {"class": "oneof", "oneof": "oneof_access"}
+        }
+      },
+      "GoogleCloudAssetV1AccessControlList": {
+        "message": "google.cloud.asset.v1.IamPolicyAnalysisResult.AccessControlList",
+        "members": {
+          "accesses": {"class": "repeated"},
+          "resourceEdges": {"class": "repeated"},
+          "resources": {"class": "repeated"},
+          "conditionEvaluation": {"class": "message"}
+        }
+      },
+      "GoogleCloudAssetV1AnalyzeOrgPolicyGovernedAssetsResponseGovernedAsset": {
+        "message": "google.cloud.asset.v1.AnalyzeOrgPolicyGovernedAssetsResponse.GovernedAsset",
+        "members": {
+          "consolidatedPolicy": {"class": "message"},
+          "governedIamPolicy": {"class": "oneof", "oneof": "governed_asset"},
+          "policyBundle": {"class": "repeated"},
+          "governedResource": {"class": "oneof", "oneof": "governed_asset"}
+        }
+      },
+      "GoogleCloudAssetV1AnalyzeOrgPolicyGovernedAssetsResponseGovernedIamPolicy": {
+        "message": "google.cloud.asset.v1.AnalyzeOrgPolicyGovernedAssetsResponse.GovernedIamPolicy",
+        "members": {
+          "assetType": {"class": "scalar"},
+          "folders": {"class": "repeated"},
+          "policy": {"class": "message"},
+          "organization": {"class": "scalar"},
+          "attachedResource": {"class": "scalar"},
+          "project": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudAssetV1AnalyzeOrgPolicyGovernedAssetsResponseGovernedResource": {
+        "message": "google.cloud.asset.v1.AnalyzeOrgPolicyGovernedAssetsResponse.GovernedResource",
+        "members": {
+          "project": {"class": "scalar"},
+          "organization": {"class": "scalar"},
+          "assetType": {"class": "scalar"},
+          "fullResourceName": {"class": "scalar"},
+          "effectiveTags": {"class": "repeated"},
+          "folders": {"class": "repeated"},
+          "parent": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudAssetV1BigQueryDestination": {
+        "message": "google.cloud.asset.v1.BigQueryDestination",
+        "members": {
+          "dataset": {"class": "scalar"}
+        },
+        "unmatched": ["partitionKey", "tablePrefix", "writeDisposition"]
+      },
+      "GoogleCloudAssetV1Constraint": {
+        "message": "google.cloud.asset.v1.AnalyzerOrgPolicyConstraint.Constraint",
+        "members": {
+          "constraintDefault": {"class": "enum", "zero": "CONSTRAINT_DEFAULT_UNSPECIFIED"},
+          "booleanConstraint": {"class": "oneof", "oneof": "constraint_type"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "listConstraint": {"class": "oneof", "oneof": "constraint_type"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudAssetV1CustomConstraint": {
+        "message": "google.cloud.asset.v1.AnalyzerOrgPolicyConstraint.CustomConstraint",
+        "members": {
+          "condition": {"class": "scalar"},
+          "methodTypes": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "actionType": {"class": "enum", "zero": "ACTION_TYPE_UNSPECIFIED"},
+          "resourceTypes": {"class": "repeated"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudAssetV1Edge": {
+        "message": "google.cloud.asset.v1.IamPolicyAnalysisResult.Edge",
+        "members": {
+          "sourceNode": {"class": "scalar"},
+          "targetNode": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudAssetV1GcsDestination": {
+        "message": "google.cloud.asset.v1.GcsDestination",
+        "members": {
+          "uri": {"class": "oneof", "oneof": "object_uri"}
+        }
+      },
+      "GoogleCloudAssetV1GovernedContainer": {
+        "message": "google.cloud.asset.v1.AnalyzeOrgPolicyGovernedContainersResponse.GovernedContainer",
+        "members": {
+          "folders": {"class": "repeated"},
+          "consolidatedPolicy": {"class": "message"},
+          "policyBundle": {"class": "repeated"},
+          "project": {"class": "scalar"},
+          "fullResourceName": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "organization": {"class": "scalar"},
+          "effectiveTags": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudAssetV1Identity": {
+        "message": "google.cloud.asset.v1.IamPolicyAnalysisResult.Identity",
+        "members": {
+          "analysisState": {"class": "message"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudAssetV1IdentityList": {
+        "message": "google.cloud.asset.v1.IamPolicyAnalysisResult.IdentityList",
+        "members": {
+          "identities": {"class": "repeated"},
+          "groupEdges": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudAssetV1ListConstraint": {
+        "message": "google.cloud.asset.v1.AnalyzerOrgPolicyConstraint.Constraint.ListConstraint",
+        "members": {
+          "supportsUnder": {"class": "scalar"},
+          "supportsIn": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudAssetV1QueryAssetsOutputConfigBigQueryDestination": {
+        "message": "google.cloud.asset.v1.QueryAssetsOutputConfig.BigQueryDestination",
+        "members": {
+          "writeDisposition": {"class": "scalar"},
+          "table": {"class": "scalar"},
+          "dataset": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudAssetV1Resource": {
+        "message": null,
+        "unmatched": ["analysisState", "fullResourceName"]
+      },
+      "GoogleCloudAssetV1Rule": {
+        "message": "google.cloud.asset.v1.AnalyzerOrgPolicy.Rule",
+        "members": {
+          "conditionEvaluation": {"class": "message"},
+          "denyAll": {"class": "oneof", "oneof": "kind"},
+          "enforce": {"class": "oneof", "oneof": "kind"},
+          "condition": {"class": "message"},
+          "values": {"class": "oneof", "oneof": "kind"},
+          "allowAll": {"class": "oneof", "oneof": "kind"}
+        }
+      },
+      "GoogleCloudAssetV1StringValues": {
+        "message": "google.cloud.asset.v1.AnalyzerOrgPolicy.Rule.StringValues",
+        "members": {
+          "allowedValues": {"class": "repeated"},
+          "deniedValues": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudAssetV1p7beta1Asset": {
+        "message": "google.cloud.asset.v1p7beta1.Asset",
+        "members": {
+          "accessPolicy": {"class": "oneof", "oneof": "access_context_policy"},
+          "relatedAssets": {"class": "message"},
+          "iamPolicy": {"class": "message"},
+          "assetType": {"class": "scalar"},
+          "orgPolicy": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "resource": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "ancestors": {"class": "repeated"},
+          "servicePerimeter": {"class": "oneof", "oneof": "access_context_policy"},
+          "accessLevel": {"class": "oneof", "oneof": "access_context_policy"}
+        }
+      },
+      "GoogleCloudAssetV1p7beta1RelatedAsset": {
+        "message": "google.cloud.asset.v1p7beta1.RelatedAsset",
+        "members": {
+          "assetType": {"class": "scalar"},
+          "asset": {"class": "scalar"},
+          "ancestors": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudAssetV1p7beta1RelatedAssets": {
+        "message": "google.cloud.asset.v1p7beta1.RelatedAssets",
+        "members": {
+          "assets": {"class": "repeated"},
+          "relationshipAttributes": {"class": "message"}
+        }
+      },
+      "GoogleCloudAssetV1p7beta1RelationshipAttributes": {
+        "message": "google.cloud.asset.v1p7beta1.RelationshipAttributes",
+        "members": {
+          "type": {"class": "scalar"},
+          "targetResourceType": {"class": "scalar"},
+          "action": {"class": "scalar"},
+          "sourceResourceType": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudAssetV1p7beta1Resource": {
+        "message": "google.cloud.asset.v1p7beta1.Resource",
+        "members": {
+          "location": {"class": "scalar"},
+          "discoveryName": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "data": {"class": "message", "wkt": "Struct"},
+          "resourceUrl": {"class": "scalar"},
+          "discoveryDocumentUri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudOrgpolicyV1BooleanPolicy": {
+        "message": "google.cloud.orgpolicy.v1.Policy.BooleanPolicy",
+        "members": {
+          "enforced": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudOrgpolicyV1ListPolicy": {
+        "message": "google.cloud.orgpolicy.v1.Policy.ListPolicy",
+        "members": {
+          "allValues": {"class": "enum", "zero": "ALL_VALUES_UNSPECIFIED"},
+          "inheritFromParent": {"class": "scalar"},
+          "deniedValues": {"class": "repeated"},
+          "allowedValues": {"class": "repeated"},
+          "suggestedValue": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudOrgpolicyV1Policy": {
+        "message": "google.cloud.orgpolicy.v1.Policy",
+        "members": {
+          "version": {"class": "scalar"},
+          "constraint": {"class": "scalar"},
+          "listPolicy": {"class": "oneof", "oneof": "policy_type"},
+          "restoreDefault": {"class": "oneof", "oneof": "policy_type"},
+          "etag": {"class": "scalar"},
+          "booleanPolicy": {"class": "oneof", "oneof": "policy_type"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleIdentityAccesscontextmanagerV1AccessLevel": {
+        "message": "google.identity.accesscontextmanager.v1.AccessLevel",
+        "members": {
+          "basic": {"class": "oneof", "oneof": "level"},
+          "description": {"class": "scalar"},
+          "custom": {"class": "oneof", "oneof": "level"},
+          "name": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "GoogleIdentityAccesscontextmanagerV1AccessPolicy": {
+        "message": "google.identity.accesscontextmanager.v1.AccessPolicy",
+        "members": {
+          "scopes": {"class": "repeated"},
+          "parent": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleIdentityAccesscontextmanagerV1AddRequestHeader": {
+        "message": null,
+        "unmatched": ["key", "value"]
+      },
+      "GoogleIdentityAccesscontextmanagerV1ApiOperation": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.ApiOperation",
+        "members": {
+          "methodSelectors": {"class": "repeated"},
+          "serviceName": {"class": "scalar"}
+        }
+      },
+      "GoogleIdentityAccesscontextmanagerV1BasicLevel": {
+        "message": "google.identity.accesscontextmanager.v1.BasicLevel",
+        "members": {
+          "combiningFunction": {"class": "enum", "zero": "AND"},
+          "conditions": {"class": "repeated"}
+        }
+      },
+      "GoogleIdentityAccesscontextmanagerV1Condition": {
+        "message": "google.identity.accesscontextmanager.v1.Condition",
+        "members": {
+          "members": {"class": "repeated"},
+          "requiredAccessLevels": {"class": "repeated"},
+          "devicePolicy": {"class": "message"},
+          "regions": {"class": "repeated"},
+          "ipSubnetworks": {"class": "repeated"},
+          "negate": {"class": "scalar"}
+        },
+        "unmatched": ["vpcNetworkSources"]
+      },
+      "GoogleIdentityAccesscontextmanagerV1CustomLevel": {
+        "message": "google.identity.accesscontextmanager.v1.CustomLevel",
+        "members": {
+          "expr": {"class": "message"}
+        }
+      },
+      "GoogleIdentityAccesscontextmanagerV1DevicePolicy": {
+        "message": "google.identity.accesscontextmanager.v1.DevicePolicy",
+        "members": {
+          "allowedDeviceManagementLevels": {"class": "repeated"},
+          "requireAdminApproval": {"class": "scalar"},
+          "osConstraints": {"class": "repeated"},
+          "requireCorpOwned": {"class": "scalar"},
+          "allowedEncryptionStatuses": {"class": "repeated"},
+          "requireScreenlock": {"class": "scalar"}
+        }
+      },
+      "GoogleIdentityAccesscontextmanagerV1EgressFrom": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.EgressFrom",
+        "members": {
+          "identityType": {"class": "enum", "zero": "IDENTITY_TYPE_UNSPECIFIED"},
+          "identities": {"class": "repeated"}
+        },
+        "unmatched": ["sourceRestriction", "sources"]
+      },
+      "GoogleIdentityAccesscontextmanagerV1EgressPolicy": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.EgressPolicy",
+        "members": {
+          "egressFrom": {"class": "message"},
+          "egressTo": {"class": "message"}
+        },
+        "unmatched": ["title"]
+      },
+      "GoogleIdentityAccesscontextmanagerV1EgressSource": {
+        "message": null,
+        "unmatched": ["accessLevel", "pscEndpoint", "resource"]
+      },
+      "GoogleIdentityAccesscontextmanagerV1EgressTo": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.EgressTo",
+        "members": {
+          "operations": {"class": "repeated"},
+          "externalResources": {"class": "repeated"},
+          "resources": {"class": "repeated"}
+        },
+        "unmatched": ["roles"]
+      },
+      "GoogleIdentityAccesscontextmanagerV1IngressFrom": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.IngressFrom",
+        "members": {
+          "sources": {"class": "repeated"},
+          "identityType": {"class": "enum", "zero": "IDENTITY_TYPE_UNSPECIFIED"},
+          "identities": {"class": "repeated"}
+        }
+      },
+      "GoogleIdentityAccesscontextmanagerV1IngressPolicy": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.IngressPolicy",
+        "members": {
+          "ingressFrom": {"class": "message"},
+          "ingressTo": {"class": "message"}
+        },
+        "unmatched": ["title"]
+      },
+      "GoogleIdentityAccesscontextmanagerV1IngressSource": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.IngressSource",
+        "members": {
+          "accessLevel": {"class": "oneof", "oneof": "source"},
+          "resource": {"class": "oneof", "oneof": "source"}
+        },
+        "unmatched": ["pscEndpoint"]
+      },
+      "GoogleIdentityAccesscontextmanagerV1IngressTo": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.IngressTo",
+        "members": {
+          "operations": {"class": "repeated"},
+          "resources": {"class": "repeated"}
+        },
+        "unmatched": ["roles"]
+      },
+      "GoogleIdentityAccesscontextmanagerV1MethodSelector": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.MethodSelector",
+        "members": {
+          "permission": {"class": "oneof", "oneof": "kind"},
+          "method": {"class": "oneof", "oneof": "kind"}
+        }
+      },
+      "GoogleIdentityAccesscontextmanagerV1Modifier": {
+        "message": null,
+        "unmatched": ["addRequestHeader"]
+      },
+      "GoogleIdentityAccesscontextmanagerV1OsConstraint": {
+        "message": "google.identity.accesscontextmanager.v1.OsConstraint",
+        "members": {
+          "minimumVersion": {"class": "scalar"},
+          "osType": {"class": "enum", "zero": "OS_UNSPECIFIED"},
+          "requireVerifiedChromeOs": {"class": "scalar"}
+        }
+      },
+      "GoogleIdentityAccesscontextmanagerV1PrivateServiceConnectEndpoint": {
+        "message": null,
+        "unmatched": ["forwardingRule"]
+      },
+      "GoogleIdentityAccesscontextmanagerV1ServicePattern": {
+        "message": null,
+        "unmatched": ["modifiers", "pattern", "service"]
+      },
+      "GoogleIdentityAccesscontextmanagerV1ServicePerimeter": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeter",
+        "members": {
+          "title": {"class": "scalar"},
+          "status": {"class": "message"},
+          "name": {"class": "scalar"},
+          "useExplicitDryRunSpec": {"class": "scalar"},
+          "perimeterType": {"class": "enum", "zero": "PERIMETER_TYPE_REGULAR"},
+          "description": {"class": "scalar"},
+          "spec": {"class": "message"}
+        },
+        "unmatched": ["etag"]
+      },
+      "GoogleIdentityAccesscontextmanagerV1ServicePerimeterConfig": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig",
+        "members": {
+          "restrictedServices": {"class": "repeated"},
+          "egressPolicies": {"class": "repeated"},
+          "ingressPolicies": {"class": "repeated"},
+          "accessLevels": {"class": "repeated"},
+          "vpcAccessibleServices": {"class": "message"},
+          "resources": {"class": "repeated"}
+        }
+      },
+      "GoogleIdentityAccesscontextmanagerV1VpcAccessibleServices": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.VpcAccessibleServices",
+        "members": {
+          "allowedServices": {"class": "repeated"},
+          "enableRestriction": {"class": "scalar"}
+        },
+        "unmatched": ["allowedServicePatterns", "servicePatternsEnforcementScopes"]
+      },
+      "GoogleIdentityAccesscontextmanagerV1VpcNetworkSource": {
+        "message": null,
+        "unmatched": ["vpcSubnetwork"]
+      },
+      "GoogleIdentityAccesscontextmanagerV1VpcSubNetwork": {
+        "message": null,
+        "unmatched": ["network", "vpcIpSubnetworks"]
+      },
+      "IamPolicyAnalysis": {
+        "message": "google.cloud.asset.v1.AnalyzeIamPolicyResponse.IamPolicyAnalysis",
+        "members": {
+          "analysisQuery": {"class": "message"},
+          "fullyExplored": {"class": "scalar"},
+          "nonCriticalErrors": {"class": "repeated"},
+          "analysisResults": {"class": "repeated"}
+        }
+      },
+      "IamPolicyAnalysisOutputConfig": {
+        "message": "google.cloud.asset.v1.IamPolicyAnalysisOutputConfig",
+        "members": {
+          "gcsDestination": {"class": "oneof", "oneof": "destination"},
+          "bigqueryDestination": {"class": "oneof", "oneof": "destination"}
+        }
+      },
+      "IamPolicyAnalysisQuery": {
+        "message": "google.cloud.asset.v1.IamPolicyAnalysisQuery",
+        "members": {
+          "identitySelector": {"class": "message"},
+          "conditionContext": {"class": "message"},
+          "options": {"class": "message"},
+          "scope": {"class": "scalar"},
+          "accessSelector": {"class": "message"},
+          "resourceSelector": {"class": "message"}
+        }
+      },
+      "IamPolicyAnalysisResult": {
+        "message": "google.cloud.asset.v1.IamPolicyAnalysisResult",
+        "members": {
+          "accessControlLists": {"class": "repeated"},
+          "fullyExplored": {"class": "scalar"},
+          "identityList": {"class": "message"},
+          "iamBinding": {"class": "message"},
+          "attachedResourceFullName": {"class": "scalar"}
+        }
+      },
+      "IamPolicyAnalysisState": {
+        "message": "google.cloud.asset.v1.IamPolicyAnalysisState",
+        "members": {
+          "cause": {"class": "scalar"},
+          "code": {"class": "enum", "zero": "OK"}
+        }
+      },
+      "IamPolicySearchResult": {
+        "message": "google.cloud.asset.v1.IamPolicySearchResult",
+        "members": {
+          "organization": {"class": "scalar"},
+          "project": {"class": "scalar"},
+          "assetType": {"class": "scalar"},
+          "resource": {"class": "scalar"},
+          "policy": {"class": "message"},
+          "folders": {"class": "repeated"},
+          "explanation": {"class": "message"}
+        }
+      },
+      "IdentitySelector": {
+        "message": "google.cloud.asset.v1.IamPolicyAnalysisQuery.IdentitySelector",
+        "members": {
+          "identity": {"class": "scalar"}
+        }
+      },
+      "Inventory": {
+        "message": "google.cloud.osconfig.v1.Inventory",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "items": {"class": "map"},
+          "osInfo": {"class": "message"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Item": {
+        "message": "google.cloud.osconfig.v1.Inventory.Item",
+        "members": {
+          "originType": {"class": "enum", "zero": "ORIGIN_TYPE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "id": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "installedPackage": {"class": "oneof", "oneof": "details"},
+          "availablePackage": {"class": "oneof", "oneof": "details"}
+        }
+      },
+      "ListAssetsResponse": {
+        "message": "google.cloud.asset.v1.ListAssetsResponse",
+        "members": {
+          "readTime": {"class": "message", "wkt": "Timestamp"},
+          "assets": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListFeedsResponse": {
+        "message": "google.cloud.asset.v1.ListFeedsResponse",
+        "members": {
+          "feeds": {"class": "repeated"}
+        }
+      },
+      "ListSavedQueriesResponse": {
+        "message": "google.cloud.asset.v1.ListSavedQueriesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "savedQueries": {"class": "repeated"}
+        }
+      },
+      "MoveAnalysis": {
+        "message": "google.cloud.asset.v1.MoveAnalysis",
+        "members": {
+          "analysis": {"class": "oneof", "oneof": "result"},
+          "displayName": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "MoveAnalysisResult": {
+        "message": "google.cloud.asset.v1.MoveAnalysisResult",
+        "members": {
+          "blockers": {"class": "repeated"},
+          "warnings": {"class": "repeated"}
+        }
+      },
+      "MoveImpact": {
+        "message": "google.cloud.asset.v1.MoveImpact",
+        "members": {
+          "detail": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "Options": {
+        "message": "google.cloud.asset.v1.IamPolicyAnalysisQuery.Options",
+        "members": {
+          "outputGroupEdges": {"class": "scalar"},
+          "outputResourceEdges": {"class": "scalar"},
+          "analyzeServiceAccountImpersonation": {"class": "scalar"},
+          "expandRoles": {"class": "scalar"},
+          "expandResources": {"class": "scalar"},
+          "expandGroups": {"class": "scalar"}
+        }
+      },
+      "OrgPolicyResult": {
+        "message": "google.cloud.asset.v1.AnalyzeOrgPoliciesResponse.OrgPolicyResult",
+        "members": {
+          "policyBundle": {"class": "repeated"},
+          "folders": {"class": "repeated"},
+          "consolidatedPolicy": {"class": "message"},
+          "project": {"class": "scalar"},
+          "organization": {"class": "scalar"}
+        }
+      },
+      "OsInfo": {
+        "message": "google.cloud.osconfig.v1.Inventory.OsInfo",
+        "members": {
+          "shortName": {"class": "scalar"},
+          "hostname": {"class": "scalar"},
+          "longName": {"class": "scalar"},
+          "architecture": {"class": "scalar"},
+          "osconfigAgentVersion": {"class": "scalar"},
+          "kernelVersion": {"class": "scalar"},
+          "kernelRelease": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "OutputConfig": {
+        "message": "google.cloud.asset.v1.OutputConfig",
+        "members": {
+          "gcsDestination": {"class": "oneof", "oneof": "destination"},
+          "bigqueryDestination": {"class": "oneof", "oneof": "destination"}
+        }
+      },
+      "PartitionSpec": {
+        "message": "google.cloud.asset.v1.PartitionSpec",
+        "members": {
+          "partitionKey": {"class": "enum", "zero": "PARTITION_KEY_UNSPECIFIED"}
+        }
+      },
+      "Permissions": {
+        "message": "google.cloud.asset.v1.IamPolicySearchResult.Explanation.Permissions",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "Policy": {
+        "message": null,
+        "unmatched": ["auditConfigs", "bindings", "etag", "version"]
+      },
+      "PolicyInfo": {
+        "message": "google.cloud.asset.v1.BatchGetEffectiveIamPoliciesResponse.EffectiveIamPolicy.PolicyInfo",
+        "members": {
+          "attachedResource": {"class": "scalar"},
+          "policy": {"class": "message"}
+        }
+      },
+      "PubsubDestination": {
+        "message": "google.cloud.asset.v1.PubsubDestination",
+        "members": {
+          "topic": {"class": "scalar"}
+        }
+      },
+      "QueryAssetsOutputConfig": {
+        "message": "google.cloud.asset.v1.QueryAssetsOutputConfig",
+        "members": {
+          "bigqueryDestination": {"class": "message"}
+        }
+      },
+      "QueryAssetsRequest": {
+        "message": "google.cloud.asset.v1.QueryAssetsRequest",
+        "members": {
+          "readTimeWindow": {"class": "oneof", "oneof": "time"},
+          "statement": {"class": "oneof", "oneof": "query"},
+          "pageToken": {"class": "scalar"},
+          "jobReference": {"class": "oneof", "oneof": "query"},
+          "pageSize": {"class": "scalar"},
+          "outputConfig": {"class": "message"},
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "time"}
+        }
+      },
+      "QueryAssetsResponse": {
+        "message": "google.cloud.asset.v1.QueryAssetsResponse",
+        "members": {
+          "jobReference": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "outputConfig": {"class": "oneof", "oneof": "response"},
+          "error": {"class": "oneof", "oneof": "response"},
+          "queryResult": {"class": "oneof", "oneof": "response"}
+        }
+      },
+      "QueryContent": {
+        "message": "google.cloud.asset.v1.SavedQuery.QueryContent",
+        "members": {
+          "iamPolicyAnalysisQuery": {"class": "oneof", "oneof": "query_content"}
+        }
+      },
+      "QueryResult": {
+        "message": "google.cloud.asset.v1.QueryResult",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "schema": {"class": "message"},
+          "rows": {"class": "repeated"},
+          "totalRows": {"class": "scalar"}
+        }
+      },
+      "RelatedAsset": {
+        "message": "google.cloud.asset.v1.RelatedAsset",
+        "members": {
+          "asset": {"class": "scalar"},
+          "assetType": {"class": "scalar"},
+          "ancestors": {"class": "repeated"},
+          "relationshipType": {"class": "scalar"}
+        }
+      },
+      "RelatedAssets": {
+        "message": "google.cloud.asset.v1.RelatedAssets",
+        "members": {
+          "assets": {"class": "repeated"},
+          "relationshipAttributes": {"class": "message"}
+        }
+      },
+      "RelatedResource": {
+        "message": "google.cloud.asset.v1.RelatedResource",
+        "members": {
+          "fullResourceName": {"class": "scalar"},
+          "assetType": {"class": "scalar"}
+        }
+      },
+      "RelatedResources": {
+        "message": "google.cloud.asset.v1.RelatedResources",
+        "members": {
+          "relatedResources": {"class": "repeated"}
+        }
+      },
+      "RelationshipAttributes": {
+        "message": "google.cloud.asset.v1.RelationshipAttributes",
+        "members": {
+          "action": {"class": "scalar"},
+          "targetResourceType": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "sourceResourceType": {"class": "scalar"}
+        }
+      },
+      "Resource": {
+        "message": "google.cloud.asset.v1.Resource",
+        "members": {
+          "parent": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "resourceUrl": {"class": "scalar"},
+          "discoveryDocumentUri": {"class": "scalar"},
+          "data": {"class": "message", "wkt": "Struct"},
+          "version": {"class": "scalar"},
+          "discoveryName": {"class": "scalar"}
+        }
+      },
+      "ResourceOwners": {
+        "message": "google.cloud.asset.v1.ResourceOwners",
+        "members": {
+          "resourceOwners": {"class": "repeated"}
+        }
+      },
+      "ResourceSearchResult": {
+        "message": "google.cloud.asset.v1.ResourceSearchResult",
+        "members": {
+          "kmsKeys": {"class": "repeated"},
+          "folders": {"class": "repeated"},
+          "location": {"class": "scalar"},
+          "parentAssetType": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "tagValues": {"class": "repeated"},
+          "effectiveTags": {"class": "repeated"},
+          "networkTags": {"class": "repeated"},
+          "tagKeys": {"class": "repeated"},
+          "sccSecurityMarks": {"class": "map"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "tags": {"class": "repeated"},
+          "assetType": {"class": "scalar"},
+          "project": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "parentFullResourceName": {"class": "scalar"},
+          "attachedResources": {"class": "repeated"},
+          "versionedResources": {"class": "repeated"},
+          "organization": {"class": "scalar"},
+          "additionalAttributes": {"class": "message", "wkt": "Struct"},
+          "kmsKey": {"class": "scalar"},
+          "relationships": {"class": "map"},
+          "tagValueIds": {"class": "repeated"},
+          "enrichments": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "state": {"class": "scalar"}
+        }
+      },
+      "ResourceSelector": {
+        "message": "google.cloud.asset.v1.IamPolicyAnalysisQuery.ResourceSelector",
+        "members": {
+          "fullResourceName": {"class": "scalar"}
+        }
+      },
+      "SavedQuery": {
+        "message": "google.cloud.asset.v1.SavedQuery",
+        "members": {
+          "name": {"class": "scalar"},
+          "lastUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "lastUpdater": {"class": "scalar"},
+          "creator": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "content": {"class": "message"}
+        }
+      },
+      "SearchAllIamPoliciesResponse": {
+        "message": "google.cloud.asset.v1.SearchAllIamPoliciesResponse",
+        "members": {
+          "results": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "SearchAllResourcesResponse": {
+        "message": "google.cloud.asset.v1.SearchAllResourcesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "results": {"class": "repeated"}
+        }
+      },
+      "SoftwarePackage": {
+        "message": "google.cloud.osconfig.v1.Inventory.SoftwarePackage",
+        "members": {
+          "yumPackage": {"class": "oneof", "oneof": "details"},
+          "aptPackage": {"class": "oneof", "oneof": "details"},
+          "cosPackage": {"class": "oneof", "oneof": "details"},
+          "zypperPatch": {"class": "oneof", "oneof": "details"},
+          "qfePackage": {"class": "oneof", "oneof": "details"},
+          "zypperPackage": {"class": "oneof", "oneof": "details"},
+          "googetPackage": {"class": "oneof", "oneof": "details"},
+          "wuaPackage": {"class": "oneof", "oneof": "details"},
+          "windowsApplication": {"class": "oneof", "oneof": "details"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "TableFieldSchema": {
+        "message": "google.cloud.asset.v1.TableFieldSchema",
+        "members": {
+          "type": {"class": "scalar"},
+          "field": {"class": "scalar"},
+          "fields": {"class": "repeated"},
+          "mode": {"class": "scalar"}
+        }
+      },
+      "TableSchema": {
+        "message": "google.cloud.asset.v1.TableSchema",
+        "members": {
+          "fields": {"class": "repeated"}
+        }
+      },
+      "Tag": {
+        "message": "google.cloud.asset.v1.Tag",
+        "members": {
+          "tagKey": {"class": "optional"},
+          "tagKeyId": {"class": "optional"},
+          "tagValueId": {"class": "optional"},
+          "tagValue": {"class": "optional"}
+        }
+      },
+      "TemporalAsset": {
+        "message": "google.cloud.asset.v1.TemporalAsset",
+        "members": {
+          "priorAsset": {"class": "message"},
+          "priorAssetState": {"class": "enum", "zero": "PRIOR_ASSET_STATE_UNSPECIFIED"},
+          "window": {"class": "message"},
+          "deleted": {"class": "scalar"},
+          "asset": {"class": "message"}
+        }
+      },
+      "TimeWindow": {
+        "message": "google.cloud.asset.v1.TimeWindow",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "UpdateFeedRequest": {
+        "message": "google.cloud.asset.v1.UpdateFeedRequest",
+        "members": {
+          "feed": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "VersionedPackage": {
+        "message": "google.cloud.osconfig.v1.Inventory.VersionedPackage",
+        "members": {
+          "architecture": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "packageName": {"class": "scalar"}
+        }
+      },
+      "VersionedResource": {
+        "message": "google.cloud.asset.v1.VersionedResource",
+        "members": {
+          "version": {"class": "scalar"},
+          "resource": {"class": "message", "wkt": "Struct"}
+        },
+        "unmatched": ["assetExceptions"]
+      },
+      "WindowsApplication": {
+        "message": "google.cloud.osconfig.v1.Inventory.WindowsApplication",
+        "members": {
+          "installDate": {"class": "message"},
+          "helpLink": {"class": "scalar"},
+          "publisher": {"class": "scalar"},
+          "displayVersion": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "WindowsQuickFixEngineeringPackage": {
+        "message": "google.cloud.osconfig.v1.Inventory.WindowsQuickFixEngineeringPackage",
+        "members": {
+          "description": {"class": "scalar"},
+          "installTime": {"class": "message", "wkt": "Timestamp"},
+          "caption": {"class": "scalar"},
+          "hotFixId": {"class": "scalar"}
+        }
+      },
+      "WindowsUpdateCategory": {
+        "message": "google.cloud.osconfig.v1.Inventory.WindowsUpdatePackage.WindowsUpdateCategory",
+        "members": {
+          "id": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "WindowsUpdatePackage": {
+        "message": "google.cloud.osconfig.v1.Inventory.WindowsUpdatePackage",
+        "members": {
+          "revisionNumber": {"class": "scalar"},
+          "categories": {"class": "repeated"},
+          "updateId": {"class": "scalar"},
+          "supportUrl": {"class": "scalar"},
+          "moreInfoUrls": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "kbArticleIds": {"class": "repeated"},
+          "lastDeploymentChangeTime": {"class": "message", "wkt": "Timestamp"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "ZypperPatch": {
+        "message": "google.cloud.osconfig.v1.Inventory.ZypperPatch",
+        "members": {
+          "category": {"class": "scalar"},
+          "patchName": {"class": "scalar"},
+          "summary": {"class": "scalar"},
+          "severity": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of cloudasset:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "cloudasset.analyzeIamPolicyLongrunning": {
+      "response": "AnalyzeIamPolicyLongrunningResponse",
+      "metadata": "AnalyzeIamPolicyLongrunningMetadata",
+      "rpc": "google.cloud.asset.v1.AssetService/AnalyzeIamPolicyLongrunning",
+      "match": "path"
+    },
+    "cloudasset.exportAssets": {
+      "response": null,
+      "metadata": "ExportAssetsRequest",
+      "rpc": "google.cloud.asset.v1.AssetService/ExportAssets",
+      "match": "path",
+      "why": "response_type google.cloud.asset.v1.ExportAssetsResponse is not a schema of the document"
+    }
+  }
+}

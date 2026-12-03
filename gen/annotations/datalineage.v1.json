@@ -1,0 +1,324 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of datalineage:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.datacatalog.lineage.configmanagement.v1",
+      "google.cloud.datacatalog.lineage.v1"
+    ],
+    "schemas": {
+      "GoogleCloudDatacatalogLineageConfigmanagementV1Config": {
+        "message": "google.cloud.datacatalog.lineage.configmanagement.v1.Config",
+        "members": {
+          "etag": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "ingestion": {"class": "message"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestion": {
+        "message": "google.cloud.datacatalog.lineage.configmanagement.v1.Config.Ingestion",
+        "members": {
+          "rules": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRule": {
+        "message": "google.cloud.datacatalog.lineage.configmanagement.v1.Config.Ingestion.IngestionRule",
+        "members": {
+          "lineageEnablement": {"class": "message"},
+          "integrationSelector": {"class": "message"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRuleIntegrationSelector": {
+        "message": "google.cloud.datacatalog.lineage.configmanagement.v1.Config.Ingestion.IngestionRule.IntegrationSelector",
+        "members": {
+          "integration": {"class": "enum", "zero": "INTEGRATION_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRuleLineageEnablement": {
+        "message": "google.cloud.datacatalog.lineage.configmanagement.v1.Config.Ingestion.IngestionRule.LineageEnablement",
+        "members": {
+          "enabled": {"class": "optional"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesRequest": {
+        "message": "google.cloud.datacatalog.lineage.v1.BatchSearchLinkProcessesRequest",
+        "members": {
+          "pageSize": {"class": "scalar"},
+          "links": {"class": "repeated"},
+          "pageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesResponse": {
+        "message": "google.cloud.datacatalog.lineage.v1.BatchSearchLinkProcessesResponse",
+        "members": {
+          "processLinks": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1DependencyInfo": {
+        "message": "google.cloud.datacatalog.lineage.v1.DependencyInfo",
+        "members": {
+          "dependencyType": {"class": "enum", "zero": "DEPENDENCY_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1EntityReference": {
+        "message": "google.cloud.datacatalog.lineage.v1.EntityReference",
+        "members": {
+          "field": {"class": "repeated"},
+          "fullyQualifiedName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1EventLink": {
+        "message": "google.cloud.datacatalog.lineage.v1.EventLink",
+        "members": {
+          "source": {"class": "message"},
+          "dependencyInfo": {"class": "message"},
+          "target": {"class": "message"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1LineageEvent": {
+        "message": "google.cloud.datacatalog.lineage.v1.LineageEvent",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "links": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1LineageLink": {
+        "message": "google.cloud.datacatalog.lineage.v1.LineageLink",
+        "members": {
+          "processes": {"class": "repeated"},
+          "source": {"class": "message"},
+          "depth": {"class": "scalar"},
+          "dependencyInfo": {"class": "repeated"},
+          "target": {"class": "message"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1LineageLinkDependencyInfo": {
+        "message": "google.cloud.datacatalog.lineage.v1.LineageLink.DependencyInfo",
+        "members": {
+          "dependencyType": {"class": "enum", "zero": "DEPENDENCY_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1LineageLinkLineageProcess": {
+        "message": "google.cloud.datacatalog.lineage.v1.LineageLink.LineageProcess",
+        "members": {
+          "process": {"class": "message"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1Link": {
+        "message": "google.cloud.datacatalog.lineage.v1.Link",
+        "members": {
+          "name": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "message"},
+          "source": {"class": "message"},
+          "dependencyInfo": {"class": "repeated"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1LinkDependencyInfo": {
+        "message": "google.cloud.datacatalog.lineage.v1.Link.DependencyInfo",
+        "members": {
+          "dependencyType": {"class": "enum", "zero": "DEPENDENCY_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1ListLineageEventsResponse": {
+        "message": "google.cloud.datacatalog.lineage.v1.ListLineageEventsResponse",
+        "members": {
+          "lineageEvents": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1ListProcessesResponse": {
+        "message": "google.cloud.datacatalog.lineage.v1.ListProcessesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "processes": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1ListRunsResponse": {
+        "message": "google.cloud.datacatalog.lineage.v1.ListRunsResponse",
+        "members": {
+          "runs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1MultipleEntityReference": {
+        "message": "google.cloud.datacatalog.lineage.v1.MultipleEntityReference",
+        "members": {
+          "entities": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1OperationMetadata": {
+        "message": "google.cloud.datacatalog.lineage.v1.OperationMetadata",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "resource": {"class": "scalar"},
+          "resourceUuid": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "operationType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1Origin": {
+        "message": "google.cloud.datacatalog.lineage.v1.Origin",
+        "members": {
+          "name": {"class": "scalar"},
+          "sourceType": {"class": "enum", "zero": "SOURCE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1Process": {
+        "message": "google.cloud.datacatalog.lineage.v1.Process",
+        "members": {
+          "name": {"class": "scalar"},
+          "origin": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "attributes": {"class": "map"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1ProcessLinkInfo": {
+        "message": "google.cloud.datacatalog.lineage.v1.ProcessLinkInfo",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "link": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1ProcessLinks": {
+        "message": "google.cloud.datacatalog.lineage.v1.ProcessLinks",
+        "members": {
+          "process": {"class": "scalar"},
+          "links": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1ProcessOpenLineageRunEventResponse": {
+        "message": "google.cloud.datacatalog.lineage.v1.ProcessOpenLineageRunEventResponse",
+        "members": {
+          "run": {"class": "scalar"},
+          "lineageEvents": {"class": "repeated"},
+          "process": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1Run": {
+        "message": "google.cloud.datacatalog.lineage.v1.Run",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "UNKNOWN"},
+          "attributes": {"class": "map"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequest": {
+        "message": "google.cloud.datacatalog.lineage.v1.SearchLineageStreamingRequest",
+        "members": {
+          "filters": {"class": "message"},
+          "locations": {"class": "repeated"},
+          "rootCriteria": {"class": "message"},
+          "limits": {"class": "message"},
+          "direction": {"class": "enum", "zero": "SEARCH_DIRECTION_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestRootCriteria": {
+        "message": "google.cloud.datacatalog.lineage.v1.SearchLineageStreamingRequest.RootCriteria",
+        "members": {
+          "entities": {"class": "oneof", "oneof": "criteria"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFilters": {
+        "message": "google.cloud.datacatalog.lineage.v1.SearchLineageStreamingRequest.SearchFilters",
+        "members": {
+          "entitySet": {"class": "enum", "zero": "ENTITY_SET_UNSPECIFIED"},
+          "timeRange": {"class": "message"},
+          "dependencyTypes": {"class": "repeated"}
+        },
+        "unmatched": ["projects"]
+      },
+      "GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchLimits": {
+        "message": "google.cloud.datacatalog.lineage.v1.SearchLineageStreamingRequest.SearchLimits",
+        "members": {
+          "maxDepth": {"class": "scalar"},
+          "maxResults": {"class": "scalar"},
+          "maxProcessPerLink": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponse": {
+        "message": "google.cloud.datacatalog.lineage.v1.SearchLineageStreamingResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "links": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1SearchLinksRequest": {
+        "message": "google.cloud.datacatalog.lineage.v1.SearchLinksRequest",
+        "members": {
+          "sources": {"class": "oneof", "oneof": "criteria"},
+          "source": {"class": "oneof", "oneof": "criteria"},
+          "targets": {"class": "oneof", "oneof": "criteria"},
+          "pageSize": {"class": "scalar"},
+          "pageToken": {"class": "scalar"},
+          "target": {"class": "oneof", "oneof": "criteria"}
+        }
+      },
+      "GoogleCloudDatacatalogLineageV1SearchLinksResponse": {
+        "message": "google.cloud.datacatalog.lineage.v1.SearchLinksResponse",
+        "members": {
+          "links": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeInterval": {
+        "message": "google.type.Interval",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of datalineage:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "datalineage.projects.locations.processes.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDatacatalogLineageV1OperationMetadata",
+      "rpc": "google.cloud.datacatalog.lineage.v1.Lineage/DeleteProcess",
+      "match": "path"
+    },
+    "datalineage.projects.locations.processes.runs.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDatacatalogLineageV1OperationMetadata",
+      "rpc": "google.cloud.datacatalog.lineage.v1.Lineage/DeleteRun",
+      "match": "path"
+    }
+  }
+}

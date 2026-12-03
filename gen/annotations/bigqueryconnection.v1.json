@@ -1,0 +1,247 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of bigqueryconnection:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.bigquery.connection.v1"
+    ],
+    "schemas": {
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "AwsAccessRole": {
+        "message": "google.cloud.bigquery.connection.v1.AwsAccessRole",
+        "members": {
+          "identity": {"class": "scalar"},
+          "iamRoleId": {"class": "scalar"}
+        },
+        "unmatched": ["serviceAccountId"]
+      },
+      "AwsProperties": {
+        "message": "google.cloud.bigquery.connection.v1.AwsProperties",
+        "members": {
+          "accessRole": {"class": "oneof", "oneof": "authentication_method"}
+        },
+        "unmatched": ["crossCloudCacheOptions", "serviceDirectoryService"]
+      },
+      "AzureProperties": {
+        "message": "google.cloud.bigquery.connection.v1.AzureProperties",
+        "members": {
+          "application": {"class": "scalar"},
+          "identity": {"class": "scalar"},
+          "redirectUri": {"class": "scalar"},
+          "objectId": {"class": "scalar"},
+          "customerTenantId": {"class": "scalar"},
+          "clientId": {"class": "scalar"},
+          "federatedApplicationClientId": {"class": "scalar"}
+        },
+        "unmatched": ["crossCloudCacheOptions", "serviceAccountId", "serviceDirectoryService"]
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"},
+          "condition": {"class": "message"}
+        }
+      },
+      "CloudResourceProperties": {
+        "message": "google.cloud.bigquery.connection.v1.CloudResourceProperties",
+        "members": {
+          "serviceAccountId": {"class": "scalar"}
+        }
+      },
+      "CloudSpannerProperties": {
+        "message": "google.cloud.bigquery.connection.v1.CloudSpannerProperties",
+        "members": {
+          "maxParallelism": {"class": "scalar"},
+          "databaseRole": {"class": "scalar"},
+          "useDataBoost": {"class": "scalar"},
+          "useServerlessAnalytics": {"class": "scalar"},
+          "useParallelism": {"class": "scalar"},
+          "database": {"class": "scalar"}
+        }
+      },
+      "CloudSqlCredential": {
+        "message": "google.cloud.bigquery.connection.v1.CloudSqlCredential",
+        "members": {
+          "username": {"class": "scalar"},
+          "password": {"class": "scalar"}
+        }
+      },
+      "CloudSqlProperties": {
+        "message": "google.cloud.bigquery.connection.v1.CloudSqlProperties",
+        "members": {
+          "type": {"class": "enum", "zero": "DATABASE_TYPE_UNSPECIFIED"},
+          "database": {"class": "scalar"},
+          "serviceAccountId": {"class": "scalar"},
+          "instanceId": {"class": "scalar"},
+          "credential": {"class": "message"}
+        }
+      },
+      "Connection": {
+        "message": "google.cloud.bigquery.connection.v1.Connection",
+        "members": {
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "spark": {"class": "oneof", "oneof": "properties"},
+          "cloudSql": {"class": "oneof", "oneof": "properties"},
+          "aws": {"class": "oneof", "oneof": "properties"},
+          "cloudResource": {"class": "oneof", "oneof": "properties"},
+          "azure": {"class": "oneof", "oneof": "properties"},
+          "creationTime": {"class": "scalar"},
+          "hasCredential": {"class": "scalar"},
+          "lastModifiedTime": {"class": "scalar"},
+          "friendlyName": {"class": "scalar"},
+          "salesforceDataCloud": {"class": "oneof", "oneof": "properties"},
+          "cloudSpanner": {"class": "oneof", "oneof": "properties"}
+        },
+        "unmatched": ["configuration", "kmsKeyName"]
+      },
+      "ConnectorConfiguration": {
+        "message": null,
+        "unmatched": ["asset", "authentication", "connectorId", "endpoint", "network", "parameters", "tls"]
+      },
+      "ConnectorConfigurationAsset": {
+        "message": null,
+        "unmatched": ["database", "googleCloudResource"]
+      },
+      "ConnectorConfigurationAuthentication": {
+        "message": null,
+        "unmatched": ["parameters", "serviceAccount", "usernamePassword"]
+      },
+      "ConnectorConfigurationEndpoint": {
+        "message": null,
+        "unmatched": ["hostPort"]
+      },
+      "ConnectorConfigurationNetwork": {
+        "message": null,
+        "unmatched": ["privateServiceConnect"]
+      },
+      "ConnectorConfigurationParameterValue": {
+        "message": null,
+        "unmatched": ["boolValue", "doubleValue", "int32Value", "secretValue", "stringValue"]
+      },
+      "ConnectorConfigurationPrivateServiceConnect": {
+        "message": null,
+        "unmatched": ["networkAttachment"]
+      },
+      "ConnectorConfigurationSecret": {
+        "message": null,
+        "unmatched": ["plaintext", "secretType"]
+      },
+      "ConnectorConfigurationTls": {
+        "message": null,
+        "unmatched": ["mode", "privatePki", "webPki"]
+      },
+      "ConnectorConfigurationTlsPrivatePki": {
+        "message": null,
+        "unmatched": ["trustedCertificatesPem"]
+      },
+      "ConnectorConfigurationUsernamePassword": {
+        "message": null,
+        "unmatched": ["password", "username"]
+      },
+      "CrossCloudCacheOptions": {
+        "message": null,
+        "unmatched": ["enabled"]
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "expression": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "ListConnectionsResponse": {
+        "message": "google.cloud.bigquery.connection.v1.ListConnectionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "connections": {"class": "repeated"}
+        }
+      },
+      "MetastoreServiceConfig": {
+        "message": "google.cloud.bigquery.connection.v1.MetastoreServiceConfig",
+        "members": {
+          "metastoreService": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "auditConfigs": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "SalesforceDataCloudProperties": {
+        "message": "google.cloud.bigquery.connection.v1.SalesforceDataCloudProperties",
+        "members": {
+          "instanceUri": {"class": "scalar"},
+          "tenantId": {"class": "scalar"},
+          "identity": {"class": "scalar"}
+        },
+        "unmatched": ["crossCloudCacheOptions"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "policy": {"class": "message"}
+        }
+      },
+      "SparkHistoryServerConfig": {
+        "message": "google.cloud.bigquery.connection.v1.SparkHistoryServerConfig",
+        "members": {
+          "dataprocCluster": {"class": "scalar"}
+        }
+      },
+      "SparkProperties": {
+        "message": "google.cloud.bigquery.connection.v1.SparkProperties",
+        "members": {
+          "serviceAccountId": {"class": "scalar"},
+          "metastoreServiceConfig": {"class": "message"},
+          "sparkHistoryServerConfig": {"class": "message"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      }
+    }
+  }
+}

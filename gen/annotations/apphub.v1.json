@@ -1,0 +1,475 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of apphub:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.apphub.v1"
+    ],
+    "schemas": {
+      "Application": {
+        "message": "google.cloud.apphub.v1.Application",
+        "members": {
+          "applicationProperties": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "displayName": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "attributes": {"class": "message"},
+          "scope": {"class": "message"},
+          "applicationType": {"class": "message"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ApplicationProperties": {
+        "message": "google.cloud.apphub.v1.ApplicationProperties",
+        "members": {
+          "extendedMetadata": {"class": "map"}
+        }
+      },
+      "ApplicationType": {
+        "message": "google.cloud.apphub.v1.ApplicationType",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Attributes": {
+        "message": "google.cloud.apphub.v1.Attributes",
+        "members": {
+          "criticality": {"class": "message"},
+          "businessOwners": {"class": "repeated"},
+          "developerOwners": {"class": "repeated"},
+          "operatorOwners": {"class": "repeated"},
+          "environment": {"class": "message"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "Boundary": {
+        "message": "google.cloud.apphub.v1.Boundary",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "crmNode": {"class": "oneof", "oneof": "scope"}
+        }
+      },
+      "ContactInfo": {
+        "message": "google.cloud.apphub.v1.ContactInfo",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "email": {"class": "scalar"}
+        }
+      },
+      "Criticality": {
+        "message": "google.cloud.apphub.v1.Criticality",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "DiscoveredService": {
+        "message": "google.cloud.apphub.v1.DiscoveredService",
+        "members": {
+          "serviceReference": {"class": "message"},
+          "name": {"class": "scalar"},
+          "serviceProperties": {"class": "message"}
+        }
+      },
+      "DiscoveredWorkload": {
+        "message": "google.cloud.apphub.v1.DiscoveredWorkload",
+        "members": {
+          "workloadReference": {"class": "message"},
+          "name": {"class": "scalar"},
+          "workloadProperties": {"class": "message"}
+        }
+      },
+      "Environment": {
+        "message": "google.cloud.apphub.v1.Environment",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "expression": {"class": "scalar"}
+        }
+      },
+      "ExtendedMetadata": {
+        "message": "google.cloud.apphub.v1.ExtendedMetadata",
+        "members": {
+          "metadataStruct": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "ExtendedMetadataSchema": {
+        "message": "google.cloud.apphub.v1.ExtendedMetadataSchema",
+        "members": {
+          "name": {"class": "scalar"},
+          "jsonSchema": {"class": "scalar"},
+          "schemaVersion": {"class": "scalar"}
+        }
+      },
+      "FunctionalType": {
+        "message": "google.cloud.apphub.v1.FunctionalType",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Identity": {
+        "message": "google.cloud.apphub.v1.Identity",
+        "members": {
+          "principal": {"class": "scalar"}
+        }
+      },
+      "ListApplicationsResponse": {
+        "message": "google.cloud.apphub.v1.ListApplicationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "applications": {"class": "repeated"}
+        }
+      },
+      "ListDiscoveredServicesResponse": {
+        "message": "google.cloud.apphub.v1.ListDiscoveredServicesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "discoveredServices": {"class": "repeated"}
+        }
+      },
+      "ListDiscoveredWorkloadsResponse": {
+        "message": "google.cloud.apphub.v1.ListDiscoveredWorkloadsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "discoveredWorkloads": {"class": "repeated"}
+        }
+      },
+      "ListExtendedMetadataSchemasResponse": {
+        "message": "google.cloud.apphub.v1.ListExtendedMetadataSchemasResponse",
+        "members": {
+          "extendedMetadataSchemas": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListServiceProjectAttachmentsResponse": {
+        "message": "google.cloud.apphub.v1.ListServiceProjectAttachmentsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "serviceProjectAttachments": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListServicesResponse": {
+        "message": "google.cloud.apphub.v1.ListServicesResponse",
+        "members": {
+          "services": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListWorkloadsResponse": {
+        "message": "google.cloud.apphub.v1.ListWorkloadsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "workloads": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"},
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "LookupDiscoveredServiceResponse": {
+        "message": "google.cloud.apphub.v1.LookupDiscoveredServiceResponse",
+        "members": {
+          "discoveredService": {"class": "message"}
+        }
+      },
+      "LookupDiscoveredWorkloadResponse": {
+        "message": "google.cloud.apphub.v1.LookupDiscoveredWorkloadResponse",
+        "members": {
+          "discoveredWorkload": {"class": "message"}
+        }
+      },
+      "LookupServiceProjectAttachmentResponse": {
+        "message": "google.cloud.apphub.v1.LookupServiceProjectAttachmentResponse",
+        "members": {
+          "serviceProjectAttachment": {"class": "message"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.apphub.v1.OperationMetadata",
+        "members": {
+          "statusMessage": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "bindings": {"class": "repeated"},
+          "auditConfigs": {"class": "repeated"}
+        }
+      },
+      "ReconciliationOperationMetadata": {
+        "message": null,
+        "unmatched": ["deleteResource", "exclusiveAction"]
+      },
+      "RegistrationType": {
+        "message": "google.cloud.apphub.v1.RegistrationType",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Scope": {
+        "message": "google.cloud.apphub.v1.Scope",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Service": {
+        "message": "google.cloud.apphub.v1.Service",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "attributes": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "discoveredService": {"class": "scalar"},
+          "serviceReference": {"class": "message"},
+          "serviceProperties": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "ServiceProjectAttachment": {
+        "message": "google.cloud.apphub.v1.ServiceProjectAttachment",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "serviceProject": {"class": "scalar"},
+          "uid": {"class": "scalar"}
+        }
+      },
+      "ServiceProperties": {
+        "message": "google.cloud.apphub.v1.ServiceProperties",
+        "members": {
+          "registrationType": {"class": "message"},
+          "functionalType": {"class": "message"},
+          "gcpProject": {"class": "scalar"},
+          "zone": {"class": "scalar"},
+          "extendedMetadata": {"class": "map"},
+          "location": {"class": "scalar"},
+          "identity": {"class": "message"}
+        }
+      },
+      "ServiceReference": {
+        "message": "google.cloud.apphub.v1.ServiceReference",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "policy": {"class": "message"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "Workload": {
+        "message": "google.cloud.apphub.v1.Workload",
+        "members": {
+          "workloadReference": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "attributes": {"class": "message"},
+          "description": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "discoveredWorkload": {"class": "scalar"},
+          "workloadProperties": {"class": "message"}
+        }
+      },
+      "WorkloadProperties": {
+        "message": "google.cloud.apphub.v1.WorkloadProperties",
+        "members": {
+          "location": {"class": "scalar"},
+          "extendedMetadata": {"class": "map"},
+          "identity": {"class": "message"},
+          "zone": {"class": "scalar"},
+          "gcpProject": {"class": "scalar"},
+          "functionalType": {"class": "message"}
+        }
+      },
+      "WorkloadReference": {
+        "message": "google.cloud.apphub.v1.WorkloadReference",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of apphub:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "apphub.projects.locations.applications.create": {
+      "response": "Application",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.apphub.v1.AppHub/CreateApplication",
+      "match": "path"
+    },
+    "apphub.projects.locations.applications.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.apphub.v1.AppHub/DeleteApplication",
+      "match": "path"
+    },
+    "apphub.projects.locations.applications.patch": {
+      "response": "Application",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.apphub.v1.AppHub/UpdateApplication",
+      "match": "path"
+    },
+    "apphub.projects.locations.applications.services.create": {
+      "response": "Service",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.apphub.v1.AppHub/CreateService",
+      "match": "path"
+    },
+    "apphub.projects.locations.applications.services.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.apphub.v1.AppHub/DeleteService",
+      "match": "path"
+    },
+    "apphub.projects.locations.applications.services.patch": {
+      "response": "Service",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.apphub.v1.AppHub/UpdateService",
+      "match": "path"
+    },
+    "apphub.projects.locations.applications.workloads.create": {
+      "response": "Workload",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.apphub.v1.AppHub/CreateWorkload",
+      "match": "path"
+    },
+    "apphub.projects.locations.applications.workloads.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.apphub.v1.AppHub/DeleteWorkload",
+      "match": "path"
+    },
+    "apphub.projects.locations.applications.workloads.patch": {
+      "response": "Workload",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.apphub.v1.AppHub/UpdateWorkload",
+      "match": "path"
+    },
+    "apphub.projects.locations.serviceProjectAttachments.create": {
+      "response": "ServiceProjectAttachment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.apphub.v1.AppHub/CreateServiceProjectAttachment",
+      "match": "path"
+    },
+    "apphub.projects.locations.serviceProjectAttachments.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.apphub.v1.AppHub/DeleteServiceProjectAttachment",
+      "match": "path"
+    },
+    "apphub.projects.locations.updateBoundary": {
+      "response": "Boundary",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.apphub.v1.AppHub/UpdateBoundary",
+      "match": "path"
+    }
+  }
+}

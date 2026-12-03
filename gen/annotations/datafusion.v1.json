@@ -1,0 +1,277 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of datafusion:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.datafusion.v1"
+    ],
+    "schemas": {
+      "Accelerator": {
+        "message": "google.cloud.datafusion.v1.Accelerator",
+        "members": {
+          "acceleratorType": {"class": "enum", "zero": "ACCELERATOR_TYPE_UNSPECIFIED"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "CryptoKeyConfig": {
+        "message": "google.cloud.datafusion.v1.CryptoKeyConfig",
+        "members": {
+          "keyReference": {"class": "scalar"}
+        }
+      },
+      "DnsPeering": {
+        "message": null,
+        "unmatched": ["description", "domain", "name", "targetNetwork", "targetProject"]
+      },
+      "EventPublishConfig": {
+        "message": null,
+        "unmatched": ["enabled", "topic"]
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "expression": {"class": "scalar"}
+        }
+      },
+      "Instance": {
+        "message": "google.cloud.datafusion.v1.Instance",
+        "members": {
+          "p4ServiceAccount": {"class": "scalar"},
+          "networkConfig": {"class": "message"},
+          "labels": {"class": "map"},
+          "serviceEndpoint": {"class": "scalar"},
+          "accelerators": {"class": "repeated"},
+          "serviceAccount": {"class": "scalar"},
+          "dataprocServiceAccount": {"class": "scalar"},
+          "apiEndpoint": {"class": "scalar"},
+          "enableRbac": {"class": "scalar"},
+          "enableStackdriverLogging": {"class": "scalar"},
+          "tenantProjectId": {"class": "scalar"},
+          "privateInstance": {"class": "scalar"},
+          "cryptoKeyConfig": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "enableStackdriverMonitoring": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "availableVersion": {"class": "repeated"},
+          "gcsBucket": {"class": "scalar"},
+          "zone": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "stateMessage": {"class": "scalar"},
+          "disabledReason": {"class": "repeated"},
+          "options": {"class": "map"},
+          "displayName": {"class": "scalar"}
+        },
+        "unmatched": ["dataplexDataLineageIntegrationEnabled", "enableZoneSeparation", "eventPublishConfig", "loggingConfig", "maintenanceEvents", "maintenancePolicy", "monitoringConfig", "patchRevision", "satisfiesPzi", "satisfiesPzs", "tags", "workforceIdentityServiceEndpoint"]
+      },
+      "ListAvailableVersionsResponse": {
+        "message": "google.cloud.datafusion.v1.ListAvailableVersionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "availableVersions": {"class": "repeated"}
+        },
+        "unmatched": ["versions"]
+      },
+      "ListDnsPeeringsResponse": {
+        "message": null,
+        "unmatched": ["dnsPeerings", "nextPageToken"]
+      },
+      "ListInstancesResponse": {
+        "message": "google.cloud.datafusion.v1.ListInstancesResponse",
+        "members": {
+          "instances": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "LoggingConfig": {
+        "message": null,
+        "unmatched": ["enableInstanceV2Logs", "instanceCloudLoggingDisabled"]
+      },
+      "MaintenanceEvent": {
+        "message": null,
+        "unmatched": ["endTime", "startTime", "state"]
+      },
+      "MaintenancePolicy": {
+        "message": null,
+        "unmatched": ["maintenanceExclusionWindow", "maintenanceWindow"]
+      },
+      "MaintenanceWindow": {
+        "message": null,
+        "unmatched": ["recurringTimeWindow"]
+      },
+      "MonitoringConfig": {
+        "message": null,
+        "unmatched": ["enableInstanceV2Metrics"]
+      },
+      "NetworkConfig": {
+        "message": "google.cloud.datafusion.v1.NetworkConfig",
+        "members": {
+          "ipAllocation": {"class": "scalar"},
+          "network": {"class": "scalar"}
+        },
+        "unmatched": ["connectionType", "privateServiceConnectConfig"]
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.datafusion.v1.OperationMetadata",
+        "members": {
+          "apiVersion": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "statusDetail": {"class": "scalar"},
+          "additionalStatus": {"class": "map"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "auditConfigs": {"class": "repeated"},
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "PrivateServiceConnectConfig": {
+        "message": null,
+        "unmatched": ["effectiveUnreachableCidrBlock", "networkAttachment", "unreachableCidrBlock"]
+      },
+      "RecurringTimeWindow": {
+        "message": null,
+        "unmatched": ["recurrence", "window"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "policy": {"class": "message"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TimeWindow": {
+        "message": null,
+        "unmatched": ["endTime", "startTime"]
+      },
+      "Version": {
+        "message": "google.cloud.datafusion.v1.Version",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "versionNumber": {"class": "scalar"},
+          "availableFeatures": {"class": "repeated"},
+          "defaultVersion": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of datafusion:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "datafusion.projects.locations.instances.create": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.datafusion.v1.DataFusion/CreateInstance",
+      "match": "path"
+    },
+    "datafusion.projects.locations.instances.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.datafusion.v1.DataFusion/DeleteInstance",
+      "match": "path"
+    },
+    "datafusion.projects.locations.instances.patch": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.datafusion.v1.DataFusion/UpdateInstance",
+      "match": "path"
+    },
+    "datafusion.projects.locations.instances.restart": {
+      "response": "Instance",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.datafusion.v1.DataFusion/RestartInstance",
+      "match": "path"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of billingbudgets:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.billing.budgets.v1"
+    ],
+    "schemas": {
+      "GoogleCloudBillingBudgetsV1Budget": {
+        "message": "google.cloud.billing.budgets.v1.Budget",
+        "members": {
+          "name": {"class": "scalar"},
+          "thresholdRules": {"class": "repeated"},
+          "amount": {"class": "message"},
+          "budgetFilter": {"class": "message"},
+          "etag": {"class": "scalar"},
+          "notificationsRule": {"class": "message"},
+          "displayName": {"class": "scalar"}
+        },
+        "unmatched": ["ownershipScope", "spendCap"]
+      },
+      "GoogleCloudBillingBudgetsV1BudgetAmount": {
+        "message": "google.cloud.billing.budgets.v1.BudgetAmount",
+        "members": {
+          "lastPeriodAmount": {"class": "oneof", "oneof": "budget_amount"},
+          "specifiedAmount": {"class": "oneof", "oneof": "budget_amount"}
+        }
+      },
+      "GoogleCloudBillingBudgetsV1CustomPeriod": {
+        "message": "google.cloud.billing.budgets.v1.CustomPeriod",
+        "members": {
+          "startDate": {"class": "message"},
+          "endDate": {"class": "message"}
+        }
+      },
+      "GoogleCloudBillingBudgetsV1Filter": {
+        "message": "google.cloud.billing.budgets.v1.Filter",
+        "members": {
+          "resourceAncestors": {"class": "repeated"},
+          "subaccounts": {"class": "repeated"},
+          "customPeriod": {"class": "oneof", "oneof": "usage_period"},
+          "creditTypesTreatment": {"class": "enum", "zero": "CREDIT_TYPES_TREATMENT_UNSPECIFIED"},
+          "creditTypes": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "calendarPeriod": {"class": "oneof", "oneof": "usage_period", "zero": "CALENDAR_PERIOD_UNSPECIFIED"},
+          "services": {"class": "repeated"},
+          "projects": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudBillingBudgetsV1ListBudgetsResponse": {
+        "message": "google.cloud.billing.budgets.v1.ListBudgetsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "budgets": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudBillingBudgetsV1NotificationsRule": {
+        "message": "google.cloud.billing.budgets.v1.NotificationsRule",
+        "members": {
+          "enableProjectLevelRecipients": {"class": "scalar"},
+          "monitoringNotificationChannels": {"class": "repeated"},
+          "pubsubTopic": {"class": "scalar"},
+          "schemaVersion": {"class": "scalar"},
+          "disableDefaultIamRecipients": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudBillingBudgetsV1SpendCap": {
+        "message": null,
+        "unmatched": ["inputState", "outputState", "reconciling"]
+      },
+      "GoogleCloudBillingBudgetsV1ThresholdRule": {
+        "message": "google.cloud.billing.budgets.v1.ThresholdRule",
+        "members": {
+          "spendBasis": {"class": "enum", "zero": "BASIS_UNSPECIFIED"},
+          "thresholdPercent": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeDate": {
+        "message": "google.type.Date",
+        "members": {
+          "day": {"class": "scalar"},
+          "month": {"class": "scalar"},
+          "year": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeMoney": {
+        "message": "google.type.Money",
+        "members": {
+          "units": {"class": "scalar"},
+          "nanos": {"class": "scalar"},
+          "currencyCode": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

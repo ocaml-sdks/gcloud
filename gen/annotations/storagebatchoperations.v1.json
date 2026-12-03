@@ -1,0 +1,294 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of storagebatchoperations:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.storagebatchoperations.v1"
+    ],
+    "schemas": {
+      "AccessControlsUpdates": {
+        "message": null,
+        "unmatched": ["grants", "removeEntities"]
+      },
+      "Bucket": {
+        "message": "google.cloud.storagebatchoperations.v1.BucketList.Bucket",
+        "members": {
+          "bucket": {"class": "scalar"},
+          "prefixList": {"class": "oneof", "oneof": "object_configuration"},
+          "manifest": {"class": "oneof", "oneof": "object_configuration"}
+        }
+      },
+      "BucketList": {
+        "message": "google.cloud.storagebatchoperations.v1.BucketList",
+        "members": {
+          "buckets": {"class": "repeated"}
+        }
+      },
+      "BucketOperation": {
+        "message": "google.cloud.storagebatchoperations.v1.BucketOperation",
+        "members": {
+          "errorSummaries": {"class": "repeated"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "rewriteObject": {"class": "oneof", "oneof": "transformation"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "prefixList": {"class": "oneof", "oneof": "object_configuration"},
+          "manifest": {"class": "oneof", "oneof": "object_configuration"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "putMetadata": {"class": "oneof", "oneof": "transformation"},
+          "counters": {"class": "message"},
+          "bucketName": {"class": "scalar"},
+          "updateObjectCustomContext": {"class": "oneof", "oneof": "transformation"},
+          "name": {"class": "scalar"},
+          "completeTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteObject": {"class": "oneof", "oneof": "transformation"},
+          "putObjectHold": {"class": "oneof", "oneof": "transformation"}
+        },
+        "unmatched": ["projectSource", "setObjectAcls"]
+      },
+      "CancelJobRequest": {
+        "message": "google.cloud.storagebatchoperations.v1.CancelJobRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "Counters": {
+        "message": "google.cloud.storagebatchoperations.v1.Counters",
+        "members": {
+          "objectCustomContextsUpdated": {"class": "optional"},
+          "totalBytesFound": {"class": "optional"},
+          "objectCustomContextsCreated": {"class": "optional"},
+          "objectCustomContextsDeleted": {"class": "optional"},
+          "totalObjectCount": {"class": "scalar"},
+          "succeededObjectCount": {"class": "scalar"},
+          "failedObjectCount": {"class": "scalar"}
+        },
+        "unmatched": ["totalBytesTransformed"]
+      },
+      "CustomContextUpdates": {
+        "message": "google.cloud.storagebatchoperations.v1.CustomContextUpdates",
+        "members": {
+          "keysToClear": {"class": "repeated"},
+          "updates": {"class": "map"}
+        }
+      },
+      "DeleteObject": {
+        "message": "google.cloud.storagebatchoperations.v1.DeleteObject",
+        "members": {
+          "permanentObjectDeletionEnabled": {"class": "scalar"}
+        }
+      },
+      "ErrorLogEntry": {
+        "message": "google.cloud.storagebatchoperations.v1.ErrorLogEntry",
+        "members": {
+          "objectUri": {"class": "scalar"},
+          "errorDetails": {"class": "repeated"}
+        }
+      },
+      "ErrorSummary": {
+        "message": "google.cloud.storagebatchoperations.v1.ErrorSummary",
+        "members": {
+          "errorCode": {"class": "enum", "zero": "OK"},
+          "errorCount": {"class": "scalar"},
+          "errorLogEntries": {"class": "repeated"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "expression": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "Job": {
+        "message": "google.cloud.storagebatchoperations.v1.Job",
+        "members": {
+          "description": {"class": "scalar"},
+          "deleteObject": {"class": "oneof", "oneof": "transformation"},
+          "completeTime": {"class": "message", "wkt": "Timestamp"},
+          "rewriteObject": {"class": "oneof", "oneof": "transformation"},
+          "scheduleTime": {"class": "message", "wkt": "Timestamp"},
+          "updateObjectCustomContext": {"class": "oneof", "oneof": "transformation"},
+          "counters": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "dryRun": {"class": "scalar"},
+          "putObjectHold": {"class": "oneof", "oneof": "transformation"},
+          "name": {"class": "scalar"},
+          "putMetadata": {"class": "oneof", "oneof": "transformation"},
+          "loggingConfig": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "bucketList": {"class": "oneof", "oneof": "source"},
+          "errorSummaries": {"class": "repeated"},
+          "isMultiBucketJob": {"class": "scalar"}
+        },
+        "unmatched": ["projectSource", "setObjectAcls"]
+      },
+      "ListBucketOperationsResponse": {
+        "message": "google.cloud.storagebatchoperations.v1.ListBucketOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "bucketOperations": {"class": "repeated"}
+        }
+      },
+      "ListJobsResponse": {
+        "message": "google.cloud.storagebatchoperations.v1.ListJobsResponse",
+        "members": {
+          "jobs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"},
+          "locationId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "LoggingConfig": {
+        "message": "google.cloud.storagebatchoperations.v1.LoggingConfig",
+        "members": {
+          "logActions": {"class": "repeated"},
+          "logActionStates": {"class": "repeated"}
+        }
+      },
+      "Manifest": {
+        "message": "google.cloud.storagebatchoperations.v1.Manifest",
+        "members": {
+          "manifestLocation": {"class": "scalar"}
+        }
+      },
+      "ObjectAccessControl": {
+        "message": null,
+        "unmatched": ["entity", "role"]
+      },
+      "ObjectCustomContextPayload": {
+        "message": "google.cloud.storagebatchoperations.v1.ObjectCustomContextPayload",
+        "members": {
+          "value": {"class": "optional"}
+        }
+      },
+      "ObjectRetention": {
+        "message": "google.cloud.storagebatchoperations.v1.ObjectRetention",
+        "members": {
+          "retentionMode": {"class": "optional", "zero": "RETENTION_MODE_UNSPECIFIED"},
+          "retainUntilTime": {"class": "optional"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.storagebatchoperations.v1.OperationMetadata",
+        "members": {
+          "apiVersion": {"class": "scalar"},
+          "operation": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "job": {"class": "message"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedCancellation": {"class": "scalar"}
+        }
+      },
+      "PrefixList": {
+        "message": "google.cloud.storagebatchoperations.v1.PrefixList",
+        "members": {
+          "includedObjectPrefixes": {"class": "repeated"}
+        }
+      },
+      "ProjectSource": {
+        "message": null,
+        "unmatched": ["bucketFilters", "dryRunJobId", "insightsDatasetConfig", "objectFilters", "project", "snapshotTime", "targetLocations"]
+      },
+      "PutMetadata": {
+        "message": "google.cloud.storagebatchoperations.v1.PutMetadata",
+        "members": {
+          "contentType": {"class": "optional"},
+          "contentEncoding": {"class": "optional"},
+          "objectRetention": {"class": "optional"},
+          "contentDisposition": {"class": "optional"},
+          "customTime": {"class": "optional"},
+          "customMetadata": {"class": "map"},
+          "cacheControl": {"class": "optional"},
+          "contentLanguage": {"class": "optional"}
+        }
+      },
+      "PutObjectHold": {
+        "message": "google.cloud.storagebatchoperations.v1.PutObjectHold",
+        "members": {
+          "temporaryHold": {"class": "enum", "zero": "HOLD_STATUS_UNSPECIFIED"},
+          "eventBasedHold": {"class": "enum", "zero": "HOLD_STATUS_UNSPECIFIED"}
+        }
+      },
+      "ReconciliationOperationMetadata": {
+        "message": null,
+        "unmatched": ["deleteResource", "exclusiveAction"]
+      },
+      "RewriteObject": {
+        "message": "google.cloud.storagebatchoperations.v1.RewriteObject",
+        "members": {
+          "kmsKey": {"class": "optional"}
+        },
+        "unmatched": ["storageClass"]
+      },
+      "SetObjectAcls": {
+        "message": null,
+        "unmatched": ["accessControlsUpdates"]
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "TargetLocations": {
+        "message": null,
+        "unmatched": ["locations", "snapshotTime"]
+      },
+      "UpdateObjectCustomContext": {
+        "message": "google.cloud.storagebatchoperations.v1.UpdateObjectCustomContext",
+        "members": {
+          "clearAll": {"class": "oneof", "oneof": "action"},
+          "customContextUpdates": {"class": "oneof", "oneof": "action"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of storagebatchoperations:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "storagebatchoperations.projects.locations.jobs.create": {
+      "response": "Job",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.storagebatchoperations.v1.StorageBatchOperations/CreateJob",
+      "match": "path"
+    }
+  }
+}

@@ -1,0 +1,2670 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of dataplex:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.dataplex.v1"
+    ],
+    "schemas": {
+      "GoogleCloudDataplexV1Action": {
+        "message": "google.cloud.dataplex.v1.Action",
+        "members": {
+          "asset": {"class": "scalar"},
+          "category": {"class": "enum", "zero": "CATEGORY_UNSPECIFIED"},
+          "incompatibleDataSchema": {"class": "oneof", "oneof": "details"},
+          "detectTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "missingData": {"class": "oneof", "oneof": "details"},
+          "lake": {"class": "scalar"},
+          "invalidDataPartition": {"class": "oneof", "oneof": "details"},
+          "unauthorizedResource": {"class": "oneof", "oneof": "details"},
+          "dataLocations": {"class": "repeated"},
+          "missingResource": {"class": "oneof", "oneof": "details"},
+          "invalidDataFormat": {"class": "oneof", "oneof": "details"},
+          "issue": {"class": "scalar"},
+          "invalidDataOrganization": {"class": "oneof", "oneof": "details"},
+          "zone": {"class": "scalar"},
+          "failedSecurityPolicyApply": {"class": "oneof", "oneof": "details"}
+        }
+      },
+      "GoogleCloudDataplexV1ActionFailedSecurityPolicyApply": {
+        "message": "google.cloud.dataplex.v1.Action.FailedSecurityPolicyApply",
+        "members": {
+          "asset": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1ActionIncompatibleDataSchema": {
+        "message": "google.cloud.dataplex.v1.Action.IncompatibleDataSchema",
+        "members": {
+          "sampledDataLocations": {"class": "repeated"},
+          "schemaChange": {"class": "enum", "zero": "SCHEMA_CHANGE_UNSPECIFIED"},
+          "newSchema": {"class": "scalar"},
+          "table": {"class": "scalar"},
+          "existingSchema": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1ActionInvalidDataFormat": {
+        "message": "google.cloud.dataplex.v1.Action.InvalidDataFormat",
+        "members": {
+          "newFormat": {"class": "scalar"},
+          "sampledDataLocations": {"class": "repeated"},
+          "expectedFormat": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1ActionInvalidDataPartition": {
+        "message": "google.cloud.dataplex.v1.Action.InvalidDataPartition",
+        "members": {
+          "expectedStructure": {"class": "enum", "zero": "PARTITION_STRUCTURE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDataplexV1ApproveChangeRequestRequest": {
+        "message": null,
+        "unmatched": ["comment", "etag"]
+      },
+      "GoogleCloudDataplexV1Aspect": {
+        "message": "google.cloud.dataplex.v1.Aspect",
+        "members": {
+          "path": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "aspectType": {"class": "scalar"},
+          "aspectSource": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "data": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "GoogleCloudDataplexV1AspectSource": {
+        "message": "google.cloud.dataplex.v1.AspectSource",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "dataVersion": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1AspectType": {
+        "message": "google.cloud.dataplex.v1.AspectType",
+        "members": {
+          "labels": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "dataClassification": {"class": "enum", "zero": "DATA_CLASSIFICATION_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "metadataTemplate": {"class": "message"},
+          "name": {"class": "scalar"},
+          "transferStatus": {"class": "enum", "zero": "TRANSFER_STATUS_UNSPECIFIED"},
+          "authorization": {"class": "message"},
+          "uid": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1AspectTypeAuthorization": {
+        "message": "google.cloud.dataplex.v1.AspectType.Authorization",
+        "members": {
+          "alternateUsePermission": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1AspectTypeMetadataTemplate": {
+        "message": "google.cloud.dataplex.v1.AspectType.MetadataTemplate",
+        "members": {
+          "constraints": {"class": "message"},
+          "mapItems": {"class": "message"},
+          "typeRef": {"class": "scalar"},
+          "arrayItems": {"class": "message"},
+          "annotations": {"class": "message"},
+          "recordFields": {"class": "repeated"},
+          "typeId": {"class": "scalar"},
+          "enumValues": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "index": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotations": {
+        "message": "google.cloud.dataplex.v1.AspectType.MetadataTemplate.Annotations",
+        "members": {
+          "stringValues": {"class": "repeated"},
+          "stringType": {"class": "scalar"},
+          "displayOrder": {"class": "scalar"},
+          "deprecated": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1AspectTypeMetadataTemplateConstraints": {
+        "message": "google.cloud.dataplex.v1.AspectType.MetadataTemplate.Constraints",
+        "members": {
+          "required": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1AspectTypeMetadataTemplateEnumValue": {
+        "message": "google.cloud.dataplex.v1.AspectType.MetadataTemplate.EnumValue",
+        "members": {
+          "name": {"class": "scalar"},
+          "deprecated": {"class": "scalar"},
+          "index": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1Asset": {
+        "message": "google.cloud.dataplex.v1.Asset",
+        "members": {
+          "resourceSpec": {"class": "message"},
+          "discoverySpec": {"class": "message"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "discoveryStatus": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "resourceStatus": {"class": "message"},
+          "securityStatus": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDataplexV1AssetDiscoverySpec": {
+        "message": "google.cloud.dataplex.v1.Asset.DiscoverySpec",
+        "members": {
+          "includePatterns": {"class": "repeated"},
+          "csvOptions": {"class": "message"},
+          "enabled": {"class": "scalar"},
+          "jsonOptions": {"class": "message"},
+          "schedule": {"class": "oneof", "oneof": "trigger"},
+          "excludePatterns": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1AssetDiscoverySpecCsvOptions": {
+        "message": "google.cloud.dataplex.v1.Asset.DiscoverySpec.CsvOptions",
+        "members": {
+          "headerRows": {"class": "scalar"},
+          "delimiter": {"class": "scalar"},
+          "disableTypeInference": {"class": "scalar"},
+          "encoding": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1AssetDiscoverySpecJsonOptions": {
+        "message": "google.cloud.dataplex.v1.Asset.DiscoverySpec.JsonOptions",
+        "members": {
+          "disableTypeInference": {"class": "scalar"},
+          "encoding": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1AssetDiscoveryStatus": {
+        "message": "google.cloud.dataplex.v1.Asset.DiscoveryStatus",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "lastRunDuration": {"class": "message", "wkt": "Duration"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "message": {"class": "scalar"},
+          "lastRunTime": {"class": "message", "wkt": "Timestamp"},
+          "stats": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1AssetDiscoveryStatusStats": {
+        "message": "google.cloud.dataplex.v1.Asset.DiscoveryStatus.Stats",
+        "members": {
+          "tables": {"class": "scalar"},
+          "dataItems": {"class": "scalar"},
+          "dataSize": {"class": "scalar"},
+          "filesets": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1AssetResourceSpec": {
+        "message": "google.cloud.dataplex.v1.Asset.ResourceSpec",
+        "members": {
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "readAccessMode": {"class": "enum", "zero": "ACCESS_MODE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDataplexV1AssetResourceStatus": {
+        "message": "google.cloud.dataplex.v1.Asset.ResourceStatus",
+        "members": {
+          "message": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "managedAccessIdentity": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1AssetSecurityStatus": {
+        "message": "google.cloud.dataplex.v1.Asset.SecurityStatus",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "message": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDataplexV1AssetStatus": {
+        "message": "google.cloud.dataplex.v1.AssetStatus",
+        "members": {
+          "activeAssets": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "securityPolicyApplyingAssets": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1BatchChangeMetadataRequest": {
+        "message": null,
+        "unmatched": ["changes", "description", "name"]
+      },
+      "GoogleCloudDataplexV1BatchChangeMetadataRequestChange": {
+        "message": null,
+        "unmatched": ["createEntryLinkRequest", "createEntryRequest", "deleteEntryLinkRequest", "deleteEntryRequest", "updateEntryLinkRequest", "updateEntryRequest"]
+      },
+      "GoogleCloudDataplexV1BatchChangeMetadataRequestDescription": {
+        "message": null,
+        "unmatched": ["content", "job"]
+      },
+      "GoogleCloudDataplexV1BatchChangeMetadataRequestDescriptionJob": {
+        "message": null,
+        "unmatched": ["name", "runTime"]
+      },
+      "GoogleCloudDataplexV1BatchChangeMetadataResponse": {
+        "message": null,
+        "unmatched": ["failedRequests"]
+      },
+      "GoogleCloudDataplexV1BatchOperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "createTime", "endTime", "failedRequests", "requestedCancellation", "statusMessage", "target", "verb"]
+      },
+      "GoogleCloudDataplexV1BusinessGlossaryEvent": {
+        "message": "google.cloud.dataplex.v1.BusinessGlossaryEvent",
+        "members": {
+          "eventType": {"class": "enum", "zero": "EVENT_TYPE_UNSPECIFIED"},
+          "resource": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1ChangeRequest": {
+        "message": "google.cloud.dataplex.v1.ChangeRequest",
+        "members": {
+          "updateEntry": {"class": "oneof", "oneof": "change_payload"},
+          "approver": {"class": "scalar"},
+          "createGlossaryTerm": {"class": "oneof", "oneof": "change_payload"},
+          "deleteGlossaryCategory": {"class": "oneof", "oneof": "change_payload"},
+          "uid": {"class": "scalar"},
+          "createGlossaryCategory": {"class": "oneof", "oneof": "change_payload"},
+          "deleteEntryLink": {"class": "oneof", "oneof": "change_payload"},
+          "updateGlossary": {"class": "oneof", "oneof": "change_payload"},
+          "createGlossary": {"class": "oneof", "oneof": "change_payload"},
+          "updateGlossaryCategory": {"class": "oneof", "oneof": "change_payload"},
+          "etag": {"class": "scalar"},
+          "author": {"class": "scalar"},
+          "rejectionComment": {"class": "scalar"},
+          "updateGlossaryTerm": {"class": "oneof", "oneof": "change_payload"},
+          "dataProductAccessRequest": {"class": "oneof", "oneof": "change_payload"},
+          "deleteGlossary": {"class": "oneof", "oneof": "change_payload"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "createEntry": {"class": "oneof", "oneof": "change_payload"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteEntry": {"class": "oneof", "oneof": "change_payload"},
+          "justification": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "createEntryLink": {"class": "oneof", "oneof": "change_payload"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "changeType": {"class": "enum", "zero": "CHANGE_TYPE_UNSPECIFIED"},
+          "resource": {"class": "scalar"},
+          "deleteGlossaryTerm": {"class": "oneof", "oneof": "change_payload"}
+        },
+        "unmatched": ["batchChangeMetadataRequest", "batchChangeMetadataResponse", "reviewerComment"]
+      },
+      "GoogleCloudDataplexV1ContactIdentity": {
+        "message": null,
+        "unmatched": ["contactId", "contactName", "contactRole"]
+      },
+      "GoogleCloudDataplexV1Contacts": {
+        "message": null,
+        "unmatched": ["identities"]
+      },
+      "GoogleCloudDataplexV1CreateEntryLinkRequest": {
+        "message": "google.cloud.dataplex.v1.CreateEntryLinkRequest",
+        "members": {
+          "entryLink": {"class": "message"},
+          "parent": {"class": "scalar"},
+          "entryLinkId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1CreateEntryRequest": {
+        "message": "google.cloud.dataplex.v1.CreateEntryRequest",
+        "members": {
+          "parent": {"class": "scalar"},
+          "entryId": {"class": "scalar"},
+          "entry": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1CreateGlossaryCategoryRequest": {
+        "message": "google.cloud.dataplex.v1.CreateGlossaryCategoryRequest",
+        "members": {
+          "parent": {"class": "scalar"},
+          "category": {"class": "message"},
+          "categoryId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1CreateGlossaryRequest": {
+        "message": "google.cloud.dataplex.v1.CreateGlossaryRequest",
+        "members": {
+          "parent": {"class": "scalar"},
+          "glossaryId": {"class": "scalar"},
+          "validateOnly": {"class": "scalar"},
+          "glossary": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1CreateGlossaryTermRequest": {
+        "message": "google.cloud.dataplex.v1.CreateGlossaryTermRequest",
+        "members": {
+          "parent": {"class": "scalar"},
+          "termId": {"class": "scalar"},
+          "term": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1DataAsset": {
+        "message": "google.cloud.dataplex.v1.DataAsset",
+        "members": {
+          "resource": {"class": "scalar"},
+          "accessGroupConfigs": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDataplexV1DataAssetAccessGroupConfig": {
+        "message": "google.cloud.dataplex.v1.DataAsset.AccessGroupConfig",
+        "members": {
+          "iamRoles": {"class": "repeated"}
+        },
+        "unmatched": ["state"]
+      },
+      "GoogleCloudDataplexV1DataDiscoveryResult": {
+        "message": "google.cloud.dataplex.v1.DataDiscoveryResult",
+        "members": {
+          "scanStatistics": {"class": "message"},
+          "bigqueryPublishing": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDiscoveryResultBigQueryPublishing": {
+        "message": "google.cloud.dataplex.v1.DataDiscoveryResult.BigQueryPublishing",
+        "members": {
+          "location": {"class": "scalar"},
+          "dataset": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDiscoveryResultScanStatistics": {
+        "message": "google.cloud.dataplex.v1.DataDiscoveryResult.ScanStatistics",
+        "members": {
+          "filesetsDeleted": {"class": "scalar"},
+          "filesetsUpdated": {"class": "scalar"},
+          "filesetsCreated": {"class": "scalar"},
+          "tablesCreated": {"class": "scalar"},
+          "dataProcessedBytes": {"class": "scalar"},
+          "tablesUpdated": {"class": "scalar"},
+          "filesExcluded": {"class": "scalar"},
+          "scannedFileCount": {"class": "scalar"},
+          "tablesDeleted": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDiscoverySpec": {
+        "message": "google.cloud.dataplex.v1.DataDiscoverySpec",
+        "members": {
+          "storageConfig": {"class": "oneof", "oneof": "resource_config"},
+          "bigqueryPublishingConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDiscoverySpecBigQueryPublishingConfig": {
+        "message": "google.cloud.dataplex.v1.DataDiscoverySpec.BigQueryPublishingConfig",
+        "members": {
+          "project": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "tableType": {"class": "enum", "zero": "TABLE_TYPE_UNSPECIFIED"},
+          "connection": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDiscoverySpecStorageConfig": {
+        "message": "google.cloud.dataplex.v1.DataDiscoverySpec.StorageConfig",
+        "members": {
+          "jsonOptions": {"class": "message"},
+          "excludePatterns": {"class": "repeated"},
+          "csvOptions": {"class": "message"},
+          "includePatterns": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDiscoverySpecStorageConfigCsvOptions": {
+        "message": "google.cloud.dataplex.v1.DataDiscoverySpec.StorageConfig.CsvOptions",
+        "members": {
+          "headerRows": {"class": "scalar"},
+          "typeInferenceDisabled": {"class": "scalar"},
+          "delimiter": {"class": "scalar"},
+          "encoding": {"class": "scalar"},
+          "quote": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDiscoverySpecStorageConfigJsonOptions": {
+        "message": "google.cloud.dataplex.v1.DataDiscoverySpec.StorageConfig.JsonOptions",
+        "members": {
+          "encoding": {"class": "scalar"},
+          "typeInferenceDisabled": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDocumentationResult": {
+        "message": "google.cloud.dataplex.v1.DataDocumentationResult",
+        "members": {
+          "dataProductResult": {"class": "oneof", "oneof": "result"},
+          "tableResult": {"class": "oneof", "oneof": "result"},
+          "datasetResult": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDocumentationResultDataProductResult": {
+        "message": "google.cloud.dataplex.v1.DataDocumentationResult.DataProductResult",
+        "members": {
+          "queries": {"class": "repeated"},
+          "overview": {"class": "scalar"},
+          "assetDescriptions": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDocumentationResultDataProductResultAssetDescription": {
+        "message": "google.cloud.dataplex.v1.DataDocumentationResult.DataProductResult.AssetDescription",
+        "members": {
+          "resource": {"class": "scalar"},
+          "overview": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDocumentationResultDatasetResult": {
+        "message": "google.cloud.dataplex.v1.DataDocumentationResult.DatasetResult",
+        "members": {
+          "schemaRelationships": {"class": "repeated"},
+          "queries": {"class": "repeated"},
+          "overview": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDocumentationResultField": {
+        "message": "google.cloud.dataplex.v1.DataDocumentationResult.Field",
+        "members": {
+          "description": {"class": "scalar"},
+          "fields": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDocumentationResultQuery": {
+        "message": "google.cloud.dataplex.v1.DataDocumentationResult.Query",
+        "members": {
+          "description": {"class": "scalar"},
+          "sql": {"class": "scalar"}
+        },
+        "unmatched": ["sqlDialect"]
+      },
+      "GoogleCloudDataplexV1DataDocumentationResultSchema": {
+        "message": "google.cloud.dataplex.v1.DataDocumentationResult.Schema",
+        "members": {
+          "fields": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDocumentationResultSchemaRelationship": {
+        "message": "google.cloud.dataplex.v1.DataDocumentationResult.SchemaRelationship",
+        "members": {
+          "leftSchemaPaths": {"class": "message"},
+          "sources": {"class": "repeated"},
+          "rightSchemaPaths": {"class": "message"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDocumentationResultSchemaRelationshipSchemaPaths": {
+        "message": "google.cloud.dataplex.v1.DataDocumentationResult.SchemaRelationship.SchemaPaths",
+        "members": {
+          "paths": {"class": "repeated"},
+          "tableFqn": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDocumentationResultTableResult": {
+        "message": "google.cloud.dataplex.v1.DataDocumentationResult.TableResult",
+        "members": {
+          "name": {"class": "scalar"},
+          "schema": {"class": "message"},
+          "queries": {"class": "repeated"},
+          "overview": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataDocumentationSpec": {
+        "message": "google.cloud.dataplex.v1.DataDocumentationSpec",
+        "members": {
+          "catalogPublishingEnabled": {"class": "scalar"},
+          "generationScopes": {"class": "repeated"}
+        },
+        "unmatched": ["customInstructions", "sqlDialect"]
+      },
+      "GoogleCloudDataplexV1DataDomain": {
+        "message": null,
+        "unmatched": ["contacts", "createTime", "description", "displayName", "labels", "name", "parentDataDomain", "policyMember", "uid", "updateTime"]
+      },
+      "GoogleCloudDataplexV1DataDomainBinding": {
+        "message": null,
+        "unmatched": ["createTime", "name", "resource", "uid"]
+      },
+      "GoogleCloudDataplexV1DataProduct": {
+        "message": "google.cloud.dataplex.v1.DataProduct",
+        "members": {
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "etag": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "accessGroups": {"class": "map"},
+          "uid": {"class": "scalar"},
+          "icon": {"class": "scalar"},
+          "ownerEmails": {"class": "repeated"},
+          "accessApprovalConfig": {"class": "optional"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "assetCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProductAccessApprovalConfig": {
+        "message": "google.cloud.dataplex.v1.DataProduct.AccessApprovalConfig",
+        "members": {
+          "approverEmails": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProductAccessGroup": {
+        "message": "google.cloud.dataplex.v1.DataProduct.AccessGroup",
+        "members": {
+          "principal": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        },
+        "unmatched": ["defaultIamRoleConfig"]
+      },
+      "GoogleCloudDataplexV1DataProductAccessGroupDefaultIamRoleConfig": {
+        "message": null,
+        "unmatched": ["role"]
+      },
+      "GoogleCloudDataplexV1DataProductAccessRequest": {
+        "message": "google.cloud.dataplex.v1.DataProductAccessRequest",
+        "members": {
+          "requestedPrincipal": {"class": "optional"},
+          "accessGroupId": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "accessGroupDisplayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProductPrincipal": {
+        "message": "google.cloud.dataplex.v1.DataProduct.Principal",
+        "members": {
+          "serviceAccount": {"class": "optional"},
+          "googleGroup": {"class": "oneof", "oneof": "type"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProfileResult": {
+        "message": "google.cloud.dataplex.v1.DataProfileResult",
+        "members": {
+          "catalogPublishingStatus": {"class": "message"},
+          "postScanActionsResult": {"class": "message"},
+          "scannedData": {"class": "message"},
+          "rowCount": {"class": "scalar"},
+          "profile": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProfileResultPostScanActionsResult": {
+        "message": "google.cloud.dataplex.v1.DataProfileResult.PostScanActionsResult",
+        "members": {
+          "bigqueryExportResult": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProfileResultPostScanActionsResultBigQueryExportResult": {
+        "message": "google.cloud.dataplex.v1.DataProfileResult.PostScanActionsResult.BigQueryExportResult",
+        "members": {
+          "message": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProfileResultProfile": {
+        "message": "google.cloud.dataplex.v1.DataProfileResult.Profile",
+        "members": {
+          "fields": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProfileResultProfileField": {
+        "message": "google.cloud.dataplex.v1.DataProfileResult.Profile.Field",
+        "members": {
+          "profile": {"class": "message"},
+          "name": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "mode": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfo": {
+        "message": "google.cloud.dataplex.v1.DataProfileResult.Profile.Field.ProfileInfo",
+        "members": {
+          "integerProfile": {"class": "oneof", "oneof": "field_info"},
+          "topNValues": {"class": "repeated"},
+          "distinctRatio": {"class": "scalar"},
+          "doubleProfile": {"class": "oneof", "oneof": "field_info"},
+          "nullRatio": {"class": "scalar"},
+          "stringProfile": {"class": "oneof", "oneof": "field_info"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfoDoubleFieldInfo": {
+        "message": "google.cloud.dataplex.v1.DataProfileResult.Profile.Field.ProfileInfo.DoubleFieldInfo",
+        "members": {
+          "quartiles": {"class": "repeated"},
+          "min": {"class": "scalar"},
+          "max": {"class": "scalar"},
+          "average": {"class": "scalar"},
+          "standardDeviation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfoIntegerFieldInfo": {
+        "message": "google.cloud.dataplex.v1.DataProfileResult.Profile.Field.ProfileInfo.IntegerFieldInfo",
+        "members": {
+          "min": {"class": "scalar"},
+          "max": {"class": "scalar"},
+          "average": {"class": "scalar"},
+          "quartiles": {"class": "repeated"},
+          "standardDeviation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfoStringFieldInfo": {
+        "message": "google.cloud.dataplex.v1.DataProfileResult.Profile.Field.ProfileInfo.StringFieldInfo",
+        "members": {
+          "minLength": {"class": "scalar"},
+          "averageLength": {"class": "scalar"},
+          "maxLength": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfoTopNValue": {
+        "message": "google.cloud.dataplex.v1.DataProfileResult.Profile.Field.ProfileInfo.TopNValue",
+        "members": {
+          "count": {"class": "scalar"},
+          "value": {"class": "scalar"},
+          "ratio": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProfileSpec": {
+        "message": "google.cloud.dataplex.v1.DataProfileSpec",
+        "members": {
+          "samplingPercent": {"class": "scalar"},
+          "postScanActions": {"class": "message"},
+          "catalogPublishingEnabled": {"class": "scalar"},
+          "mode": {"class": "enum", "zero": "MODE_UNSPECIFIED"},
+          "rowFilter": {"class": "scalar"},
+          "includeFields": {"class": "message"},
+          "excludeFields": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProfileSpecPostScanActions": {
+        "message": "google.cloud.dataplex.v1.DataProfileSpec.PostScanActions",
+        "members": {
+          "bigqueryExport": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProfileSpecPostScanActionsBigQueryExport": {
+        "message": "google.cloud.dataplex.v1.DataProfileSpec.PostScanActions.BigQueryExport",
+        "members": {
+          "resultsTable": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataProfileSpecSelectedFields": {
+        "message": "google.cloud.dataplex.v1.DataProfileSpec.SelectedFields",
+        "members": {
+          "fieldNames": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityColumnResult": {
+        "message": "google.cloud.dataplex.v1.DataQualityColumnResult",
+        "members": {
+          "column": {"class": "scalar"},
+          "score": {"class": "optional"},
+          "dimensions": {"class": "repeated"},
+          "passed": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityDimension": {
+        "message": "google.cloud.dataplex.v1.DataQualityDimension",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityDimensionResult": {
+        "message": "google.cloud.dataplex.v1.DataQualityDimensionResult",
+        "members": {
+          "score": {"class": "optional"},
+          "dimension": {"class": "message"},
+          "passed": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityResult": {
+        "message": "google.cloud.dataplex.v1.DataQualityResult",
+        "members": {
+          "passed": {"class": "scalar"},
+          "rowCount": {"class": "scalar"},
+          "scannedData": {"class": "message"},
+          "score": {"class": "optional"},
+          "catalogPublishingStatus": {"class": "message"},
+          "rules": {"class": "repeated"},
+          "postScanActionsResult": {"class": "message"},
+          "columns": {"class": "repeated"},
+          "anomalyDetectionGeneratedAssets": {"class": "message"},
+          "dimensions": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityResultAnomalyDetectionGeneratedAssets": {
+        "message": "google.cloud.dataplex.v1.DataQualityResult.AnomalyDetectionGeneratedAssets",
+        "members": {
+          "freshnessIntermediateTable": {"class": "scalar"},
+          "resultTable": {"class": "scalar"},
+          "dataIntermediateTable": {"class": "scalar"},
+          "volumeIntermediateTable": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityResultPostScanActionsResult": {
+        "message": "google.cloud.dataplex.v1.DataQualityResult.PostScanActionsResult",
+        "members": {
+          "bigqueryExportResult": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityResultPostScanActionsResultBigQueryExportResult": {
+        "message": "google.cloud.dataplex.v1.DataQualityResult.PostScanActionsResult.BigQueryExportResult",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRule": {
+        "message": "google.cloud.dataplex.v1.DataQualityRule",
+        "members": {
+          "rowConditionExpectation": {"class": "oneof", "oneof": "rule_type"},
+          "dimension": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "ruleSource": {"class": "message"},
+          "debugQueries": {"class": "repeated"},
+          "setExpectation": {"class": "oneof", "oneof": "rule_type"},
+          "rangeExpectation": {"class": "oneof", "oneof": "rule_type"},
+          "attributes": {"class": "map"},
+          "uniquenessExpectation": {"class": "oneof", "oneof": "rule_type"},
+          "name": {"class": "scalar"},
+          "tableConditionExpectation": {"class": "oneof", "oneof": "rule_type"},
+          "sqlAssertion": {"class": "oneof", "oneof": "rule_type"},
+          "templateReference": {"class": "oneof", "oneof": "rule_type"},
+          "threshold": {"class": "scalar"},
+          "regexExpectation": {"class": "oneof", "oneof": "rule_type"},
+          "ignoreNull": {"class": "scalar"},
+          "column": {"class": "scalar"},
+          "nonNullExpectation": {"class": "oneof", "oneof": "rule_type"},
+          "suspended": {"class": "scalar"},
+          "statisticRangeExpectation": {"class": "oneof", "oneof": "rule_type"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleDebugQuery": {
+        "message": "google.cloud.dataplex.v1.DataQualityRule.DebugQuery",
+        "members": {
+          "description": {"class": "scalar"},
+          "sqlStatement": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleRangeExpectation": {
+        "message": "google.cloud.dataplex.v1.DataQualityRule.RangeExpectation",
+        "members": {
+          "strictMaxEnabled": {"class": "scalar"},
+          "minValue": {"class": "scalar"},
+          "strictMinEnabled": {"class": "scalar"},
+          "maxValue": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleRegexExpectation": {
+        "message": "google.cloud.dataplex.v1.DataQualityRule.RegexExpectation",
+        "members": {
+          "regex": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleResult": {
+        "message": "google.cloud.dataplex.v1.DataQualityRuleResult",
+        "members": {
+          "passed": {"class": "scalar"},
+          "passedCount": {"class": "scalar"},
+          "assertionRowCount": {"class": "scalar"},
+          "debugQueriesResultSets": {"class": "repeated"},
+          "evaluatedCount": {"class": "scalar"},
+          "nullCount": {"class": "scalar"},
+          "rule": {"class": "message"},
+          "passRatio": {"class": "scalar"},
+          "failingRowsQuery": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleResultDebugQueryResult": {
+        "message": "google.cloud.dataplex.v1.DataQualityRuleResult.DebugQueryResult",
+        "members": {
+          "value": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleResultDebugQueryResultSet": {
+        "message": "google.cloud.dataplex.v1.DataQualityRuleResult.DebugQueryResultSet",
+        "members": {
+          "results": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleRowConditionExpectation": {
+        "message": "google.cloud.dataplex.v1.DataQualityRule.RowConditionExpectation",
+        "members": {
+          "sqlExpression": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleRuleSource": {
+        "message": "google.cloud.dataplex.v1.DataQualityRule.RuleSource",
+        "members": {
+          "rulePathElements": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleRuleSourceRulePathElement": {
+        "message": "google.cloud.dataplex.v1.DataQualityRule.RuleSource.RulePathElement",
+        "members": {
+          "entryLinkSource": {"class": "oneof", "oneof": "source_type"},
+          "entrySource": {"class": "oneof", "oneof": "source_type"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleRuleSourceRulePathElementEntryLinkSource": {
+        "message": "google.cloud.dataplex.v1.DataQualityRule.RuleSource.RulePathElement.EntryLinkSource",
+        "members": {
+          "entryLink": {"class": "scalar"},
+          "entryLinkType": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleRuleSourceRulePathElementEntrySource": {
+        "message": "google.cloud.dataplex.v1.DataQualityRule.RuleSource.RulePathElement.EntrySource",
+        "members": {
+          "entryType": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "entry": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleSetExpectation": {
+        "message": "google.cloud.dataplex.v1.DataQualityRule.SetExpectation",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleSqlAssertion": {
+        "message": "google.cloud.dataplex.v1.DataQualityRule.SqlAssertion",
+        "members": {
+          "sqlStatement": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleStatisticRangeExpectation": {
+        "message": "google.cloud.dataplex.v1.DataQualityRule.StatisticRangeExpectation",
+        "members": {
+          "minValue": {"class": "scalar"},
+          "statistic": {"class": "enum", "zero": "STATISTIC_UNDEFINED"},
+          "strictMaxEnabled": {"class": "scalar"},
+          "maxValue": {"class": "scalar"},
+          "strictMinEnabled": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleTableConditionExpectation": {
+        "message": "google.cloud.dataplex.v1.DataQualityRule.TableConditionExpectation",
+        "members": {
+          "sqlExpression": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleTemplate": {
+        "message": "google.cloud.dataplex.v1.DataQualityRuleTemplate",
+        "members": {
+          "sqlCollection": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "inputParameters": {"class": "map"},
+          "capabilities": {"class": "repeated"},
+          "dimension": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleTemplateParameterDescription": {
+        "message": "google.cloud.dataplex.v1.DataQualityRuleTemplate.ParameterDescription",
+        "members": {
+          "defaultValue": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleTemplateReference": {
+        "message": "google.cloud.dataplex.v1.DataQualityRule.TemplateReference",
+        "members": {
+          "ruleTemplate": {"class": "message"},
+          "values": {"class": "map"},
+          "resolvedSql": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleTemplateReferenceParameterValue": {
+        "message": "google.cloud.dataplex.v1.DataQualityRule.TemplateReference.ParameterValue",
+        "members": {
+          "value": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityRuleTemplateSql": {
+        "message": "google.cloud.dataplex.v1.DataQualityRuleTemplate.Sql",
+        "members": {
+          "query": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualityScanRuleResult": {
+        "message": "google.cloud.dataplex.v1.DataQualityScanRuleResult",
+        "members": {
+          "jobId": {"class": "scalar"},
+          "nullRowCount": {"class": "scalar"},
+          "ruleDimension": {"class": "scalar"},
+          "result": {"class": "enum", "zero": "RESULT_UNSPECIFIED"},
+          "assertionRowCount": {"class": "scalar"},
+          "thresholdPercent": {"class": "scalar"},
+          "evaluatedRowCount": {"class": "scalar"},
+          "evalutionType": {"class": "enum", "zero": "EVALUATION_TYPE_UNSPECIFIED"},
+          "dataSource": {"class": "scalar"},
+          "ruleName": {"class": "scalar"},
+          "passedRowCount": {"class": "scalar"},
+          "ruleType": {"class": "enum", "zero": "RULE_TYPE_UNSPECIFIED"},
+          "column": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualitySpec": {
+        "message": "google.cloud.dataplex.v1.DataQualitySpec",
+        "members": {
+          "rowFilter": {"class": "scalar"},
+          "enableCatalogBasedRules": {"class": "scalar"},
+          "rules": {"class": "repeated"},
+          "catalogPublishingEnabled": {"class": "scalar"},
+          "postScanActions": {"class": "message"},
+          "filter": {"class": "scalar"},
+          "samplingPercent": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualitySpecPostScanActions": {
+        "message": "google.cloud.dataplex.v1.DataQualitySpec.PostScanActions",
+        "members": {
+          "bigqueryExport": {"class": "message"},
+          "notificationReport": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualitySpecPostScanActionsBigQueryExport": {
+        "message": "google.cloud.dataplex.v1.DataQualitySpec.PostScanActions.BigQueryExport",
+        "members": {
+          "resultsTable": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualitySpecPostScanActionsNotificationReport": {
+        "message": "google.cloud.dataplex.v1.DataQualitySpec.PostScanActions.NotificationReport",
+        "members": {
+          "jobFailureTrigger": {"class": "message"},
+          "jobEndTrigger": {"class": "message"},
+          "scoreThresholdTrigger": {"class": "message"},
+          "recipients": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualitySpecPostScanActionsRecipients": {
+        "message": "google.cloud.dataplex.v1.DataQualitySpec.PostScanActions.Recipients",
+        "members": {
+          "emails": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1DataQualitySpecPostScanActionsScoreThresholdTrigger": {
+        "message": "google.cloud.dataplex.v1.DataQualitySpec.PostScanActions.ScoreThresholdTrigger",
+        "members": {
+          "scoreThreshold": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataScan": {
+        "message": "google.cloud.dataplex.v1.DataScan",
+        "members": {
+          "dataDocumentationResult": {"class": "oneof", "oneof": "result"},
+          "executionSpec": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"},
+          "dataDiscoveryResult": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "dataQualitySpec": {"class": "oneof", "oneof": "spec"},
+          "executionStatus": {"class": "message"},
+          "dataProfileResult": {"class": "oneof", "oneof": "result"},
+          "labels": {"class": "map"},
+          "dataQualityResult": {"class": "oneof", "oneof": "result"},
+          "dataDocumentationSpec": {"class": "oneof", "oneof": "spec"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "dataProfileSpec": {"class": "oneof", "oneof": "spec"},
+          "dataDiscoverySpec": {"class": "oneof", "oneof": "spec"},
+          "type": {"class": "enum", "zero": "DATA_SCAN_TYPE_UNSPECIFIED"},
+          "data": {"class": "message"},
+          "executionIdentity": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1DataScanCatalogPublishingStatus": {
+        "message": "google.cloud.dataplex.v1.DataScanCatalogPublishingStatus",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDataplexV1DataScanEvent": {
+        "message": "google.cloud.dataplex.v1.DataScanEvent",
+        "members": {
+          "scope": {"class": "enum", "zero": "SCOPE_UNSPECIFIED"},
+          "trigger": {"class": "enum", "zero": "TRIGGER_UNSPECIFIED"},
+          "specVersion": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "type": {"class": "enum", "zero": "SCAN_TYPE_UNSPECIFIED"},
+          "dataProfileConfigs": {"class": "oneof", "oneof": "appliedConfigs"},
+          "postScanActionsResult": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "catalogPublishingStatus": {"class": "message"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "dataQuality": {"class": "oneof", "oneof": "result"},
+          "dataProfile": {"class": "oneof", "oneof": "result"},
+          "jobId": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "dataSource": {"class": "scalar"},
+          "dataQualityConfigs": {"class": "oneof", "oneof": "appliedConfigs"}
+        },
+        "unmatched": ["dataDocumentation"]
+      },
+      "GoogleCloudDataplexV1DataScanEventDataDocumentationResult": {
+        "message": null,
+        "unmatched": ["billableTokenUsage"]
+      },
+      "GoogleCloudDataplexV1DataScanEventDataDocumentationResultTokenUsage": {
+        "message": null,
+        "unmatched": ["cachedContentTokenCount", "candidatesTokenCount", "inputTokenCount", "outputTokenCount", "promptTokenCount", "thoughtsTokenCount", "toolUsePromptTokenCount", "totalTokenCount"]
+      },
+      "GoogleCloudDataplexV1DataScanEventDataProfileAppliedConfigs": {
+        "message": "google.cloud.dataplex.v1.DataScanEvent.DataProfileAppliedConfigs",
+        "members": {
+          "columnFilterApplied": {"class": "scalar"},
+          "rowFilterApplied": {"class": "scalar"},
+          "samplingPercent": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataScanEventDataProfileResult": {
+        "message": "google.cloud.dataplex.v1.DataScanEvent.DataProfileResult",
+        "members": {
+          "rowCount": {"class": "scalar"}
+        },
+        "unmatched": ["dcuConsumed"]
+      },
+      "GoogleCloudDataplexV1DataScanEventDataQualityAppliedConfigs": {
+        "message": "google.cloud.dataplex.v1.DataScanEvent.DataQualityAppliedConfigs",
+        "members": {
+          "samplingPercent": {"class": "scalar"},
+          "rowFilterApplied": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataScanEventDataQualityResult": {
+        "message": "google.cloud.dataplex.v1.DataScanEvent.DataQualityResult",
+        "members": {
+          "passed": {"class": "scalar"},
+          "rowCount": {"class": "scalar"},
+          "score": {"class": "scalar"},
+          "columnScore": {"class": "map"},
+          "dimensionScore": {"class": "map"},
+          "dimensionPassed": {"class": "map"}
+        }
+      },
+      "GoogleCloudDataplexV1DataScanEventPostScanActionsResult": {
+        "message": "google.cloud.dataplex.v1.DataScanEvent.PostScanActionsResult",
+        "members": {
+          "bigqueryExportResult": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1DataScanEventPostScanActionsResultBigQueryExportResult": {
+        "message": "google.cloud.dataplex.v1.DataScanEvent.PostScanActionsResult.BigQueryExportResult",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DataScanExecutionSpec": {
+        "message": "google.cloud.dataplex.v1.DataScan.ExecutionSpec",
+        "members": {
+          "trigger": {"class": "message"},
+          "field": {"class": "oneof", "oneof": "incremental"}
+        }
+      },
+      "GoogleCloudDataplexV1DataScanExecutionStatus": {
+        "message": "google.cloud.dataplex.v1.DataScan.ExecutionStatus",
+        "members": {
+          "latestJobStartTime": {"class": "message", "wkt": "Timestamp"},
+          "latestJobCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "latestJobEndTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDataplexV1DataScanJob": {
+        "message": "google.cloud.dataplex.v1.DataScanJob",
+        "members": {
+          "dataDocumentationSpec": {"class": "oneof", "oneof": "spec"},
+          "dataDocumentationResult": {"class": "oneof", "oneof": "result"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "dataDiscoverySpec": {"class": "oneof", "oneof": "spec"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "message": {"class": "scalar"},
+          "dataDiscoveryResult": {"class": "oneof", "oneof": "result"},
+          "partialFailureMessage": {"class": "scalar"},
+          "dataQualitySpec": {"class": "oneof", "oneof": "spec"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "type": {"class": "enum", "zero": "DATA_SCAN_TYPE_UNSPECIFIED"},
+          "dataProfileResult": {"class": "oneof", "oneof": "result"},
+          "uid": {"class": "scalar"},
+          "dataQualityResult": {"class": "oneof", "oneof": "result"},
+          "dataProfileSpec": {"class": "oneof", "oneof": "spec"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDataplexV1DataSource": {
+        "message": "google.cloud.dataplex.v1.DataSource",
+        "members": {
+          "entity": {"class": "oneof", "oneof": "source"},
+          "resource": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "GoogleCloudDataplexV1DeleteEntryLinkRequest": {
+        "message": "google.cloud.dataplex.v1.DeleteEntryLinkRequest",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DeleteEntryRequest": {
+        "message": "google.cloud.dataplex.v1.DeleteEntryRequest",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DeleteGlossaryCategoryRequest": {
+        "message": "google.cloud.dataplex.v1.DeleteGlossaryCategoryRequest",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DeleteGlossaryRequest": {
+        "message": "google.cloud.dataplex.v1.DeleteGlossaryRequest",
+        "members": {
+          "name": {"class": "scalar"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DeleteGlossaryTermRequest": {
+        "message": "google.cloud.dataplex.v1.DeleteGlossaryTermRequest",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DiscoveryEvent": {
+        "message": "google.cloud.dataplex.v1.DiscoveryEvent",
+        "members": {
+          "partition": {"class": "oneof", "oneof": "details"},
+          "action": {"class": "oneof", "oneof": "details"},
+          "assetId": {"class": "scalar"},
+          "lakeId": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "EVENT_TYPE_UNSPECIFIED"},
+          "entity": {"class": "oneof", "oneof": "details"},
+          "zoneId": {"class": "scalar"},
+          "table": {"class": "oneof", "oneof": "details"},
+          "config": {"class": "oneof", "oneof": "details"},
+          "message": {"class": "scalar"},
+          "datascanId": {"class": "scalar"},
+          "dataLocation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DiscoveryEventActionDetails": {
+        "message": "google.cloud.dataplex.v1.DiscoveryEvent.ActionDetails",
+        "members": {
+          "issue": {"class": "scalar"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DiscoveryEventConfigDetails": {
+        "message": "google.cloud.dataplex.v1.DiscoveryEvent.ConfigDetails",
+        "members": {
+          "parameters": {"class": "map"}
+        }
+      },
+      "GoogleCloudDataplexV1DiscoveryEventEntityDetails": {
+        "message": "google.cloud.dataplex.v1.DiscoveryEvent.EntityDetails",
+        "members": {
+          "entity": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "ENTITY_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDataplexV1DiscoveryEventPartitionDetails": {
+        "message": "google.cloud.dataplex.v1.DiscoveryEvent.PartitionDetails",
+        "members": {
+          "entity": {"class": "scalar"},
+          "sampledDataLocations": {"class": "repeated"},
+          "type": {"class": "enum", "zero": "ENTITY_TYPE_UNSPECIFIED"},
+          "partition": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1DiscoveryEventTableDetails": {
+        "message": "google.cloud.dataplex.v1.DiscoveryEvent.TableDetails",
+        "members": {
+          "type": {"class": "enum", "zero": "TABLE_TYPE_UNSPECIFIED"},
+          "table": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1EncryptionConfig": {
+        "message": "google.cloud.dataplex.v1.EncryptionConfig",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "key": {"class": "scalar"},
+          "enableMetastoreEncryption": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "failureDetails": {"class": "message"},
+          "encryptionState": {"class": "enum", "zero": "ENCRYPTION_STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDataplexV1EncryptionConfigFailureDetails": {
+        "message": "google.cloud.dataplex.v1.EncryptionConfig.FailureDetails",
+        "members": {
+          "errorCode": {"class": "enum", "zero": "UNKNOWN"},
+          "errorMessage": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1Entity": {
+        "message": "google.cloud.dataplex.v1.Entity",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "compatibility": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "dataPathPattern": {"class": "scalar"},
+          "system": {"class": "enum", "zero": "STORAGE_SYSTEM_UNSPECIFIED"},
+          "dataPath": {"class": "scalar"},
+          "format": {"class": "message"},
+          "id": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "asset": {"class": "scalar"},
+          "catalogEntry": {"class": "scalar"},
+          "access": {"class": "message"},
+          "uid": {"class": "scalar"},
+          "schema": {"class": "message"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDataplexV1EntityCompatibilityStatus": {
+        "message": "google.cloud.dataplex.v1.Entity.CompatibilityStatus",
+        "members": {
+          "hiveMetastore": {"class": "message"},
+          "bigquery": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1EntityCompatibilityStatusCompatibility": {
+        "message": "google.cloud.dataplex.v1.Entity.CompatibilityStatus.Compatibility",
+        "members": {
+          "reason": {"class": "scalar"},
+          "compatible": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1Entry": {
+        "message": "google.cloud.dataplex.v1.Entry",
+        "members": {
+          "entrySource": {"class": "message"},
+          "entryType": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "parentEntry": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "fullyQualifiedName": {"class": "scalar"},
+          "aspects": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["entryGroupType"]
+      },
+      "GoogleCloudDataplexV1EntryGroup": {
+        "message": "google.cloud.dataplex.v1.EntryGroup",
+        "members": {
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "transferStatus": {"class": "enum", "zero": "TRANSFER_STATUS_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "labels": {"class": "map"}
+        },
+        "unmatched": ["changeRequestConfig", "type"]
+      },
+      "GoogleCloudDataplexV1EntryGroupChangeRequestConfig": {
+        "message": null,
+        "unmatched": ["approverEmails"]
+      },
+      "GoogleCloudDataplexV1EntryLink": {
+        "message": "google.cloud.dataplex.v1.EntryLink",
+        "members": {
+          "entryLinkType": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "entryReferences": {"class": "repeated"},
+          "aspects": {"class": "map"}
+        }
+      },
+      "GoogleCloudDataplexV1EntryLinkEntryReference": {
+        "message": "google.cloud.dataplex.v1.EntryLink.EntryReference",
+        "members": {
+          "path": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDataplexV1EntryLinkEvent": {
+        "message": "google.cloud.dataplex.v1.EntryLinkEvent",
+        "members": {
+          "eventType": {"class": "enum", "zero": "EVENT_TYPE_UNSPECIFIED"},
+          "message": {"class": "scalar"},
+          "resource": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1EntryLinkTypeEvent": {
+        "message": null,
+        "unmatched": ["entryLinkTypeId", "eventType", "message"]
+      },
+      "GoogleCloudDataplexV1EntrySource": {
+        "message": "google.cloud.dataplex.v1.EntrySource",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "platform": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "location": {"class": "scalar"},
+          "system": {"class": "scalar"},
+          "ancestors": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "resource": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDataplexV1EntrySourceAncestor": {
+        "message": "google.cloud.dataplex.v1.EntrySource.Ancestor",
+        "members": {
+          "name": {"class": "scalar"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1EntryType": {
+        "message": "google.cloud.dataplex.v1.EntryType",
+        "members": {
+          "labels": {"class": "map"},
+          "typeAliases": {"class": "repeated"},
+          "platform": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "authorization": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "requiredAspects": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "system": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1EntryTypeAspectInfo": {
+        "message": "google.cloud.dataplex.v1.EntryType.AspectInfo",
+        "members": {
+          "type": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1EntryTypeAuthorization": {
+        "message": "google.cloud.dataplex.v1.EntryType.Authorization",
+        "members": {
+          "alternateUsePermission": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1ExecutionIdentity": {
+        "message": "google.cloud.dataplex.v1.ExecutionIdentity",
+        "members": {
+          "userCredential": {"class": "oneof", "oneof": "identity"},
+          "serviceAccount": {"class": "oneof", "oneof": "identity"},
+          "dataplexServiceAgent": {"class": "oneof", "oneof": "identity"}
+        }
+      },
+      "GoogleCloudDataplexV1ExecutionIdentityServiceAccount": {
+        "message": "google.cloud.dataplex.v1.ExecutionIdentity.ServiceAccount",
+        "members": {
+          "email": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1GenerateDataQualityRulesResponse": {
+        "message": "google.cloud.dataplex.v1.GenerateDataQualityRulesResponse",
+        "members": {
+          "rule": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1Glossary": {
+        "message": "google.cloud.dataplex.v1.Glossary",
+        "members": {
+          "etag": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "termCount": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "categoryCount": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDataplexV1GlossaryCategory": {
+        "message": "google.cloud.dataplex.v1.GlossaryCategory",
+        "members": {
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "parent": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1GlossaryTerm": {
+        "message": "google.cloud.dataplex.v1.GlossaryTerm",
+        "members": {
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "GoogleCloudDataplexV1GovernanceEvent": {
+        "message": "google.cloud.dataplex.v1.GovernanceEvent",
+        "members": {
+          "message": {"class": "scalar"},
+          "eventType": {"class": "enum", "zero": "EVENT_TYPE_UNSPECIFIED"},
+          "entity": {"class": "optional"}
+        }
+      },
+      "GoogleCloudDataplexV1GovernanceEventEntity": {
+        "message": "google.cloud.dataplex.v1.GovernanceEvent.Entity",
+        "members": {
+          "entityType": {"class": "enum", "zero": "ENTITY_TYPE_UNSPECIFIED"},
+          "entity": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1ImportItem": {
+        "message": "google.cloud.dataplex.v1.ImportItem",
+        "members": {
+          "aspectKeys": {"class": "repeated"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "entryLink": {"class": "message"},
+          "entry": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1Job": {
+        "message": "google.cloud.dataplex.v1.Job",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "trigger": {"class": "enum", "zero": "TRIGGER_UNSPECIFIED"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "message": {"class": "scalar"},
+          "service": {"class": "enum", "zero": "SERVICE_UNSPECIFIED"},
+          "executionSpec": {"class": "message"},
+          "retryCount": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "serviceJob": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1JobEvent": {
+        "message": "google.cloud.dataplex.v1.JobEvent",
+        "members": {
+          "executionTrigger": {"class": "enum", "zero": "EXECUTION_TRIGGER_UNSPECIFIED"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "retries": {"class": "scalar"},
+          "jobId": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "serviceJob": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "service": {"class": "enum", "zero": "SERVICE_UNSPECIFIED"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDataplexV1Lake": {
+        "message": "google.cloud.dataplex.v1.Lake",
+        "members": {
+          "serviceAccount": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"},
+          "metastoreStatus": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "metastore": {"class": "message"},
+          "assetStatus": {"class": "message"},
+          "labels": {"class": "map"}
+        }
+      },
+      "GoogleCloudDataplexV1LakeMetastore": {
+        "message": "google.cloud.dataplex.v1.Lake.Metastore",
+        "members": {
+          "service": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1LakeMetastoreStatus": {
+        "message": "google.cloud.dataplex.v1.Lake.MetastoreStatus",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "message": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "endpoint": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1ListActionsResponse": {
+        "message": "google.cloud.dataplex.v1.ListActionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "actions": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListAspectTypesResponse": {
+        "message": "google.cloud.dataplex.v1.ListAspectTypesResponse",
+        "members": {
+          "unreachableLocations": {"class": "repeated"},
+          "aspectTypes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1ListAssetsResponse": {
+        "message": "google.cloud.dataplex.v1.ListAssetsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "assets": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListChangeRequestsResponse": {
+        "message": null,
+        "unmatched": ["changeRequests", "nextPageToken", "unreachable"]
+      },
+      "GoogleCloudDataplexV1ListDataAssetsResponse": {
+        "message": "google.cloud.dataplex.v1.ListDataAssetsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "dataAssets": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListDataDomainBindingsResponse": {
+        "message": null,
+        "unmatched": ["dataDomainBindings", "nextPageToken"]
+      },
+      "GoogleCloudDataplexV1ListDataDomainsResponse": {
+        "message": null,
+        "unmatched": ["dataDomains", "nextPageToken"]
+      },
+      "GoogleCloudDataplexV1ListDataProductsResponse": {
+        "message": "google.cloud.dataplex.v1.ListDataProductsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "dataProducts": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListDataScanJobsResponse": {
+        "message": "google.cloud.dataplex.v1.ListDataScanJobsResponse",
+        "members": {
+          "dataScanJobs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1ListDataScansResponse": {
+        "message": "google.cloud.dataplex.v1.ListDataScansResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "dataScans": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListEncryptionConfigsResponse": {
+        "message": "google.cloud.dataplex.v1.ListEncryptionConfigsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachableLocations": {"class": "repeated"},
+          "encryptionConfigs": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListEntitiesResponse": {
+        "message": "google.cloud.dataplex.v1.ListEntitiesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "entities": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListEntriesResponse": {
+        "message": "google.cloud.dataplex.v1.ListEntriesResponse",
+        "members": {
+          "entries": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1ListEntryGroupsResponse": {
+        "message": "google.cloud.dataplex.v1.ListEntryGroupsResponse",
+        "members": {
+          "entryGroups": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachableLocations": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListEntryTypesResponse": {
+        "message": "google.cloud.dataplex.v1.ListEntryTypesResponse",
+        "members": {
+          "entryTypes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachableLocations": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListGlossariesResponse": {
+        "message": "google.cloud.dataplex.v1.ListGlossariesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "glossaries": {"class": "repeated"},
+          "unreachableLocations": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListGlossaryCategoriesResponse": {
+        "message": "google.cloud.dataplex.v1.ListGlossaryCategoriesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachableLocations": {"class": "repeated"},
+          "categories": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListGlossaryTermsResponse": {
+        "message": "google.cloud.dataplex.v1.ListGlossaryTermsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachableLocations": {"class": "repeated"},
+          "terms": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListJobsResponse": {
+        "message": "google.cloud.dataplex.v1.ListJobsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "jobs": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListLakesResponse": {
+        "message": "google.cloud.dataplex.v1.ListLakesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachableLocations": {"class": "repeated"},
+          "lakes": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListMetadataFeedsResponse": {
+        "message": "google.cloud.dataplex.v1.ListMetadataFeedsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "metadataFeeds": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListMetadataJobsResponse": {
+        "message": "google.cloud.dataplex.v1.ListMetadataJobsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "metadataJobs": {"class": "repeated"},
+          "unreachableLocations": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListPartitionsResponse": {
+        "message": "google.cloud.dataplex.v1.ListPartitionsResponse",
+        "members": {
+          "partitions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1ListTasksResponse": {
+        "message": "google.cloud.dataplex.v1.ListTasksResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "tasks": {"class": "repeated"},
+          "unreachableLocations": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ListZonesResponse": {
+        "message": "google.cloud.dataplex.v1.ListZonesResponse",
+        "members": {
+          "zones": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1LookupContextRequest": {
+        "message": "google.cloud.dataplex.v1.LookupContextRequest",
+        "members": {
+          "options": {"class": "map"},
+          "resources": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1LookupContextResponse": {
+        "message": "google.cloud.dataplex.v1.LookupContextResponse",
+        "members": {
+          "context": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1LookupEntryLinksResponse": {
+        "message": "google.cloud.dataplex.v1.LookupEntryLinksResponse",
+        "members": {
+          "entryLinks": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1MetadataFeed": {
+        "message": "google.cloud.dataplex.v1.MetadataFeed",
+        "members": {
+          "uid": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "filters": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "pubsubTopic": {"class": "oneof", "oneof": "endpoint"},
+          "scope": {"class": "message"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDataplexV1MetadataFeedFilters": {
+        "message": "google.cloud.dataplex.v1.MetadataFeed.Filters",
+        "members": {
+          "aspectTypes": {"class": "repeated"},
+          "entryTypes": {"class": "repeated"},
+          "changeTypes": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1MetadataFeedScope": {
+        "message": "google.cloud.dataplex.v1.MetadataFeed.Scope",
+        "members": {
+          "projects": {"class": "repeated"},
+          "entryGroups": {"class": "repeated"},
+          "organizationLevel": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1MetadataJob": {
+        "message": "google.cloud.dataplex.v1.MetadataJob",
+        "members": {
+          "status": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "exportSpec": {"class": "oneof", "oneof": "spec"},
+          "importResult": {"class": "oneof", "oneof": "result"},
+          "importSpec": {"class": "oneof", "oneof": "spec"},
+          "uid": {"class": "scalar"},
+          "exportResult": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "labels": {"class": "map"}
+        }
+      },
+      "GoogleCloudDataplexV1MetadataJobExportJobResult": {
+        "message": "google.cloud.dataplex.v1.MetadataJob.ExportJobResult",
+        "members": {
+          "exportedEntries": {"class": "scalar"},
+          "errorMessage": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1MetadataJobExportJobSpec": {
+        "message": "google.cloud.dataplex.v1.MetadataJob.ExportJobSpec",
+        "members": {
+          "outputPath": {"class": "scalar"},
+          "scope": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1MetadataJobExportJobSpecExportJobScope": {
+        "message": "google.cloud.dataplex.v1.MetadataJob.ExportJobSpec.ExportJobScope",
+        "members": {
+          "aspectTypes": {"class": "repeated"},
+          "entryTypes": {"class": "repeated"},
+          "organizationLevel": {"class": "scalar"},
+          "entryGroups": {"class": "repeated"},
+          "projects": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1MetadataJobImportJobResult": {
+        "message": "google.cloud.dataplex.v1.MetadataJob.ImportJobResult",
+        "members": {
+          "unchangedEntryLinks": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "deletedEntryLinks": {"class": "scalar"},
+          "unchangedEntries": {"class": "scalar"},
+          "createdEntries": {"class": "scalar"},
+          "recreatedEntries": {"class": "scalar"},
+          "createdEntryLinks": {"class": "scalar"},
+          "deletedEntries": {"class": "scalar"},
+          "updatedEntries": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1MetadataJobImportJobSpec": {
+        "message": "google.cloud.dataplex.v1.MetadataJob.ImportJobSpec",
+        "members": {
+          "aspectSyncMode": {"class": "enum", "zero": "SYNC_MODE_UNSPECIFIED"},
+          "sourceStorageUri": {"class": "scalar"},
+          "sourceCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "logLevel": {"class": "enum", "zero": "LOG_LEVEL_UNSPECIFIED"},
+          "entrySyncMode": {"class": "enum", "zero": "SYNC_MODE_UNSPECIFIED"},
+          "scope": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1MetadataJobImportJobSpecImportJobScope": {
+        "message": "google.cloud.dataplex.v1.MetadataJob.ImportJobSpec.ImportJobScope",
+        "members": {
+          "glossaries": {"class": "repeated"},
+          "entryGroups": {"class": "repeated"},
+          "entryLinkTypes": {"class": "repeated"},
+          "entryTypes": {"class": "repeated"},
+          "referencedEntryScopes": {"class": "repeated"},
+          "aspectTypes": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1MetadataJobStatus": {
+        "message": "google.cloud.dataplex.v1.MetadataJob.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "completionPercent": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1ModifyEntryRequest": {
+        "message": "google.cloud.dataplex.v1.ModifyEntryRequest",
+        "members": {
+          "aspectKeys": {"class": "repeated"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "deleteMissingAspects": {"class": "scalar"},
+          "entry": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1OperationMetadata": {
+        "message": "google.cloud.dataplex.v1.OperationMetadata",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1Partition": {
+        "message": "google.cloud.dataplex.v1.Partition",
+        "members": {
+          "etag": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "values": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1RejectChangeRequestRequest": {
+        "message": null,
+        "unmatched": ["comment", "etag"]
+      },
+      "GoogleCloudDataplexV1RequestBatchMetadataChangeRequest": {
+        "message": null,
+        "unmatched": ["changePayload", "deferredValidation", "justification", "labels"]
+      },
+      "GoogleCloudDataplexV1RequestBatchMetadataChangeResponse": {
+        "message": null,
+        "unmatched": ["changeRequest"]
+      },
+      "GoogleCloudDataplexV1RequestDataProductAccessRequest": {
+        "message": "google.cloud.dataplex.v1.RequestDataProductAccessRequest",
+        "members": {
+          "changeRequest": {"class": "message"},
+          "validateOnly": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1RequestDataProductAccessResponse": {
+        "message": "google.cloud.dataplex.v1.RequestDataProductAccessResponse",
+        "members": {
+          "changeRequestName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1RunDataScanResponse": {
+        "message": "google.cloud.dataplex.v1.RunDataScanResponse",
+        "members": {
+          "job": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1RunTaskRequest": {
+        "message": "google.cloud.dataplex.v1.RunTaskRequest",
+        "members": {
+          "labels": {"class": "map"},
+          "args": {"class": "map"}
+        }
+      },
+      "GoogleCloudDataplexV1RunTaskResponse": {
+        "message": "google.cloud.dataplex.v1.RunTaskResponse",
+        "members": {
+          "job": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1ScannedData": {
+        "message": "google.cloud.dataplex.v1.ScannedData",
+        "members": {
+          "incrementalField": {"class": "oneof", "oneof": "data_range"}
+        }
+      },
+      "GoogleCloudDataplexV1ScannedDataIncrementalField": {
+        "message": "google.cloud.dataplex.v1.ScannedData.IncrementalField",
+        "members": {
+          "field": {"class": "scalar"},
+          "end": {"class": "scalar"},
+          "start": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1Schema": {
+        "message": "google.cloud.dataplex.v1.Schema",
+        "members": {
+          "fields": {"class": "repeated"},
+          "userManaged": {"class": "scalar"},
+          "partitionFields": {"class": "repeated"},
+          "partitionStyle": {"class": "enum", "zero": "PARTITION_STYLE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDataplexV1SchemaPartitionField": {
+        "message": "google.cloud.dataplex.v1.Schema.PartitionField",
+        "members": {
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDataplexV1SchemaSchemaField": {
+        "message": "google.cloud.dataplex.v1.Schema.SchemaField",
+        "members": {
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "fields": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "mode": {"class": "enum", "zero": "MODE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDataplexV1SearchEntriesResponse": {
+        "message": "google.cloud.dataplex.v1.SearchEntriesResponse",
+        "members": {
+          "results": {"class": "repeated"},
+          "totalSize": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1SearchEntriesResult": {
+        "message": "google.cloud.dataplex.v1.SearchEntriesResult",
+        "members": {
+          "snippets": {"class": "message"},
+          "dataplexEntry": {"class": "message"},
+          "linkedResource": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1SearchEntriesResultSnippets": {
+        "message": "google.cloud.dataplex.v1.SearchEntriesResult.Snippets",
+        "members": {
+          "dataplexEntry": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1SessionEvent": {
+        "message": "google.cloud.dataplex.v1.SessionEvent",
+        "members": {
+          "unassignedDuration": {"class": "message", "wkt": "Duration"},
+          "fastStartupEnabled": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "EVENT_TYPE_UNSPECIFIED"},
+          "message": {"class": "scalar"},
+          "query": {"class": "oneof", "oneof": "detail"},
+          "sessionId": {"class": "scalar"},
+          "eventSucceeded": {"class": "scalar"},
+          "userId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1SessionEventQueryDetail": {
+        "message": "google.cloud.dataplex.v1.SessionEvent.QueryDetail",
+        "members": {
+          "duration": {"class": "message", "wkt": "Duration"},
+          "resultSizeBytes": {"class": "scalar"},
+          "dataProcessedBytes": {"class": "scalar"},
+          "engine": {"class": "enum", "zero": "ENGINE_UNSPECIFIED"},
+          "queryText": {"class": "scalar"},
+          "queryId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1StorageAccess": {
+        "message": "google.cloud.dataplex.v1.StorageAccess",
+        "members": {
+          "read": {"class": "enum", "zero": "ACCESS_MODE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudDataplexV1StorageFormat": {
+        "message": "google.cloud.dataplex.v1.StorageFormat",
+        "members": {
+          "csv": {"class": "oneof", "oneof": "options"},
+          "compressionFormat": {"class": "enum", "zero": "COMPRESSION_FORMAT_UNSPECIFIED"},
+          "mimeType": {"class": "scalar"},
+          "json": {"class": "oneof", "oneof": "options"},
+          "format": {"class": "enum", "zero": "FORMAT_UNSPECIFIED"},
+          "iceberg": {"class": "oneof", "oneof": "options"}
+        }
+      },
+      "GoogleCloudDataplexV1StorageFormatCsvOptions": {
+        "message": "google.cloud.dataplex.v1.StorageFormat.CsvOptions",
+        "members": {
+          "encoding": {"class": "scalar"},
+          "headerRows": {"class": "scalar"},
+          "quote": {"class": "scalar"},
+          "delimiter": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1StorageFormatIcebergOptions": {
+        "message": "google.cloud.dataplex.v1.StorageFormat.IcebergOptions",
+        "members": {
+          "metadataLocation": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1StorageFormatJsonOptions": {
+        "message": "google.cloud.dataplex.v1.StorageFormat.JsonOptions",
+        "members": {
+          "encoding": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1Task": {
+        "message": "google.cloud.dataplex.v1.Task",
+        "members": {
+          "spark": {"class": "oneof", "oneof": "config"},
+          "executionSpec": {"class": "message"},
+          "uid": {"class": "scalar"},
+          "executionStatus": {"class": "message"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "notebook": {"class": "oneof", "oneof": "config"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "triggerSpec": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1TaskExecutionSpec": {
+        "message": "google.cloud.dataplex.v1.Task.ExecutionSpec",
+        "members": {
+          "serviceAccount": {"class": "scalar"},
+          "maxJobExecutionLifetime": {"class": "message", "wkt": "Duration"},
+          "kmsKey": {"class": "scalar"},
+          "project": {"class": "scalar"},
+          "args": {"class": "map"}
+        }
+      },
+      "GoogleCloudDataplexV1TaskExecutionStatus": {
+        "message": "google.cloud.dataplex.v1.Task.ExecutionStatus",
+        "members": {
+          "latestJob": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudDataplexV1TaskInfrastructureSpec": {
+        "message": "google.cloud.dataplex.v1.Task.InfrastructureSpec",
+        "members": {
+          "vpcNetwork": {"class": "oneof", "oneof": "network"},
+          "containerImage": {"class": "oneof", "oneof": "runtime"},
+          "batch": {"class": "oneof", "oneof": "resources"}
+        }
+      },
+      "GoogleCloudDataplexV1TaskInfrastructureSpecBatchComputeResources": {
+        "message": "google.cloud.dataplex.v1.Task.InfrastructureSpec.BatchComputeResources",
+        "members": {
+          "executorsCount": {"class": "scalar"},
+          "maxExecutorsCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1TaskInfrastructureSpecContainerImageRuntime": {
+        "message": "google.cloud.dataplex.v1.Task.InfrastructureSpec.ContainerImageRuntime",
+        "members": {
+          "properties": {"class": "map"},
+          "pythonPackages": {"class": "repeated"},
+          "image": {"class": "scalar"},
+          "javaJars": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1TaskInfrastructureSpecVpcNetwork": {
+        "message": "google.cloud.dataplex.v1.Task.InfrastructureSpec.VpcNetwork",
+        "members": {
+          "networkTags": {"class": "repeated"},
+          "network": {"class": "oneof", "oneof": "network_name"},
+          "subNetwork": {"class": "oneof", "oneof": "network_name"}
+        }
+      },
+      "GoogleCloudDataplexV1TaskNotebookTaskConfig": {
+        "message": "google.cloud.dataplex.v1.Task.NotebookTaskConfig",
+        "members": {
+          "notebook": {"class": "scalar"},
+          "archiveUris": {"class": "repeated"},
+          "infrastructureSpec": {"class": "message"},
+          "fileUris": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1TaskSparkTaskConfig": {
+        "message": "google.cloud.dataplex.v1.Task.SparkTaskConfig",
+        "members": {
+          "mainClass": {"class": "oneof", "oneof": "driver"},
+          "sqlScript": {"class": "oneof", "oneof": "driver"},
+          "mainJarFileUri": {"class": "oneof", "oneof": "driver"},
+          "pythonScriptFile": {"class": "oneof", "oneof": "driver"},
+          "sqlScriptFile": {"class": "oneof", "oneof": "driver"},
+          "archiveUris": {"class": "repeated"},
+          "infrastructureSpec": {"class": "message"},
+          "fileUris": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1TaskTriggerSpec": {
+        "message": "google.cloud.dataplex.v1.Task.TriggerSpec",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "schedule": {"class": "oneof", "oneof": "trigger"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "disabled": {"class": "scalar"},
+          "maxRetries": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1Trigger": {
+        "message": "google.cloud.dataplex.v1.Trigger",
+        "members": {
+          "schedule": {"class": "oneof", "oneof": "mode"},
+          "oneTime": {"class": "oneof", "oneof": "mode"},
+          "onDemand": {"class": "oneof", "oneof": "mode"}
+        }
+      },
+      "GoogleCloudDataplexV1TriggerOneTime": {
+        "message": "google.cloud.dataplex.v1.Trigger.OneTime",
+        "members": {
+          "ttlAfterScanCompletion": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "GoogleCloudDataplexV1TriggerSchedule": {
+        "message": "google.cloud.dataplex.v1.Trigger.Schedule",
+        "members": {
+          "cron": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1UpdateEntryLinkRequest": {
+        "message": "google.cloud.dataplex.v1.UpdateEntryLinkRequest",
+        "members": {
+          "aspectKeys": {"class": "repeated"},
+          "allowMissing": {"class": "scalar"},
+          "entryLink": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1UpdateEntryRequest": {
+        "message": "google.cloud.dataplex.v1.UpdateEntryRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "aspectKeys": {"class": "repeated"},
+          "allowMissing": {"class": "scalar"},
+          "deleteMissingAspects": {"class": "scalar"},
+          "entry": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1UpdateGlossaryCategoryRequest": {
+        "message": "google.cloud.dataplex.v1.UpdateGlossaryCategoryRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "category": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1UpdateGlossaryRequest": {
+        "message": "google.cloud.dataplex.v1.UpdateGlossaryRequest",
+        "members": {
+          "glossary": {"class": "message"},
+          "validateOnly": {"class": "scalar"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "GoogleCloudDataplexV1UpdateGlossaryTermRequest": {
+        "message": "google.cloud.dataplex.v1.UpdateGlossaryTermRequest",
+        "members": {
+          "term": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "GoogleCloudDataplexV1Zone": {
+        "message": "google.cloud.dataplex.v1.Zone",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "resourceSpec": {"class": "message"},
+          "discoverySpec": {"class": "message"},
+          "uid": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "assetStatus": {"class": "message"}
+        }
+      },
+      "GoogleCloudDataplexV1ZoneDiscoverySpec": {
+        "message": "google.cloud.dataplex.v1.Zone.DiscoverySpec",
+        "members": {
+          "schedule": {"class": "oneof", "oneof": "trigger"},
+          "excludePatterns": {"class": "repeated"},
+          "enabled": {"class": "scalar"},
+          "jsonOptions": {"class": "message"},
+          "csvOptions": {"class": "message"},
+          "includePatterns": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudDataplexV1ZoneDiscoverySpecCsvOptions": {
+        "message": "google.cloud.dataplex.v1.Zone.DiscoverySpec.CsvOptions",
+        "members": {
+          "delimiter": {"class": "scalar"},
+          "headerRows": {"class": "scalar"},
+          "disableTypeInference": {"class": "scalar"},
+          "encoding": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1ZoneDiscoverySpecJsonOptions": {
+        "message": "google.cloud.dataplex.v1.Zone.DiscoverySpec.JsonOptions",
+        "members": {
+          "encoding": {"class": "scalar"},
+          "disableTypeInference": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudDataplexV1ZoneResourceSpec": {
+        "message": "google.cloud.dataplex.v1.Zone.ResourceSpec",
+        "members": {
+          "locationType": {"class": "enum", "zero": "LOCATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudLocationListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudLocationLocation": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"}
+        }
+      },
+      "GoogleIamV1Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "auditConfigs": {"class": "repeated"},
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1ResourcePolicyMember": {
+        "message": "google.iam.v1.ResourcePolicyMember",
+        "members": {
+          "iamPolicyUidPrincipal": {"class": "scalar"},
+          "iamPolicyNamePrincipal": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "policy": {"class": "message"}
+        }
+      },
+      "GoogleIamV1TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeExpr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of dataplex:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "dataplex.organizations.locations.encryptionConfigs.create": {
+      "response": "GoogleCloudDataplexV1EncryptionConfig",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CmekService/CreateEncryptionConfig",
+      "match": "path"
+    },
+    "dataplex.organizations.locations.encryptionConfigs.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CmekService/DeleteEncryptionConfig",
+      "match": "path"
+    },
+    "dataplex.organizations.locations.encryptionConfigs.patch": {
+      "response": "GoogleCloudDataplexV1EncryptionConfig",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CmekService/UpdateEncryptionConfig",
+      "match": "path"
+    },
+    "dataplex.projects.locations.aspectTypes.create": {
+      "response": "GoogleCloudDataplexV1AspectType",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CatalogService/CreateAspectType",
+      "match": "path"
+    },
+    "dataplex.projects.locations.aspectTypes.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CatalogService/DeleteAspectType",
+      "match": "path"
+    },
+    "dataplex.projects.locations.aspectTypes.patch": {
+      "response": "GoogleCloudDataplexV1AspectType",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CatalogService/UpdateAspectType",
+      "match": "path"
+    },
+    "dataplex.projects.locations.dataDomains.bindings.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "dataplex.projects.locations.dataDomains.bindings.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "dataplex.projects.locations.dataDomains.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "dataplex.projects.locations.dataDomains.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "dataplex.projects.locations.dataDomains.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "dataplex.projects.locations.dataProducts.create": {
+      "response": "GoogleCloudDataplexV1DataProduct",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataProductService/CreateDataProduct",
+      "match": "path"
+    },
+    "dataplex.projects.locations.dataProducts.dataAssets.create": {
+      "response": "GoogleCloudDataplexV1DataAsset",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataProductService/CreateDataAsset",
+      "match": "path"
+    },
+    "dataplex.projects.locations.dataProducts.dataAssets.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataProductService/DeleteDataAsset",
+      "match": "path"
+    },
+    "dataplex.projects.locations.dataProducts.dataAssets.patch": {
+      "response": "GoogleCloudDataplexV1DataAsset",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataProductService/UpdateDataAsset",
+      "match": "path"
+    },
+    "dataplex.projects.locations.dataProducts.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataProductService/DeleteDataProduct",
+      "match": "path"
+    },
+    "dataplex.projects.locations.dataProducts.patch": {
+      "response": "GoogleCloudDataplexV1DataProduct",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataProductService/UpdateDataProduct",
+      "match": "path"
+    },
+    "dataplex.projects.locations.dataScans.create": {
+      "response": "GoogleCloudDataplexV1DataScan",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataScanService/CreateDataScan",
+      "match": "path"
+    },
+    "dataplex.projects.locations.dataScans.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataScanService/DeleteDataScan",
+      "match": "path"
+    },
+    "dataplex.projects.locations.dataScans.patch": {
+      "response": "GoogleCloudDataplexV1DataScan",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataScanService/UpdateDataScan",
+      "match": "path"
+    },
+    "dataplex.projects.locations.entryGroups.batchChangeMetadata": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "dataplex.projects.locations.entryGroups.create": {
+      "response": "GoogleCloudDataplexV1EntryGroup",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CatalogService/CreateEntryGroup",
+      "match": "path"
+    },
+    "dataplex.projects.locations.entryGroups.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CatalogService/DeleteEntryGroup",
+      "match": "path"
+    },
+    "dataplex.projects.locations.entryGroups.patch": {
+      "response": "GoogleCloudDataplexV1EntryGroup",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CatalogService/UpdateEntryGroup",
+      "match": "path"
+    },
+    "dataplex.projects.locations.entryTypes.create": {
+      "response": "GoogleCloudDataplexV1EntryType",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CatalogService/CreateEntryType",
+      "match": "path"
+    },
+    "dataplex.projects.locations.entryTypes.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CatalogService/DeleteEntryType",
+      "match": "path"
+    },
+    "dataplex.projects.locations.entryTypes.patch": {
+      "response": "GoogleCloudDataplexV1EntryType",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CatalogService/UpdateEntryType",
+      "match": "path"
+    },
+    "dataplex.projects.locations.glossaries.create": {
+      "response": "GoogleCloudDataplexV1Glossary",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.BusinessGlossaryService/CreateGlossary",
+      "match": "path"
+    },
+    "dataplex.projects.locations.glossaries.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.BusinessGlossaryService/DeleteGlossary",
+      "match": "path"
+    },
+    "dataplex.projects.locations.glossaries.patch": {
+      "response": "GoogleCloudDataplexV1Glossary",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.BusinessGlossaryService/UpdateGlossary",
+      "match": "path"
+    },
+    "dataplex.projects.locations.lakes.create": {
+      "response": "GoogleCloudDataplexV1Lake",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataplexService/CreateLake",
+      "match": "path"
+    },
+    "dataplex.projects.locations.lakes.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataplexService/DeleteLake",
+      "match": "path"
+    },
+    "dataplex.projects.locations.lakes.patch": {
+      "response": "GoogleCloudDataplexV1Lake",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataplexService/UpdateLake",
+      "match": "path"
+    },
+    "dataplex.projects.locations.lakes.tasks.create": {
+      "response": "GoogleCloudDataplexV1Task",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataplexService/CreateTask",
+      "match": "path"
+    },
+    "dataplex.projects.locations.lakes.tasks.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataplexService/DeleteTask",
+      "match": "path"
+    },
+    "dataplex.projects.locations.lakes.tasks.patch": {
+      "response": "GoogleCloudDataplexV1Task",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataplexService/UpdateTask",
+      "match": "path"
+    },
+    "dataplex.projects.locations.lakes.zones.assets.create": {
+      "response": "GoogleCloudDataplexV1Asset",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataplexService/CreateAsset",
+      "match": "path"
+    },
+    "dataplex.projects.locations.lakes.zones.assets.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataplexService/DeleteAsset",
+      "match": "path"
+    },
+    "dataplex.projects.locations.lakes.zones.assets.patch": {
+      "response": "GoogleCloudDataplexV1Asset",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataplexService/UpdateAsset",
+      "match": "path"
+    },
+    "dataplex.projects.locations.lakes.zones.create": {
+      "response": "GoogleCloudDataplexV1Zone",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataplexService/CreateZone",
+      "match": "path"
+    },
+    "dataplex.projects.locations.lakes.zones.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataplexService/DeleteZone",
+      "match": "path"
+    },
+    "dataplex.projects.locations.lakes.zones.patch": {
+      "response": "GoogleCloudDataplexV1Zone",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.DataplexService/UpdateZone",
+      "match": "path"
+    },
+    "dataplex.projects.locations.metadataFeeds.create": {
+      "response": "GoogleCloudDataplexV1MetadataFeed",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CatalogService/CreateMetadataFeed",
+      "match": "path"
+    },
+    "dataplex.projects.locations.metadataFeeds.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CatalogService/DeleteMetadataFeed",
+      "match": "path"
+    },
+    "dataplex.projects.locations.metadataFeeds.patch": {
+      "response": "GoogleCloudDataplexV1MetadataFeed",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CatalogService/UpdateMetadataFeed",
+      "match": "path"
+    },
+    "dataplex.projects.locations.metadataJobs.create": {
+      "response": "GoogleCloudDataplexV1MetadataJob",
+      "metadata": "GoogleCloudDataplexV1OperationMetadata",
+      "rpc": "google.cloud.dataplex.v1.CatalogService/CreateMetadataJob",
+      "match": "path"
+    }
+  }
+}

@@ -1,0 +1,649 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of eventarc:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.eventarc.v1"
+    ],
+    "schemas": {
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"},
+          "condition": {"class": "message"}
+        }
+      },
+      "Channel": {
+        "message": "google.cloud.eventarc.v1.Channel",
+        "members": {
+          "name": {"class": "scalar"},
+          "satisfiesPzs": {"class": "scalar"},
+          "provider": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "pubsubTopic": {"class": "oneof", "oneof": "transport"},
+          "activationToken": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "cryptoKeyName": {"class": "scalar"}
+        }
+      },
+      "ChannelConnection": {
+        "message": "google.cloud.eventarc.v1.ChannelConnection",
+        "members": {
+          "uid": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "activationToken": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "channel": {"class": "scalar"}
+        }
+      },
+      "CloudRun": {
+        "message": "google.cloud.eventarc.v1.CloudRun",
+        "members": {
+          "service": {"class": "scalar"},
+          "region": {"class": "scalar"},
+          "path": {"class": "scalar"}
+        }
+      },
+      "Destination": {
+        "message": "google.cloud.eventarc.v1.Destination",
+        "members": {
+          "workflow": {"class": "oneof", "oneof": "descriptor"},
+          "gke": {"class": "oneof", "oneof": "descriptor"},
+          "httpEndpoint": {"class": "oneof", "oneof": "descriptor"},
+          "cloudFunction": {"class": "oneof", "oneof": "descriptor"},
+          "networkConfig": {"class": "message"},
+          "cloudRun": {"class": "oneof", "oneof": "descriptor"}
+        }
+      },
+      "Enrollment": {
+        "message": "google.cloud.eventarc.v1.Enrollment",
+        "members": {
+          "destination": {"class": "scalar"},
+          "celMatch": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "messageBus": {"class": "scalar"},
+          "annotations": {"class": "map"}
+        }
+      },
+      "EventFilter": {
+        "message": "google.cloud.eventarc.v1.EventFilter",
+        "members": {
+          "value": {"class": "scalar"},
+          "attribute": {"class": "scalar"},
+          "operator": {"class": "scalar"}
+        }
+      },
+      "EventType": {
+        "message": "google.cloud.eventarc.v1.EventType",
+        "members": {
+          "type": {"class": "scalar"},
+          "filteringAttributes": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "eventSchemaUri": {"class": "scalar"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "title": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "FilteringAttribute": {
+        "message": "google.cloud.eventarc.v1.FilteringAttribute",
+        "members": {
+          "pathPatternSupported": {"class": "scalar"},
+          "attribute": {"class": "scalar"},
+          "required": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GKE": {
+        "message": "google.cloud.eventarc.v1.GKE",
+        "members": {
+          "path": {"class": "scalar"},
+          "cluster": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "namespace": {"class": "scalar"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "GoogleApiSource": {
+        "message": "google.cloud.eventarc.v1.GoogleApiSource",
+        "members": {
+          "projectSubscriptions": {"class": "oneof", "oneof": "wide_scope_subscription"},
+          "organizationSubscription": {"class": "oneof", "oneof": "wide_scope_subscription"},
+          "displayName": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "etag": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "destination": {"class": "scalar"},
+          "cryptoKeyName": {"class": "scalar"},
+          "loggingConfig": {"class": "message"}
+        }
+      },
+      "GoogleChannelConfig": {
+        "message": "google.cloud.eventarc.v1.GoogleChannelConfig",
+        "members": {
+          "cryptoKeyName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudEventarcV1PipelineDestination": {
+        "message": "google.cloud.eventarc.v1.Pipeline.Destination",
+        "members": {
+          "httpEndpoint": {"class": "oneof", "oneof": "destination_descriptor"},
+          "networkConfig": {"class": "message"},
+          "authenticationConfig": {"class": "message"},
+          "workflow": {"class": "oneof", "oneof": "destination_descriptor"},
+          "outputPayloadFormat": {"class": "message"},
+          "topic": {"class": "oneof", "oneof": "destination_descriptor"},
+          "messageBus": {"class": "oneof", "oneof": "destination_descriptor"}
+        }
+      },
+      "GoogleCloudEventarcV1PipelineDestinationAuthenticationConfig": {
+        "message": "google.cloud.eventarc.v1.Pipeline.Destination.AuthenticationConfig",
+        "members": {
+          "googleOidc": {"class": "oneof", "oneof": "authentication_method_descriptor"},
+          "oauthToken": {"class": "oneof", "oneof": "authentication_method_descriptor"}
+        }
+      },
+      "GoogleCloudEventarcV1PipelineDestinationAuthenticationConfigOAuthToken": {
+        "message": "google.cloud.eventarc.v1.Pipeline.Destination.AuthenticationConfig.OAuthToken",
+        "members": {
+          "scope": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudEventarcV1PipelineDestinationAuthenticationConfigOidcToken": {
+        "message": "google.cloud.eventarc.v1.Pipeline.Destination.AuthenticationConfig.OidcToken",
+        "members": {
+          "audience": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudEventarcV1PipelineDestinationHttpEndpoint": {
+        "message": "google.cloud.eventarc.v1.Pipeline.Destination.HttpEndpoint",
+        "members": {
+          "uri": {"class": "scalar"},
+          "messageBindingTemplate": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudEventarcV1PipelineDestinationNetworkConfig": {
+        "message": "google.cloud.eventarc.v1.Pipeline.Destination.NetworkConfig",
+        "members": {
+          "networkAttachment": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudEventarcV1PipelineMediation": {
+        "message": "google.cloud.eventarc.v1.Pipeline.Mediation",
+        "members": {
+          "transformation": {"class": "oneof", "oneof": "mediation_descriptor"}
+        }
+      },
+      "GoogleCloudEventarcV1PipelineMediationTransformation": {
+        "message": "google.cloud.eventarc.v1.Pipeline.Mediation.Transformation",
+        "members": {
+          "transformationTemplate": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudEventarcV1PipelineMessagePayloadFormat": {
+        "message": "google.cloud.eventarc.v1.Pipeline.MessagePayloadFormat",
+        "members": {
+          "json": {"class": "oneof", "oneof": "kind"},
+          "protobuf": {"class": "oneof", "oneof": "kind"},
+          "avro": {"class": "oneof", "oneof": "kind"}
+        }
+      },
+      "GoogleCloudEventarcV1PipelineMessagePayloadFormatAvroFormat": {
+        "message": "google.cloud.eventarc.v1.Pipeline.MessagePayloadFormat.AvroFormat",
+        "members": {
+          "schemaDefinition": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudEventarcV1PipelineMessagePayloadFormatProtobufFormat": {
+        "message": "google.cloud.eventarc.v1.Pipeline.MessagePayloadFormat.ProtobufFormat",
+        "members": {
+          "schemaDefinition": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudEventarcV1PipelineRetryPolicy": {
+        "message": "google.cloud.eventarc.v1.Pipeline.RetryPolicy",
+        "members": {
+          "minRetryDelay": {"class": "message", "wkt": "Duration"},
+          "maxAttempts": {"class": "scalar"},
+          "maxRetryDelay": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "HttpEndpoint": {
+        "message": "google.cloud.eventarc.v1.HttpEndpoint",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "ListChannelConnectionsResponse": {
+        "message": "google.cloud.eventarc.v1.ListChannelConnectionsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "channelConnections": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListChannelsResponse": {
+        "message": "google.cloud.eventarc.v1.ListChannelsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "channels": {"class": "repeated"}
+        }
+      },
+      "ListEnrollmentsResponse": {
+        "message": "google.cloud.eventarc.v1.ListEnrollmentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "enrollments": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListGoogleApiSourcesResponse": {
+        "message": "google.cloud.eventarc.v1.ListGoogleApiSourcesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "googleApiSources": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListMessageBusEnrollmentsResponse": {
+        "message": "google.cloud.eventarc.v1.ListMessageBusEnrollmentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "enrollments": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListMessageBusesResponse": {
+        "message": "google.cloud.eventarc.v1.ListMessageBusesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "messageBuses": {"class": "repeated"}
+        }
+      },
+      "ListPipelinesResponse": {
+        "message": "google.cloud.eventarc.v1.ListPipelinesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "pipelines": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListProvidersResponse": {
+        "message": "google.cloud.eventarc.v1.ListProvidersResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "providers": {"class": "repeated"}
+        }
+      },
+      "ListTriggersResponse": {
+        "message": "google.cloud.eventarc.v1.ListTriggersResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "triggers": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "displayName": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "LoggingConfig": {
+        "message": "google.cloud.eventarc.v1.LoggingConfig",
+        "members": {
+          "logSeverity": {"class": "enum", "zero": "LOG_SEVERITY_UNSPECIFIED"}
+        }
+      },
+      "MessageBus": {
+        "message": "google.cloud.eventarc.v1.MessageBus",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "annotations": {"class": "map"},
+          "cryptoKeyName": {"class": "scalar"},
+          "loggingConfig": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "NetworkConfig": {
+        "message": "google.cloud.eventarc.v1.NetworkConfig",
+        "members": {
+          "networkAttachment": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.eventarc.v1.OperationMetadata",
+        "members": {
+          "statusMessage": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedCancellation": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "target": {"class": "scalar"}
+        }
+      },
+      "OrganizationSubscription": {
+        "message": "google.cloud.eventarc.v1.GoogleApiSource.OrganizationSubscription",
+        "members": {
+          "enabled": {"class": "scalar"}
+        }
+      },
+      "Pipeline": {
+        "message": "google.cloud.eventarc.v1.Pipeline",
+        "members": {
+          "uid": {"class": "scalar"},
+          "destinations": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "retryPolicy": {"class": "message"},
+          "mediations": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "cryptoKeyName": {"class": "scalar"},
+          "loggingConfig": {"class": "message"},
+          "satisfiesPzs": {"class": "scalar"},
+          "inputPayloadFormat": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "auditConfigs": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "ProjectSubscriptions": {
+        "message": "google.cloud.eventarc.v1.GoogleApiSource.ProjectSubscriptions",
+        "members": {
+          "list": {"class": "repeated"}
+        }
+      },
+      "Provider": {
+        "message": "google.cloud.eventarc.v1.Provider",
+        "members": {
+          "eventTypes": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Pubsub": {
+        "message": "google.cloud.eventarc.v1.Pubsub",
+        "members": {
+          "subscription": {"class": "scalar"},
+          "topic": {"class": "scalar"}
+        }
+      },
+      "RetryPolicy": {
+        "message": null,
+        "unmatched": ["maxAttempts"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "policy": {"class": "message"}
+        }
+      },
+      "StateCondition": {
+        "message": "google.cloud.eventarc.v1.StateCondition",
+        "members": {
+          "code": {"class": "enum", "zero": "OK"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "Transport": {
+        "message": "google.cloud.eventarc.v1.Transport",
+        "members": {
+          "pubsub": {"class": "oneof", "oneof": "intermediary"}
+        }
+      },
+      "Trigger": {
+        "message": "google.cloud.eventarc.v1.Trigger",
+        "members": {
+          "uid": {"class": "scalar"},
+          "eventDataContentType": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "eventFilters": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "transport": {"class": "message"},
+          "retryPolicy": {"class": "message"},
+          "satisfiesPzs": {"class": "scalar"},
+          "channel": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "destination": {"class": "message"},
+          "conditions": {"class": "map"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of eventarc:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "eventarc.projects.locations.channelConnections.create": {
+      "response": "ChannelConnection",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/CreateChannelConnection",
+      "match": "path"
+    },
+    "eventarc.projects.locations.channelConnections.delete": {
+      "response": "ChannelConnection",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/DeleteChannelConnection",
+      "match": "path"
+    },
+    "eventarc.projects.locations.channels.create": {
+      "response": "Channel",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/CreateChannel",
+      "match": "path"
+    },
+    "eventarc.projects.locations.channels.delete": {
+      "response": "Channel",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/DeleteChannel",
+      "match": "path"
+    },
+    "eventarc.projects.locations.channels.patch": {
+      "response": "Channel",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/UpdateChannel",
+      "match": "path"
+    },
+    "eventarc.projects.locations.enrollments.create": {
+      "response": "Enrollment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/CreateEnrollment",
+      "match": "path"
+    },
+    "eventarc.projects.locations.enrollments.delete": {
+      "response": "Enrollment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/DeleteEnrollment",
+      "match": "path"
+    },
+    "eventarc.projects.locations.enrollments.patch": {
+      "response": "Enrollment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/UpdateEnrollment",
+      "match": "path"
+    },
+    "eventarc.projects.locations.googleApiSources.create": {
+      "response": "GoogleApiSource",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/CreateGoogleApiSource",
+      "match": "path"
+    },
+    "eventarc.projects.locations.googleApiSources.delete": {
+      "response": "GoogleApiSource",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/DeleteGoogleApiSource",
+      "match": "path"
+    },
+    "eventarc.projects.locations.googleApiSources.patch": {
+      "response": "GoogleApiSource",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/UpdateGoogleApiSource",
+      "match": "path"
+    },
+    "eventarc.projects.locations.messageBuses.create": {
+      "response": "MessageBus",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/CreateMessageBus",
+      "match": "path"
+    },
+    "eventarc.projects.locations.messageBuses.delete": {
+      "response": "MessageBus",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/DeleteMessageBus",
+      "match": "path"
+    },
+    "eventarc.projects.locations.messageBuses.patch": {
+      "response": "MessageBus",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/UpdateMessageBus",
+      "match": "path"
+    },
+    "eventarc.projects.locations.pipelines.create": {
+      "response": "Pipeline",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/CreatePipeline",
+      "match": "path"
+    },
+    "eventarc.projects.locations.pipelines.delete": {
+      "response": "Pipeline",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/DeletePipeline",
+      "match": "path"
+    },
+    "eventarc.projects.locations.pipelines.patch": {
+      "response": "Pipeline",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/UpdatePipeline",
+      "match": "path"
+    },
+    "eventarc.projects.locations.triggers.create": {
+      "response": "Trigger",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/CreateTrigger",
+      "match": "path"
+    },
+    "eventarc.projects.locations.triggers.delete": {
+      "response": "Trigger",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/DeleteTrigger",
+      "match": "path"
+    },
+    "eventarc.projects.locations.triggers.patch": {
+      "response": "Trigger",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.eventarc.v1.Eventarc/UpdateTrigger",
+      "match": "path"
+    }
+  }
+}

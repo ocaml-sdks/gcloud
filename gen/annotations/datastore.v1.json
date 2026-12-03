@@ -1,0 +1,699 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of datastore:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.datastore.admin.v1",
+      "google.datastore.v1"
+    ],
+    "schemas": {
+      "Aggregation": {
+        "message": "google.datastore.v1.AggregationQuery.Aggregation",
+        "members": {
+          "avg": {"class": "oneof", "oneof": "operator"},
+          "sum": {"class": "oneof", "oneof": "operator"},
+          "count": {"class": "oneof", "oneof": "operator"},
+          "alias": {"class": "scalar"}
+        }
+      },
+      "AggregationQuery": {
+        "message": "google.datastore.v1.AggregationQuery",
+        "members": {
+          "aggregations": {"class": "repeated"},
+          "nestedQuery": {"class": "oneof", "oneof": "query_type"}
+        }
+      },
+      "AggregationResult": {
+        "message": "google.datastore.v1.AggregationResult",
+        "members": {
+          "aggregateProperties": {"class": "map"}
+        }
+      },
+      "AggregationResultBatch": {
+        "message": "google.datastore.v1.AggregationResultBatch",
+        "members": {
+          "readTime": {"class": "message", "wkt": "Timestamp"},
+          "moreResults": {"class": "enum", "zero": "MORE_RESULTS_TYPE_UNSPECIFIED"},
+          "aggregationResults": {"class": "repeated"}
+        }
+      },
+      "AllocateIdsRequest": {
+        "message": "google.datastore.v1.AllocateIdsRequest",
+        "members": {
+          "databaseId": {"class": "scalar"},
+          "keys": {"class": "repeated"},
+          "requestOptions": {"class": "message"}
+        }
+      },
+      "AllocateIdsResponse": {
+        "message": "google.datastore.v1.AllocateIdsResponse",
+        "members": {
+          "keys": {"class": "repeated"}
+        }
+      },
+      "ArrayValue": {
+        "message": "google.datastore.v1.ArrayValue",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      },
+      "Avg": {
+        "message": "google.datastore.v1.AggregationQuery.Aggregation.Avg",
+        "members": {
+          "property": {"class": "message"}
+        }
+      },
+      "BeginTransactionRequest": {
+        "message": "google.datastore.v1.BeginTransactionRequest",
+        "members": {
+          "databaseId": {"class": "scalar"},
+          "transactionOptions": {"class": "message"},
+          "requestOptions": {"class": "message"}
+        }
+      },
+      "BeginTransactionResponse": {
+        "message": "google.datastore.v1.BeginTransactionResponse",
+        "members": {
+          "transaction": {"class": "scalar"}
+        }
+      },
+      "CommitRequest": {
+        "message": "google.datastore.v1.CommitRequest",
+        "members": {
+          "transaction": {"class": "oneof", "oneof": "transaction_selector"},
+          "requestOptions": {"class": "message"},
+          "mode": {"class": "enum", "zero": "MODE_UNSPECIFIED"},
+          "singleUseTransaction": {"class": "oneof", "oneof": "transaction_selector"},
+          "databaseId": {"class": "scalar"},
+          "mutations": {"class": "repeated"}
+        }
+      },
+      "CommitResponse": {
+        "message": "google.datastore.v1.CommitResponse",
+        "members": {
+          "indexUpdates": {"class": "scalar"},
+          "commitTime": {"class": "message", "wkt": "Timestamp"},
+          "mutationResults": {"class": "repeated"}
+        }
+      },
+      "CompositeFilter": {
+        "message": "google.datastore.v1.CompositeFilter",
+        "members": {
+          "op": {"class": "enum", "zero": "OPERATOR_UNSPECIFIED"},
+          "filters": {"class": "repeated"}
+        }
+      },
+      "Count": {
+        "message": "google.datastore.v1.AggregationQuery.Aggregation.Count",
+        "members": {
+          "upTo": {"class": "message", "wrapper": "Int64Value"}
+        }
+      },
+      "Entity": {
+        "message": "google.datastore.v1.Entity",
+        "members": {
+          "properties": {"class": "map"},
+          "key": {"class": "message"}
+        }
+      },
+      "EntityResult": {
+        "message": "google.datastore.v1.EntityResult",
+        "members": {
+          "cursor": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "entity": {"class": "message"},
+          "version": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ExecutionStats": {
+        "message": "google.datastore.v1.ExecutionStats",
+        "members": {
+          "resultsReturned": {"class": "scalar"},
+          "debugStats": {"class": "message", "wkt": "Struct"},
+          "readOperations": {"class": "scalar"},
+          "executionDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "ExplainMetrics": {
+        "message": "google.datastore.v1.ExplainMetrics",
+        "members": {
+          "planSummary": {"class": "message"},
+          "executionStats": {"class": "message"}
+        }
+      },
+      "ExplainOptions": {
+        "message": "google.datastore.v1.ExplainOptions",
+        "members": {
+          "analyze": {"class": "scalar"}
+        }
+      },
+      "Filter": {
+        "message": "google.datastore.v1.Filter",
+        "members": {
+          "compositeFilter": {"class": "oneof", "oneof": "filter_type"},
+          "propertyFilter": {"class": "oneof", "oneof": "filter_type"}
+        }
+      },
+      "FindNearest": {
+        "message": "google.datastore.v1.FindNearest",
+        "members": {
+          "limit": {"class": "message", "wrapper": "Int32Value"},
+          "distanceResultProperty": {"class": "scalar"},
+          "distanceThreshold": {"class": "message", "wrapper": "DoubleValue"},
+          "distanceMeasure": {"class": "enum", "zero": "DISTANCE_MEASURE_UNSPECIFIED"},
+          "queryVector": {"class": "message"},
+          "vectorProperty": {"class": "message"}
+        }
+      },
+      "GoogleDatastoreAdminV1CommonMetadata": {
+        "message": "google.datastore.admin.v1.CommonMetadata",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "operationType": {"class": "enum", "zero": "OPERATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleDatastoreAdminV1DatastoreFirestoreMigrationMetadata": {
+        "message": "google.datastore.admin.v1.DatastoreFirestoreMigrationMetadata",
+        "members": {
+          "migrationState": {"class": "enum", "zero": "MIGRATION_STATE_UNSPECIFIED"},
+          "migrationStep": {"class": "enum", "zero": "MIGRATION_STEP_UNSPECIFIED"}
+        }
+      },
+      "GoogleDatastoreAdminV1EntityFilter": {
+        "message": "google.datastore.admin.v1.EntityFilter",
+        "members": {
+          "kinds": {"class": "repeated"},
+          "namespaceIds": {"class": "repeated"}
+        }
+      },
+      "GoogleDatastoreAdminV1ExportEntitiesMetadata": {
+        "message": "google.datastore.admin.v1.ExportEntitiesMetadata",
+        "members": {
+          "common": {"class": "message"},
+          "progressBytes": {"class": "message"},
+          "outputUrlPrefix": {"class": "scalar"},
+          "progressEntities": {"class": "message"},
+          "entityFilter": {"class": "message"}
+        }
+      },
+      "GoogleDatastoreAdminV1ExportEntitiesRequest": {
+        "message": "google.datastore.admin.v1.ExportEntitiesRequest",
+        "members": {
+          "outputUrlPrefix": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "entityFilter": {"class": "message"}
+        }
+      },
+      "GoogleDatastoreAdminV1ExportEntitiesResponse": {
+        "message": "google.datastore.admin.v1.ExportEntitiesResponse",
+        "members": {
+          "outputUrl": {"class": "scalar"}
+        }
+      },
+      "GoogleDatastoreAdminV1ImportEntitiesMetadata": {
+        "message": "google.datastore.admin.v1.ImportEntitiesMetadata",
+        "members": {
+          "progressEntities": {"class": "message"},
+          "common": {"class": "message"},
+          "entityFilter": {"class": "message"},
+          "progressBytes": {"class": "message"},
+          "inputUrl": {"class": "scalar"}
+        }
+      },
+      "GoogleDatastoreAdminV1ImportEntitiesRequest": {
+        "message": "google.datastore.admin.v1.ImportEntitiesRequest",
+        "members": {
+          "inputUrl": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "entityFilter": {"class": "message"}
+        }
+      },
+      "GoogleDatastoreAdminV1Index": {
+        "message": "google.datastore.admin.v1.Index",
+        "members": {
+          "properties": {"class": "repeated"},
+          "projectId": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "indexId": {"class": "scalar"},
+          "ancestor": {"class": "enum", "zero": "ANCESTOR_MODE_UNSPECIFIED"},
+          "kind": {"class": "scalar"}
+        }
+      },
+      "GoogleDatastoreAdminV1IndexOperationMetadata": {
+        "message": "google.datastore.admin.v1.IndexOperationMetadata",
+        "members": {
+          "indexId": {"class": "scalar"},
+          "common": {"class": "message"},
+          "progressEntities": {"class": "message"}
+        }
+      },
+      "GoogleDatastoreAdminV1IndexedProperty": {
+        "message": "google.datastore.admin.v1.Index.IndexedProperty",
+        "members": {
+          "name": {"class": "scalar"},
+          "direction": {"class": "enum", "zero": "DIRECTION_UNSPECIFIED"}
+        }
+      },
+      "GoogleDatastoreAdminV1ListIndexesResponse": {
+        "message": "google.datastore.admin.v1.ListIndexesResponse",
+        "members": {
+          "indexes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleDatastoreAdminV1MigrationProgressEvent": {
+        "message": "google.datastore.admin.v1.MigrationProgressEvent",
+        "members": {
+          "step": {"class": "enum", "zero": "MIGRATION_STEP_UNSPECIFIED"},
+          "redirectWritesStepDetails": {"class": "oneof", "oneof": "step_details"},
+          "prepareStepDetails": {"class": "oneof", "oneof": "step_details"}
+        }
+      },
+      "GoogleDatastoreAdminV1MigrationStateEvent": {
+        "message": "google.datastore.admin.v1.MigrationStateEvent",
+        "members": {
+          "state": {"class": "enum", "zero": "MIGRATION_STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleDatastoreAdminV1PrepareStepDetails": {
+        "message": "google.datastore.admin.v1.MigrationProgressEvent.PrepareStepDetails",
+        "members": {
+          "concurrencyMode": {"class": "enum", "zero": "CONCURRENCY_MODE_UNSPECIFIED"}
+        }
+      },
+      "GoogleDatastoreAdminV1Progress": {
+        "message": "google.datastore.admin.v1.Progress",
+        "members": {
+          "workCompleted": {"class": "scalar"},
+          "workEstimated": {"class": "scalar"}
+        }
+      },
+      "GoogleDatastoreAdminV1RedirectWritesStepDetails": {
+        "message": "google.datastore.admin.v1.MigrationProgressEvent.RedirectWritesStepDetails",
+        "members": {
+          "concurrencyMode": {"class": "enum", "zero": "CONCURRENCY_MODE_UNSPECIFIED"}
+        }
+      },
+      "GoogleDatastoreAdminV1beta1CommonMetadata": {
+        "message": "google.datastore.admin.v1beta1.CommonMetadata",
+        "members": {
+          "operationType": {"class": "enum", "zero": "OPERATION_TYPE_UNSPECIFIED"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleDatastoreAdminV1beta1EntityFilter": {
+        "message": "google.datastore.admin.v1beta1.EntityFilter",
+        "members": {
+          "namespaceIds": {"class": "repeated"},
+          "kinds": {"class": "repeated"}
+        }
+      },
+      "GoogleDatastoreAdminV1beta1ExportEntitiesMetadata": {
+        "message": "google.datastore.admin.v1beta1.ExportEntitiesMetadata",
+        "members": {
+          "outputUrlPrefix": {"class": "scalar"},
+          "progressBytes": {"class": "message"},
+          "common": {"class": "message"},
+          "progressEntities": {"class": "message"},
+          "entityFilter": {"class": "message"}
+        }
+      },
+      "GoogleDatastoreAdminV1beta1ExportEntitiesResponse": {
+        "message": "google.datastore.admin.v1beta1.ExportEntitiesResponse",
+        "members": {
+          "outputUrl": {"class": "scalar"}
+        }
+      },
+      "GoogleDatastoreAdminV1beta1ImportEntitiesMetadata": {
+        "message": "google.datastore.admin.v1beta1.ImportEntitiesMetadata",
+        "members": {
+          "common": {"class": "message"},
+          "entityFilter": {"class": "message"},
+          "progressBytes": {"class": "message"},
+          "progressEntities": {"class": "message"},
+          "inputUrl": {"class": "scalar"}
+        }
+      },
+      "GoogleDatastoreAdminV1beta1Progress": {
+        "message": "google.datastore.admin.v1beta1.Progress",
+        "members": {
+          "workCompleted": {"class": "scalar"},
+          "workEstimated": {"class": "scalar"}
+        }
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "GqlQuery": {
+        "message": "google.datastore.v1.GqlQuery",
+        "members": {
+          "positionalBindings": {"class": "repeated"},
+          "allowLiterals": {"class": "scalar"},
+          "namedBindings": {"class": "map"},
+          "queryString": {"class": "scalar"}
+        }
+      },
+      "GqlQueryParameter": {
+        "message": "google.datastore.v1.GqlQueryParameter",
+        "members": {
+          "cursor": {"class": "oneof", "oneof": "parameter_type"},
+          "value": {"class": "oneof", "oneof": "parameter_type"}
+        }
+      },
+      "Key": {
+        "message": "google.datastore.v1.Key",
+        "members": {
+          "path": {"class": "repeated"},
+          "partitionId": {"class": "message"}
+        }
+      },
+      "KindExpression": {
+        "message": "google.datastore.v1.KindExpression",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "LatLng": {
+        "message": "google.type.LatLng",
+        "members": {
+          "latitude": {"class": "scalar"},
+          "longitude": {"class": "scalar"}
+        }
+      },
+      "LookupRequest": {
+        "message": "google.datastore.v1.LookupRequest",
+        "members": {
+          "requestOptions": {"class": "message"},
+          "propertyMask": {"class": "message"},
+          "databaseId": {"class": "scalar"},
+          "readOptions": {"class": "message"},
+          "keys": {"class": "repeated"}
+        }
+      },
+      "LookupResponse": {
+        "message": "google.datastore.v1.LookupResponse",
+        "members": {
+          "found": {"class": "repeated"},
+          "readTime": {"class": "message", "wkt": "Timestamp"},
+          "missing": {"class": "repeated"},
+          "deferred": {"class": "repeated"},
+          "transaction": {"class": "scalar"}
+        }
+      },
+      "Mutation": {
+        "message": "google.datastore.v1.Mutation",
+        "members": {
+          "delete": {"class": "oneof", "oneof": "operation"},
+          "upsert": {"class": "oneof", "oneof": "operation"},
+          "update": {"class": "oneof", "oneof": "operation"},
+          "updateTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "conflict_detection_strategy"},
+          "conflictResolutionStrategy": {"class": "enum", "zero": "STRATEGY_UNSPECIFIED"},
+          "propertyTransforms": {"class": "repeated"},
+          "propertyMask": {"class": "message"},
+          "insert": {"class": "oneof", "oneof": "operation"},
+          "baseVersion": {"class": "oneof", "oneof": "conflict_detection_strategy"}
+        }
+      },
+      "MutationResult": {
+        "message": "google.datastore.v1.MutationResult",
+        "members": {
+          "version": {"class": "scalar"},
+          "key": {"class": "message"},
+          "conflictDetected": {"class": "scalar"},
+          "transformResults": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "PartitionId": {
+        "message": "google.datastore.v1.PartitionId",
+        "members": {
+          "databaseId": {"class": "scalar"},
+          "namespaceId": {"class": "scalar"},
+          "projectId": {"class": "scalar"}
+        }
+      },
+      "PathElement": {
+        "message": "google.datastore.v1.Key.PathElement",
+        "members": {
+          "name": {"class": "oneof", "oneof": "id_type"},
+          "kind": {"class": "scalar"},
+          "id": {"class": "oneof", "oneof": "id_type"}
+        }
+      },
+      "PlanSummary": {
+        "message": "google.datastore.v1.PlanSummary",
+        "members": {
+          "indexesUsed": {"class": "repeated"}
+        }
+      },
+      "Projection": {
+        "message": "google.datastore.v1.Projection",
+        "members": {
+          "property": {"class": "message"}
+        }
+      },
+      "PropertyFilter": {
+        "message": "google.datastore.v1.PropertyFilter",
+        "members": {
+          "value": {"class": "message"},
+          "property": {"class": "message"},
+          "op": {"class": "enum", "zero": "OPERATOR_UNSPECIFIED"}
+        }
+      },
+      "PropertyMask": {
+        "message": "google.datastore.v1.PropertyMask",
+        "members": {
+          "paths": {"class": "repeated"}
+        }
+      },
+      "PropertyOrder": {
+        "message": "google.datastore.v1.PropertyOrder",
+        "members": {
+          "property": {"class": "message"},
+          "direction": {"class": "enum", "zero": "DIRECTION_UNSPECIFIED"}
+        }
+      },
+      "PropertyReference": {
+        "message": "google.datastore.v1.PropertyReference",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "PropertyTransform": {
+        "message": "google.datastore.v1.PropertyTransform",
+        "members": {
+          "property": {"class": "scalar"},
+          "minimum": {"class": "oneof", "oneof": "transform_type"},
+          "increment": {"class": "oneof", "oneof": "transform_type"},
+          "setToServerValue": {"class": "oneof", "oneof": "transform_type", "zero": "SERVER_VALUE_UNSPECIFIED"},
+          "appendMissingElements": {"class": "oneof", "oneof": "transform_type"},
+          "maximum": {"class": "oneof", "oneof": "transform_type"},
+          "removeAllFromArray": {"class": "oneof", "oneof": "transform_type"}
+        }
+      },
+      "Query": {
+        "message": "google.datastore.v1.Query",
+        "members": {
+          "offset": {"class": "scalar"},
+          "projection": {"class": "repeated"},
+          "filter": {"class": "message"},
+          "limit": {"class": "message", "wrapper": "Int32Value"},
+          "kind": {"class": "repeated"},
+          "distinctOn": {"class": "repeated"},
+          "endCursor": {"class": "scalar"},
+          "findNearest": {"class": "message"},
+          "startCursor": {"class": "scalar"},
+          "order": {"class": "repeated"}
+        }
+      },
+      "QueryResultBatch": {
+        "message": "google.datastore.v1.QueryResultBatch",
+        "members": {
+          "snapshotVersion": {"class": "scalar"},
+          "entityResultType": {"class": "enum", "zero": "RESULT_TYPE_UNSPECIFIED"},
+          "moreResults": {"class": "enum", "zero": "MORE_RESULTS_TYPE_UNSPECIFIED"},
+          "readTime": {"class": "message", "wkt": "Timestamp"},
+          "endCursor": {"class": "scalar"},
+          "skippedResults": {"class": "scalar"},
+          "skippedCursor": {"class": "scalar"},
+          "entityResults": {"class": "repeated"}
+        }
+      },
+      "ReadOnly": {
+        "message": "google.datastore.v1.TransactionOptions.ReadOnly",
+        "members": {
+          "readTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ReadOptions": {
+        "message": "google.datastore.v1.ReadOptions",
+        "members": {
+          "readConsistency": {"class": "oneof", "oneof": "consistency_type", "zero": "READ_CONSISTENCY_UNSPECIFIED"},
+          "transaction": {"class": "oneof", "oneof": "consistency_type"},
+          "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "consistency_type"},
+          "newTransaction": {"class": "oneof", "oneof": "consistency_type"}
+        }
+      },
+      "ReadWrite": {
+        "message": "google.datastore.v1.TransactionOptions.ReadWrite",
+        "members": {
+          "previousTransaction": {"class": "scalar"}
+        }
+      },
+      "RequestOptions": {
+        "message": "google.datastore.v1.RequestOptions",
+        "members": {
+          "requestTags": {"class": "repeated"}
+        }
+      },
+      "ReserveIdsRequest": {
+        "message": "google.datastore.v1.ReserveIdsRequest",
+        "members": {
+          "databaseId": {"class": "scalar"},
+          "keys": {"class": "repeated"},
+          "requestOptions": {"class": "message"}
+        }
+      },
+      "RollbackRequest": {
+        "message": "google.datastore.v1.RollbackRequest",
+        "members": {
+          "databaseId": {"class": "scalar"},
+          "transaction": {"class": "scalar"},
+          "requestOptions": {"class": "message"}
+        }
+      },
+      "RunAggregationQueryRequest": {
+        "message": "google.datastore.v1.RunAggregationQueryRequest",
+        "members": {
+          "requestOptions": {"class": "message"},
+          "explainOptions": {"class": "message"},
+          "aggregationQuery": {"class": "oneof", "oneof": "query_type"},
+          "readOptions": {"class": "message"},
+          "gqlQuery": {"class": "oneof", "oneof": "query_type"},
+          "partitionId": {"class": "message"},
+          "databaseId": {"class": "scalar"}
+        }
+      },
+      "RunAggregationQueryResponse": {
+        "message": "google.datastore.v1.RunAggregationQueryResponse",
+        "members": {
+          "explainMetrics": {"class": "message"},
+          "transaction": {"class": "scalar"},
+          "batch": {"class": "message"},
+          "query": {"class": "message"}
+        }
+      },
+      "RunQueryRequest": {
+        "message": "google.datastore.v1.RunQueryRequest",
+        "members": {
+          "explainOptions": {"class": "message"},
+          "databaseId": {"class": "scalar"},
+          "partitionId": {"class": "message"},
+          "requestOptions": {"class": "message"},
+          "propertyMask": {"class": "message"},
+          "gqlQuery": {"class": "oneof", "oneof": "query_type"},
+          "readOptions": {"class": "message"},
+          "query": {"class": "oneof", "oneof": "query_type"}
+        }
+      },
+      "RunQueryResponse": {
+        "message": "google.datastore.v1.RunQueryResponse",
+        "members": {
+          "transaction": {"class": "scalar"},
+          "batch": {"class": "message"},
+          "explainMetrics": {"class": "message"},
+          "query": {"class": "message"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "Sum": {
+        "message": "google.datastore.v1.AggregationQuery.Aggregation.Sum",
+        "members": {
+          "property": {"class": "message"}
+        }
+      },
+      "TransactionOptions": {
+        "message": "google.datastore.v1.TransactionOptions",
+        "members": {
+          "readOnly": {"class": "oneof", "oneof": "mode"},
+          "readWrite": {"class": "oneof", "oneof": "mode"}
+        }
+      },
+      "Value": {
+        "message": "google.datastore.v1.Value",
+        "members": {
+          "entityValue": {"class": "oneof", "oneof": "value_type"},
+          "excludeFromIndexes": {"class": "scalar"},
+          "nullValue": {"class": "oneof", "oneof": "value_type", "zero": "NULL_VALUE"},
+          "keyValue": {"class": "oneof", "oneof": "value_type"},
+          "timestampValue": {"class": "oneof", "wkt": "Timestamp", "oneof": "value_type"},
+          "doubleValue": {"class": "oneof", "oneof": "value_type"},
+          "geoPointValue": {"class": "oneof", "oneof": "value_type"},
+          "meaning": {"class": "scalar"},
+          "arrayValue": {"class": "oneof", "oneof": "value_type"},
+          "blobValue": {"class": "oneof", "oneof": "value_type"},
+          "booleanValue": {"class": "oneof", "oneof": "value_type"},
+          "stringValue": {"class": "oneof", "oneof": "value_type"},
+          "integerValue": {"class": "oneof", "oneof": "value_type"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of datastore:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "datastore.projects.export": {
+      "response": "GoogleDatastoreAdminV1ExportEntitiesResponse",
+      "metadata": "GoogleDatastoreAdminV1ExportEntitiesMetadata",
+      "rpc": "google.datastore.admin.v1.DatastoreAdmin/ExportEntities",
+      "match": "path"
+    },
+    "datastore.projects.import": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleDatastoreAdminV1ImportEntitiesMetadata",
+      "rpc": "google.datastore.admin.v1.DatastoreAdmin/ImportEntities",
+      "match": "path"
+    },
+    "datastore.projects.indexes.create": {
+      "response": "GoogleDatastoreAdminV1Index",
+      "metadata": "GoogleDatastoreAdminV1IndexOperationMetadata",
+      "rpc": "google.datastore.admin.v1.DatastoreAdmin/CreateIndex",
+      "match": "path"
+    },
+    "datastore.projects.indexes.delete": {
+      "response": "GoogleDatastoreAdminV1Index",
+      "metadata": "GoogleDatastoreAdminV1IndexOperationMetadata",
+      "rpc": "google.datastore.admin.v1.DatastoreAdmin/DeleteIndex",
+      "match": "path"
+    }
+  }
+}

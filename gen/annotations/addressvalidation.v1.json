@@ -1,0 +1,206 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of addressvalidation:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.maps.addressvalidation.v1"
+    ],
+    "schemas": {
+      "GoogleGeoTypeViewport": {
+        "message": "google.geo.type.Viewport",
+        "members": {
+          "low": {"class": "message"},
+          "high": {"class": "message"}
+        }
+      },
+      "GoogleMapsAddressvalidationV1Address": {
+        "message": "google.maps.addressvalidation.v1.Address",
+        "members": {
+          "formattedAddress": {"class": "scalar"},
+          "missingComponentTypes": {"class": "repeated"},
+          "postalAddress": {"class": "message"},
+          "addressComponents": {"class": "repeated"},
+          "unconfirmedComponentTypes": {"class": "repeated"},
+          "unresolvedTokens": {"class": "repeated"}
+        }
+      },
+      "GoogleMapsAddressvalidationV1AddressComponent": {
+        "message": "google.maps.addressvalidation.v1.AddressComponent",
+        "members": {
+          "confirmationLevel": {"class": "enum", "zero": "CONFIRMATION_LEVEL_UNSPECIFIED"},
+          "unexpected": {"class": "scalar"},
+          "inferred": {"class": "scalar"},
+          "spellCorrected": {"class": "scalar"},
+          "componentName": {"class": "message"},
+          "replaced": {"class": "scalar"},
+          "componentType": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsAddressvalidationV1AddressMetadata": {
+        "message": "google.maps.addressvalidation.v1.AddressMetadata",
+        "members": {
+          "residential": {"class": "optional"},
+          "poBox": {"class": "optional"},
+          "business": {"class": "optional"}
+        }
+      },
+      "GoogleMapsAddressvalidationV1ComponentName": {
+        "message": "google.maps.addressvalidation.v1.ComponentName",
+        "members": {
+          "text": {"class": "scalar"},
+          "languageCode": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsAddressvalidationV1Geocode": {
+        "message": "google.maps.addressvalidation.v1.Geocode",
+        "members": {
+          "bounds": {"class": "message"},
+          "placeId": {"class": "scalar"},
+          "plusCode": {"class": "message"},
+          "placeTypes": {"class": "repeated"},
+          "featureSizeMeters": {"class": "scalar"},
+          "location": {"class": "message"}
+        }
+      },
+      "GoogleMapsAddressvalidationV1LanguageOptions": {
+        "message": null,
+        "unmatched": ["returnEnglishLatinAddress"]
+      },
+      "GoogleMapsAddressvalidationV1PlusCode": {
+        "message": "google.maps.addressvalidation.v1.PlusCode",
+        "members": {
+          "compoundCode": {"class": "scalar"},
+          "globalCode": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsAddressvalidationV1ProvideValidationFeedbackRequest": {
+        "message": "google.maps.addressvalidation.v1.ProvideValidationFeedbackRequest",
+        "members": {
+          "responseId": {"class": "scalar"},
+          "conclusion": {"class": "enum", "zero": "VALIDATION_CONCLUSION_UNSPECIFIED"}
+        }
+      },
+      "GoogleMapsAddressvalidationV1UspsAddress": {
+        "message": "google.maps.addressvalidation.v1.UspsAddress",
+        "members": {
+          "secondAddressLine": {"class": "scalar"},
+          "cityStateZipAddressLine": {"class": "scalar"},
+          "zipCode": {"class": "scalar"},
+          "zipCodeExtension": {"class": "scalar"},
+          "firm": {"class": "scalar"},
+          "urbanization": {"class": "scalar"},
+          "firstAddressLine": {"class": "scalar"},
+          "city": {"class": "scalar"},
+          "state": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsAddressvalidationV1UspsData": {
+        "message": "google.maps.addressvalidation.v1.UspsData",
+        "members": {
+          "lacsLinkReturnCode": {"class": "scalar"},
+          "postOfficeState": {"class": "scalar"},
+          "cassProcessed": {"class": "scalar"},
+          "postOfficeCity": {"class": "scalar"},
+          "defaultAddress": {"class": "scalar"},
+          "deliveryPointCode": {"class": "scalar"},
+          "elotNumber": {"class": "scalar"},
+          "elotFlag": {"class": "scalar"},
+          "pmbNumber": {"class": "scalar"},
+          "dpvDrop": {"class": "scalar"},
+          "dpvThrowback": {"class": "scalar"},
+          "poBoxOnlyPostalCode": {"class": "scalar"},
+          "dpvVacant": {"class": "scalar"},
+          "dpvFootnote": {"class": "scalar"},
+          "dpvNoStat": {"class": "scalar"},
+          "carrierRouteIndicator": {"class": "scalar"},
+          "dpvNoStatReasonCode": {"class": "scalar"},
+          "carrierRoute": {"class": "scalar"},
+          "dpvPbsa": {"class": "scalar"},
+          "standardizedAddress": {"class": "message"},
+          "deliveryPointCheckDigit": {"class": "scalar"},
+          "dpvNoSecureLocation": {"class": "scalar"},
+          "dpvEnhancedDeliveryCode": {"class": "scalar"},
+          "errorMessage": {"class": "scalar"},
+          "abbreviatedCity": {"class": "scalar"},
+          "ewsNoMatch": {"class": "scalar"},
+          "county": {"class": "scalar"},
+          "dpvConfirmation": {"class": "scalar"},
+          "dpvNonDeliveryDays": {"class": "scalar"},
+          "lacsLinkIndicator": {"class": "scalar"},
+          "fipsCountyCode": {"class": "scalar"},
+          "dpvNonDeliveryDaysValues": {"class": "scalar"},
+          "dpvDoorNotAccessible": {"class": "scalar"},
+          "pmbDesignator": {"class": "scalar"},
+          "dpvCmra": {"class": "scalar"},
+          "suitelinkFootnote": {"class": "scalar"},
+          "addressRecordType": {"class": "scalar"}
+        }
+      },
+      "GoogleMapsAddressvalidationV1ValidateAddressRequest": {
+        "message": "google.maps.addressvalidation.v1.ValidateAddressRequest",
+        "members": {
+          "sessionToken": {"class": "scalar"},
+          "address": {"class": "message"},
+          "previousResponseId": {"class": "scalar"},
+          "enableUspsCass": {"class": "scalar"}
+        },
+        "unmatched": ["languageOptions"]
+      },
+      "GoogleMapsAddressvalidationV1ValidateAddressResponse": {
+        "message": "google.maps.addressvalidation.v1.ValidateAddressResponse",
+        "members": {
+          "responseId": {"class": "scalar"},
+          "result": {"class": "message"}
+        }
+      },
+      "GoogleMapsAddressvalidationV1ValidationResult": {
+        "message": "google.maps.addressvalidation.v1.ValidationResult",
+        "members": {
+          "verdict": {"class": "message"},
+          "metadata": {"class": "message"},
+          "address": {"class": "message"},
+          "uspsData": {"class": "message"},
+          "geocode": {"class": "message"}
+        },
+        "unmatched": ["englishLatinAddress"]
+      },
+      "GoogleMapsAddressvalidationV1Verdict": {
+        "message": "google.maps.addressvalidation.v1.Verdict",
+        "members": {
+          "inputGranularity": {"class": "enum", "zero": "GRANULARITY_UNSPECIFIED"},
+          "validationGranularity": {"class": "enum", "zero": "GRANULARITY_UNSPECIFIED"},
+          "hasUnconfirmedComponents": {"class": "scalar"},
+          "hasInferredComponents": {"class": "scalar"},
+          "hasReplacedComponents": {"class": "scalar"},
+          "geocodeGranularity": {"class": "enum", "zero": "GRANULARITY_UNSPECIFIED"},
+          "hasSpellCorrectedComponents": {"class": "scalar"},
+          "addressComplete": {"class": "scalar"}
+        },
+        "unmatched": ["possibleNextAction"]
+      },
+      "GoogleTypeLatLng": {
+        "message": "google.type.LatLng",
+        "members": {
+          "latitude": {"class": "scalar"},
+          "longitude": {"class": "scalar"}
+        }
+      },
+      "GoogleTypePostalAddress": {
+        "message": "google.type.PostalAddress",
+        "members": {
+          "recipients": {"class": "repeated"},
+          "languageCode": {"class": "scalar"},
+          "locality": {"class": "scalar"},
+          "organization": {"class": "scalar"},
+          "regionCode": {"class": "scalar"},
+          "revision": {"class": "scalar"},
+          "addressLines": {"class": "repeated"},
+          "sortingCode": {"class": "scalar"},
+          "administrativeArea": {"class": "scalar"},
+          "sublocality": {"class": "scalar"},
+          "postalCode": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

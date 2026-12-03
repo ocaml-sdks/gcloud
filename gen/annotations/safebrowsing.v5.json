@@ -1,0 +1,118 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of safebrowsing:v5 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.security.safebrowsing.v5"
+    ],
+    "schemas": {
+      "GoogleSecuritySafebrowsingV5BatchGetHashListsResponse": {
+        "message": "google.security.safebrowsing.v5.BatchGetHashListsResponse",
+        "members": {
+          "hashLists": {"class": "repeated"}
+        }
+      },
+      "GoogleSecuritySafebrowsingV5FullHash": {
+        "message": "google.security.safebrowsing.v5.FullHash",
+        "members": {
+          "fullHash": {"class": "scalar"},
+          "fullHashDetails": {"class": "repeated"}
+        }
+      },
+      "GoogleSecuritySafebrowsingV5FullHashFullHashDetail": {
+        "message": "google.security.safebrowsing.v5.FullHash.FullHashDetail",
+        "members": {
+          "attributes": {"class": "repeated"},
+          "threatType": {"class": "enum", "zero": "THREAT_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleSecuritySafebrowsingV5HashList": {
+        "message": "google.security.safebrowsing.v5.HashList",
+        "members": {
+          "name": {"class": "scalar"},
+          "compressedRemovals": {"class": "message"},
+          "version": {"class": "scalar"},
+          "sha256Checksum": {"class": "scalar"},
+          "metadata": {"class": "message"},
+          "partialUpdate": {"class": "scalar"},
+          "additionsSixteenBytes": {"class": "oneof", "oneof": "compressed_additions"},
+          "minimumWaitDuration": {"class": "message", "wkt": "Duration"},
+          "additionsEightBytes": {"class": "oneof", "oneof": "compressed_additions"},
+          "additionsFourBytes": {"class": "oneof", "oneof": "compressed_additions"},
+          "additionsThirtyTwoBytes": {"class": "oneof", "oneof": "compressed_additions"}
+        }
+      },
+      "GoogleSecuritySafebrowsingV5HashListMetadata": {
+        "message": "google.security.safebrowsing.v5.HashListMetadata",
+        "members": {
+          "hashLength": {"class": "enum", "zero": "HASH_LENGTH_UNSPECIFIED"},
+          "threatTypes": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "likelySafeTypes": {"class": "repeated"}
+        }
+      },
+      "GoogleSecuritySafebrowsingV5ListHashListsResponse": {
+        "message": "google.security.safebrowsing.v5.ListHashListsResponse",
+        "members": {
+          "hashLists": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleSecuritySafebrowsingV5RiceDeltaEncoded128Bit": {
+        "message": "google.security.safebrowsing.v5.RiceDeltaEncoded128Bit",
+        "members": {
+          "firstValueLo": {"class": "scalar"},
+          "riceParameter": {"class": "scalar"},
+          "encodedData": {"class": "scalar"},
+          "firstValueHi": {"class": "scalar"},
+          "entriesCount": {"class": "scalar"}
+        }
+      },
+      "GoogleSecuritySafebrowsingV5RiceDeltaEncoded256Bit": {
+        "message": "google.security.safebrowsing.v5.RiceDeltaEncoded256Bit",
+        "members": {
+          "firstValueFourthPart": {"class": "scalar"},
+          "firstValueSecondPart": {"class": "scalar"},
+          "firstValueThirdPart": {"class": "scalar"},
+          "encodedData": {"class": "scalar"},
+          "entriesCount": {"class": "scalar"},
+          "firstValueFirstPart": {"class": "scalar"},
+          "riceParameter": {"class": "scalar"}
+        }
+      },
+      "GoogleSecuritySafebrowsingV5RiceDeltaEncoded32Bit": {
+        "message": "google.security.safebrowsing.v5.RiceDeltaEncoded32Bit",
+        "members": {
+          "firstValue": {"class": "scalar"},
+          "encodedData": {"class": "scalar"},
+          "riceParameter": {"class": "scalar"},
+          "entriesCount": {"class": "scalar"}
+        }
+      },
+      "GoogleSecuritySafebrowsingV5RiceDeltaEncoded64Bit": {
+        "message": "google.security.safebrowsing.v5.RiceDeltaEncoded64Bit",
+        "members": {
+          "riceParameter": {"class": "scalar"},
+          "entriesCount": {"class": "scalar"},
+          "firstValue": {"class": "scalar"},
+          "encodedData": {"class": "scalar"}
+        }
+      },
+      "GoogleSecuritySafebrowsingV5SearchHashesResponse": {
+        "message": "google.security.safebrowsing.v5.SearchHashesResponse",
+        "members": {
+          "fullHashes": {"class": "repeated"},
+          "cacheDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "GoogleSecuritySafebrowsingV5SearchUrlsResponse": {
+        "message": null,
+        "unmatched": ["cacheDuration", "threats"]
+      },
+      "GoogleSecuritySafebrowsingV5ThreatUrl": {
+        "message": null,
+        "unmatched": ["threatTypes", "url"]
+      }
+    }
+  }
+}

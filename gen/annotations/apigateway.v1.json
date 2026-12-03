@@ -1,0 +1,65 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of apigateway:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "apigateway.projects.locations.apis.configs.create": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.apigateway.v1.ApiGatewayService/CreateApiConfig",
+      "match": "path",
+      "why": "response_type ApiConfig is not a schema of the document"
+    },
+    "apigateway.projects.locations.apis.configs.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.apigateway.v1.ApiGatewayService/DeleteApiConfig",
+      "match": "path"
+    },
+    "apigateway.projects.locations.apis.configs.patch": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.apigateway.v1.ApiGatewayService/UpdateApiConfig",
+      "match": "path",
+      "why": "response_type ApiConfig is not a schema of the document"
+    },
+    "apigateway.projects.locations.apis.create": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.apigateway.v1.ApiGatewayService/CreateApi",
+      "match": "path",
+      "why": "response_type Api is not a schema of the document"
+    },
+    "apigateway.projects.locations.apis.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.apigateway.v1.ApiGatewayService/DeleteApi",
+      "match": "path"
+    },
+    "apigateway.projects.locations.apis.patch": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.apigateway.v1.ApiGatewayService/UpdateApi",
+      "match": "path",
+      "why": "response_type Api is not a schema of the document"
+    },
+    "apigateway.projects.locations.gateways.create": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.apigateway.v1.ApiGatewayService/CreateGateway",
+      "match": "path",
+      "why": "response_type Gateway is not a schema of the document"
+    },
+    "apigateway.projects.locations.gateways.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.apigateway.v1.ApiGatewayService/DeleteGateway",
+      "match": "path"
+    },
+    "apigateway.projects.locations.gateways.patch": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.apigateway.v1.ApiGatewayService/UpdateGateway",
+      "match": "path",
+      "why": "response_type Gateway is not a schema of the document"
+    }
+  }
+}

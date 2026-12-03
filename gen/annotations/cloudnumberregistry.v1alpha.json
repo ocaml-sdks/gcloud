@@ -1,0 +1,417 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of cloudnumberregistry:v1alpha matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.numberregistry.v1alpha"
+    ],
+    "schemas": {
+      "AggregatedData": {
+        "message": "google.cloud.numberregistry.v1alpha.RegistryBook.AggregatedData",
+        "members": {
+          "uniqueScopesCount": {"class": "scalar"},
+          "customRealmsCount": {"class": "scalar"},
+          "discoveredRangesCount": {"class": "scalar"},
+          "discoveredRealmsCount": {"class": "scalar"},
+          "customRangesCount": {"class": "scalar"}
+        }
+      },
+      "Attribute": {
+        "message": "google.cloud.numberregistry.v1alpha.Attribute",
+        "members": {
+          "key": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "CheckAvailabilityIpamAdminScopesResponse": {
+        "message": "google.cloud.numberregistry.v1alpha.CheckAvailabilityIpamAdminScopesResponse",
+        "members": {
+          "scopeAvailabilities": {"class": "repeated"}
+        }
+      },
+      "CleanupIpamAdminScopeRequest": {
+        "message": "google.cloud.numberregistry.v1alpha.CleanupIpamAdminScopeRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "CustomRange": {
+        "message": "google.cloud.numberregistry.v1alpha.CustomRange",
+        "members": {
+          "ipv6CidrRange": {"class": "oneof", "oneof": "ip_cidr_range"},
+          "ipv4CidrRange": {"class": "oneof", "oneof": "ip_cidr_range"},
+          "labels": {"class": "map"},
+          "registryBook": {"class": "scalar"},
+          "attributes": {"class": "repeated"},
+          "parentRange": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "realm": {"class": "scalar"}
+        }
+      },
+      "DisableIpamAdminScopeRequest": {
+        "message": "google.cloud.numberregistry.v1alpha.DisableIpamAdminScopeRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "DiscoveredRange": {
+        "message": "google.cloud.numberregistry.v1alpha.DiscoveredRange",
+        "members": {
+          "name": {"class": "scalar"},
+          "parentRange": {"class": "scalar"},
+          "ipv6CidrRange": {"class": "oneof", "oneof": "ip_cidr_range"},
+          "labels": {"class": "map"},
+          "discoveryMetadata": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "attributes": {"class": "repeated"},
+          "registryBook": {"class": "scalar"},
+          "realm": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "ipv4CidrRange": {"class": "oneof", "oneof": "ip_cidr_range"},
+          "childCidrOverlapAllowed": {"class": "scalar"}
+        }
+      },
+      "DiscoveryMetadata": {
+        "message": "google.cloud.numberregistry.v1alpha.DiscoveryMetadata",
+        "members": {
+          "resourceUri": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "RESOURCE_STATE_UNSPECIFIED"},
+          "sourceSubId": {"class": "scalar"},
+          "resource": {"class": "scalar"},
+          "eventTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "sourceId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "FindCustomRangeFreeIpRangesResponse": {
+        "message": "google.cloud.numberregistry.v1alpha.FindCustomRangeFreeIpRangesResponse",
+        "members": {
+          "freeIpCidrRanges": {"class": "repeated"}
+        }
+      },
+      "FindDiscoveredRangeFreeIpRangesResponse": {
+        "message": "google.cloud.numberregistry.v1alpha.FindDiscoveredRangeFreeIpRangesResponse",
+        "members": {
+          "freeIpCidrRanges": {"class": "repeated"}
+        }
+      },
+      "IpamAdminScope": {
+        "message": "google.cloud.numberregistry.v1alpha.IpamAdminScope",
+        "members": {
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "DISCOVERY_PIPELINE_STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "enabledAddonPlatforms": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "scopes": {"class": "repeated"},
+          "labels": {"class": "map"}
+        }
+      },
+      "IpamAdminScopeAvailability": {
+        "message": "google.cloud.numberregistry.v1alpha.IpamAdminScopeAvailability",
+        "members": {
+          "availability": {"class": "enum", "zero": "AVAILABILITY_UNSPECIFIED"},
+          "scope": {"class": "scalar"},
+          "adminProject": {"class": "scalar"}
+        }
+      },
+      "ListCustomRangesResponse": {
+        "message": "google.cloud.numberregistry.v1alpha.ListCustomRangesResponse",
+        "members": {
+          "customRanges": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDiscoveredRangesResponse": {
+        "message": "google.cloud.numberregistry.v1alpha.ListDiscoveredRangesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "discoveredRanges": {"class": "repeated"}
+        }
+      },
+      "ListIpamAdminScopesResponse": {
+        "message": "google.cloud.numberregistry.v1alpha.ListIpamAdminScopesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "ipamAdminScopes": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOrgNumberRegistriesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "orgNumberRegistries", "unreachable"]
+      },
+      "ListRealmsResponse": {
+        "message": "google.cloud.numberregistry.v1alpha.ListRealmsResponse",
+        "members": {
+          "realms": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListRegistryBooksResponse": {
+        "message": "google.cloud.numberregistry.v1alpha.ListRegistryBooksResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "registryBooks": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "locationId": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.numberregistry.v1alpha.OperationMetadata",
+        "members": {
+          "requestedCancellation": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "OrgNumberRegistry": {
+        "message": null,
+        "unmatched": ["adminProject", "createTime", "labels", "name", "targetScopes", "updateTime"]
+      },
+      "Range": {
+        "message": "google.cloud.numberregistry.v1alpha.Range",
+        "members": {
+          "customRange": {"class": "oneof", "oneof": "range"},
+          "utilization": {"class": "message"},
+          "discoveredRange": {"class": "oneof", "oneof": "range"}
+        }
+      },
+      "RangeUtilization": {
+        "message": "google.cloud.numberregistry.v1alpha.RangeUtilization",
+        "members": {
+          "totalConsumed": {"class": "scalar"},
+          "totalProduced": {"class": "scalar"},
+          "usage": {"class": "optional"}
+        }
+      },
+      "Realm": {
+        "message": "google.cloud.numberregistry.v1alpha.Realm",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "trafficType": {"class": "enum", "zero": "TRAFFIC_TYPE_UNSPECIFIED"},
+          "registryBook": {"class": "scalar"},
+          "aggregatedData": {"class": "message"},
+          "name": {"class": "scalar"},
+          "managementType": {"class": "enum", "zero": "MANAGEMENT_TYPE_UNSPECIFIED"},
+          "discoveryMetadata": {"class": "message"},
+          "ipVersion": {"class": "enum", "zero": "IP_VERSION_UNSPECIFIED"}
+        }
+      },
+      "RealmAggregatedData": {
+        "message": "google.cloud.numberregistry.v1alpha.Realm.RealmAggregatedData",
+        "members": {
+          "discoveredRangesCount": {"class": "scalar"},
+          "customRangesCount": {"class": "scalar"}
+        }
+      },
+      "RegistryBook": {
+        "message": "google.cloud.numberregistry.v1alpha.RegistryBook",
+        "members": {
+          "claimedScopes": {"class": "repeated"},
+          "labels": {"class": "map"},
+          "aggregatedData": {"class": "message"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "isDefault": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["claimedScopesInfo"]
+      },
+      "ScopeInfo": {
+        "message": null,
+        "unmatched": ["displayName", "id", "name"]
+      },
+      "SearchIpResourcesRequest": {
+        "message": "google.cloud.numberregistry.v1alpha.SearchIpResourcesRequest",
+        "members": {
+          "query": {"class": "scalar"},
+          "pageToken": {"class": "scalar"},
+          "showUtilization": {"class": "scalar"},
+          "orderBy": {"class": "scalar"},
+          "searchResourceTypes": {"class": "repeated"},
+          "pageSize": {"class": "scalar"}
+        }
+      },
+      "SearchIpResourcesResponse": {
+        "message": "google.cloud.numberregistry.v1alpha.SearchIpResourcesResponse",
+        "members": {
+          "ranges": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "results": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "SearchIpResourcesResult": {
+        "message": "google.cloud.numberregistry.v1alpha.SearchIpResourcesResponse.SearchIpResourcesResult",
+        "members": {
+          "range": {"class": "oneof", "oneof": "result"},
+          "realm": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "ShowCustomRangeUtilizationResponse": {
+        "message": "google.cloud.numberregistry.v1alpha.ShowCustomRangeUtilizationResponse",
+        "members": {
+          "customRange": {"class": "message"},
+          "rangeUtilization": {"class": "message"}
+        }
+      },
+      "ShowDiscoveredRangeUtilizationResponse": {
+        "message": "google.cloud.numberregistry.v1alpha.ShowDiscoveredRangeUtilizationResponse",
+        "members": {
+          "rangeUtilization": {"class": "message"},
+          "discoveredRange": {"class": "message"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of cloudnumberregistry:v1alpha, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "cloudnumberregistry.organizations.locations.orgNumberRegistries.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudnumberregistry.organizations.locations.orgNumberRegistries.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "cloudnumberregistry.projects.locations.customRanges.create": {
+      "response": "CustomRange",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.numberregistry.v1alpha.CloudNumberRegistry/CreateCustomRange",
+      "match": "path"
+    },
+    "cloudnumberregistry.projects.locations.customRanges.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.numberregistry.v1alpha.CloudNumberRegistry/DeleteCustomRange",
+      "match": "path"
+    },
+    "cloudnumberregistry.projects.locations.customRanges.patch": {
+      "response": "CustomRange",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.numberregistry.v1alpha.CloudNumberRegistry/UpdateCustomRange",
+      "match": "path"
+    },
+    "cloudnumberregistry.projects.locations.ipamAdminScopes.cleanup": {
+      "response": "IpamAdminScope",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.numberregistry.v1alpha.CloudNumberRegistry/CleanupIpamAdminScope",
+      "match": "path"
+    },
+    "cloudnumberregistry.projects.locations.ipamAdminScopes.create": {
+      "response": "IpamAdminScope",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.numberregistry.v1alpha.CloudNumberRegistry/CreateIpamAdminScope",
+      "match": "path"
+    },
+    "cloudnumberregistry.projects.locations.ipamAdminScopes.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.numberregistry.v1alpha.CloudNumberRegistry/DeleteIpamAdminScope",
+      "match": "path"
+    },
+    "cloudnumberregistry.projects.locations.ipamAdminScopes.disable": {
+      "response": "IpamAdminScope",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.numberregistry.v1alpha.CloudNumberRegistry/DisableIpamAdminScope",
+      "match": "path"
+    },
+    "cloudnumberregistry.projects.locations.ipamAdminScopes.patch": {
+      "response": "IpamAdminScope",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.numberregistry.v1alpha.CloudNumberRegistry/UpdateIpamAdminScope",
+      "match": "path"
+    },
+    "cloudnumberregistry.projects.locations.realms.create": {
+      "response": "Realm",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.numberregistry.v1alpha.CloudNumberRegistry/CreateRealm",
+      "match": "path"
+    },
+    "cloudnumberregistry.projects.locations.realms.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.numberregistry.v1alpha.CloudNumberRegistry/DeleteRealm",
+      "match": "path"
+    },
+    "cloudnumberregistry.projects.locations.realms.patch": {
+      "response": "Realm",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.numberregistry.v1alpha.CloudNumberRegistry/UpdateRealm",
+      "match": "path"
+    },
+    "cloudnumberregistry.projects.locations.registryBooks.create": {
+      "response": "RegistryBook",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.numberregistry.v1alpha.CloudNumberRegistry/CreateRegistryBook",
+      "match": "path"
+    },
+    "cloudnumberregistry.projects.locations.registryBooks.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.numberregistry.v1alpha.CloudNumberRegistry/DeleteRegistryBook",
+      "match": "path"
+    },
+    "cloudnumberregistry.projects.locations.registryBooks.patch": {
+      "response": "RegistryBook",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.numberregistry.v1alpha.CloudNumberRegistry/UpdateRegistryBook",
+      "match": "path"
+    }
+  }
+}

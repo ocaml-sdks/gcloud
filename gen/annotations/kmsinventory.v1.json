@@ -1,0 +1,136 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of kmsinventory:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.kms.inventory.v1"
+    ],
+    "schemas": {
+      "GoogleCloudKmsInventoryV1ListCryptoKeysResponse": {
+        "message": "google.cloud.kms.inventory.v1.ListCryptoKeysResponse",
+        "members": {
+          "cryptoKeys": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudKmsInventoryV1ProtectedResource": {
+        "message": "google.cloud.kms.inventory.v1.ProtectedResource",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "cloudProduct": {"class": "scalar"},
+          "cryptoKeyVersions": {"class": "repeated"},
+          "resourceType": {"class": "scalar"},
+          "cryptoKeyVersion": {"class": "scalar"},
+          "project": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "projectId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudKmsInventoryV1ProtectedResourcesSummary": {
+        "message": "google.cloud.kms.inventory.v1.ProtectedResourcesSummary",
+        "members": {
+          "resourceTypes": {"class": "map"},
+          "resourceCount": {"class": "scalar"},
+          "cloudProducts": {"class": "map"},
+          "name": {"class": "scalar"},
+          "locations": {"class": "map"},
+          "projectCount": {"class": "scalar"},
+          "warnings": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudKmsInventoryV1SearchProtectedResourcesResponse": {
+        "message": "google.cloud.kms.inventory.v1.SearchProtectedResourcesResponse",
+        "members": {
+          "protectedResources": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudKmsInventoryV1Warning": {
+        "message": "google.cloud.kms.inventory.v1.Warning",
+        "members": {
+          "warningCode": {"class": "enum", "zero": "WARNING_CODE_UNSPECIFIED"},
+          "displayMessage": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudKmsV1CryptoKey": {
+        "message": "google.cloud.kms.v1.CryptoKey",
+        "members": {
+          "primary": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "nextRotationTime": {"class": "message", "wkt": "Timestamp"},
+          "keyAccessJustificationsPolicy": {"class": "message"},
+          "name": {"class": "scalar"},
+          "versionTemplate": {"class": "message"},
+          "rotationPeriod": {"class": "oneof", "wkt": "Duration", "oneof": "rotation_schedule"},
+          "cryptoKeyBackend": {"class": "scalar"},
+          "purpose": {"class": "enum", "zero": "CRYPTO_KEY_PURPOSE_UNSPECIFIED"},
+          "importOnly": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "destroyScheduledDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "GoogleCloudKmsV1CryptoKeyVersion": {
+        "message": "google.cloud.kms.v1.CryptoKeyVersion",
+        "members": {
+          "externalProtectionLevelOptions": {"class": "message"},
+          "attestation": {"class": "message"},
+          "reimportEligible": {"class": "scalar"},
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"},
+          "generateTime": {"class": "message", "wkt": "Timestamp"},
+          "destroyTime": {"class": "message", "wkt": "Timestamp"},
+          "generationFailureReason": {"class": "scalar"},
+          "externalDestructionFailureReason": {"class": "scalar"},
+          "algorithm": {"class": "enum", "zero": "CRYPTO_KEY_VERSION_ALGORITHM_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "CRYPTO_KEY_VERSION_STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "trustedWrappingEnabled": {"class": "scalar"},
+          "importTime": {"class": "message", "wkt": "Timestamp"},
+          "importFailureReason": {"class": "scalar"},
+          "importJob": {"class": "scalar"},
+          "destroyEventTime": {"class": "message", "wkt": "Timestamp"},
+          "hsmTrusted": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudKmsV1CryptoKeyVersionTemplate": {
+        "message": "google.cloud.kms.v1.CryptoKeyVersionTemplate",
+        "members": {
+          "protectionLevel": {"class": "enum", "zero": "PROTECTION_LEVEL_UNSPECIFIED"},
+          "algorithm": {"class": "enum", "zero": "CRYPTO_KEY_VERSION_ALGORITHM_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudKmsV1ExternalProtectionLevelOptions": {
+        "message": "google.cloud.kms.v1.ExternalProtectionLevelOptions",
+        "members": {
+          "externalKeyUri": {"class": "scalar"},
+          "ekmConnectionBackendOverride": {"class": "scalar"},
+          "ekmConnectionKeyPath": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudKmsV1KeyAccessJustificationsPolicy": {
+        "message": "google.cloud.kms.v1.KeyAccessJustificationsPolicy",
+        "members": {
+          "allowedAccessReasons": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudKmsV1KeyOperationAttestation": {
+        "message": "google.cloud.kms.v1.KeyOperationAttestation",
+        "members": {
+          "content": {"class": "scalar"},
+          "certChains": {"class": "message"},
+          "format": {"class": "enum", "zero": "ATTESTATION_FORMAT_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudKmsV1KeyOperationAttestationCertificateChains": {
+        "message": "google.cloud.kms.v1.KeyOperationAttestation.CertificateChains",
+        "members": {
+          "caviumCerts": {"class": "repeated"},
+          "googleCardCerts": {"class": "repeated"},
+          "googlePartitionCerts": {"class": "repeated"}
+        }
+      }
+    }
+  }
+}

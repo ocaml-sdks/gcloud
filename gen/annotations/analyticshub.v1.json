@@ -1,0 +1,602 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of analyticshub:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.bigquery.analyticshub.v1"
+    ],
+    "schemas": {
+      "AIInference": {
+        "message": "google.pubsub.v1.AIInference",
+        "members": {
+          "unstructuredInference": {"class": "oneof", "oneof": "inference_mode"},
+          "serviceAccountEmail": {"class": "scalar"},
+          "endpoint": {"class": "scalar"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "AvroConfig": {
+        "message": "google.cloud.bigquery.analyticshub.v1.CloudStorageConfig.AvroConfig",
+        "members": {
+          "useTopicSchema": {"class": "scalar"},
+          "writeMetadata": {"class": "scalar"}
+        }
+      },
+      "BigQueryConfig": {
+        "message": "google.cloud.bigquery.analyticshub.v1.BigQueryConfig",
+        "members": {
+          "table": {"class": "scalar"},
+          "writeMetadata": {"class": "scalar"},
+          "useTopicSchema": {"class": "scalar"},
+          "useTableSchema": {"class": "scalar"},
+          "serviceAccountEmail": {"class": "scalar"},
+          "dropUnknownFields": {"class": "scalar"}
+        }
+      },
+      "BigQueryDatasetSource": {
+        "message": "google.cloud.bigquery.analyticshub.v1.Listing.BigQueryDatasetSource",
+        "members": {
+          "restrictedExportPolicy": {"class": "message"},
+          "effectiveReplicas": {"class": "repeated"},
+          "dataset": {"class": "scalar"},
+          "selectedResources": {"class": "repeated"},
+          "replicaLocations": {"class": "repeated"}
+        }
+      },
+      "BigtableConfig": {
+        "message": "google.pubsub.v1.BigtableConfig",
+        "members": {
+          "appProfileId": {"class": "scalar"},
+          "columnFamilyMapping": {"class": "oneof", "oneof": "message_mapping"},
+          "serviceAccountEmail": {"class": "scalar"},
+          "writeMetadata": {"class": "scalar"},
+          "table": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"}
+        }
+      },
+      "CloudStorageConfig": {
+        "message": "google.cloud.bigquery.analyticshub.v1.CloudStorageConfig",
+        "members": {
+          "avroConfig": {"class": "oneof", "oneof": "output_format"},
+          "maxBytes": {"class": "scalar"},
+          "filenameSuffix": {"class": "scalar"},
+          "filenamePrefix": {"class": "scalar"},
+          "bucket": {"class": "scalar"},
+          "maxMessages": {"class": "scalar"},
+          "filenameDatetimeFormat": {"class": "scalar"},
+          "textConfig": {"class": "oneof", "oneof": "output_format"},
+          "maxDuration": {"class": "message", "wkt": "Duration"},
+          "serviceAccountEmail": {"class": "scalar"}
+        }
+      },
+      "ColumnFamilyMapping": {
+        "message": "google.pubsub.v1.BigtableConfig.ColumnFamilyMapping",
+        "members": {
+          "delimitedKey": {"class": "oneof", "oneof": "key_definition"},
+          "rowKeySchema": {"class": "oneof", "oneof": "key_definition"}
+        }
+      },
+      "Compression": {
+        "message": "google.pubsub.v1.Compression",
+        "members": {
+          "compressionAlgorithm": {"class": "enum", "zero": "COMPRESSION_ALGORITHM_UNSPECIFIED"},
+          "compressionMode": {"class": "enum", "zero": "COMPRESSION_MODE_UNSPECIFIED"}
+        }
+      },
+      "DataExchange": {
+        "message": "google.cloud.bigquery.analyticshub.v1.DataExchange",
+        "members": {
+          "logLinkedDatasetQueryUserEmail": {"class": "optional"},
+          "listingCount": {"class": "scalar"},
+          "sharingEnvironmentConfig": {"class": "message"},
+          "name": {"class": "scalar"},
+          "icon": {"class": "scalar"},
+          "documentation": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "primaryContact": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "discoveryType": {"class": "optional", "zero": "DISCOVERY_TYPE_UNSPECIFIED"}
+        }
+      },
+      "DataProvider": {
+        "message": "google.cloud.bigquery.analyticshub.v1.DataProvider",
+        "members": {
+          "primaryContact": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "DcrExchangeConfig": {
+        "message": "google.cloud.bigquery.analyticshub.v1.SharingEnvironmentConfig.DcrExchangeConfig",
+        "members": {
+          "singleLinkedDatasetPerCleanroom": {"class": "optional"},
+          "singleSelectedResourceSharingRestriction": {"class": "optional"}
+        }
+      },
+      "DeadLetterPolicy": {
+        "message": "google.cloud.bigquery.analyticshub.v1.DeadLetterPolicy",
+        "members": {
+          "deadLetterTopic": {"class": "scalar"},
+          "maxDeliveryAttempts": {"class": "scalar"}
+        }
+      },
+      "DelimitedKey": {
+        "message": "google.pubsub.v1.BigtableConfig.ColumnFamilyMapping.DelimitedKey",
+        "members": {
+          "keyFields": {"class": "repeated"},
+          "delimiter": {"class": "scalar"}
+        }
+      },
+      "DestinationDataset": {
+        "message": "google.cloud.bigquery.analyticshub.v1.DestinationDataset",
+        "members": {
+          "replicaLocations": {"class": "repeated"},
+          "friendlyName": {"class": "message", "wrapper": "StringValue"},
+          "location": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "datasetReference": {"class": "message"},
+          "description": {"class": "message", "wrapper": "StringValue"}
+        }
+      },
+      "DestinationDatasetReference": {
+        "message": "google.cloud.bigquery.analyticshub.v1.DestinationDatasetReference",
+        "members": {
+          "datasetId": {"class": "scalar"},
+          "projectId": {"class": "scalar"}
+        }
+      },
+      "DestinationPubSubSubscription": {
+        "message": "google.cloud.bigquery.analyticshub.v1.DestinationPubSubSubscription",
+        "members": {
+          "pubsubSubscription": {"class": "message"}
+        }
+      },
+      "EncryptionConfig": {
+        "message": null,
+        "unmatched": ["kmsKeyName"]
+      },
+      "ExpirationPolicy": {
+        "message": "google.cloud.bigquery.analyticshub.v1.ExpirationPolicy",
+        "members": {
+          "ttl": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"}
+        }
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudBigqueryAnalyticshubV1ListingCommercialInfo": {
+        "message": "google.cloud.bigquery.analyticshub.v1.Listing.CommercialInfo",
+        "members": {
+          "cloudMarketplace": {"class": "optional"}
+        }
+      },
+      "GoogleCloudBigqueryAnalyticshubV1ListingCommercialInfoGoogleCloudMarketplaceInfo": {
+        "message": "google.cloud.bigquery.analyticshub.v1.Listing.CommercialInfo.GoogleCloudMarketplaceInfo",
+        "members": {
+          "service": {"class": "optional"},
+          "commercialState": {"class": "optional", "zero": "COMMERCIAL_STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudBigqueryAnalyticshubV1SubscriptionCommercialInfo": {
+        "message": "google.cloud.bigquery.analyticshub.v1.Subscription.CommercialInfo",
+        "members": {
+          "cloudMarketplace": {"class": "message"}
+        }
+      },
+      "GoogleCloudBigqueryAnalyticshubV1SubscriptionCommercialInfoGoogleCloudMarketplaceInfo": {
+        "message": "google.cloud.bigquery.analyticshub.v1.Subscription.CommercialInfo.GoogleCloudMarketplaceInfo",
+        "members": {
+          "order": {"class": "scalar"}
+        }
+      },
+      "GooglePubsubV1Subscription": {
+        "message": "google.pubsub.v1.Subscription",
+        "members": {
+          "bigtableConfig": {"class": "message"},
+          "pushConfig": {"class": "message"},
+          "retainAckedMessages": {"class": "scalar"},
+          "filter": {"class": "scalar"},
+          "messageRetentionDuration": {"class": "message", "wkt": "Duration"},
+          "detached": {"class": "scalar"},
+          "expirationPolicy": {"class": "message"},
+          "enableMessageOrdering": {"class": "scalar"},
+          "enableExactlyOnceDelivery": {"class": "scalar"},
+          "messageTransforms": {"class": "repeated"},
+          "bigqueryConfig": {"class": "message"},
+          "ackDeadlineSeconds": {"class": "scalar"},
+          "cloudStorageConfig": {"class": "message"},
+          "retryPolicy": {"class": "message"},
+          "deadLetterPolicy": {"class": "message"},
+          "name": {"class": "scalar"},
+          "tags": {"class": "map"},
+          "labels": {"class": "map"}
+        }
+      },
+      "JavaScriptUDF": {
+        "message": "google.cloud.bigquery.analyticshub.v1.JavaScriptUDF",
+        "members": {
+          "functionName": {"class": "scalar"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "LinkedResource": {
+        "message": "google.cloud.bigquery.analyticshub.v1.Subscription.LinkedResource",
+        "members": {
+          "linkedDataset": {"class": "oneof", "oneof": "reference"},
+          "linkedPubsubSubscription": {"class": "oneof", "oneof": "reference"},
+          "listing": {"class": "scalar"}
+        }
+      },
+      "ListDataExchangesResponse": {
+        "message": "google.cloud.bigquery.analyticshub.v1.ListDataExchangesResponse",
+        "members": {
+          "dataExchanges": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListListingsResponse": {
+        "message": "google.cloud.bigquery.analyticshub.v1.ListListingsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "listings": {"class": "repeated"}
+        }
+      },
+      "ListOrgDataExchangesResponse": {
+        "message": "google.cloud.bigquery.analyticshub.v1.ListOrgDataExchangesResponse",
+        "members": {
+          "dataExchanges": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListQueryTemplatesResponse": {
+        "message": "google.cloud.bigquery.analyticshub.v1.ListQueryTemplatesResponse",
+        "members": {
+          "queryTemplates": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSharedResourceSubscriptionsResponse": {
+        "message": "google.cloud.bigquery.analyticshub.v1.ListSharedResourceSubscriptionsResponse",
+        "members": {
+          "sharedResourceSubscriptions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSubscriptionsResponse": {
+        "message": "google.cloud.bigquery.analyticshub.v1.ListSubscriptionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "subscriptions": {"class": "repeated"}
+        }
+      },
+      "Listing": {
+        "message": "google.cloud.bigquery.analyticshub.v1.Listing",
+        "members": {
+          "primaryContact": {"class": "scalar"},
+          "discoveryType": {"class": "optional", "zero": "DISCOVERY_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "icon": {"class": "scalar"},
+          "documentation": {"class": "scalar"},
+          "logLinkedDatasetQueryUserEmail": {"class": "optional"},
+          "dataProvider": {"class": "message"},
+          "description": {"class": "scalar"},
+          "categories": {"class": "repeated"},
+          "requestAccess": {"class": "scalar"},
+          "allowOnlyMetadataSharing": {"class": "optional"},
+          "resourceType": {"class": "enum", "zero": "SHARED_RESOURCE_TYPE_UNSPECIFIED"},
+          "bigqueryDataset": {"class": "oneof", "oneof": "source"},
+          "pubsubTopic": {"class": "oneof", "oneof": "source"},
+          "displayName": {"class": "scalar"},
+          "restrictedExportConfig": {"class": "message"},
+          "storedProcedureConfig": {"class": "message"},
+          "publisher": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "commercialInfo": {"class": "optional"}
+        }
+      },
+      "MessageTransform": {
+        "message": "google.cloud.bigquery.analyticshub.v1.MessageTransform",
+        "members": {
+          "javascriptUdf": {"class": "oneof", "oneof": "transform"},
+          "enabled": {"class": "scalar"},
+          "disabled": {"class": "scalar"}
+        },
+        "unmatched": ["aiInference", "compression"]
+      },
+      "NoWrapper": {
+        "message": "google.cloud.bigquery.analyticshub.v1.PushConfig.NoWrapper",
+        "members": {
+          "writeMetadata": {"class": "scalar"}
+        }
+      },
+      "OidcToken": {
+        "message": "google.cloud.bigquery.analyticshub.v1.PushConfig.OidcToken",
+        "members": {
+          "audience": {"class": "scalar"},
+          "serviceAccountEmail": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.bigquery.analyticshub.v1.OperationMetadata",
+        "members": {
+          "target": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedCancellation": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "auditConfigs": {"class": "repeated"}
+        }
+      },
+      "PubSubTopicSource": {
+        "message": "google.cloud.bigquery.analyticshub.v1.Listing.PubSubTopicSource",
+        "members": {
+          "dataAffinityRegions": {"class": "repeated"},
+          "topic": {"class": "scalar"}
+        }
+      },
+      "Publisher": {
+        "message": "google.cloud.bigquery.analyticshub.v1.Publisher",
+        "members": {
+          "name": {"class": "scalar"},
+          "primaryContact": {"class": "scalar"}
+        }
+      },
+      "PushConfig": {
+        "message": "google.cloud.bigquery.analyticshub.v1.PushConfig",
+        "members": {
+          "pubsubWrapper": {"class": "oneof", "oneof": "wrapper"},
+          "pushEndpoint": {"class": "scalar"},
+          "noWrapper": {"class": "oneof", "oneof": "wrapper"},
+          "oidcToken": {"class": "oneof", "oneof": "authentication_method"},
+          "attributes": {"class": "map"}
+        }
+      },
+      "QueryTemplate": {
+        "message": "google.cloud.bigquery.analyticshub.v1.QueryTemplate",
+        "members": {
+          "documentation": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "routine": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "proposer": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "primaryContact": {"class": "scalar"}
+        },
+        "unmatched": ["encryptionConfiguration"]
+      },
+      "RefreshSubscriptionResponse": {
+        "message": "google.cloud.bigquery.analyticshub.v1.RefreshSubscriptionResponse",
+        "members": {
+          "subscription": {"class": "message"}
+        }
+      },
+      "Replica": {
+        "message": "google.cloud.bigquery.analyticshub.v1.Listing.BigQueryDatasetSource.Replica",
+        "members": {
+          "location": {"class": "scalar"},
+          "primaryState": {"class": "optional", "zero": "PRIMARY_STATE_UNSPECIFIED"},
+          "replicaState": {"class": "enum", "zero": "REPLICA_STATE_UNSPECIFIED"}
+        }
+      },
+      "RestrictedExportConfig": {
+        "message": "google.cloud.bigquery.analyticshub.v1.Listing.RestrictedExportConfig",
+        "members": {
+          "enabled": {"class": "scalar"},
+          "restrictQueryResult": {"class": "scalar"},
+          "restrictDirectTableAccess": {"class": "scalar"}
+        }
+      },
+      "RestrictedExportPolicy": {
+        "message": "google.cloud.bigquery.analyticshub.v1.Listing.BigQueryDatasetSource.RestrictedExportPolicy",
+        "members": {
+          "restrictQueryResult": {"class": "message", "wrapper": "BoolValue"},
+          "enabled": {"class": "message", "wrapper": "BoolValue"},
+          "restrictDirectTableAccess": {"class": "message", "wrapper": "BoolValue"}
+        }
+      },
+      "RetryPolicy": {
+        "message": "google.cloud.bigquery.analyticshub.v1.RetryPolicy",
+        "members": {
+          "maximumBackoff": {"class": "message", "wkt": "Duration"},
+          "minimumBackoff": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "RevokeSubscriptionRequest": {
+        "message": "google.cloud.bigquery.analyticshub.v1.RevokeSubscriptionRequest",
+        "members": {
+          "revokeCommercial": {"class": "scalar"}
+        }
+      },
+      "Routine": {
+        "message": "google.cloud.bigquery.analyticshub.v1.Routine",
+        "members": {
+          "definitionBody": {"class": "scalar"},
+          "routineType": {"class": "enum", "zero": "ROUTINE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "SelectedResource": {
+        "message": "google.cloud.bigquery.analyticshub.v1.Listing.BigQueryDatasetSource.SelectedResource",
+        "members": {
+          "table": {"class": "oneof", "oneof": "resource"},
+          "routine": {"class": "oneof", "oneof": "resource"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "SharingEnvironmentConfig": {
+        "message": "google.cloud.bigquery.analyticshub.v1.SharingEnvironmentConfig",
+        "members": {
+          "dcrExchangeConfig": {"class": "oneof", "oneof": "environment"},
+          "defaultExchangeConfig": {"class": "oneof", "oneof": "environment"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "StoredProcedureConfig": {
+        "message": "google.cloud.bigquery.analyticshub.v1.StoredProcedureConfig",
+        "members": {
+          "enabled": {"class": "scalar"},
+          "allowedStoredProcedureTypes": {"class": "repeated"}
+        }
+      },
+      "SubscribeDataExchangeRequest": {
+        "message": "google.cloud.bigquery.analyticshub.v1.SubscribeDataExchangeRequest",
+        "members": {
+          "subscriberContact": {"class": "scalar"},
+          "subscription": {"class": "scalar"},
+          "destination": {"class": "scalar"},
+          "destinationDataset": {"class": "message"}
+        }
+      },
+      "SubscribeDataExchangeResponse": {
+        "message": "google.cloud.bigquery.analyticshub.v1.SubscribeDataExchangeResponse",
+        "members": {
+          "subscription": {"class": "message"}
+        }
+      },
+      "SubscribeListingRequest": {
+        "message": "google.cloud.bigquery.analyticshub.v1.SubscribeListingRequest",
+        "members": {
+          "destinationPubsubSubscription": {"class": "oneof", "oneof": "destination"},
+          "destinationDataset": {"class": "oneof", "oneof": "destination"}
+        }
+      },
+      "SubscribeListingResponse": {
+        "message": "google.cloud.bigquery.analyticshub.v1.SubscribeListingResponse",
+        "members": {
+          "subscription": {"class": "message"}
+        }
+      },
+      "Subscription": {
+        "message": "google.cloud.bigquery.analyticshub.v1.Subscription",
+        "members": {
+          "organizationId": {"class": "scalar"},
+          "dataExchange": {"class": "oneof", "oneof": "resource_name"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "linkedDatasetMap": {"class": "map"},
+          "linkedResources": {"class": "repeated"},
+          "creationTime": {"class": "message", "wkt": "Timestamp"},
+          "organizationDisplayName": {"class": "scalar"},
+          "commercialInfo": {"class": "message"},
+          "destinationDataset": {"class": "message"},
+          "lastModifyTime": {"class": "message", "wkt": "Timestamp"},
+          "listing": {"class": "oneof", "oneof": "resource_name"},
+          "name": {"class": "scalar"},
+          "resourceType": {"class": "enum", "zero": "SHARED_RESOURCE_TYPE_UNSPECIFIED"},
+          "logLinkedDatasetQueryUserEmail": {"class": "optional"},
+          "subscriberContact": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "UnstructuredInference": {
+        "message": "google.pubsub.v1.AIInference.UnstructuredInference",
+        "members": {
+          "parameters": {"class": "message", "wkt": "Struct"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of analyticshub:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "analyticshub.projects.locations.dataExchanges.subscribe": {
+      "response": "SubscribeDataExchangeResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.bigquery.analyticshub.v1.AnalyticsHubService/SubscribeDataExchange",
+      "match": "path"
+    },
+    "analyticshub.projects.locations.subscriptions.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.bigquery.analyticshub.v1.AnalyticsHubService/DeleteSubscription",
+      "match": "path"
+    },
+    "analyticshub.projects.locations.subscriptions.refresh": {
+      "response": "RefreshSubscriptionResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.bigquery.analyticshub.v1.AnalyticsHubService/RefreshSubscription",
+      "match": "path"
+    }
+  }
+}

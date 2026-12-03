@@ -1,0 +1,1132 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of cloudchannel:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.channel.v1"
+    ],
+    "schemas": {
+      "GoogleCloudChannelV1ActivateEntitlementRequest": {
+        "message": "google.cloud.channel.v1.ActivateEntitlementRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1AdminUser": {
+        "message": "google.cloud.channel.v1.AdminUser",
+        "members": {
+          "email": {"class": "scalar"},
+          "givenName": {"class": "scalar"},
+          "familyName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1AssociationInfo": {
+        "message": "google.cloud.channel.v1.AssociationInfo",
+        "members": {
+          "baseEntitlement": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1BillableSku": {
+        "message": "google.cloud.channel.v1.BillableSku",
+        "members": {
+          "skuDisplayName": {"class": "scalar"},
+          "sku": {"class": "scalar"},
+          "serviceDisplayName": {"class": "scalar"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1BillingAccount": {
+        "message": "google.cloud.channel.v1.BillingAccount",
+        "members": {
+          "currencyCode": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "regionCode": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1BillingAccountPurchaseInfo": {
+        "message": "google.cloud.channel.v1.BillingAccountPurchaseInfo",
+        "members": {
+          "billingAccount": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1CancelEntitlementRequest": {
+        "message": "google.cloud.channel.v1.CancelEntitlementRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ChangeOfferRequest": {
+        "message": "google.cloud.channel.v1.ChangeOfferRequest",
+        "members": {
+          "offer": {"class": "scalar"},
+          "parameters": {"class": "repeated"},
+          "priceReferenceId": {"class": "scalar"},
+          "billingAccount": {"class": "scalar"},
+          "requestId": {"class": "scalar"},
+          "purchaseOrderId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ChangeParametersRequest": {
+        "message": "google.cloud.channel.v1.ChangeParametersRequest",
+        "members": {
+          "purchaseOrderId": {"class": "scalar"},
+          "requestId": {"class": "scalar"},
+          "parameters": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudChannelV1ChangeRenewalSettingsRequest": {
+        "message": "google.cloud.channel.v1.ChangeRenewalSettingsRequest",
+        "members": {
+          "renewalSettings": {"class": "message"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ChannelPartnerLink": {
+        "message": "google.cloud.channel.v1.ChannelPartnerLink",
+        "members": {
+          "name": {"class": "scalar"},
+          "linkState": {"class": "enum", "zero": "CHANNEL_PARTNER_LINK_STATE_UNSPECIFIED"},
+          "publicId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "inviteLinkUri": {"class": "scalar"},
+          "channelPartnerCloudIdentityInfo": {"class": "message"},
+          "resellerCloudIdentityId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ChannelPartnerRepricingConfig": {
+        "message": "google.cloud.channel.v1.ChannelPartnerRepricingConfig",
+        "members": {
+          "name": {"class": "scalar"},
+          "repricingConfig": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudChannelV1CheckCloudIdentityAccountsExistRequest": {
+        "message": "google.cloud.channel.v1.CheckCloudIdentityAccountsExistRequest",
+        "members": {
+          "primaryAdminEmail": {"class": "scalar"},
+          "domain": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1CheckCloudIdentityAccountsExistResponse": {
+        "message": "google.cloud.channel.v1.CheckCloudIdentityAccountsExistResponse",
+        "members": {
+          "cloudIdentityAccounts": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudChannelV1CloudIdentityCustomerAccount": {
+        "message": "google.cloud.channel.v1.CloudIdentityCustomerAccount",
+        "members": {
+          "customerCloudIdentityId": {"class": "scalar"},
+          "customerName": {"class": "scalar"},
+          "existing": {"class": "scalar"},
+          "customerType": {"class": "enum", "zero": "CUSTOMER_TYPE_UNSPECIFIED"},
+          "channelPartnerCloudIdentityId": {"class": "scalar"},
+          "owned": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1CloudIdentityInfo": {
+        "message": "google.cloud.channel.v1.CloudIdentityInfo",
+        "members": {
+          "phoneNumber": {"class": "scalar"},
+          "isDomainVerified": {"class": "scalar"},
+          "primaryDomain": {"class": "scalar"},
+          "customerType": {"class": "enum", "zero": "CUSTOMER_TYPE_UNSPECIFIED"},
+          "languageCode": {"class": "scalar"},
+          "adminConsoleUri": {"class": "scalar"},
+          "eduData": {"class": "message"},
+          "alternateEmail": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1Column": {
+        "message": "google.cloud.channel.v1.Column",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "columnId": {"class": "scalar"},
+          "dataType": {"class": "enum", "zero": "DATA_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudChannelV1CommitmentSettings": {
+        "message": "google.cloud.channel.v1.CommitmentSettings",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "renewalSettings": {"class": "message"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudChannelV1ConditionalOverride": {
+        "message": "google.cloud.channel.v1.ConditionalOverride",
+        "members": {
+          "repricingCondition": {"class": "message"},
+          "rebillingBasis": {"class": "enum", "zero": "REBILLING_BASIS_UNSPECIFIED"},
+          "adjustment": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1Constraints": {
+        "message": "google.cloud.channel.v1.Constraints",
+        "members": {
+          "customerConstraints": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1ContactInfo": {
+        "message": "google.cloud.channel.v1.ContactInfo",
+        "members": {
+          "phone": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "lastName": {"class": "scalar"},
+          "firstName": {"class": "scalar"},
+          "email": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1CreateEntitlementRequest": {
+        "message": "google.cloud.channel.v1.CreateEntitlementRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "entitlement": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1Customer": {
+        "message": "google.cloud.channel.v1.Customer",
+        "members": {
+          "domain": {"class": "scalar"},
+          "customerAttestationState": {"class": "enum", "zero": "CUSTOMER_ATTESTATION_STATE_UNSPECIFIED"},
+          "correlationId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "cloudIdentityInfo": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "alternateEmail": {"class": "scalar"},
+          "orgPostalAddress": {"class": "message"},
+          "primaryContactInfo": {"class": "message"},
+          "channelPartnerId": {"class": "scalar"},
+          "orgDisplayName": {"class": "scalar"},
+          "languageCode": {"class": "scalar"},
+          "cloudIdentityId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1CustomerConstraints": {
+        "message": "google.cloud.channel.v1.CustomerConstraints",
+        "members": {
+          "allowedCustomerTypes": {"class": "repeated"},
+          "allowedRegions": {"class": "repeated"},
+          "promotionalOrderTypes": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudChannelV1CustomerEvent": {
+        "message": "google.cloud.channel.v1.CustomerEvent",
+        "members": {
+          "customer": {"class": "scalar"},
+          "eventType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudChannelV1CustomerRepricingConfig": {
+        "message": "google.cloud.channel.v1.CustomerRepricingConfig",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "repricingConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1DateRange": {
+        "message": "google.cloud.channel.v1.DateRange",
+        "members": {
+          "usageEndDateTime": {"class": "message"},
+          "invoiceStartDate": {"class": "message"},
+          "invoiceEndDate": {"class": "message"},
+          "usageStartDateTime": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1DiscountComponent": {
+        "message": "google.cloud.channel.v1.DiscountComponent",
+        "members": {
+          "discountAbsolute": {"class": "oneof", "oneof": "discount_value"},
+          "discountType": {"class": "enum", "zero": "DISCOUNT_TYPE_UNSPECIFIED"},
+          "discountPercentage": {"class": "oneof", "oneof": "discount_value"}
+        }
+      },
+      "GoogleCloudChannelV1EduData": {
+        "message": "google.cloud.channel.v1.EduData",
+        "members": {
+          "website": {"class": "scalar"},
+          "instituteSize": {"class": "enum", "zero": "INSTITUTE_SIZE_UNSPECIFIED"},
+          "instituteType": {"class": "enum", "zero": "INSTITUTE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudChannelV1Entitlement": {
+        "message": "google.cloud.channel.v1.Entitlement",
+        "members": {
+          "parameters": {"class": "repeated"},
+          "associationInfo": {"class": "message"},
+          "provisionedService": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "suspensionReasons": {"class": "repeated"},
+          "billingAccount": {"class": "scalar"},
+          "trialSettings": {"class": "message"},
+          "commitmentSettings": {"class": "message"},
+          "offer": {"class": "scalar"},
+          "purchaseOrderId": {"class": "scalar"},
+          "provisioningState": {"class": "enum", "zero": "PROVISIONING_STATE_UNSPECIFIED"},
+          "priceReferenceId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1EntitlementChange": {
+        "message": "google.cloud.channel.v1.EntitlementChange",
+        "members": {
+          "activationReason": {"class": "oneof", "oneof": "change_reason", "zero": "ACTIVATION_REASON_UNSPECIFIED"},
+          "parameters": {"class": "repeated"},
+          "offer": {"class": "scalar"},
+          "changeType": {"class": "enum", "zero": "CHANGE_TYPE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "cancellationReason": {"class": "oneof", "oneof": "change_reason", "zero": "CANCELLATION_REASON_UNSPECIFIED"},
+          "suspensionReason": {"class": "oneof", "oneof": "change_reason", "zero": "SUSPENSION_REASON_UNSPECIFIED"},
+          "otherChangeReason": {"class": "oneof", "oneof": "change_reason"},
+          "operator": {"class": "scalar"},
+          "operatorType": {"class": "enum", "zero": "OPERATOR_TYPE_UNSPECIFIED"},
+          "provisionedService": {"class": "message"},
+          "entitlement": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1EntitlementEvent": {
+        "message": "google.cloud.channel.v1.EntitlementEvent",
+        "members": {
+          "entitlement": {"class": "scalar"},
+          "eventType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudChannelV1FetchReportResultsRequest": {
+        "message": "google.cloud.channel.v1.FetchReportResultsRequest",
+        "members": {
+          "pageSize": {"class": "scalar"},
+          "pageToken": {"class": "scalar"},
+          "partitionKeys": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudChannelV1FetchReportResultsResponse": {
+        "message": "google.cloud.channel.v1.FetchReportResultsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "rows": {"class": "repeated"},
+          "reportMetadata": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1ImportCustomerRequest": {
+        "message": "google.cloud.channel.v1.ImportCustomerRequest",
+        "members": {
+          "channelPartnerId": {"class": "scalar"},
+          "domain": {"class": "oneof", "oneof": "customer_identity"},
+          "cloudIdentityId": {"class": "oneof", "oneof": "customer_identity"},
+          "primaryAdminEmail": {"class": "oneof", "oneof": "customer_identity"},
+          "overwriteIfExists": {"class": "scalar"},
+          "customer": {"class": "scalar"},
+          "authToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ListChannelPartnerLinksResponse": {
+        "message": "google.cloud.channel.v1.ListChannelPartnerLinksResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "channelPartnerLinks": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudChannelV1ListChannelPartnerRepricingConfigsResponse": {
+        "message": "google.cloud.channel.v1.ListChannelPartnerRepricingConfigsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "channelPartnerRepricingConfigs": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudChannelV1ListCustomerRepricingConfigsResponse": {
+        "message": "google.cloud.channel.v1.ListCustomerRepricingConfigsResponse",
+        "members": {
+          "customerRepricingConfigs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ListCustomersResponse": {
+        "message": "google.cloud.channel.v1.ListCustomersResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "customers": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudChannelV1ListEntitlementChangesResponse": {
+        "message": "google.cloud.channel.v1.ListEntitlementChangesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "entitlementChanges": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudChannelV1ListEntitlementsResponse": {
+        "message": "google.cloud.channel.v1.ListEntitlementsResponse",
+        "members": {
+          "entitlements": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ListOffersResponse": {
+        "message": "google.cloud.channel.v1.ListOffersResponse",
+        "members": {
+          "offers": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ListProductsResponse": {
+        "message": "google.cloud.channel.v1.ListProductsResponse",
+        "members": {
+          "products": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ListPurchasableOffersResponse": {
+        "message": "google.cloud.channel.v1.ListPurchasableOffersResponse",
+        "members": {
+          "purchasableOffers": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ListPurchasableSkusResponse": {
+        "message": "google.cloud.channel.v1.ListPurchasableSkusResponse",
+        "members": {
+          "purchasableSkus": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ListReportsResponse": {
+        "message": "google.cloud.channel.v1.ListReportsResponse",
+        "members": {
+          "reports": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ListSkuGroupBillableSkusResponse": {
+        "message": "google.cloud.channel.v1.ListSkuGroupBillableSkusResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "billableSkus": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudChannelV1ListSkuGroupsResponse": {
+        "message": "google.cloud.channel.v1.ListSkuGroupsResponse",
+        "members": {
+          "skuGroups": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ListSkusResponse": {
+        "message": "google.cloud.channel.v1.ListSkusResponse",
+        "members": {
+          "skus": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ListSubscribersResponse": {
+        "message": "google.cloud.channel.v1.ListSubscribersResponse",
+        "members": {
+          "serviceAccounts": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "topic": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ListTransferableOffersRequest": {
+        "message": "google.cloud.channel.v1.ListTransferableOffersRequest",
+        "members": {
+          "pageToken": {"class": "scalar"},
+          "customerName": {"class": "oneof", "oneof": "transferred_customer_identity"},
+          "languageCode": {"class": "scalar"},
+          "billingAccount": {"class": "scalar"},
+          "pageSize": {"class": "scalar"},
+          "sku": {"class": "scalar"},
+          "cloudIdentityId": {"class": "oneof", "oneof": "transferred_customer_identity"}
+        }
+      },
+      "GoogleCloudChannelV1ListTransferableOffersResponse": {
+        "message": "google.cloud.channel.v1.ListTransferableOffersResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "transferableOffers": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudChannelV1ListTransferableSkusRequest": {
+        "message": "google.cloud.channel.v1.ListTransferableSkusRequest",
+        "members": {
+          "customerName": {"class": "oneof", "oneof": "transferred_customer_identity"},
+          "pageSize": {"class": "scalar"},
+          "cloudIdentityId": {"class": "oneof", "oneof": "transferred_customer_identity"},
+          "languageCode": {"class": "scalar"},
+          "authToken": {"class": "scalar"},
+          "pageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ListTransferableSkusResponse": {
+        "message": "google.cloud.channel.v1.ListTransferableSkusResponse",
+        "members": {
+          "transferableSkus": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1MarketingInfo": {
+        "message": "google.cloud.channel.v1.MarketingInfo",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "defaultLogo": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1Media": {
+        "message": "google.cloud.channel.v1.Media",
+        "members": {
+          "content": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "MEDIA_TYPE_UNSPECIFIED"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1Offer": {
+        "message": "google.cloud.channel.v1.Offer",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "dealCode": {"class": "scalar"},
+          "marketingInfo": {"class": "message"},
+          "parameterDefinitions": {"class": "repeated"},
+          "constraints": {"class": "message"},
+          "plan": {"class": "message"},
+          "priceByResources": {"class": "repeated"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "sku": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1OperationMetadata": {
+        "message": "google.cloud.channel.v1.OperationMetadata",
+        "members": {
+          "operationType": {"class": "enum", "zero": "OPERATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudChannelV1Parameter": {
+        "message": "google.cloud.channel.v1.Parameter",
+        "members": {
+          "editable": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "value": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1ParameterDefinition": {
+        "message": "google.cloud.channel.v1.ParameterDefinition",
+        "members": {
+          "optional": {"class": "scalar"},
+          "parameterType": {"class": "enum", "zero": "PARAMETER_TYPE_UNSPECIFIED"},
+          "allowedValues": {"class": "repeated"},
+          "maxValue": {"class": "message"},
+          "name": {"class": "scalar"},
+          "minValue": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1PercentageAdjustment": {
+        "message": "google.cloud.channel.v1.PercentageAdjustment",
+        "members": {
+          "percentage": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1Period": {
+        "message": "google.cloud.channel.v1.Period",
+        "members": {
+          "periodType": {"class": "enum", "zero": "PERIOD_TYPE_UNSPECIFIED"},
+          "duration": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1Plan": {
+        "message": "google.cloud.channel.v1.Plan",
+        "members": {
+          "paymentType": {"class": "enum", "zero": "PAYMENT_TYPE_UNSPECIFIED"},
+          "trialPeriod": {"class": "message"},
+          "paymentPlan": {"class": "enum", "zero": "PAYMENT_PLAN_UNSPECIFIED"},
+          "billingAccount": {"class": "scalar"},
+          "paymentCycle": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1Price": {
+        "message": "google.cloud.channel.v1.Price",
+        "members": {
+          "externalPriceUri": {"class": "scalar"},
+          "pricePeriod": {"class": "message"},
+          "basePrice": {"class": "message"},
+          "discount": {"class": "scalar"},
+          "effectivePrice": {"class": "message"},
+          "discountComponents": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudChannelV1PriceByResource": {
+        "message": "google.cloud.channel.v1.PriceByResource",
+        "members": {
+          "pricePhases": {"class": "repeated"},
+          "price": {"class": "message"},
+          "resourceType": {"class": "enum", "zero": "RESOURCE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudChannelV1PricePhase": {
+        "message": "google.cloud.channel.v1.PricePhase",
+        "members": {
+          "periodType": {"class": "enum", "zero": "PERIOD_TYPE_UNSPECIFIED"},
+          "lastPeriod": {"class": "scalar"},
+          "firstPeriod": {"class": "scalar"},
+          "price": {"class": "message"},
+          "priceTiers": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudChannelV1PriceTier": {
+        "message": "google.cloud.channel.v1.PriceTier",
+        "members": {
+          "lastResource": {"class": "scalar"},
+          "price": {"class": "message"},
+          "firstResource": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1Product": {
+        "message": "google.cloud.channel.v1.Product",
+        "members": {
+          "marketingInfo": {"class": "message"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ProvisionCloudIdentityRequest": {
+        "message": "google.cloud.channel.v1.ProvisionCloudIdentityRequest",
+        "members": {
+          "validateOnly": {"class": "scalar"},
+          "user": {"class": "message"},
+          "cloudIdentityInfo": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1ProvisionedService": {
+        "message": "google.cloud.channel.v1.ProvisionedService",
+        "members": {
+          "provisioningId": {"class": "scalar"},
+          "skuId": {"class": "scalar"},
+          "productId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1PurchasableOffer": {
+        "message": "google.cloud.channel.v1.PurchasableOffer",
+        "members": {
+          "offer": {"class": "message"},
+          "priceReferenceId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1PurchasableSku": {
+        "message": "google.cloud.channel.v1.PurchasableSku",
+        "members": {
+          "sku": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1QueryEligibleBillingAccountsResponse": {
+        "message": "google.cloud.channel.v1.QueryEligibleBillingAccountsResponse",
+        "members": {
+          "skuPurchaseGroups": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudChannelV1RegisterSubscriberRequest": {
+        "message": "google.cloud.channel.v1.RegisterSubscriberRequest",
+        "members": {
+          "integrator": {"class": "optional"},
+          "serviceAccount": {"class": "scalar"},
+          "account": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1RegisterSubscriberResponse": {
+        "message": "google.cloud.channel.v1.RegisterSubscriberResponse",
+        "members": {
+          "topic": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1RenewalSettings": {
+        "message": "google.cloud.channel.v1.RenewalSettings",
+        "members": {
+          "enableRenewal": {"class": "scalar"},
+          "paymentCycle": {"class": "message"},
+          "paymentPlan": {"class": "enum", "zero": "PAYMENT_PLAN_UNSPECIFIED"},
+          "resizeUnitCount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1Report": {
+        "message": "google.cloud.channel.v1.Report",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "columns": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1ReportJob": {
+        "message": "google.cloud.channel.v1.ReportJob",
+        "members": {
+          "name": {"class": "scalar"},
+          "reportStatus": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1ReportResultsMetadata": {
+        "message": "google.cloud.channel.v1.ReportResultsMetadata",
+        "members": {
+          "report": {"class": "message"},
+          "rowCount": {"class": "scalar"},
+          "dateRange": {"class": "message"},
+          "precedingDateRange": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1ReportStatus": {
+        "message": "google.cloud.channel.v1.ReportStatus",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudChannelV1ReportValue": {
+        "message": "google.cloud.channel.v1.ReportValue",
+        "members": {
+          "dateTimeValue": {"class": "oneof", "oneof": "value"},
+          "decimalValue": {"class": "oneof", "oneof": "value"},
+          "moneyValue": {"class": "oneof", "oneof": "value"},
+          "intValue": {"class": "oneof", "oneof": "value"},
+          "dateValue": {"class": "oneof", "oneof": "value"},
+          "stringValue": {"class": "oneof", "oneof": "value"}
+        }
+      },
+      "GoogleCloudChannelV1RepricingAdjustment": {
+        "message": "google.cloud.channel.v1.RepricingAdjustment",
+        "members": {
+          "percentageAdjustment": {"class": "oneof", "oneof": "adjustment"}
+        }
+      },
+      "GoogleCloudChannelV1RepricingCondition": {
+        "message": "google.cloud.channel.v1.RepricingCondition",
+        "members": {
+          "skuGroupCondition": {"class": "oneof", "oneof": "condition"}
+        }
+      },
+      "GoogleCloudChannelV1RepricingConfig": {
+        "message": "google.cloud.channel.v1.RepricingConfig",
+        "members": {
+          "conditionalOverrides": {"class": "repeated"},
+          "rebillingBasis": {"class": "enum", "zero": "REBILLING_BASIS_UNSPECIFIED"},
+          "effectiveInvoiceMonth": {"class": "message"},
+          "channelPartnerGranularity": {"class": "oneof", "oneof": "granularity"},
+          "adjustment": {"class": "message"},
+          "entitlementGranularity": {"class": "oneof", "oneof": "granularity"}
+        }
+      },
+      "GoogleCloudChannelV1RepricingConfigEntitlementGranularity": {
+        "message": "google.cloud.channel.v1.RepricingConfig.EntitlementGranularity",
+        "members": {
+          "entitlement": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1Row": {
+        "message": "google.cloud.channel.v1.Row",
+        "members": {
+          "values": {"class": "repeated"},
+          "partitionKey": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1RunReportJobRequest": {
+        "message": "google.cloud.channel.v1.RunReportJobRequest",
+        "members": {
+          "filter": {"class": "scalar"},
+          "languageCode": {"class": "scalar"},
+          "dateRange": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1RunReportJobResponse": {
+        "message": "google.cloud.channel.v1.RunReportJobResponse",
+        "members": {
+          "reportMetadata": {"class": "message"},
+          "reportJob": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1Sku": {
+        "message": "google.cloud.channel.v1.Sku",
+        "members": {
+          "name": {"class": "scalar"},
+          "product": {"class": "message"},
+          "marketingInfo": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1SkuGroup": {
+        "message": "google.cloud.channel.v1.SkuGroup",
+        "members": {
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1SkuGroupCondition": {
+        "message": "google.cloud.channel.v1.SkuGroupCondition",
+        "members": {
+          "skuGroup": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1SkuPurchaseGroup": {
+        "message": "google.cloud.channel.v1.SkuPurchaseGroup",
+        "members": {
+          "billingAccountPurchaseInfos": {"class": "repeated"},
+          "skus": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudChannelV1StartPaidServiceRequest": {
+        "message": "google.cloud.channel.v1.StartPaidServiceRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1SubscriberEvent": {
+        "message": "google.cloud.channel.v1.SubscriberEvent",
+        "members": {
+          "customerEvent": {"class": "oneof", "oneof": "event"},
+          "entitlementEvent": {"class": "oneof", "oneof": "event"}
+        }
+      },
+      "GoogleCloudChannelV1SuspendEntitlementRequest": {
+        "message": "google.cloud.channel.v1.SuspendEntitlementRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1TransferEligibility": {
+        "message": "google.cloud.channel.v1.TransferEligibility",
+        "members": {
+          "ineligibilityReason": {"class": "enum", "zero": "REASON_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "isEligible": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1TransferEntitlementsRequest": {
+        "message": "google.cloud.channel.v1.TransferEntitlementsRequest",
+        "members": {
+          "entitlements": {"class": "repeated"},
+          "authToken": {"class": "scalar"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1TransferEntitlementsResponse": {
+        "message": "google.cloud.channel.v1.TransferEntitlementsResponse",
+        "members": {
+          "entitlements": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudChannelV1TransferEntitlementsToGoogleRequest": {
+        "message": "google.cloud.channel.v1.TransferEntitlementsToGoogleRequest",
+        "members": {
+          "entitlements": {"class": "repeated"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1TransferableOffer": {
+        "message": "google.cloud.channel.v1.TransferableOffer",
+        "members": {
+          "offer": {"class": "message"},
+          "priceReferenceId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1TransferableSku": {
+        "message": "google.cloud.channel.v1.TransferableSku",
+        "members": {
+          "transferEligibility": {"class": "message"},
+          "legacySku": {"class": "message"},
+          "sku": {"class": "message"}
+        }
+      },
+      "GoogleCloudChannelV1TrialSettings": {
+        "message": "google.cloud.channel.v1.TrialSettings",
+        "members": {
+          "trial": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudChannelV1UnregisterSubscriberRequest": {
+        "message": "google.cloud.channel.v1.UnregisterSubscriberRequest",
+        "members": {
+          "integrator": {"class": "optional"},
+          "account": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1UnregisterSubscriberResponse": {
+        "message": "google.cloud.channel.v1.UnregisterSubscriberResponse",
+        "members": {
+          "topic": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudChannelV1UpdateChannelPartnerLinkRequest": {
+        "message": "google.cloud.channel.v1.UpdateChannelPartnerLinkRequest",
+        "members": {
+          "channelPartnerLink": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "GoogleCloudChannelV1Value": {
+        "message": "google.cloud.channel.v1.Value",
+        "members": {
+          "int64Value": {"class": "oneof", "oneof": "kind"},
+          "protoValue": {"class": "oneof", "wkt": "Any", "oneof": "kind"},
+          "doubleValue": {"class": "oneof", "oneof": "kind"},
+          "stringValue": {"class": "oneof", "oneof": "kind"},
+          "boolValue": {"class": "oneof", "oneof": "kind"}
+        }
+      },
+      "GoogleCloudChannelV1alpha1AssociationInfo": {
+        "message": null,
+        "unmatched": ["baseEntitlement"]
+      },
+      "GoogleCloudChannelV1alpha1ChannelPartnerEvent": {
+        "message": null,
+        "unmatched": ["channelPartner", "eventType"]
+      },
+      "GoogleCloudChannelV1alpha1Column": {
+        "message": null,
+        "unmatched": ["columnId", "dataType", "displayName"]
+      },
+      "GoogleCloudChannelV1alpha1CommitmentSettings": {
+        "message": null,
+        "unmatched": ["endTime", "renewalSettings", "startTime"]
+      },
+      "GoogleCloudChannelV1alpha1CustomerEvent": {
+        "message": null,
+        "unmatched": ["customer", "eventType"]
+      },
+      "GoogleCloudChannelV1alpha1DateRange": {
+        "message": null,
+        "unmatched": ["invoiceEndDate", "invoiceStartDate", "usageEndDateTime", "usageStartDateTime"]
+      },
+      "GoogleCloudChannelV1alpha1Entitlement": {
+        "message": null,
+        "unmatched": ["assignedUnits", "associationInfo", "billingAccount", "channelPartnerId", "commitmentSettings", "createTime", "maxUnits", "name", "numUnits", "offer", "parameters", "priceReferenceId", "provisionedService", "provisioningState", "purchaseOrderId", "suspensionReasons", "trialSettings", "updateTime"]
+      },
+      "GoogleCloudChannelV1alpha1EntitlementEvent": {
+        "message": null,
+        "unmatched": ["entitlement", "eventType"]
+      },
+      "GoogleCloudChannelV1alpha1OperationMetadata": {
+        "message": null,
+        "unmatched": ["operationType"]
+      },
+      "GoogleCloudChannelV1alpha1OpportunityEvent": {
+        "message": null,
+        "unmatched": ["eventType", "opportunity", "partner"]
+      },
+      "GoogleCloudChannelV1alpha1Parameter": {
+        "message": null,
+        "unmatched": ["editable", "name", "value"]
+      },
+      "GoogleCloudChannelV1alpha1Period": {
+        "message": null,
+        "unmatched": ["duration", "periodType"]
+      },
+      "GoogleCloudChannelV1alpha1ProvisionedService": {
+        "message": null,
+        "unmatched": ["productId", "provisioningId", "skuId"]
+      },
+      "GoogleCloudChannelV1alpha1RenewalSettings": {
+        "message": null,
+        "unmatched": ["disableCommitment", "enableRenewal", "paymentCycle", "paymentOption", "paymentPlan", "resizeUnitCount", "scheduledRenewalOffer"]
+      },
+      "GoogleCloudChannelV1alpha1Report": {
+        "message": null,
+        "unmatched": ["columns", "description", "displayName", "name"]
+      },
+      "GoogleCloudChannelV1alpha1ReportJob": {
+        "message": null,
+        "unmatched": ["name", "reportStatus"]
+      },
+      "GoogleCloudChannelV1alpha1ReportResultsMetadata": {
+        "message": null,
+        "unmatched": ["dateRange", "precedingDateRange", "report", "rowCount"]
+      },
+      "GoogleCloudChannelV1alpha1ReportStatus": {
+        "message": null,
+        "unmatched": ["endTime", "startTime", "state"]
+      },
+      "GoogleCloudChannelV1alpha1RunReportJobResponse": {
+        "message": null,
+        "unmatched": ["reportJob", "reportMetadata"]
+      },
+      "GoogleCloudChannelV1alpha1SubscriberEvent": {
+        "message": null,
+        "unmatched": ["channelPartnerEvent", "customerEvent", "entitlementEvent", "opportunityEvent"]
+      },
+      "GoogleCloudChannelV1alpha1TransferEntitlementsResponse": {
+        "message": null,
+        "unmatched": ["entitlements"]
+      },
+      "GoogleCloudChannelV1alpha1TrialSettings": {
+        "message": null,
+        "unmatched": ["endTime", "trial"]
+      },
+      "GoogleCloudChannelV1alpha1Value": {
+        "message": null,
+        "unmatched": ["boolValue", "doubleValue", "int64Value", "protoValue", "stringValue"]
+      },
+      "GoogleLongrunningListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "GoogleLongrunningOperation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "GoogleRpcStatus": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "GoogleTypeDate": {
+        "message": "google.type.Date",
+        "members": {
+          "day": {"class": "scalar"},
+          "month": {"class": "scalar"},
+          "year": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeDateTime": {
+        "message": "google.type.DateTime",
+        "members": {
+          "hours": {"class": "scalar"},
+          "minutes": {"class": "scalar"},
+          "seconds": {"class": "scalar"},
+          "year": {"class": "scalar"},
+          "nanos": {"class": "scalar"},
+          "day": {"class": "scalar"},
+          "utcOffset": {"class": "oneof", "wkt": "Duration", "oneof": "time_offset"},
+          "timeZone": {"class": "oneof", "oneof": "time_offset"},
+          "month": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeDecimal": {
+        "message": "google.type.Decimal",
+        "members": {
+          "value": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeMoney": {
+        "message": "google.type.Money",
+        "members": {
+          "units": {"class": "scalar"},
+          "currencyCode": {"class": "scalar"},
+          "nanos": {"class": "scalar"}
+        }
+      },
+      "GoogleTypePostalAddress": {
+        "message": "google.type.PostalAddress",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "sortingCode": {"class": "scalar"},
+          "administrativeArea": {"class": "scalar"},
+          "locality": {"class": "scalar"},
+          "postalCode": {"class": "scalar"},
+          "addressLines": {"class": "repeated"},
+          "revision": {"class": "scalar"},
+          "recipients": {"class": "repeated"},
+          "sublocality": {"class": "scalar"},
+          "regionCode": {"class": "scalar"},
+          "organization": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeTimeZone": {
+        "message": "google.type.TimeZone",
+        "members": {
+          "id": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of cloudchannel:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "cloudchannel.accounts.customers.entitlements.activate": {
+      "response": "GoogleCloudChannelV1Entitlement",
+      "metadata": "GoogleCloudChannelV1OperationMetadata",
+      "rpc": "google.cloud.channel.v1.CloudChannelService/ActivateEntitlement",
+      "match": "path"
+    },
+    "cloudchannel.accounts.customers.entitlements.cancel": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudChannelV1OperationMetadata",
+      "rpc": "google.cloud.channel.v1.CloudChannelService/CancelEntitlement",
+      "match": "path"
+    },
+    "cloudchannel.accounts.customers.entitlements.changeOffer": {
+      "response": "GoogleCloudChannelV1Entitlement",
+      "metadata": "GoogleCloudChannelV1OperationMetadata",
+      "rpc": "google.cloud.channel.v1.CloudChannelService/ChangeOffer",
+      "match": "path"
+    },
+    "cloudchannel.accounts.customers.entitlements.changeParameters": {
+      "response": "GoogleCloudChannelV1Entitlement",
+      "metadata": "GoogleCloudChannelV1OperationMetadata",
+      "rpc": "google.cloud.channel.v1.CloudChannelService/ChangeParameters",
+      "match": "path"
+    },
+    "cloudchannel.accounts.customers.entitlements.changeRenewalSettings": {
+      "response": "GoogleCloudChannelV1Entitlement",
+      "metadata": "GoogleCloudChannelV1OperationMetadata",
+      "rpc": "google.cloud.channel.v1.CloudChannelService/ChangeRenewalSettings",
+      "match": "path"
+    },
+    "cloudchannel.accounts.customers.entitlements.create": {
+      "response": "GoogleCloudChannelV1Entitlement",
+      "metadata": "GoogleCloudChannelV1OperationMetadata",
+      "rpc": "google.cloud.channel.v1.CloudChannelService/CreateEntitlement",
+      "match": "path"
+    },
+    "cloudchannel.accounts.customers.entitlements.startPaidService": {
+      "response": "GoogleCloudChannelV1Entitlement",
+      "metadata": "GoogleCloudChannelV1OperationMetadata",
+      "rpc": "google.cloud.channel.v1.CloudChannelService/StartPaidService",
+      "match": "path"
+    },
+    "cloudchannel.accounts.customers.entitlements.suspend": {
+      "response": "GoogleCloudChannelV1Entitlement",
+      "metadata": "GoogleCloudChannelV1OperationMetadata",
+      "rpc": "google.cloud.channel.v1.CloudChannelService/SuspendEntitlement",
+      "match": "path"
+    },
+    "cloudchannel.accounts.customers.provisionCloudIdentity": {
+      "response": "GoogleCloudChannelV1Customer",
+      "metadata": "GoogleCloudChannelV1OperationMetadata",
+      "rpc": "google.cloud.channel.v1.CloudChannelService/ProvisionCloudIdentity",
+      "match": "path"
+    },
+    "cloudchannel.accounts.customers.transferEntitlements": {
+      "response": "GoogleCloudChannelV1TransferEntitlementsResponse",
+      "metadata": "GoogleCloudChannelV1OperationMetadata",
+      "rpc": "google.cloud.channel.v1.CloudChannelService/TransferEntitlements",
+      "match": "path"
+    },
+    "cloudchannel.accounts.customers.transferEntitlementsToGoogle": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GoogleCloudChannelV1OperationMetadata",
+      "rpc": "google.cloud.channel.v1.CloudChannelService/TransferEntitlementsToGoogle",
+      "match": "path"
+    },
+    "cloudchannel.accounts.reports.run": {
+      "response": "GoogleCloudChannelV1RunReportJobResponse",
+      "metadata": "GoogleCloudChannelV1OperationMetadata",
+      "rpc": "google.cloud.channel.v1.CloudChannelReportsService/RunReportJob",
+      "match": "path"
+    }
+  }
+}

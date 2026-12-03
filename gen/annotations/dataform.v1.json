@@ -1,0 +1,1042 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of dataform:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.dataform.v1"
+    ],
+    "schemas": {
+      "ActionErrorTable": {
+        "message": "google.cloud.dataform.v1.WorkflowInvocationAction.DataPreparationAction.ActionErrorTable",
+        "members": {
+          "retentionDays": {"class": "scalar"},
+          "target": {"class": "message"}
+        }
+      },
+      "ActionIncrementalLoadMode": {
+        "message": "google.cloud.dataform.v1.WorkflowInvocationAction.DataPreparationAction.ActionIncrementalLoadMode",
+        "members": {
+          "column": {"class": "scalar"}
+        }
+      },
+      "ActionLoadConfig": {
+        "message": "google.cloud.dataform.v1.WorkflowInvocationAction.DataPreparationAction.ActionLoadConfig",
+        "members": {
+          "append": {"class": "oneof", "oneof": "mode"},
+          "replace": {"class": "oneof", "oneof": "mode"},
+          "unique": {"class": "oneof", "oneof": "mode"},
+          "maximum": {"class": "oneof", "oneof": "mode"}
+        }
+      },
+      "ActionSqlDefinition": {
+        "message": "google.cloud.dataform.v1.WorkflowInvocationAction.DataPreparationAction.ActionSqlDefinition",
+        "members": {
+          "query": {"class": "scalar"},
+          "loadConfig": {"class": "message"},
+          "errorTable": {"class": "message"}
+        }
+      },
+      "Assertion": {
+        "message": "google.cloud.dataform.v1.CompilationResultAction.Assertion",
+        "members": {
+          "parentAction": {"class": "message"},
+          "tags": {"class": "repeated"},
+          "disabled": {"class": "scalar"},
+          "dependencyTargets": {"class": "repeated"},
+          "relationDescriptor": {"class": "message"},
+          "selectQuery": {"class": "scalar"}
+        }
+      },
+      "BigQueryAction": {
+        "message": "google.cloud.dataform.v1.WorkflowInvocationAction.BigQueryAction",
+        "members": {
+          "jobId": {"class": "scalar"},
+          "sqlScript": {"class": "scalar"}
+        }
+      },
+      "BigQueryUnitTest": {
+        "message": "google.cloud.dataform.v1.CompilationResultAction.BigQueryUnitTest",
+        "members": {
+          "tags": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "expectedOutputQuery": {"class": "scalar"},
+          "disabled": {"class": "scalar"},
+          "testQuery": {"class": "scalar"},
+          "dependencyTargets": {"class": "repeated"}
+        }
+      },
+      "BigQueryUnitTestAction": {
+        "message": "google.cloud.dataform.v1.WorkflowInvocationAction.BigQueryUnitTestAction",
+        "members": {
+          "expectedResultsJobId": {"class": "scalar"},
+          "actualResultsJobId": {"class": "scalar"},
+          "actualResultsSqlScript": {"class": "scalar"},
+          "totalProcessedBytes": {"class": "scalar"},
+          "expectedResultsSqlScript": {"class": "scalar"},
+          "totalBilledBytes": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"},
+          "condition": {"class": "message"}
+        }
+      },
+      "CodeCompilationConfig": {
+        "message": "google.cloud.dataform.v1.CodeCompilationConfig",
+        "members": {
+          "schemaSuffix": {"class": "scalar"},
+          "tablePrefix": {"class": "scalar"},
+          "defaultSchema": {"class": "scalar"},
+          "defaultLocation": {"class": "scalar"},
+          "databaseSuffix": {"class": "scalar"},
+          "assertionSchema": {"class": "scalar"},
+          "defaultDatabase": {"class": "scalar"},
+          "builtinAssertionNamePrefix": {"class": "scalar"},
+          "vars": {"class": "map"},
+          "defaultNotebookRuntimeOptions": {"class": "message"},
+          "pipelineConfig": {"class": "message"}
+        }
+      },
+      "ColumnDescriptor": {
+        "message": "google.cloud.dataform.v1.RelationDescriptor.ColumnDescriptor",
+        "members": {
+          "path": {"class": "repeated"},
+          "bigqueryPolicyTags": {"class": "repeated"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "CommitAuthor": {
+        "message": "google.cloud.dataform.v1.CommitAuthor",
+        "members": {
+          "name": {"class": "scalar"},
+          "emailAddress": {"class": "scalar"}
+        }
+      },
+      "CommitLogEntry": {
+        "message": "google.cloud.dataform.v1.CommitLogEntry",
+        "members": {
+          "commitMessage": {"class": "scalar"},
+          "commitTime": {"class": "message", "wkt": "Timestamp"},
+          "commitSha": {"class": "scalar"},
+          "author": {"class": "message"}
+        }
+      },
+      "CommitMetadata": {
+        "message": "google.cloud.dataform.v1.CommitMetadata",
+        "members": {
+          "commitMessage": {"class": "scalar"},
+          "author": {"class": "message"}
+        }
+      },
+      "CommitRepositoryChangesRequest": {
+        "message": "google.cloud.dataform.v1.CommitRepositoryChangesRequest",
+        "members": {
+          "requiredHeadCommitSha": {"class": "scalar"},
+          "commitMetadata": {"class": "message"},
+          "fileOperations": {"class": "map"}
+        }
+      },
+      "CommitRepositoryChangesResponse": {
+        "message": "google.cloud.dataform.v1.CommitRepositoryChangesResponse",
+        "members": {
+          "commitSha": {"class": "scalar"}
+        }
+      },
+      "CommitWorkspaceChangesRequest": {
+        "message": "google.cloud.dataform.v1.CommitWorkspaceChangesRequest",
+        "members": {
+          "paths": {"class": "repeated"},
+          "commitMessage": {"class": "scalar"},
+          "author": {"class": "message"}
+        }
+      },
+      "CompilationError": {
+        "message": "google.cloud.dataform.v1.CompilationResult.CompilationError",
+        "members": {
+          "path": {"class": "scalar"},
+          "actionTarget": {"class": "message"},
+          "stack": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "CompilationResult": {
+        "message": "google.cloud.dataform.v1.CompilationResult",
+        "members": {
+          "releaseConfig": {"class": "oneof", "oneof": "source"},
+          "dataformCoreVersion": {"class": "scalar"},
+          "dataEncryptionState": {"class": "message"},
+          "compilationErrors": {"class": "repeated"},
+          "internalMetadata": {"class": "optional"},
+          "gitCommitish": {"class": "oneof", "oneof": "source"},
+          "workspace": {"class": "oneof", "oneof": "source"},
+          "codeCompilationConfig": {"class": "message"},
+          "privateResourceMetadata": {"class": "message"},
+          "resolvedGitCommitSha": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "gcsRepositorySnapshotMetadata": {"class": "message"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "CompilationResultAction": {
+        "message": "google.cloud.dataform.v1.CompilationResultAction",
+        "members": {
+          "dataPreparation": {"class": "oneof", "oneof": "compiled_object"},
+          "declaration": {"class": "oneof", "oneof": "compiled_object"},
+          "canonicalTarget": {"class": "message"},
+          "filePath": {"class": "scalar"},
+          "assertion": {"class": "oneof", "oneof": "compiled_object"},
+          "operations": {"class": "oneof", "oneof": "compiled_object"},
+          "bigqueryUnitTest": {"class": "oneof", "oneof": "compiled_object"},
+          "internalMetadata": {"class": "optional"},
+          "relation": {"class": "oneof", "oneof": "compiled_object"},
+          "notebook": {"class": "oneof", "oneof": "compiled_object"},
+          "target": {"class": "message"}
+        }
+      },
+      "ComputeRepositoryAccessTokenStatusResponse": {
+        "message": "google.cloud.dataform.v1.ComputeRepositoryAccessTokenStatusResponse",
+        "members": {
+          "tokenStatus": {"class": "enum", "zero": "TOKEN_STATUS_UNSPECIFIED"}
+        }
+      },
+      "Config": {
+        "message": "google.cloud.dataform.v1.Config",
+        "members": {
+          "name": {"class": "scalar"},
+          "internalMetadata": {"class": "optional"},
+          "defaultKmsKeyName": {"class": "scalar"}
+        }
+      },
+      "DataEncryptionState": {
+        "message": "google.cloud.dataform.v1.DataEncryptionState",
+        "members": {
+          "kmsKeyVersionName": {"class": "scalar"}
+        }
+      },
+      "DataPreparation": {
+        "message": "google.cloud.dataform.v1.CompilationResultAction.DataPreparation",
+        "members": {
+          "disabled": {"class": "scalar"},
+          "contentsSql": {"class": "oneof", "oneof": "definition"},
+          "tags": {"class": "repeated"},
+          "dependencyTargets": {"class": "repeated"},
+          "contentsYaml": {"class": "oneof", "oneof": "definition"}
+        }
+      },
+      "DataPreparationAction": {
+        "message": "google.cloud.dataform.v1.WorkflowInvocationAction.DataPreparationAction",
+        "members": {
+          "contentsSql": {"class": "oneof", "oneof": "definition"},
+          "contentsYaml": {"class": "oneof", "oneof": "definition"},
+          "jobId": {"class": "scalar"},
+          "generatedSql": {"class": "scalar"}
+        }
+      },
+      "Declaration": {
+        "message": "google.cloud.dataform.v1.CompilationResultAction.Declaration",
+        "members": {
+          "relationDescriptor": {"class": "message"}
+        }
+      },
+      "DeleteFolderTreeRequest": {
+        "message": "google.cloud.dataform.v1.DeleteFolderTreeRequest",
+        "members": {
+          "force": {"class": "scalar"}
+        }
+      },
+      "DeleteTeamFolderTreeRequest": {
+        "message": "google.cloud.dataform.v1.DeleteTeamFolderTreeRequest",
+        "members": {
+          "force": {"class": "scalar"}
+        }
+      },
+      "DirectoryEntry": {
+        "message": "google.cloud.dataform.v1.DirectoryEntry",
+        "members": {
+          "metadata": {"class": "message"},
+          "file": {"class": "oneof", "oneof": "entry"},
+          "directory": {"class": "oneof", "oneof": "entry"}
+        }
+      },
+      "DirectorySearchResult": {
+        "message": "google.cloud.dataform.v1.DirectorySearchResult",
+        "members": {
+          "path": {"class": "scalar"}
+        }
+      },
+      "EndUserAuthConfig": {
+        "message": "google.cloud.dataform.v1.Repository.EndUserAuthConfig",
+        "members": {
+          "oauthConfig": {"class": "message"}
+        }
+      },
+      "EndUserAuthenticationConfig": {
+        "message": "google.cloud.dataform.v1.InvocationConfig.EndUserAuthenticationConfig",
+        "members": {
+          "userEmail": {"class": "scalar"},
+          "oauthConfig": {"class": "message"}
+        }
+      },
+      "ErrorTable": {
+        "message": "google.cloud.dataform.v1.CompilationResultAction.DataPreparation.ErrorTable",
+        "members": {
+          "target": {"class": "message"},
+          "retentionDays": {"class": "scalar"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "expression": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "FetchFileDiffResponse": {
+        "message": "google.cloud.dataform.v1.FetchFileDiffResponse",
+        "members": {
+          "formattedDiff": {"class": "scalar"}
+        }
+      },
+      "FetchFileGitStatusesResponse": {
+        "message": "google.cloud.dataform.v1.FetchFileGitStatusesResponse",
+        "members": {
+          "uncommittedFileChanges": {"class": "repeated"}
+        }
+      },
+      "FetchGitAheadBehindResponse": {
+        "message": "google.cloud.dataform.v1.FetchGitAheadBehindResponse",
+        "members": {
+          "commitsAhead": {"class": "scalar"},
+          "commitsBehind": {"class": "scalar"}
+        }
+      },
+      "FetchRemoteBranchesResponse": {
+        "message": "google.cloud.dataform.v1.FetchRemoteBranchesResponse",
+        "members": {
+          "branches": {"class": "repeated"}
+        }
+      },
+      "FetchRepositoryHistoryResponse": {
+        "message": "google.cloud.dataform.v1.FetchRepositoryHistoryResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "commits": {"class": "repeated"}
+        }
+      },
+      "FileOperation": {
+        "message": "google.cloud.dataform.v1.CommitRepositoryChangesRequest.FileOperation",
+        "members": {
+          "writeFile": {"class": "oneof", "oneof": "operation"},
+          "deleteFile": {"class": "oneof", "oneof": "operation"}
+        }
+      },
+      "FileSearchResult": {
+        "message": "google.cloud.dataform.v1.FileSearchResult",
+        "members": {
+          "path": {"class": "scalar"}
+        }
+      },
+      "FilesystemEntryMetadata": {
+        "message": "google.cloud.dataform.v1.FilesystemEntryMetadata",
+        "members": {
+          "sizeBytes": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Folder": {
+        "message": "google.cloud.dataform.v1.Folder",
+        "members": {
+          "containingFolder": {"class": "scalar"},
+          "internalMetadata": {"class": "optional"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "creatorIamPrincipal": {"class": "optional"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "teamFolderName": {"class": "scalar"}
+        }
+      },
+      "FolderContentsEntry": {
+        "message": "google.cloud.dataform.v1.QueryFolderContentsResponse.FolderContentsEntry",
+        "members": {
+          "repository": {"class": "oneof", "oneof": "entry"},
+          "folder": {"class": "oneof", "oneof": "entry"}
+        }
+      },
+      "GcsRepositorySnapshotDestination": {
+        "message": "google.cloud.dataform.v1.GcsRepositorySnapshotDestination",
+        "members": {
+          "repositorySnapshotUri": {"class": "scalar"}
+        }
+      },
+      "GcsRepositorySnapshotMetadata": {
+        "message": "google.cloud.dataform.v1.GcsRepositorySnapshotMetadata",
+        "members": {
+          "repositorySnapshotUri": {"class": "scalar"},
+          "generation": {"class": "scalar"},
+          "crc32cChecksum": {"class": "scalar"}
+        }
+      },
+      "GitRemoteSettings": {
+        "message": "google.cloud.dataform.v1.Repository.GitRemoteSettings",
+        "members": {
+          "effectiveDefaultBranch": {"class": "scalar"},
+          "authenticationTokenSecretVersion": {"class": "scalar"},
+          "sshAuthenticationConfig": {"class": "message"},
+          "gitRepositoryLink": {"class": "optional"},
+          "tokenStatus": {"class": "enum", "zero": "TOKEN_STATUS_UNSPECIFIED"},
+          "defaultBranch": {"class": "scalar"},
+          "url": {"class": "scalar"}
+        }
+      },
+      "IamPolicyOverrideView": {
+        "message": null,
+        "unmatched": ["iamPolicyName", "isActive"]
+      },
+      "IncrementalLoadMode": {
+        "message": "google.cloud.dataform.v1.CompilationResultAction.IncrementalLoadMode",
+        "members": {
+          "column": {"class": "scalar"}
+        }
+      },
+      "IncrementalTableConfig": {
+        "message": "google.cloud.dataform.v1.CompilationResultAction.Relation.IncrementalTableConfig",
+        "members": {
+          "uniqueKeyParts": {"class": "repeated"},
+          "incrementalSelectQuery": {"class": "scalar"},
+          "incrementalPostOperations": {"class": "repeated"},
+          "incrementalPreOperations": {"class": "repeated"},
+          "updatePartitionFilter": {"class": "scalar"},
+          "refreshDisabled": {"class": "scalar"}
+        }
+      },
+      "InstallNpmPackagesRequest": {
+        "message": "google.cloud.dataform.v1.InstallNpmPackagesRequest",
+        "members": {
+          "pipelineConfig": {"class": "message"}
+        }
+      },
+      "Interval": {
+        "message": "google.type.Interval",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "InvocationConfig": {
+        "message": "google.cloud.dataform.v1.InvocationConfig",
+        "members": {
+          "includedTargets": {"class": "repeated"},
+          "fullyRefreshIncrementalTablesEnabled": {"class": "scalar"},
+          "transitiveDependenciesIncluded": {"class": "scalar"},
+          "includedTags": {"class": "repeated"},
+          "endUserAuthConfig": {"class": "message"},
+          "concurrentActionsLimit": {"class": "optional"},
+          "transitiveDependentsIncluded": {"class": "scalar"},
+          "executionMode": {"class": "enum", "zero": "EXECUTION_MODE_UNSPECIFIED"},
+          "serviceAccount": {"class": "scalar"},
+          "queryPriority": {"class": "optional", "zero": "QUERY_PRIORITY_UNSPECIFIED"}
+        }
+      },
+      "ListCompilationResultsResponse": {
+        "message": "google.cloud.dataform.v1.ListCompilationResultsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "compilationResults": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListReleaseConfigsResponse": {
+        "message": "google.cloud.dataform.v1.ListReleaseConfigsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "releaseConfigs": {"class": "repeated"}
+        }
+      },
+      "ListRepositoriesResponse": {
+        "message": "google.cloud.dataform.v1.ListRepositoriesResponse",
+        "members": {
+          "repositories": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListWorkflowConfigsResponse": {
+        "message": "google.cloud.dataform.v1.ListWorkflowConfigsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "workflowConfigs": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListWorkflowInvocationsResponse": {
+        "message": "google.cloud.dataform.v1.ListWorkflowInvocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "workflowInvocations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListWorkspacesResponse": {
+        "message": "google.cloud.dataform.v1.ListWorkspacesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "workspaces": {"class": "repeated"}
+        }
+      },
+      "LoadConfig": {
+        "message": "google.cloud.dataform.v1.CompilationResultAction.LoadConfig",
+        "members": {
+          "replace": {"class": "oneof", "oneof": "mode"},
+          "unique": {"class": "oneof", "oneof": "mode"},
+          "maximum": {"class": "oneof", "oneof": "mode"},
+          "append": {"class": "oneof", "oneof": "mode"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "labels": {"class": "map"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"}
+        }
+      },
+      "MakeDirectoryRequest": {
+        "message": "google.cloud.dataform.v1.MakeDirectoryRequest",
+        "members": {
+          "path": {"class": "scalar"}
+        }
+      },
+      "MoveDirectoryRequest": {
+        "message": "google.cloud.dataform.v1.MoveDirectoryRequest",
+        "members": {
+          "newPath": {"class": "scalar"},
+          "path": {"class": "scalar"}
+        }
+      },
+      "MoveFileRequest": {
+        "message": "google.cloud.dataform.v1.MoveFileRequest",
+        "members": {
+          "newPath": {"class": "scalar"},
+          "path": {"class": "scalar"}
+        }
+      },
+      "MoveFolderRequest": {
+        "message": "google.cloud.dataform.v1.MoveFolderRequest",
+        "members": {
+          "destinationContainingFolder": {"class": "optional"}
+        }
+      },
+      "MoveRepositoryRequest": {
+        "message": "google.cloud.dataform.v1.MoveRepositoryRequest",
+        "members": {
+          "destinationContainingFolder": {"class": "optional"}
+        }
+      },
+      "Notebook": {
+        "message": "google.cloud.dataform.v1.CompilationResultAction.Notebook",
+        "members": {
+          "disabled": {"class": "scalar"},
+          "contents": {"class": "scalar"},
+          "tags": {"class": "repeated"},
+          "dependencyTargets": {"class": "repeated"}
+        }
+      },
+      "NotebookAction": {
+        "message": "google.cloud.dataform.v1.WorkflowInvocationAction.NotebookAction",
+        "members": {
+          "filePath": {"class": "scalar"},
+          "contents": {"class": "scalar"},
+          "jobId": {"class": "scalar"}
+        }
+      },
+      "NotebookRuntimeOptions": {
+        "message": "google.cloud.dataform.v1.NotebookRuntimeOptions",
+        "members": {
+          "aiPlatformNotebookRuntimeTemplate": {"class": "scalar"},
+          "gcsOutputBucket": {"class": "oneof", "oneof": "execution_sink"},
+          "gcsRepositorySnapshotDestination": {"class": "oneof", "oneof": "repository_snapshot_storage"}
+        }
+      },
+      "OAuthConfig": {
+        "message": "google.cloud.dataform.v1.OAuthConfig",
+        "members": {
+          "additionalOauthScopes": {"class": "repeated"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "cancelRequested", "createTime", "endTime", "statusDetail", "target", "verb"]
+      },
+      "Operations": {
+        "message": "google.cloud.dataform.v1.CompilationResultAction.Operations",
+        "members": {
+          "disabled": {"class": "scalar"},
+          "hasOutput": {"class": "scalar"},
+          "relationDescriptor": {"class": "message"},
+          "tags": {"class": "repeated"},
+          "dependencyTargets": {"class": "repeated"},
+          "queries": {"class": "repeated"}
+        }
+      },
+      "PipelineConfig": {
+        "message": "google.cloud.dataform.v1.PipelineConfig",
+        "members": {
+          "path": {"class": "scalar"},
+          "pipelineType": {"class": "enum", "zero": "PIPELINE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "PolicyName": {
+        "message": null,
+        "unmatched": ["id", "region", "type"]
+      },
+      "PrivateResourceMetadata": {
+        "message": "google.cloud.dataform.v1.PrivateResourceMetadata",
+        "members": {
+          "userScoped": {"class": "scalar"}
+        }
+      },
+      "PullGitCommitsRequest": {
+        "message": "google.cloud.dataform.v1.PullGitCommitsRequest",
+        "members": {
+          "remoteBranch": {"class": "scalar"},
+          "author": {"class": "message"}
+        }
+      },
+      "PushGitCommitsRequest": {
+        "message": "google.cloud.dataform.v1.PushGitCommitsRequest",
+        "members": {
+          "remoteBranch": {"class": "scalar"}
+        }
+      },
+      "QueryCompilationResultActionsResponse": {
+        "message": "google.cloud.dataform.v1.QueryCompilationResultActionsResponse",
+        "members": {
+          "compilationResultActions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "QueryDirectoryContentsResponse": {
+        "message": "google.cloud.dataform.v1.QueryDirectoryContentsResponse",
+        "members": {
+          "directoryEntries": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "QueryFolderContentsResponse": {
+        "message": "google.cloud.dataform.v1.QueryFolderContentsResponse",
+        "members": {
+          "entries": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "QueryRepositoryDirectoryContentsResponse": {
+        "message": "google.cloud.dataform.v1.QueryRepositoryDirectoryContentsResponse",
+        "members": {
+          "directoryEntries": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "QueryTeamFolderContentsResponse": {
+        "message": "google.cloud.dataform.v1.QueryTeamFolderContentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "entries": {"class": "repeated"}
+        }
+      },
+      "QueryUserRootContentsResponse": {
+        "message": "google.cloud.dataform.v1.QueryUserRootContentsResponse",
+        "members": {
+          "entries": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "QueryWorkflowInvocationActionsResponse": {
+        "message": "google.cloud.dataform.v1.QueryWorkflowInvocationActionsResponse",
+        "members": {
+          "workflowInvocationActions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ReadFileResponse": {
+        "message": "google.cloud.dataform.v1.ReadFileResponse",
+        "members": {
+          "fileContents": {"class": "scalar"}
+        }
+      },
+      "ReadRepositoryFileResponse": {
+        "message": "google.cloud.dataform.v1.ReadRepositoryFileResponse",
+        "members": {
+          "contents": {"class": "scalar"}
+        }
+      },
+      "Relation": {
+        "message": "google.cloud.dataform.v1.CompilationResultAction.Relation",
+        "members": {
+          "connection": {"class": "scalar"},
+          "requirePartitionFilter": {"class": "scalar"},
+          "dependencyTargets": {"class": "repeated"},
+          "selectQuery": {"class": "scalar"},
+          "tags": {"class": "repeated"},
+          "additionalOptions": {"class": "map"},
+          "incrementalTableConfig": {"class": "message"},
+          "storageUri": {"class": "scalar"},
+          "relationType": {"class": "enum", "zero": "RELATION_TYPE_UNSPECIFIED"},
+          "preOperations": {"class": "repeated"},
+          "partitionExpression": {"class": "scalar"},
+          "fileFormat": {"class": "enum", "zero": "FILE_FORMAT_UNSPECIFIED"},
+          "clusterExpressions": {"class": "repeated"},
+          "postOperations": {"class": "repeated"},
+          "relationDescriptor": {"class": "message"},
+          "disabled": {"class": "scalar"},
+          "tableFormat": {"class": "enum", "zero": "TABLE_FORMAT_UNSPECIFIED"},
+          "partitionExpirationDays": {"class": "scalar"}
+        }
+      },
+      "RelationDescriptor": {
+        "message": "google.cloud.dataform.v1.RelationDescriptor",
+        "members": {
+          "bigqueryLabels": {"class": "map"},
+          "columns": {"class": "repeated"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "ReleaseConfig": {
+        "message": "google.cloud.dataform.v1.ReleaseConfig",
+        "members": {
+          "name": {"class": "scalar"},
+          "timeZone": {"class": "scalar"},
+          "disabled": {"class": "scalar"},
+          "releaseCompilationResult": {"class": "scalar"},
+          "cronSchedule": {"class": "scalar"},
+          "internalMetadata": {"class": "optional"},
+          "codeCompilationConfig": {"class": "message"},
+          "recentScheduledReleaseRecords": {"class": "repeated"},
+          "gitCommitish": {"class": "scalar"}
+        }
+      },
+      "RemoveDirectoryRequest": {
+        "message": "google.cloud.dataform.v1.RemoveDirectoryRequest",
+        "members": {
+          "path": {"class": "scalar"}
+        }
+      },
+      "RemoveFileRequest": {
+        "message": "google.cloud.dataform.v1.RemoveFileRequest",
+        "members": {
+          "path": {"class": "scalar"}
+        }
+      },
+      "Repository": {
+        "message": "google.cloud.dataform.v1.Repository",
+        "members": {
+          "endUserAuthConfig": {"class": "message"},
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "npmrcEnvironmentVariablesSecretVersion": {"class": "scalar"},
+          "dataEncryptionState": {"class": "message"},
+          "gitRemoteSettings": {"class": "message"},
+          "workspaceCompilationOverrides": {"class": "message"},
+          "teamFolderName": {"class": "optional"},
+          "displayName": {"class": "scalar"},
+          "setAuthenticatedUserAdmin": {"class": "scalar"},
+          "containingFolder": {"class": "optional"},
+          "internalMetadata": {"class": "optional"},
+          "serviceAccount": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "kmsKeyName": {"class": "scalar"}
+        }
+      },
+      "ResetWorkspaceChangesRequest": {
+        "message": "google.cloud.dataform.v1.ResetWorkspaceChangesRequest",
+        "members": {
+          "paths": {"class": "repeated"},
+          "clean": {"class": "scalar"}
+        }
+      },
+      "RootContentsEntry": {
+        "message": "google.cloud.dataform.v1.QueryUserRootContentsResponse.RootContentsEntry",
+        "members": {
+          "folder": {"class": "oneof", "oneof": "entry"},
+          "repository": {"class": "oneof", "oneof": "entry"}
+        }
+      },
+      "ScheduledExecutionRecord": {
+        "message": "google.cloud.dataform.v1.WorkflowConfig.ScheduledExecutionRecord",
+        "members": {
+          "workflowInvocation": {"class": "oneof", "oneof": "result"},
+          "executionTime": {"class": "message", "wkt": "Timestamp"},
+          "errorStatus": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "ScheduledReleaseRecord": {
+        "message": "google.cloud.dataform.v1.ReleaseConfig.ScheduledReleaseRecord",
+        "members": {
+          "compilationResult": {"class": "oneof", "oneof": "result"},
+          "errorStatus": {"class": "oneof", "oneof": "result"},
+          "releaseTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "SearchFilesResponse": {
+        "message": "google.cloud.dataform.v1.SearchFilesResponse",
+        "members": {
+          "searchResults": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "SearchResult": {
+        "message": "google.cloud.dataform.v1.SearchResult",
+        "members": {
+          "file": {"class": "oneof", "oneof": "entry"},
+          "directory": {"class": "oneof", "oneof": "entry"}
+        }
+      },
+      "SearchTeamFoldersResponse": {
+        "message": "google.cloud.dataform.v1.SearchTeamFoldersResponse",
+        "members": {
+          "results": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"}
+        }
+      },
+      "SqlDefinition": {
+        "message": "google.cloud.dataform.v1.CompilationResultAction.DataPreparation.SqlDefinition",
+        "members": {
+          "errorTable": {"class": "message"},
+          "load": {"class": "message"},
+          "query": {"class": "scalar"}
+        }
+      },
+      "SshAuthenticationConfig": {
+        "message": "google.cloud.dataform.v1.Repository.GitRemoteSettings.SshAuthenticationConfig",
+        "members": {
+          "hostPublicKey": {"class": "scalar"},
+          "userPrivateKeySecretVersion": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "Target": {
+        "message": "google.cloud.dataform.v1.Target",
+        "members": {
+          "name": {"class": "scalar"},
+          "database": {"class": "scalar"},
+          "schema": {"class": "scalar"}
+        }
+      },
+      "TeamFolder": {
+        "message": "google.cloud.dataform.v1.TeamFolder",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "internalMetadata": {"class": "optional"},
+          "creatorIamPrincipal": {"class": "optional"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "TeamFolderContentsEntry": {
+        "message": "google.cloud.dataform.v1.QueryTeamFolderContentsResponse.TeamFolderContentsEntry",
+        "members": {
+          "folder": {"class": "oneof", "oneof": "entry"},
+          "repository": {"class": "oneof", "oneof": "entry"}
+        }
+      },
+      "TeamFolderSearchResult": {
+        "message": "google.cloud.dataform.v1.SearchTeamFoldersResponse.TeamFolderSearchResult",
+        "members": {
+          "teamFolder": {"class": "oneof", "oneof": "entry"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "UncommittedFileChange": {
+        "message": "google.cloud.dataform.v1.FetchFileGitStatusesResponse.UncommittedFileChange",
+        "members": {
+          "path": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "WorkflowConfig": {
+        "message": "google.cloud.dataform.v1.WorkflowConfig",
+        "members": {
+          "invocationConfig": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "releaseConfig": {"class": "scalar"},
+          "disabled": {"class": "scalar"},
+          "timeZone": {"class": "scalar"},
+          "internalMetadata": {"class": "optional"},
+          "cronSchedule": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "recentScheduledExecutionRecords": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "WorkflowInvocation": {
+        "message": "google.cloud.dataform.v1.WorkflowInvocation",
+        "members": {
+          "workflowConfig": {"class": "oneof", "oneof": "compilation_source"},
+          "resolvedCompilationResult": {"class": "scalar"},
+          "invocationConfig": {"class": "message"},
+          "invocationTiming": {"class": "message"},
+          "dataEncryptionState": {"class": "message"},
+          "pipelineConfig": {"class": "message"},
+          "compilationResult": {"class": "oneof", "oneof": "compilation_source"},
+          "privateResourceMetadata": {"class": "message"},
+          "internalMetadata": {"class": "optional"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "WorkflowInvocationAction": {
+        "message": "google.cloud.dataform.v1.WorkflowInvocationAction",
+        "members": {
+          "invocationTiming": {"class": "message"},
+          "dataPreparationAction": {"class": "oneof", "oneof": "action"},
+          "failureReason": {"class": "scalar"},
+          "target": {"class": "message"},
+          "state": {"class": "enum", "zero": "PENDING"},
+          "bigqueryUnitTestAction": {"class": "oneof", "oneof": "action"},
+          "canonicalTarget": {"class": "message"},
+          "bigqueryAction": {"class": "oneof", "oneof": "action"},
+          "internalMetadata": {"class": "optional"},
+          "notebookAction": {"class": "oneof", "oneof": "action"}
+        }
+      },
+      "Workspace": {
+        "message": "google.cloud.dataform.v1.Workspace",
+        "members": {
+          "privateResourceMetadata": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "disableMoves": {"class": "optional"},
+          "name": {"class": "scalar"},
+          "dataEncryptionState": {"class": "message"},
+          "internalMetadata": {"class": "optional"}
+        }
+      },
+      "WorkspaceCompilationOverrides": {
+        "message": "google.cloud.dataform.v1.Repository.WorkspaceCompilationOverrides",
+        "members": {
+          "schemaSuffix": {"class": "scalar"},
+          "tablePrefix": {"class": "scalar"},
+          "defaultDatabase": {"class": "scalar"}
+        }
+      },
+      "WriteFile": {
+        "message": "google.cloud.dataform.v1.CommitRepositoryChangesRequest.FileOperation.WriteFile",
+        "members": {
+          "contents": {"class": "scalar"}
+        }
+      },
+      "WriteFileRequest": {
+        "message": "google.cloud.dataform.v1.WriteFileRequest",
+        "members": {
+          "contents": {"class": "scalar"},
+          "path": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of dataform:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "dataform.projects.locations.folders.deleteTree": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.dataform.v1.Dataform/DeleteFolderTree",
+      "match": "path"
+    },
+    "dataform.projects.locations.folders.move": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.dataform.v1.Dataform/MoveFolder",
+      "match": "path"
+    },
+    "dataform.projects.locations.repositories.compilationResults.createLongRunning": {
+      "response": "CompilationResult",
+      "metadata": null,
+      "rpc": "google.cloud.dataform.v1.Dataform/CreateCompilationResultLongRunning",
+      "match": "path"
+    },
+    "dataform.projects.locations.repositories.move": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.dataform.v1.Dataform/MoveRepository",
+      "match": "path"
+    },
+    "dataform.projects.locations.repositories.workspaces.createLongRunning": {
+      "response": "Workspace",
+      "metadata": null,
+      "rpc": "google.cloud.dataform.v1.Dataform/CreateWorkspaceLongRunning",
+      "match": "path"
+    },
+    "dataform.projects.locations.teamFolders.deleteTree": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.dataform.v1.Dataform/DeleteTeamFolderTree",
+      "match": "path"
+    }
+  }
+}

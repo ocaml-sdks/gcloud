@@ -1,0 +1,95 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of developerknowledge:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.developers.knowledge.v1"
+    ],
+    "schemas": {
+      "Answer": {
+        "message": "google.developers.knowledge.v1.Answer",
+        "members": {
+          "citations": {"class": "repeated"},
+          "references": {"class": "repeated"},
+          "answerText": {"class": "scalar"}
+        }
+      },
+      "AnswerCitation": {
+        "message": "google.developers.knowledge.v1.Answer.AnswerCitation",
+        "members": {
+          "startIndex": {"class": "scalar"},
+          "endIndex": {"class": "scalar"},
+          "sources": {"class": "repeated"}
+        }
+      },
+      "AnswerQueryRequest": {
+        "message": "google.developers.knowledge.v1.AnswerQueryRequest",
+        "members": {
+          "filter": {"class": "scalar"},
+          "query": {"class": "scalar"}
+        }
+      },
+      "AnswerQueryResponse": {
+        "message": "google.developers.knowledge.v1.AnswerQueryResponse",
+        "members": {
+          "answer": {"class": "message"}
+        }
+      },
+      "AnswerReference": {
+        "message": "google.developers.knowledge.v1.Answer.AnswerReference",
+        "members": {
+          "documentReference": {"class": "oneof", "oneof": "content"}
+        }
+      },
+      "BatchGetDocumentsResponse": {
+        "message": "google.developers.knowledge.v1.BatchGetDocumentsResponse",
+        "members": {
+          "documents": {"class": "repeated"}
+        }
+      },
+      "CitationSource": {
+        "message": "google.developers.knowledge.v1.Answer.CitationSource",
+        "members": {
+          "referenceIndex": {"class": "scalar"}
+        }
+      },
+      "Document": {
+        "message": "google.developers.knowledge.v1.Document",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "view": {"class": "enum", "zero": "DOCUMENT_VIEW_UNSPECIFIED"},
+          "title": {"class": "scalar"},
+          "uri": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "content": {"class": "scalar"},
+          "contentLengthBytes": {"class": "scalar"},
+          "dataSource": {"class": "scalar"}
+        }
+      },
+      "DocumentChunk": {
+        "message": "google.developers.knowledge.v1.DocumentChunk",
+        "members": {
+          "content": {"class": "scalar"},
+          "relevanceScore": {"class": "optional"},
+          "document": {"class": "message"},
+          "id": {"class": "scalar"},
+          "parent": {"class": "scalar"}
+        }
+      },
+      "DocumentReference": {
+        "message": "google.developers.knowledge.v1.Answer.DocumentReference",
+        "members": {
+          "documentChunk": {"class": "message"}
+        }
+      },
+      "SearchDocumentChunksResponse": {
+        "message": "google.developers.knowledge.v1.SearchDocumentChunksResponse",
+        "members": {
+          "results": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

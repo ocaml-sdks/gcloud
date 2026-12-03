@@ -1,0 +1,263 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of observability:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.observability.v1"
+    ],
+    "schemas": {
+      "Bucket": {
+        "message": "google.cloud.observability.v1.Bucket",
+        "members": {
+          "name": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "cmekSettings": {"class": "message"},
+          "purgeTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CmekSettings": {
+        "message": "google.cloud.observability.v1.CmekSettings",
+        "members": {
+          "kmsKeyVersion": {"class": "scalar"},
+          "serviceAccountId": {"class": "scalar"},
+          "kmsKey": {"class": "scalar"}
+        }
+      },
+      "Dataset": {
+        "message": "google.cloud.observability.v1.Dataset",
+        "members": {
+          "purgeTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Link": {
+        "message": "google.cloud.observability.v1.Link",
+        "members": {
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ListBucketsResponse": {
+        "message": "google.cloud.observability.v1.ListBucketsResponse",
+        "members": {
+          "buckets": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDatasetsResponse": {
+        "message": "google.cloud.observability.v1.ListDatasetsResponse",
+        "members": {
+          "datasets": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLinksResponse": {
+        "message": "google.cloud.observability.v1.ListLinksResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "links": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListReportsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "reports"]
+      },
+      "ListTraceScopesResponse": {
+        "message": "google.cloud.observability.v1.ListTraceScopesResponse",
+        "members": {
+          "traceScopes": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListViewsResponse": {
+        "message": "google.cloud.observability.v1.ListViewsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "views": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"},
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.observability.v1.OperationMetadata",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"}
+        }
+      },
+      "RenderingOptions": {
+        "message": null,
+        "unmatched": ["collapsibleGroupsExpanded", "legendsIncluded"]
+      },
+      "Report": {
+        "message": null,
+        "unmatched": ["createTime", "creatorUsername", "dashboard", "description", "displayName", "etag", "latestRunTime", "name", "recipientEmails", "renderingOptions", "reportType", "schedulingJob", "timeWindow", "updateTime", "updaterUsername"]
+      },
+      "Scope": {
+        "message": "google.cloud.observability.v1.Scope",
+        "members": {
+          "logScope": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "traceScope": {"class": "scalar"}
+        }
+      },
+      "Settings": {
+        "message": "google.cloud.observability.v1.Settings",
+        "members": {
+          "kmsKeyName": {"class": "scalar"},
+          "serviceAccountId": {"class": "scalar"},
+          "defaultStorageLocation": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "TraceScope": {
+        "message": "google.cloud.observability.v1.TraceScope",
+        "members": {
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "resourceNames": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "View": {
+        "message": "google.cloud.observability.v1.View",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of observability:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "observability.folders.locations.updateSettings": {
+      "response": "Settings",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.observability.v1.Observability/UpdateSettings",
+      "match": "path"
+    },
+    "observability.organizations.locations.updateSettings": {
+      "response": "Settings",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.observability.v1.Observability/UpdateSettings",
+      "match": "path"
+    },
+    "observability.projects.locations.buckets.create": {
+      "response": "Bucket",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.observability.v1.Observability/CreateBucket",
+      "match": "path"
+    },
+    "observability.projects.locations.buckets.datasets.links.create": {
+      "response": "Link",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.observability.v1.Observability/CreateLink",
+      "match": "path"
+    },
+    "observability.projects.locations.buckets.datasets.links.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.observability.v1.Observability/DeleteLink",
+      "match": "path"
+    },
+    "observability.projects.locations.buckets.datasets.links.patch": {
+      "response": "Link",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.observability.v1.Observability/UpdateLink",
+      "match": "path"
+    },
+    "observability.projects.locations.buckets.patch": {
+      "response": "Bucket",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.observability.v1.Observability/UpdateBucket",
+      "match": "path"
+    },
+    "observability.projects.locations.buckets.reprovision": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "observability.projects.locations.reports.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "observability.projects.locations.reports.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "observability.projects.locations.reports.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "observability.projects.locations.reports.send": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "observability.projects.locations.updateSettings": {
+      "response": "Settings",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.observability.v1.Observability/UpdateSettings",
+      "match": "path"
+    }
+  }
+}

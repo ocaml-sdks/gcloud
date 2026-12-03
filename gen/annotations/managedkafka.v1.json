@@ -1,0 +1,498 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of managedkafka:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.managedkafka.schemaregistry.v1",
+      "google.cloud.managedkafka.v1"
+    ],
+    "schemas": {
+      "AccessConfig": {
+        "message": "google.cloud.managedkafka.v1.AccessConfig",
+        "members": {
+          "networkConfigs": {"class": "repeated"}
+        },
+        "unmatched": ["publicClusterConfig"]
+      },
+      "Acl": {
+        "message": "google.cloud.managedkafka.v1.Acl",
+        "members": {
+          "resourceType": {"class": "scalar"},
+          "resourceName": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "aclEntries": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "patternType": {"class": "scalar"}
+        }
+      },
+      "AclEntry": {
+        "message": "google.cloud.managedkafka.v1.AclEntry",
+        "members": {
+          "operation": {"class": "scalar"},
+          "host": {"class": "scalar"},
+          "principal": {"class": "scalar"},
+          "permissionType": {"class": "scalar"}
+        }
+      },
+      "AddAclEntryResponse": {
+        "message": "google.cloud.managedkafka.v1.AddAclEntryResponse",
+        "members": {
+          "acl": {"class": "message"},
+          "aclCreated": {"class": "scalar"}
+        }
+      },
+      "BrokerCapacityConfig": {
+        "message": null,
+        "unmatched": ["diskSizeGib"]
+      },
+      "BrokerDetails": {
+        "message": null,
+        "unmatched": ["brokerIndex", "nodeId", "rack"]
+      },
+      "CapacityConfig": {
+        "message": "google.cloud.managedkafka.v1.CapacityConfig",
+        "members": {
+          "vcpuCount": {"class": "scalar"},
+          "memoryBytes": {"class": "scalar"}
+        }
+      },
+      "CertificateAuthorityServiceConfig": {
+        "message": "google.cloud.managedkafka.v1.TrustConfig.CertificateAuthorityServiceConfig",
+        "members": {
+          "caPool": {"class": "scalar"}
+        }
+      },
+      "CheckCompatibilityRequest": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.CheckCompatibilityRequest",
+        "members": {
+          "references": {"class": "repeated"},
+          "verbose": {"class": "optional"},
+          "schema": {"class": "scalar"},
+          "schemaType": {"class": "optional", "zero": "SCHEMA_TYPE_UNSPECIFIED"}
+        }
+      },
+      "CheckCompatibilityResponse": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.CheckCompatibilityResponse",
+        "members": {
+          "is_compatible": {"class": "scalar"},
+          "messages": {"class": "repeated"}
+        }
+      },
+      "Cluster": {
+        "message": "google.cloud.managedkafka.v1.Cluster",
+        "members": {
+          "satisfiesPzs": {"class": "optional"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "capacityConfig": {"class": "message"},
+          "satisfiesPzi": {"class": "optional"},
+          "tlsConfig": {"class": "message"},
+          "labels": {"class": "map"},
+          "rebalanceConfig": {"class": "message"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "gcpConfig": {"class": "oneof", "oneof": "platform_config"}
+        },
+        "unmatched": ["bootstrapAddress", "brokerCapacityConfig", "brokerDetails", "effectiveCapacityConfig", "kafkaVersion", "publicClusterDetails", "updateOptions"]
+      },
+      "ConnectAccessConfig": {
+        "message": "google.cloud.managedkafka.v1.ConnectAccessConfig",
+        "members": {
+          "networkConfigs": {"class": "repeated"}
+        }
+      },
+      "ConnectCluster": {
+        "message": "google.cloud.managedkafka.v1.ConnectCluster",
+        "members": {
+          "config": {"class": "map"},
+          "name": {"class": "scalar"},
+          "kafkaCluster": {"class": "scalar"},
+          "capacityConfig": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "gcpConfig": {"class": "oneof", "oneof": "platform_config"}
+        },
+        "unmatched": ["satisfiesPzi", "satisfiesPzs"]
+      },
+      "ConnectGcpConfig": {
+        "message": "google.cloud.managedkafka.v1.ConnectGcpConfig",
+        "members": {
+          "secretPaths": {"class": "repeated"},
+          "accessConfig": {"class": "message"}
+        }
+      },
+      "ConnectNetworkConfig": {
+        "message": "google.cloud.managedkafka.v1.ConnectNetworkConfig",
+        "members": {
+          "primarySubnet": {"class": "scalar"},
+          "additionalSubnets": {"class": "repeated"},
+          "dnsDomainNames": {"class": "repeated"}
+        }
+      },
+      "Connector": {
+        "message": "google.cloud.managedkafka.v1.Connector",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "configs": {"class": "map"},
+          "name": {"class": "scalar"},
+          "taskRestartPolicy": {"class": "oneof", "oneof": "restart_policy"}
+        }
+      },
+      "ConsumerGroup": {
+        "message": "google.cloud.managedkafka.v1.ConsumerGroup",
+        "members": {
+          "topics": {"class": "map"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ConsumerPartitionMetadata": {
+        "message": "google.cloud.managedkafka.v1.ConsumerPartitionMetadata",
+        "members": {
+          "offset": {"class": "scalar"},
+          "metadata": {"class": "scalar"}
+        }
+      },
+      "ConsumerTopicMetadata": {
+        "message": "google.cloud.managedkafka.v1.ConsumerTopicMetadata",
+        "members": {
+          "partitions": {"class": "map"}
+        }
+      },
+      "Context": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.Context",
+        "members": {
+          "name": {"class": "scalar"},
+          "subjects": {"class": "repeated"}
+        }
+      },
+      "CreateSchemaRegistryRequest": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.CreateSchemaRegistryRequest",
+        "members": {
+          "schemaRegistryId": {"class": "scalar"},
+          "schemaRegistry": {"class": "message"}
+        }
+      },
+      "CreateVersionRequest": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.CreateVersionRequest",
+        "members": {
+          "schemaType": {"class": "optional", "zero": "SCHEMA_TYPE_UNSPECIFIED"},
+          "id": {"class": "optional"},
+          "version": {"class": "optional"},
+          "schema": {"class": "scalar"},
+          "references": {"class": "repeated"},
+          "normalize": {"class": "optional"}
+        }
+      },
+      "CreateVersionResponse": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.CreateVersionResponse",
+        "members": {
+          "id": {"class": "scalar"}
+        }
+      },
+      "EffectiveCapacityConfig": {
+        "message": null,
+        "unmatched": ["brokerCount", "brokerDiskSizeGib"]
+      },
+      "GcpConfig": {
+        "message": "google.cloud.managedkafka.v1.GcpConfig",
+        "members": {
+          "kmsKey": {"class": "scalar"},
+          "accessConfig": {"class": "message"}
+        }
+      },
+      "HttpBody": {
+        "message": "google.api.HttpBody",
+        "members": {
+          "extensions": {"class": "repeated"},
+          "contentType": {"class": "scalar"},
+          "data": {"class": "scalar"}
+        }
+      },
+      "ListAclsResponse": {
+        "message": "google.cloud.managedkafka.v1.ListAclsResponse",
+        "members": {
+          "acls": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListClustersResponse": {
+        "message": "google.cloud.managedkafka.v1.ListClustersResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "clusters": {"class": "repeated"}
+        }
+      },
+      "ListConnectClustersResponse": {
+        "message": "google.cloud.managedkafka.v1.ListConnectClustersResponse",
+        "members": {
+          "connectClusters": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListConnectorsResponse": {
+        "message": "google.cloud.managedkafka.v1.ListConnectorsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "connectors": {"class": "repeated"}
+        }
+      },
+      "ListConsumerGroupsResponse": {
+        "message": "google.cloud.managedkafka.v1.ListConsumerGroupsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "consumerGroups": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListSchemaRegistriesResponse": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.ListSchemaRegistriesResponse",
+        "members": {
+          "schemaRegistries": {"class": "repeated"}
+        }
+      },
+      "ListTopicsResponse": {
+        "message": "google.cloud.managedkafka.v1.ListTopicsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "topics": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "LookupVersionRequest": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.LookupVersionRequest",
+        "members": {
+          "normalize": {"class": "optional"},
+          "references": {"class": "repeated"},
+          "deleted": {"class": "optional"},
+          "schemaType": {"class": "optional", "zero": "SCHEMA_TYPE_UNSPECIFIED"},
+          "schema": {"class": "scalar"}
+        }
+      },
+      "NetworkConfig": {
+        "message": "google.cloud.managedkafka.v1.NetworkConfig",
+        "members": {
+          "subnet": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.managedkafka.v1.OperationMetadata",
+        "members": {
+          "requestedCancellation": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "statusMessage": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "verb": {"class": "scalar"}
+        }
+      },
+      "PublicClusterConfig": {
+        "message": null,
+        "unmatched": ["allowedSourceIpRanges"]
+      },
+      "PublicClusterDetails": {
+        "message": null,
+        "unmatched": ["discoveryDnsRecords", "externalIpAddresses"]
+      },
+      "RebalanceConfig": {
+        "message": "google.cloud.managedkafka.v1.RebalanceConfig",
+        "members": {
+          "mode": {"class": "enum", "zero": "MODE_UNSPECIFIED"}
+        }
+      },
+      "RemoveAclEntryResponse": {
+        "message": "google.cloud.managedkafka.v1.RemoveAclEntryResponse",
+        "members": {
+          "aclDeleted": {"class": "oneof", "oneof": "result"},
+          "acl": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "Schema": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.Schema",
+        "members": {
+          "schemaType": {"class": "enum", "zero": "SCHEMA_TYPE_UNSPECIFIED"},
+          "references": {"class": "repeated"},
+          "schema": {"class": "scalar"}
+        }
+      },
+      "SchemaConfig": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.SchemaConfig",
+        "members": {
+          "normalize": {"class": "optional"},
+          "compatibility": {"class": "optional", "zero": "NONE"},
+          "alias": {"class": "scalar"}
+        }
+      },
+      "SchemaMode": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.SchemaMode",
+        "members": {
+          "mode": {"class": "enum", "zero": "NONE"}
+        }
+      },
+      "SchemaReference": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.Schema.SchemaReference",
+        "members": {
+          "name": {"class": "scalar"},
+          "subject": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "SchemaRegistry": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.SchemaRegistry",
+        "members": {
+          "contexts": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "SchemaSubject": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.SchemaSubject",
+        "members": {
+          "name": {"class": "scalar"},
+          "versions": {"class": "repeated"}
+        }
+      },
+      "SchemaVersion": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.SchemaVersion",
+        "members": {
+          "schema": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "subject": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "schemaType": {"class": "enum", "zero": "SCHEMA_TYPE_UNSPECIFIED"},
+          "references": {"class": "repeated"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "TaskRetryPolicy": {
+        "message": "google.cloud.managedkafka.v1.TaskRetryPolicy",
+        "members": {
+          "minimumBackoff": {"class": "message", "wkt": "Duration"},
+          "maximumBackoff": {"class": "message", "wkt": "Duration"}
+        },
+        "unmatched": ["taskRetryDisabled"]
+      },
+      "TlsConfig": {
+        "message": "google.cloud.managedkafka.v1.TlsConfig",
+        "members": {
+          "sslPrincipalMappingRules": {"class": "scalar"},
+          "trustConfig": {"class": "message"}
+        }
+      },
+      "Topic": {
+        "message": "google.cloud.managedkafka.v1.Topic",
+        "members": {
+          "name": {"class": "scalar"},
+          "configs": {"class": "map"},
+          "partitionCount": {"class": "scalar"},
+          "replicationFactor": {"class": "scalar"}
+        }
+      },
+      "TrustConfig": {
+        "message": "google.cloud.managedkafka.v1.TrustConfig",
+        "members": {
+          "casConfigs": {"class": "repeated"}
+        }
+      },
+      "UpdateOptions": {
+        "message": null,
+        "unmatched": ["allowBrokerDownscaleOnClusterUpscale"]
+      },
+      "UpdateSchemaConfigRequest": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.UpdateSchemaConfigRequest",
+        "members": {
+          "normalize": {"class": "optional"},
+          "compatibility": {"class": "optional", "zero": "NONE"}
+        }
+      },
+      "UpdateSchemaModeRequest": {
+        "message": "google.cloud.managedkafka.schemaregistry.v1.UpdateSchemaModeRequest",
+        "members": {
+          "mode": {"class": "enum", "zero": "NONE"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of managedkafka:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "managedkafka.projects.locations.clusters.create": {
+      "response": "Cluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.managedkafka.v1.ManagedKafka/CreateCluster",
+      "match": "path"
+    },
+    "managedkafka.projects.locations.clusters.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.managedkafka.v1.ManagedKafka/DeleteCluster",
+      "match": "path"
+    },
+    "managedkafka.projects.locations.clusters.patch": {
+      "response": "Cluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.managedkafka.v1.ManagedKafka/UpdateCluster",
+      "match": "path"
+    },
+    "managedkafka.projects.locations.connectClusters.create": {
+      "response": "ConnectCluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.managedkafka.v1.ManagedKafkaConnect/CreateConnectCluster",
+      "match": "path"
+    },
+    "managedkafka.projects.locations.connectClusters.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.managedkafka.v1.ManagedKafkaConnect/DeleteConnectCluster",
+      "match": "path"
+    },
+    "managedkafka.projects.locations.connectClusters.patch": {
+      "response": "ConnectCluster",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.managedkafka.v1.ManagedKafkaConnect/UpdateConnectCluster",
+      "match": "path"
+    }
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of streetviewpublish:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.streetview.publish.v1"
+    ],
+    "schemas": {
+      "BatchDeletePhotosRequest": {
+        "message": "google.streetview.publish.v1.BatchDeletePhotosRequest",
+        "members": {
+          "photoIds": {"class": "repeated"}
+        }
+      },
+      "BatchDeletePhotosResponse": {
+        "message": "google.streetview.publish.v1.BatchDeletePhotosResponse",
+        "members": {
+          "status": {"class": "repeated"}
+        }
+      },
+      "BatchGetPhotosResponse": {
+        "message": "google.streetview.publish.v1.BatchGetPhotosResponse",
+        "members": {
+          "results": {"class": "repeated"}
+        }
+      },
+      "BatchUpdatePhotosRequest": {
+        "message": "google.streetview.publish.v1.BatchUpdatePhotosRequest",
+        "members": {
+          "updatePhotoRequests": {"class": "repeated"}
+        }
+      },
+      "BatchUpdatePhotosResponse": {
+        "message": "google.streetview.publish.v1.BatchUpdatePhotosResponse",
+        "members": {
+          "results": {"class": "repeated"}
+        }
+      },
+      "Connection": {
+        "message": "google.streetview.publish.v1.Connection",
+        "members": {
+          "target": {"class": "message"}
+        }
+      },
+      "GpsDataGapFailureDetails": {
+        "message": "google.streetview.publish.v1.GpsDataGapFailureDetails",
+        "members": {
+          "gapDuration": {"class": "optional", "wkt": "Duration"},
+          "gapStartTime": {"class": "optional", "wkt": "Duration"}
+        }
+      },
+      "Imu": {
+        "message": "google.streetview.publish.v1.Imu",
+        "members": {
+          "accelMpsps": {"class": "repeated"},
+          "magUt": {"class": "repeated"},
+          "gyroRps": {"class": "repeated"}
+        }
+      },
+      "ImuDataGapFailureDetails": {
+        "message": "google.streetview.publish.v1.ImuDataGapFailureDetails",
+        "members": {
+          "gapStartTime": {"class": "optional", "wkt": "Duration"},
+          "gapDuration": {"class": "optional", "wkt": "Duration"}
+        }
+      },
+      "InsufficientGpsFailureDetails": {
+        "message": "google.streetview.publish.v1.InsufficientGpsFailureDetails",
+        "members": {
+          "gpsPointsFound": {"class": "optional"}
+        }
+      },
+      "LatLng": {
+        "message": "google.type.LatLng",
+        "members": {
+          "longitude": {"class": "scalar"},
+          "latitude": {"class": "scalar"}
+        }
+      },
+      "LatLngBounds": {
+        "message": "google.streetview.publish.v1.LatLngBounds",
+        "members": {
+          "southwest": {"class": "message"},
+          "northeast": {"class": "message"}
+        }
+      },
+      "Level": {
+        "message": "google.streetview.publish.v1.Level",
+        "members": {
+          "number": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ListPhotoSequencesResponse": {
+        "message": "google.streetview.publish.v1.ListPhotoSequencesResponse",
+        "members": {
+          "photoSequences": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListPhotosResponse": {
+        "message": "google.streetview.publish.v1.ListPhotosResponse",
+        "members": {
+          "photos": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Measurement3d": {
+        "message": "google.streetview.publish.v1.Imu.Measurement3d",
+        "members": {
+          "y": {"class": "scalar"},
+          "x": {"class": "scalar"},
+          "z": {"class": "scalar"},
+          "captureTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "NoOverlapGpsFailureDetails": {
+        "message": "google.streetview.publish.v1.NoOverlapGpsFailureDetails",
+        "members": {
+          "gpsStartTime": {"class": "optional", "wkt": "Timestamp"},
+          "videoStartTime": {"class": "optional", "wkt": "Timestamp"},
+          "gpsEndTime": {"class": "optional", "wkt": "Timestamp"},
+          "videoEndTime": {"class": "optional", "wkt": "Timestamp"}
+        }
+      },
+      "NotOutdoorsFailureDetails": {
+        "message": "google.streetview.publish.v1.NotOutdoorsFailureDetails",
+        "members": {
+          "startTime": {"class": "optional", "wkt": "Duration"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "Photo": {
+        "message": "google.streetview.publish.v1.Photo",
+        "members": {
+          "mapsPublishStatus": {"class": "enum", "zero": "UNSPECIFIED_MAPS_PUBLISH_STATUS"},
+          "transferStatus": {"class": "enum", "zero": "TRANSFER_STATUS_UNKNOWN"},
+          "downloadUrl": {"class": "scalar"},
+          "photoId": {"class": "message"},
+          "connections": {"class": "repeated"},
+          "uploadTime": {"class": "message", "wkt": "Timestamp"},
+          "viewCount": {"class": "scalar"},
+          "pose": {"class": "message"},
+          "places": {"class": "repeated"},
+          "shareLink": {"class": "scalar"},
+          "thumbnailUrl": {"class": "scalar"},
+          "uploadReference": {"class": "message"},
+          "captureTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "PhotoId": {
+        "message": "google.streetview.publish.v1.PhotoId",
+        "members": {
+          "id": {"class": "scalar"}
+        }
+      },
+      "PhotoResponse": {
+        "message": "google.streetview.publish.v1.PhotoResponse",
+        "members": {
+          "photo": {"class": "message"},
+          "status": {"class": "message"}
+        }
+      },
+      "PhotoSequence": {
+        "message": "google.streetview.publish.v1.PhotoSequence",
+        "members": {
+          "gpsSource": {"class": "enum", "zero": "PHOTO_SEQUENCE"},
+          "captureTimeOverride": {"class": "message", "wkt": "Timestamp"},
+          "distanceMeters": {"class": "scalar"},
+          "failureReason": {"class": "enum", "zero": "PROCESSING_FAILURE_REASON_UNSPECIFIED"},
+          "viewCount": {"class": "scalar"},
+          "sequenceBounds": {"class": "message"},
+          "id": {"class": "scalar"},
+          "filename": {"class": "scalar"},
+          "rawGpsTimeline": {"class": "repeated"},
+          "uploadReference": {"class": "message"},
+          "uploadTime": {"class": "message", "wkt": "Timestamp"},
+          "imu": {"class": "message"},
+          "photos": {"class": "repeated"},
+          "failureDetails": {"class": "message"},
+          "processingState": {"class": "enum", "zero": "PROCESSING_STATE_UNSPECIFIED"}
+        }
+      },
+      "Place": {
+        "message": "google.streetview.publish.v1.Place",
+        "members": {
+          "placeId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "languageCode": {"class": "scalar"}
+        }
+      },
+      "Pose": {
+        "message": "google.streetview.publish.v1.Pose",
+        "members": {
+          "pitch": {"class": "scalar"},
+          "heading": {"class": "scalar"},
+          "altitude": {"class": "scalar"},
+          "gpsRecordTimestampUnixEpoch": {"class": "message", "wkt": "Timestamp"},
+          "latLngPair": {"class": "message"},
+          "level": {"class": "message"},
+          "accuracyMeters": {"class": "scalar"},
+          "roll": {"class": "scalar"}
+        }
+      },
+      "ProcessingFailureDetails": {
+        "message": "google.streetview.publish.v1.ProcessingFailureDetails",
+        "members": {
+          "gpsDataGapDetails": {"class": "oneof", "oneof": "details"},
+          "insufficientGpsDetails": {"class": "oneof", "oneof": "details"},
+          "notOutdoorsDetails": {"class": "oneof", "oneof": "details"},
+          "noOverlapGpsDetails": {"class": "oneof", "oneof": "details"},
+          "imuDataGapDetails": {"class": "oneof", "oneof": "details"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "UpdatePhotoRequest": {
+        "message": "google.streetview.publish.v1.UpdatePhotoRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "photo": {"class": "message"}
+        }
+      },
+      "UploadRef": {
+        "message": "google.streetview.publish.v1.UploadRef",
+        "members": {
+          "uploadUrl": {"class": "oneof", "oneof": "file_source"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of streetviewpublish:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "streetviewpublish.photoSequence.create": {
+      "response": "PhotoSequence",
+      "metadata": "google.protobuf.Empty",
+      "rpc": "google.streetview.publish.v1.StreetViewPublishService/CreatePhotoSequence",
+      "match": "path"
+    },
+    "streetviewpublish.photoSequence.get": {
+      "response": "PhotoSequence",
+      "metadata": "google.protobuf.Empty",
+      "rpc": "google.streetview.publish.v1.StreetViewPublishService/GetPhotoSequence",
+      "match": "path"
+    }
+  }
+}

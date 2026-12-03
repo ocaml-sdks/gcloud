@@ -1,0 +1,131 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of workflowexecutions:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.workflows.executions.v1"
+    ],
+    "schemas": {
+      "Callback": {
+        "message": null,
+        "unmatched": ["availablePayloads", "method", "name", "waiters"]
+      },
+      "Error": {
+        "message": "google.cloud.workflows.executions.v1.Execution.Error",
+        "members": {
+          "context": {"class": "scalar"},
+          "payload": {"class": "scalar"},
+          "stackTrace": {"class": "message"}
+        }
+      },
+      "Exception": {
+        "message": null,
+        "unmatched": ["payload"]
+      },
+      "Execution": {
+        "message": "google.cloud.workflows.executions.v1.Execution",
+        "members": {
+          "error": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "workflowRevisionId": {"class": "scalar"},
+          "duration": {"class": "message", "wkt": "Duration"},
+          "argument": {"class": "scalar"},
+          "result": {"class": "scalar"},
+          "stateError": {"class": "message"},
+          "callLogLevel": {"class": "enum", "zero": "CALL_LOG_LEVEL_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "status": {"class": "message"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["createTime", "disableConcurrencyQuotaOverflowBuffering", "executionHistoryLevel"]
+      },
+      "ExportDataResponse": {
+        "message": null,
+        "unmatched": ["data"]
+      },
+      "ListCallbacksResponse": {
+        "message": null,
+        "unmatched": ["callbacks", "nextPageToken"]
+      },
+      "ListExecutionsResponse": {
+        "message": "google.cloud.workflows.executions.v1.ListExecutionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "executions": {"class": "repeated"}
+        }
+      },
+      "ListStepEntriesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "stepEntries", "totalSize"]
+      },
+      "NavigationInfo": {
+        "message": null,
+        "unmatched": ["children", "next", "parent", "previous"]
+      },
+      "Position": {
+        "message": "google.cloud.workflows.executions.v1.Execution.StackTraceElement.Position",
+        "members": {
+          "line": {"class": "scalar"},
+          "column": {"class": "scalar"},
+          "length": {"class": "scalar"}
+        }
+      },
+      "PubsubMessage": {
+        "message": null,
+        "unmatched": ["attributes", "data", "messageId", "orderingKey", "publishTime"]
+      },
+      "StackTrace": {
+        "message": "google.cloud.workflows.executions.v1.Execution.StackTrace",
+        "members": {
+          "elements": {"class": "repeated"}
+        }
+      },
+      "StackTraceElement": {
+        "message": "google.cloud.workflows.executions.v1.Execution.StackTraceElement",
+        "members": {
+          "step": {"class": "scalar"},
+          "position": {"class": "message"},
+          "routine": {"class": "scalar"}
+        }
+      },
+      "StateError": {
+        "message": "google.cloud.workflows.executions.v1.Execution.StateError",
+        "members": {
+          "details": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Status": {
+        "message": "google.cloud.workflows.executions.v1.Execution.Status",
+        "members": {
+          "currentSteps": {"class": "repeated"}
+        }
+      },
+      "Step": {
+        "message": "google.cloud.workflows.executions.v1.Execution.Status.Step",
+        "members": {
+          "step": {"class": "scalar"},
+          "routine": {"class": "scalar"}
+        }
+      },
+      "StepEntry": {
+        "message": null,
+        "unmatched": ["createTime", "entryId", "exception", "name", "navigationInfo", "routine", "state", "step", "stepEntryMetadata", "stepType", "updateTime", "variableData"]
+      },
+      "StepEntryMetadata": {
+        "message": null,
+        "unmatched": ["expectedIteration", "progressNumber", "progressType", "threadId"]
+      },
+      "TriggerPubsubExecutionRequest": {
+        "message": null,
+        "unmatched": ["GCPCloudEventsMode", "deliveryAttempt", "message", "subscription"]
+      },
+      "VariableData": {
+        "message": null,
+        "unmatched": ["variables"]
+      }
+    }
+  }
+}

@@ -1,0 +1,1141 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of bigtableadmin:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.bigtable.admin.v2"
+    ],
+    "schemas": {
+      "AppProfile": {
+        "message": "google.bigtable.admin.v2.AppProfile",
+        "members": {
+          "priority": {"class": "oneof", "oneof": "isolation", "zero": "PRIORITY_UNSPECIFIED"},
+          "singleClusterRouting": {"class": "oneof", "oneof": "routing_policy"},
+          "name": {"class": "scalar"},
+          "standardIsolation": {"class": "oneof", "oneof": "isolation"},
+          "etag": {"class": "scalar"},
+          "multiClusterRoutingUseAny": {"class": "oneof", "oneof": "routing_policy"},
+          "description": {"class": "scalar"},
+          "dataBoostIsolationReadOnly": {"class": "oneof", "oneof": "isolation"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "exemptedMembers": {"class": "repeated"},
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"}
+        }
+      },
+      "AuthorizedView": {
+        "message": "google.bigtable.admin.v2.AuthorizedView",
+        "members": {
+          "name": {"class": "scalar"},
+          "deletionProtection": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "subsetView": {"class": "oneof", "oneof": "authorized_view"}
+        }
+      },
+      "AutomatedBackupPolicy": {
+        "message": "google.bigtable.admin.v2.Table.AutomatedBackupPolicy",
+        "members": {
+          "disabled": {"class": "scalar"},
+          "locations": {"class": "repeated"},
+          "retentionPeriod": {"class": "message", "wkt": "Duration"},
+          "frequency": {"class": "message", "wkt": "Duration"},
+          "keepHotDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "AutoscalingLimits": {
+        "message": "google.bigtable.admin.v2.AutoscalingLimits",
+        "members": {
+          "minServeNodes": {"class": "scalar"},
+          "maxServeNodes": {"class": "scalar"}
+        }
+      },
+      "AutoscalingTargets": {
+        "message": "google.bigtable.admin.v2.AutoscalingTargets",
+        "members": {
+          "cpuUtilizationPercent": {"class": "scalar"},
+          "storageUtilizationGibPerNode": {"class": "scalar"}
+        }
+      },
+      "AvroSchema": {
+        "message": "google.bigtable.admin.v2.AvroSchema",
+        "members": {
+          "jsonSchemas": {"class": "repeated"}
+        }
+      },
+      "Backup": {
+        "message": "google.bigtable.admin.v2.Backup",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "sizeBytes": {"class": "scalar"},
+          "encryptionInfo": {"class": "message"},
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "sourceTable": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "sourceBackup": {"class": "scalar"},
+          "backupType": {"class": "enum", "zero": "BACKUP_TYPE_UNSPECIFIED"},
+          "hotToStandardTime": {"class": "message", "wkt": "Timestamp"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "BackupInfo": {
+        "message": "google.bigtable.admin.v2.BackupInfo",
+        "members": {
+          "sourceTable": {"class": "scalar"},
+          "backup": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "sourceBackup": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"},
+          "members": {"class": "repeated"}
+        }
+      },
+      "ChangeStreamConfig": {
+        "message": "google.bigtable.admin.v2.ChangeStreamConfig",
+        "members": {
+          "retentionPeriod": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "CheckConsistencyRequest": {
+        "message": "google.bigtable.admin.v2.CheckConsistencyRequest",
+        "members": {
+          "standardReadRemoteWrites": {"class": "oneof", "oneof": "mode"},
+          "consistencyToken": {"class": "scalar"},
+          "dataBoostReadLocalWrites": {"class": "oneof", "oneof": "mode"}
+        }
+      },
+      "CheckConsistencyResponse": {
+        "message": "google.bigtable.admin.v2.CheckConsistencyResponse",
+        "members": {
+          "consistent": {"class": "scalar"}
+        }
+      },
+      "Cluster": {
+        "message": "google.bigtable.admin.v2.Cluster",
+        "members": {
+          "location": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_NOT_KNOWN"},
+          "clusterConfig": {"class": "oneof", "oneof": "config"},
+          "defaultStorageType": {"class": "enum", "zero": "STORAGE_TYPE_UNSPECIFIED"},
+          "serveNodes": {"class": "scalar"},
+          "encryptionConfig": {"class": "message"},
+          "nodeScalingFactor": {"class": "enum", "zero": "NODE_SCALING_FACTOR_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "ClusterAutoscalingConfig": {
+        "message": "google.bigtable.admin.v2.Cluster.ClusterAutoscalingConfig",
+        "members": {
+          "autoscalingLimits": {"class": "message"},
+          "autoscalingTargets": {"class": "message"}
+        }
+      },
+      "ClusterConfig": {
+        "message": "google.bigtable.admin.v2.Cluster.ClusterConfig",
+        "members": {
+          "clusterAutoscalingConfig": {"class": "message"}
+        }
+      },
+      "ClusterState": {
+        "message": "google.bigtable.admin.v2.Table.ClusterState",
+        "members": {
+          "replicationState": {"class": "enum", "zero": "STATE_NOT_KNOWN"},
+          "encryptionInfo": {"class": "repeated"}
+        }
+      },
+      "ColumnFamily": {
+        "message": "google.bigtable.admin.v2.ColumnFamily",
+        "members": {
+          "gcRule": {"class": "message"},
+          "valueType": {"class": "message"}
+        },
+        "unmatched": ["stats"]
+      },
+      "ColumnFamilyStats": {
+        "message": null,
+        "unmatched": ["averageCellsPerColumn", "averageColumnsPerRow", "logicalDataBytes", "logicalDataHddBytes", "logicalDataSsdBytes"]
+      },
+      "CopyBackupMetadata": {
+        "message": "google.bigtable.admin.v2.CopyBackupMetadata",
+        "members": {
+          "name": {"class": "scalar"},
+          "progress": {"class": "message"},
+          "sourceBackupInfo": {"class": "message"}
+        }
+      },
+      "CopyBackupRequest": {
+        "message": "google.bigtable.admin.v2.CopyBackupRequest",
+        "members": {
+          "backupId": {"class": "scalar"},
+          "sourceBackup": {"class": "scalar"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CreateAuthorizedViewMetadata": {
+        "message": "google.bigtable.admin.v2.CreateAuthorizedViewMetadata",
+        "members": {
+          "finishTime": {"class": "message", "wkt": "Timestamp"},
+          "originalRequest": {"class": "message"},
+          "requestTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CreateAuthorizedViewRequest": {
+        "message": "google.bigtable.admin.v2.CreateAuthorizedViewRequest",
+        "members": {
+          "parent": {"class": "scalar"},
+          "authorizedView": {"class": "message"},
+          "authorizedViewId": {"class": "scalar"}
+        }
+      },
+      "CreateBackupMetadata": {
+        "message": "google.bigtable.admin.v2.CreateBackupMetadata",
+        "members": {
+          "name": {"class": "scalar"},
+          "sourceTable": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["finishTime", "requestTime"]
+      },
+      "CreateClusterMetadata": {
+        "message": "google.bigtable.admin.v2.CreateClusterMetadata",
+        "members": {
+          "requestTime": {"class": "message", "wkt": "Timestamp"},
+          "originalRequest": {"class": "message"},
+          "tables": {"class": "map"},
+          "finishTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CreateClusterRequest": {
+        "message": "google.bigtable.admin.v2.CreateClusterRequest",
+        "members": {
+          "clusterId": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "cluster": {"class": "message"}
+        }
+      },
+      "CreateInstanceMetadata": {
+        "message": "google.bigtable.admin.v2.CreateInstanceMetadata",
+        "members": {
+          "requestTime": {"class": "message", "wkt": "Timestamp"},
+          "originalRequest": {"class": "message"},
+          "finishTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CreateInstanceRequest": {
+        "message": "google.bigtable.admin.v2.CreateInstanceRequest",
+        "members": {
+          "instanceId": {"class": "scalar"},
+          "instance": {"class": "message"},
+          "clusters": {"class": "map"},
+          "parent": {"class": "scalar"}
+        }
+      },
+      "CreateLogicalViewMetadata": {
+        "message": "google.bigtable.admin.v2.CreateLogicalViewMetadata",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "originalRequest": {"class": "message"}
+        },
+        "unmatched": ["finishTime", "requestTime"]
+      },
+      "CreateLogicalViewRequest": {
+        "message": "google.bigtable.admin.v2.CreateLogicalViewRequest",
+        "members": {
+          "logicalView": {"class": "message"},
+          "logicalViewId": {"class": "scalar"},
+          "parent": {"class": "scalar"}
+        }
+      },
+      "CreateMaterializedViewMetadata": {
+        "message": "google.bigtable.admin.v2.CreateMaterializedViewMetadata",
+        "members": {
+          "originalRequest": {"class": "message"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["finishTime", "requestTime"]
+      },
+      "CreateMaterializedViewRequest": {
+        "message": "google.bigtable.admin.v2.CreateMaterializedViewRequest",
+        "members": {
+          "materializedView": {"class": "message"},
+          "materializedViewId": {"class": "scalar"},
+          "parent": {"class": "scalar"}
+        },
+        "unmatched": ["ignoreWarnings"]
+      },
+      "CreateSchemaBundleMetadata": {
+        "message": "google.bigtable.admin.v2.CreateSchemaBundleMetadata",
+        "members": {
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["finishTime", "requestTime"]
+      },
+      "CreateTableRequest": {
+        "message": "google.bigtable.admin.v2.CreateTableRequest",
+        "members": {
+          "initialSplits": {"class": "repeated"},
+          "tableId": {"class": "scalar"},
+          "table": {"class": "message"}
+        }
+      },
+      "DataBoostIsolationReadOnly": {
+        "message": "google.bigtable.admin.v2.AppProfile.DataBoostIsolationReadOnly",
+        "members": {
+          "computeBillingOwner": {"class": "optional", "zero": "COMPUTE_BILLING_OWNER_UNSPECIFIED"}
+        }
+      },
+      "DropRowRangeRequest": {
+        "message": "google.bigtable.admin.v2.DropRowRangeRequest",
+        "members": {
+          "rowKeyPrefix": {"class": "oneof", "oneof": "target"},
+          "deleteAllDataFromTable": {"class": "oneof", "oneof": "target"}
+        }
+      },
+      "EncryptionConfig": {
+        "message": "google.bigtable.admin.v2.Cluster.EncryptionConfig",
+        "members": {
+          "kmsKeyName": {"class": "scalar"}
+        }
+      },
+      "EncryptionInfo": {
+        "message": "google.bigtable.admin.v2.EncryptionInfo",
+        "members": {
+          "kmsKeyVersion": {"class": "scalar"},
+          "encryptionType": {"class": "enum", "zero": "ENCRYPTION_TYPE_UNSPECIFIED"},
+          "encryptionStatus": {"class": "message"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "title": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GcRule": {
+        "message": "google.bigtable.admin.v2.GcRule",
+        "members": {
+          "union": {"class": "oneof", "oneof": "rule"},
+          "maxAge": {"class": "oneof", "wkt": "Duration", "oneof": "rule"},
+          "maxNumVersions": {"class": "oneof", "oneof": "rule"},
+          "intersection": {"class": "oneof", "oneof": "rule"}
+        }
+      },
+      "GenerateConsistencyTokenResponse": {
+        "message": "google.bigtable.admin.v2.GenerateConsistencyTokenResponse",
+        "members": {
+          "consistencyToken": {"class": "scalar"}
+        }
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "GoogleBigtableAdminV2AuthorizedViewFamilySubsets": {
+        "message": "google.bigtable.admin.v2.AuthorizedView.FamilySubsets",
+        "members": {
+          "qualifierPrefixes": {"class": "repeated"},
+          "qualifiers": {"class": "repeated"}
+        }
+      },
+      "GoogleBigtableAdminV2AuthorizedViewSubsetView": {
+        "message": "google.bigtable.admin.v2.AuthorizedView.SubsetView",
+        "members": {
+          "rowPrefixes": {"class": "repeated"},
+          "familySubsets": {"class": "map"}
+        }
+      },
+      "GoogleBigtableAdminV2MaterializedViewClusterState": {
+        "message": null,
+        "unmatched": ["replicationState"]
+      },
+      "GoogleBigtableAdminV2MemoryLayerMemoryConfig": {
+        "message": null,
+        "unmatched": ["storageSizeGib"]
+      },
+      "GoogleBigtableAdminV2TypeAggregate": {
+        "message": "google.bigtable.admin.v2.Type.Aggregate",
+        "members": {
+          "inputType": {"class": "message"},
+          "hllppUniqueCount": {"class": "oneof", "oneof": "aggregator"},
+          "stateType": {"class": "message"},
+          "sum": {"class": "oneof", "oneof": "aggregator"},
+          "min": {"class": "oneof", "oneof": "aggregator"},
+          "max": {"class": "oneof", "oneof": "aggregator"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeArray": {
+        "message": "google.bigtable.admin.v2.Type.Array",
+        "members": {
+          "elementType": {"class": "message"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeBool": {
+        "message": null,
+        "unmatched": ["encoding"]
+      },
+      "GoogleBigtableAdminV2TypeBytes": {
+        "message": "google.bigtable.admin.v2.Type.Bytes",
+        "members": {
+          "encoding": {"class": "message"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeBytesEncoding": {
+        "message": "google.bigtable.admin.v2.Type.Bytes.Encoding",
+        "members": {
+          "raw": {"class": "oneof", "oneof": "encoding"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeBytesEncodingRaw": {
+        "message": null,
+        "unmatched": ["escapeNulls"]
+      },
+      "GoogleBigtableAdminV2TypeEnum": {
+        "message": "google.bigtable.admin.v2.Type.Enum",
+        "members": {
+          "schemaBundleId": {"class": "scalar"},
+          "enumName": {"class": "scalar"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeInt32": {
+        "message": null,
+        "unmatched": ["encoding"]
+      },
+      "GoogleBigtableAdminV2TypeInt32Encoding": {
+        "message": null,
+        "unmatched": ["bigEndianBytes", "orderedCodeBytes"]
+      },
+      "GoogleBigtableAdminV2TypeInt64": {
+        "message": "google.bigtable.admin.v2.Type.Int64",
+        "members": {
+          "encoding": {"class": "message"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeInt64Encoding": {
+        "message": "google.bigtable.admin.v2.Type.Int64.Encoding",
+        "members": {
+          "orderedCodeBytes": {"class": "oneof", "oneof": "encoding"},
+          "bigEndianBytes": {"class": "oneof", "oneof": "encoding"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeInt64EncodingBigEndianBytes": {
+        "message": "google.bigtable.admin.v2.Type.Int64.Encoding.BigEndianBytes",
+        "members": {
+          "bytesType": {"class": "message"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeMap": {
+        "message": "google.bigtable.admin.v2.Type.Map",
+        "members": {
+          "keyType": {"class": "message"},
+          "valueType": {"class": "message"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeProto": {
+        "message": "google.bigtable.admin.v2.Type.Proto",
+        "members": {
+          "messageName": {"class": "scalar"},
+          "schemaBundleId": {"class": "scalar"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeString": {
+        "message": "google.bigtable.admin.v2.Type.String",
+        "members": {
+          "encoding": {"class": "message"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeStringEncoding": {
+        "message": "google.bigtable.admin.v2.Type.String.Encoding",
+        "members": {
+          "utf8Raw": {"class": "oneof", "oneof": "encoding"},
+          "utf8Bytes": {"class": "oneof", "oneof": "encoding"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeStringEncodingUtf8Bytes": {
+        "message": null,
+        "unmatched": ["nullEscapeChar"]
+      },
+      "GoogleBigtableAdminV2TypeStruct": {
+        "message": "google.bigtable.admin.v2.Type.Struct",
+        "members": {
+          "fields": {"class": "repeated"},
+          "encoding": {"class": "message"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeStructEncoding": {
+        "message": "google.bigtable.admin.v2.Type.Struct.Encoding",
+        "members": {
+          "delimitedBytes": {"class": "oneof", "oneof": "encoding"},
+          "orderedCodeBytes": {"class": "oneof", "oneof": "encoding"},
+          "singleton": {"class": "oneof", "oneof": "encoding"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeStructEncodingDelimitedBytes": {
+        "message": "google.bigtable.admin.v2.Type.Struct.Encoding.DelimitedBytes",
+        "members": {
+          "delimiter": {"class": "scalar"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeStructField": {
+        "message": "google.bigtable.admin.v2.Type.Struct.Field",
+        "members": {
+          "type": {"class": "message"},
+          "fieldName": {"class": "scalar"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeTimestamp": {
+        "message": "google.bigtable.admin.v2.Type.Timestamp",
+        "members": {
+          "encoding": {"class": "message"}
+        }
+      },
+      "GoogleBigtableAdminV2TypeTimestampEncoding": {
+        "message": "google.bigtable.admin.v2.Type.Timestamp.Encoding",
+        "members": {
+          "unixMicrosInt64": {"class": "oneof", "oneof": "encoding"}
+        }
+      },
+      "HotTablet": {
+        "message": "google.bigtable.admin.v2.HotTablet",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "startKey": {"class": "scalar"},
+          "nodeCpuUsagePercent": {"class": "scalar"},
+          "endKey": {"class": "scalar"},
+          "tableName": {"class": "scalar"}
+        }
+      },
+      "Instance": {
+        "message": "google.bigtable.admin.v2.Instance",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "satisfiesPzi": {"class": "optional"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_NOT_KNOWN"},
+          "tags": {"class": "map"},
+          "satisfiesPzs": {"class": "optional"},
+          "name": {"class": "scalar"},
+          "edition": {"class": "enum", "zero": "EDITION_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"}
+        },
+        "unmatched": ["knowledgeCatalogRegion"]
+      },
+      "Intersection": {
+        "message": "google.bigtable.admin.v2.GcRule.Intersection",
+        "members": {
+          "rules": {"class": "repeated"}
+        }
+      },
+      "ListAppProfilesResponse": {
+        "message": "google.bigtable.admin.v2.ListAppProfilesResponse",
+        "members": {
+          "failedLocations": {"class": "repeated"},
+          "appProfiles": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListAuthorizedViewsResponse": {
+        "message": "google.bigtable.admin.v2.ListAuthorizedViewsResponse",
+        "members": {
+          "authorizedViews": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListBackupsResponse": {
+        "message": "google.bigtable.admin.v2.ListBackupsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "backups": {"class": "repeated"}
+        }
+      },
+      "ListClustersResponse": {
+        "message": "google.bigtable.admin.v2.ListClustersResponse",
+        "members": {
+          "failedLocations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "clusters": {"class": "repeated"}
+        }
+      },
+      "ListHotTabletsResponse": {
+        "message": "google.bigtable.admin.v2.ListHotTabletsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "hotTablets": {"class": "repeated"}
+        }
+      },
+      "ListInstancesResponse": {
+        "message": "google.bigtable.admin.v2.ListInstancesResponse",
+        "members": {
+          "instances": {"class": "repeated"},
+          "failedLocations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListLogicalViewsResponse": {
+        "message": "google.bigtable.admin.v2.ListLogicalViewsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "logicalViews": {"class": "repeated"}
+        }
+      },
+      "ListMaterializedViewsResponse": {
+        "message": "google.bigtable.admin.v2.ListMaterializedViewsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "materializedViews": {"class": "repeated"}
+        }
+      },
+      "ListMemoryLayersResponse": {
+        "message": "google.bigtable.admin.v2.ListMemoryLayersResponse",
+        "members": {
+          "failedLocations": {"class": "repeated"},
+          "memoryLayers": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListSchemaBundlesResponse": {
+        "message": "google.bigtable.admin.v2.ListSchemaBundlesResponse",
+        "members": {
+          "schemaBundles": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListTablesResponse": {
+        "message": "google.bigtable.admin.v2.ListTablesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "tables": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "LogicalView": {
+        "message": "google.bigtable.admin.v2.LogicalView",
+        "members": {
+          "etag": {"class": "scalar"},
+          "query": {"class": "scalar"},
+          "deletionProtection": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "MaterializedView": {
+        "message": "google.bigtable.admin.v2.MaterializedView",
+        "members": {
+          "etag": {"class": "scalar"},
+          "query": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "deletionProtection": {"class": "scalar"}
+        },
+        "unmatched": ["clusterStates"]
+      },
+      "MemoryLayer": {
+        "message": "google.bigtable.admin.v2.MemoryLayer",
+        "members": {
+          "name": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_NOT_KNOWN"},
+          "etag": {"class": "scalar"},
+          "memoryConfig": {"class": "message"}
+        }
+      },
+      "Modification": {
+        "message": "google.bigtable.admin.v2.ModifyColumnFamiliesRequest.Modification",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "drop": {"class": "oneof", "oneof": "mod"},
+          "id": {"class": "scalar"},
+          "create": {"class": "oneof", "oneof": "mod"},
+          "update": {"class": "oneof", "oneof": "mod"}
+        }
+      },
+      "ModifyColumnFamiliesRequest": {
+        "message": "google.bigtable.admin.v2.ModifyColumnFamiliesRequest",
+        "members": {
+          "ignoreWarnings": {"class": "scalar"},
+          "modifications": {"class": "repeated"}
+        }
+      },
+      "MultiClusterRoutingUseAny": {
+        "message": "google.bigtable.admin.v2.AppProfile.MultiClusterRoutingUseAny",
+        "members": {
+          "clusterIds": {"class": "repeated"},
+          "rowAffinity": {"class": "oneof", "oneof": "affinity"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "OperationProgress": {
+        "message": "google.bigtable.admin.v2.OperationProgress",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "progressPercent": {"class": "scalar"}
+        }
+      },
+      "OptimizeRestoredTableMetadata": {
+        "message": "google.bigtable.admin.v2.OptimizeRestoredTableMetadata",
+        "members": {
+          "progress": {"class": "message"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "PartialUpdateClusterMetadata": {
+        "message": "google.bigtable.admin.v2.PartialUpdateClusterMetadata",
+        "members": {
+          "requestTime": {"class": "message", "wkt": "Timestamp"},
+          "finishTime": {"class": "message", "wkt": "Timestamp"},
+          "originalRequest": {"class": "message"}
+        }
+      },
+      "PartialUpdateClusterRequest": {
+        "message": "google.bigtable.admin.v2.PartialUpdateClusterRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "cluster": {"class": "message"}
+        }
+      },
+      "PartialUpdateInstanceRequest": {
+        "message": "google.bigtable.admin.v2.PartialUpdateInstanceRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "instance": {"class": "message"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "version": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "bindings": {"class": "repeated"},
+          "auditConfigs": {"class": "repeated"}
+        }
+      },
+      "ProtoSchema": {
+        "message": "google.bigtable.admin.v2.ProtoSchema",
+        "members": {
+          "protoDescriptors": {"class": "scalar"}
+        }
+      },
+      "RestoreInfo": {
+        "message": "google.bigtable.admin.v2.RestoreInfo",
+        "members": {
+          "sourceType": {"class": "enum", "zero": "RESTORE_SOURCE_TYPE_UNSPECIFIED"},
+          "backupInfo": {"class": "oneof", "oneof": "source_info"}
+        }
+      },
+      "RestoreTableMetadata": {
+        "message": "google.bigtable.admin.v2.RestoreTableMetadata",
+        "members": {
+          "name": {"class": "scalar"},
+          "backupInfo": {"class": "oneof", "oneof": "source_info"},
+          "sourceType": {"class": "enum", "zero": "RESTORE_SOURCE_TYPE_UNSPECIFIED"},
+          "progress": {"class": "message"},
+          "optimizeTableOperationName": {"class": "scalar"}
+        }
+      },
+      "RestoreTableRequest": {
+        "message": "google.bigtable.admin.v2.RestoreTableRequest",
+        "members": {
+          "backup": {"class": "oneof", "oneof": "source"},
+          "tableId": {"class": "scalar"}
+        }
+      },
+      "SchemaBundle": {
+        "message": "google.bigtable.admin.v2.SchemaBundle",
+        "members": {
+          "avroSchema": {"class": "oneof", "oneof": "type"},
+          "name": {"class": "scalar"},
+          "protoSchema": {"class": "oneof", "oneof": "type"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "SingleClusterRouting": {
+        "message": "google.bigtable.admin.v2.AppProfile.SingleClusterRouting",
+        "members": {
+          "allowTransactionalWrites": {"class": "scalar"},
+          "clusterId": {"class": "scalar"}
+        }
+      },
+      "Split": {
+        "message": "google.bigtable.admin.v2.CreateTableRequest.Split",
+        "members": {
+          "key": {"class": "scalar"}
+        }
+      },
+      "StandardIsolation": {
+        "message": "google.bigtable.admin.v2.AppProfile.StandardIsolation",
+        "members": {
+          "priority": {"class": "enum", "zero": "PRIORITY_UNSPECIFIED"},
+          "memoryConfig": {"class": "message"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "Table": {
+        "message": "google.bigtable.admin.v2.Table",
+        "members": {
+          "deletionProtection": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "tieredStorageConfig": {"class": "message"},
+          "automatedBackupPolicy": {"class": "oneof", "oneof": "automated_backup_config"},
+          "restoreInfo": {"class": "message"},
+          "changeStreamConfig": {"class": "message"},
+          "rowKeySchema": {"class": "message"},
+          "clusterStates": {"class": "map"},
+          "effectiveAutomatedBackupPolicy": {"class": "message"},
+          "columnFamilies": {"class": "map"},
+          "granularity": {"class": "enum", "zero": "TIMESTAMP_GRANULARITY_UNSPECIFIED"}
+        },
+        "unmatched": ["stats"]
+      },
+      "TableProgress": {
+        "message": "google.bigtable.admin.v2.CreateClusterMetadata.TableProgress",
+        "members": {
+          "estimatedSizeBytes": {"class": "scalar"},
+          "estimatedCopiedBytes": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "TableStats": {
+        "message": null,
+        "unmatched": ["averageCellsPerColumn", "averageColumnsPerRow", "logicalDataBytes", "rowCount"]
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TieredStorageConfig": {
+        "message": "google.bigtable.admin.v2.TieredStorageConfig",
+        "members": {
+          "infrequentAccess": {"class": "message"}
+        }
+      },
+      "TieredStorageRule": {
+        "message": "google.bigtable.admin.v2.TieredStorageRule",
+        "members": {
+          "includeIfOlderThan": {"class": "oneof", "wkt": "Duration", "oneof": "rule"}
+        }
+      },
+      "Type": {
+        "message": "google.bigtable.admin.v2.Type",
+        "members": {
+          "mapType": {"class": "oneof", "oneof": "kind"},
+          "stringType": {"class": "oneof", "oneof": "kind"},
+          "int64Type": {"class": "oneof", "oneof": "kind"},
+          "enumType": {"class": "oneof", "oneof": "kind"},
+          "dateType": {"class": "oneof", "oneof": "kind"},
+          "arrayType": {"class": "oneof", "oneof": "kind"},
+          "aggregateType": {"class": "oneof", "oneof": "kind"},
+          "protoType": {"class": "oneof", "oneof": "kind"},
+          "boolType": {"class": "oneof", "oneof": "kind"},
+          "float64Type": {"class": "oneof", "oneof": "kind"},
+          "structType": {"class": "oneof", "oneof": "kind"},
+          "timestampType": {"class": "oneof", "oneof": "kind"},
+          "bytesType": {"class": "oneof", "oneof": "kind"},
+          "float32Type": {"class": "oneof", "oneof": "kind"}
+        },
+        "unmatched": ["geographyType", "int32Type"]
+      },
+      "UndeleteTableMetadata": {
+        "message": "google.bigtable.admin.v2.UndeleteTableMetadata",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["finishTime", "requestTime"]
+      },
+      "Union": {
+        "message": "google.bigtable.admin.v2.GcRule.Union",
+        "members": {
+          "rules": {"class": "repeated"}
+        }
+      },
+      "UpdateAuthorizedViewMetadata": {
+        "message": "google.bigtable.admin.v2.UpdateAuthorizedViewMetadata",
+        "members": {
+          "finishTime": {"class": "message", "wkt": "Timestamp"},
+          "requestTime": {"class": "message", "wkt": "Timestamp"},
+          "originalRequest": {"class": "message"}
+        }
+      },
+      "UpdateAuthorizedViewRequest": {
+        "message": "google.bigtable.admin.v2.UpdateAuthorizedViewRequest",
+        "members": {
+          "authorizedView": {"class": "message"},
+          "ignoreWarnings": {"class": "scalar"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "UpdateClusterMetadata": {
+        "message": "google.bigtable.admin.v2.UpdateClusterMetadata",
+        "members": {
+          "originalRequest": {"class": "message"},
+          "finishTime": {"class": "message", "wkt": "Timestamp"},
+          "requestTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "UpdateInstanceMetadata": {
+        "message": "google.bigtable.admin.v2.UpdateInstanceMetadata",
+        "members": {
+          "originalRequest": {"class": "message"},
+          "finishTime": {"class": "message", "wkt": "Timestamp"},
+          "requestTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "UpdateLogicalViewMetadata": {
+        "message": "google.bigtable.admin.v2.UpdateLogicalViewMetadata",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "originalRequest": {"class": "message"}
+        },
+        "unmatched": ["finishTime", "requestTime"]
+      },
+      "UpdateLogicalViewRequest": {
+        "message": "google.bigtable.admin.v2.UpdateLogicalViewRequest",
+        "members": {
+          "logicalView": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "UpdateMemoryLayerMetadata": {
+        "message": "google.bigtable.admin.v2.UpdateMemoryLayerMetadata",
+        "members": {
+          "finishTime": {"class": "message", "wkt": "Timestamp"},
+          "originalRequest": {"class": "message"},
+          "requestTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "UpdateMemoryLayerRequest": {
+        "message": "google.bigtable.admin.v2.UpdateMemoryLayerRequest",
+        "members": {
+          "memoryLayer": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "UpdateSchemaBundleMetadata": {
+        "message": "google.bigtable.admin.v2.UpdateSchemaBundleMetadata",
+        "members": {
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["finishTime", "requestTime"]
+      },
+      "UpdateTableMetadata": {
+        "message": "google.bigtable.admin.v2.UpdateTableMetadata",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["finishTime", "requestTime"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of bigtableadmin:v2, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "bigtableadmin.projects.instances.appProfiles.patch": {
+      "response": "AppProfile",
+      "metadata": "UpdateAppProfileMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableInstanceAdmin/UpdateAppProfile",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.clusters.backups.copy": {
+      "response": "Backup",
+      "metadata": "CopyBackupMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableTableAdmin/CopyBackup",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.clusters.backups.create": {
+      "response": "Backup",
+      "metadata": "CreateBackupMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableTableAdmin/CreateBackup",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.clusters.create": {
+      "response": "Cluster",
+      "metadata": "CreateClusterMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableInstanceAdmin/CreateCluster",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.clusters.partialUpdateCluster": {
+      "response": "Cluster",
+      "metadata": "PartialUpdateClusterMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableInstanceAdmin/PartialUpdateCluster",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.clusters.update": {
+      "response": "Cluster",
+      "metadata": "UpdateClusterMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableInstanceAdmin/UpdateCluster",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.clusters.updateMemoryLayer": {
+      "response": "MemoryLayer",
+      "metadata": "UpdateMemoryLayerMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableInstanceAdmin/UpdateMemoryLayer",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.create": {
+      "response": "Instance",
+      "metadata": "CreateInstanceMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableInstanceAdmin/CreateInstance",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.logicalViews.create": {
+      "response": "LogicalView",
+      "metadata": "CreateLogicalViewMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableInstanceAdmin/CreateLogicalView",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.logicalViews.patch": {
+      "response": "LogicalView",
+      "metadata": "UpdateLogicalViewMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableInstanceAdmin/UpdateLogicalView",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.materializedViews.create": {
+      "response": "MaterializedView",
+      "metadata": "CreateMaterializedViewMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableInstanceAdmin/CreateMaterializedView",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.materializedViews.patch": {
+      "response": "MaterializedView",
+      "metadata": null,
+      "rpc": "google.bigtable.admin.v2.BigtableInstanceAdmin/UpdateMaterializedView",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.partialUpdateInstance": {
+      "response": "Instance",
+      "metadata": "UpdateInstanceMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableInstanceAdmin/PartialUpdateInstance",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.tables.authorizedViews.create": {
+      "response": "AuthorizedView",
+      "metadata": "CreateAuthorizedViewMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableTableAdmin/CreateAuthorizedView",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.tables.authorizedViews.patch": {
+      "response": "AuthorizedView",
+      "metadata": "UpdateAuthorizedViewMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableTableAdmin/UpdateAuthorizedView",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.tables.patch": {
+      "response": "Table",
+      "metadata": "UpdateTableMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableTableAdmin/UpdateTable",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.tables.restore": {
+      "response": "Table",
+      "metadata": "RestoreTableMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableTableAdmin/RestoreTable",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.tables.schemaBundles.create": {
+      "response": "SchemaBundle",
+      "metadata": "CreateSchemaBundleMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableTableAdmin/CreateSchemaBundle",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.tables.schemaBundles.patch": {
+      "response": "SchemaBundle",
+      "metadata": "UpdateSchemaBundleMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableTableAdmin/UpdateSchemaBundle",
+      "match": "path"
+    },
+    "bigtableadmin.projects.instances.tables.undelete": {
+      "response": "Table",
+      "metadata": "UndeleteTableMetadata",
+      "rpc": "google.bigtable.admin.v2.BigtableTableAdmin/UndeleteTable",
+      "match": "path"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of cloudcontrolspartner:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.cloudcontrolspartner.v1"
+    ],
+    "schemas": {
+      "AccessApprovalRequest": {
+        "message": "google.cloud.cloudcontrolspartner.v1.AccessApprovalRequest",
+        "members": {
+          "requestTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedReason": {"class": "message"},
+          "name": {"class": "scalar"},
+          "requestedExpirationTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "AccessReason": {
+        "message": "google.cloud.cloudcontrolspartner.v1.AccessReason",
+        "members": {
+          "detail": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "ConnectionError": {
+        "message": "google.cloud.cloudcontrolspartner.v1.EkmConnection.ConnectionError",
+        "members": {
+          "errorMessage": {"class": "scalar"},
+          "errorDomain": {"class": "scalar"}
+        }
+      },
+      "Console": {
+        "message": "google.cloud.cloudcontrolspartner.v1.Violation.Remediation.Instructions.Console",
+        "members": {
+          "additionalLinks": {"class": "repeated"},
+          "consoleUris": {"class": "repeated"},
+          "steps": {"class": "repeated"}
+        }
+      },
+      "Customer": {
+        "message": "google.cloud.cloudcontrolspartner.v1.Customer",
+        "members": {
+          "isOnboarded": {"class": "scalar"},
+          "organizationDomain": {"class": "scalar"},
+          "customerOnboardingState": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "CustomerOnboardingState": {
+        "message": "google.cloud.cloudcontrolspartner.v1.CustomerOnboardingState",
+        "members": {
+          "onboardingSteps": {"class": "repeated"}
+        }
+      },
+      "CustomerOnboardingStep": {
+        "message": "google.cloud.cloudcontrolspartner.v1.CustomerOnboardingStep",
+        "members": {
+          "completionTime": {"class": "message", "wkt": "Timestamp"},
+          "step": {"class": "enum", "zero": "STEP_UNSPECIFIED"},
+          "completionState": {"class": "enum", "zero": "COMPLETION_STATE_UNSPECIFIED"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "EkmConnection": {
+        "message": "google.cloud.cloudcontrolspartner.v1.EkmConnection",
+        "members": {
+          "connectionName": {"class": "scalar"},
+          "connectionError": {"class": "message"},
+          "connectionState": {"class": "enum", "zero": "CONNECTION_STATE_UNSPECIFIED"}
+        }
+      },
+      "EkmConnections": {
+        "message": "google.cloud.cloudcontrolspartner.v1.EkmConnections",
+        "members": {
+          "ekmConnections": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "EkmMetadata": {
+        "message": "google.cloud.cloudcontrolspartner.v1.EkmMetadata",
+        "members": {
+          "ekmSolution": {"class": "enum", "zero": "EKM_SOLUTION_UNSPECIFIED"},
+          "ekmEndpointUri": {"class": "scalar"}
+        }
+      },
+      "Gcloud": {
+        "message": "google.cloud.cloudcontrolspartner.v1.Violation.Remediation.Instructions.Gcloud",
+        "members": {
+          "steps": {"class": "repeated"},
+          "additionalLinks": {"class": "repeated"},
+          "gcloudCommands": {"class": "repeated"}
+        }
+      },
+      "Instructions": {
+        "message": "google.cloud.cloudcontrolspartner.v1.Violation.Remediation.Instructions",
+        "members": {
+          "gcloudInstructions": {"class": "message"},
+          "consoleInstructions": {"class": "message"}
+        }
+      },
+      "ListAccessApprovalRequestsResponse": {
+        "message": "google.cloud.cloudcontrolspartner.v1.ListAccessApprovalRequestsResponse",
+        "members": {
+          "accessApprovalRequests": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListCustomersResponse": {
+        "message": "google.cloud.cloudcontrolspartner.v1.ListCustomersResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "customers": {"class": "repeated"}
+        }
+      },
+      "ListViolationsResponse": {
+        "message": "google.cloud.cloudcontrolspartner.v1.ListViolationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "violations": {"class": "repeated"}
+        }
+      },
+      "ListWorkloadsResponse": {
+        "message": "google.cloud.cloudcontrolspartner.v1.ListWorkloadsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "workloads": {"class": "repeated"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.cloudcontrolspartner.v1.OperationMetadata",
+        "members": {
+          "apiVersion": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Partner": {
+        "message": "google.cloud.cloudcontrolspartner.v1.Partner",
+        "members": {
+          "skus": {"class": "repeated"},
+          "operatedCloudRegions": {"class": "repeated"},
+          "ekmSolutions": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "partnerProjectId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "PartnerPermissions": {
+        "message": "google.cloud.cloudcontrolspartner.v1.PartnerPermissions",
+        "members": {
+          "partnerPermissions": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Remediation": {
+        "message": "google.cloud.cloudcontrolspartner.v1.Violation.Remediation",
+        "members": {
+          "compliantValues": {"class": "repeated"},
+          "instructions": {"class": "message"},
+          "remediationType": {"class": "enum", "zero": "REMEDIATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Sku": {
+        "message": "google.cloud.cloudcontrolspartner.v1.Sku",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "Violation": {
+        "message": "google.cloud.cloudcontrolspartner.v1.Violation",
+        "members": {
+          "beginTime": {"class": "message", "wkt": "Timestamp"},
+          "nonCompliantOrgPolicy": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "remediation": {"class": "message"},
+          "description": {"class": "scalar"},
+          "category": {"class": "scalar"},
+          "folderId": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "resolveTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Workload": {
+        "message": "google.cloud.cloudcontrolspartner.v1.Workload",
+        "members": {
+          "name": {"class": "scalar"},
+          "folder": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "partner": {"class": "enum", "zero": "PARTNER_UNSPECIFIED"},
+          "workloadOnboardingState": {"class": "message"},
+          "isOnboarded": {"class": "scalar"},
+          "folderId": {"class": "scalar"},
+          "keyManagementProjectId": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "WorkloadOnboardingState": {
+        "message": "google.cloud.cloudcontrolspartner.v1.WorkloadOnboardingState",
+        "members": {
+          "onboardingSteps": {"class": "repeated"}
+        }
+      },
+      "WorkloadOnboardingStep": {
+        "message": "google.cloud.cloudcontrolspartner.v1.WorkloadOnboardingStep",
+        "members": {
+          "step": {"class": "enum", "zero": "STEP_UNSPECIFIED"},
+          "completionTime": {"class": "message", "wkt": "Timestamp"},
+          "completionState": {"class": "enum", "zero": "COMPLETION_STATE_UNSPECIFIED"},
+          "startTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      }
+    }
+  }
+}

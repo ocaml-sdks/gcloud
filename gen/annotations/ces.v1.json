@@ -1,0 +1,1965 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of ces:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.ces.v1"
+    ],
+    "schemas": {
+      "Action": {
+        "message": "google.cloud.ces.v1.Action",
+        "members": {
+          "inputFields": {"class": "repeated"},
+          "entityOperation": {"class": "oneof", "oneof": "action_spec"},
+          "outputFields": {"class": "repeated"},
+          "connectionActionId": {"class": "oneof", "oneof": "action_spec"}
+        }
+      },
+      "ActionEntityOperation": {
+        "message": "google.cloud.ces.v1.Action.EntityOperation",
+        "members": {
+          "entityId": {"class": "scalar"},
+          "operation": {"class": "enum", "zero": "OPERATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Agent": {
+        "message": "google.cloud.ces.v1.Agent",
+        "members": {
+          "tools": {"class": "repeated"},
+          "beforeToolCallbacks": {"class": "repeated"},
+          "instruction": {"class": "scalar"},
+          "afterToolCallbacks": {"class": "repeated"},
+          "beforeModelCallbacks": {"class": "repeated"},
+          "afterAgentCallbacks": {"class": "repeated"},
+          "modelSettings": {"class": "message"},
+          "generatedSummary": {"class": "scalar"},
+          "childAgents": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "transferRules": {"class": "repeated"},
+          "afterModelCallbacks": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "validationErrors": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "beforeAgentCallbacks": {"class": "repeated"},
+          "toolsets": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "guardrails": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "remoteDialogflowAgent": {"class": "oneof", "oneof": "agent_type"},
+          "llmAgent": {"class": "oneof", "oneof": "agent_type"}
+        },
+        "unmatched": ["remoteA2aAgent"]
+      },
+      "AgentAgentToolset": {
+        "message": "google.cloud.ces.v1.Agent.AgentToolset",
+        "members": {
+          "toolset": {"class": "scalar"},
+          "toolIds": {"class": "repeated"}
+        }
+      },
+      "AgentCard": {
+        "message": "google.cloud.ces.v1.AgentCard",
+        "members": {
+          "version": {"class": "scalar"},
+          "supportedInterfaces": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "skills": {"class": "repeated"}
+        }
+      },
+      "AgentInterface": {
+        "message": "google.cloud.ces.v1.AgentInterface",
+        "members": {
+          "url": {"class": "scalar"},
+          "protocolBinding": {"class": "scalar"},
+          "tenant": {"class": "scalar"},
+          "protocolVersion": {"class": "scalar"}
+        }
+      },
+      "AgentRegistryDeployment": {
+        "message": null,
+        "unmatched": ["agentRegistryServiceName"]
+      },
+      "AgentRemoteA2aAgent": {
+        "message": null,
+        "unmatched": ["a2aConfig"]
+      },
+      "AgentRemoteDialogflowAgent": {
+        "message": "google.cloud.ces.v1.Agent.RemoteDialogflowAgent",
+        "members": {
+          "agent": {"class": "scalar"},
+          "flowId": {"class": "scalar"},
+          "respectResponseInterruptionSettings": {"class": "scalar"},
+          "languageCodeVariable": {"class": "scalar"},
+          "outputVariableMapping": {"class": "map"},
+          "inputVariableMapping": {"class": "map"},
+          "environmentId": {"class": "scalar"}
+        }
+      },
+      "AgentSkill": {
+        "message": "google.cloud.ces.v1.AgentSkill",
+        "members": {
+          "examples": {"class": "repeated"},
+          "outputModes": {"class": "repeated"},
+          "inputModes": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "tags": {"class": "repeated"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "AgentTool": {
+        "message": "google.cloud.ces.v1.AgentTool",
+        "members": {
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["agent"]
+      },
+      "AgentTransfer": {
+        "message": "google.cloud.ces.v1.AgentTransfer",
+        "members": {
+          "targetAgent": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "AmbientSoundConfig": {
+        "message": "google.cloud.ces.v1.AmbientSoundConfig",
+        "members": {
+          "volumeGainDb": {"class": "scalar"},
+          "gcsUri": {"class": "oneof", "oneof": "source"},
+          "prebuiltAmbientNoise": {"class": "oneof", "oneof": "source", "zero": "PREBUILT_AMBIENT_NOISE_UNSPECIFIED"},
+          "prebuiltAmbientSound": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "ApiAuthentication": {
+        "message": "google.cloud.ces.v1.ApiAuthentication",
+        "members": {
+          "serviceAgentIdTokenAuthConfig": {"class": "oneof", "oneof": "auth_config"},
+          "serviceAccountAuthConfig": {"class": "oneof", "oneof": "auth_config"},
+          "oauthConfig": {"class": "oneof", "oneof": "auth_config"},
+          "apiKeyConfig": {"class": "oneof", "oneof": "auth_config"},
+          "bearerTokenConfig": {"class": "oneof", "oneof": "auth_config"}
+        }
+      },
+      "ApiKeyConfig": {
+        "message": "google.cloud.ces.v1.ApiKeyConfig",
+        "members": {
+          "keyName": {"class": "scalar"},
+          "requestLocation": {"class": "enum", "zero": "REQUEST_LOCATION_UNSPECIFIED"},
+          "apiKeySecretVersion": {"class": "scalar"}
+        }
+      },
+      "App": {
+        "message": "google.cloud.ces.v1.App",
+        "members": {
+          "etag": {"class": "scalar"},
+          "pinned": {"class": "scalar"},
+          "modelSettings": {"class": "message"},
+          "audioProcessingConfig": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "timeZoneSettings": {"class": "message"},
+          "deploymentCount": {"class": "scalar"},
+          "rootAgent": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "dataStoreSettings": {"class": "message"},
+          "guardrails": {"class": "repeated"},
+          "languageSettings": {"class": "message"},
+          "validationErrors": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "globalInstruction": {"class": "scalar"},
+          "defaultChannelProfile": {"class": "message"},
+          "loggingSettings": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "locked": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "errorHandlingSettings": {"class": "message"},
+          "variableDeclarations": {"class": "repeated"},
+          "evaluationMetricsThresholds": {"class": "message"},
+          "predefinedVariableDeclarations": {"class": "repeated"},
+          "vpcScSettings": {"class": "message"},
+          "clientCertificateSettings": {"class": "message"},
+          "toolExecutionMode": {"class": "enum", "zero": "TOOL_EXECUTION_MODE_UNSPECIFIED"},
+          "metadata": {"class": "map"}
+        },
+        "unmatched": ["dashboardSettings"]
+      },
+      "AppSnapshot": {
+        "message": "google.cloud.ces.v1.AppSnapshot",
+        "members": {
+          "toolsets": {"class": "repeated"},
+          "guardrails": {"class": "repeated"},
+          "tools": {"class": "repeated"},
+          "app": {"class": "message"},
+          "examples": {"class": "repeated"},
+          "agents": {"class": "repeated"}
+        }
+      },
+      "AppVariableDeclaration": {
+        "message": "google.cloud.ces.v1.App.VariableDeclaration",
+        "members": {
+          "schema": {"class": "message"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "AppVersion": {
+        "message": "google.cloud.ces.v1.AppVersion",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "snapshot": {"class": "message"},
+          "name": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "creator": {"class": "scalar"}
+        },
+        "unmatched": ["updateTime"]
+      },
+      "ArtifactChunk": {
+        "message": null,
+        "unmatched": ["artifactId", "contentDelta", "displayName", "gcsUri", "mimeType", "state", "targetApp"]
+      },
+      "AssistantConfirmationRequest": {
+        "message": null,
+        "unmatched": ["agentName", "confirmationId", "context", "expireTime", "negativeLabel", "positiveLabel", "questions", "targets", "tool"]
+      },
+      "AssistantConfirmationRequestTarget": {
+        "message": null,
+        "unmatched": ["action", "displayName", "resource", "targetApp"]
+      },
+      "AssistantConfirmationResponse": {
+        "message": null,
+        "unmatched": ["answerText", "confirmationId", "confirmed"]
+      },
+      "AssistantSuggestion": {
+        "message": null,
+        "unmatched": ["candidateType", "icon", "label", "loadSession", "rationale", "seedPrompt", "sendMessage", "source", "suggestionId"]
+      },
+      "AssistantSuggestionLoadSession": {
+        "message": null,
+        "unmatched": ["assistantSessionId"]
+      },
+      "AudioProcessingConfig": {
+        "message": "google.cloud.ces.v1.AudioProcessingConfig",
+        "members": {
+          "ambientSoundConfig": {"class": "message"},
+          "inactivityTimeout": {"class": "message", "wkt": "Duration"},
+          "bargeInConfig": {"class": "message"},
+          "synthesizeSpeechConfigs": {"class": "map"}
+        },
+        "unmatched": ["customVoiceSamples"]
+      },
+      "AudioRecordingConfig": {
+        "message": "google.cloud.ces.v1.AudioRecordingConfig",
+        "members": {
+          "gcsPathPrefix": {"class": "scalar"},
+          "gcsBucket": {"class": "scalar"}
+        }
+      },
+      "BargeInConfig": {
+        "message": "google.cloud.ces.v1.BargeInConfig",
+        "members": {
+          "disableBargeIn": {"class": "scalar"},
+          "bargeInAwareness": {"class": "scalar"}
+        }
+      },
+      "BatchDeleteConversationsRequest": {
+        "message": "google.cloud.ces.v1.BatchDeleteConversationsRequest",
+        "members": {
+          "conversations": {"class": "repeated"}
+        }
+      },
+      "BearerTokenConfig": {
+        "message": "google.cloud.ces.v1.BearerTokenConfig",
+        "members": {
+          "token": {"class": "scalar"}
+        }
+      },
+      "BigQueryExportSettings": {
+        "message": "google.cloud.ces.v1.BigQueryExportSettings",
+        "members": {
+          "project": {"class": "scalar"},
+          "dataset": {"class": "scalar"},
+          "enabled": {"class": "scalar"}
+        }
+      },
+      "Blob": {
+        "message": "google.cloud.ces.v1.Blob",
+        "members": {
+          "mimeType": {"class": "scalar"},
+          "data": {"class": "scalar"}
+        }
+      },
+      "Callback": {
+        "message": "google.cloud.ces.v1.Callback",
+        "members": {
+          "proactiveExecutionEnabled": {"class": "scalar"},
+          "pythonCode": {"class": "oneof", "oneof": "callback"},
+          "description": {"class": "scalar"},
+          "disabled": {"class": "scalar"}
+        }
+      },
+      "CancelAssistantTurnRequest": {
+        "message": null,
+        "unmatched": ["turnId"]
+      },
+      "CancelAssistantTurnResponse": {
+        "message": null,
+        "unmatched": ["cancelled"]
+      },
+      "Changelog": {
+        "message": "google.cloud.ces.v1.Changelog",
+        "members": {
+          "originalResource": {"class": "message", "wkt": "Struct"},
+          "resourceType": {"class": "scalar"},
+          "newResource": {"class": "message", "wkt": "Struct"},
+          "displayName": {"class": "scalar"},
+          "dependentResources": {"class": "repeated"},
+          "sequenceNumber": {"class": "scalar"},
+          "resource": {"class": "scalar"},
+          "author": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "action": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "ChannelProfile": {
+        "message": "google.cloud.ces.v1.ChannelProfile",
+        "members": {
+          "personaProperty": {"class": "message"},
+          "webWidgetConfig": {"class": "message"},
+          "noiseSuppressionLevel": {"class": "scalar"},
+          "channelType": {"class": "enum", "zero": "UNKNOWN"},
+          "profileId": {"class": "scalar"},
+          "instagramConfig": {"class": "message"},
+          "disableBargeInControl": {"class": "scalar"},
+          "disableDtmf": {"class": "scalar"},
+          "whatsappConfig": {"class": "message"}
+        }
+      },
+      "ChannelProfileInstagramConfig": {
+        "message": "google.cloud.ces.v1.ChannelProfile.InstagramConfig",
+        "members": {
+          "instagramAccountId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "thumbnailUrl": {"class": "scalar"}
+        }
+      },
+      "ChannelProfilePersonaProperty": {
+        "message": "google.cloud.ces.v1.ChannelProfile.PersonaProperty",
+        "members": {
+          "persona": {"class": "enum", "zero": "UNKNOWN"}
+        }
+      },
+      "ChannelProfileWebWidgetConfig": {
+        "message": "google.cloud.ces.v1.ChannelProfile.WebWidgetConfig",
+        "members": {
+          "securitySettings": {"class": "message"},
+          "webWidgetTitle": {"class": "scalar"},
+          "theme": {"class": "enum", "zero": "THEME_UNSPECIFIED"},
+          "modality": {"class": "enum", "zero": "MODALITY_UNSPECIFIED"}
+        }
+      },
+      "ChannelProfileWebWidgetConfigSecuritySettings": {
+        "message": "google.cloud.ces.v1.ChannelProfile.WebWidgetConfig.SecuritySettings",
+        "members": {
+          "enableRecaptcha": {"class": "scalar"},
+          "allowedOrigins": {"class": "repeated"},
+          "enablePublicAccess": {"class": "scalar"},
+          "enableOriginCheck": {"class": "scalar"}
+        }
+      },
+      "ChannelProfileWhatsAppConfig": {
+        "message": "google.cloud.ces.v1.ChannelProfile.WhatsAppConfig",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "phoneNumberId": {"class": "scalar"},
+          "thumbnailUrl": {"class": "scalar"},
+          "wabaId": {"class": "scalar"},
+          "phoneNumber": {"class": "scalar"}
+        }
+      },
+      "Chunk": {
+        "message": "google.cloud.ces.v1.Chunk",
+        "members": {
+          "transcript": {"class": "oneof", "oneof": "data"},
+          "toolCall": {"class": "oneof", "oneof": "data"},
+          "defaultVariables": {"class": "oneof", "wkt": "Struct", "oneof": "data"},
+          "agentTransfer": {"class": "oneof", "oneof": "data"},
+          "image": {"class": "oneof", "oneof": "data"},
+          "text": {"class": "oneof", "oneof": "data"},
+          "payload": {"class": "oneof", "wkt": "Struct", "oneof": "data"},
+          "toolResponse": {"class": "oneof", "oneof": "data"},
+          "updatedVariables": {"class": "oneof", "wkt": "Struct", "oneof": "data"},
+          "blob": {"class": "oneof", "oneof": "data"}
+        }
+      },
+      "Citations": {
+        "message": "google.cloud.ces.v1.Citations",
+        "members": {
+          "citedChunks": {"class": "repeated"}
+        },
+        "unmatched": ["inlineCitations"]
+      },
+      "CitationsCitedChunk": {
+        "message": "google.cloud.ces.v1.Citations.CitedChunk",
+        "members": {
+          "text": {"class": "scalar"},
+          "uri": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "requiresAttribution": {"class": "scalar"}
+        }
+      },
+      "CitationsInlineCitation": {
+        "message": null,
+        "unmatched": ["citedChunkIndices", "endIndex", "startIndex"]
+      },
+      "ClientCertificateSettings": {
+        "message": "google.cloud.ces.v1.ClientCertificateSettings",
+        "members": {
+          "tlsCertificate": {"class": "scalar"},
+          "privateKey": {"class": "scalar"},
+          "passphrase": {"class": "scalar"}
+        }
+      },
+      "ClientFunction": {
+        "message": "google.cloud.ces.v1.ClientFunction",
+        "members": {
+          "response": {"class": "message"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "parameters": {"class": "message"}
+        }
+      },
+      "CloudLoggingSettings": {
+        "message": "google.cloud.ces.v1.CloudLoggingSettings",
+        "members": {
+          "enableCloudLogging": {"class": "scalar"}
+        }
+      },
+      "CodeBlock": {
+        "message": "google.cloud.ces.v1.CodeBlock",
+        "members": {
+          "pythonCode": {"class": "scalar"}
+        }
+      },
+      "ConnectorTool": {
+        "message": "google.cloud.ces.v1.ConnectorTool",
+        "members": {
+          "name": {"class": "scalar"},
+          "action": {"class": "message"},
+          "authConfig": {"class": "message"},
+          "description": {"class": "scalar"},
+          "connection": {"class": "scalar"}
+        }
+      },
+      "ConnectorToolset": {
+        "message": "google.cloud.ces.v1.ConnectorToolset",
+        "members": {
+          "connection": {"class": "scalar"},
+          "connectorActions": {"class": "repeated"},
+          "authConfig": {"class": "message"}
+        }
+      },
+      "Conversation": {
+        "message": "google.cloud.ces.v1.Conversation",
+        "members": {
+          "channelType": {"class": "enum", "zero": "CHANNEL_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "appVersion": {"class": "scalar"},
+          "turns": {"class": "repeated"},
+          "messages": {"class": "repeated"},
+          "source": {"class": "enum", "zero": "SOURCE_UNSPECIFIED"},
+          "languageCode": {"class": "scalar"},
+          "entryAgent": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "deployment": {"class": "scalar"},
+          "turnCount": {"class": "scalar"},
+          "inputTypes": {"class": "repeated"}
+        }
+      },
+      "ConversationLoggingSettings": {
+        "message": "google.cloud.ces.v1.ConversationLoggingSettings",
+        "members": {
+          "disableConversationLogging": {"class": "scalar"},
+          "retentionWindow": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "ConversationTurn": {
+        "message": "google.cloud.ces.v1.Conversation.Turn",
+        "members": {
+          "rootSpan": {"class": "message"},
+          "messages": {"class": "repeated"}
+        },
+        "unmatched": ["userIntendedText"]
+      },
+      "CustomVoiceSample": {
+        "message": null,
+        "unmatched": ["consentAudioGcsUri", "name", "previewAudioContent", "previewText", "voiceInstruction", "voiceInstructionMode", "voiceSampleGcsUri", "warnings"]
+      },
+      "CustomVoiceSampleWarning": {
+        "message": null,
+        "unmatched": ["message", "type"]
+      },
+      "DashboardSettings": {
+        "message": null,
+        "unmatched": ["defaultDashboard"]
+      },
+      "DataStore": {
+        "message": "google.cloud.ces.v1.DataStore",
+        "members": {
+          "documentProcessingMode": {"class": "enum", "zero": "DOCUMENT_PROCESSING_MODE_UNSPECIFIED"},
+          "displayName": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "connectorConfig": {"class": "message"},
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "DATA_STORE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "DataStoreConnectorConfig": {
+        "message": "google.cloud.ces.v1.DataStore.ConnectorConfig",
+        "members": {
+          "collection": {"class": "scalar"},
+          "dataSource": {"class": "scalar"},
+          "collectionDisplayName": {"class": "scalar"}
+        }
+      },
+      "DataStoreSettings": {
+        "message": "google.cloud.ces.v1.DataStoreSettings",
+        "members": {
+          "engines": {"class": "repeated"}
+        }
+      },
+      "DataStoreSettingsEngine": {
+        "message": "google.cloud.ces.v1.DataStoreSettings.Engine",
+        "members": {
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "DataStoreTool": {
+        "message": "google.cloud.ces.v1.DataStoreTool",
+        "members": {
+          "name": {"class": "scalar"},
+          "filterParameterBehavior": {"class": "enum", "zero": "FILTER_PARAMETER_BEHAVIOR_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "engineSource": {"class": "oneof", "oneof": "search_source"},
+          "dataStoreSource": {"class": "oneof", "oneof": "search_source"},
+          "modalityConfigs": {"class": "repeated"},
+          "boostSpecs": {"class": "repeated"}
+        }
+      },
+      "DataStoreToolBoostSpec": {
+        "message": "google.cloud.ces.v1.DataStoreTool.BoostSpec",
+        "members": {
+          "conditionBoostSpecs": {"class": "repeated"}
+        }
+      },
+      "DataStoreToolBoostSpecConditionBoostSpec": {
+        "message": "google.cloud.ces.v1.DataStoreTool.BoostSpec.ConditionBoostSpec",
+        "members": {
+          "condition": {"class": "scalar"},
+          "boost": {"class": "scalar"},
+          "boostControlSpec": {"class": "message"}
+        }
+      },
+      "DataStoreToolBoostSpecConditionBoostSpecBoostControlSpec": {
+        "message": "google.cloud.ces.v1.DataStoreTool.BoostSpec.ConditionBoostSpec.BoostControlSpec",
+        "members": {
+          "interpolationType": {"class": "enum", "zero": "INTERPOLATION_TYPE_UNSPECIFIED"},
+          "fieldName": {"class": "scalar"},
+          "attributeType": {"class": "enum", "zero": "ATTRIBUTE_TYPE_UNSPECIFIED"},
+          "controlPoints": {"class": "repeated"}
+        }
+      },
+      "DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecControlPoint": {
+        "message": "google.cloud.ces.v1.DataStoreTool.BoostSpec.ConditionBoostSpec.BoostControlSpec.ControlPoint",
+        "members": {
+          "boostAmount": {"class": "scalar"},
+          "attributeValue": {"class": "scalar"}
+        }
+      },
+      "DataStoreToolBoostSpecs": {
+        "message": "google.cloud.ces.v1.DataStoreTool.BoostSpecs",
+        "members": {
+          "dataStores": {"class": "repeated"},
+          "spec": {"class": "repeated"}
+        }
+      },
+      "DataStoreToolDataStoreSource": {
+        "message": "google.cloud.ces.v1.DataStoreTool.DataStoreSource",
+        "members": {
+          "dataStore": {"class": "message"},
+          "filter": {"class": "scalar"}
+        }
+      },
+      "DataStoreToolEngineSource": {
+        "message": "google.cloud.ces.v1.DataStoreTool.EngineSource",
+        "members": {
+          "filter": {"class": "scalar"},
+          "engine": {"class": "scalar"},
+          "dataStoreSources": {"class": "repeated"}
+        }
+      },
+      "DataStoreToolGroundingConfig": {
+        "message": "google.cloud.ces.v1.DataStoreTool.GroundingConfig",
+        "members": {
+          "groundingLevel": {"class": "scalar"},
+          "disabled": {"class": "scalar"}
+        }
+      },
+      "DataStoreToolModalityConfig": {
+        "message": "google.cloud.ces.v1.DataStoreTool.ModalityConfig",
+        "members": {
+          "rewriterConfig": {"class": "message"},
+          "modalityType": {"class": "enum", "zero": "MODALITY_TYPE_UNSPECIFIED"},
+          "summarizationConfig": {"class": "message"},
+          "groundingConfig": {"class": "message"}
+        },
+        "unmatched": ["snippetsConfig"]
+      },
+      "DataStoreToolRewriterConfig": {
+        "message": "google.cloud.ces.v1.DataStoreTool.RewriterConfig",
+        "members": {
+          "modelSettings": {"class": "message"},
+          "disabled": {"class": "scalar"},
+          "prompt": {"class": "scalar"}
+        }
+      },
+      "DataStoreToolSnippetsConfig": {
+        "message": null,
+        "unmatched": ["enableSnippets", "maxSnippets"]
+      },
+      "DataStoreToolSummarizationConfig": {
+        "message": "google.cloud.ces.v1.DataStoreTool.SummarizationConfig",
+        "members": {
+          "prompt": {"class": "scalar"},
+          "disabled": {"class": "scalar"},
+          "modelSettings": {"class": "message"}
+        }
+      },
+      "DeployChannelResponse": {
+        "message": null,
+        "unmatched": ["deployment"]
+      },
+      "Deployment": {
+        "message": "google.cloud.ces.v1.Deployment",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "appVersion": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "channelProfile": {"class": "message"},
+          "instagramCredentials": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "whatsappCredentials": {"class": "message"},
+          "experimentConfig": {"class": "message"}
+        },
+        "unmatched": ["agentRegistryDeployment", "modality", "modelSettings"]
+      },
+      "EndSession": {
+        "message": "google.cloud.ces.v1.EndSession",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "EndUserAuthConfig": {
+        "message": "google.cloud.ces.v1.EndUserAuthConfig",
+        "members": {
+          "oauth2AuthCodeConfig": {"class": "oneof", "oneof": "auth_config"},
+          "oauth2JwtBearerConfig": {"class": "oneof", "oneof": "auth_config"}
+        }
+      },
+      "EndUserAuthConfigOauth2AuthCodeConfig": {
+        "message": "google.cloud.ces.v1.EndUserAuthConfig.Oauth2AuthCodeConfig",
+        "members": {
+          "oauthToken": {"class": "scalar"}
+        }
+      },
+      "EndUserAuthConfigOauth2JwtBearerConfig": {
+        "message": "google.cloud.ces.v1.EndUserAuthConfig.Oauth2JwtBearerConfig",
+        "members": {
+          "clientKey": {"class": "scalar"},
+          "subject": {"class": "scalar"},
+          "issuer": {"class": "scalar"}
+        }
+      },
+      "EndpointControlPolicy": {
+        "message": "google.cloud.ces.v1.EndpointControlPolicy",
+        "members": {
+          "allowedOrigins": {"class": "repeated"},
+          "enforcementScope": {"class": "enum", "zero": "ENFORCEMENT_SCOPE_UNSPECIFIED"}
+        }
+      },
+      "ErrorHandlingSettings": {
+        "message": "google.cloud.ces.v1.ErrorHandlingSettings",
+        "members": {
+          "errorHandlingStrategy": {"class": "enum", "zero": "ERROR_HANDLING_STRATEGY_UNSPECIFIED"},
+          "endSessionConfig": {"class": "message"},
+          "fallbackResponseConfig": {"class": "message"}
+        }
+      },
+      "ErrorHandlingSettingsEndSessionConfig": {
+        "message": "google.cloud.ces.v1.ErrorHandlingSettings.EndSessionConfig",
+        "members": {
+          "escalateSession": {"class": "optional"}
+        }
+      },
+      "ErrorHandlingSettingsFallbackResponseConfig": {
+        "message": "google.cloud.ces.v1.ErrorHandlingSettings.FallbackResponseConfig",
+        "members": {
+          "customFallbackMessages": {"class": "map"},
+          "maxFallbackAttempts": {"class": "scalar"}
+        }
+      },
+      "EvaluationMetricsThresholds": {
+        "message": "google.cloud.ces.v1.EvaluationMetricsThresholds",
+        "members": {
+          "scenarioHallucinationMetricBehavior": {"class": "enum", "zero": "HALLUCINATION_METRIC_BEHAVIOR_UNSPECIFIED"},
+          "goldenHallucinationMetricBehavior": {"class": "enum", "zero": "HALLUCINATION_METRIC_BEHAVIOR_UNSPECIFIED"},
+          "hallucinationMetricBehavior": {"class": "enum", "zero": "HALLUCINATION_METRIC_BEHAVIOR_UNSPECIFIED"},
+          "goldenEvaluationMetricsThresholds": {"class": "message"}
+        }
+      },
+      "EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholds": {
+        "message": "google.cloud.ces.v1.EvaluationMetricsThresholds.GoldenEvaluationMetricsThresholds",
+        "members": {
+          "toolMatchingSettings": {"class": "message"},
+          "turnLevelMetricsThresholds": {"class": "message"},
+          "expectationLevelMetricsThresholds": {"class": "message"}
+        }
+      },
+      "EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsExpectationLevelMetricsThresholds": {
+        "message": "google.cloud.ces.v1.EvaluationMetricsThresholds.GoldenEvaluationMetricsThresholds.ExpectationLevelMetricsThresholds",
+        "members": {
+          "toolInvocationParameterCorrectnessThreshold": {"class": "optional"}
+        }
+      },
+      "EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsTurnLevelMetricsThresholds": {
+        "message": "google.cloud.ces.v1.EvaluationMetricsThresholds.GoldenEvaluationMetricsThresholds.TurnLevelMetricsThresholds",
+        "members": {
+          "semanticSimilarityChannel": {"class": "enum", "zero": "SEMANTIC_SIMILARITY_CHANNEL_UNSPECIFIED"},
+          "semanticSimilaritySuccessThreshold": {"class": "optional"},
+          "overallToolInvocationCorrectnessThreshold": {"class": "optional"}
+        }
+      },
+      "EvaluationMetricsThresholdsToolMatchingSettings": {
+        "message": "google.cloud.ces.v1.EvaluationMetricsThresholds.ToolMatchingSettings",
+        "members": {
+          "extraToolCallBehavior": {"class": "enum", "zero": "EXTRA_TOOL_CALL_BEHAVIOR_UNSPECIFIED"}
+        }
+      },
+      "Event": {
+        "message": "google.cloud.ces.v1.Event",
+        "members": {
+          "event": {"class": "scalar"}
+        },
+        "unmatched": ["variables"]
+      },
+      "Example": {
+        "message": "google.cloud.ces.v1.Example",
+        "members": {
+          "description": {"class": "scalar"},
+          "entryAgent": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "messages": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "invalid": {"class": "scalar"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "ExecuteToolRequest": {
+        "message": "google.cloud.ces.v1.ExecuteToolRequest",
+        "members": {
+          "args": {"class": "message", "wkt": "Struct"},
+          "toolsetTool": {"class": "oneof", "oneof": "tool_identifier"},
+          "context": {"class": "oneof", "wkt": "Struct", "oneof": "tool_execution_context"},
+          "variables": {"class": "oneof", "wkt": "Struct", "oneof": "tool_execution_context"},
+          "mockConfig": {"class": "message"},
+          "tool": {"class": "oneof", "oneof": "tool_identifier"}
+        }
+      },
+      "ExecuteToolResponse": {
+        "message": "google.cloud.ces.v1.ExecuteToolResponse",
+        "members": {
+          "tool": {"class": "oneof", "oneof": "tool_identifier"},
+          "googleSearchSuggestions": {"class": "message"},
+          "toolsetTool": {"class": "oneof", "oneof": "tool_identifier"},
+          "citations": {"class": "message"},
+          "variables": {"class": "message", "wkt": "Struct"},
+          "response": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "ExperimentConfig": {
+        "message": "google.cloud.ces.v1.ExperimentConfig",
+        "members": {
+          "versionRelease": {"class": "message"}
+        }
+      },
+      "ExperimentConfigVersionRelease": {
+        "message": "google.cloud.ces.v1.ExperimentConfig.VersionRelease",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "trafficAllocations": {"class": "repeated"}
+        }
+      },
+      "ExperimentConfigVersionReleaseTrafficAllocation": {
+        "message": "google.cloud.ces.v1.ExperimentConfig.VersionRelease.TrafficAllocation",
+        "members": {
+          "trafficPercentage": {"class": "scalar"},
+          "appVersion": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "ExportAppRequest": {
+        "message": "google.cloud.ces.v1.ExportAppRequest",
+        "members": {
+          "appVersion": {"class": "scalar"},
+          "gcsUri": {"class": "scalar"},
+          "exportFormat": {"class": "enum", "zero": "EXPORT_FORMAT_UNSPECIFIED"}
+        }
+      },
+      "ExportAppResponse": {
+        "message": "google.cloud.ces.v1.ExportAppResponse",
+        "members": {
+          "appContent": {"class": "oneof", "oneof": "app"},
+          "appUri": {"class": "oneof", "oneof": "app"}
+        }
+      },
+      "ExpressionCondition": {
+        "message": "google.cloud.ces.v1.ExpressionCondition",
+        "members": {
+          "expression": {"class": "scalar"}
+        }
+      },
+      "FileSearchTool": {
+        "message": "google.cloud.ces.v1.FileSearchTool",
+        "members": {
+          "fileCorpus": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "corpusType": {"class": "enum", "zero": "CORPUS_TYPE_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GenerateChatTokenRequest": {
+        "message": "google.cloud.ces.v1.GenerateChatTokenRequest",
+        "members": {
+          "liveHandoffEnabled": {"class": "scalar"},
+          "deployment": {"class": "scalar"},
+          "recaptchaToken": {"class": "scalar"}
+        }
+      },
+      "GenerateChatTokenResponse": {
+        "message": "google.cloud.ces.v1.GenerateChatTokenResponse",
+        "members": {
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "chatToken": {"class": "scalar"}
+        }
+      },
+      "GenerateOnboardingSuggestionsRequest": {
+        "message": null,
+        "unmatched": ["maxSuggestions"]
+      },
+      "GenerateOnboardingSuggestionsResponse": {
+        "message": null,
+        "unmatched": ["contextToken", "suggestions", "userProfile"]
+      },
+      "GoogleSearchSuggestions": {
+        "message": "google.cloud.ces.v1.GoogleSearchSuggestions",
+        "members": {
+          "htmls": {"class": "repeated"},
+          "webSearchQueries": {"class": "repeated"}
+        }
+      },
+      "GoogleSearchTool": {
+        "message": "google.cloud.ces.v1.GoogleSearchTool",
+        "members": {
+          "contextUrls": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "excludeDomains": {"class": "repeated"},
+          "promptConfig": {"class": "message"},
+          "preferredDomains": {"class": "repeated"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleSearchToolPromptConfig": {
+        "message": "google.cloud.ces.v1.GoogleSearchTool.PromptConfig",
+        "members": {
+          "textPrompt": {"class": "scalar"},
+          "voicePrompt": {"class": "scalar"}
+        }
+      },
+      "Guardrail": {
+        "message": "google.cloud.ces.v1.Guardrail",
+        "members": {
+          "description": {"class": "scalar"},
+          "llmPromptSecurity": {"class": "oneof", "oneof": "guardrail_type"},
+          "etag": {"class": "scalar"},
+          "enabled": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "action": {"class": "message"},
+          "modelSafety": {"class": "oneof", "oneof": "guardrail_type"},
+          "name": {"class": "scalar"},
+          "contentFilter": {"class": "oneof", "oneof": "guardrail_type"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "llmPolicy": {"class": "oneof", "oneof": "guardrail_type"},
+          "displayName": {"class": "scalar"},
+          "codeCallback": {"class": "oneof", "oneof": "guardrail_type"}
+        },
+        "unmatched": ["supervisor"]
+      },
+      "GuardrailCodeCallback": {
+        "message": "google.cloud.ces.v1.Guardrail.CodeCallback",
+        "members": {
+          "beforeModelCallback": {"class": "message"},
+          "afterModelCallback": {"class": "message"},
+          "beforeAgentCallback": {"class": "message"},
+          "afterAgentCallback": {"class": "message"}
+        }
+      },
+      "GuardrailContentFilter": {
+        "message": "google.cloud.ces.v1.Guardrail.ContentFilter",
+        "members": {
+          "matchType": {"class": "enum", "zero": "MATCH_TYPE_UNSPECIFIED"},
+          "bannedContentsInUserInput": {"class": "repeated"},
+          "disregardDiacritics": {"class": "scalar"},
+          "bannedContentsInAgentResponse": {"class": "repeated"},
+          "bannedContents": {"class": "repeated"}
+        },
+        "unmatched": ["sensitiveWordsExemptions"]
+      },
+      "GuardrailLlmPolicy": {
+        "message": "google.cloud.ces.v1.Guardrail.LlmPolicy",
+        "members": {
+          "allowShortUtterance": {"class": "scalar"},
+          "modelSettings": {"class": "message"},
+          "failOpen": {"class": "scalar"},
+          "policyScope": {"class": "enum", "zero": "POLICY_SCOPE_UNSPECIFIED"},
+          "maxConversationMessages": {"class": "scalar"},
+          "prompt": {"class": "scalar"}
+        }
+      },
+      "GuardrailLlmPromptSecurity": {
+        "message": "google.cloud.ces.v1.Guardrail.LlmPromptSecurity",
+        "members": {
+          "failOpen": {"class": "scalar"},
+          "defaultSettings": {"class": "oneof", "oneof": "security_config"},
+          "customPolicy": {"class": "oneof", "oneof": "security_config"}
+        }
+      },
+      "GuardrailLlmPromptSecurityDefaultSecuritySettings": {
+        "message": "google.cloud.ces.v1.Guardrail.LlmPromptSecurity.DefaultSecuritySettings",
+        "members": {
+          "defaultPromptTemplate": {"class": "scalar"}
+        }
+      },
+      "GuardrailModelSafety": {
+        "message": "google.cloud.ces.v1.Guardrail.ModelSafety",
+        "members": {
+          "safetySettings": {"class": "repeated"}
+        }
+      },
+      "GuardrailModelSafetySafetySetting": {
+        "message": "google.cloud.ces.v1.Guardrail.ModelSafety.SafetySetting",
+        "members": {
+          "category": {"class": "enum", "zero": "HARM_CATEGORY_UNSPECIFIED"},
+          "threshold": {"class": "enum", "zero": "HARM_BLOCK_THRESHOLD_UNSPECIFIED"}
+        }
+      },
+      "GuardrailSupervisor": {
+        "message": null,
+        "unmatched": ["detectionMode", "type"]
+      },
+      "Image": {
+        "message": "google.cloud.ces.v1.Image",
+        "members": {
+          "mimeType": {"class": "scalar"},
+          "data": {"class": "scalar"}
+        },
+        "unmatched": ["altText"]
+      },
+      "ImportAppRequest": {
+        "message": "google.cloud.ces.v1.ImportAppRequest",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "appContent": {"class": "oneof", "oneof": "app"},
+          "appId": {"class": "scalar"},
+          "gcsUri": {"class": "oneof", "oneof": "app"},
+          "importOptions": {"class": "message"},
+          "ignoreAppLock": {"class": "scalar"}
+        },
+        "unmatched": ["jsonPatchContent", "jsonPatchGcsUri"]
+      },
+      "ImportAppRequestImportOptions": {
+        "message": "google.cloud.ces.v1.ImportAppRequest.ImportOptions",
+        "members": {
+          "conflictResolutionStrategy": {"class": "enum", "zero": "CONFLICT_RESOLUTION_STRATEGY_UNSPECIFIED"}
+        },
+        "unmatched": ["validateOnly"]
+      },
+      "ImportAppResponse": {
+        "message": "google.cloud.ces.v1.ImportAppResponse",
+        "members": {
+          "name": {"class": "scalar"},
+          "warnings": {"class": "repeated"}
+        }
+      },
+      "InputAudioConfig": {
+        "message": "google.cloud.ces.v1.InputAudioConfig",
+        "members": {
+          "audioEncoding": {"class": "enum", "zero": "AUDIO_ENCODING_UNSPECIFIED"},
+          "sampleRateHertz": {"class": "scalar"},
+          "noiseSuppressionLevel": {"class": "scalar"}
+        }
+      },
+      "InstagramCredentials": {
+        "message": "google.cloud.ces.v1.InstagramCredentials",
+        "members": {
+          "authCode": {"class": "scalar"},
+          "conversationProfileId": {"class": "scalar"}
+        }
+      },
+      "LanguageSettings": {
+        "message": "google.cloud.ces.v1.LanguageSettings",
+        "members": {
+          "supportedLanguageCodes": {"class": "repeated"},
+          "enableMultilingualSupport": {"class": "scalar"},
+          "defaultLanguageCode": {"class": "scalar"},
+          "fallbackAction": {"class": "scalar"}
+        }
+      },
+      "LfA2aV1APIKeySecurityScheme": {
+        "message": null,
+        "unmatched": ["description", "location", "name"]
+      },
+      "LfA2aV1AgentCapabilities": {
+        "message": null,
+        "unmatched": ["extendedAgentCard", "extensions", "pushNotifications", "streaming"]
+      },
+      "LfA2aV1AgentCard": {
+        "message": null,
+        "unmatched": ["capabilities", "defaultInputModes", "defaultOutputModes", "description", "documentationUrl", "iconUrl", "name", "provider", "securityRequirements", "securitySchemes", "signatures", "skills", "supportedInterfaces", "version"]
+      },
+      "LfA2aV1AgentCardSignature": {
+        "message": null,
+        "unmatched": ["header", "protected", "signature"]
+      },
+      "LfA2aV1AgentExtension": {
+        "message": null,
+        "unmatched": ["description", "params", "required", "uri"]
+      },
+      "LfA2aV1AgentInterface": {
+        "message": null,
+        "unmatched": ["protocolBinding", "protocolVersion", "tenant", "url"]
+      },
+      "LfA2aV1AgentProvider": {
+        "message": null,
+        "unmatched": ["organization", "url"]
+      },
+      "LfA2aV1AgentSkill": {
+        "message": null,
+        "unmatched": ["description", "examples", "id", "inputModes", "name", "outputModes", "securityRequirements", "tags"]
+      },
+      "LfA2aV1Artifact": {
+        "message": null,
+        "unmatched": ["artifactId", "description", "extensions", "metadata", "name", "parts"]
+      },
+      "LfA2aV1AuthenticationInfo": {
+        "message": null,
+        "unmatched": ["credentials", "scheme"]
+      },
+      "LfA2aV1AuthorizationCodeOAuthFlow": {
+        "message": null,
+        "unmatched": ["authorizationUrl", "pkceRequired", "refreshUrl", "scopes", "tokenUrl"]
+      },
+      "LfA2aV1ClientCredentialsOAuthFlow": {
+        "message": null,
+        "unmatched": ["refreshUrl", "scopes", "tokenUrl"]
+      },
+      "LfA2aV1DeviceCodeOAuthFlow": {
+        "message": null,
+        "unmatched": ["deviceAuthorizationUrl", "refreshUrl", "scopes", "tokenUrl"]
+      },
+      "LfA2aV1HTTPAuthSecurityScheme": {
+        "message": null,
+        "unmatched": ["bearerFormat", "description", "scheme"]
+      },
+      "LfA2aV1ImplicitOAuthFlow": {
+        "message": null,
+        "unmatched": ["authorizationUrl", "refreshUrl", "scopes"]
+      },
+      "LfA2aV1Message": {
+        "message": null,
+        "unmatched": ["contextId", "extensions", "messageId", "metadata", "parts", "referenceTaskIds", "role", "taskId"]
+      },
+      "LfA2aV1MutualTlsSecurityScheme": {
+        "message": null,
+        "unmatched": ["description"]
+      },
+      "LfA2aV1OAuth2SecurityScheme": {
+        "message": null,
+        "unmatched": ["description", "flows", "oauth2MetadataUrl"]
+      },
+      "LfA2aV1OAuthFlows": {
+        "message": null,
+        "unmatched": ["authorizationCode", "clientCredentials", "deviceCode", "implicit", "password"]
+      },
+      "LfA2aV1OpenIdConnectSecurityScheme": {
+        "message": null,
+        "unmatched": ["description", "openIdConnectUrl"]
+      },
+      "LfA2aV1Part": {
+        "message": null,
+        "unmatched": ["data", "filename", "mediaType", "metadata", "raw", "text", "url"]
+      },
+      "LfA2aV1PasswordOAuthFlow": {
+        "message": null,
+        "unmatched": ["refreshUrl", "scopes", "tokenUrl"]
+      },
+      "LfA2aV1SecurityRequirement": {
+        "message": null,
+        "unmatched": ["schemes"]
+      },
+      "LfA2aV1SecurityScheme": {
+        "message": null,
+        "unmatched": ["apiKeySecurityScheme", "httpAuthSecurityScheme", "mtlsSecurityScheme", "oauth2SecurityScheme", "openIdConnectSecurityScheme"]
+      },
+      "LfA2aV1SendMessageConfiguration": {
+        "message": null,
+        "unmatched": ["acceptedOutputModes", "historyLength", "returnImmediately", "taskPushNotificationConfig"]
+      },
+      "LfA2aV1SendMessageRequest": {
+        "message": null,
+        "unmatched": ["configuration", "message", "metadata"]
+      },
+      "LfA2aV1SendMessageResponse": {
+        "message": null,
+        "unmatched": ["message", "task"]
+      },
+      "LfA2aV1StreamResponse": {
+        "message": null,
+        "unmatched": ["artifactUpdate", "message", "statusUpdate", "task"]
+      },
+      "LfA2aV1StringList": {
+        "message": null,
+        "unmatched": ["list"]
+      },
+      "LfA2aV1Task": {
+        "message": null,
+        "unmatched": ["artifacts", "contextId", "history", "id", "metadata", "status"]
+      },
+      "LfA2aV1TaskArtifactUpdateEvent": {
+        "message": null,
+        "unmatched": ["append", "artifact", "contextId", "lastChunk", "metadata", "taskId"]
+      },
+      "LfA2aV1TaskPushNotificationConfig": {
+        "message": null,
+        "unmatched": ["authentication", "id", "taskId", "tenant", "token", "url"]
+      },
+      "LfA2aV1TaskStatus": {
+        "message": null,
+        "unmatched": ["message", "state", "timestamp"]
+      },
+      "LfA2aV1TaskStatusUpdateEvent": {
+        "message": null,
+        "unmatched": ["contextId", "metadata", "status", "taskId"]
+      },
+      "ListAgentsResponse": {
+        "message": "google.cloud.ces.v1.ListAgentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "agents": {"class": "repeated"}
+        }
+      },
+      "ListAppVersionsResponse": {
+        "message": "google.cloud.ces.v1.ListAppVersionsResponse",
+        "members": {
+          "appVersions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListAppsResponse": {
+        "message": "google.cloud.ces.v1.ListAppsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "apps": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListChangelogsResponse": {
+        "message": "google.cloud.ces.v1.ListChangelogsResponse",
+        "members": {
+          "changelogs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListConversationsResponse": {
+        "message": "google.cloud.ces.v1.ListConversationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "conversations": {"class": "repeated"}
+        }
+      },
+      "ListDeploymentsResponse": {
+        "message": "google.cloud.ces.v1.ListDeploymentsResponse",
+        "members": {
+          "deployments": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListExamplesResponse": {
+        "message": "google.cloud.ces.v1.ListExamplesResponse",
+        "members": {
+          "examples": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListGuardrailsResponse": {
+        "message": "google.cloud.ces.v1.ListGuardrailsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "guardrails": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListToolsResponse": {
+        "message": "google.cloud.ces.v1.ListToolsResponse",
+        "members": {
+          "tools": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListToolsetsResponse": {
+        "message": "google.cloud.ces.v1.ListToolsetsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "toolsets": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "labels": {"class": "map"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "LoggingSettings": {
+        "message": "google.cloud.ces.v1.LoggingSettings",
+        "members": {
+          "cloudLoggingSettings": {"class": "message"},
+          "redactionConfig": {"class": "message"},
+          "metricAnalysisSettings": {"class": "message"},
+          "unredactedAudioRecordingConfig": {"class": "message"},
+          "bigqueryExportSettings": {"class": "message"},
+          "unredactedBigqueryExportSettings": {"class": "message"},
+          "conversationLoggingSettings": {"class": "message"},
+          "evaluationAudioRecordingConfig": {"class": "message"},
+          "audioRecordingConfig": {"class": "message"}
+        },
+        "unmatched": ["requiredRecordingConsent"]
+      },
+      "McpTool": {
+        "message": "google.cloud.ces.v1.McpTool",
+        "members": {
+          "serverAddress": {"class": "scalar"},
+          "inputSchema": {"class": "message"},
+          "customHeaders": {"class": "map"},
+          "tlsConfig": {"class": "message"},
+          "description": {"class": "scalar"},
+          "nameOverride": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "apiAuthentication": {"class": "message"},
+          "outputSchema": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "serviceDirectoryConfig": {"class": "message"}
+        }
+      },
+      "McpToolDefinition": {
+        "message": "google.cloud.ces.v1.McpToolDefinition",
+        "members": {
+          "description": {"class": "scalar"},
+          "outputSchema": {"class": "message"},
+          "inputSchema": {"class": "message"}
+        }
+      },
+      "McpToolOverride": {
+        "message": "google.cloud.ces.v1.McpToolOverride",
+        "members": {
+          "descriptionOverride": {"class": "scalar"},
+          "nameOverride": {"class": "scalar"},
+          "tool": {"class": "scalar"},
+          "snapshot": {"class": "message"}
+        }
+      },
+      "McpToolset": {
+        "message": "google.cloud.ces.v1.McpToolset",
+        "members": {
+          "tlsConfig": {"class": "message"},
+          "customHeaders": {"class": "map"},
+          "apiAuthentication": {"class": "message"},
+          "serverAddress": {"class": "scalar"},
+          "toolOverrides": {"class": "repeated"},
+          "serviceDirectoryConfig": {"class": "message"}
+        }
+      },
+      "Message": {
+        "message": "google.cloud.ces.v1.Message",
+        "members": {
+          "chunks": {"class": "repeated"},
+          "eventTime": {"class": "message", "wkt": "Timestamp"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "MetricAnalysisSettings": {
+        "message": "google.cloud.ces.v1.MetricAnalysisSettings",
+        "members": {
+          "llmMetricsOptedOut": {"class": "scalar"}
+        }
+      },
+      "MockConfig": {
+        "message": "google.cloud.ces.v1.MockConfig",
+        "members": {
+          "mockedToolCalls": {"class": "repeated"},
+          "unmatchedToolCallBehavior": {"class": "enum", "zero": "UNMATCHED_TOOL_CALL_BEHAVIOR_UNSPECIFIED"}
+        }
+      },
+      "MockedToolCall": {
+        "message": "google.cloud.ces.v1.MockedToolCall",
+        "members": {
+          "toolset": {"class": "oneof", "oneof": "tool_identifier"},
+          "toolId": {"class": "oneof", "oneof": "tool_identifier"},
+          "mockResponse": {"class": "message", "wkt": "Struct"},
+          "tool": {"class": "scalar"},
+          "expectedArgsPattern": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "ModelSettings": {
+        "message": "google.cloud.ces.v1.ModelSettings",
+        "members": {
+          "temperature": {"class": "optional"},
+          "model": {"class": "scalar"}
+        },
+        "unmatched": ["thinkingLevel"]
+      },
+      "OAuthConfig": {
+        "message": "google.cloud.ces.v1.OAuthConfig",
+        "members": {
+          "clientId": {"class": "scalar"},
+          "oauthGrantType": {"class": "enum", "zero": "OAUTH_GRANT_TYPE_UNSPECIFIED"},
+          "scopes": {"class": "repeated"},
+          "clientSecretVersion": {"class": "scalar"},
+          "tokenEndpoint": {"class": "scalar"}
+        }
+      },
+      "OpenApiTool": {
+        "message": "google.cloud.ces.v1.OpenApiTool",
+        "members": {
+          "serviceDirectoryConfig": {"class": "message"},
+          "openApiSchema": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "url": {"class": "scalar"},
+          "apiAuthentication": {"class": "message"},
+          "tlsConfig": {"class": "message"},
+          "ignoreUnknownFields": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "OpenApiToolset": {
+        "message": "google.cloud.ces.v1.OpenApiToolset",
+        "members": {
+          "tlsConfig": {"class": "message"},
+          "url": {"class": "scalar"},
+          "ignoreUnknownFields": {"class": "scalar"},
+          "openApiSchema": {"class": "scalar"},
+          "serviceDirectoryConfig": {"class": "message"},
+          "apiAuthentication": {"class": "message"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "OperationCompletedEvent": {
+        "message": null,
+        "unmatched": ["deduplicationToken", "error", "metadata", "operationName", "operationType", "status", "targetResourceName"]
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.ces.v1.OperationMetadata",
+        "members": {
+          "statusMessage": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedCancellation": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "OptionQuestionsChunk": {
+        "message": null,
+        "unmatched": ["questions"]
+      },
+      "OptionQuestionsChunkOption": {
+        "message": null,
+        "unmatched": ["details", "submitText", "title"]
+      },
+      "OptionQuestionsChunkQuestion": {
+        "message": null,
+        "unmatched": ["options", "question"]
+      },
+      "OutputAudioConfig": {
+        "message": "google.cloud.ces.v1.OutputAudioConfig",
+        "members": {
+          "audioEncoding": {"class": "enum", "zero": "AUDIO_ENCODING_UNSPECIFIED"},
+          "sampleRateHertz": {"class": "scalar"}
+        }
+      },
+      "PythonCodeCondition": {
+        "message": "google.cloud.ces.v1.PythonCodeCondition",
+        "members": {
+          "pythonCode": {"class": "scalar"}
+        }
+      },
+      "PythonFunction": {
+        "message": "google.cloud.ces.v1.PythonFunction",
+        "members": {
+          "serviceDirectoryConfig": {"class": "message"},
+          "pythonCode": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "RedactionConfig": {
+        "message": "google.cloud.ces.v1.RedactionConfig",
+        "members": {
+          "inspectTemplate": {"class": "scalar"},
+          "enableRedaction": {"class": "scalar"},
+          "deidentifyTemplate": {"class": "scalar"}
+        }
+      },
+      "RemoteA2aConfig": {
+        "message": null,
+        "unmatched": ["agentCard", "agentRegistry", "apiAuthentication", "contextId", "inputVariableMapping", "outputVariableMapping", "streamingEnabled"]
+      },
+      "RemoteAgentTool": {
+        "message": "google.cloud.ces.v1.RemoteAgentTool",
+        "members": {
+          "agentCard": {"class": "message"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "outputVariableMapping": {"class": "map"},
+          "apiAuthentication": {"class": "message"},
+          "inputVariableMapping": {"class": "map"},
+          "statefulAgent": {"class": "scalar"}
+        }
+      },
+      "RetrieveToolSchemaRequest": {
+        "message": "google.cloud.ces.v1.RetrieveToolSchemaRequest",
+        "members": {
+          "toolsetTool": {"class": "oneof", "oneof": "tool_identifier"},
+          "tool": {"class": "oneof", "oneof": "tool_identifier"}
+        }
+      },
+      "RetrieveToolSchemaResponse": {
+        "message": "google.cloud.ces.v1.RetrieveToolSchemaResponse",
+        "members": {
+          "toolsetTool": {"class": "oneof", "oneof": "tool_identifier"},
+          "inputSchema": {"class": "message"},
+          "outputSchema": {"class": "message"},
+          "tool": {"class": "oneof", "oneof": "tool_identifier"}
+        }
+      },
+      "RetrieveToolsRequest": {
+        "message": "google.cloud.ces.v1.RetrieveToolsRequest",
+        "members": {
+          "toolIds": {"class": "repeated"},
+          "bypassPersistenceConfig": {"class": "scalar"}
+        }
+      },
+      "RetrieveToolsResponse": {
+        "message": "google.cloud.ces.v1.RetrieveToolsResponse",
+        "members": {
+          "tools": {"class": "repeated"}
+        }
+      },
+      "RunSessionRequest": {
+        "message": "google.cloud.ces.v1.RunSessionRequest",
+        "members": {
+          "config": {"class": "message"},
+          "inputs": {"class": "repeated"}
+        }
+      },
+      "RunSessionResponse": {
+        "message": "google.cloud.ces.v1.RunSessionResponse",
+        "members": {
+          "outputs": {"class": "repeated"}
+        }
+      },
+      "Schema": {
+        "message": "google.cloud.ces.v1.Schema",
+        "members": {
+          "nullable": {"class": "scalar"},
+          "items": {"class": "message"},
+          "description": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "additionalProperties": {"class": "message"},
+          "ref": {"class": "scalar"},
+          "prefixItems": {"class": "repeated"},
+          "minItems": {"class": "scalar"},
+          "required": {"class": "repeated"},
+          "uniqueItems": {"class": "scalar"},
+          "properties": {"class": "map"},
+          "maximum": {"class": "optional"},
+          "default": {"class": "message", "wkt": "Value"},
+          "minimum": {"class": "optional"},
+          "enum": {"class": "repeated"},
+          "anyOf": {"class": "repeated"},
+          "defs": {"class": "map"},
+          "maxItems": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "SecuritySettings": {
+        "message": "google.cloud.ces.v1.SecuritySettings",
+        "members": {
+          "name": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "endpointControlPolicy": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ServiceAccountAuthConfig": {
+        "message": "google.cloud.ces.v1.ServiceAccountAuthConfig",
+        "members": {
+          "scopes": {"class": "repeated"},
+          "serviceAccount": {"class": "scalar"}
+        }
+      },
+      "ServiceDirectoryConfig": {
+        "message": "google.cloud.ces.v1.ServiceDirectoryConfig",
+        "members": {
+          "service": {"class": "scalar"}
+        }
+      },
+      "SessionCheckpoint": {
+        "message": null,
+        "unmatched": ["userIntent"]
+      },
+      "SessionConfig": {
+        "message": "google.cloud.ces.v1.SessionConfig",
+        "members": {
+          "useToolFakes": {"class": "scalar"},
+          "inputAudioConfig": {"class": "message"},
+          "timeZone": {"class": "scalar"},
+          "outputAudioConfig": {"class": "message"},
+          "entryAgent": {"class": "scalar"},
+          "enableTextStreaming": {"class": "scalar"},
+          "deployment": {"class": "scalar"},
+          "remoteDialogflowQueryParameters": {"class": "message"},
+          "historicalContexts": {"class": "repeated"}
+        },
+        "unmatched": ["excludeDiagnosticInfo", "includeLlmThoughtSummary", "includeProgressUpdate"]
+      },
+      "SessionConfigRemoteDialogflowQueryParameters": {
+        "message": "google.cloud.ces.v1.SessionConfig.RemoteDialogflowQueryParameters",
+        "members": {
+          "webhookHeaders": {"class": "map"},
+          "endUserMetadata": {"class": "message", "wkt": "Struct"},
+          "payload": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "SessionInput": {
+        "message": "google.cloud.ces.v1.SessionInput",
+        "members": {
+          "event": {"class": "oneof", "oneof": "input_type"},
+          "blob": {"class": "oneof", "oneof": "input_type"},
+          "dtmf": {"class": "oneof", "oneof": "input_type"},
+          "text": {"class": "oneof", "oneof": "input_type"},
+          "audio": {"class": "oneof", "oneof": "input_type"},
+          "variables": {"class": "oneof", "wkt": "Struct", "oneof": "input_type"},
+          "toolResponses": {"class": "oneof", "oneof": "input_type"},
+          "image": {"class": "oneof", "oneof": "input_type"},
+          "willContinue": {"class": "scalar"}
+        },
+        "unmatched": ["recordingControl"]
+      },
+      "SessionOutput": {
+        "message": "google.cloud.ces.v1.SessionOutput",
+        "members": {
+          "endSession": {"class": "oneof", "oneof": "output_type"},
+          "googleSearchSuggestions": {"class": "oneof", "oneof": "output_type"},
+          "turnIndex": {"class": "scalar"},
+          "toolCalls": {"class": "oneof", "oneof": "output_type"},
+          "citations": {"class": "oneof", "oneof": "output_type"},
+          "payload": {"class": "oneof", "wkt": "Struct", "oneof": "output_type"},
+          "audio": {"class": "oneof", "oneof": "output_type"},
+          "turnCompleted": {"class": "scalar"},
+          "diagnosticInfo": {"class": "message"},
+          "text": {"class": "oneof", "oneof": "output_type"}
+        },
+        "unmatched": ["image", "progress"]
+      },
+      "SessionOutputDiagnosticInfo": {
+        "message": "google.cloud.ces.v1.SessionOutput.DiagnosticInfo",
+        "members": {
+          "messages": {"class": "repeated"},
+          "rootSpan": {"class": "message"}
+        }
+      },
+      "Span": {
+        "message": "google.cloud.ces.v1.Span",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "attributes": {"class": "message", "wkt": "Struct"},
+          "childSpans": {"class": "repeated"},
+          "duration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "StreamChatAiAssistantRequest": {
+        "message": null,
+        "unmatched": ["attachOnly", "attachedGcsUris", "clientCapabilities", "confirmationResponse", "contextToken", "message", "operationCompletedEvent", "resumeFromSequenceNumber"]
+      },
+      "StreamChatAiAssistantResponse": {
+        "message": null,
+        "unmatched": ["artifactChunk", "confirmationRequest", "eventId", "eventTime", "handoff", "optionQuestionsChunk", "resumeSnapshot", "sequenceNumber", "sessionCheckpoint", "status", "textChunk", "thoughtChunk", "toolCall", "toolResponse", "turnCompleted", "turnInProgress", "turnMetadata", "uiEvent"]
+      },
+      "SynthesizeSpeechConfig": {
+        "message": "google.cloud.ces.v1.SynthesizeSpeechConfig",
+        "members": {
+          "voice": {"class": "scalar"},
+          "model": {"class": "scalar"},
+          "instruction": {"class": "scalar"},
+          "speakingRate": {"class": "scalar"}
+        }
+      },
+      "SystemTool": {
+        "message": "google.cloud.ces.v1.SystemTool",
+        "members": {
+          "name": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "TimeZoneSettings": {
+        "message": "google.cloud.ces.v1.TimeZoneSettings",
+        "members": {
+          "timeZone": {"class": "scalar"}
+        }
+      },
+      "TlsConfig": {
+        "message": "google.cloud.ces.v1.TlsConfig",
+        "members": {
+          "caCerts": {"class": "repeated"}
+        }
+      },
+      "TlsConfigCaCert": {
+        "message": "google.cloud.ces.v1.TlsConfig.CaCert",
+        "members": {
+          "cert": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "Tool": {
+        "message": "google.cloud.ces.v1.Tool",
+        "members": {
+          "pythonFunction": {"class": "oneof", "oneof": "tool_type"},
+          "dataStoreTool": {"class": "oneof", "oneof": "tool_type"},
+          "remoteAgentTool": {"class": "oneof", "oneof": "tool_type"},
+          "mcpTool": {"class": "oneof", "oneof": "tool_type"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "toolFakeConfig": {"class": "message"},
+          "agentTool": {"class": "oneof", "oneof": "tool_type"},
+          "widgetTool": {"class": "oneof", "oneof": "tool_type"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "displayName": {"class": "scalar"},
+          "connectorTool": {"class": "oneof", "oneof": "tool_type"},
+          "executionType": {"class": "enum", "zero": "EXECUTION_TYPE_UNSPECIFIED"},
+          "clientFunction": {"class": "oneof", "oneof": "tool_type"},
+          "generatedSummary": {"class": "scalar"},
+          "fileSearchTool": {"class": "oneof", "oneof": "tool_type"},
+          "systemTool": {"class": "oneof", "oneof": "tool_type"},
+          "googleSearchTool": {"class": "oneof", "oneof": "tool_type"},
+          "openApiTool": {"class": "oneof", "oneof": "tool_type"}
+        },
+        "unmatched": ["readOnly"]
+      },
+      "ToolCall": {
+        "message": "google.cloud.ces.v1.ToolCall",
+        "members": {
+          "tool": {"class": "oneof", "oneof": "tool_identifier"},
+          "id": {"class": "scalar"},
+          "args": {"class": "message", "wkt": "Struct"},
+          "displayName": {"class": "scalar"},
+          "toolsetTool": {"class": "oneof", "oneof": "tool_identifier"}
+        },
+        "unmatched": ["agentName", "parentToolCallId", "targetApp"]
+      },
+      "ToolCalls": {
+        "message": "google.cloud.ces.v1.ToolCalls",
+        "members": {
+          "toolCalls": {"class": "repeated"}
+        }
+      },
+      "ToolFakeConfig": {
+        "message": "google.cloud.ces.v1.ToolFakeConfig",
+        "members": {
+          "codeBlock": {"class": "oneof", "oneof": "tool_response"},
+          "enableFakeMode": {"class": "scalar"}
+        }
+      },
+      "ToolResponse": {
+        "message": "google.cloud.ces.v1.ToolResponse",
+        "members": {
+          "id": {"class": "scalar"},
+          "tool": {"class": "oneof", "oneof": "tool_identifier"},
+          "displayName": {"class": "scalar"},
+          "toolsetTool": {"class": "oneof", "oneof": "tool_identifier"},
+          "response": {"class": "message", "wkt": "Struct"}
+        },
+        "unmatched": ["agentName", "parentToolCallId", "targetApp"]
+      },
+      "ToolResponses": {
+        "message": "google.cloud.ces.v1.ToolResponses",
+        "members": {
+          "toolResponses": {"class": "repeated"}
+        }
+      },
+      "Toolset": {
+        "message": "google.cloud.ces.v1.Toolset",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "openApiToolset": {"class": "oneof", "oneof": "toolset_type"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "toolFakeConfig": {"class": "message"},
+          "mcpToolset": {"class": "oneof", "oneof": "toolset_type"},
+          "name": {"class": "scalar"},
+          "executionType": {"class": "enum", "zero": "EXECUTION_TYPE_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "connectorToolset": {"class": "oneof", "oneof": "toolset_type"},
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "ToolsetTool": {
+        "message": "google.cloud.ces.v1.ToolsetTool",
+        "members": {
+          "toolId": {"class": "scalar"},
+          "toolset": {"class": "scalar"}
+        }
+      },
+      "TransferRule": {
+        "message": "google.cloud.ces.v1.TransferRule",
+        "members": {
+          "deterministicTransfer": {"class": "oneof", "oneof": "rule_type"},
+          "childAgent": {"class": "scalar"},
+          "disablePlannerTransfer": {"class": "oneof", "oneof": "rule_type"},
+          "direction": {"class": "enum", "zero": "DIRECTION_UNSPECIFIED"}
+        }
+      },
+      "TransferRuleDeterministicTransfer": {
+        "message": "google.cloud.ces.v1.TransferRule.DeterministicTransfer",
+        "members": {
+          "expressionCondition": {"class": "oneof", "oneof": "condition_type"},
+          "pythonCodeCondition": {"class": "oneof", "oneof": "condition_type"}
+        }
+      },
+      "TransferRuleDisablePlannerTransfer": {
+        "message": "google.cloud.ces.v1.TransferRule.DisablePlannerTransfer",
+        "members": {
+          "expressionCondition": {"class": "message"}
+        }
+      },
+      "TriggerAction": {
+        "message": "google.cloud.ces.v1.TriggerAction",
+        "members": {
+          "transferAgent": {"class": "oneof", "oneof": "action"},
+          "respondImmediately": {"class": "oneof", "oneof": "action"},
+          "generativeAnswer": {"class": "oneof", "oneof": "action"}
+        }
+      },
+      "TriggerActionGenerativeAnswer": {
+        "message": "google.cloud.ces.v1.TriggerAction.GenerativeAnswer",
+        "members": {
+          "prompt": {"class": "scalar"}
+        }
+      },
+      "TriggerActionRespondImmediately": {
+        "message": "google.cloud.ces.v1.TriggerAction.RespondImmediately",
+        "members": {
+          "responses": {"class": "repeated"}
+        }
+      },
+      "TriggerActionResponse": {
+        "message": "google.cloud.ces.v1.TriggerAction.Response",
+        "members": {
+          "text": {"class": "scalar"},
+          "disabled": {"class": "scalar"}
+        }
+      },
+      "TriggerActionTransferAgent": {
+        "message": "google.cloud.ces.v1.TriggerAction.TransferAgent",
+        "members": {
+          "agent": {"class": "scalar"}
+        }
+      },
+      "TurnCompletedEvent": {
+        "message": null,
+        "unmatched": ["finalSequenceNumber", "reason", "touchedApps", "turnId"]
+      },
+      "TurnHandoffEvent": {
+        "message": null,
+        "unmatched": ["reason", "turnId"]
+      },
+      "TurnMetadata": {
+        "message": null,
+        "unmatched": ["contractDraftComplete", "contractFinalized", "contractRelated", "contractStreamingPhase"]
+      },
+      "TurnResumeSnapshot": {
+        "message": null,
+        "unmatched": ["events", "orphanDeadlineTime", "resolvedSequenceNumber", "turnId"]
+      },
+      "UiEvent": {
+        "message": null,
+        "unmatched": ["jsonPayload", "mimeType"]
+      },
+      "VpcScSettings": {
+        "message": "google.cloud.ces.v1.VpcScSettings",
+        "members": {
+          "allowedOrigins": {"class": "repeated"}
+        }
+      },
+      "WebSearchQuery": {
+        "message": "google.cloud.ces.v1.WebSearchQuery",
+        "members": {
+          "query": {"class": "scalar"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "WhatsAppCredentials": {
+        "message": "google.cloud.ces.v1.WhatsAppCredentials",
+        "members": {
+          "pin": {"class": "scalar"},
+          "conversationProfileId": {"class": "scalar"},
+          "authCode": {"class": "scalar"},
+          "wabaId": {"class": "scalar"},
+          "phoneNumber": {"class": "scalar"},
+          "businessAccountId": {"class": "scalar"}
+        }
+      },
+      "WidgetTool": {
+        "message": "google.cloud.ces.v1.WidgetTool",
+        "members": {
+          "widgetType": {"class": "enum", "zero": "WIDGET_TYPE_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "textResponseConfig": {"class": "message"},
+          "parameters": {"class": "oneof", "oneof": "input"},
+          "name": {"class": "scalar"},
+          "uiConfig": {"class": "message", "wkt": "Struct"},
+          "dataMapping": {"class": "message"}
+        }
+      },
+      "WidgetToolDataMapping": {
+        "message": "google.cloud.ces.v1.WidgetTool.DataMapping",
+        "members": {
+          "fieldMappings": {"class": "map"},
+          "mode": {"class": "enum", "zero": "MODE_UNSPECIFIED"},
+          "pythonFunction": {"class": "message"},
+          "pythonScript": {"class": "scalar"},
+          "sourceToolName": {"class": "scalar"}
+        }
+      },
+      "WidgetToolTextResponseConfig": {
+        "message": "google.cloud.ces.v1.WidgetTool.TextResponseConfig",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "textResponseInstruction": {"class": "scalar"},
+          "staticText": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of ces:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "ces.projects.locations.apps.conversations.batchDelete": {
+      "response": null,
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ces.v1.AgentService/BatchDeleteConversations",
+      "match": "path",
+      "why": "response_type BatchDeleteConversationsResponse is not a schema of the document"
+    },
+    "ces.projects.locations.apps.create": {
+      "response": "App",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ces.v1.AgentService/CreateApp",
+      "match": "path"
+    },
+    "ces.projects.locations.apps.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ces.v1.AgentService/DeleteApp",
+      "match": "path"
+    },
+    "ces.projects.locations.apps.exportApp": {
+      "response": "ExportAppResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ces.v1.AgentService/ExportApp",
+      "match": "path"
+    },
+    "ces.projects.locations.apps.importApp": {
+      "response": "ImportAppResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ces.v1.AgentService/ImportApp",
+      "match": "path"
+    },
+    "ces.projects.locations.apps.versions.restore": {
+      "response": null,
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.ces.v1.AgentService/RestoreAppVersion",
+      "match": "path",
+      "why": "response_type RestoreAppVersionResponse is not a schema of the document"
+    }
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of speech:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.speech.v1"
+    ],
+    "schemas": {
+      "ABNFGrammar": {
+        "message": "google.cloud.speech.v1.SpeechAdaptation.ABNFGrammar",
+        "members": {
+          "abnfStrings": {"class": "repeated"}
+        }
+      },
+      "ClassItem": {
+        "message": "google.cloud.speech.v1.CustomClass.ClassItem",
+        "members": {
+          "value": {"class": "scalar"}
+        }
+      },
+      "CreateCustomClassRequest": {
+        "message": "google.cloud.speech.v1.CreateCustomClassRequest",
+        "members": {
+          "customClass": {"class": "message"},
+          "customClassId": {"class": "scalar"}
+        }
+      },
+      "CreatePhraseSetRequest": {
+        "message": "google.cloud.speech.v1.CreatePhraseSetRequest",
+        "members": {
+          "phraseSet": {"class": "message"},
+          "phraseSetId": {"class": "scalar"}
+        }
+      },
+      "CustomClass": {
+        "message": "google.cloud.speech.v1.CustomClass",
+        "members": {
+          "customClassId": {"class": "scalar"},
+          "items": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["annotations", "deleteTime", "displayName", "etag", "expireTime", "kmsKeyName", "kmsKeyVersionName", "reconciling", "state", "uid"]
+      },
+      "Entry": {
+        "message": "google.cloud.speech.v1.TranscriptNormalization.Entry",
+        "members": {
+          "search": {"class": "scalar"},
+          "caseSensitive": {"class": "scalar"},
+          "replace": {"class": "scalar"}
+        }
+      },
+      "ListCustomClassesResponse": {
+        "message": "google.cloud.speech.v1.ListCustomClassesResponse",
+        "members": {
+          "customClasses": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListPhraseSetResponse": {
+        "message": "google.cloud.speech.v1.ListPhraseSetResponse",
+        "members": {
+          "phraseSets": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "LongRunningRecognizeMetadata": {
+        "message": "google.cloud.speech.v1.LongRunningRecognizeMetadata",
+        "members": {
+          "progressPercent": {"class": "scalar"},
+          "uri": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "lastUpdateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "LongRunningRecognizeRequest": {
+        "message": "google.cloud.speech.v1.LongRunningRecognizeRequest",
+        "members": {
+          "config": {"class": "message"},
+          "outputConfig": {"class": "message"},
+          "audio": {"class": "message"}
+        }
+      },
+      "LongRunningRecognizeResponse": {
+        "message": "google.cloud.speech.v1.LongRunningRecognizeResponse",
+        "members": {
+          "speechAdaptationInfo": {"class": "message"},
+          "outputConfig": {"class": "message"},
+          "results": {"class": "repeated"},
+          "outputError": {"class": "message"},
+          "totalBilledTime": {"class": "message", "wkt": "Duration"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "Phrase": {
+        "message": "google.cloud.speech.v1.PhraseSet.Phrase",
+        "members": {
+          "boost": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "PhraseSet": {
+        "message": "google.cloud.speech.v1.PhraseSet",
+        "members": {
+          "name": {"class": "scalar"},
+          "boost": {"class": "scalar"},
+          "phrases": {"class": "repeated"}
+        },
+        "unmatched": ["annotations", "deleteTime", "displayName", "etag", "expireTime", "kmsKeyName", "kmsKeyVersionName", "reconciling", "state", "uid"]
+      },
+      "RecognitionAudio": {
+        "message": "google.cloud.speech.v1.RecognitionAudio",
+        "members": {
+          "uri": {"class": "oneof", "oneof": "audio_source"},
+          "content": {"class": "oneof", "oneof": "audio_source"}
+        }
+      },
+      "RecognitionConfig": {
+        "message": "google.cloud.speech.v1.RecognitionConfig",
+        "members": {
+          "alternativeLanguageCodes": {"class": "repeated"},
+          "enableSeparateRecognitionPerChannel": {"class": "scalar"},
+          "enableSpokenPunctuation": {"class": "message", "wrapper": "BoolValue"},
+          "languageCode": {"class": "scalar"},
+          "enableWordTimeOffsets": {"class": "scalar"},
+          "maxAlternatives": {"class": "scalar"},
+          "transcriptNormalization": {"class": "message"},
+          "enableAutomaticPunctuation": {"class": "scalar"},
+          "adaptation": {"class": "message"},
+          "enableSpokenEmojis": {"class": "message", "wrapper": "BoolValue"},
+          "useEnhanced": {"class": "scalar"},
+          "enableWordConfidence": {"class": "scalar"},
+          "sampleRateHertz": {"class": "scalar"},
+          "profanityFilter": {"class": "scalar"},
+          "audioChannelCount": {"class": "scalar"},
+          "speechContexts": {"class": "repeated"},
+          "metadata": {"class": "message"},
+          "encoding": {"class": "enum", "zero": "ENCODING_UNSPECIFIED"},
+          "model": {"class": "scalar"},
+          "diarizationConfig": {"class": "message"}
+        }
+      },
+      "RecognitionMetadata": {
+        "message": "google.cloud.speech.v1.RecognitionMetadata",
+        "members": {
+          "interactionType": {"class": "enum", "zero": "INTERACTION_TYPE_UNSPECIFIED"},
+          "audioTopic": {"class": "scalar"},
+          "originalMediaType": {"class": "enum", "zero": "ORIGINAL_MEDIA_TYPE_UNSPECIFIED"},
+          "originalMimeType": {"class": "scalar"},
+          "microphoneDistance": {"class": "enum", "zero": "MICROPHONE_DISTANCE_UNSPECIFIED"},
+          "recordingDeviceType": {"class": "enum", "zero": "RECORDING_DEVICE_TYPE_UNSPECIFIED"},
+          "recordingDeviceName": {"class": "scalar"},
+          "industryNaicsCodeOfAudio": {"class": "scalar"}
+        }
+      },
+      "RecognizeRequest": {
+        "message": "google.cloud.speech.v1.RecognizeRequest",
+        "members": {
+          "config": {"class": "message"},
+          "audio": {"class": "message"}
+        }
+      },
+      "RecognizeResponse": {
+        "message": "google.cloud.speech.v1.RecognizeResponse",
+        "members": {
+          "totalBilledTime": {"class": "message", "wkt": "Duration"},
+          "results": {"class": "repeated"},
+          "requestId": {"class": "scalar"},
+          "speechAdaptationInfo": {"class": "message"}
+        },
+        "unmatched": ["usingLegacyModels"]
+      },
+      "SpeakerDiarizationConfig": {
+        "message": "google.cloud.speech.v1.SpeakerDiarizationConfig",
+        "members": {
+          "maxSpeakerCount": {"class": "scalar"},
+          "minSpeakerCount": {"class": "scalar"},
+          "speakerTag": {"class": "scalar"},
+          "enableSpeakerDiarization": {"class": "scalar"}
+        }
+      },
+      "SpeechAdaptation": {
+        "message": "google.cloud.speech.v1.SpeechAdaptation",
+        "members": {
+          "phraseSets": {"class": "repeated"},
+          "abnfGrammar": {"class": "message"},
+          "customClasses": {"class": "repeated"},
+          "phraseSetReferences": {"class": "repeated"}
+        }
+      },
+      "SpeechAdaptationInfo": {
+        "message": "google.cloud.speech.v1.SpeechAdaptationInfo",
+        "members": {
+          "timeoutMessage": {"class": "scalar"},
+          "adaptationTimeout": {"class": "scalar"}
+        }
+      },
+      "SpeechContext": {
+        "message": "google.cloud.speech.v1.SpeechContext",
+        "members": {
+          "boost": {"class": "scalar"},
+          "phrases": {"class": "repeated"}
+        }
+      },
+      "SpeechRecognitionAlternative": {
+        "message": "google.cloud.speech.v1.SpeechRecognitionAlternative",
+        "members": {
+          "transcript": {"class": "scalar"},
+          "confidence": {"class": "scalar"},
+          "words": {"class": "repeated"}
+        }
+      },
+      "SpeechRecognitionResult": {
+        "message": "google.cloud.speech.v1.SpeechRecognitionResult",
+        "members": {
+          "resultEndTime": {"class": "message", "wkt": "Duration"},
+          "alternatives": {"class": "repeated"},
+          "languageCode": {"class": "scalar"},
+          "channelTag": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "TranscriptNormalization": {
+        "message": "google.cloud.speech.v1.TranscriptNormalization",
+        "members": {
+          "entries": {"class": "repeated"}
+        }
+      },
+      "TranscriptOutputConfig": {
+        "message": "google.cloud.speech.v1.TranscriptOutputConfig",
+        "members": {
+          "gcsUri": {"class": "oneof", "oneof": "output_type"}
+        }
+      },
+      "WordInfo": {
+        "message": "google.cloud.speech.v1.WordInfo",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Duration"},
+          "speakerTag": {"class": "scalar"},
+          "confidence": {"class": "scalar"},
+          "word": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Duration"},
+          "speakerLabel": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of speech:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "speech.speech.longrunningrecognize": {
+      "response": "LongRunningRecognizeResponse",
+      "metadata": "LongRunningRecognizeMetadata",
+      "rpc": "google.cloud.speech.v1.Speech/LongRunningRecognize",
+      "match": "path"
+    }
+  }
+}

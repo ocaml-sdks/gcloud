@@ -1,0 +1,529 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of analyticsadmin:v1beta matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.analytics.admin.v1beta"
+    ],
+    "schemas": {
+      "GoogleAnalyticsAdminV1betaAccessBetweenFilter": {
+        "message": "google.analytics.admin.v1beta.AccessBetweenFilter",
+        "members": {
+          "fromValue": {"class": "message"},
+          "toValue": {"class": "message"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessDateRange": {
+        "message": "google.analytics.admin.v1beta.AccessDateRange",
+        "members": {
+          "endDate": {"class": "scalar"},
+          "startDate": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessDimension": {
+        "message": "google.analytics.admin.v1beta.AccessDimension",
+        "members": {
+          "dimensionName": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessDimensionHeader": {
+        "message": "google.analytics.admin.v1beta.AccessDimensionHeader",
+        "members": {
+          "dimensionName": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessDimensionValue": {
+        "message": "google.analytics.admin.v1beta.AccessDimensionValue",
+        "members": {
+          "value": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessFilter": {
+        "message": "google.analytics.admin.v1beta.AccessFilter",
+        "members": {
+          "stringFilter": {"class": "oneof", "oneof": "one_filter"},
+          "numericFilter": {"class": "oneof", "oneof": "one_filter"},
+          "inListFilter": {"class": "oneof", "oneof": "one_filter"},
+          "betweenFilter": {"class": "oneof", "oneof": "one_filter"},
+          "fieldName": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessFilterExpression": {
+        "message": "google.analytics.admin.v1beta.AccessFilterExpression",
+        "members": {
+          "orGroup": {"class": "oneof", "oneof": "one_expression"},
+          "andGroup": {"class": "oneof", "oneof": "one_expression"},
+          "accessFilter": {"class": "oneof", "oneof": "one_expression"},
+          "notExpression": {"class": "oneof", "oneof": "one_expression"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessFilterExpressionList": {
+        "message": "google.analytics.admin.v1beta.AccessFilterExpressionList",
+        "members": {
+          "expressions": {"class": "repeated"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessInListFilter": {
+        "message": "google.analytics.admin.v1beta.AccessInListFilter",
+        "members": {
+          "caseSensitive": {"class": "scalar"},
+          "values": {"class": "repeated"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessMetric": {
+        "message": "google.analytics.admin.v1beta.AccessMetric",
+        "members": {
+          "metricName": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessMetricHeader": {
+        "message": "google.analytics.admin.v1beta.AccessMetricHeader",
+        "members": {
+          "metricName": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessMetricValue": {
+        "message": "google.analytics.admin.v1beta.AccessMetricValue",
+        "members": {
+          "value": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessNumericFilter": {
+        "message": "google.analytics.admin.v1beta.AccessNumericFilter",
+        "members": {
+          "value": {"class": "message"},
+          "operation": {"class": "enum", "zero": "OPERATION_UNSPECIFIED"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessOrderBy": {
+        "message": "google.analytics.admin.v1beta.AccessOrderBy",
+        "members": {
+          "desc": {"class": "scalar"},
+          "dimension": {"class": "oneof", "oneof": "one_order_by"},
+          "metric": {"class": "oneof", "oneof": "one_order_by"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessOrderByDimensionOrderBy": {
+        "message": "google.analytics.admin.v1beta.AccessOrderBy.DimensionOrderBy",
+        "members": {
+          "dimensionName": {"class": "scalar"},
+          "orderType": {"class": "enum", "zero": "ORDER_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessOrderByMetricOrderBy": {
+        "message": "google.analytics.admin.v1beta.AccessOrderBy.MetricOrderBy",
+        "members": {
+          "metricName": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessQuota": {
+        "message": "google.analytics.admin.v1beta.AccessQuota",
+        "members": {
+          "tokensPerProjectPerHour": {"class": "message"},
+          "serverErrorsPerProjectPerHour": {"class": "message"},
+          "concurrentRequests": {"class": "message"},
+          "tokensPerDay": {"class": "message"},
+          "tokensPerHour": {"class": "message"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessQuotaStatus": {
+        "message": "google.analytics.admin.v1beta.AccessQuotaStatus",
+        "members": {
+          "consumed": {"class": "scalar"},
+          "remaining": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessRow": {
+        "message": "google.analytics.admin.v1beta.AccessRow",
+        "members": {
+          "dimensionValues": {"class": "repeated"},
+          "metricValues": {"class": "repeated"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccessStringFilter": {
+        "message": "google.analytics.admin.v1beta.AccessStringFilter",
+        "members": {
+          "matchType": {"class": "enum", "zero": "MATCH_TYPE_UNSPECIFIED"},
+          "value": {"class": "scalar"},
+          "caseSensitive": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccount": {
+        "message": "google.analytics.admin.v1beta.Account",
+        "members": {
+          "deleted": {"class": "scalar"},
+          "gmpOrganization": {"class": "scalar"},
+          "regionCode": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAccountSummary": {
+        "message": "google.analytics.admin.v1beta.AccountSummary",
+        "members": {
+          "propertySummaries": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "account": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaAcknowledgeUserDataCollectionRequest": {
+        "message": "google.analytics.admin.v1beta.AcknowledgeUserDataCollectionRequest",
+        "members": {
+          "acknowledgement": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaChangeHistoryChange": {
+        "message": "google.analytics.admin.v1beta.ChangeHistoryChange",
+        "members": {
+          "resourceBeforeChange": {"class": "message"},
+          "resourceAfterChange": {"class": "message"},
+          "action": {"class": "enum", "zero": "ACTION_TYPE_UNSPECIFIED"},
+          "resource": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaChangeHistoryChangeChangeHistoryResource": {
+        "message": "google.analytics.admin.v1beta.ChangeHistoryChange.ChangeHistoryResource",
+        "members": {
+          "dataStream": {"class": "oneof", "oneof": "resource"},
+          "property": {"class": "oneof", "oneof": "resource"},
+          "account": {"class": "oneof", "oneof": "resource"},
+          "measurementProtocolSecret": {"class": "oneof", "oneof": "resource"},
+          "dataRetentionSettings": {"class": "oneof", "oneof": "resource"},
+          "googleAdsLink": {"class": "oneof", "oneof": "resource"},
+          "conversionEvent": {"class": "oneof", "oneof": "resource"},
+          "firebaseLink": {"class": "oneof", "oneof": "resource"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaChangeHistoryEvent": {
+        "message": "google.analytics.admin.v1beta.ChangeHistoryEvent",
+        "members": {
+          "changesFiltered": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "changes": {"class": "repeated"},
+          "changeTime": {"class": "message", "wkt": "Timestamp"},
+          "userActorEmail": {"class": "scalar"},
+          "actorType": {"class": "enum", "zero": "ACTOR_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaConversionEvent": {
+        "message": "google.analytics.admin.v1beta.ConversionEvent",
+        "members": {
+          "defaultConversionValue": {"class": "optional"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "countingMethod": {"class": "enum", "zero": "CONVERSION_COUNTING_METHOD_UNSPECIFIED"},
+          "eventName": {"class": "scalar"},
+          "deletable": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "custom": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaConversionEventDefaultConversionValue": {
+        "message": "google.analytics.admin.v1beta.ConversionEvent.DefaultConversionValue",
+        "members": {
+          "currencyCode": {"class": "optional"},
+          "value": {"class": "optional"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaCustomDimension": {
+        "message": "google.analytics.admin.v1beta.CustomDimension",
+        "members": {
+          "description": {"class": "scalar"},
+          "parameterName": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "disallowAdsPersonalization": {"class": "scalar"},
+          "scope": {"class": "enum", "zero": "DIMENSION_SCOPE_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaCustomMetric": {
+        "message": "google.analytics.admin.v1beta.CustomMetric",
+        "members": {
+          "name": {"class": "scalar"},
+          "scope": {"class": "enum", "zero": "METRIC_SCOPE_UNSPECIFIED"},
+          "measurementUnit": {"class": "enum", "zero": "MEASUREMENT_UNIT_UNSPECIFIED"},
+          "restrictedMetricType": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "parameterName": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaDataRetentionSettings": {
+        "message": "google.analytics.admin.v1beta.DataRetentionSettings",
+        "members": {
+          "name": {"class": "scalar"},
+          "userDataRetention": {"class": "enum", "zero": "RETENTION_DURATION_UNSPECIFIED"},
+          "eventDataRetention": {"class": "enum", "zero": "RETENTION_DURATION_UNSPECIFIED"},
+          "resetUserDataOnNewActivity": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaDataSharingSettings": {
+        "message": "google.analytics.admin.v1beta.DataSharingSettings",
+        "members": {
+          "sharingWithGoogleProductsEnabled": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "sharingWithGoogleAssignedSalesEnabled": {"class": "scalar"},
+          "sharingWithOthersEnabled": {"class": "scalar"},
+          "sharingWithGoogleSupportEnabled": {"class": "scalar"},
+          "sharingWithGoogleAnySalesEnabled": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaDataStream": {
+        "message": "google.analytics.admin.v1beta.DataStream",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "iosAppStreamData": {"class": "oneof", "oneof": "stream_data"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "androidAppStreamData": {"class": "oneof", "oneof": "stream_data"},
+          "type": {"class": "enum", "zero": "DATA_STREAM_TYPE_UNSPECIFIED"},
+          "webStreamData": {"class": "oneof", "oneof": "stream_data"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaDataStreamAndroidAppStreamData": {
+        "message": "google.analytics.admin.v1beta.DataStream.AndroidAppStreamData",
+        "members": {
+          "packageName": {"class": "scalar"},
+          "firebaseAppId": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaDataStreamIosAppStreamData": {
+        "message": "google.analytics.admin.v1beta.DataStream.IosAppStreamData",
+        "members": {
+          "firebaseAppId": {"class": "scalar"},
+          "bundleId": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaDataStreamWebStreamData": {
+        "message": "google.analytics.admin.v1beta.DataStream.WebStreamData",
+        "members": {
+          "firebaseAppId": {"class": "scalar"},
+          "defaultUri": {"class": "scalar"},
+          "measurementId": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaFirebaseLink": {
+        "message": "google.analytics.admin.v1beta.FirebaseLink",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "project": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaGoogleAdsLink": {
+        "message": "google.analytics.admin.v1beta.GoogleAdsLink",
+        "members": {
+          "customerId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "canManageClients": {"class": "scalar"},
+          "adsPersonalizationEnabled": {"class": "message", "wrapper": "BoolValue"},
+          "creatorEmailAddress": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaKeyEvent": {
+        "message": "google.analytics.admin.v1beta.KeyEvent",
+        "members": {
+          "eventName": {"class": "scalar"},
+          "defaultValue": {"class": "message"},
+          "countingMethod": {"class": "enum", "zero": "COUNTING_METHOD_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "custom": {"class": "scalar"},
+          "deletable": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaKeyEventDefaultValue": {
+        "message": "google.analytics.admin.v1beta.KeyEvent.DefaultValue",
+        "members": {
+          "numericValue": {"class": "scalar"},
+          "currencyCode": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaListAccountSummariesResponse": {
+        "message": "google.analytics.admin.v1beta.ListAccountSummariesResponse",
+        "members": {
+          "accountSummaries": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaListAccountsResponse": {
+        "message": "google.analytics.admin.v1beta.ListAccountsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "accounts": {"class": "repeated"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaListConversionEventsResponse": {
+        "message": "google.analytics.admin.v1beta.ListConversionEventsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "conversionEvents": {"class": "repeated"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaListCustomDimensionsResponse": {
+        "message": "google.analytics.admin.v1beta.ListCustomDimensionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "customDimensions": {"class": "repeated"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaListCustomMetricsResponse": {
+        "message": "google.analytics.admin.v1beta.ListCustomMetricsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "customMetrics": {"class": "repeated"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaListDataStreamsResponse": {
+        "message": "google.analytics.admin.v1beta.ListDataStreamsResponse",
+        "members": {
+          "dataStreams": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaListFirebaseLinksResponse": {
+        "message": "google.analytics.admin.v1beta.ListFirebaseLinksResponse",
+        "members": {
+          "firebaseLinks": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaListGoogleAdsLinksResponse": {
+        "message": "google.analytics.admin.v1beta.ListGoogleAdsLinksResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "googleAdsLinks": {"class": "repeated"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaListKeyEventsResponse": {
+        "message": "google.analytics.admin.v1beta.ListKeyEventsResponse",
+        "members": {
+          "keyEvents": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaListMeasurementProtocolSecretsResponse": {
+        "message": "google.analytics.admin.v1beta.ListMeasurementProtocolSecretsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "measurementProtocolSecrets": {"class": "repeated"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaListPropertiesResponse": {
+        "message": "google.analytics.admin.v1beta.ListPropertiesResponse",
+        "members": {
+          "properties": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaMeasurementProtocolSecret": {
+        "message": "google.analytics.admin.v1beta.MeasurementProtocolSecret",
+        "members": {
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "secretValue": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaNumericValue": {
+        "message": "google.analytics.admin.v1beta.NumericValue",
+        "members": {
+          "int64Value": {"class": "oneof", "oneof": "one_value"},
+          "doubleValue": {"class": "oneof", "oneof": "one_value"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaProperty": {
+        "message": "google.analytics.admin.v1beta.Property",
+        "members": {
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "account": {"class": "scalar"},
+          "timeZone": {"class": "scalar"},
+          "propertyType": {"class": "enum", "zero": "PROPERTY_TYPE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "parent": {"class": "scalar"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "currencyCode": {"class": "scalar"},
+          "serviceLevel": {"class": "enum", "zero": "SERVICE_LEVEL_UNSPECIFIED"},
+          "industryCategory": {"class": "enum", "zero": "INDUSTRY_CATEGORY_UNSPECIFIED"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaPropertySummary": {
+        "message": "google.analytics.admin.v1beta.PropertySummary",
+        "members": {
+          "property": {"class": "scalar"},
+          "propertyType": {"class": "enum", "zero": "PROPERTY_TYPE_UNSPECIFIED"},
+          "displayName": {"class": "scalar"},
+          "canEdit": {"class": "scalar"},
+          "parent": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaProvisionAccountTicketRequest": {
+        "message": "google.analytics.admin.v1beta.ProvisionAccountTicketRequest",
+        "members": {
+          "account": {"class": "message"},
+          "redirectUri": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaProvisionAccountTicketResponse": {
+        "message": "google.analytics.admin.v1beta.ProvisionAccountTicketResponse",
+        "members": {
+          "accountTicketId": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaRunAccessReportRequest": {
+        "message": "google.analytics.admin.v1beta.RunAccessReportRequest",
+        "members": {
+          "includeAllUsers": {"class": "scalar"},
+          "dateRanges": {"class": "repeated"},
+          "returnEntityQuota": {"class": "scalar"},
+          "expandGroups": {"class": "scalar"},
+          "metricFilter": {"class": "message"},
+          "orderBys": {"class": "repeated"},
+          "limit": {"class": "scalar"},
+          "dimensions": {"class": "repeated"},
+          "dimensionFilter": {"class": "message"},
+          "metrics": {"class": "repeated"},
+          "offset": {"class": "scalar"},
+          "timeZone": {"class": "scalar"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaRunAccessReportResponse": {
+        "message": "google.analytics.admin.v1beta.RunAccessReportResponse",
+        "members": {
+          "dimensionHeaders": {"class": "repeated"},
+          "rows": {"class": "repeated"},
+          "rowCount": {"class": "scalar"},
+          "metricHeaders": {"class": "repeated"},
+          "quota": {"class": "message"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaSearchChangeHistoryEventsRequest": {
+        "message": "google.analytics.admin.v1beta.SearchChangeHistoryEventsRequest",
+        "members": {
+          "pageToken": {"class": "scalar"},
+          "action": {"class": "repeated"},
+          "property": {"class": "scalar"},
+          "actorEmail": {"class": "repeated"},
+          "pageSize": {"class": "scalar"},
+          "latestChangeTime": {"class": "message", "wkt": "Timestamp"},
+          "resourceType": {"class": "repeated"},
+          "earliestChangeTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleAnalyticsAdminV1betaSearchChangeHistoryEventsResponse": {
+        "message": "google.analytics.admin.v1beta.SearchChangeHistoryEventsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "changeHistoryEvents": {"class": "repeated"}
+        }
+      }
+    }
+  }
+}

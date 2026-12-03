@@ -1,0 +1,390 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of storagetransfer:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.storagetransfer.v1"
+    ],
+    "schemas": {
+      "AgentPool": {
+        "message": "google.storagetransfer.v1.AgentPool",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "bandwidthLimit": {"class": "message"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "AwsAccessKey": {
+        "message": "google.storagetransfer.v1.AwsAccessKey",
+        "members": {
+          "accessKeyId": {"class": "scalar"},
+          "secretAccessKey": {"class": "scalar"}
+        }
+      },
+      "AwsS3CompatibleData": {
+        "message": "google.storagetransfer.v1.AwsS3CompatibleData",
+        "members": {
+          "region": {"class": "scalar"},
+          "path": {"class": "scalar"},
+          "endpoint": {"class": "scalar"},
+          "s3Metadata": {"class": "oneof", "oneof": "data_provider"},
+          "bucketName": {"class": "scalar"}
+        }
+      },
+      "AwsS3Data": {
+        "message": "google.storagetransfer.v1.AwsS3Data",
+        "members": {
+          "credentialsSecret": {"class": "scalar"},
+          "awsAccessKey": {"class": "message"},
+          "path": {"class": "scalar"},
+          "cloudfrontDomain": {"class": "scalar"},
+          "managedPrivateNetwork": {"class": "oneof", "oneof": "private_network"},
+          "roleArn": {"class": "scalar"},
+          "bucketName": {"class": "scalar"}
+        },
+        "unmatched": ["privateNetworkService"]
+      },
+      "AzureBlobStorageData": {
+        "message": "google.storagetransfer.v1.AzureBlobStorageData",
+        "members": {
+          "container": {"class": "scalar"},
+          "storageAccount": {"class": "scalar"},
+          "federatedIdentityConfig": {"class": "message"},
+          "azureCredentials": {"class": "message"},
+          "path": {"class": "scalar"},
+          "credentialsSecret": {"class": "scalar"}
+        },
+        "unmatched": ["privateNetworkService"]
+      },
+      "AzureCredentials": {
+        "message": "google.storagetransfer.v1.AzureCredentials",
+        "members": {
+          "sasToken": {"class": "scalar"}
+        }
+      },
+      "BandwidthLimit": {
+        "message": "google.storagetransfer.v1.AgentPool.BandwidthLimit",
+        "members": {
+          "limitMbps": {"class": "scalar"}
+        }
+      },
+      "Date": {
+        "message": "google.type.Date",
+        "members": {
+          "month": {"class": "scalar"},
+          "year": {"class": "scalar"},
+          "day": {"class": "scalar"}
+        }
+      },
+      "ErrorLogEntry": {
+        "message": "google.storagetransfer.v1.ErrorLogEntry",
+        "members": {
+          "errorDetails": {"class": "repeated"},
+          "url": {"class": "scalar"}
+        }
+      },
+      "ErrorSummary": {
+        "message": "google.storagetransfer.v1.ErrorSummary",
+        "members": {
+          "errorLogEntries": {"class": "repeated"},
+          "errorCode": {"class": "enum", "zero": "OK"},
+          "errorCount": {"class": "scalar"}
+        }
+      },
+      "EventStream": {
+        "message": "google.storagetransfer.v1.EventStream",
+        "members": {
+          "name": {"class": "scalar"},
+          "eventStreamExpirationTime": {"class": "message", "wkt": "Timestamp"},
+          "eventStreamStartTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "FederatedIdentityConfig": {
+        "message": "google.storagetransfer.v1.AzureBlobStorageData.FederatedIdentityConfig",
+        "members": {
+          "clientId": {"class": "scalar"},
+          "tenantId": {"class": "scalar"}
+        }
+      },
+      "GcsData": {
+        "message": "google.storagetransfer.v1.GcsData",
+        "members": {
+          "bucketName": {"class": "scalar"},
+          "path": {"class": "scalar"},
+          "managedFolderTransferEnabled": {"class": "scalar"}
+        }
+      },
+      "GoogleServiceAccount": {
+        "message": "google.storagetransfer.v1.GoogleServiceAccount",
+        "members": {
+          "subjectId": {"class": "scalar"},
+          "accountEmail": {"class": "scalar"}
+        }
+      },
+      "HdfsData": {
+        "message": "google.storagetransfer.v1.HdfsData",
+        "members": {
+          "path": {"class": "scalar"}
+        }
+      },
+      "HttpData": {
+        "message": "google.storagetransfer.v1.HttpData",
+        "members": {
+          "listUrl": {"class": "scalar"}
+        }
+      },
+      "ListAgentPoolsResponse": {
+        "message": "google.storagetransfer.v1.ListAgentPoolsResponse",
+        "members": {
+          "agentPools": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListTransferJobsResponse": {
+        "message": "google.storagetransfer.v1.ListTransferJobsResponse",
+        "members": {
+          "transferJobs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "LoggingConfig": {
+        "message": "google.storagetransfer.v1.LoggingConfig",
+        "members": {
+          "enableOnpremGcsTransferLogs": {"class": "scalar"},
+          "logActions": {"class": "repeated"},
+          "logActionStates": {"class": "repeated"}
+        }
+      },
+      "MetadataOptions": {
+        "message": "google.storagetransfer.v1.MetadataOptions",
+        "members": {
+          "acl": {"class": "enum", "zero": "ACL_UNSPECIFIED"},
+          "uid": {"class": "enum", "zero": "UID_UNSPECIFIED"},
+          "temporaryHold": {"class": "enum", "zero": "TEMPORARY_HOLD_UNSPECIFIED"},
+          "timeCreated": {"class": "enum", "zero": "TIME_CREATED_UNSPECIFIED"},
+          "storageClass": {"class": "enum", "zero": "STORAGE_CLASS_UNSPECIFIED"},
+          "mode": {"class": "enum", "zero": "MODE_UNSPECIFIED"},
+          "symlink": {"class": "enum", "zero": "SYMLINK_UNSPECIFIED"},
+          "kmsKey": {"class": "enum", "zero": "KMS_KEY_UNSPECIFIED"},
+          "gid": {"class": "enum", "zero": "GID_UNSPECIFIED"}
+        }
+      },
+      "NotificationConfig": {
+        "message": "google.storagetransfer.v1.NotificationConfig",
+        "members": {
+          "eventTypes": {"class": "repeated"},
+          "payloadFormat": {"class": "enum", "zero": "PAYLOAD_FORMAT_UNSPECIFIED"},
+          "pubsubTopic": {"class": "scalar"}
+        }
+      },
+      "ObjectConditions": {
+        "message": "google.storagetransfer.v1.ObjectConditions",
+        "members": {
+          "includePrefixes": {"class": "repeated"},
+          "minTimeElapsedSinceLastModification": {"class": "message", "wkt": "Duration"},
+          "lastModifiedSince": {"class": "message", "wkt": "Timestamp"},
+          "maxTimeElapsedSinceLastModification": {"class": "message", "wkt": "Duration"},
+          "excludePrefixes": {"class": "repeated"},
+          "lastModifiedBefore": {"class": "message", "wkt": "Timestamp"}
+        },
+        "unmatched": ["includeStorageClasses", "matchGlob"]
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "PosixFilesystem": {
+        "message": "google.storagetransfer.v1.PosixFilesystem",
+        "members": {
+          "rootDirectory": {"class": "scalar"}
+        }
+      },
+      "ReplicationSpec": {
+        "message": "google.storagetransfer.v1.ReplicationSpec",
+        "members": {
+          "gcsDataSink": {"class": "oneof", "oneof": "data_sink"},
+          "objectConditions": {"class": "message"},
+          "transferOptions": {"class": "message"},
+          "gcsDataSource": {"class": "oneof", "oneof": "data_source"}
+        }
+      },
+      "RunTransferJobRequest": {
+        "message": "google.storagetransfer.v1.RunTransferJobRequest",
+        "members": {
+          "projectId": {"class": "scalar"}
+        }
+      },
+      "S3CompatibleMetadata": {
+        "message": "google.storagetransfer.v1.S3CompatibleMetadata",
+        "members": {
+          "listApi": {"class": "enum", "zero": "LIST_API_UNSPECIFIED"},
+          "authMethod": {"class": "enum", "zero": "AUTH_METHOD_UNSPECIFIED"},
+          "protocol": {"class": "enum", "zero": "NETWORK_PROTOCOL_UNSPECIFIED"},
+          "requestModel": {"class": "enum", "zero": "REQUEST_MODEL_UNSPECIFIED"}
+        }
+      },
+      "Schedule": {
+        "message": "google.storagetransfer.v1.Schedule",
+        "members": {
+          "startTimeOfDay": {"class": "message"},
+          "endTimeOfDay": {"class": "message"},
+          "scheduleEndDate": {"class": "message"},
+          "scheduleStartDate": {"class": "message"},
+          "repeatInterval": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "TimeOfDay": {
+        "message": "google.type.TimeOfDay",
+        "members": {
+          "seconds": {"class": "scalar"},
+          "nanos": {"class": "scalar"},
+          "hours": {"class": "scalar"},
+          "minutes": {"class": "scalar"}
+        }
+      },
+      "TransferCounters": {
+        "message": "google.storagetransfer.v1.TransferCounters",
+        "members": {
+          "bytesCopiedToSink": {"class": "scalar"},
+          "objectsCopiedToSink": {"class": "scalar"},
+          "bytesFromSourceSkippedBySync": {"class": "scalar"},
+          "bytesFoundFromSource": {"class": "scalar"},
+          "bytesFromSourceFailed": {"class": "scalar"},
+          "bytesFailedToDeleteFromSink": {"class": "scalar"},
+          "bytesDeletedFromSource": {"class": "scalar"},
+          "bytesDeletedFromSink": {"class": "scalar"},
+          "objectsFoundFromSource": {"class": "scalar"},
+          "objectsFromSourceSkippedBySync": {"class": "scalar"},
+          "intermediateObjectsFailedCleanedUp": {"class": "scalar"},
+          "objectsFoundOnlyFromSink": {"class": "scalar"},
+          "directoriesFoundFromSource": {"class": "scalar"},
+          "directoriesFailedToListFromSource": {"class": "scalar"},
+          "objectsFromSourceFailed": {"class": "scalar"},
+          "directoriesSuccessfullyListedFromSource": {"class": "scalar"},
+          "intermediateObjectsCleanedUp": {"class": "scalar"},
+          "objectsFailedToDeleteFromSink": {"class": "scalar"},
+          "objectsDeletedFromSource": {"class": "scalar"},
+          "bytesFoundOnlyFromSink": {"class": "scalar"},
+          "objectsDeletedFromSink": {"class": "scalar"}
+        },
+        "unmatched": ["unrestoredDeepArchiveObjectsSkippedCount", "unsupportedS3GlacierObjectsSkippedCount"]
+      },
+      "TransferJob": {
+        "message": "google.storagetransfer.v1.TransferJob",
+        "members": {
+          "projectId": {"class": "scalar"},
+          "latestOperationName": {"class": "scalar"},
+          "notificationConfig": {"class": "message"},
+          "eventStream": {"class": "message"},
+          "serviceAccount": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "schedule": {"class": "message"},
+          "replicationSpec": {"class": "message"},
+          "loggingConfig": {"class": "message"},
+          "creationTime": {"class": "message", "wkt": "Timestamp"},
+          "deletionTime": {"class": "message", "wkt": "Timestamp"},
+          "lastModificationTime": {"class": "message", "wkt": "Timestamp"},
+          "status": {"class": "enum", "zero": "STATUS_UNSPECIFIED"},
+          "transferSpec": {"class": "message"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "TransferManifest": {
+        "message": "google.storagetransfer.v1.TransferManifest",
+        "members": {
+          "location": {"class": "scalar"}
+        }
+      },
+      "TransferOperation": {
+        "message": "google.storagetransfer.v1.TransferOperation",
+        "members": {
+          "errorBreakdowns": {"class": "repeated"},
+          "projectId": {"class": "scalar"},
+          "transferSpec": {"class": "message"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "status": {"class": "enum", "zero": "STATUS_UNSPECIFIED"},
+          "loggingConfig": {"class": "message"},
+          "counters": {"class": "message"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "notificationConfig": {"class": "message"},
+          "transferJobName": {"class": "scalar"}
+        }
+      },
+      "TransferOptions": {
+        "message": "google.storagetransfer.v1.TransferOptions",
+        "members": {
+          "overwriteWhen": {"class": "enum", "zero": "OVERWRITE_WHEN_UNSPECIFIED"},
+          "metadataOptions": {"class": "message"},
+          "deleteObjectsFromSourceAfterTransfer": {"class": "scalar"},
+          "deleteObjectsUniqueInSink": {"class": "scalar"},
+          "overwriteObjectsAlreadyExistingInSink": {"class": "scalar"}
+        }
+      },
+      "TransferSpec": {
+        "message": "google.storagetransfer.v1.TransferSpec",
+        "members": {
+          "awsS3DataSource": {"class": "oneof", "oneof": "data_source"},
+          "objectConditions": {"class": "message"},
+          "azureBlobStorageDataSource": {"class": "oneof", "oneof": "data_source"},
+          "gcsDataSource": {"class": "oneof", "oneof": "data_source"},
+          "gcsIntermediateDataLocation": {"class": "oneof", "oneof": "intermediate_data_location"},
+          "awsS3CompatibleDataSource": {"class": "oneof", "oneof": "data_source"},
+          "sourceAgentPoolName": {"class": "scalar"},
+          "posixDataSink": {"class": "oneof", "oneof": "data_sink"},
+          "transferOptions": {"class": "message"},
+          "hdfsDataSource": {"class": "oneof", "oneof": "data_source"},
+          "transferManifest": {"class": "message"},
+          "gcsDataSink": {"class": "oneof", "oneof": "data_sink"},
+          "posixDataSource": {"class": "oneof", "oneof": "data_source"},
+          "sinkAgentPoolName": {"class": "scalar"},
+          "httpDataSource": {"class": "oneof", "oneof": "data_source"}
+        }
+      },
+      "UpdateTransferJobRequest": {
+        "message": "google.storagetransfer.v1.UpdateTransferJobRequest",
+        "members": {
+          "projectId": {"class": "scalar"},
+          "updateTransferJobFieldMask": {"class": "message", "wkt": "FieldMask"},
+          "transferJob": {"class": "message"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of storagetransfer:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "storagetransfer.transferJobs.run": {
+      "response": "google.protobuf.Empty",
+      "metadata": "TransferOperation",
+      "rpc": "google.storagetransfer.v1.StorageTransferService/RunTransferJob",
+      "match": "path"
+    },
+    "storagetransfer.transferOperations.get": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

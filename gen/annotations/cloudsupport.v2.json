@@ -1,0 +1,184 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of cloudsupport:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.support.v2"
+    ],
+    "schemas": {
+      "Actor": {
+        "message": "google.cloud.support.v2.Actor",
+        "members": {
+          "email": {"class": "scalar"},
+          "googleSupport": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "username": {"class": "scalar"}
+        }
+      },
+      "Attachment": {
+        "message": "google.cloud.support.v2.Attachment",
+        "members": {
+          "sizeBytes": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "filename": {"class": "scalar"},
+          "mimeType": {"class": "scalar"},
+          "creator": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Blobstore2Info": {
+        "message": null,
+        "unmatched": ["blobGeneration", "blobId", "downloadExternalReadToken", "downloadReadHandle", "readToken", "uploadFragmentListCreationInfo", "uploadMetadataContainer"]
+      },
+      "Case": {
+        "message": "google.cloud.support.v2.Case",
+        "members": {
+          "priority": {"class": "enum", "zero": "PRIORITY_UNSPECIFIED"},
+          "timeZone": {"class": "scalar"},
+          "languageCode": {"class": "scalar"},
+          "subscriberEmailAddresses": {"class": "repeated"},
+          "escalated": {"class": "scalar"},
+          "classification": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "creator": {"class": "message"},
+          "description": {"class": "scalar"},
+          "contactEmail": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "testCase": {"class": "scalar"}
+        }
+      },
+      "CaseClassification": {
+        "message": "google.cloud.support.v2.CaseClassification",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "Comment": {
+        "message": "google.cloud.support.v2.Comment",
+        "members": {
+          "plainTextBody": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "body": {"class": "scalar"},
+          "creator": {"class": "message"}
+        }
+      },
+      "CompositeMedia": {
+        "message": null,
+        "unmatched": ["blobRef", "blobstore2Info", "cosmoBinaryReference", "crc32cHash", "inline", "length", "md5Hash", "objectId", "path", "referenceType", "sha1Hash"]
+      },
+      "ContentTypeInfo": {
+        "message": null,
+        "unmatched": ["bestGuess", "fromBytes", "fromFileName", "fromFusionId", "fromHeader", "fromUrlPath", "fusionIdDetectionMetadata"]
+      },
+      "CreateAttachmentRequest": {
+        "message": null,
+        "unmatched": ["attachment"]
+      },
+      "DiffChecksumsResponse": {
+        "message": null,
+        "unmatched": ["checksumsLocation", "chunkSizeBytes", "objectLocation", "objectSizeBytes", "objectVersion"]
+      },
+      "DiffDownloadResponse": {
+        "message": null,
+        "unmatched": ["objectLocation"]
+      },
+      "DiffUploadRequest": {
+        "message": null,
+        "unmatched": ["checksumsInfo", "objectInfo", "objectVersion"]
+      },
+      "DiffUploadResponse": {
+        "message": null,
+        "unmatched": ["objectVersion", "originalObject"]
+      },
+      "DiffVersionResponse": {
+        "message": null,
+        "unmatched": ["objectSizeBytes", "objectVersion"]
+      },
+      "DownloadParameters": {
+        "message": null,
+        "unmatched": ["allowGzipCompression", "ignoreRange"]
+      },
+      "EscalateCaseRequest": {
+        "message": "google.cloud.support.v2.EscalateCaseRequest",
+        "members": {
+          "escalation": {"class": "message"}
+        }
+      },
+      "Escalation": {
+        "message": "google.cloud.support.v2.Escalation",
+        "members": {
+          "justification": {"class": "scalar"},
+          "reason": {"class": "enum", "zero": "REASON_UNSPECIFIED"}
+        }
+      },
+      "ListAttachmentsResponse": {
+        "message": "google.cloud.support.v2.ListAttachmentsResponse",
+        "members": {
+          "attachments": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListCasesResponse": {
+        "message": "google.cloud.support.v2.ListCasesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "cases": {"class": "repeated"}
+        }
+      },
+      "ListCommentsResponse": {
+        "message": "google.cloud.support.v2.ListCommentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "comments": {"class": "repeated"}
+        }
+      },
+      "ListSupportEventSubscriptionsResponse": {
+        "message": "google.cloud.support.v2.ListSupportEventSubscriptionsResponse",
+        "members": {
+          "supportEventSubscriptions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Media": {
+        "message": null,
+        "unmatched": ["algorithm", "bigstoreObjectRef", "blobRef", "blobstore2Info", "compositeMedia", "contentType", "contentTypeInfo", "cosmoBinaryReference", "crc32cHash", "diffChecksumsResponse", "diffDownloadResponse", "diffUploadRequest", "diffUploadResponse", "diffVersionResponse", "downloadParameters", "filename", "hash", "hashVerified", "inline", "isPotentialRetry", "length", "md5Hash", "mediaId", "objectId", "path", "referenceType", "sha1Hash", "sha256Hash", "sha512Hash", "timestamp", "token"]
+      },
+      "ObjectId": {
+        "message": null,
+        "unmatched": ["bucketName", "generation", "objectName"]
+      },
+      "SearchCaseClassificationsResponse": {
+        "message": "google.cloud.support.v2.SearchCaseClassificationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "caseClassifications": {"class": "repeated"}
+        }
+      },
+      "SearchCasesResponse": {
+        "message": "google.cloud.support.v2.SearchCasesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "cases": {"class": "repeated"}
+        }
+      },
+      "SupportEventSubscription": {
+        "message": "google.cloud.support.v2.SupportEventSubscription",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "pubSubTopic": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "purgeTime": {"class": "message", "wkt": "Timestamp"},
+          "failureReason": {"class": "enum", "zero": "FAILURE_REASON_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      }
+    }
+  }
+}

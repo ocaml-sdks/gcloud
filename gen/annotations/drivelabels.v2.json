@@ -1,0 +1,689 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of drivelabels:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.apps.drive.labels.v2"
+    ],
+    "schemas": {
+      "GoogleAppsDriveLabelsV2BadgeColors": {
+        "message": "google.apps.drive.labels.v2.BadgeColors",
+        "members": {
+          "foregroundColor": {"class": "message"},
+          "soloColor": {"class": "message"},
+          "backgroundColor": {"class": "message"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2BadgeConfig": {
+        "message": "google.apps.drive.labels.v2.BadgeConfig",
+        "members": {
+          "priorityOverride": {"class": "scalar"},
+          "color": {"class": "message"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2BatchDeleteLabelPermissionsRequest": {
+        "message": "google.apps.drive.labels.v2.BatchDeleteLabelPermissionsRequest",
+        "members": {
+          "useAdminAccess": {"class": "scalar"},
+          "requests": {"class": "repeated"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2BatchUpdateLabelPermissionsRequest": {
+        "message": "google.apps.drive.labels.v2.BatchUpdateLabelPermissionsRequest",
+        "members": {
+          "useAdminAccess": {"class": "scalar"},
+          "requests": {"class": "repeated"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2BatchUpdateLabelPermissionsResponse": {
+        "message": "google.apps.drive.labels.v2.BatchUpdateLabelPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DateLimits": {
+        "message": "google.apps.drive.labels.v2.DateLimits",
+        "members": {
+          "maxValue": {"class": "message"},
+          "minValue": {"class": "message"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeleteLabelPermissionRequest": {
+        "message": "google.apps.drive.labels.v2.DeleteLabelPermissionRequest",
+        "members": {
+          "name": {"class": "scalar"},
+          "useAdminAccess": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequest": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelRequest",
+        "members": {
+          "view": {"class": "enum", "zero": "LABEL_VIEW_BASIC"},
+          "writeControl": {"class": "message"},
+          "languageCode": {"class": "scalar"},
+          "requests": {"class": "repeated"},
+          "useAdminAccess": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestCreateFieldRequest": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelRequest.CreateFieldRequest",
+        "members": {
+          "field": {"class": "message"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestCreateSelectionChoiceRequest": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelRequest.CreateSelectionChoiceRequest",
+        "members": {
+          "fieldId": {"class": "scalar"},
+          "choice": {"class": "message"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestDeleteFieldRequest": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelRequest.DeleteFieldRequest",
+        "members": {
+          "id": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestDeleteSelectionChoiceRequest": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelRequest.DeleteSelectionChoiceRequest",
+        "members": {
+          "id": {"class": "scalar"},
+          "fieldId": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestDisableFieldRequest": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelRequest.DisableFieldRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "id": {"class": "scalar"},
+          "disabledPolicy": {"class": "message"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestDisableSelectionChoiceRequest": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelRequest.DisableSelectionChoiceRequest",
+        "members": {
+          "disabledPolicy": {"class": "message"},
+          "id": {"class": "scalar"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "fieldId": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestEnableFieldRequest": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelRequest.EnableFieldRequest",
+        "members": {
+          "id": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestEnableSelectionChoiceRequest": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelRequest.EnableSelectionChoiceRequest",
+        "members": {
+          "fieldId": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestRequest": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelRequest.Request",
+        "members": {
+          "createSelectionChoice": {"class": "oneof", "oneof": "kind"},
+          "enableSelectionChoice": {"class": "oneof", "oneof": "kind"},
+          "updateFieldType": {"class": "oneof", "oneof": "kind"},
+          "enableField": {"class": "oneof", "oneof": "kind"},
+          "deleteField": {"class": "oneof", "oneof": "kind"},
+          "updateSelectionChoiceProperties": {"class": "oneof", "oneof": "kind"},
+          "deleteSelectionChoice": {"class": "oneof", "oneof": "kind"},
+          "updateLabel": {"class": "oneof", "oneof": "kind"},
+          "disableSelectionChoice": {"class": "oneof", "oneof": "kind"},
+          "disableField": {"class": "oneof", "oneof": "kind"},
+          "createField": {"class": "oneof", "oneof": "kind"},
+          "updateField": {"class": "oneof", "oneof": "kind"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestUpdateFieldPropertiesRequest": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelRequest.UpdateFieldPropertiesRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "properties": {"class": "message"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestUpdateFieldTypeRequest": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelRequest.UpdateFieldTypeRequest",
+        "members": {
+          "integerOptions": {"class": "oneof", "oneof": "type_options"},
+          "id": {"class": "scalar"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "dateOptions": {"class": "oneof", "oneof": "type_options"},
+          "userOptions": {"class": "oneof", "oneof": "type_options"},
+          "textOptions": {"class": "oneof", "oneof": "type_options"},
+          "selectionOptions": {"class": "oneof", "oneof": "type_options"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestUpdateLabelPropertiesRequest": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelRequest.UpdateLabelPropertiesRequest",
+        "members": {
+          "properties": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestUpdateSelectionChoicePropertiesRequest": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelRequest.UpdateSelectionChoicePropertiesRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "id": {"class": "scalar"},
+          "properties": {"class": "message"},
+          "fieldId": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelResponse": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelResponse",
+        "members": {
+          "updatedLabel": {"class": "message"},
+          "responses": {"class": "repeated"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelResponseCreateFieldResponse": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelResponse.CreateFieldResponse",
+        "members": {
+          "id": {"class": "scalar"},
+          "priority": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelResponseCreateSelectionChoiceResponse": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelResponse.CreateSelectionChoiceResponse",
+        "members": {
+          "id": {"class": "scalar"},
+          "fieldId": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelResponseResponse": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelResponse.Response",
+        "members": {
+          "updateSelectionChoiceProperties": {"class": "oneof", "oneof": "response"},
+          "createField": {"class": "oneof", "oneof": "response"},
+          "updateFieldType": {"class": "oneof", "oneof": "response"},
+          "updateField": {"class": "oneof", "oneof": "response"},
+          "disableField": {"class": "oneof", "oneof": "response"},
+          "updateLabel": {"class": "oneof", "oneof": "response"},
+          "deleteSelectionChoice": {"class": "oneof", "oneof": "response"},
+          "createSelectionChoice": {"class": "oneof", "oneof": "response"},
+          "enableSelectionChoice": {"class": "oneof", "oneof": "response"},
+          "enableField": {"class": "oneof", "oneof": "response"},
+          "deleteField": {"class": "oneof", "oneof": "response"},
+          "disableSelectionChoice": {"class": "oneof", "oneof": "response"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelResponseUpdateFieldPropertiesResponse": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelResponse.UpdateFieldPropertiesResponse",
+        "members": {
+          "priority": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DeltaUpdateLabelResponseUpdateSelectionChoicePropertiesResponse": {
+        "message": "google.apps.drive.labels.v2.DeltaUpdateLabelResponse.UpdateSelectionChoicePropertiesResponse",
+        "members": {
+          "priority": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2DisableLabelRequest": {
+        "message": "google.apps.drive.labels.v2.DisableLabelRequest",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "writeControl": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "disabledPolicy": {"class": "message"},
+          "useAdminAccess": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2EnableLabelRequest": {
+        "message": "google.apps.drive.labels.v2.EnableLabelRequest",
+        "members": {
+          "writeControl": {"class": "message"},
+          "useAdminAccess": {"class": "scalar"},
+          "languageCode": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2Field": {
+        "message": "google.apps.drive.labels.v2.Field",
+        "members": {
+          "schemaCapabilities": {"class": "message"},
+          "lifecycle": {"class": "message"},
+          "queryKey": {"class": "scalar"},
+          "integerOptions": {"class": "oneof", "oneof": "type"},
+          "disableTime": {"class": "message", "wkt": "Timestamp"},
+          "selectionOptions": {"class": "oneof", "oneof": "type"},
+          "id": {"class": "scalar"},
+          "appliedCapabilities": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "properties": {"class": "message"},
+          "userOptions": {"class": "oneof", "oneof": "type"},
+          "displayHints": {"class": "message"},
+          "publisher": {"class": "message"},
+          "textOptions": {"class": "oneof", "oneof": "type"},
+          "creator": {"class": "message"},
+          "updater": {"class": "message"},
+          "dateOptions": {"class": "oneof", "oneof": "type"},
+          "disabler": {"class": "message"},
+          "lockStatus": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldAppliedCapabilities": {
+        "message": "google.apps.drive.labels.v2.Field.AppliedCapabilities",
+        "members": {
+          "canSearch": {"class": "scalar"},
+          "canRead": {"class": "scalar"},
+          "canWrite": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldDateOptions": {
+        "message": "google.apps.drive.labels.v2.Field.DateOptions",
+        "members": {
+          "dateFormatType": {"class": "enum", "zero": "DATE_FORMAT_UNSPECIFIED"},
+          "maxValue": {"class": "message"},
+          "dateFormat": {"class": "scalar"},
+          "minValue": {"class": "message"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldDisplayHints": {
+        "message": "google.apps.drive.labels.v2.Field.DisplayHints",
+        "members": {
+          "required": {"class": "scalar"},
+          "shownInApply": {"class": "scalar"},
+          "disabled": {"class": "scalar"},
+          "hiddenInSearch": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldIntegerOptions": {
+        "message": "google.apps.drive.labels.v2.Field.IntegerOptions",
+        "members": {
+          "minValue": {"class": "scalar"},
+          "maxValue": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldLimits": {
+        "message": "google.apps.drive.labels.v2.FieldLimits",
+        "members": {
+          "maxIdLength": {"class": "scalar"},
+          "dateLimits": {"class": "message"},
+          "selectionLimits": {"class": "message"},
+          "textLimits": {"class": "message"},
+          "maxDisplayNameLength": {"class": "scalar"},
+          "maxDescriptionLength": {"class": "scalar"},
+          "userLimits": {"class": "message"},
+          "integerLimits": {"class": "message"},
+          "longTextLimits": {"class": "message"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldListOptions": {
+        "message": "google.apps.drive.labels.v2.Field.ListOptions",
+        "members": {
+          "maxEntries": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldProperties": {
+        "message": "google.apps.drive.labels.v2.Field.Properties",
+        "members": {
+          "insertBeforeField": {"class": "scalar"},
+          "required": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldSchemaCapabilities": {
+        "message": "google.apps.drive.labels.v2.Field.SchemaCapabilities",
+        "members": {
+          "canDisable": {"class": "scalar"},
+          "canEnable": {"class": "scalar"},
+          "canUpdate": {"class": "scalar"},
+          "canDelete": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldSelectionOptions": {
+        "message": "google.apps.drive.labels.v2.Field.SelectionOptions",
+        "members": {
+          "listOptions": {"class": "message"},
+          "choices": {"class": "repeated"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldSelectionOptionsChoice": {
+        "message": "google.apps.drive.labels.v2.Field.SelectionOptions.Choice",
+        "members": {
+          "lockStatus": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "lifecycle": {"class": "message"},
+          "disabler": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "appliedCapabilities": {"class": "message"},
+          "properties": {"class": "message"},
+          "publisher": {"class": "message"},
+          "id": {"class": "scalar"},
+          "displayHints": {"class": "message"},
+          "disableTime": {"class": "message", "wkt": "Timestamp"},
+          "publishTime": {"class": "message", "wkt": "Timestamp"},
+          "creator": {"class": "message"},
+          "updater": {"class": "message"},
+          "schemaCapabilities": {"class": "message"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldSelectionOptionsChoiceAppliedCapabilities": {
+        "message": "google.apps.drive.labels.v2.Field.SelectionOptions.Choice.AppliedCapabilities",
+        "members": {
+          "canSearch": {"class": "scalar"},
+          "canSelect": {"class": "scalar"},
+          "canRead": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldSelectionOptionsChoiceDisplayHints": {
+        "message": "google.apps.drive.labels.v2.Field.SelectionOptions.Choice.DisplayHints",
+        "members": {
+          "badgePriority": {"class": "scalar"},
+          "badgeColors": {"class": "message"},
+          "disabled": {"class": "scalar"},
+          "darkBadgeColors": {"class": "message"},
+          "hiddenInSearch": {"class": "scalar"},
+          "shownInApply": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldSelectionOptionsChoiceProperties": {
+        "message": "google.apps.drive.labels.v2.Field.SelectionOptions.Choice.Properties",
+        "members": {
+          "badgeConfig": {"class": "message"},
+          "insertBeforeChoice": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldSelectionOptionsChoiceSchemaCapabilities": {
+        "message": "google.apps.drive.labels.v2.Field.SelectionOptions.Choice.SchemaCapabilities",
+        "members": {
+          "canEnable": {"class": "scalar"},
+          "canDisable": {"class": "scalar"},
+          "canUpdate": {"class": "scalar"},
+          "canDelete": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldTextOptions": {
+        "message": "google.apps.drive.labels.v2.Field.TextOptions",
+        "members": {
+          "minLength": {"class": "scalar"},
+          "maxLength": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2FieldUserOptions": {
+        "message": "google.apps.drive.labels.v2.Field.UserOptions",
+        "members": {
+          "listOptions": {"class": "message"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2IntegerLimits": {
+        "message": "google.apps.drive.labels.v2.IntegerLimits",
+        "members": {
+          "minValue": {"class": "scalar"},
+          "maxValue": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2Label": {
+        "message": "google.apps.drive.labels.v2.Label",
+        "members": {
+          "appliedCapabilities": {"class": "message"},
+          "creator": {"class": "message"},
+          "labelType": {"class": "enum", "zero": "LABEL_TYPE_UNSPECIFIED"},
+          "lifecycle": {"class": "message"},
+          "fields": {"class": "repeated"},
+          "revisionCreator": {"class": "message"},
+          "lockStatus": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "publishTime": {"class": "message", "wkt": "Timestamp"},
+          "id": {"class": "scalar"},
+          "disableTime": {"class": "message", "wkt": "Timestamp"},
+          "revisionCreateTime": {"class": "message", "wkt": "Timestamp"},
+          "displayHints": {"class": "message"},
+          "schemaCapabilities": {"class": "message"},
+          "name": {"class": "scalar"},
+          "publisher": {"class": "message"},
+          "disabler": {"class": "message"},
+          "customer": {"class": "scalar"},
+          "learnMoreUri": {"class": "scalar"},
+          "properties": {"class": "message"},
+          "revisionId": {"class": "scalar"},
+          "appliedLabelPolicy": {"class": "message"}
+        },
+        "unmatched": ["enabledAppSettings"]
+      },
+      "GoogleAppsDriveLabelsV2LabelAppliedCapabilities": {
+        "message": "google.apps.drive.labels.v2.Label.AppliedCapabilities",
+        "members": {
+          "canRemove": {"class": "scalar"},
+          "canRead": {"class": "scalar"},
+          "canApply": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2LabelAppliedLabelPolicy": {
+        "message": "google.apps.drive.labels.v2.Label.AppliedLabelPolicy",
+        "members": {
+          "copyMode": {"class": "enum", "zero": "COPY_MODE_UNSPECIFIED"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2LabelDisplayHints": {
+        "message": "google.apps.drive.labels.v2.Label.DisplayHints",
+        "members": {
+          "hiddenInSearch": {"class": "scalar"},
+          "priority": {"class": "scalar"},
+          "shownInApply": {"class": "scalar"},
+          "disabled": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2LabelEnabledAppSettings": {
+        "message": null,
+        "unmatched": ["enabledApps"]
+      },
+      "GoogleAppsDriveLabelsV2LabelEnabledAppSettingsEnabledApp": {
+        "message": null,
+        "unmatched": ["app"]
+      },
+      "GoogleAppsDriveLabelsV2LabelLimits": {
+        "message": "google.apps.drive.labels.v2.LabelLimits",
+        "members": {
+          "name": {"class": "scalar"},
+          "maxDraftRevisions": {"class": "scalar"},
+          "fieldLimits": {"class": "message"},
+          "maxDeletedFields": {"class": "scalar"},
+          "maxTitleLength": {"class": "scalar"},
+          "maxDescriptionLength": {"class": "scalar"},
+          "maxFields": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2LabelLock": {
+        "message": "google.apps.drive.labels.v2.LabelLock",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "choiceId": {"class": "scalar"},
+          "capabilities": {"class": "message"},
+          "creator": {"class": "message"},
+          "name": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "fieldId": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2LabelLockCapabilities": {
+        "message": "google.apps.drive.labels.v2.LabelLock.Capabilities",
+        "members": {
+          "canViewPolicy": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2LabelPermission": {
+        "message": "google.apps.drive.labels.v2.LabelPermission",
+        "members": {
+          "audience": {"class": "oneof", "oneof": "principal"},
+          "person": {"class": "oneof", "oneof": "principal"},
+          "role": {"class": "enum", "zero": "LABEL_ROLE_UNSPECIFIED"},
+          "email": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "group": {"class": "oneof", "oneof": "principal"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2LabelProperties": {
+        "message": "google.apps.drive.labels.v2.Label.Properties",
+        "members": {
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2LabelSchemaCapabilities": {
+        "message": "google.apps.drive.labels.v2.Label.SchemaCapabilities",
+        "members": {
+          "canEnable": {"class": "scalar"},
+          "canDisable": {"class": "scalar"},
+          "canUpdate": {"class": "scalar"},
+          "canDelete": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2Lifecycle": {
+        "message": "google.apps.drive.labels.v2.Lifecycle",
+        "members": {
+          "hasUnpublishedChanges": {"class": "scalar"},
+          "disabledPolicy": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2LifecycleDisabledPolicy": {
+        "message": "google.apps.drive.labels.v2.Lifecycle.DisabledPolicy",
+        "members": {
+          "showInApply": {"class": "scalar"},
+          "hideInSearch": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2ListLabelLocksResponse": {
+        "message": "google.apps.drive.labels.v2.ListLabelLocksResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "labelLocks": {"class": "repeated"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2ListLabelPermissionsResponse": {
+        "message": "google.apps.drive.labels.v2.ListLabelPermissionsResponse",
+        "members": {
+          "labelPermissions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2ListLabelsResponse": {
+        "message": "google.apps.drive.labels.v2.ListLabelsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "labels": {"class": "repeated"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2ListLimits": {
+        "message": "google.apps.drive.labels.v2.ListLimits",
+        "members": {
+          "maxEntries": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2LockStatus": {
+        "message": "google.apps.drive.labels.v2.LockStatus",
+        "members": {
+          "locked": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2LongTextLimits": {
+        "message": "google.apps.drive.labels.v2.LongTextLimits",
+        "members": {
+          "minLength": {"class": "scalar"},
+          "maxLength": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2PublishLabelRequest": {
+        "message": "google.apps.drive.labels.v2.PublishLabelRequest",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "writeControl": {"class": "message"},
+          "useAdminAccess": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2SelectionLimits": {
+        "message": "google.apps.drive.labels.v2.SelectionLimits",
+        "members": {
+          "maxDisplayNameLength": {"class": "scalar"},
+          "listLimits": {"class": "message"},
+          "maxChoices": {"class": "scalar"},
+          "maxIdLength": {"class": "scalar"},
+          "maxDeletedChoices": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2TextLimits": {
+        "message": "google.apps.drive.labels.v2.TextLimits",
+        "members": {
+          "minLength": {"class": "scalar"},
+          "maxLength": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2UpdateLabelCopyModeRequest": {
+        "message": "google.apps.drive.labels.v2.UpdateLabelCopyModeRequest",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "copyMode": {"class": "enum", "zero": "COPY_MODE_UNSPECIFIED"},
+          "view": {"class": "enum", "zero": "LABEL_VIEW_BASIC"},
+          "useAdminAccess": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2UpdateLabelEnabledAppSettingsRequest": {
+        "message": null,
+        "unmatched": ["enabledAppSettings", "languageCode", "useAdminAccess", "view"]
+      },
+      "GoogleAppsDriveLabelsV2UpdateLabelPermissionRequest": {
+        "message": "google.apps.drive.labels.v2.UpdateLabelPermissionRequest",
+        "members": {
+          "parent": {"class": "scalar"},
+          "useAdminAccess": {"class": "scalar"},
+          "labelPermission": {"class": "message"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2UserCapabilities": {
+        "message": "google.apps.drive.labels.v2.UserCapabilities",
+        "members": {
+          "canCreateSharedLabels": {"class": "scalar"},
+          "canAdministrateLabels": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "canAccessLabelManager": {"class": "scalar"},
+          "canCreateAdminLabels": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2UserInfo": {
+        "message": "google.apps.drive.labels.v2.UserInfo",
+        "members": {
+          "person": {"class": "scalar"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2UserLimits": {
+        "message": "google.apps.drive.labels.v2.UserLimits",
+        "members": {
+          "listLimits": {"class": "message"}
+        }
+      },
+      "GoogleAppsDriveLabelsV2WriteControl": {
+        "message": "google.apps.drive.labels.v2.WriteControl",
+        "members": {
+          "requiredRevisionId": {"class": "oneof", "oneof": "control"}
+        }
+      },
+      "GoogleTypeColor": {
+        "message": "google.type.Color",
+        "members": {
+          "red": {"class": "scalar"},
+          "green": {"class": "scalar"},
+          "alpha": {"class": "message", "wrapper": "FloatValue"},
+          "blue": {"class": "scalar"}
+        }
+      },
+      "GoogleTypeDate": {
+        "message": "google.type.Date",
+        "members": {
+          "month": {"class": "scalar"},
+          "day": {"class": "scalar"},
+          "year": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

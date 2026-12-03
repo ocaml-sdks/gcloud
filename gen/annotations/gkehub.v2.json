@@ -1,0 +1,25 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of gkehub:v2, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "gkehub.projects.locations.memberships.features.create": {
+      "response": null,
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.gkehub.v1beta.GkeHub/CreateFeature",
+      "match": "name, other version",
+      "why": "response_type Feature is not a schema of the document"
+    },
+    "gkehub.projects.locations.memberships.features.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.gkehub.v1beta.GkeHub/DeleteFeature",
+      "match": "name, other version"
+    },
+    "gkehub.projects.locations.memberships.features.patch": {
+      "response": null,
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.gkehub.v1beta.GkeHub/UpdateFeature",
+      "match": "name, other version",
+      "why": "response_type Feature is not a schema of the document"
+    }
+  }
+}

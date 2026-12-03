@@ -1,0 +1,848 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of appengine:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.appengine.v1"
+    ],
+    "schemas": {
+      "ApiConfigHandler": {
+        "message": "google.appengine.v1.ApiConfigHandler",
+        "members": {
+          "login": {"class": "enum", "zero": "LOGIN_UNSPECIFIED"},
+          "authFailAction": {"class": "enum", "zero": "AUTH_FAIL_ACTION_UNSPECIFIED"},
+          "securityLevel": {"class": "enum", "zero": "SECURE_UNSPECIFIED"},
+          "url": {"class": "scalar"},
+          "script": {"class": "scalar"}
+        }
+      },
+      "ApiEndpointHandler": {
+        "message": "google.appengine.v1.ApiEndpointHandler",
+        "members": {
+          "scriptPath": {"class": "scalar"}
+        }
+      },
+      "Application": {
+        "message": "google.appengine.v1.Application",
+        "members": {
+          "servingStatus": {"class": "enum", "zero": "UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "authDomain": {"class": "scalar"},
+          "defaultHostname": {"class": "scalar"},
+          "gcrDomain": {"class": "scalar"},
+          "featureSettings": {"class": "message"},
+          "iap": {"class": "message"},
+          "databaseType": {"class": "enum", "zero": "DATABASE_TYPE_UNSPECIFIED"},
+          "locationId": {"class": "scalar"},
+          "codeBucket": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "dispatchRules": {"class": "repeated"},
+          "id": {"class": "scalar"},
+          "defaultCookieExpiration": {"class": "message", "wkt": "Duration"},
+          "defaultBucket": {"class": "scalar"}
+        },
+        "unmatched": ["generatedCustomerMetadata", "sslPolicy"]
+      },
+      "AuthorizedCertificate": {
+        "message": "google.appengine.v1.AuthorizedCertificate",
+        "members": {
+          "managedCertificate": {"class": "message"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "domainNames": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "visibleDomainMappings": {"class": "repeated"},
+          "certificateRawData": {"class": "message"},
+          "domainMappingsCount": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "AuthorizedDomain": {
+        "message": "google.appengine.v1.AuthorizedDomain",
+        "members": {
+          "id": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "AutomaticScaling": {
+        "message": "google.appengine.v1.AutomaticScaling",
+        "members": {
+          "networkUtilization": {"class": "message"},
+          "cpuUtilization": {"class": "message"},
+          "diskUtilization": {"class": "message"},
+          "maxConcurrentRequests": {"class": "scalar"},
+          "maxTotalInstances": {"class": "scalar"},
+          "minPendingLatency": {"class": "message", "wkt": "Duration"},
+          "maxPendingLatency": {"class": "message", "wkt": "Duration"},
+          "minTotalInstances": {"class": "scalar"},
+          "requestUtilization": {"class": "message"},
+          "coolDownPeriod": {"class": "message", "wkt": "Duration"},
+          "minIdleInstances": {"class": "scalar"},
+          "standardSchedulerSettings": {"class": "message"},
+          "maxIdleInstances": {"class": "scalar"}
+        }
+      },
+      "BasicScaling": {
+        "message": "google.appengine.v1.BasicScaling",
+        "members": {
+          "idleTimeout": {"class": "message", "wkt": "Duration"},
+          "maxInstances": {"class": "scalar"}
+        }
+      },
+      "BatchUpdateIngressRulesRequest": {
+        "message": "google.appengine.v1.BatchUpdateIngressRulesRequest",
+        "members": {
+          "ingressRules": {"class": "repeated"}
+        }
+      },
+      "BatchUpdateIngressRulesResponse": {
+        "message": "google.appengine.v1.BatchUpdateIngressRulesResponse",
+        "members": {
+          "ingressRules": {"class": "repeated"}
+        }
+      },
+      "CertificateRawData": {
+        "message": "google.appengine.v1.CertificateRawData",
+        "members": {
+          "publicCertificate": {"class": "scalar"},
+          "privateKey": {"class": "scalar"}
+        }
+      },
+      "CloudBuildOptions": {
+        "message": "google.appengine.v1.CloudBuildOptions",
+        "members": {
+          "cloudBuildTimeout": {"class": "message", "wkt": "Duration"},
+          "appYamlPath": {"class": "scalar"}
+        }
+      },
+      "ContainerInfo": {
+        "message": "google.appengine.v1.ContainerInfo",
+        "members": {
+          "image": {"class": "scalar"}
+        }
+      },
+      "ContainerState": {
+        "message": null,
+        "unmatched": ["currentReasons", "previousReasons", "state"]
+      },
+      "CpuUtilization": {
+        "message": "google.appengine.v1.CpuUtilization",
+        "members": {
+          "targetUtilization": {"class": "scalar"},
+          "aggregationWindowLength": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "CreateVersionMetadataV1": {
+        "message": "google.appengine.v1.CreateVersionMetadataV1",
+        "members": {
+          "cloudBuildId": {"class": "scalar"}
+        }
+      },
+      "CreateVersionMetadataV1Alpha": {
+        "message": null,
+        "unmatched": ["cloudBuildId"]
+      },
+      "CreateVersionMetadataV1Beta": {
+        "message": "google.appengine.v1beta.CreateVersionMetadataV1Beta",
+        "members": {
+          "cloudBuildId": {"class": "scalar"}
+        }
+      },
+      "Date": {
+        "message": null,
+        "unmatched": ["day", "month", "year"]
+      },
+      "DebugInstanceRequest": {
+        "message": "google.appengine.v1.DebugInstanceRequest",
+        "members": {
+          "sshKey": {"class": "scalar"}
+        }
+      },
+      "Deployment": {
+        "message": "google.appengine.v1.Deployment",
+        "members": {
+          "container": {"class": "message"},
+          "cloudBuildOptions": {"class": "message"},
+          "files": {"class": "map"},
+          "zip": {"class": "message"}
+        }
+      },
+      "DiskUtilization": {
+        "message": "google.appengine.v1.DiskUtilization",
+        "members": {
+          "targetWriteOpsPerSecond": {"class": "scalar"},
+          "targetReadBytesPerSecond": {"class": "scalar"},
+          "targetWriteBytesPerSecond": {"class": "scalar"},
+          "targetReadOpsPerSecond": {"class": "scalar"}
+        }
+      },
+      "DomainMapping": {
+        "message": "google.appengine.v1.DomainMapping",
+        "members": {
+          "sslSettings": {"class": "message"},
+          "id": {"class": "scalar"},
+          "resourceRecords": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "EndpointsApiService": {
+        "message": "google.appengine.v1.EndpointsApiService",
+        "members": {
+          "name": {"class": "scalar"},
+          "rolloutStrategy": {"class": "enum", "zero": "UNSPECIFIED_ROLLOUT_STRATEGY"},
+          "disableTraceSampling": {"class": "scalar"},
+          "configId": {"class": "scalar"}
+        }
+      },
+      "Entrypoint": {
+        "message": "google.appengine.v1.Entrypoint",
+        "members": {
+          "shell": {"class": "oneof", "oneof": "command"}
+        }
+      },
+      "ErrorHandler": {
+        "message": "google.appengine.v1.ErrorHandler",
+        "members": {
+          "errorCode": {"class": "enum", "zero": "ERROR_CODE_UNSPECIFIED"},
+          "mimeType": {"class": "scalar"},
+          "staticFile": {"class": "scalar"}
+        }
+      },
+      "ExportAppImageRequest": {
+        "message": null,
+        "unmatched": ["destinationRepository"]
+      },
+      "FeatureSettings": {
+        "message": "google.appengine.v1.Application.FeatureSettings",
+        "members": {
+          "useContainerOptimizedOs": {"class": "scalar"},
+          "splitHealthChecks": {"class": "scalar"}
+        }
+      },
+      "FileInfo": {
+        "message": "google.appengine.v1.FileInfo",
+        "members": {
+          "sha1Sum": {"class": "scalar"},
+          "sourceUrl": {"class": "scalar"},
+          "mimeType": {"class": "scalar"}
+        }
+      },
+      "FirewallRule": {
+        "message": "google.appengine.v1.FirewallRule",
+        "members": {
+          "sourceRange": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "priority": {"class": "scalar"},
+          "action": {"class": "enum", "zero": "UNSPECIFIED_ACTION"}
+        }
+      },
+      "FlexibleRuntimeSettings": {
+        "message": null,
+        "unmatched": ["operatingSystem", "runtimeVersion"]
+      },
+      "GceTag": {
+        "message": null,
+        "unmatched": ["parent", "tag"]
+      },
+      "GoogleAppengineV1betaLocationMetadata": {
+        "message": "google.appengine.v1beta.LocationMetadata",
+        "members": {
+          "searchApiAvailable": {"class": "scalar"},
+          "flexibleEnvironmentAvailable": {"class": "scalar"},
+          "standardEnvironmentAvailable": {"class": "scalar"}
+        }
+      },
+      "HealthCheck": {
+        "message": "google.appengine.v1.HealthCheck",
+        "members": {
+          "restartThreshold": {"class": "scalar"},
+          "healthyThreshold": {"class": "scalar"},
+          "host": {"class": "scalar"},
+          "disableHealthCheck": {"class": "scalar"},
+          "checkInterval": {"class": "message", "wkt": "Duration"},
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "unhealthyThreshold": {"class": "scalar"}
+        }
+      },
+      "IdentityAwareProxy": {
+        "message": "google.appengine.v1.Application.IdentityAwareProxy",
+        "members": {
+          "oauth2ClientId": {"class": "scalar"},
+          "enabled": {"class": "scalar"},
+          "oauth2ClientSecretSha256": {"class": "scalar"},
+          "oauth2ClientSecret": {"class": "scalar"}
+        }
+      },
+      "Instance": {
+        "message": "google.appengine.v1.Instance",
+        "members": {
+          "availability": {"class": "enum", "zero": "UNSPECIFIED"},
+          "memoryUsage": {"class": "scalar"},
+          "appEngineRelease": {"class": "scalar"},
+          "qps": {"class": "scalar"},
+          "vmZoneName": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "averageLatency": {"class": "scalar"},
+          "requests": {"class": "scalar"},
+          "vmIp": {"class": "scalar"},
+          "vmId": {"class": "scalar"},
+          "errors": {"class": "scalar"},
+          "vmStatus": {"class": "scalar"},
+          "vmDebugEnabled": {"class": "scalar"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "vmLiveness": {"class": "enum", "zero": "LIVENESS_STATE_UNSPECIFIED"},
+          "vmName": {"class": "scalar"}
+        }
+      },
+      "Library": {
+        "message": "google.appengine.v1.Library",
+        "members": {
+          "name": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "ListAuthorizedCertificatesResponse": {
+        "message": "google.appengine.v1.ListAuthorizedCertificatesResponse",
+        "members": {
+          "certificates": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListAuthorizedDomainsResponse": {
+        "message": "google.appengine.v1.ListAuthorizedDomainsResponse",
+        "members": {
+          "domains": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDomainMappingsResponse": {
+        "message": "google.appengine.v1.ListDomainMappingsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "domainMappings": {"class": "repeated"}
+        }
+      },
+      "ListIngressRulesResponse": {
+        "message": "google.appengine.v1.ListIngressRulesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "ingressRules": {"class": "repeated"}
+        }
+      },
+      "ListInstancesResponse": {
+        "message": "google.appengine.v1.ListInstancesResponse",
+        "members": {
+          "instances": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListRuntimesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "runtimes"]
+      },
+      "ListServicesResponse": {
+        "message": "google.appengine.v1.ListServicesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "services": {"class": "repeated"}
+        }
+      },
+      "ListVersionsResponse": {
+        "message": "google.appengine.v1.ListVersionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "versions": {"class": "repeated"}
+        }
+      },
+      "LivenessCheck": {
+        "message": "google.appengine.v1.LivenessCheck",
+        "members": {
+          "initialDelay": {"class": "message", "wkt": "Duration"},
+          "host": {"class": "scalar"},
+          "checkInterval": {"class": "message", "wkt": "Duration"},
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "failureThreshold": {"class": "scalar"},
+          "path": {"class": "scalar"},
+          "successThreshold": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "LocationMetadata": {
+        "message": "google.appengine.v1.LocationMetadata",
+        "members": {
+          "standardEnvironmentAvailable": {"class": "scalar"},
+          "flexibleEnvironmentAvailable": {"class": "scalar"},
+          "searchApiAvailable": {"class": "scalar"}
+        }
+      },
+      "ManagedCertificate": {
+        "message": "google.appengine.v1.ManagedCertificate",
+        "members": {
+          "lastRenewalTime": {"class": "message", "wkt": "Timestamp"},
+          "status": {"class": "enum", "zero": "MANAGEMENT_STATUS_UNSPECIFIED"}
+        }
+      },
+      "ManualScaling": {
+        "message": "google.appengine.v1.ManualScaling",
+        "members": {
+          "instances": {"class": "scalar"}
+        }
+      },
+      "Network": {
+        "message": "google.appengine.v1.Network",
+        "members": {
+          "subnetworkName": {"class": "scalar"},
+          "forwardedPorts": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "sessionAffinity": {"class": "scalar"},
+          "instanceTag": {"class": "scalar"}
+        },
+        "unmatched": ["instanceIpMode"]
+      },
+      "NetworkSettings": {
+        "message": "google.appengine.v1.NetworkSettings",
+        "members": {
+          "ingressTrafficAllowed": {"class": "enum", "zero": "INGRESS_TRAFFIC_ALLOWED_UNSPECIFIED"}
+        }
+      },
+      "NetworkUtilization": {
+        "message": "google.appengine.v1.NetworkUtilization",
+        "members": {
+          "targetSentPacketsPerSecond": {"class": "scalar"},
+          "targetReceivedBytesPerSecond": {"class": "scalar"},
+          "targetSentBytesPerSecond": {"class": "scalar"},
+          "targetReceivedPacketsPerSecond": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OperationMetadataV1": {
+        "message": "google.appengine.v1.OperationMetadataV1",
+        "members": {
+          "user": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "method": {"class": "scalar"},
+          "warning": {"class": "repeated"},
+          "createVersionMetadata": {"class": "oneof", "oneof": "method_metadata"},
+          "ephemeralMessage": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "insertTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "OperationMetadataV1Alpha": {
+        "message": null,
+        "unmatched": ["createVersionMetadata", "endTime", "ephemeralMessage", "insertTime", "method", "target", "user", "warning"]
+      },
+      "OperationMetadataV1Beta": {
+        "message": "google.appengine.v1beta.OperationMetadataV1Beta",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "method": {"class": "scalar"},
+          "insertTime": {"class": "message", "wkt": "Timestamp"},
+          "user": {"class": "scalar"},
+          "ephemeralMessage": {"class": "scalar"},
+          "warning": {"class": "repeated"},
+          "createVersionMetadata": {"class": "oneof", "oneof": "method_metadata"},
+          "target": {"class": "scalar"}
+        }
+      },
+      "ProjectEvent": {
+        "message": null,
+        "unmatched": ["eventId", "phase", "projectMetadata", "state"]
+      },
+      "ProjectsMetadata": {
+        "message": null,
+        "unmatched": ["consumerProjectId", "consumerProjectNumber", "consumerProjectState", "gceTag", "isGceProjectDeprovisioning", "p4ServiceAccount", "producerProjectId", "producerProjectNumber", "tenantProjectId", "tenantProjectNumber"]
+      },
+      "ReadinessCheck": {
+        "message": "google.appengine.v1.ReadinessCheck",
+        "members": {
+          "host": {"class": "scalar"},
+          "timeout": {"class": "message", "wkt": "Duration"},
+          "path": {"class": "scalar"},
+          "successThreshold": {"class": "scalar"},
+          "failureThreshold": {"class": "scalar"},
+          "appStartTimeout": {"class": "message", "wkt": "Duration"},
+          "checkInterval": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "Reasons": {
+        "message": null,
+        "unmatched": ["abuse", "billing", "dataGovernance", "serviceActivation", "serviceManagement"]
+      },
+      "RequestUtilization": {
+        "message": "google.appengine.v1.RequestUtilization",
+        "members": {
+          "targetRequestCountPerSecond": {"class": "scalar"},
+          "targetConcurrentRequests": {"class": "scalar"}
+        }
+      },
+      "ResourceEvent": {
+        "message": null,
+        "unmatched": ["eventId", "name", "state"]
+      },
+      "ResourceRecord": {
+        "message": "google.appengine.v1.ResourceRecord",
+        "members": {
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "RECORD_TYPE_UNSPECIFIED"},
+          "rrdata": {"class": "scalar"}
+        }
+      },
+      "Resources": {
+        "message": "google.appengine.v1.Resources",
+        "members": {
+          "kmsKeyReference": {"class": "scalar"},
+          "diskGb": {"class": "scalar"},
+          "cpu": {"class": "scalar"},
+          "memoryGb": {"class": "scalar"},
+          "volumes": {"class": "repeated"}
+        }
+      },
+      "Runtime": {
+        "message": null,
+        "unmatched": ["decommissionedDate", "deprecationDate", "displayName", "endOfSupportDate", "environment", "name", "stage", "supportedOperatingSystems", "warnings"]
+      },
+      "ScriptHandler": {
+        "message": "google.appengine.v1.ScriptHandler",
+        "members": {
+          "scriptPath": {"class": "scalar"}
+        }
+      },
+      "Service": {
+        "message": "google.appengine.v1.Service",
+        "members": {
+          "id": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "split": {"class": "message"},
+          "labels": {"class": "map"},
+          "networkSettings": {"class": "message"}
+        },
+        "unmatched": ["generatedCustomerMetadata"]
+      },
+      "SslSettings": {
+        "message": "google.appengine.v1.SslSettings",
+        "members": {
+          "pendingManagedCertificateId": {"class": "scalar"},
+          "certificateId": {"class": "scalar"},
+          "sslManagementType": {"class": "enum", "zero": "SSL_MANAGEMENT_TYPE_UNSPECIFIED"}
+        }
+      },
+      "StandardSchedulerSettings": {
+        "message": "google.appengine.v1.StandardSchedulerSettings",
+        "members": {
+          "minInstances": {"class": "scalar"},
+          "maxInstances": {"class": "scalar"},
+          "targetCpuUtilization": {"class": "scalar"},
+          "targetThroughputUtilization": {"class": "scalar"}
+        }
+      },
+      "StaticFilesHandler": {
+        "message": "google.appengine.v1.StaticFilesHandler",
+        "members": {
+          "httpHeaders": {"class": "map"},
+          "requireMatchingFile": {"class": "scalar"},
+          "applicationReadable": {"class": "scalar"},
+          "expiration": {"class": "message", "wkt": "Duration"},
+          "path": {"class": "scalar"},
+          "mimeType": {"class": "scalar"},
+          "uploadPathRegex": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "TrafficSplit": {
+        "message": "google.appengine.v1.TrafficSplit",
+        "members": {
+          "shardBy": {"class": "enum", "zero": "UNSPECIFIED"},
+          "allocations": {"class": "map"}
+        }
+      },
+      "UrlDispatchRule": {
+        "message": "google.appengine.v1.UrlDispatchRule",
+        "members": {
+          "path": {"class": "scalar"},
+          "service": {"class": "scalar"},
+          "domain": {"class": "scalar"}
+        }
+      },
+      "UrlMap": {
+        "message": "google.appengine.v1.UrlMap",
+        "members": {
+          "apiEndpoint": {"class": "oneof", "oneof": "handler_type"},
+          "redirectHttpResponseCode": {"class": "enum", "zero": "REDIRECT_HTTP_RESPONSE_CODE_UNSPECIFIED"},
+          "securityLevel": {"class": "enum", "zero": "SECURE_UNSPECIFIED"},
+          "staticFiles": {"class": "oneof", "oneof": "handler_type"},
+          "script": {"class": "oneof", "oneof": "handler_type"},
+          "authFailAction": {"class": "enum", "zero": "AUTH_FAIL_ACTION_UNSPECIFIED"},
+          "urlRegex": {"class": "scalar"},
+          "login": {"class": "enum", "zero": "LOGIN_UNSPECIFIED"}
+        }
+      },
+      "Version": {
+        "message": "google.appengine.v1.Version",
+        "members": {
+          "createdBy": {"class": "scalar"},
+          "endpointsApiService": {"class": "message"},
+          "env": {"class": "scalar"},
+          "healthCheck": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "basicScaling": {"class": "oneof", "oneof": "scaling"},
+          "resources": {"class": "message"},
+          "servingStatus": {"class": "enum", "zero": "SERVING_STATUS_UNSPECIFIED"},
+          "readinessCheck": {"class": "message"},
+          "betaSettings": {"class": "map"},
+          "instanceClass": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "runtime": {"class": "scalar"},
+          "vm": {"class": "scalar"},
+          "diskUsageBytes": {"class": "scalar"},
+          "runtimeApiVersion": {"class": "scalar"},
+          "manualScaling": {"class": "oneof", "oneof": "scaling"},
+          "appEngineApis": {"class": "scalar"},
+          "network": {"class": "message"},
+          "runtimeMainExecutablePath": {"class": "scalar"},
+          "versionUrl": {"class": "scalar"},
+          "automaticScaling": {"class": "oneof", "oneof": "scaling"},
+          "apiConfig": {"class": "message"},
+          "nobuildFilesRegex": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "zones": {"class": "repeated"},
+          "deployment": {"class": "message"},
+          "threadsafe": {"class": "scalar"},
+          "defaultExpiration": {"class": "message", "wkt": "Duration"},
+          "inboundServices": {"class": "repeated"},
+          "livenessCheck": {"class": "message"},
+          "libraries": {"class": "repeated"},
+          "buildEnvVariables": {"class": "map"},
+          "entrypoint": {"class": "message"},
+          "handlers": {"class": "repeated"},
+          "vpcAccessConnector": {"class": "message"},
+          "runtimeChannel": {"class": "scalar"},
+          "envVariables": {"class": "map"},
+          "errorHandlers": {"class": "repeated"}
+        },
+        "unmatched": ["appEngineBundledServices", "flexibleRuntimeSettings", "generatedCustomerMetadata", "vpcAccess"]
+      },
+      "Volume": {
+        "message": "google.appengine.v1.Volume",
+        "members": {
+          "volumeType": {"class": "scalar"},
+          "sizeGb": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "VpcAccess": {
+        "message": null,
+        "unmatched": ["networkInterfaces", "vpcEgress"]
+      },
+      "VpcAccessConnector": {
+        "message": "google.appengine.v1.VpcAccessConnector",
+        "members": {
+          "name": {"class": "scalar"},
+          "egressSetting": {"class": "enum", "zero": "EGRESS_SETTING_UNSPECIFIED"}
+        }
+      },
+      "VpcNetworkInterface": {
+        "message": null,
+        "unmatched": ["network", "subnet", "tags"]
+      },
+      "ZipInfo": {
+        "message": "google.appengine.v1.ZipInfo",
+        "members": {
+          "filesCount": {"class": "scalar"},
+          "sourceUrl": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of appengine:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "appengine.apps.create": {
+      "response": "Application",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Applications/CreateApplication",
+      "match": "path"
+    },
+    "appengine.apps.domainMappings.create": {
+      "response": "DomainMapping",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.DomainMappings/CreateDomainMapping",
+      "match": "path"
+    },
+    "appengine.apps.domainMappings.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.DomainMappings/DeleteDomainMapping",
+      "match": "path"
+    },
+    "appengine.apps.domainMappings.patch": {
+      "response": "DomainMapping",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.DomainMappings/UpdateDomainMapping",
+      "match": "path"
+    },
+    "appengine.apps.patch": {
+      "response": "Application",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Applications/UpdateApplication",
+      "match": "path"
+    },
+    "appengine.apps.repair": {
+      "response": "Application",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Applications/RepairApplication",
+      "match": "path"
+    },
+    "appengine.apps.services.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Services/DeleteService",
+      "match": "path"
+    },
+    "appengine.apps.services.patch": {
+      "response": "Service",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Services/UpdateService",
+      "match": "path"
+    },
+    "appengine.apps.services.versions.create": {
+      "response": "Version",
+      "metadata": "CreateVersionMetadataV1",
+      "rpc": "google.appengine.v1.Versions/CreateVersion",
+      "match": "path"
+    },
+    "appengine.apps.services.versions.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Versions/DeleteVersion",
+      "match": "path"
+    },
+    "appengine.apps.services.versions.exportAppImage": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "appengine.apps.services.versions.instances.debug": {
+      "response": "Instance",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Instances/DebugInstance",
+      "match": "path"
+    },
+    "appengine.apps.services.versions.instances.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Instances/DeleteInstance",
+      "match": "path"
+    },
+    "appengine.apps.services.versions.patch": {
+      "response": "Version",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Versions/UpdateVersion",
+      "match": "path"
+    },
+    "appengine.projects.locations.applications.domainMappings.create": {
+      "response": "DomainMapping",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.DomainMappings/CreateDomainMapping",
+      "match": "name"
+    },
+    "appengine.projects.locations.applications.domainMappings.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.DomainMappings/DeleteDomainMapping",
+      "match": "name"
+    },
+    "appengine.projects.locations.applications.domainMappings.patch": {
+      "response": "DomainMapping",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.DomainMappings/UpdateDomainMapping",
+      "match": "name"
+    },
+    "appengine.projects.locations.applications.patch": {
+      "response": "Application",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Applications/UpdateApplication",
+      "match": "name"
+    },
+    "appengine.projects.locations.applications.services.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Services/DeleteService",
+      "match": "name"
+    },
+    "appengine.projects.locations.applications.services.patch": {
+      "response": "Service",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Services/UpdateService",
+      "match": "name"
+    },
+    "appengine.projects.locations.applications.services.versions.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Versions/DeleteVersion",
+      "match": "name"
+    },
+    "appengine.projects.locations.applications.services.versions.exportAppImage": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "appengine.projects.locations.applications.services.versions.instances.debug": {
+      "response": "Instance",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Instances/DebugInstance",
+      "match": "name"
+    },
+    "appengine.projects.locations.applications.services.versions.instances.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Instances/DeleteInstance",
+      "match": "name"
+    },
+    "appengine.projects.locations.applications.services.versions.patch": {
+      "response": "Version",
+      "metadata": "OperationMetadataV1",
+      "rpc": "google.appengine.v1.Versions/UpdateVersion",
+      "match": "name"
+    }
+  }
+}

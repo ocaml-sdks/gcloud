@@ -1,0 +1,127 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of cloudshell:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.shell.v1"
+    ],
+    "schemas": {
+      "AddPublicKeyRequest": {
+        "message": "google.cloud.shell.v1.AddPublicKeyRequest",
+        "members": {
+          "key": {"class": "scalar"}
+        }
+      },
+      "AddPublicKeyResponse": {
+        "message": "google.cloud.shell.v1.AddPublicKeyResponse",
+        "members": {
+          "key": {"class": "scalar"}
+        }
+      },
+      "AuthorizeEnvironmentRequest": {
+        "message": "google.cloud.shell.v1.AuthorizeEnvironmentRequest",
+        "members": {
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "accessToken": {"class": "scalar"},
+          "idToken": {"class": "scalar"}
+        }
+      },
+      "Environment": {
+        "message": "google.cloud.shell.v1.Environment",
+        "members": {
+          "id": {"class": "scalar"},
+          "dockerImage": {"class": "scalar"},
+          "sshUsername": {"class": "scalar"},
+          "publicKeys": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "sshPort": {"class": "scalar"},
+          "sshHost": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "webHost": {"class": "scalar"}
+        }
+      },
+      "GenerateAccessTokenResponse": {
+        "message": null,
+        "unmatched": ["accessToken"]
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "RemovePublicKeyRequest": {
+        "message": "google.cloud.shell.v1.RemovePublicKeyRequest",
+        "members": {
+          "key": {"class": "scalar"}
+        }
+      },
+      "StartEnvironmentMetadata": {
+        "message": "google.cloud.shell.v1.StartEnvironmentMetadata",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "StartEnvironmentRequest": {
+        "message": "google.cloud.shell.v1.StartEnvironmentRequest",
+        "members": {
+          "publicKeys": {"class": "repeated"},
+          "accessToken": {"class": "scalar"}
+        }
+      },
+      "StartEnvironmentResponse": {
+        "message": "google.cloud.shell.v1.StartEnvironmentResponse",
+        "members": {
+          "environment": {"class": "message"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of cloudshell:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "cloudshell.users.environments.addPublicKey": {
+      "response": "AddPublicKeyResponse",
+      "metadata": "AddPublicKeyMetadata",
+      "rpc": "google.cloud.shell.v1.CloudShellService/AddPublicKey",
+      "match": "path"
+    },
+    "cloudshell.users.environments.authorize": {
+      "response": "AuthorizeEnvironmentResponse",
+      "metadata": "AuthorizeEnvironmentMetadata",
+      "rpc": "google.cloud.shell.v1.CloudShellService/AuthorizeEnvironment",
+      "match": "path"
+    },
+    "cloudshell.users.environments.removePublicKey": {
+      "response": "RemovePublicKeyResponse",
+      "metadata": "RemovePublicKeyMetadata",
+      "rpc": "google.cloud.shell.v1.CloudShellService/RemovePublicKey",
+      "match": "path"
+    },
+    "cloudshell.users.environments.start": {
+      "response": "StartEnvironmentResponse",
+      "metadata": "StartEnvironmentMetadata",
+      "rpc": "google.cloud.shell.v1.CloudShellService/StartEnvironment",
+      "match": "path"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of advisorynotifications:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.advisorynotifications.v1"
+    ],
+    "schemas": {
+      "GoogleCloudAdvisorynotificationsV1Attachment": {
+        "message": "google.cloud.advisorynotifications.v1.Attachment",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "csv": {"class": "oneof", "oneof": "data"}
+        }
+      },
+      "GoogleCloudAdvisorynotificationsV1Csv": {
+        "message": "google.cloud.advisorynotifications.v1.Csv",
+        "members": {
+          "headers": {"class": "repeated"},
+          "dataRows": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudAdvisorynotificationsV1CsvCsvRow": {
+        "message": "google.cloud.advisorynotifications.v1.Csv.CsvRow",
+        "members": {
+          "entries": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudAdvisorynotificationsV1ListNotificationsResponse": {
+        "message": "google.cloud.advisorynotifications.v1.ListNotificationsResponse",
+        "members": {
+          "notifications": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "totalSize": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudAdvisorynotificationsV1Message": {
+        "message": "google.cloud.advisorynotifications.v1.Message",
+        "members": {
+          "body": {"class": "message"},
+          "attachments": {"class": "repeated"},
+          "localizationTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudAdvisorynotificationsV1MessageBody": {
+        "message": "google.cloud.advisorynotifications.v1.Message.Body",
+        "members": {
+          "text": {"class": "message"}
+        }
+      },
+      "GoogleCloudAdvisorynotificationsV1Notification": {
+        "message": "google.cloud.advisorynotifications.v1.Notification",
+        "members": {
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "subject": {"class": "message"},
+          "messages": {"class": "repeated"},
+          "notificationType": {"class": "enum", "zero": "NOTIFICATION_TYPE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudAdvisorynotificationsV1NotificationSettings": {
+        "message": "google.cloud.advisorynotifications.v1.NotificationSettings",
+        "members": {
+          "enabled": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudAdvisorynotificationsV1Settings": {
+        "message": "google.cloud.advisorynotifications.v1.Settings",
+        "members": {
+          "name": {"class": "scalar"},
+          "notificationSettings": {"class": "map"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudAdvisorynotificationsV1Subject": {
+        "message": "google.cloud.advisorynotifications.v1.Subject",
+        "members": {
+          "text": {"class": "message"}
+        }
+      },
+      "GoogleCloudAdvisorynotificationsV1Text": {
+        "message": "google.cloud.advisorynotifications.v1.Text",
+        "members": {
+          "localizedText": {"class": "scalar"},
+          "localizationState": {"class": "enum", "zero": "LOCALIZATION_STATE_UNSPECIFIED"},
+          "enText": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of domains:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.domains.v1"
+    ],
+    "schemas": {
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "exemptedMembers": {"class": "repeated"},
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"}
+        }
+      },
+      "AuthorizationCode": {
+        "message": "google.cloud.domains.v1.AuthorizationCode",
+        "members": {
+          "code": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"}
+        }
+      },
+      "ConfigureContactSettingsRequest": {
+        "message": "google.cloud.domains.v1.ConfigureContactSettingsRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "validateOnly": {"class": "scalar"},
+          "contactNotices": {"class": "repeated"},
+          "contactSettings": {"class": "message"}
+        }
+      },
+      "ConfigureDnsSettingsRequest": {
+        "message": "google.cloud.domains.v1.ConfigureDnsSettingsRequest",
+        "members": {
+          "dnsSettings": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "validateOnly": {"class": "scalar"}
+        }
+      },
+      "ConfigureManagementSettingsRequest": {
+        "message": "google.cloud.domains.v1.ConfigureManagementSettingsRequest",
+        "members": {
+          "managementSettings": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        },
+        "unmatched": ["validateOnly"]
+      },
+      "Contact": {
+        "message": "google.cloud.domains.v1.ContactSettings.Contact",
+        "members": {
+          "faxNumber": {"class": "scalar"},
+          "phoneNumber": {"class": "scalar"},
+          "email": {"class": "scalar"},
+          "postalAddress": {"class": "message"}
+        }
+      },
+      "ContactSettings": {
+        "message": "google.cloud.domains.v1.ContactSettings",
+        "members": {
+          "adminContact": {"class": "message"},
+          "registrantContact": {"class": "message"},
+          "technicalContact": {"class": "message"},
+          "privacy": {"class": "enum", "zero": "CONTACT_PRIVACY_UNSPECIFIED"}
+        }
+      },
+      "CustomDns": {
+        "message": "google.cloud.domains.v1.DnsSettings.CustomDns",
+        "members": {
+          "nameServers": {"class": "repeated"},
+          "dsRecords": {"class": "repeated"}
+        }
+      },
+      "DnsSettings": {
+        "message": "google.cloud.domains.v1.DnsSettings",
+        "members": {
+          "googleDomainsDns": {"class": "oneof", "oneof": "dns_provider"},
+          "glueRecords": {"class": "repeated"},
+          "customDns": {"class": "oneof", "oneof": "dns_provider"}
+        },
+        "unmatched": ["googleDomainsRedirectsDataAvailable"]
+      },
+      "Domain": {
+        "message": null,
+        "unmatched": ["domainName", "resourceState", "yearlyPrice"]
+      },
+      "DomainForwarding": {
+        "message": null,
+        "unmatched": ["pathForwarding", "pemCertificate", "redirectType", "sslEnabled", "subdomain", "targetUri"]
+      },
+      "DsRecord": {
+        "message": "google.cloud.domains.v1.DnsSettings.DsRecord",
+        "members": {
+          "digestType": {"class": "enum", "zero": "DIGEST_TYPE_UNSPECIFIED"},
+          "digest": {"class": "scalar"},
+          "algorithm": {"class": "enum", "zero": "ALGORITHM_UNSPECIFIED"},
+          "keyTag": {"class": "scalar"}
+        }
+      },
+      "EmailForwarding": {
+        "message": null,
+        "unmatched": ["alias", "targetEmailAddress"]
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "expression": {"class": "scalar"}
+        }
+      },
+      "GeoPolicy": {
+        "message": null,
+        "unmatched": ["enableFencing", "item"]
+      },
+      "GeoPolicyItem": {
+        "message": null,
+        "unmatched": ["healthCheckedTargets", "location", "rrdata", "signatureRrdata"]
+      },
+      "GlueRecord": {
+        "message": "google.cloud.domains.v1.DnsSettings.GlueRecord",
+        "members": {
+          "ipv4Addresses": {"class": "repeated"},
+          "ipv6Addresses": {"class": "repeated"},
+          "hostName": {"class": "scalar"}
+        }
+      },
+      "GoogleDomainsDns": {
+        "message": "google.cloud.domains.v1.DnsSettings.GoogleDomainsDns",
+        "members": {
+          "dsRecords": {"class": "repeated"},
+          "nameServers": {"class": "repeated"},
+          "dsState": {"class": "enum", "zero": "DS_STATE_UNSPECIFIED"}
+        }
+      },
+      "HealthCheckTargets": {
+        "message": null,
+        "unmatched": ["externalEndpoints", "internalLoadBalancer"]
+      },
+      "ImportDomainRequest": {
+        "message": null,
+        "unmatched": ["domainName", "labels"]
+      },
+      "InitiatePushTransferRequest": {
+        "message": null,
+        "unmatched": ["tag", "validateOnly"]
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListRegistrationsResponse": {
+        "message": "google.cloud.domains.v1.ListRegistrationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "registrations": {"class": "repeated"}
+        }
+      },
+      "LoadBalancerTarget": {
+        "message": null,
+        "unmatched": ["ipAddress", "ipProtocol", "loadBalancerType", "networkUrl", "port", "project", "region"]
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"},
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "ManagementSettings": {
+        "message": "google.cloud.domains.v1.ManagementSettings",
+        "members": {
+          "transferLockState": {"class": "enum", "zero": "TRANSFER_LOCK_STATE_UNSPECIFIED"},
+          "renewalMethod": {"class": "enum", "zero": "RENEWAL_METHOD_UNSPECIFIED"}
+        },
+        "unmatched": ["effectiveTransferLockState", "preferredRenewalMethod"]
+      },
+      "Money": {
+        "message": "google.type.Money",
+        "members": {
+          "units": {"class": "scalar"},
+          "nanos": {"class": "scalar"},
+          "currencyCode": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.domains.v1.OperationMetadata",
+        "members": {
+          "statusDetail": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "version": {"class": "scalar"},
+          "auditConfigs": {"class": "repeated"},
+          "bindings": {"class": "repeated"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "PostalAddress": {
+        "message": "google.type.PostalAddress",
+        "members": {
+          "recipients": {"class": "repeated"},
+          "languageCode": {"class": "scalar"},
+          "postalCode": {"class": "scalar"},
+          "sublocality": {"class": "scalar"},
+          "revision": {"class": "scalar"},
+          "administrativeArea": {"class": "scalar"},
+          "locality": {"class": "scalar"},
+          "organization": {"class": "scalar"},
+          "addressLines": {"class": "repeated"},
+          "regionCode": {"class": "scalar"},
+          "sortingCode": {"class": "scalar"}
+        }
+      },
+      "PrimaryBackupPolicy": {
+        "message": null,
+        "unmatched": ["backupGeoTargets", "primaryTargets", "trickleTraffic"]
+      },
+      "RRSetRoutingPolicy": {
+        "message": null,
+        "unmatched": ["geo", "geoPolicy", "healthCheck", "primaryBackup", "wrr", "wrrPolicy"]
+      },
+      "RegisterDomainRequest": {
+        "message": "google.cloud.domains.v1.RegisterDomainRequest",
+        "members": {
+          "contactNotices": {"class": "repeated"},
+          "validateOnly": {"class": "scalar"},
+          "registration": {"class": "message"},
+          "domainNotices": {"class": "repeated"},
+          "yearlyPrice": {"class": "message"}
+        }
+      },
+      "RegisterParameters": {
+        "message": "google.cloud.domains.v1.RegisterParameters",
+        "members": {
+          "domainName": {"class": "scalar"},
+          "yearlyPrice": {"class": "message"},
+          "supportedPrivacy": {"class": "repeated"},
+          "availability": {"class": "enum", "zero": "AVAILABILITY_UNSPECIFIED"},
+          "domainNotices": {"class": "repeated"}
+        }
+      },
+      "Registration": {
+        "message": "google.cloud.domains.v1.Registration",
+        "members": {
+          "name": {"class": "scalar"},
+          "pendingContactSettings": {"class": "message"},
+          "dnsSettings": {"class": "message"},
+          "supportedPrivacy": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "issues": {"class": "repeated"},
+          "managementSettings": {"class": "message"},
+          "domainName": {"class": "scalar"},
+          "contactSettings": {"class": "message"}
+        },
+        "unmatched": ["domainProperties", "registerFailureReason", "transferFailureReason"]
+      },
+      "RenewDomainRequest": {
+        "message": null,
+        "unmatched": ["validateOnly", "yearlyPrice"]
+      },
+      "ResourceRecordSet": {
+        "message": null,
+        "unmatched": ["name", "routingPolicy", "rrdata", "signatureRrdata", "ttl", "type"]
+      },
+      "RetrieveGoogleDomainsDnsRecordsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "rrset"]
+      },
+      "RetrieveGoogleDomainsForwardingConfigResponse": {
+        "message": null,
+        "unmatched": ["domainForwardings", "emailForwardings"]
+      },
+      "RetrieveImportableDomainsResponse": {
+        "message": null,
+        "unmatched": ["domains", "nextPageToken"]
+      },
+      "RetrieveRegisterParametersResponse": {
+        "message": "google.cloud.domains.v1.RetrieveRegisterParametersResponse",
+        "members": {
+          "registerParameters": {"class": "message"}
+        }
+      },
+      "RetrieveTransferParametersResponse": {
+        "message": "google.cloud.domains.v1.RetrieveTransferParametersResponse",
+        "members": {
+          "transferParameters": {"class": "message"}
+        }
+      },
+      "SearchDomainsResponse": {
+        "message": "google.cloud.domains.v1.SearchDomainsResponse",
+        "members": {
+          "registerParameters": {"class": "repeated"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TransferDomainRequest": {
+        "message": "google.cloud.domains.v1.TransferDomainRequest",
+        "members": {
+          "yearlyPrice": {"class": "message"},
+          "registration": {"class": "message"},
+          "contactNotices": {"class": "repeated"},
+          "validateOnly": {"class": "scalar"},
+          "authorizationCode": {"class": "message"}
+        }
+      },
+      "TransferParameters": {
+        "message": "google.cloud.domains.v1.TransferParameters",
+        "members": {
+          "domainName": {"class": "scalar"},
+          "transferLockState": {"class": "enum", "zero": "TRANSFER_LOCK_STATE_UNSPECIFIED"},
+          "nameServers": {"class": "repeated"},
+          "yearlyPrice": {"class": "message"},
+          "currentRegistrar": {"class": "scalar"},
+          "supportedPrivacy": {"class": "repeated"}
+        },
+        "unmatched": ["currentRegistrarUri"]
+      },
+      "WrrPolicy": {
+        "message": null,
+        "unmatched": ["item"]
+      },
+      "WrrPolicyItem": {
+        "message": null,
+        "unmatched": ["healthCheckedTargets", "rrdata", "signatureRrdata", "weight"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of domains:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "domains.projects.locations.registrations.configureContactSettings": {
+      "response": "Registration",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.domains.v1.Domains/ConfigureContactSettings",
+      "match": "path"
+    },
+    "domains.projects.locations.registrations.configureDnsSettings": {
+      "response": "Registration",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.domains.v1.Domains/ConfigureDnsSettings",
+      "match": "path"
+    },
+    "domains.projects.locations.registrations.configureManagementSettings": {
+      "response": "Registration",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.domains.v1.Domains/ConfigureManagementSettings",
+      "match": "path"
+    },
+    "domains.projects.locations.registrations.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.domains.v1.Domains/DeleteRegistration",
+      "match": "path"
+    },
+    "domains.projects.locations.registrations.export": {
+      "response": "Registration",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.domains.v1.Domains/ExportRegistration",
+      "match": "path"
+    },
+    "domains.projects.locations.registrations.import": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "domains.projects.locations.registrations.initiatePushTransfer": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "domains.projects.locations.registrations.patch": {
+      "response": "Registration",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.domains.v1.Domains/UpdateRegistration",
+      "match": "path"
+    },
+    "domains.projects.locations.registrations.register": {
+      "response": "Registration",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.domains.v1.Domains/RegisterDomain",
+      "match": "path"
+    },
+    "domains.projects.locations.registrations.renewDomain": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "domains.projects.locations.registrations.transfer": {
+      "response": "Registration",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.domains.v1.Domains/TransferDomain",
+      "match": "path"
+    }
+  }
+}

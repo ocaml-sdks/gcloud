@@ -1,0 +1,207 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of admob:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.ads.admob.v1"
+    ],
+    "schemas": {
+      "AdUnit": {
+        "message": null,
+        "unmatched": ["adFormat", "adTypes", "adUnitId", "appId", "displayName", "name"]
+      },
+      "App": {
+        "message": null,
+        "unmatched": ["appApprovalState", "appId", "linkedAppInfo", "manualAppInfo", "name", "platform"]
+      },
+      "AppLinkedAppInfo": {
+        "message": null,
+        "unmatched": ["appStoreId", "displayName"]
+      },
+      "AppManualAppInfo": {
+        "message": null,
+        "unmatched": ["displayName"]
+      },
+      "Date": {
+        "message": "google.type.Date",
+        "members": {
+          "month": {"class": "scalar"},
+          "year": {"class": "scalar"},
+          "day": {"class": "scalar"}
+        }
+      },
+      "DateRange": {
+        "message": "google.ads.admob.v1.DateRange",
+        "members": {
+          "startDate": {"class": "message"},
+          "endDate": {"class": "message"}
+        }
+      },
+      "GenerateMediationReportRequest": {
+        "message": "google.ads.admob.v1.GenerateMediationReportRequest",
+        "members": {
+          "reportSpec": {"class": "message"}
+        }
+      },
+      "GenerateMediationReportResponse": {
+        "message": "google.ads.admob.v1.GenerateMediationReportResponse",
+        "members": {
+          "row": {"class": "oneof", "oneof": "payload"},
+          "header": {"class": "oneof", "oneof": "payload"},
+          "footer": {"class": "oneof", "oneof": "payload"}
+        }
+      },
+      "GenerateNetworkReportRequest": {
+        "message": "google.ads.admob.v1.GenerateNetworkReportRequest",
+        "members": {
+          "reportSpec": {"class": "message"}
+        }
+      },
+      "GenerateNetworkReportResponse": {
+        "message": "google.ads.admob.v1.GenerateNetworkReportResponse",
+        "members": {
+          "header": {"class": "oneof", "oneof": "payload"},
+          "footer": {"class": "oneof", "oneof": "payload"},
+          "row": {"class": "oneof", "oneof": "payload"}
+        }
+      },
+      "ListAdUnitsResponse": {
+        "message": null,
+        "unmatched": ["adUnits", "nextPageToken"]
+      },
+      "ListAppsResponse": {
+        "message": null,
+        "unmatched": ["apps", "nextPageToken"]
+      },
+      "ListPublisherAccountsResponse": {
+        "message": "google.ads.admob.v1.ListPublisherAccountsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "account": {"class": "repeated"}
+        }
+      },
+      "LocalizationSettings": {
+        "message": "google.ads.admob.v1.LocalizationSettings",
+        "members": {
+          "currencyCode": {"class": "scalar"},
+          "languageCode": {"class": "scalar"}
+        }
+      },
+      "MediationReportSpec": {
+        "message": "google.ads.admob.v1.MediationReportSpec",
+        "members": {
+          "dateRange": {"class": "message"},
+          "sortConditions": {"class": "repeated"},
+          "maxReportRows": {"class": "scalar"},
+          "localizationSettings": {"class": "message"},
+          "timeZone": {"class": "scalar"},
+          "metrics": {"class": "repeated"},
+          "dimensionFilters": {"class": "repeated"},
+          "dimensions": {"class": "repeated"}
+        }
+      },
+      "MediationReportSpecDimensionFilter": {
+        "message": "google.ads.admob.v1.MediationReportSpec.DimensionFilter",
+        "members": {
+          "matchesAny": {"class": "oneof", "oneof": "operator"},
+          "dimension": {"class": "enum", "zero": "DIMENSION_UNSPECIFIED"}
+        }
+      },
+      "MediationReportSpecSortCondition": {
+        "message": "google.ads.admob.v1.MediationReportSpec.SortCondition",
+        "members": {
+          "order": {"class": "enum", "zero": "SORT_ORDER_UNSPECIFIED"},
+          "dimension": {"class": "oneof", "oneof": "sort_on", "zero": "DIMENSION_UNSPECIFIED"},
+          "metric": {"class": "oneof", "oneof": "sort_on", "zero": "METRIC_UNSPECIFIED"}
+        }
+      },
+      "NetworkReportSpec": {
+        "message": "google.ads.admob.v1.NetworkReportSpec",
+        "members": {
+          "dateRange": {"class": "message"},
+          "dimensions": {"class": "repeated"},
+          "metrics": {"class": "repeated"},
+          "maxReportRows": {"class": "scalar"},
+          "dimensionFilters": {"class": "repeated"},
+          "timeZone": {"class": "scalar"},
+          "localizationSettings": {"class": "message"},
+          "sortConditions": {"class": "repeated"}
+        }
+      },
+      "NetworkReportSpecDimensionFilter": {
+        "message": "google.ads.admob.v1.NetworkReportSpec.DimensionFilter",
+        "members": {
+          "dimension": {"class": "enum", "zero": "DIMENSION_UNSPECIFIED"},
+          "matchesAny": {"class": "oneof", "oneof": "operator"}
+        }
+      },
+      "NetworkReportSpecSortCondition": {
+        "message": "google.ads.admob.v1.NetworkReportSpec.SortCondition",
+        "members": {
+          "metric": {"class": "oneof", "oneof": "sort_on", "zero": "METRIC_UNSPECIFIED"},
+          "order": {"class": "enum", "zero": "SORT_ORDER_UNSPECIFIED"},
+          "dimension": {"class": "oneof", "oneof": "sort_on", "zero": "DIMENSION_UNSPECIFIED"}
+        }
+      },
+      "PublisherAccount": {
+        "message": "google.ads.admob.v1.PublisherAccount",
+        "members": {
+          "name": {"class": "scalar"},
+          "currencyCode": {"class": "scalar"},
+          "publisherId": {"class": "scalar"},
+          "reportingTimeZone": {"class": "scalar"}
+        }
+      },
+      "ReportFooter": {
+        "message": "google.ads.admob.v1.ReportFooter",
+        "members": {
+          "matchingRowCount": {"class": "scalar"},
+          "warnings": {"class": "repeated"}
+        }
+      },
+      "ReportHeader": {
+        "message": "google.ads.admob.v1.ReportHeader",
+        "members": {
+          "reportingTimeZone": {"class": "scalar"},
+          "dateRange": {"class": "message"},
+          "localizationSettings": {"class": "message"}
+        }
+      },
+      "ReportRow": {
+        "message": "google.ads.admob.v1.ReportRow",
+        "members": {
+          "dimensionValues": {"class": "map"},
+          "metricValues": {"class": "map"}
+        }
+      },
+      "ReportRowDimensionValue": {
+        "message": "google.ads.admob.v1.ReportRow.DimensionValue",
+        "members": {
+          "value": {"class": "scalar"},
+          "displayLabel": {"class": "scalar"}
+        }
+      },
+      "ReportRowMetricValue": {
+        "message": "google.ads.admob.v1.ReportRow.MetricValue",
+        "members": {
+          "microsValue": {"class": "oneof", "oneof": "value"},
+          "doubleValue": {"class": "oneof", "oneof": "value"},
+          "integerValue": {"class": "oneof", "oneof": "value"}
+        }
+      },
+      "ReportWarning": {
+        "message": "google.ads.admob.v1.ReportWarning",
+        "members": {
+          "description": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "StringList": {
+        "message": "google.ads.admob.v1.StringList",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of apim:v1alpha, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "apim.projects.locations.observationJobs.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apim.projects.locations.observationJobs.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apim.projects.locations.observationJobs.disable": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apim.projects.locations.observationJobs.enable": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apim.projects.locations.observationSources.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "apim.projects.locations.observationSources.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

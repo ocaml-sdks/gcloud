@@ -1,0 +1,1043 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of datamanager:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.ads.datamanager.v1"
+    ],
+    "schemas": {
+      "AdEvent": {
+        "message": "google.ads.datamanager.v1.AdEvent",
+        "members": {
+          "attributionHint": {"class": "enum", "zero": "ATTRIBUTION_HINT_UNSPECIFIED"},
+          "adId": {"class": "scalar"},
+          "advertiserId": {"class": "scalar"},
+          "adTypeString": {"class": "oneof", "oneof": "ad_type_oneof"},
+          "adHeight": {"class": "scalar"},
+          "mobileDeviceId": {"class": "scalar"},
+          "targetingTypeString": {"class": "oneof", "oneof": "targeting_type_oneof"},
+          "ipAddress": {"class": "scalar"},
+          "platformType": {"class": "oneof", "oneof": "platform_type_oneof", "zero": "PLATFORM_TYPE_UNSPECIFIED"},
+          "eventType": {"class": "enum", "zero": "EVENT_TYPE_UNSPECIFIED"},
+          "regionCode": {"class": "scalar"},
+          "deviceInfo": {"class": "message"},
+          "eventSubtypeString": {"class": "oneof", "oneof": "event_subtype_oneof"},
+          "eventSubtype": {"class": "oneof", "oneof": "event_subtype_oneof", "zero": "EVENT_SUBTYPE_UNSPECIFIED"},
+          "adPlacement": {"class": "oneof", "oneof": "ad_placement_oneof", "zero": "AD_PLACEMENT_UNSPECIFIED"},
+          "timestamp": {"class": "message", "wkt": "Timestamp"},
+          "targetingType": {"class": "oneof", "oneof": "targeting_type_oneof", "zero": "TARGETING_TYPE_UNSPECIFIED"},
+          "adWidth": {"class": "scalar"},
+          "platformString": {"class": "oneof", "oneof": "platform_oneof"},
+          "campaignId": {"class": "scalar"},
+          "adType": {"class": "oneof", "oneof": "ad_type_oneof", "zero": "AD_TYPE_UNSPECIFIED"},
+          "adFormatString": {"class": "oneof", "oneof": "ad_format_oneof"},
+          "platformTypeString": {"class": "oneof", "oneof": "platform_type_oneof"},
+          "eventId": {"class": "scalar"},
+          "campaignName": {"class": "scalar"},
+          "platform": {"class": "oneof", "oneof": "platform_oneof", "zero": "PLATFORM_UNSPECIFIED"},
+          "adGroupId": {"class": "scalar"},
+          "source": {"class": "scalar"},
+          "viewabilityInfo": {"class": "message"},
+          "adFormat": {"class": "oneof", "oneof": "ad_format_oneof", "zero": "AD_FORMAT_UNSPECIFIED"},
+          "adPlacementString": {"class": "oneof", "oneof": "ad_placement_oneof"},
+          "measurementAllowed": {"class": "optional"},
+          "userData": {"class": "message"},
+          "medium": {"class": "scalar"}
+        }
+      },
+      "AdIdentifiers": {
+        "message": "google.ads.datamanager.v1.AdIdentifiers",
+        "members": {
+          "landingPageDeviceInfo": {"class": "message"},
+          "visitorPpid": {"class": "scalar"},
+          "matchId": {"class": "scalar"},
+          "gclid": {"class": "scalar"},
+          "dclid": {"class": "scalar"},
+          "impressionId": {"class": "scalar"},
+          "encryptedUserIds": {"class": "repeated"},
+          "mobileDeviceId": {"class": "scalar"},
+          "gbraid": {"class": "scalar"},
+          "sessionAttributes": {"class": "scalar"},
+          "leadId": {"class": "scalar"},
+          "ppid": {"class": "scalar"},
+          "wbraid": {"class": "scalar"}
+        }
+      },
+      "AddressInfo": {
+        "message": "google.ads.datamanager.v1.AddressInfo",
+        "members": {
+          "administrativeArea": {"class": "scalar"},
+          "regionCode": {"class": "scalar"},
+          "addressLine": {"class": "scalar"},
+          "givenName": {"class": "scalar"},
+          "city": {"class": "scalar"},
+          "familyName": {"class": "scalar"},
+          "postalCode": {"class": "scalar"}
+        }
+      },
+      "AudienceMember": {
+        "message": "google.ads.datamanager.v1.AudienceMember",
+        "members": {
+          "ppidData": {"class": "oneof", "oneof": "data"},
+          "partnerProvidedIdData": {"class": "oneof", "oneof": "data"},
+          "mobileData": {"class": "oneof", "oneof": "data"},
+          "destinationReferences": {"class": "repeated"},
+          "userData": {"class": "oneof", "oneof": "data"},
+          "pairData": {"class": "oneof", "oneof": "data"},
+          "userIdData": {"class": "oneof", "oneof": "data"},
+          "compositeData": {"class": "oneof", "oneof": "data"},
+          "googleUserIdData": {"class": "oneof", "oneof": "data"},
+          "consent": {"class": "message"}
+        }
+      },
+      "AwsWrappedKeyInfo": {
+        "message": "google.ads.datamanager.v1.AwsWrappedKeyInfo",
+        "members": {
+          "encryptedDek": {"class": "scalar"},
+          "keyType": {"class": "enum", "zero": "KEY_TYPE_UNSPECIFIED"},
+          "roleArn": {"class": "scalar"},
+          "kekUri": {"class": "scalar"}
+        }
+      },
+      "Baseline": {
+        "message": "google.ads.datamanager.v1.Baseline",
+        "members": {
+          "baselineLocation": {"class": "oneof", "oneof": "baseline"},
+          "locationAutoDetectionEnabled": {"class": "oneof", "oneof": "baseline"}
+        }
+      },
+      "CallInfo": {
+        "message": "google.ads.datamanager.v1.CallInfo",
+        "members": {
+          "startTimestamp": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CartData": {
+        "message": "google.ads.datamanager.v1.CartData",
+        "members": {
+          "items": {"class": "repeated"},
+          "transactionDiscount": {"class": "scalar"},
+          "merchantId": {"class": "scalar"},
+          "merchantFeedLabel": {"class": "scalar"},
+          "couponCodes": {"class": "repeated"},
+          "merchantFeedLanguageCode": {"class": "scalar"}
+        }
+      },
+      "CompositeData": {
+        "message": "google.ads.datamanager.v1.CompositeData",
+        "members": {
+          "userData": {"class": "message"},
+          "ipData": {"class": "repeated"}
+        }
+      },
+      "Consent": {
+        "message": "google.ads.datamanager.v1.Consent",
+        "members": {
+          "adUserData": {"class": "enum", "zero": "CONSENT_STATUS_UNSPECIFIED"},
+          "adPersonalization": {"class": "enum", "zero": "CONSENT_STATUS_UNSPECIFIED"}
+        }
+      },
+      "ContactIdInfo": {
+        "message": "google.ads.datamanager.v1.ContactIdInfo",
+        "members": {
+          "matchRatePercentage": {"class": "scalar"},
+          "dataSourceType": {"class": "optional", "zero": "DATA_SOURCE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "CoordinatorKeyInfo": {
+        "message": "google.ads.datamanager.v1.CoordinatorKeyInfo",
+        "members": {
+          "keyId": {"class": "scalar"}
+        }
+      },
+      "CustomVariable": {
+        "message": "google.ads.datamanager.v1.CustomVariable",
+        "members": {
+          "value": {"class": "scalar"},
+          "variable": {"class": "scalar"},
+          "destinationReferences": {"class": "repeated"}
+        }
+      },
+      "DataTypeCount": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.DataTypeCount",
+        "members": {
+          "type": {"class": "enum", "zero": "DATA_TYPE_UNSPECIFIED"},
+          "count": {"class": "scalar"}
+        }
+      },
+      "Destination": {
+        "message": "google.ads.datamanager.v1.Destination",
+        "members": {
+          "linkedAccount": {"class": "message"},
+          "productDestinationId": {"class": "scalar"},
+          "operatingAccount": {"class": "message"},
+          "loginAccount": {"class": "message"},
+          "reference": {"class": "scalar"}
+        }
+      },
+      "DeviceInfo": {
+        "message": "google.ads.datamanager.v1.DeviceInfo",
+        "members": {
+          "ipAddress": {"class": "scalar"},
+          "operatingSystemVersion": {"class": "scalar"},
+          "screenWidth": {"class": "scalar"},
+          "languageCode": {"class": "scalar"},
+          "screenHeight": {"class": "scalar"},
+          "operatingSystem": {"class": "scalar"},
+          "userAgent": {"class": "scalar"},
+          "brand": {"class": "scalar"},
+          "category": {"class": "scalar"},
+          "model": {"class": "scalar"},
+          "browser": {"class": "scalar"},
+          "browserVersion": {"class": "scalar"}
+        }
+      },
+      "EncryptedUserId": {
+        "message": "google.ads.datamanager.v1.EncryptedUserId",
+        "members": {
+          "encryptedId": {"class": "scalar"},
+          "entityType": {"class": "enum", "zero": "ENCRYPTION_ENTITY_TYPE_UNSPECIFIED"},
+          "entityId": {"class": "scalar"},
+          "source": {"class": "enum", "zero": "ENCRYPTION_SOURCE_UNSPECIFIED"}
+        }
+      },
+      "EncryptionInfo": {
+        "message": "google.ads.datamanager.v1.EncryptionInfo",
+        "members": {
+          "gcpWrappedKeyInfo": {"class": "oneof", "oneof": "wrapped_key"},
+          "awsWrappedKeyInfo": {"class": "oneof", "oneof": "wrapped_key"},
+          "coordinatorKeyInfo": {"class": "oneof", "oneof": "wrapped_key"}
+        }
+      },
+      "ErrorCount": {
+        "message": "google.ads.datamanager.v1.ErrorCount",
+        "members": {
+          "recordIndices": {"class": "repeated"},
+          "recordCount": {"class": "scalar"},
+          "reason": {"class": "enum", "zero": "PROCESSING_ERROR_REASON_UNSPECIFIED"}
+        }
+      },
+      "ErrorInfo": {
+        "message": "google.ads.datamanager.v1.ErrorInfo",
+        "members": {
+          "errorCounts": {"class": "repeated"}
+        }
+      },
+      "Event": {
+        "message": "google.ads.datamanager.v1.Event",
+        "members": {
+          "eventTimestamp": {"class": "message", "wkt": "Timestamp"},
+          "eventName": {"class": "scalar"},
+          "currency": {"class": "scalar"},
+          "customVariables": {"class": "repeated"},
+          "appInstanceId": {"class": "scalar"},
+          "destinationReferences": {"class": "repeated"},
+          "callInfo": {"class": "message"},
+          "userProperties": {"class": "message"},
+          "conversionCount": {"class": "optional"},
+          "consent": {"class": "message"},
+          "eventLocation": {"class": "message"},
+          "eventSource": {"class": "enum", "zero": "EVENT_SOURCE_UNSPECIFIED"},
+          "cartData": {"class": "message"},
+          "conversionValue": {"class": "optional"},
+          "userData": {"class": "message"},
+          "experimentalFields": {"class": "repeated"},
+          "adIdentifiers": {"class": "message"},
+          "eventDeviceInfo": {"class": "message"},
+          "thirdPartyUserData": {"class": "message"},
+          "clientId": {"class": "scalar"},
+          "userId": {"class": "scalar"},
+          "transactionId": {"class": "scalar"},
+          "lastUpdatedTimestamp": {"class": "message", "wkt": "Timestamp"},
+          "additionalEventParameters": {"class": "repeated"}
+        }
+      },
+      "EventLocation": {
+        "message": "google.ads.datamanager.v1.EventLocation",
+        "members": {
+          "subcontinentCode": {"class": "scalar"},
+          "storeId": {"class": "scalar"},
+          "continentCode": {"class": "scalar"},
+          "subdivisionCode": {"class": "scalar"},
+          "city": {"class": "scalar"},
+          "regionCode": {"class": "scalar"}
+        }
+      },
+      "EventParameter": {
+        "message": "google.ads.datamanager.v1.EventParameter",
+        "members": {
+          "parameterName": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "ExperimentalField": {
+        "message": "google.ads.datamanager.v1.ExperimentalField",
+        "members": {
+          "field": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "FieldWarning": {
+        "message": "google.ads.datamanager.v1.FieldWarning",
+        "members": {
+          "field": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "reason": {"class": "enum", "zero": "WARNING_REASON_UNSPECIFIED"}
+        }
+      },
+      "GcpWrappedKeyInfo": {
+        "message": "google.ads.datamanager.v1.GcpWrappedKeyInfo",
+        "members": {
+          "kekUri": {"class": "scalar"},
+          "keyType": {"class": "enum", "zero": "KEY_TYPE_UNSPECIFIED"},
+          "wipProvider": {"class": "scalar"},
+          "encryptedDek": {"class": "scalar"}
+        }
+      },
+      "GoogleUserIdData": {
+        "message": "google.ads.datamanager.v1.GoogleUserIdData",
+        "members": {
+          "googleUserIds": {"class": "repeated"}
+        }
+      },
+      "IngestAdEventsRequest": {
+        "message": "google.ads.datamanager.v1.IngestAdEventsRequest",
+        "members": {
+          "adEvents": {"class": "repeated"},
+          "validateOnly": {"class": "scalar"},
+          "encryptionInfo": {"class": "message"}
+        }
+      },
+      "IngestAudienceMembersRequest": {
+        "message": "google.ads.datamanager.v1.IngestAudienceMembersRequest",
+        "members": {
+          "encoding": {"class": "enum", "zero": "ENCODING_UNSPECIFIED"},
+          "destinations": {"class": "repeated"},
+          "audienceMembers": {"class": "repeated"},
+          "termsOfService": {"class": "message"},
+          "consent": {"class": "message"},
+          "encryptionInfo": {"class": "message"},
+          "validateOnly": {"class": "scalar"}
+        }
+      },
+      "IngestAudienceMembersResponse": {
+        "message": "google.ads.datamanager.v1.IngestAudienceMembersResponse",
+        "members": {
+          "fieldWarnings": {"class": "repeated"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "IngestAudienceMembersStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.IngestAudienceMembersStatus",
+        "members": {
+          "partnerProvidedIdDataIngestionStatus": {"class": "oneof", "oneof": "status"},
+          "userIdDataIngestionStatus": {"class": "oneof", "oneof": "status"},
+          "compositeDataIngestionStatus": {"class": "oneof", "oneof": "status"},
+          "googleUserIdDataIngestionStatus": {"class": "oneof", "oneof": "status"},
+          "ppidDataIngestionStatus": {"class": "oneof", "oneof": "status"},
+          "mobileDataIngestionStatus": {"class": "oneof", "oneof": "status"},
+          "pairDataIngestionStatus": {"class": "oneof", "oneof": "status"},
+          "userDataIngestionStatus": {"class": "oneof", "oneof": "status"}
+        }
+      },
+      "IngestCompositeDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.IngestCompositeDataStatus",
+        "members": {
+          "dataTypeCounts": {"class": "repeated"},
+          "uploadMatchRateRange": {"class": "enum", "zero": "MATCH_RATE_RANGE_UNKNOWN"},
+          "recordCount": {"class": "scalar"}
+        }
+      },
+      "IngestEventsRequest": {
+        "message": "google.ads.datamanager.v1.IngestEventsRequest",
+        "members": {
+          "consent": {"class": "message"},
+          "encryptionInfo": {"class": "message"},
+          "validateOnly": {"class": "scalar"},
+          "events": {"class": "repeated"},
+          "encoding": {"class": "enum", "zero": "ENCODING_UNSPECIFIED"},
+          "destinations": {"class": "repeated"}
+        }
+      },
+      "IngestEventsResponse": {
+        "message": "google.ads.datamanager.v1.IngestEventsResponse",
+        "members": {
+          "fieldWarnings": {"class": "repeated"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "IngestEventsStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.IngestEventsStatus",
+        "members": {
+          "recordCount": {"class": "scalar"}
+        }
+      },
+      "IngestGoogleUserIdDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.IngestGoogleUserIdDataStatus",
+        "members": {
+          "recordCount": {"class": "scalar"},
+          "googleUserIdCount": {"class": "scalar"}
+        }
+      },
+      "IngestMobileDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.IngestMobileDataStatus",
+        "members": {
+          "mobileIdCount": {"class": "scalar"},
+          "recordCount": {"class": "scalar"}
+        }
+      },
+      "IngestPairDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.IngestPairDataStatus",
+        "members": {
+          "pairIdCount": {"class": "scalar"},
+          "recordCount": {"class": "scalar"}
+        }
+      },
+      "IngestPartnerProvidedIdDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.IngestPartnerProvidedIdDataStatus",
+        "members": {
+          "recordCount": {"class": "scalar"},
+          "partnerProvidedIdCount": {"class": "scalar"}
+        }
+      },
+      "IngestPpidDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.IngestPpidDataStatus",
+        "members": {
+          "ppidCount": {"class": "scalar"},
+          "recordCount": {"class": "scalar"}
+        }
+      },
+      "IngestUserDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.IngestUserDataStatus",
+        "members": {
+          "userIdentifierCount": {"class": "scalar"},
+          "uploadMatchRateRange": {"class": "enum", "zero": "MATCH_RATE_RANGE_UNKNOWN"},
+          "recordCount": {"class": "scalar"}
+        }
+      },
+      "IngestUserIdDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.IngestUserIdDataStatus",
+        "members": {
+          "recordCount": {"class": "scalar"},
+          "userIdCount": {"class": "scalar"}
+        }
+      },
+      "IngestUsersRequest": {
+        "message": "google.ads.datamanager.v1.IngestUsersRequest",
+        "members": {
+          "destinations": {"class": "repeated"},
+          "users": {"class": "repeated"},
+          "validateOnly": {"class": "scalar"},
+          "encoding": {"class": "enum", "zero": "ENCODING_UNSPECIFIED"},
+          "encryptionInfo": {"class": "message"}
+        }
+      },
+      "IngestUsersResponse": {
+        "message": "google.ads.datamanager.v1.IngestUsersResponse",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "IngestedUserListInfo": {
+        "message": "google.ads.datamanager.v1.IngestedUserListInfo",
+        "members": {
+          "userIdInfo": {"class": "message"},
+          "uploadKeyTypes": {"class": "repeated"},
+          "pseudonymousIdInfo": {"class": "message"},
+          "partnerAudienceInfo": {"class": "message"},
+          "mobileIdInfo": {"class": "message"},
+          "contactIdInfo": {"class": "message"},
+          "pairIdInfo": {"class": "message"}
+        }
+      },
+      "IpData": {
+        "message": "google.ads.datamanager.v1.IpData",
+        "members": {
+          "ipAddress": {"class": "scalar"},
+          "observeEndTime": {"class": "message", "wkt": "Timestamp"},
+          "observeStartTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Item": {
+        "message": "google.ads.datamanager.v1.Item",
+        "members": {
+          "conversionValue": {"class": "optional"},
+          "itemId": {"class": "scalar"},
+          "unitPrice": {"class": "scalar"},
+          "additionalItemParameters": {"class": "repeated"},
+          "quantity": {"class": "scalar"},
+          "merchantFeedLanguageCode": {"class": "scalar"},
+          "merchantId": {"class": "scalar"},
+          "merchantFeedLabel": {"class": "scalar"},
+          "customVariables": {"class": "repeated"},
+          "merchantProductId": {"class": "scalar"}
+        }
+      },
+      "ItemCustomVariable": {
+        "message": "google.ads.datamanager.v1.ItemCustomVariable",
+        "members": {
+          "value": {"class": "scalar"},
+          "destinationReferences": {"class": "repeated"},
+          "variable": {"class": "scalar"}
+        }
+      },
+      "ItemParameter": {
+        "message": "google.ads.datamanager.v1.ItemParameter",
+        "members": {
+          "parameterName": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "ListUserListDirectLicensesResponse": {
+        "message": "google.ads.datamanager.v1.ListUserListDirectLicensesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "userListDirectLicenses": {"class": "repeated"}
+        }
+      },
+      "ListUserListGlobalLicenseCustomerInfosResponse": {
+        "message": "google.ads.datamanager.v1.ListUserListGlobalLicenseCustomerInfosResponse",
+        "members": {
+          "userListGlobalLicenseCustomerInfos": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListUserListGlobalLicensesResponse": {
+        "message": "google.ads.datamanager.v1.ListUserListGlobalLicensesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "userListGlobalLicenses": {"class": "repeated"}
+        }
+      },
+      "ListUserListsResponse": {
+        "message": "google.ads.datamanager.v1.ListUserListsResponse",
+        "members": {
+          "userLists": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.ads.datamanager.v1.Baseline.Location",
+        "members": {
+          "regionCodes": {"class": "repeated"}
+        }
+      },
+      "MarketingDataInsight": {
+        "message": "google.ads.datamanager.v1.RetrieveInsightsResponse.MarketingDataInsight",
+        "members": {
+          "attributes": {"class": "repeated"},
+          "dimension": {"class": "enum", "zero": "AUDIENCE_INSIGHTS_DIMENSION_UNSPECIFIED"}
+        }
+      },
+      "MarketingDataInsightsAttribute": {
+        "message": "google.ads.datamanager.v1.RetrieveInsightsResponse.MarketingDataInsight.MarketingDataInsightsAttribute",
+        "members": {
+          "userInterestId": {"class": "optional"},
+          "lift": {"class": "optional"},
+          "gender": {"class": "optional", "zero": "GENDER_UNSPECIFIED"},
+          "ageRange": {"class": "optional", "zero": "AGE_RANGE_UNSPECIFIED"}
+        }
+      },
+      "MobileData": {
+        "message": "google.ads.datamanager.v1.MobileData",
+        "members": {
+          "mobileIds": {"class": "repeated"}
+        }
+      },
+      "MobileIdInfo": {
+        "message": "google.ads.datamanager.v1.MobileIdInfo",
+        "members": {
+          "appId": {"class": "optional"},
+          "dataSourceType": {"class": "optional", "zero": "DATA_SOURCE_TYPE_UNSPECIFIED"},
+          "keySpace": {"class": "optional", "zero": "KEY_SPACE_UNSPECIFIED"}
+        }
+      },
+      "Money": {
+        "message": "google.type.Money",
+        "members": {
+          "nanos": {"class": "scalar"},
+          "units": {"class": "scalar"},
+          "currencyCode": {"class": "scalar"}
+        }
+      },
+      "PairData": {
+        "message": "google.ads.datamanager.v1.PairData",
+        "members": {
+          "pairIds": {"class": "repeated"}
+        }
+      },
+      "PairIdInfo": {
+        "message": "google.ads.datamanager.v1.PairIdInfo",
+        "members": {
+          "matchRatePercentage": {"class": "optional"},
+          "advertiserIdentifierCount": {"class": "optional"},
+          "publisherId": {"class": "optional"},
+          "cleanRoomIdentifier": {"class": "optional"},
+          "publisherName": {"class": "optional"}
+        }
+      },
+      "PartnerAudienceInfo": {
+        "message": "google.ads.datamanager.v1.PartnerAudienceInfo",
+        "members": {
+          "commercePartner": {"class": "optional"},
+          "partnerAudienceSource": {"class": "optional", "zero": "PARTNER_AUDIENCE_SOURCE_UNSPECIFIED"}
+        }
+      },
+      "PartnerCustomerAccount": {
+        "message": "google.ads.datamanager.v1.PartnerCustomerAccount",
+        "members": {
+          "accountName": {"class": "scalar"},
+          "accountType": {"class": "scalar"},
+          "accountId": {"class": "scalar"}
+        }
+      },
+      "PartnerLink": {
+        "message": "google.ads.datamanager.v1.PartnerLink",
+        "members": {
+          "name": {"class": "scalar"},
+          "partnerLinkId": {"class": "scalar"},
+          "partnerLinkMetadata": {"class": "message"},
+          "partnerAccount": {"class": "message"},
+          "partnerCustomerAccount": {"class": "message"},
+          "featureSet": {"class": "enum", "zero": "FEATURE_SET_UNSPECIFIED"},
+          "owningAccount": {"class": "message"}
+        }
+      },
+      "PartnerLinkMetadata": {
+        "message": "google.ads.datamanager.v1.PartnerLinkMetadata",
+        "members": {
+          "implicitAccounts": {"class": "repeated"}
+        }
+      },
+      "PartnerMatchAdGroup": {
+        "message": "google.ads.datamanager.v1.PartnerMatchAdGroup",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "adGroupId": {"class": "scalar"}
+        }
+      },
+      "PartnerMatchAdvertiserAccount": {
+        "message": "google.ads.datamanager.v1.PartnerMatchAdvertiserAccount",
+        "members": {
+          "accountType": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "accountId": {"class": "scalar"}
+        }
+      },
+      "PartnerMatchCampaign": {
+        "message": "google.ads.datamanager.v1.PartnerMatchCampaign",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "campaignId": {"class": "scalar"}
+        }
+      },
+      "PartnerMatchLineItem": {
+        "message": "google.ads.datamanager.v1.PartnerMatchLineItem",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "lineItemId": {"class": "scalar"}
+        }
+      },
+      "PartnerMatchReportEntry": {
+        "message": "google.ads.datamanager.v1.PartnerMatchReportEntry",
+        "members": {
+          "mediaCost": {"class": "message"},
+          "dataFees": {"class": "message"},
+          "adGroup": {"class": "message"},
+          "userList": {"class": "message"},
+          "lineItem": {"class": "message"},
+          "impressionCount": {"class": "scalar"},
+          "campaign": {"class": "message"},
+          "advertiserAccount": {"class": "message"}
+        }
+      },
+      "PartnerMatchUserList": {
+        "message": "google.ads.datamanager.v1.PartnerMatchUserList",
+        "members": {
+          "userListId": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "PartnerProvidedIdData": {
+        "message": "google.ads.datamanager.v1.PartnerProvidedIdData",
+        "members": {
+          "partnerProvidedIds": {"class": "repeated"}
+        }
+      },
+      "PpidData": {
+        "message": "google.ads.datamanager.v1.PpidData",
+        "members": {
+          "ppids": {"class": "repeated"}
+        }
+      },
+      "ProductAccount": {
+        "message": "google.ads.datamanager.v1.ProductAccount",
+        "members": {
+          "accountId": {"class": "scalar"},
+          "product": {"class": "enum", "zero": "PRODUCT_UNSPECIFIED"},
+          "accountType": {"class": "enum", "zero": "ACCOUNT_TYPE_UNSPECIFIED"}
+        }
+      },
+      "PseudonymousIdInfo": {
+        "message": "google.ads.datamanager.v1.PseudonymousIdInfo",
+        "members": {
+          "syncStatus": {"class": "optional", "zero": "SYNC_STATUS_UNSPECIFIED"},
+          "billableRecordCount": {"class": "optional"}
+        }
+      },
+      "RemoveAllAudienceMembersRequest": {
+        "message": "google.ads.datamanager.v1.RemoveAllAudienceMembersRequest",
+        "members": {
+          "destinations": {"class": "repeated"},
+          "validateOnly": {"class": "scalar"},
+          "removeAsOfTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "RemoveAllAudienceMembersResponse": {
+        "message": "google.ads.datamanager.v1.RemoveAllAudienceMembersResponse",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "RemoveAudienceMembersRequest": {
+        "message": "google.ads.datamanager.v1.RemoveAudienceMembersRequest",
+        "members": {
+          "encoding": {"class": "enum", "zero": "ENCODING_UNSPECIFIED"},
+          "validateOnly": {"class": "scalar"},
+          "encryptionInfo": {"class": "message"},
+          "audienceMembers": {"class": "repeated"},
+          "destinations": {"class": "repeated"}
+        }
+      },
+      "RemoveAudienceMembersResponse": {
+        "message": "google.ads.datamanager.v1.RemoveAudienceMembersResponse",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "RemoveAudienceMembersStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.RemoveAudienceMembersStatus",
+        "members": {
+          "googleUserIdDataRemovalStatus": {"class": "oneof", "oneof": "status"},
+          "compositeDataRemovalStatus": {"class": "oneof", "oneof": "status"},
+          "userDataRemovalStatus": {"class": "oneof", "oneof": "status"},
+          "ppidDataRemovalStatus": {"class": "oneof", "oneof": "status"},
+          "userIdDataRemovalStatus": {"class": "oneof", "oneof": "status"},
+          "partnerProvidedIdDataRemovalStatus": {"class": "oneof", "oneof": "status"},
+          "pairDataRemovalStatus": {"class": "oneof", "oneof": "status"},
+          "mobileDataRemovalStatus": {"class": "oneof", "oneof": "status"}
+        }
+      },
+      "RemoveCompositeDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.RemoveCompositeDataStatus",
+        "members": {
+          "recordCount": {"class": "scalar"},
+          "dataTypeCounts": {"class": "repeated"}
+        }
+      },
+      "RemoveGoogleUserIdDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.RemoveGoogleUserIdDataStatus",
+        "members": {
+          "recordCount": {"class": "scalar"},
+          "googleUserIdCount": {"class": "scalar"}
+        }
+      },
+      "RemoveMobileDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.RemoveMobileDataStatus",
+        "members": {
+          "mobileIdCount": {"class": "scalar"},
+          "recordCount": {"class": "scalar"}
+        }
+      },
+      "RemovePairDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.RemovePairDataStatus",
+        "members": {
+          "pairIdCount": {"class": "scalar"},
+          "recordCount": {"class": "scalar"}
+        }
+      },
+      "RemovePartnerProvidedIdDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.RemovePartnerProvidedIdDataStatus",
+        "members": {
+          "partnerProvidedIdCount": {"class": "scalar"},
+          "recordCount": {"class": "scalar"}
+        }
+      },
+      "RemovePpidDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.RemovePpidDataStatus",
+        "members": {
+          "recordCount": {"class": "scalar"},
+          "ppidCount": {"class": "scalar"}
+        }
+      },
+      "RemoveUserDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.RemoveUserDataStatus",
+        "members": {
+          "userIdentifierCount": {"class": "scalar"},
+          "recordCount": {"class": "scalar"}
+        }
+      },
+      "RemoveUserIdDataStatus": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination.RemoveUserIdDataStatus",
+        "members": {
+          "userIdCount": {"class": "scalar"},
+          "recordCount": {"class": "scalar"}
+        }
+      },
+      "RemoveUsersRequest": {
+        "message": "google.ads.datamanager.v1.RemoveUsersRequest",
+        "members": {
+          "destinations": {"class": "repeated"},
+          "encryptionInfo": {"class": "message"},
+          "userData": {"class": "repeated"},
+          "validateOnly": {"class": "scalar"},
+          "encoding": {"class": "enum", "zero": "ENCODING_UNSPECIFIED"}
+        }
+      },
+      "RemoveUsersResponse": {
+        "message": "google.ads.datamanager.v1.RemoveUsersResponse",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "RequestStatusPerDestination": {
+        "message": "google.ads.datamanager.v1.RequestStatusPerDestination",
+        "members": {
+          "audienceMembersRemovalStatus": {"class": "oneof", "oneof": "status"},
+          "removeAllAudienceMembersStatus": {"class": "oneof", "oneof": "status"},
+          "destination": {"class": "message"},
+          "requestStatus": {"class": "enum", "zero": "REQUEST_STATUS_UNKNOWN"},
+          "audienceMembersIngestionStatus": {"class": "oneof", "oneof": "status"},
+          "eventsIngestionStatus": {"class": "oneof", "oneof": "status"},
+          "errorInfo": {"class": "message"},
+          "warningInfo": {"class": "message"}
+        }
+      },
+      "RetrieveInsightsRequest": {
+        "message": "google.ads.datamanager.v1.RetrieveInsightsRequest",
+        "members": {
+          "userListId": {"class": "scalar"},
+          "baseline": {"class": "message"}
+        }
+      },
+      "RetrieveInsightsResponse": {
+        "message": "google.ads.datamanager.v1.RetrieveInsightsResponse",
+        "members": {
+          "marketingDataInsights": {"class": "repeated"}
+        }
+      },
+      "RetrievePartnerMatchReportResponse": {
+        "message": "google.ads.datamanager.v1.RetrievePartnerMatchReportResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "partnerMatchReportEntries": {"class": "repeated"}
+        }
+      },
+      "RetrieveRequestStatusResponse": {
+        "message": "google.ads.datamanager.v1.RetrieveRequestStatusResponse",
+        "members": {
+          "requestStatusPerDestination": {"class": "repeated"}
+        }
+      },
+      "SearchPartnerLinksResponse": {
+        "message": "google.ads.datamanager.v1.SearchPartnerLinksResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "partnerLinks": {"class": "repeated"}
+        }
+      },
+      "SizeInfo": {
+        "message": "google.ads.datamanager.v1.SizeInfo",
+        "members": {
+          "gmailMembersCount": {"class": "scalar"},
+          "searchNetworkMembersCount": {"class": "scalar"},
+          "youtubeMembersCount": {"class": "scalar"},
+          "displayNetworkMembersCount": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "TargetNetworkInfo": {
+        "message": "google.ads.datamanager.v1.TargetNetworkInfo",
+        "members": {
+          "eligibleForDisplay": {"class": "scalar"},
+          "eligibleForSearch": {"class": "optional"}
+        }
+      },
+      "TermsOfService": {
+        "message": "google.ads.datamanager.v1.TermsOfService",
+        "members": {
+          "customerMatchTermsOfServiceStatus": {"class": "enum", "zero": "TERMS_OF_SERVICE_STATUS_UNSPECIFIED"}
+        }
+      },
+      "User": {
+        "message": "google.ads.datamanager.v1.User",
+        "members": {
+          "mobileData": {"class": "message"},
+          "userData": {"class": "message"}
+        }
+      },
+      "UserData": {
+        "message": "google.ads.datamanager.v1.UserData",
+        "members": {
+          "userIdentifiers": {"class": "repeated"}
+        }
+      },
+      "UserIdData": {
+        "message": "google.ads.datamanager.v1.UserIdData",
+        "members": {
+          "userId": {"class": "scalar"}
+        }
+      },
+      "UserIdInfo": {
+        "message": "google.ads.datamanager.v1.UserIdInfo",
+        "members": {
+          "dataSourceType": {"class": "optional", "zero": "DATA_SOURCE_TYPE_UNSPECIFIED"}
+        }
+      },
+      "UserIdentifier": {
+        "message": "google.ads.datamanager.v1.UserIdentifier",
+        "members": {
+          "phoneNumber": {"class": "oneof", "oneof": "identifier"},
+          "address": {"class": "oneof", "oneof": "identifier"},
+          "emailAddress": {"class": "oneof", "oneof": "identifier"}
+        }
+      },
+      "UserList": {
+        "message": "google.ads.datamanager.v1.UserList",
+        "members": {
+          "membershipDuration": {"class": "message", "wkt": "Duration"},
+          "closingReason": {"class": "optional", "zero": "CLOSING_REASON_UNSPECIFIED"},
+          "accessReason": {"class": "enum", "zero": "ACCESS_REASON_UNSPECIFIED"},
+          "description": {"class": "optional"},
+          "id": {"class": "scalar"},
+          "readOnly": {"class": "scalar"},
+          "displayName": {"class": "optional"},
+          "targetNetworkInfo": {"class": "message"},
+          "membershipStatus": {"class": "optional", "zero": "MEMBERSHIP_STATUS_UNSPECIFIED"},
+          "ingestedUserListInfo": {"class": "oneof", "oneof": "user_list_info"},
+          "integrationCode": {"class": "optional"},
+          "name": {"class": "scalar"},
+          "accountAccessStatus": {"class": "optional", "zero": "ACCESS_STATUS_UNSPECIFIED"},
+          "sizeInfo": {"class": "message"}
+        }
+      },
+      "UserListDirectLicense": {
+        "message": "google.ads.datamanager.v1.UserListDirectLicense",
+        "members": {
+          "historicalPricings": {"class": "repeated"},
+          "metrics": {"class": "message"},
+          "clientAccountType": {"class": "optional", "zero": "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_UNKNOWN"},
+          "status": {"class": "optional", "zero": "USER_LIST_LICENSE_STATUS_UNSPECIFIED"},
+          "pricing": {"class": "message"},
+          "userListId": {"class": "optional"},
+          "userListDisplayName": {"class": "scalar"},
+          "clientAccountId": {"class": "optional"},
+          "clientAccountDisplayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "UserListGlobalLicense": {
+        "message": "google.ads.datamanager.v1.UserListGlobalLicense",
+        "members": {
+          "historicalPricings": {"class": "repeated"},
+          "userListId": {"class": "optional"},
+          "pricing": {"class": "message"},
+          "userListDisplayName": {"class": "scalar"},
+          "metrics": {"class": "message"},
+          "name": {"class": "scalar"},
+          "licenseType": {"class": "optional", "zero": "USER_LIST_GLOBAL_LICENSE_TYPE_UNSPECIFIED"},
+          "status": {"class": "optional", "zero": "USER_LIST_LICENSE_STATUS_UNSPECIFIED"}
+        }
+      },
+      "UserListGlobalLicenseCustomerInfo": {
+        "message": "google.ads.datamanager.v1.UserListGlobalLicenseCustomerInfo",
+        "members": {
+          "userListId": {"class": "scalar"},
+          "clientAccountDisplayName": {"class": "scalar"},
+          "userListDisplayName": {"class": "scalar"},
+          "metrics": {"class": "message"},
+          "status": {"class": "enum", "zero": "USER_LIST_LICENSE_STATUS_UNSPECIFIED"},
+          "licenseType": {"class": "enum", "zero": "USER_LIST_GLOBAL_LICENSE_TYPE_UNSPECIFIED"},
+          "pricing": {"class": "message"},
+          "name": {"class": "scalar"},
+          "clientAccountType": {"class": "enum", "zero": "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_UNKNOWN"},
+          "clientAccountId": {"class": "scalar"},
+          "historicalPricings": {"class": "repeated"}
+        }
+      },
+      "UserListLicenseMetrics": {
+        "message": "google.ads.datamanager.v1.UserListLicenseMetrics",
+        "members": {
+          "revenueUsdMicros": {"class": "scalar"},
+          "impressionCount": {"class": "scalar"},
+          "clickCount": {"class": "scalar"},
+          "startDate": {"class": "scalar"},
+          "endDate": {"class": "scalar"}
+        }
+      },
+      "UserListLicensePricing": {
+        "message": "google.ads.datamanager.v1.UserListLicensePricing",
+        "members": {
+          "pricingId": {"class": "scalar"},
+          "currencyCode": {"class": "optional"},
+          "costType": {"class": "optional", "zero": "USER_LIST_PRICING_COST_TYPE_UNSPECIFIED"},
+          "pricingActive": {"class": "scalar"},
+          "maxCostMicros": {"class": "optional"},
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "costMicros": {"class": "optional"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "buyerApprovalState": {"class": "enum", "zero": "USER_LIST_PRICING_BUYER_APPROVAL_STATE_UNSPECIFIED"}
+        }
+      },
+      "UserProperties": {
+        "message": "google.ads.datamanager.v1.UserProperties",
+        "members": {
+          "additionalUserProperties": {"class": "repeated"},
+          "customerValueBucket": {"class": "enum", "zero": "CUSTOMER_VALUE_BUCKET_UNSPECIFIED"},
+          "customerType": {"class": "enum", "zero": "CUSTOMER_TYPE_UNSPECIFIED"}
+        }
+      },
+      "UserProperty": {
+        "message": "google.ads.datamanager.v1.UserProperty",
+        "members": {
+          "propertyName": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "ViewabilityInfo": {
+        "message": "google.ads.datamanager.v1.ViewabilityInfo",
+        "members": {
+          "mediaSkippable": {"class": "scalar"},
+          "viewType": {"class": "enum", "zero": "VIEW_TYPE_UNSPECIFIED"},
+          "viewablePercent": {"class": "scalar"},
+          "viewableDuration": {"class": "message", "wkt": "Duration"},
+          "playbackDuration": {"class": "message", "wkt": "Duration"},
+          "mediaVolumePercent": {"class": "scalar"},
+          "mediaQuartile": {"class": "enum", "zero": "MEDIA_QUARTILE_UNSPECIFIED"},
+          "mediaDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "WarningCount": {
+        "message": "google.ads.datamanager.v1.WarningCount",
+        "members": {
+          "recordCount": {"class": "scalar"},
+          "recordIndices": {"class": "repeated"},
+          "reason": {"class": "enum", "zero": "PROCESSING_WARNING_REASON_UNSPECIFIED"}
+        }
+      },
+      "WarningInfo": {
+        "message": "google.ads.datamanager.v1.WarningInfo",
+        "members": {
+          "warningCounts": {"class": "repeated"}
+        }
+      }
+    }
+  }
+}

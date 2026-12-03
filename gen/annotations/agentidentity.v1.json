@@ -1,0 +1,261 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of agentidentity:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.agentidentity.v1"
+    ],
+    "schemas": {
+      "AccessSummary": {
+        "message": "google.cloud.agentidentity.v1.AccessSummary",
+        "members": {
+          "userId": {"class": "scalar"},
+          "authProvider": {"class": "scalar"},
+          "scopes": {"class": "repeated"},
+          "authProviderType": {"class": "enum", "zero": "AUTH_PROVIDER_TYPE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "workloadId": {"class": "scalar"},
+          "lastAccessTime": {"class": "message", "wkt": "Timestamp"},
+          "firstAccessTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "tokenUrl": {"class": "scalar"},
+          "purgeTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ApiKeyParams": {
+        "message": "google.cloud.agentidentity.v1.ApiKeyParams",
+        "members": {
+          "apiKey": {"class": "scalar"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "AuthProvider": {
+        "message": "google.cloud.agentidentity.v1.AuthProvider",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "allowedScopes": {"class": "repeated"},
+          "authProviderTypeParams": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "deleted": {"class": "scalar"},
+          "blockedScopes": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "workloadIds": {"class": "repeated"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "AuthProviderTypeParams": {
+        "message": "google.cloud.agentidentity.v1.AuthProvider.AuthProviderTypeParams",
+        "members": {
+          "geAuthProvider": {"class": "oneof", "oneof": "type"},
+          "apiKey": {"class": "oneof", "oneof": "type"},
+          "twoLeggedOauth": {"class": "oneof", "oneof": "type"},
+          "threeLeggedOauth": {"class": "oneof", "oneof": "type"}
+        },
+        "unmatched": ["connectorReferenceAuthProvider", "xaaAuthProvider"]
+      },
+      "Authorization": {
+        "message": "google.cloud.agentidentity.v1.Authorization",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "scopes": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "clientUserId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"}
+        }
+      },
+      "ClientAssertionJwtAuth": {
+        "message": null,
+        "unmatched": ["clientId"]
+      },
+      "ClientSecretAuth": {
+        "message": null,
+        "unmatched": ["clientId", "clientSecret"]
+      },
+      "ConnectorReferenceAuthProvider": {
+        "message": null,
+        "unmatched": ["authorizationDetails", "connector"]
+      },
+      "CrossAppAccessAuthProvider": {
+        "message": null,
+        "unmatched": ["additionalParameters", "clientAssertionJwtAuth", "clientSecretAuth", "customIssuer", "googleAccount", "idJagInput", "idTokenInput", "workforceIdentityFederation"]
+      },
+      "CustomIssuer": {
+        "message": null,
+        "unmatched": ["issuer", "tokenUrl"]
+      },
+      "DisableAuthProviderRequest": {
+        "message": "google.cloud.agentidentity.v1.DisableAuthProviderRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "EnableAuthProviderRequest": {
+        "message": "google.cloud.agentidentity.v1.EnableAuthProviderRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "title": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "expression": {"class": "scalar"}
+        }
+      },
+      "IdTokenProcessingConfig": {
+        "message": null,
+        "unmatched": ["agentIdentityPool", "idJagAdditionalClaims", "idJagAuthProvider"]
+      },
+      "ListAccessSummariesResponse": {
+        "message": "google.cloud.agentidentity.v1.ListAccessSummariesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "accessSummaries": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListAuthProvidersResponse": {
+        "message": "google.cloud.agentidentity.v1.ListAuthProvidersResponse",
+        "members": {
+          "authProviders": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListAuthorizationsResponse": {
+        "message": "google.cloud.agentidentity.v1.ListAuthorizationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "authorizations": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "locationId": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "bindings": {"class": "repeated"},
+          "auditConfigs": {"class": "repeated"},
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "QueryAuthProvidersResponse": {
+        "message": "google.cloud.agentidentity.v1.QueryAuthProvidersResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "authProviderNames": {"class": "repeated"}
+        }
+      },
+      "QueryWorkloadsResponse": {
+        "message": "google.cloud.agentidentity.v1.QueryWorkloadsResponse",
+        "members": {
+          "workloadIds": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ResolveAuthorizationRequest": {
+        "message": null,
+        "unmatched": ["clientUserId"]
+      },
+      "ResolveAuthorizationResponse": {
+        "message": null,
+        "unmatched": ["authorization"]
+      },
+      "RevokeAuthorizationRequest": {
+        "message": "google.cloud.agentidentity.v1.RevokeAuthorizationRequest",
+        "members": {
+          "userId": {"class": "scalar"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "ThreeLeggedOAuth": {
+        "message": "google.cloud.agentidentity.v1.ThreeLeggedOAuth",
+        "members": {
+          "authorizationUrl": {"class": "scalar"},
+          "defaultContinueUri": {"class": "scalar"},
+          "enablePkce": {"class": "scalar"},
+          "redirectUrl": {"class": "scalar"},
+          "tokenUrl": {"class": "scalar"},
+          "clientId": {"class": "scalar"},
+          "clientSecret": {"class": "scalar"}
+        }
+      },
+      "TwoLeggedOAuth": {
+        "message": "google.cloud.agentidentity.v1.TwoLeggedOAuth",
+        "members": {
+          "clientId": {"class": "scalar"},
+          "clientSecret": {"class": "scalar"},
+          "tokenUrl": {"class": "scalar"}
+        }
+      },
+      "UndeleteAuthProviderRequest": {
+        "message": "google.cloud.agentidentity.v1.UndeleteAuthProviderRequest",
+        "members": {
+          "requestId": {"class": "scalar"}
+        }
+      }
+    }
+  }
+}

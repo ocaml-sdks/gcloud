@@ -1,0 +1,688 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of config:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.config.v1"
+    ],
+    "schemas": {
+      "ApplyResults": {
+        "message": "google.cloud.config.v1.ApplyResults",
+        "members": {
+          "artifacts": {"class": "scalar"},
+          "outputs": {"class": "map"},
+          "content": {"class": "scalar"}
+        }
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "auditLogConfigs": {"class": "repeated"},
+          "service": {"class": "scalar"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "AutoMigrationConfig": {
+        "message": "google.cloud.config.v1.AutoMigrationConfig",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "autoMigrationEnabled": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "DeleteStatefileRequest": {
+        "message": "google.cloud.config.v1.DeleteStatefileRequest",
+        "members": {
+          "lockId": {"class": "scalar"}
+        }
+      },
+      "Deployment": {
+        "message": "google.cloud.config.v1.Deployment",
+        "members": {
+          "tfVersionConstraint": {"class": "optional"},
+          "errorLogs": {"class": "scalar"},
+          "quotaValidation": {"class": "enum", "zero": "QUOTA_VALIDATION_UNSPECIFIED"},
+          "serviceAccount": {"class": "optional"},
+          "annotations": {"class": "map"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "tfVersion": {"class": "scalar"},
+          "terraformBlueprint": {"class": "oneof", "oneof": "blueprint"},
+          "artifactsGcsBucket": {"class": "optional"},
+          "deleteResults": {"class": "message"},
+          "name": {"class": "scalar"},
+          "stateDetail": {"class": "scalar"},
+          "lockState": {"class": "enum", "zero": "LOCK_STATE_UNSPECIFIED"},
+          "workerPool": {"class": "optional"},
+          "tfErrors": {"class": "repeated"},
+          "providerConfig": {"class": "message"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "importExistingResources": {"class": "optional"},
+          "errorCode": {"class": "enum", "zero": "ERROR_CODE_UNSPECIFIED"},
+          "latestRevision": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "deleteBuild": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteLogs": {"class": "scalar"}
+        }
+      },
+      "DeploymentGroup": {
+        "message": "google.cloud.config.v1.DeploymentGroup",
+        "members": {
+          "provisioningStateDescription": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "provisioningState": {"class": "enum", "zero": "PROVISIONING_STATE_UNSPECIFIED"},
+          "labels": {"class": "map"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "annotations": {"class": "map"},
+          "provisioningError": {"class": "message"},
+          "deploymentUnits": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "stateDescription": {"class": "scalar"}
+        }
+      },
+      "DeploymentGroupRevision": {
+        "message": "google.cloud.config.v1.DeploymentGroupRevision",
+        "members": {
+          "name": {"class": "scalar"},
+          "snapshot": {"class": "message"},
+          "alternativeIds": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "DeploymentOperationMetadata": {
+        "message": "google.cloud.config.v1.DeploymentOperationMetadata",
+        "members": {
+          "applyResults": {"class": "message"},
+          "logs": {"class": "scalar"},
+          "applyResultsAvailable": {"class": "scalar"},
+          "step": {"class": "enum", "zero": "DEPLOYMENT_STEP_UNSPECIFIED"},
+          "build": {"class": "scalar"}
+        }
+      },
+      "DeploymentOperationSummary": {
+        "message": "google.cloud.config.v1.DeploymentOperationSummary",
+        "members": {
+          "artifacts": {"class": "scalar"},
+          "logs": {"class": "scalar"},
+          "build": {"class": "scalar"},
+          "content": {"class": "scalar"},
+          "deploymentStep": {"class": "enum", "zero": "DEPLOYMENT_STEP_UNSPECIFIED"}
+        }
+      },
+      "DeploymentSource": {
+        "message": "google.cloud.config.v1.DeploymentSource",
+        "members": {
+          "deployment": {"class": "scalar"},
+          "outputName": {"class": "scalar"}
+        }
+      },
+      "DeploymentSpec": {
+        "message": "google.cloud.config.v1.DeploymentSpec",
+        "members": {
+          "deploymentId": {"class": "scalar"},
+          "deployment": {"class": "message"}
+        }
+      },
+      "DeploymentUnit": {
+        "message": "google.cloud.config.v1.DeploymentUnit",
+        "members": {
+          "dependencies": {"class": "repeated"},
+          "deployment": {"class": "optional"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "DeploymentUnitProgress": {
+        "message": "google.cloud.config.v1.DeploymentUnitProgress",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "error": {"class": "message"},
+          "unitId": {"class": "scalar"},
+          "intent": {"class": "enum", "zero": "INTENT_UNSPECIFIED"},
+          "stateDescription": {"class": "scalar"},
+          "deploymentOperationSummary": {"class": "message"},
+          "deployment": {"class": "scalar"}
+        }
+      },
+      "DeprovisionDeploymentGroupRequest": {
+        "message": "google.cloud.config.v1.DeprovisionDeploymentGroupRequest",
+        "members": {
+          "deletePolicy": {"class": "enum", "zero": "DELETE_POLICY_UNSPECIFIED"},
+          "force": {"class": "scalar"}
+        }
+      },
+      "ExportDeploymentStatefileRequest": {
+        "message": "google.cloud.config.v1.ExportDeploymentStatefileRequest",
+        "members": {
+          "draft": {"class": "scalar"}
+        }
+      },
+      "ExportPreviewResultResponse": {
+        "message": "google.cloud.config.v1.ExportPreviewResultResponse",
+        "members": {
+          "result": {"class": "message"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "title": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "expression": {"class": "scalar"}
+        }
+      },
+      "ExternalValueSource": {
+        "message": "google.cloud.config.v1.ExternalValueSource",
+        "members": {
+          "deploymentSource": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "GitSource": {
+        "message": "google.cloud.config.v1.GitSource",
+        "members": {
+          "directory": {"class": "optional"},
+          "ref": {"class": "optional"},
+          "repo": {"class": "optional"}
+        }
+      },
+      "ImportStatefileRequest": {
+        "message": "google.cloud.config.v1.ImportStatefileRequest",
+        "members": {
+          "lockId": {"class": "scalar"}
+        }
+      },
+      "ListDeploymentGroupRevisionsResponse": {
+        "message": "google.cloud.config.v1.ListDeploymentGroupRevisionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "deploymentGroupRevisions": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListDeploymentGroupsResponse": {
+        "message": "google.cloud.config.v1.ListDeploymentGroupsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "deploymentGroups": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListDeploymentsResponse": {
+        "message": "google.cloud.config.v1.ListDeploymentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "deployments": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListPreviewsResponse": {
+        "message": "google.cloud.config.v1.ListPreviewsResponse",
+        "members": {
+          "previews": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListResourceChangesResponse": {
+        "message": "google.cloud.config.v1.ListResourceChangesResponse",
+        "members": {
+          "resourceChanges": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListResourceDriftsResponse": {
+        "message": "google.cloud.config.v1.ListResourceDriftsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "resourceDrifts": {"class": "repeated"}
+        }
+      },
+      "ListResourcesResponse": {
+        "message": "google.cloud.config.v1.ListResourcesResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "resources": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListRevisionsResponse": {
+        "message": "google.cloud.config.v1.ListRevisionsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "revisions": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListTerraformVersionsResponse": {
+        "message": "google.cloud.config.v1.ListTerraformVersionsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "terraformVersions": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"}
+        }
+      },
+      "LockInfo": {
+        "message": "google.cloud.config.v1.LockInfo",
+        "members": {
+          "who": {"class": "scalar"},
+          "info": {"class": "scalar"},
+          "operation": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "lockId": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.config.v1.OperationMetadata",
+        "members": {
+          "statusMessage": {"class": "scalar"},
+          "deploymentMetadata": {"class": "oneof", "oneof": "resource_metadata"},
+          "apiVersion": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "requestedCancellation": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "previewMetadata": {"class": "oneof", "oneof": "resource_metadata"},
+          "provisionDeploymentGroupMetadata": {"class": "oneof", "oneof": "resource_metadata"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "auditConfigs": {"class": "repeated"},
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "Preview": {
+        "message": "google.cloud.config.v1.Preview",
+        "members": {
+          "workerPool": {"class": "optional"},
+          "logs": {"class": "scalar"},
+          "previewMode": {"class": "enum", "zero": "PREVIEW_MODE_UNSPECIFIED"},
+          "errorCode": {"class": "enum", "zero": "ERROR_CODE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "annotations": {"class": "map"},
+          "name": {"class": "scalar"},
+          "build": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "errorLogs": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "deployment": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "providerConfig": {"class": "message"},
+          "errorStatus": {"class": "message"},
+          "tfErrors": {"class": "repeated"},
+          "tfVersion": {"class": "scalar"},
+          "tfVersionConstraint": {"class": "optional"},
+          "previewArtifacts": {"class": "message"},
+          "terraformBlueprint": {"class": "oneof", "oneof": "blueprint"},
+          "artifactsGcsBucket": {"class": "optional"}
+        }
+      },
+      "PreviewArtifacts": {
+        "message": "google.cloud.config.v1.PreviewArtifacts",
+        "members": {
+          "artifacts": {"class": "scalar"},
+          "content": {"class": "scalar"}
+        }
+      },
+      "PreviewOperationMetadata": {
+        "message": "google.cloud.config.v1.PreviewOperationMetadata",
+        "members": {
+          "build": {"class": "scalar"},
+          "logs": {"class": "scalar"},
+          "step": {"class": "enum", "zero": "PREVIEW_STEP_UNSPECIFIED"},
+          "previewArtifacts": {"class": "message"}
+        }
+      },
+      "PreviewResult": {
+        "message": "google.cloud.config.v1.PreviewResult",
+        "members": {
+          "binarySignedUri": {"class": "scalar"},
+          "jsonSignedUri": {"class": "scalar"}
+        }
+      },
+      "PropertyChange": {
+        "message": "google.cloud.config.v1.PropertyChange",
+        "members": {
+          "afterSensitivePaths": {"class": "repeated"},
+          "beforeSensitivePaths": {"class": "repeated"},
+          "before": {"class": "message", "wkt": "Value"},
+          "after": {"class": "message", "wkt": "Value"},
+          "path": {"class": "scalar"}
+        }
+      },
+      "PropertyDrift": {
+        "message": "google.cloud.config.v1.PropertyDrift",
+        "members": {
+          "beforeSensitivePaths": {"class": "repeated"},
+          "after": {"class": "message", "wkt": "Value"},
+          "before": {"class": "message", "wkt": "Value"},
+          "path": {"class": "scalar"},
+          "afterSensitivePaths": {"class": "repeated"}
+        }
+      },
+      "ProviderConfig": {
+        "message": "google.cloud.config.v1.ProviderConfig",
+        "members": {
+          "sourceType": {"class": "optional", "zero": "PROVIDER_SOURCE_UNSPECIFIED"}
+        }
+      },
+      "ProvisionDeploymentGroupOperationMetadata": {
+        "message": "google.cloud.config.v1.ProvisionDeploymentGroupOperationMetadata",
+        "members": {
+          "step": {"class": "enum", "zero": "PROVISION_DEPLOYMENT_GROUP_STEP_UNSPECIFIED"},
+          "deploymentUnitProgresses": {"class": "repeated"}
+        }
+      },
+      "ProvisionDeploymentGroupRequest": {
+        "message": "google.cloud.config.v1.ProvisionDeploymentGroupRequest",
+        "members": {
+          "deploymentSpecs": {"class": "map"}
+        }
+      },
+      "Resource": {
+        "message": "google.cloud.config.v1.Resource",
+        "members": {
+          "terraformInfo": {"class": "message"},
+          "intent": {"class": "enum", "zero": "INTENT_UNSPECIFIED"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "caiAssets": {"class": "map"}
+        }
+      },
+      "ResourceCAIInfo": {
+        "message": "google.cloud.config.v1.ResourceCAIInfo",
+        "members": {
+          "fullResourceName": {"class": "scalar"}
+        }
+      },
+      "ResourceChange": {
+        "message": "google.cloud.config.v1.ResourceChange",
+        "members": {
+          "name": {"class": "scalar"},
+          "propertyChanges": {"class": "repeated"},
+          "terraformInfo": {"class": "message"},
+          "intent": {"class": "enum", "zero": "INTENT_UNSPECIFIED"}
+        }
+      },
+      "ResourceChangeTerraformInfo": {
+        "message": "google.cloud.config.v1.ResourceChangeTerraformInfo",
+        "members": {
+          "type": {"class": "scalar"},
+          "resourceName": {"class": "scalar"},
+          "address": {"class": "scalar"},
+          "actions": {"class": "repeated"},
+          "provider": {"class": "scalar"}
+        }
+      },
+      "ResourceDrift": {
+        "message": "google.cloud.config.v1.ResourceDrift",
+        "members": {
+          "name": {"class": "scalar"},
+          "propertyDrifts": {"class": "repeated"},
+          "terraformInfo": {"class": "message"}
+        }
+      },
+      "ResourceDriftTerraformInfo": {
+        "message": "google.cloud.config.v1.ResourceDriftTerraformInfo",
+        "members": {
+          "resourceName": {"class": "scalar"},
+          "address": {"class": "scalar"},
+          "provider": {"class": "scalar"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "ResourceTerraformInfo": {
+        "message": "google.cloud.config.v1.ResourceTerraformInfo",
+        "members": {
+          "type": {"class": "scalar"},
+          "address": {"class": "scalar"},
+          "id": {"class": "scalar"}
+        }
+      },
+      "Revision": {
+        "message": "google.cloud.config.v1.Revision",
+        "members": {
+          "logs": {"class": "scalar"},
+          "importExistingResources": {"class": "scalar"},
+          "build": {"class": "scalar"},
+          "stateDetail": {"class": "scalar"},
+          "quotaValidationResults": {"class": "scalar"},
+          "quotaValidation": {"class": "enum", "zero": "QUOTA_VALIDATION_UNSPECIFIED"},
+          "errorCode": {"class": "enum", "zero": "ERROR_CODE_UNSPECIFIED"},
+          "action": {"class": "enum", "zero": "ACTION_UNSPECIFIED"},
+          "applyResults": {"class": "message"},
+          "workerPool": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "providerConfig": {"class": "message"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "errorLogs": {"class": "scalar"},
+          "serviceAccount": {"class": "scalar"},
+          "terraformBlueprint": {"class": "oneof", "oneof": "blueprint"},
+          "name": {"class": "scalar"},
+          "tfVersionConstraint": {"class": "scalar"},
+          "tfVersion": {"class": "scalar"},
+          "tfErrors": {"class": "repeated"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "Statefile": {
+        "message": "google.cloud.config.v1.Statefile",
+        "members": {
+          "signedUri": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "TerraformBlueprint": {
+        "message": "google.cloud.config.v1.TerraformBlueprint",
+        "members": {
+          "inputValues": {"class": "map"},
+          "gcsSource": {"class": "oneof", "oneof": "source"},
+          "gitSource": {"class": "oneof", "oneof": "source"},
+          "externalValues": {"class": "map"}
+        }
+      },
+      "TerraformError": {
+        "message": "google.cloud.config.v1.TerraformError",
+        "members": {
+          "errorDescription": {"class": "scalar"},
+          "resourceAddress": {"class": "scalar"},
+          "error": {"class": "message"},
+          "httpResponseCode": {"class": "scalar"}
+        }
+      },
+      "TerraformOutput": {
+        "message": "google.cloud.config.v1.TerraformOutput",
+        "members": {
+          "value": {"class": "message", "wkt": "Value"},
+          "sensitive": {"class": "scalar"}
+        }
+      },
+      "TerraformVariable": {
+        "message": "google.cloud.config.v1.TerraformVariable",
+        "members": {
+          "inputValue": {"class": "message", "wkt": "Value"}
+        }
+      },
+      "TerraformVersion": {
+        "message": "google.cloud.config.v1.TerraformVersion",
+        "members": {
+          "obsoleteTime": {"class": "optional", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "deprecateTime": {"class": "optional", "wkt": "Timestamp"},
+          "supportTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "UnlockDeploymentRequest": {
+        "message": "google.cloud.config.v1.UnlockDeploymentRequest",
+        "members": {
+          "lockId": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of config:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "config.projects.locations.deploymentGroups.create": {
+      "response": "DeploymentGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.config.v1.Config/CreateDeploymentGroup",
+      "match": "path"
+    },
+    "config.projects.locations.deploymentGroups.delete": {
+      "response": "DeploymentGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.config.v1.Config/DeleteDeploymentGroup",
+      "match": "path"
+    },
+    "config.projects.locations.deploymentGroups.deprovision": {
+      "response": "DeploymentGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.config.v1.Config/DeprovisionDeploymentGroup",
+      "match": "path"
+    },
+    "config.projects.locations.deploymentGroups.patch": {
+      "response": "DeploymentGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.config.v1.Config/UpdateDeploymentGroup",
+      "match": "path"
+    },
+    "config.projects.locations.deploymentGroups.provision": {
+      "response": "DeploymentGroup",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.config.v1.Config/ProvisionDeploymentGroup",
+      "match": "path"
+    },
+    "config.projects.locations.deployments.create": {
+      "response": "Deployment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.config.v1.Config/CreateDeployment",
+      "match": "path"
+    },
+    "config.projects.locations.deployments.delete": {
+      "response": "Deployment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.config.v1.Config/DeleteDeployment",
+      "match": "path"
+    },
+    "config.projects.locations.deployments.lock": {
+      "response": "Deployment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.config.v1.Config/LockDeployment",
+      "match": "path"
+    },
+    "config.projects.locations.deployments.patch": {
+      "response": "Deployment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.config.v1.Config/UpdateDeployment",
+      "match": "path"
+    },
+    "config.projects.locations.deployments.unlock": {
+      "response": "Deployment",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.config.v1.Config/UnlockDeployment",
+      "match": "path"
+    },
+    "config.projects.locations.previews.create": {
+      "response": "Preview",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.config.v1.Config/CreatePreview",
+      "match": "path"
+    },
+    "config.projects.locations.previews.delete": {
+      "response": "Preview",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.config.v1.Config/DeletePreview",
+      "match": "path"
+    },
+    "config.projects.locations.updateAutoMigrationConfig": {
+      "response": "AutoMigrationConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.config.v1.Config/UpdateAutoMigrationConfig",
+      "match": "path"
+    }
+  }
+}

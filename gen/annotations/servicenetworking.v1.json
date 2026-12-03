@@ -1,0 +1,69 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of servicenetworking:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "servicenetworking.services.addSubnetwork": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "servicenetworking.services.connections.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "servicenetworking.services.connections.deleteConnection": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "servicenetworking.services.connections.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "servicenetworking.services.disableVpcServiceControls": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "servicenetworking.services.dnsRecordSets.add": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "servicenetworking.services.dnsRecordSets.remove": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "servicenetworking.services.dnsRecordSets.update": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "servicenetworking.services.dnsZones.add": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "servicenetworking.services.dnsZones.remove": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "servicenetworking.services.enableVpcServiceControls": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "servicenetworking.services.projects.global.networks.peeredDnsDomains.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "servicenetworking.services.projects.global.networks.peeredDnsDomains.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "servicenetworking.services.projects.global.networks.updateConsumerConfig": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "servicenetworking.services.roles.add": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "servicenetworking.services.searchRange": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

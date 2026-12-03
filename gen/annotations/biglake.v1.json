@@ -1,0 +1,164 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of biglake:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.biglake.hive.v1",
+      "google.cloud.biglake.v1",
+      "google.cloud.bigquery.biglake.v1"
+    ],
+    "schemas": {
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "exemptedMembers": {"class": "repeated"},
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"},
+          "members": {"class": "repeated"}
+        }
+      },
+      "Catalog": {
+        "message": "google.cloud.bigquery.biglake.v1.Catalog",
+        "members": {
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Database": {
+        "message": "google.cloud.bigquery.biglake.v1.Database",
+        "members": {
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "hiveOptions": {"class": "oneof", "oneof": "options"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "expression": {"class": "scalar"}
+        }
+      },
+      "HiveDatabaseOptions": {
+        "message": "google.cloud.bigquery.biglake.v1.HiveDatabaseOptions",
+        "members": {
+          "locationUri": {"class": "scalar"},
+          "parameters": {"class": "map"}
+        }
+      },
+      "HiveTableOptions": {
+        "message": "google.cloud.bigquery.biglake.v1.HiveTableOptions",
+        "members": {
+          "storageDescriptor": {"class": "message"},
+          "parameters": {"class": "map"},
+          "tableType": {"class": "scalar"}
+        }
+      },
+      "ListCatalogsResponse": {
+        "message": "google.cloud.bigquery.biglake.v1.ListCatalogsResponse",
+        "members": {
+          "catalogs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListDatabasesResponse": {
+        "message": "google.cloud.bigquery.biglake.v1.ListDatabasesResponse",
+        "members": {
+          "databases": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListTablesResponse": {
+        "message": "google.cloud.bigquery.biglake.v1.ListTablesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "tables": {"class": "repeated"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "auditConfigs": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "bindings": {"class": "repeated"}
+        }
+      },
+      "RenameTableRequest": {
+        "message": "google.cloud.bigquery.biglake.v1.RenameTableRequest",
+        "members": {
+          "newName": {"class": "scalar"}
+        }
+      },
+      "SerDeInfo": {
+        "message": "google.cloud.bigquery.biglake.v1.HiveTableOptions.SerDeInfo",
+        "members": {
+          "serializationLib": {"class": "scalar"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "StorageDescriptor": {
+        "message": "google.cloud.biglake.hive.v1.StorageDescriptor",
+        "members": {
+          "locationUri": {"class": "scalar"},
+          "outputFormat": {"class": "scalar"},
+          "inputFormat": {"class": "scalar"},
+          "serdeInfo": {"class": "message"}
+        }
+      },
+      "Table": {
+        "message": "google.cloud.bigquery.biglake.v1.Table",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "hiveOptions": {"class": "oneof", "oneof": "options"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      }
+    }
+  }
+}

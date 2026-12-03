@@ -1,0 +1,2269 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of vision:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.vision.v1"
+    ],
+    "schemas": {
+      "AddProductToProductSetRequest": {
+        "message": "google.cloud.vision.v1.AddProductToProductSetRequest",
+        "members": {
+          "product": {"class": "scalar"}
+        }
+      },
+      "AnnotateFileRequest": {
+        "message": "google.cloud.vision.v1.AnnotateFileRequest",
+        "members": {
+          "inputConfig": {"class": "message"},
+          "features": {"class": "repeated"},
+          "pages": {"class": "repeated"},
+          "imageContext": {"class": "message"}
+        }
+      },
+      "AnnotateFileResponse": {
+        "message": "google.cloud.vision.v1.AnnotateFileResponse",
+        "members": {
+          "error": {"class": "message"},
+          "responses": {"class": "repeated"},
+          "totalPages": {"class": "scalar"},
+          "inputConfig": {"class": "message"}
+        }
+      },
+      "AnnotateImageRequest": {
+        "message": "google.cloud.vision.v1.AnnotateImageRequest",
+        "members": {
+          "image": {"class": "message"},
+          "imageContext": {"class": "message"},
+          "features": {"class": "repeated"}
+        }
+      },
+      "AnnotateImageResponse": {
+        "message": "google.cloud.vision.v1.AnnotateImageResponse",
+        "members": {
+          "textAnnotations": {"class": "repeated"},
+          "context": {"class": "message"},
+          "error": {"class": "message"},
+          "webDetection": {"class": "message"},
+          "safeSearchAnnotation": {"class": "message"},
+          "logoAnnotations": {"class": "repeated"},
+          "productSearchResults": {"class": "message"},
+          "localizedObjectAnnotations": {"class": "repeated"},
+          "imagePropertiesAnnotation": {"class": "message"},
+          "labelAnnotations": {"class": "repeated"},
+          "faceAnnotations": {"class": "repeated"},
+          "cropHintsAnnotation": {"class": "message"},
+          "fullTextAnnotation": {"class": "message"},
+          "landmarkAnnotations": {"class": "repeated"}
+        }
+      },
+      "AsyncAnnotateFileRequest": {
+        "message": "google.cloud.vision.v1.AsyncAnnotateFileRequest",
+        "members": {
+          "inputConfig": {"class": "message"},
+          "imageContext": {"class": "message"},
+          "outputConfig": {"class": "message"},
+          "features": {"class": "repeated"}
+        }
+      },
+      "AsyncAnnotateFileResponse": {
+        "message": "google.cloud.vision.v1.AsyncAnnotateFileResponse",
+        "members": {
+          "outputConfig": {"class": "message"}
+        }
+      },
+      "AsyncBatchAnnotateFilesRequest": {
+        "message": "google.cloud.vision.v1.AsyncBatchAnnotateFilesRequest",
+        "members": {
+          "requests": {"class": "repeated"},
+          "parent": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "AsyncBatchAnnotateFilesResponse": {
+        "message": "google.cloud.vision.v1.AsyncBatchAnnotateFilesResponse",
+        "members": {
+          "responses": {"class": "repeated"}
+        }
+      },
+      "AsyncBatchAnnotateImagesRequest": {
+        "message": "google.cloud.vision.v1.AsyncBatchAnnotateImagesRequest",
+        "members": {
+          "requests": {"class": "repeated"},
+          "parent": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "outputConfig": {"class": "message"}
+        }
+      },
+      "AsyncBatchAnnotateImagesResponse": {
+        "message": "google.cloud.vision.v1.AsyncBatchAnnotateImagesResponse",
+        "members": {
+          "outputConfig": {"class": "message"}
+        }
+      },
+      "BatchAnnotateFilesRequest": {
+        "message": "google.cloud.vision.v1.BatchAnnotateFilesRequest",
+        "members": {
+          "parent": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "requests": {"class": "repeated"}
+        }
+      },
+      "BatchAnnotateFilesResponse": {
+        "message": "google.cloud.vision.v1.BatchAnnotateFilesResponse",
+        "members": {
+          "responses": {"class": "repeated"}
+        }
+      },
+      "BatchAnnotateImagesRequest": {
+        "message": "google.cloud.vision.v1.BatchAnnotateImagesRequest",
+        "members": {
+          "parent": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "requests": {"class": "repeated"}
+        }
+      },
+      "BatchAnnotateImagesResponse": {
+        "message": "google.cloud.vision.v1.BatchAnnotateImagesResponse",
+        "members": {
+          "responses": {"class": "repeated"}
+        }
+      },
+      "BatchOperationMetadata": {
+        "message": "google.cloud.vision.v1.BatchOperationMetadata",
+        "members": {
+          "submitTime": {"class": "message", "wkt": "Timestamp"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "Block": {
+        "message": "google.cloud.vision.v1.Block",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "boundingBox": {"class": "message"},
+          "blockType": {"class": "enum", "zero": "UNKNOWN"},
+          "property": {"class": "message"},
+          "paragraphs": {"class": "repeated"}
+        }
+      },
+      "BoundingPoly": {
+        "message": "google.cloud.vision.v1.BoundingPoly",
+        "members": {
+          "vertices": {"class": "repeated"},
+          "normalizedVertices": {"class": "repeated"}
+        }
+      },
+      "Color": {
+        "message": "google.type.Color",
+        "members": {
+          "red": {"class": "scalar"},
+          "blue": {"class": "scalar"},
+          "green": {"class": "scalar"},
+          "alpha": {"class": "message", "wrapper": "FloatValue"}
+        }
+      },
+      "ColorInfo": {
+        "message": "google.cloud.vision.v1.ColorInfo",
+        "members": {
+          "color": {"class": "message"},
+          "score": {"class": "scalar"},
+          "pixelFraction": {"class": "scalar"}
+        }
+      },
+      "CropHint": {
+        "message": "google.cloud.vision.v1.CropHint",
+        "members": {
+          "importanceFraction": {"class": "scalar"},
+          "boundingPoly": {"class": "message"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "CropHintsAnnotation": {
+        "message": "google.cloud.vision.v1.CropHintsAnnotation",
+        "members": {
+          "cropHints": {"class": "repeated"}
+        }
+      },
+      "CropHintsParams": {
+        "message": "google.cloud.vision.v1.CropHintsParams",
+        "members": {
+          "aspectRatios": {"class": "repeated"}
+        }
+      },
+      "DetectedBreak": {
+        "message": "google.cloud.vision.v1.TextAnnotation.DetectedBreak",
+        "members": {
+          "type": {"class": "enum", "zero": "UNKNOWN"},
+          "isPrefix": {"class": "scalar"}
+        }
+      },
+      "DetectedLanguage": {
+        "message": "google.cloud.vision.v1.TextAnnotation.DetectedLanguage",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "DominantColorsAnnotation": {
+        "message": "google.cloud.vision.v1.DominantColorsAnnotation",
+        "members": {
+          "colors": {"class": "repeated"}
+        }
+      },
+      "EntityAnnotation": {
+        "message": "google.cloud.vision.v1.EntityAnnotation",
+        "members": {
+          "topicality": {"class": "scalar"},
+          "locations": {"class": "repeated"},
+          "boundingPoly": {"class": "message"},
+          "mid": {"class": "scalar"},
+          "properties": {"class": "repeated"},
+          "locale": {"class": "scalar"},
+          "confidence": {"class": "scalar"},
+          "score": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "FaceAnnotation": {
+        "message": "google.cloud.vision.v1.FaceAnnotation",
+        "members": {
+          "fdBoundingPoly": {"class": "message"},
+          "blurredLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "underExposedLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "landmarks": {"class": "repeated"},
+          "panAngle": {"class": "scalar"},
+          "tiltAngle": {"class": "scalar"},
+          "rollAngle": {"class": "scalar"},
+          "angerLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "detectionConfidence": {"class": "scalar"},
+          "joyLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "boundingPoly": {"class": "message"},
+          "headwearLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "landmarkingConfidence": {"class": "scalar"},
+          "surpriseLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "sorrowLikelihood": {"class": "enum", "zero": "UNKNOWN"}
+        }
+      },
+      "Feature": {
+        "message": "google.cloud.vision.v1.Feature",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "model": {"class": "scalar"},
+          "maxResults": {"class": "scalar"}
+        }
+      },
+      "GcsDestination": {
+        "message": "google.cloud.vision.v1.GcsDestination",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GcsSource": {
+        "message": "google.cloud.vision.v1.GcsSource",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1AnnotateFileResponse": {
+        "message": null,
+        "unmatched": ["error", "inputConfig", "responses", "totalPages"]
+      },
+      "GoogleCloudVisionV1p1beta1AnnotateImageResponse": {
+        "message": "google.cloud.vision.v1p1beta1.AnnotateImageResponse",
+        "members": {
+          "logoAnnotations": {"class": "repeated"},
+          "imagePropertiesAnnotation": {"class": "message"},
+          "textAnnotations": {"class": "repeated"},
+          "landmarkAnnotations": {"class": "repeated"},
+          "cropHintsAnnotation": {"class": "message"},
+          "labelAnnotations": {"class": "repeated"},
+          "webDetection": {"class": "message"},
+          "safeSearchAnnotation": {"class": "message"},
+          "fullTextAnnotation": {"class": "message"},
+          "error": {"class": "message"},
+          "faceAnnotations": {"class": "repeated"}
+        },
+        "unmatched": ["context", "localizedObjectAnnotations", "productSearchResults"]
+      },
+      "GoogleCloudVisionV1p1beta1AsyncAnnotateFileResponse": {
+        "message": null,
+        "unmatched": ["outputConfig"]
+      },
+      "GoogleCloudVisionV1p1beta1AsyncBatchAnnotateFilesResponse": {
+        "message": null,
+        "unmatched": ["responses"]
+      },
+      "GoogleCloudVisionV1p1beta1Block": {
+        "message": "google.cloud.vision.v1p1beta1.Block",
+        "members": {
+          "boundingBox": {"class": "message"},
+          "blockType": {"class": "enum", "zero": "UNKNOWN"},
+          "confidence": {"class": "scalar"},
+          "paragraphs": {"class": "repeated"},
+          "property": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1BoundingPoly": {
+        "message": "google.cloud.vision.v1p1beta1.BoundingPoly",
+        "members": {
+          "vertices": {"class": "repeated"}
+        },
+        "unmatched": ["normalizedVertices"]
+      },
+      "GoogleCloudVisionV1p1beta1ColorInfo": {
+        "message": "google.cloud.vision.v1p1beta1.ColorInfo",
+        "members": {
+          "color": {"class": "message"},
+          "score": {"class": "scalar"},
+          "pixelFraction": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1CropHint": {
+        "message": "google.cloud.vision.v1p1beta1.CropHint",
+        "members": {
+          "importanceFraction": {"class": "scalar"},
+          "confidence": {"class": "scalar"},
+          "boundingPoly": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1CropHintsAnnotation": {
+        "message": "google.cloud.vision.v1p1beta1.CropHintsAnnotation",
+        "members": {
+          "cropHints": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1DominantColorsAnnotation": {
+        "message": "google.cloud.vision.v1p1beta1.DominantColorsAnnotation",
+        "members": {
+          "colors": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1EntityAnnotation": {
+        "message": "google.cloud.vision.v1p1beta1.EntityAnnotation",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "boundingPoly": {"class": "message"},
+          "locale": {"class": "scalar"},
+          "mid": {"class": "scalar"},
+          "properties": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "topicality": {"class": "scalar"},
+          "score": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1FaceAnnotation": {
+        "message": "google.cloud.vision.v1p1beta1.FaceAnnotation",
+        "members": {
+          "blurredLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "headwearLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "fdBoundingPoly": {"class": "message"},
+          "joyLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "surpriseLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "panAngle": {"class": "scalar"},
+          "boundingPoly": {"class": "message"},
+          "rollAngle": {"class": "scalar"},
+          "tiltAngle": {"class": "scalar"},
+          "detectionConfidence": {"class": "scalar"},
+          "sorrowLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "landmarks": {"class": "repeated"},
+          "underExposedLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "landmarkingConfidence": {"class": "scalar"},
+          "angerLikelihood": {"class": "enum", "zero": "UNKNOWN"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1FaceAnnotationLandmark": {
+        "message": "google.cloud.vision.v1p1beta1.FaceAnnotation.Landmark",
+        "members": {
+          "type": {"class": "enum", "zero": "UNKNOWN_LANDMARK"},
+          "position": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1GcsDestination": {
+        "message": null,
+        "unmatched": ["uri"]
+      },
+      "GoogleCloudVisionV1p1beta1GcsSource": {
+        "message": null,
+        "unmatched": ["uri"]
+      },
+      "GoogleCloudVisionV1p1beta1ImageAnnotationContext": {
+        "message": null,
+        "unmatched": ["pageNumber", "uri"]
+      },
+      "GoogleCloudVisionV1p1beta1ImageProperties": {
+        "message": "google.cloud.vision.v1p1beta1.ImageProperties",
+        "members": {
+          "dominantColors": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1InputConfig": {
+        "message": null,
+        "unmatched": ["content", "gcsSource", "mimeType"]
+      },
+      "GoogleCloudVisionV1p1beta1LocalizedObjectAnnotation": {
+        "message": null,
+        "unmatched": ["boundingPoly", "languageCode", "mid", "name", "score"]
+      },
+      "GoogleCloudVisionV1p1beta1LocationInfo": {
+        "message": "google.cloud.vision.v1p1beta1.LocationInfo",
+        "members": {
+          "latLng": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1NormalizedVertex": {
+        "message": null,
+        "unmatched": ["x", "y"]
+      },
+      "GoogleCloudVisionV1p1beta1OperationMetadata": {
+        "message": null,
+        "unmatched": ["createTime", "state", "updateTime"]
+      },
+      "GoogleCloudVisionV1p1beta1OutputConfig": {
+        "message": null,
+        "unmatched": ["batchSize", "gcsDestination"]
+      },
+      "GoogleCloudVisionV1p1beta1Page": {
+        "message": "google.cloud.vision.v1p1beta1.Page",
+        "members": {
+          "height": {"class": "scalar"},
+          "blocks": {"class": "repeated"},
+          "property": {"class": "message"},
+          "confidence": {"class": "scalar"},
+          "width": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1Paragraph": {
+        "message": "google.cloud.vision.v1p1beta1.Paragraph",
+        "members": {
+          "property": {"class": "message"},
+          "confidence": {"class": "scalar"},
+          "words": {"class": "repeated"},
+          "boundingBox": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1Position": {
+        "message": "google.cloud.vision.v1p1beta1.Position",
+        "members": {
+          "z": {"class": "scalar"},
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1Product": {
+        "message": null,
+        "unmatched": ["description", "displayName", "name", "productCategory", "productLabels"]
+      },
+      "GoogleCloudVisionV1p1beta1ProductKeyValue": {
+        "message": null,
+        "unmatched": ["key", "value"]
+      },
+      "GoogleCloudVisionV1p1beta1ProductSearchResults": {
+        "message": null,
+        "unmatched": ["indexTime", "productGroupedResults", "results"]
+      },
+      "GoogleCloudVisionV1p1beta1ProductSearchResultsGroupedResult": {
+        "message": null,
+        "unmatched": ["boundingPoly", "objectAnnotations", "results"]
+      },
+      "GoogleCloudVisionV1p1beta1ProductSearchResultsObjectAnnotation": {
+        "message": null,
+        "unmatched": ["languageCode", "mid", "name", "score"]
+      },
+      "GoogleCloudVisionV1p1beta1ProductSearchResultsResult": {
+        "message": null,
+        "unmatched": ["image", "product", "score"]
+      },
+      "GoogleCloudVisionV1p1beta1Property": {
+        "message": "google.cloud.vision.v1p1beta1.Property",
+        "members": {
+          "name": {"class": "scalar"},
+          "uint64Value": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1SafeSearchAnnotation": {
+        "message": "google.cloud.vision.v1p1beta1.SafeSearchAnnotation",
+        "members": {
+          "medical": {"class": "enum", "zero": "UNKNOWN"},
+          "racy": {"class": "enum", "zero": "UNKNOWN"},
+          "spoof": {"class": "enum", "zero": "UNKNOWN"},
+          "adult": {"class": "enum", "zero": "UNKNOWN"},
+          "violence": {"class": "enum", "zero": "UNKNOWN"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1Symbol": {
+        "message": "google.cloud.vision.v1p1beta1.Symbol",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "property": {"class": "message"},
+          "text": {"class": "scalar"},
+          "boundingBox": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1TextAnnotation": {
+        "message": "google.cloud.vision.v1p1beta1.TextAnnotation",
+        "members": {
+          "text": {"class": "scalar"},
+          "pages": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1TextAnnotationDetectedBreak": {
+        "message": "google.cloud.vision.v1p1beta1.TextAnnotation.DetectedBreak",
+        "members": {
+          "type": {"class": "enum", "zero": "UNKNOWN"},
+          "isPrefix": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1TextAnnotationDetectedLanguage": {
+        "message": "google.cloud.vision.v1p1beta1.TextAnnotation.DetectedLanguage",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1TextAnnotationTextProperty": {
+        "message": "google.cloud.vision.v1p1beta1.TextAnnotation.TextProperty",
+        "members": {
+          "detectedLanguages": {"class": "repeated"},
+          "detectedBreak": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1Vertex": {
+        "message": "google.cloud.vision.v1p1beta1.Vertex",
+        "members": {
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1WebDetection": {
+        "message": "google.cloud.vision.v1p1beta1.WebDetection",
+        "members": {
+          "partialMatchingImages": {"class": "repeated"},
+          "visuallySimilarImages": {"class": "repeated"},
+          "bestGuessLabels": {"class": "repeated"},
+          "webEntities": {"class": "repeated"},
+          "fullMatchingImages": {"class": "repeated"},
+          "pagesWithMatchingImages": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1WebDetectionWebEntity": {
+        "message": "google.cloud.vision.v1p1beta1.WebDetection.WebEntity",
+        "members": {
+          "score": {"class": "scalar"},
+          "entityId": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1WebDetectionWebImage": {
+        "message": "google.cloud.vision.v1p1beta1.WebDetection.WebImage",
+        "members": {
+          "url": {"class": "scalar"},
+          "score": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1WebDetectionWebLabel": {
+        "message": "google.cloud.vision.v1p1beta1.WebDetection.WebLabel",
+        "members": {
+          "label": {"class": "scalar"},
+          "languageCode": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1WebDetectionWebPage": {
+        "message": "google.cloud.vision.v1p1beta1.WebDetection.WebPage",
+        "members": {
+          "score": {"class": "scalar"},
+          "pageTitle": {"class": "scalar"},
+          "partialMatchingImages": {"class": "repeated"},
+          "url": {"class": "scalar"},
+          "fullMatchingImages": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p1beta1Word": {
+        "message": "google.cloud.vision.v1p1beta1.Word",
+        "members": {
+          "boundingBox": {"class": "message"},
+          "confidence": {"class": "scalar"},
+          "symbols": {"class": "repeated"},
+          "property": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1AnnotateFileResponse": {
+        "message": "google.cloud.vision.v1p2beta1.AnnotateFileResponse",
+        "members": {
+          "inputConfig": {"class": "message"},
+          "responses": {"class": "repeated"}
+        },
+        "unmatched": ["error", "totalPages"]
+      },
+      "GoogleCloudVisionV1p2beta1AnnotateImageResponse": {
+        "message": "google.cloud.vision.v1p2beta1.AnnotateImageResponse",
+        "members": {
+          "logoAnnotations": {"class": "repeated"},
+          "cropHintsAnnotation": {"class": "message"},
+          "landmarkAnnotations": {"class": "repeated"},
+          "labelAnnotations": {"class": "repeated"},
+          "textAnnotations": {"class": "repeated"},
+          "safeSearchAnnotation": {"class": "message"},
+          "imagePropertiesAnnotation": {"class": "message"},
+          "context": {"class": "message"},
+          "fullTextAnnotation": {"class": "message"},
+          "error": {"class": "message"},
+          "webDetection": {"class": "message"},
+          "faceAnnotations": {"class": "repeated"}
+        },
+        "unmatched": ["localizedObjectAnnotations", "productSearchResults"]
+      },
+      "GoogleCloudVisionV1p2beta1AsyncAnnotateFileResponse": {
+        "message": "google.cloud.vision.v1p2beta1.AsyncAnnotateFileResponse",
+        "members": {
+          "outputConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1AsyncBatchAnnotateFilesResponse": {
+        "message": "google.cloud.vision.v1p2beta1.AsyncBatchAnnotateFilesResponse",
+        "members": {
+          "responses": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1Block": {
+        "message": "google.cloud.vision.v1p2beta1.Block",
+        "members": {
+          "paragraphs": {"class": "repeated"},
+          "property": {"class": "message"},
+          "boundingBox": {"class": "message"},
+          "blockType": {"class": "enum", "zero": "UNKNOWN"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1BoundingPoly": {
+        "message": "google.cloud.vision.v1p2beta1.BoundingPoly",
+        "members": {
+          "normalizedVertices": {"class": "repeated"},
+          "vertices": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1ColorInfo": {
+        "message": "google.cloud.vision.v1p2beta1.ColorInfo",
+        "members": {
+          "color": {"class": "message"},
+          "score": {"class": "scalar"},
+          "pixelFraction": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1CropHint": {
+        "message": "google.cloud.vision.v1p2beta1.CropHint",
+        "members": {
+          "importanceFraction": {"class": "scalar"},
+          "boundingPoly": {"class": "message"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1CropHintsAnnotation": {
+        "message": "google.cloud.vision.v1p2beta1.CropHintsAnnotation",
+        "members": {
+          "cropHints": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1DominantColorsAnnotation": {
+        "message": "google.cloud.vision.v1p2beta1.DominantColorsAnnotation",
+        "members": {
+          "colors": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1EntityAnnotation": {
+        "message": "google.cloud.vision.v1p2beta1.EntityAnnotation",
+        "members": {
+          "boundingPoly": {"class": "message"},
+          "locations": {"class": "repeated"},
+          "properties": {"class": "repeated"},
+          "topicality": {"class": "scalar"},
+          "locale": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "mid": {"class": "scalar"},
+          "confidence": {"class": "scalar"},
+          "score": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1FaceAnnotation": {
+        "message": "google.cloud.vision.v1p2beta1.FaceAnnotation",
+        "members": {
+          "surpriseLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "tiltAngle": {"class": "scalar"},
+          "rollAngle": {"class": "scalar"},
+          "landmarkingConfidence": {"class": "scalar"},
+          "headwearLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "detectionConfidence": {"class": "scalar"},
+          "landmarks": {"class": "repeated"},
+          "blurredLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "panAngle": {"class": "scalar"},
+          "fdBoundingPoly": {"class": "message"},
+          "angerLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "sorrowLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "joyLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "underExposedLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "boundingPoly": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1FaceAnnotationLandmark": {
+        "message": "google.cloud.vision.v1p2beta1.FaceAnnotation.Landmark",
+        "members": {
+          "type": {"class": "enum", "zero": "UNKNOWN_LANDMARK"},
+          "position": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1GcsDestination": {
+        "message": "google.cloud.vision.v1p2beta1.GcsDestination",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1GcsSource": {
+        "message": "google.cloud.vision.v1p2beta1.GcsSource",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1ImageAnnotationContext": {
+        "message": "google.cloud.vision.v1p2beta1.ImageAnnotationContext",
+        "members": {
+          "pageNumber": {"class": "scalar"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1ImageProperties": {
+        "message": "google.cloud.vision.v1p2beta1.ImageProperties",
+        "members": {
+          "dominantColors": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1InputConfig": {
+        "message": "google.cloud.vision.v1p2beta1.InputConfig",
+        "members": {
+          "mimeType": {"class": "scalar"},
+          "gcsSource": {"class": "message"}
+        },
+        "unmatched": ["content"]
+      },
+      "GoogleCloudVisionV1p2beta1LocalizedObjectAnnotation": {
+        "message": null,
+        "unmatched": ["boundingPoly", "languageCode", "mid", "name", "score"]
+      },
+      "GoogleCloudVisionV1p2beta1LocationInfo": {
+        "message": "google.cloud.vision.v1p2beta1.LocationInfo",
+        "members": {
+          "latLng": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1NormalizedVertex": {
+        "message": "google.cloud.vision.v1p2beta1.NormalizedVertex",
+        "members": {
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1OperationMetadata": {
+        "message": "google.cloud.vision.v1p2beta1.OperationMetadata",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1OutputConfig": {
+        "message": "google.cloud.vision.v1p2beta1.OutputConfig",
+        "members": {
+          "gcsDestination": {"class": "message"},
+          "batchSize": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1Page": {
+        "message": "google.cloud.vision.v1p2beta1.Page",
+        "members": {
+          "property": {"class": "message"},
+          "height": {"class": "scalar"},
+          "blocks": {"class": "repeated"},
+          "width": {"class": "scalar"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1Paragraph": {
+        "message": "google.cloud.vision.v1p2beta1.Paragraph",
+        "members": {
+          "words": {"class": "repeated"},
+          "boundingBox": {"class": "message"},
+          "property": {"class": "message"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1Position": {
+        "message": "google.cloud.vision.v1p2beta1.Position",
+        "members": {
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"},
+          "z": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1Product": {
+        "message": null,
+        "unmatched": ["description", "displayName", "name", "productCategory", "productLabels"]
+      },
+      "GoogleCloudVisionV1p2beta1ProductKeyValue": {
+        "message": null,
+        "unmatched": ["key", "value"]
+      },
+      "GoogleCloudVisionV1p2beta1ProductSearchResults": {
+        "message": null,
+        "unmatched": ["indexTime", "productGroupedResults", "results"]
+      },
+      "GoogleCloudVisionV1p2beta1ProductSearchResultsGroupedResult": {
+        "message": null,
+        "unmatched": ["boundingPoly", "objectAnnotations", "results"]
+      },
+      "GoogleCloudVisionV1p2beta1ProductSearchResultsObjectAnnotation": {
+        "message": null,
+        "unmatched": ["languageCode", "mid", "name", "score"]
+      },
+      "GoogleCloudVisionV1p2beta1ProductSearchResultsResult": {
+        "message": null,
+        "unmatched": ["image", "product", "score"]
+      },
+      "GoogleCloudVisionV1p2beta1Property": {
+        "message": "google.cloud.vision.v1p2beta1.Property",
+        "members": {
+          "name": {"class": "scalar"},
+          "value": {"class": "scalar"},
+          "uint64Value": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1SafeSearchAnnotation": {
+        "message": "google.cloud.vision.v1p2beta1.SafeSearchAnnotation",
+        "members": {
+          "violence": {"class": "enum", "zero": "UNKNOWN"},
+          "medical": {"class": "enum", "zero": "UNKNOWN"},
+          "racy": {"class": "enum", "zero": "UNKNOWN"},
+          "adult": {"class": "enum", "zero": "UNKNOWN"},
+          "spoof": {"class": "enum", "zero": "UNKNOWN"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1Symbol": {
+        "message": "google.cloud.vision.v1p2beta1.Symbol",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "property": {"class": "message"},
+          "boundingBox": {"class": "message"},
+          "text": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1TextAnnotation": {
+        "message": "google.cloud.vision.v1p2beta1.TextAnnotation",
+        "members": {
+          "text": {"class": "scalar"},
+          "pages": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1TextAnnotationDetectedBreak": {
+        "message": "google.cloud.vision.v1p2beta1.TextAnnotation.DetectedBreak",
+        "members": {
+          "isPrefix": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "UNKNOWN"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1TextAnnotationDetectedLanguage": {
+        "message": "google.cloud.vision.v1p2beta1.TextAnnotation.DetectedLanguage",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1TextAnnotationTextProperty": {
+        "message": "google.cloud.vision.v1p2beta1.TextAnnotation.TextProperty",
+        "members": {
+          "detectedLanguages": {"class": "repeated"},
+          "detectedBreak": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1Vertex": {
+        "message": "google.cloud.vision.v1p2beta1.Vertex",
+        "members": {
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1WebDetection": {
+        "message": "google.cloud.vision.v1p2beta1.WebDetection",
+        "members": {
+          "bestGuessLabels": {"class": "repeated"},
+          "pagesWithMatchingImages": {"class": "repeated"},
+          "webEntities": {"class": "repeated"},
+          "partialMatchingImages": {"class": "repeated"},
+          "visuallySimilarImages": {"class": "repeated"},
+          "fullMatchingImages": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1WebDetectionWebEntity": {
+        "message": "google.cloud.vision.v1p2beta1.WebDetection.WebEntity",
+        "members": {
+          "description": {"class": "scalar"},
+          "score": {"class": "scalar"},
+          "entityId": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1WebDetectionWebImage": {
+        "message": "google.cloud.vision.v1p2beta1.WebDetection.WebImage",
+        "members": {
+          "score": {"class": "scalar"},
+          "url": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1WebDetectionWebLabel": {
+        "message": "google.cloud.vision.v1p2beta1.WebDetection.WebLabel",
+        "members": {
+          "label": {"class": "scalar"},
+          "languageCode": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1WebDetectionWebPage": {
+        "message": "google.cloud.vision.v1p2beta1.WebDetection.WebPage",
+        "members": {
+          "pageTitle": {"class": "scalar"},
+          "url": {"class": "scalar"},
+          "score": {"class": "scalar"},
+          "fullMatchingImages": {"class": "repeated"},
+          "partialMatchingImages": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p2beta1Word": {
+        "message": "google.cloud.vision.v1p2beta1.Word",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "boundingBox": {"class": "message"},
+          "symbols": {"class": "repeated"},
+          "property": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1AnnotateFileResponse": {
+        "message": "google.cloud.vision.v1p3beta1.AnnotateFileResponse",
+        "members": {
+          "inputConfig": {"class": "message"},
+          "responses": {"class": "repeated"}
+        },
+        "unmatched": ["error", "totalPages"]
+      },
+      "GoogleCloudVisionV1p3beta1AnnotateImageResponse": {
+        "message": "google.cloud.vision.v1p3beta1.AnnotateImageResponse",
+        "members": {
+          "safeSearchAnnotation": {"class": "message"},
+          "faceAnnotations": {"class": "repeated"},
+          "productSearchResults": {"class": "message"},
+          "error": {"class": "message"},
+          "textAnnotations": {"class": "repeated"},
+          "fullTextAnnotation": {"class": "message"},
+          "localizedObjectAnnotations": {"class": "repeated"},
+          "labelAnnotations": {"class": "repeated"},
+          "context": {"class": "message"},
+          "webDetection": {"class": "message"},
+          "imagePropertiesAnnotation": {"class": "message"},
+          "landmarkAnnotations": {"class": "repeated"},
+          "logoAnnotations": {"class": "repeated"},
+          "cropHintsAnnotation": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1AsyncAnnotateFileResponse": {
+        "message": "google.cloud.vision.v1p3beta1.AsyncAnnotateFileResponse",
+        "members": {
+          "outputConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1AsyncBatchAnnotateFilesResponse": {
+        "message": "google.cloud.vision.v1p3beta1.AsyncBatchAnnotateFilesResponse",
+        "members": {
+          "responses": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1BatchOperationMetadata": {
+        "message": "google.cloud.vision.v1p3beta1.BatchOperationMetadata",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "submitTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1Block": {
+        "message": "google.cloud.vision.v1p3beta1.Block",
+        "members": {
+          "boundingBox": {"class": "message"},
+          "blockType": {"class": "enum", "zero": "UNKNOWN"},
+          "confidence": {"class": "scalar"},
+          "property": {"class": "message"},
+          "paragraphs": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1BoundingPoly": {
+        "message": "google.cloud.vision.v1p3beta1.BoundingPoly",
+        "members": {
+          "vertices": {"class": "repeated"},
+          "normalizedVertices": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1ColorInfo": {
+        "message": "google.cloud.vision.v1p3beta1.ColorInfo",
+        "members": {
+          "pixelFraction": {"class": "scalar"},
+          "color": {"class": "message"},
+          "score": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1CropHint": {
+        "message": "google.cloud.vision.v1p3beta1.CropHint",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "importanceFraction": {"class": "scalar"},
+          "boundingPoly": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1CropHintsAnnotation": {
+        "message": "google.cloud.vision.v1p3beta1.CropHintsAnnotation",
+        "members": {
+          "cropHints": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1DominantColorsAnnotation": {
+        "message": "google.cloud.vision.v1p3beta1.DominantColorsAnnotation",
+        "members": {
+          "colors": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1EntityAnnotation": {
+        "message": "google.cloud.vision.v1p3beta1.EntityAnnotation",
+        "members": {
+          "properties": {"class": "repeated"},
+          "score": {"class": "scalar"},
+          "topicality": {"class": "scalar"},
+          "mid": {"class": "scalar"},
+          "locale": {"class": "scalar"},
+          "boundingPoly": {"class": "message"},
+          "description": {"class": "scalar"},
+          "locations": {"class": "repeated"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1FaceAnnotation": {
+        "message": "google.cloud.vision.v1p3beta1.FaceAnnotation",
+        "members": {
+          "tiltAngle": {"class": "scalar"},
+          "rollAngle": {"class": "scalar"},
+          "panAngle": {"class": "scalar"},
+          "fdBoundingPoly": {"class": "message"},
+          "joyLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "sorrowLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "angerLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "landmarks": {"class": "repeated"},
+          "boundingPoly": {"class": "message"},
+          "surpriseLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "blurredLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "landmarkingConfidence": {"class": "scalar"},
+          "underExposedLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "detectionConfidence": {"class": "scalar"},
+          "headwearLikelihood": {"class": "enum", "zero": "UNKNOWN"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1FaceAnnotationLandmark": {
+        "message": "google.cloud.vision.v1p3beta1.FaceAnnotation.Landmark",
+        "members": {
+          "type": {"class": "enum", "zero": "UNKNOWN_LANDMARK"},
+          "position": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1GcsDestination": {
+        "message": "google.cloud.vision.v1p3beta1.GcsDestination",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1GcsSource": {
+        "message": "google.cloud.vision.v1p3beta1.GcsSource",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1ImageAnnotationContext": {
+        "message": "google.cloud.vision.v1p3beta1.ImageAnnotationContext",
+        "members": {
+          "pageNumber": {"class": "scalar"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1ImageProperties": {
+        "message": "google.cloud.vision.v1p3beta1.ImageProperties",
+        "members": {
+          "dominantColors": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1ImportProductSetsResponse": {
+        "message": "google.cloud.vision.v1p3beta1.ImportProductSetsResponse",
+        "members": {
+          "statuses": {"class": "repeated"},
+          "referenceImages": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1InputConfig": {
+        "message": "google.cloud.vision.v1p3beta1.InputConfig",
+        "members": {
+          "gcsSource": {"class": "message"},
+          "mimeType": {"class": "scalar"}
+        },
+        "unmatched": ["content"]
+      },
+      "GoogleCloudVisionV1p3beta1LocalizedObjectAnnotation": {
+        "message": "google.cloud.vision.v1p3beta1.LocalizedObjectAnnotation",
+        "members": {
+          "score": {"class": "scalar"},
+          "languageCode": {"class": "scalar"},
+          "mid": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "boundingPoly": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1LocationInfo": {
+        "message": "google.cloud.vision.v1p3beta1.LocationInfo",
+        "members": {
+          "latLng": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1NormalizedVertex": {
+        "message": "google.cloud.vision.v1p3beta1.NormalizedVertex",
+        "members": {
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1OperationMetadata": {
+        "message": "google.cloud.vision.v1p3beta1.OperationMetadata",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1OutputConfig": {
+        "message": "google.cloud.vision.v1p3beta1.OutputConfig",
+        "members": {
+          "batchSize": {"class": "scalar"},
+          "gcsDestination": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1Page": {
+        "message": "google.cloud.vision.v1p3beta1.Page",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "height": {"class": "scalar"},
+          "blocks": {"class": "repeated"},
+          "width": {"class": "scalar"},
+          "property": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1Paragraph": {
+        "message": "google.cloud.vision.v1p3beta1.Paragraph",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "boundingBox": {"class": "message"},
+          "property": {"class": "message"},
+          "words": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1Position": {
+        "message": "google.cloud.vision.v1p3beta1.Position",
+        "members": {
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"},
+          "z": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1Product": {
+        "message": "google.cloud.vision.v1p3beta1.Product",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "productCategory": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "productLabels": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1ProductKeyValue": {
+        "message": "google.cloud.vision.v1p3beta1.Product.KeyValue",
+        "members": {
+          "key": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1ProductSearchResults": {
+        "message": "google.cloud.vision.v1p3beta1.ProductSearchResults",
+        "members": {
+          "productGroupedResults": {"class": "repeated"},
+          "results": {"class": "repeated"},
+          "indexTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1ProductSearchResultsGroupedResult": {
+        "message": "google.cloud.vision.v1p3beta1.ProductSearchResults.GroupedResult",
+        "members": {
+          "results": {"class": "repeated"},
+          "objectAnnotations": {"class": "repeated"},
+          "boundingPoly": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1ProductSearchResultsObjectAnnotation": {
+        "message": "google.cloud.vision.v1p3beta1.ProductSearchResults.ObjectAnnotation",
+        "members": {
+          "mid": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "score": {"class": "scalar"},
+          "languageCode": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1ProductSearchResultsResult": {
+        "message": "google.cloud.vision.v1p3beta1.ProductSearchResults.Result",
+        "members": {
+          "product": {"class": "message"},
+          "score": {"class": "scalar"},
+          "image": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1Property": {
+        "message": "google.cloud.vision.v1p3beta1.Property",
+        "members": {
+          "uint64Value": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1ReferenceImage": {
+        "message": "google.cloud.vision.v1p3beta1.ReferenceImage",
+        "members": {
+          "boundingPolys": {"class": "repeated"},
+          "uri": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1SafeSearchAnnotation": {
+        "message": "google.cloud.vision.v1p3beta1.SafeSearchAnnotation",
+        "members": {
+          "violence": {"class": "enum", "zero": "UNKNOWN"},
+          "adult": {"class": "enum", "zero": "UNKNOWN"},
+          "racy": {"class": "enum", "zero": "UNKNOWN"},
+          "spoof": {"class": "enum", "zero": "UNKNOWN"},
+          "medical": {"class": "enum", "zero": "UNKNOWN"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1Symbol": {
+        "message": "google.cloud.vision.v1p3beta1.Symbol",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "text": {"class": "scalar"},
+          "property": {"class": "message"},
+          "boundingBox": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1TextAnnotation": {
+        "message": "google.cloud.vision.v1p3beta1.TextAnnotation",
+        "members": {
+          "pages": {"class": "repeated"},
+          "text": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1TextAnnotationDetectedBreak": {
+        "message": "google.cloud.vision.v1p3beta1.TextAnnotation.DetectedBreak",
+        "members": {
+          "type": {"class": "enum", "zero": "UNKNOWN"},
+          "isPrefix": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1TextAnnotationDetectedLanguage": {
+        "message": "google.cloud.vision.v1p3beta1.TextAnnotation.DetectedLanguage",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1TextAnnotationTextProperty": {
+        "message": "google.cloud.vision.v1p3beta1.TextAnnotation.TextProperty",
+        "members": {
+          "detectedBreak": {"class": "message"},
+          "detectedLanguages": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1Vertex": {
+        "message": "google.cloud.vision.v1p3beta1.Vertex",
+        "members": {
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1WebDetection": {
+        "message": "google.cloud.vision.v1p3beta1.WebDetection",
+        "members": {
+          "bestGuessLabels": {"class": "repeated"},
+          "partialMatchingImages": {"class": "repeated"},
+          "visuallySimilarImages": {"class": "repeated"},
+          "fullMatchingImages": {"class": "repeated"},
+          "pagesWithMatchingImages": {"class": "repeated"},
+          "webEntities": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1WebDetectionWebEntity": {
+        "message": "google.cloud.vision.v1p3beta1.WebDetection.WebEntity",
+        "members": {
+          "entityId": {"class": "scalar"},
+          "score": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1WebDetectionWebImage": {
+        "message": "google.cloud.vision.v1p3beta1.WebDetection.WebImage",
+        "members": {
+          "score": {"class": "scalar"},
+          "url": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1WebDetectionWebLabel": {
+        "message": "google.cloud.vision.v1p3beta1.WebDetection.WebLabel",
+        "members": {
+          "label": {"class": "scalar"},
+          "languageCode": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1WebDetectionWebPage": {
+        "message": "google.cloud.vision.v1p3beta1.WebDetection.WebPage",
+        "members": {
+          "pageTitle": {"class": "scalar"},
+          "partialMatchingImages": {"class": "repeated"},
+          "fullMatchingImages": {"class": "repeated"},
+          "score": {"class": "scalar"},
+          "url": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p3beta1Word": {
+        "message": "google.cloud.vision.v1p3beta1.Word",
+        "members": {
+          "boundingBox": {"class": "message"},
+          "symbols": {"class": "repeated"},
+          "property": {"class": "message"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1AnnotateFileResponse": {
+        "message": "google.cloud.vision.v1p4beta1.AnnotateFileResponse",
+        "members": {
+          "inputConfig": {"class": "message"},
+          "responses": {"class": "repeated"},
+          "error": {"class": "message"},
+          "totalPages": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1AnnotateImageResponse": {
+        "message": "google.cloud.vision.v1p4beta1.AnnotateImageResponse",
+        "members": {
+          "webDetection": {"class": "message"},
+          "imagePropertiesAnnotation": {"class": "message"},
+          "faceAnnotations": {"class": "repeated"},
+          "error": {"class": "message"},
+          "labelAnnotations": {"class": "repeated"},
+          "localizedObjectAnnotations": {"class": "repeated"},
+          "textAnnotations": {"class": "repeated"},
+          "landmarkAnnotations": {"class": "repeated"},
+          "context": {"class": "message"},
+          "productSearchResults": {"class": "message"},
+          "cropHintsAnnotation": {"class": "message"},
+          "fullTextAnnotation": {"class": "message"},
+          "logoAnnotations": {"class": "repeated"},
+          "safeSearchAnnotation": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1AsyncAnnotateFileResponse": {
+        "message": "google.cloud.vision.v1p4beta1.AsyncAnnotateFileResponse",
+        "members": {
+          "outputConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1AsyncBatchAnnotateFilesResponse": {
+        "message": "google.cloud.vision.v1p4beta1.AsyncBatchAnnotateFilesResponse",
+        "members": {
+          "responses": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1AsyncBatchAnnotateImagesResponse": {
+        "message": "google.cloud.vision.v1p4beta1.AsyncBatchAnnotateImagesResponse",
+        "members": {
+          "outputConfig": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1BatchAnnotateFilesResponse": {
+        "message": "google.cloud.vision.v1p4beta1.BatchAnnotateFilesResponse",
+        "members": {
+          "responses": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1BatchOperationMetadata": {
+        "message": "google.cloud.vision.v1p4beta1.BatchOperationMetadata",
+        "members": {
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "submitTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1Block": {
+        "message": "google.cloud.vision.v1p4beta1.Block",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "paragraphs": {"class": "repeated"},
+          "boundingBox": {"class": "message"},
+          "property": {"class": "message"},
+          "blockType": {"class": "enum", "zero": "UNKNOWN"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1BoundingPoly": {
+        "message": "google.cloud.vision.v1p4beta1.BoundingPoly",
+        "members": {
+          "vertices": {"class": "repeated"},
+          "normalizedVertices": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1Celebrity": {
+        "message": "google.cloud.vision.v1p4beta1.Celebrity",
+        "members": {
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1ColorInfo": {
+        "message": "google.cloud.vision.v1p4beta1.ColorInfo",
+        "members": {
+          "pixelFraction": {"class": "scalar"},
+          "color": {"class": "message"},
+          "score": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1CropHint": {
+        "message": "google.cloud.vision.v1p4beta1.CropHint",
+        "members": {
+          "importanceFraction": {"class": "scalar"},
+          "boundingPoly": {"class": "message"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1CropHintsAnnotation": {
+        "message": "google.cloud.vision.v1p4beta1.CropHintsAnnotation",
+        "members": {
+          "cropHints": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1DominantColorsAnnotation": {
+        "message": "google.cloud.vision.v1p4beta1.DominantColorsAnnotation",
+        "members": {
+          "colors": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1EntityAnnotation": {
+        "message": "google.cloud.vision.v1p4beta1.EntityAnnotation",
+        "members": {
+          "description": {"class": "scalar"},
+          "mid": {"class": "scalar"},
+          "confidence": {"class": "scalar"},
+          "locations": {"class": "repeated"},
+          "score": {"class": "scalar"},
+          "locale": {"class": "scalar"},
+          "topicality": {"class": "scalar"},
+          "properties": {"class": "repeated"},
+          "boundingPoly": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1FaceAnnotation": {
+        "message": "google.cloud.vision.v1p4beta1.FaceAnnotation",
+        "members": {
+          "panAngle": {"class": "scalar"},
+          "angerLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "landmarks": {"class": "repeated"},
+          "fdBoundingPoly": {"class": "message"},
+          "tiltAngle": {"class": "scalar"},
+          "rollAngle": {"class": "scalar"},
+          "detectionConfidence": {"class": "scalar"},
+          "headwearLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "recognitionResult": {"class": "repeated"},
+          "joyLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "blurredLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "surpriseLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "boundingPoly": {"class": "message"},
+          "underExposedLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "sorrowLikelihood": {"class": "enum", "zero": "UNKNOWN"},
+          "landmarkingConfidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1FaceAnnotationLandmark": {
+        "message": "google.cloud.vision.v1p4beta1.FaceAnnotation.Landmark",
+        "members": {
+          "position": {"class": "message"},
+          "type": {"class": "enum", "zero": "UNKNOWN_LANDMARK"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1FaceRecognitionResult": {
+        "message": "google.cloud.vision.v1p4beta1.FaceRecognitionResult",
+        "members": {
+          "celebrity": {"class": "message"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1GcsDestination": {
+        "message": "google.cloud.vision.v1p4beta1.GcsDestination",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1GcsSource": {
+        "message": "google.cloud.vision.v1p4beta1.GcsSource",
+        "members": {
+          "uri": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1ImageAnnotationContext": {
+        "message": "google.cloud.vision.v1p4beta1.ImageAnnotationContext",
+        "members": {
+          "uri": {"class": "scalar"},
+          "pageNumber": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1ImageProperties": {
+        "message": "google.cloud.vision.v1p4beta1.ImageProperties",
+        "members": {
+          "dominantColors": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1ImportProductSetsResponse": {
+        "message": "google.cloud.vision.v1p4beta1.ImportProductSetsResponse",
+        "members": {
+          "statuses": {"class": "repeated"},
+          "referenceImages": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1InputConfig": {
+        "message": "google.cloud.vision.v1p4beta1.InputConfig",
+        "members": {
+          "content": {"class": "scalar"},
+          "mimeType": {"class": "scalar"},
+          "gcsSource": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1LocalizedObjectAnnotation": {
+        "message": "google.cloud.vision.v1p4beta1.LocalizedObjectAnnotation",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "mid": {"class": "scalar"},
+          "boundingPoly": {"class": "message"},
+          "score": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1LocationInfo": {
+        "message": "google.cloud.vision.v1p4beta1.LocationInfo",
+        "members": {
+          "latLng": {"class": "message"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1NormalizedVertex": {
+        "message": "google.cloud.vision.v1p4beta1.NormalizedVertex",
+        "members": {
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1OperationMetadata": {
+        "message": "google.cloud.vision.v1p4beta1.OperationMetadata",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1OutputConfig": {
+        "message": "google.cloud.vision.v1p4beta1.OutputConfig",
+        "members": {
+          "gcsDestination": {"class": "message"},
+          "batchSize": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1Page": {
+        "message": "google.cloud.vision.v1p4beta1.Page",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "property": {"class": "message"},
+          "height": {"class": "scalar"},
+          "blocks": {"class": "repeated"},
+          "width": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1Paragraph": {
+        "message": "google.cloud.vision.v1p4beta1.Paragraph",
+        "members": {
+          "property": {"class": "message"},
+          "boundingBox": {"class": "message"},
+          "words": {"class": "repeated"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1Position": {
+        "message": "google.cloud.vision.v1p4beta1.Position",
+        "members": {
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"},
+          "z": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1Product": {
+        "message": "google.cloud.vision.v1p4beta1.Product",
+        "members": {
+          "name": {"class": "scalar"},
+          "productCategory": {"class": "scalar"},
+          "productLabels": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1ProductKeyValue": {
+        "message": "google.cloud.vision.v1p4beta1.Product.KeyValue",
+        "members": {
+          "value": {"class": "scalar"},
+          "key": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1ProductSearchResults": {
+        "message": "google.cloud.vision.v1p4beta1.ProductSearchResults",
+        "members": {
+          "indexTime": {"class": "message", "wkt": "Timestamp"},
+          "results": {"class": "repeated"},
+          "productGroupedResults": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1ProductSearchResultsGroupedResult": {
+        "message": "google.cloud.vision.v1p4beta1.ProductSearchResults.GroupedResult",
+        "members": {
+          "results": {"class": "repeated"},
+          "boundingPoly": {"class": "message"},
+          "objectAnnotations": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1ProductSearchResultsObjectAnnotation": {
+        "message": "google.cloud.vision.v1p4beta1.ProductSearchResults.ObjectAnnotation",
+        "members": {
+          "mid": {"class": "scalar"},
+          "languageCode": {"class": "scalar"},
+          "score": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1ProductSearchResultsResult": {
+        "message": "google.cloud.vision.v1p4beta1.ProductSearchResults.Result",
+        "members": {
+          "product": {"class": "message"},
+          "score": {"class": "scalar"},
+          "image": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1Property": {
+        "message": "google.cloud.vision.v1p4beta1.Property",
+        "members": {
+          "name": {"class": "scalar"},
+          "uint64Value": {"class": "scalar"},
+          "value": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1ReferenceImage": {
+        "message": "google.cloud.vision.v1p4beta1.ReferenceImage",
+        "members": {
+          "uri": {"class": "scalar"},
+          "boundingPolys": {"class": "repeated"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1SafeSearchAnnotation": {
+        "message": "google.cloud.vision.v1p4beta1.SafeSearchAnnotation",
+        "members": {
+          "adult": {"class": "enum", "zero": "UNKNOWN"},
+          "spoof": {"class": "enum", "zero": "UNKNOWN"},
+          "violence": {"class": "enum", "zero": "UNKNOWN"},
+          "medical": {"class": "enum", "zero": "UNKNOWN"},
+          "racy": {"class": "enum", "zero": "UNKNOWN"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1Symbol": {
+        "message": "google.cloud.vision.v1p4beta1.Symbol",
+        "members": {
+          "property": {"class": "message"},
+          "boundingBox": {"class": "message"},
+          "confidence": {"class": "scalar"},
+          "text": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1TextAnnotation": {
+        "message": "google.cloud.vision.v1p4beta1.TextAnnotation",
+        "members": {
+          "pages": {"class": "repeated"},
+          "text": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1TextAnnotationDetectedBreak": {
+        "message": "google.cloud.vision.v1p4beta1.TextAnnotation.DetectedBreak",
+        "members": {
+          "isPrefix": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "UNKNOWN"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1TextAnnotationDetectedLanguage": {
+        "message": "google.cloud.vision.v1p4beta1.TextAnnotation.DetectedLanguage",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "confidence": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1TextAnnotationTextProperty": {
+        "message": "google.cloud.vision.v1p4beta1.TextAnnotation.TextProperty",
+        "members": {
+          "detectedBreak": {"class": "message"},
+          "detectedLanguages": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1Vertex": {
+        "message": "google.cloud.vision.v1p4beta1.Vertex",
+        "members": {
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1WebDetection": {
+        "message": "google.cloud.vision.v1p4beta1.WebDetection",
+        "members": {
+          "fullMatchingImages": {"class": "repeated"},
+          "webEntities": {"class": "repeated"},
+          "pagesWithMatchingImages": {"class": "repeated"},
+          "bestGuessLabels": {"class": "repeated"},
+          "partialMatchingImages": {"class": "repeated"},
+          "visuallySimilarImages": {"class": "repeated"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1WebDetectionWebEntity": {
+        "message": "google.cloud.vision.v1p4beta1.WebDetection.WebEntity",
+        "members": {
+          "entityId": {"class": "scalar"},
+          "score": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1WebDetectionWebImage": {
+        "message": "google.cloud.vision.v1p4beta1.WebDetection.WebImage",
+        "members": {
+          "url": {"class": "scalar"},
+          "score": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1WebDetectionWebLabel": {
+        "message": "google.cloud.vision.v1p4beta1.WebDetection.WebLabel",
+        "members": {
+          "label": {"class": "scalar"},
+          "languageCode": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1WebDetectionWebPage": {
+        "message": "google.cloud.vision.v1p4beta1.WebDetection.WebPage",
+        "members": {
+          "partialMatchingImages": {"class": "repeated"},
+          "pageTitle": {"class": "scalar"},
+          "score": {"class": "scalar"},
+          "fullMatchingImages": {"class": "repeated"},
+          "url": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudVisionV1p4beta1Word": {
+        "message": "google.cloud.vision.v1p4beta1.Word",
+        "members": {
+          "property": {"class": "message"},
+          "symbols": {"class": "repeated"},
+          "confidence": {"class": "scalar"},
+          "boundingBox": {"class": "message"}
+        }
+      },
+      "GroupedResult": {
+        "message": "google.cloud.vision.v1.ProductSearchResults.GroupedResult",
+        "members": {
+          "objectAnnotations": {"class": "repeated"},
+          "boundingPoly": {"class": "message"},
+          "results": {"class": "repeated"}
+        }
+      },
+      "Image": {
+        "message": "google.cloud.vision.v1.Image",
+        "members": {
+          "content": {"class": "scalar"},
+          "source": {"class": "message"}
+        }
+      },
+      "ImageAnnotationContext": {
+        "message": "google.cloud.vision.v1.ImageAnnotationContext",
+        "members": {
+          "uri": {"class": "scalar"},
+          "pageNumber": {"class": "scalar"}
+        }
+      },
+      "ImageContext": {
+        "message": "google.cloud.vision.v1.ImageContext",
+        "members": {
+          "productSearchParams": {"class": "message"},
+          "latLongRect": {"class": "message"},
+          "textDetectionParams": {"class": "message"},
+          "cropHintsParams": {"class": "message"},
+          "languageHints": {"class": "repeated"},
+          "webDetectionParams": {"class": "message"}
+        }
+      },
+      "ImageProperties": {
+        "message": "google.cloud.vision.v1.ImageProperties",
+        "members": {
+          "dominantColors": {"class": "message"}
+        }
+      },
+      "ImageSource": {
+        "message": "google.cloud.vision.v1.ImageSource",
+        "members": {
+          "imageUri": {"class": "scalar"},
+          "gcsImageUri": {"class": "scalar"}
+        }
+      },
+      "ImportProductSetsGcsSource": {
+        "message": "google.cloud.vision.v1.ImportProductSetsGcsSource",
+        "members": {
+          "csvFileUri": {"class": "scalar"}
+        }
+      },
+      "ImportProductSetsInputConfig": {
+        "message": "google.cloud.vision.v1.ImportProductSetsInputConfig",
+        "members": {
+          "gcsSource": {"class": "oneof", "oneof": "source"}
+        }
+      },
+      "ImportProductSetsRequest": {
+        "message": "google.cloud.vision.v1.ImportProductSetsRequest",
+        "members": {
+          "inputConfig": {"class": "message"}
+        }
+      },
+      "ImportProductSetsResponse": {
+        "message": "google.cloud.vision.v1.ImportProductSetsResponse",
+        "members": {
+          "statuses": {"class": "repeated"},
+          "referenceImages": {"class": "repeated"}
+        }
+      },
+      "InputConfig": {
+        "message": "google.cloud.vision.v1.InputConfig",
+        "members": {
+          "mimeType": {"class": "scalar"},
+          "gcsSource": {"class": "message"},
+          "content": {"class": "scalar"}
+        }
+      },
+      "KeyValue": {
+        "message": "google.cloud.vision.v1.Product.KeyValue",
+        "members": {
+          "value": {"class": "scalar"},
+          "key": {"class": "scalar"}
+        }
+      },
+      "Landmark": {
+        "message": "google.cloud.vision.v1.FaceAnnotation.Landmark",
+        "members": {
+          "position": {"class": "message"},
+          "type": {"class": "enum", "zero": "UNKNOWN_LANDMARK"}
+        }
+      },
+      "LatLng": {
+        "message": "google.type.LatLng",
+        "members": {
+          "latitude": {"class": "scalar"},
+          "longitude": {"class": "scalar"}
+        }
+      },
+      "LatLongRect": {
+        "message": "google.cloud.vision.v1.LatLongRect",
+        "members": {
+          "minLatLng": {"class": "message"},
+          "maxLatLng": {"class": "message"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListProductSetsResponse": {
+        "message": "google.cloud.vision.v1.ListProductSetsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "productSets": {"class": "repeated"}
+        }
+      },
+      "ListProductsInProductSetResponse": {
+        "message": "google.cloud.vision.v1.ListProductsInProductSetResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "products": {"class": "repeated"}
+        }
+      },
+      "ListProductsResponse": {
+        "message": "google.cloud.vision.v1.ListProductsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "products": {"class": "repeated"}
+        }
+      },
+      "ListReferenceImagesResponse": {
+        "message": "google.cloud.vision.v1.ListReferenceImagesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "referenceImages": {"class": "repeated"},
+          "pageSize": {"class": "scalar"}
+        }
+      },
+      "LocalizedObjectAnnotation": {
+        "message": "google.cloud.vision.v1.LocalizedObjectAnnotation",
+        "members": {
+          "boundingPoly": {"class": "message"},
+          "mid": {"class": "scalar"},
+          "score": {"class": "scalar"},
+          "languageCode": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "LocationInfo": {
+        "message": "google.cloud.vision.v1.LocationInfo",
+        "members": {
+          "latLng": {"class": "message"}
+        }
+      },
+      "NormalizedVertex": {
+        "message": "google.cloud.vision.v1.NormalizedVertex",
+        "members": {
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"}
+        }
+      },
+      "ObjectAnnotation": {
+        "message": "google.cloud.vision.v1.ProductSearchResults.ObjectAnnotation",
+        "members": {
+          "mid": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "score": {"class": "scalar"},
+          "languageCode": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.vision.v1.OperationMetadata",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "OutputConfig": {
+        "message": "google.cloud.vision.v1.OutputConfig",
+        "members": {
+          "gcsDestination": {"class": "message"},
+          "batchSize": {"class": "scalar"}
+        }
+      },
+      "Page": {
+        "message": "google.cloud.vision.v1.Page",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "height": {"class": "scalar"},
+          "blocks": {"class": "repeated"},
+          "property": {"class": "message"},
+          "width": {"class": "scalar"}
+        }
+      },
+      "Paragraph": {
+        "message": "google.cloud.vision.v1.Paragraph",
+        "members": {
+          "words": {"class": "repeated"},
+          "confidence": {"class": "scalar"},
+          "boundingBox": {"class": "message"},
+          "property": {"class": "message"}
+        }
+      },
+      "Position": {
+        "message": "google.cloud.vision.v1.Position",
+        "members": {
+          "z": {"class": "scalar"},
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"}
+        }
+      },
+      "Product": {
+        "message": "google.cloud.vision.v1.Product",
+        "members": {
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "productCategory": {"class": "scalar"},
+          "productLabels": {"class": "repeated"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "ProductSearchParams": {
+        "message": "google.cloud.vision.v1.ProductSearchParams",
+        "members": {
+          "filter": {"class": "scalar"},
+          "productCategories": {"class": "repeated"},
+          "boundingPoly": {"class": "message"},
+          "productSet": {"class": "scalar"}
+        }
+      },
+      "ProductSearchResults": {
+        "message": "google.cloud.vision.v1.ProductSearchResults",
+        "members": {
+          "results": {"class": "repeated"},
+          "indexTime": {"class": "message", "wkt": "Timestamp"},
+          "productGroupedResults": {"class": "repeated"}
+        }
+      },
+      "ProductSet": {
+        "message": "google.cloud.vision.v1.ProductSet",
+        "members": {
+          "name": {"class": "scalar"},
+          "indexTime": {"class": "message", "wkt": "Timestamp"},
+          "indexError": {"class": "message"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "ProductSetPurgeConfig": {
+        "message": "google.cloud.vision.v1.ProductSetPurgeConfig",
+        "members": {
+          "productSetId": {"class": "scalar"}
+        }
+      },
+      "Property": {
+        "message": "google.cloud.vision.v1.Property",
+        "members": {
+          "uint64Value": {"class": "scalar"},
+          "value": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "PurgeProductsRequest": {
+        "message": "google.cloud.vision.v1.PurgeProductsRequest",
+        "members": {
+          "force": {"class": "scalar"},
+          "productSetPurgeConfig": {"class": "oneof", "oneof": "target"},
+          "deleteOrphanProducts": {"class": "oneof", "oneof": "target"}
+        }
+      },
+      "ReferenceImage": {
+        "message": "google.cloud.vision.v1.ReferenceImage",
+        "members": {
+          "name": {"class": "scalar"},
+          "boundingPolys": {"class": "repeated"},
+          "uri": {"class": "scalar"}
+        }
+      },
+      "RemoveProductFromProductSetRequest": {
+        "message": "google.cloud.vision.v1.RemoveProductFromProductSetRequest",
+        "members": {
+          "product": {"class": "scalar"}
+        }
+      },
+      "Result": {
+        "message": "google.cloud.vision.v1.ProductSearchResults.Result",
+        "members": {
+          "product": {"class": "message"},
+          "score": {"class": "scalar"},
+          "image": {"class": "scalar"}
+        }
+      },
+      "SafeSearchAnnotation": {
+        "message": "google.cloud.vision.v1.SafeSearchAnnotation",
+        "members": {
+          "violence": {"class": "enum", "zero": "UNKNOWN"},
+          "medical": {"class": "enum", "zero": "UNKNOWN"},
+          "spoof": {"class": "enum", "zero": "UNKNOWN"},
+          "racy": {"class": "enum", "zero": "UNKNOWN"},
+          "adult": {"class": "enum", "zero": "UNKNOWN"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "Symbol": {
+        "message": "google.cloud.vision.v1.Symbol",
+        "members": {
+          "property": {"class": "message"},
+          "text": {"class": "scalar"},
+          "confidence": {"class": "scalar"},
+          "boundingBox": {"class": "message"}
+        }
+      },
+      "TextAnnotation": {
+        "message": "google.cloud.vision.v1.TextAnnotation",
+        "members": {
+          "text": {"class": "scalar"},
+          "pages": {"class": "repeated"}
+        }
+      },
+      "TextDetectionParams": {
+        "message": "google.cloud.vision.v1.TextDetectionParams",
+        "members": {
+          "advancedOcrOptions": {"class": "repeated"},
+          "enableTextDetectionConfidenceScore": {"class": "scalar"}
+        }
+      },
+      "TextProperty": {
+        "message": "google.cloud.vision.v1.TextAnnotation.TextProperty",
+        "members": {
+          "detectedLanguages": {"class": "repeated"},
+          "detectedBreak": {"class": "message"}
+        }
+      },
+      "Vertex": {
+        "message": "google.cloud.vision.v1.Vertex",
+        "members": {
+          "x": {"class": "scalar"},
+          "y": {"class": "scalar"}
+        }
+      },
+      "WebDetection": {
+        "message": "google.cloud.vision.v1.WebDetection",
+        "members": {
+          "pagesWithMatchingImages": {"class": "repeated"},
+          "partialMatchingImages": {"class": "repeated"},
+          "visuallySimilarImages": {"class": "repeated"},
+          "webEntities": {"class": "repeated"},
+          "fullMatchingImages": {"class": "repeated"},
+          "bestGuessLabels": {"class": "repeated"}
+        }
+      },
+      "WebDetectionParams": {
+        "message": "google.cloud.vision.v1.WebDetectionParams",
+        "members": {
+          "includeGeoResults": {"class": "scalar"}
+        }
+      },
+      "WebEntity": {
+        "message": "google.cloud.vision.v1.WebDetection.WebEntity",
+        "members": {
+          "score": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "entityId": {"class": "scalar"}
+        }
+      },
+      "WebImage": {
+        "message": "google.cloud.vision.v1.WebDetection.WebImage",
+        "members": {
+          "score": {"class": "scalar"},
+          "url": {"class": "scalar"}
+        }
+      },
+      "WebLabel": {
+        "message": "google.cloud.vision.v1.WebDetection.WebLabel",
+        "members": {
+          "languageCode": {"class": "scalar"},
+          "label": {"class": "scalar"}
+        }
+      },
+      "WebPage": {
+        "message": "google.cloud.vision.v1.WebDetection.WebPage",
+        "members": {
+          "pageTitle": {"class": "scalar"},
+          "fullMatchingImages": {"class": "repeated"},
+          "partialMatchingImages": {"class": "repeated"},
+          "score": {"class": "scalar"},
+          "url": {"class": "scalar"}
+        }
+      },
+      "Word": {
+        "message": "google.cloud.vision.v1.Word",
+        "members": {
+          "confidence": {"class": "scalar"},
+          "symbols": {"class": "repeated"},
+          "boundingBox": {"class": "message"},
+          "property": {"class": "message"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of vision:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "vision.files.asyncBatchAnnotate": {
+      "response": "AsyncBatchAnnotateFilesResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vision.v1.ImageAnnotator/AsyncBatchAnnotateFiles",
+      "match": "path"
+    },
+    "vision.images.asyncBatchAnnotate": {
+      "response": "AsyncBatchAnnotateImagesResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vision.v1.ImageAnnotator/AsyncBatchAnnotateImages",
+      "match": "path"
+    },
+    "vision.projects.files.asyncBatchAnnotate": {
+      "response": "AsyncBatchAnnotateFilesResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vision.v1.ImageAnnotator/AsyncBatchAnnotateFiles",
+      "match": "path"
+    },
+    "vision.projects.images.asyncBatchAnnotate": {
+      "response": "AsyncBatchAnnotateImagesResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vision.v1.ImageAnnotator/AsyncBatchAnnotateImages",
+      "match": "path"
+    },
+    "vision.projects.locations.files.asyncBatchAnnotate": {
+      "response": "AsyncBatchAnnotateFilesResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vision.v1.ImageAnnotator/AsyncBatchAnnotateFiles",
+      "match": "path"
+    },
+    "vision.projects.locations.images.asyncBatchAnnotate": {
+      "response": "AsyncBatchAnnotateImagesResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.vision.v1.ImageAnnotator/AsyncBatchAnnotateImages",
+      "match": "path"
+    },
+    "vision.projects.locations.productSets.import": {
+      "response": "ImportProductSetsResponse",
+      "metadata": "BatchOperationMetadata",
+      "rpc": "google.cloud.vision.v1.ProductSearch/ImportProductSets",
+      "match": "path"
+    },
+    "vision.projects.locations.products.purge": {
+      "response": "google.protobuf.Empty",
+      "metadata": "BatchOperationMetadata",
+      "rpc": "google.cloud.vision.v1.ProductSearch/PurgeProducts",
+      "match": "path"
+    }
+  }
+}

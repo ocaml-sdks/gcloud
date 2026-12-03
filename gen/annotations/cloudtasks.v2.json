@@ -1,0 +1,331 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of cloudtasks:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.tasks.v2"
+    ],
+    "schemas": {
+      "AppEngineHttpRequest": {
+        "message": "google.cloud.tasks.v2.AppEngineHttpRequest",
+        "members": {
+          "appEngineRouting": {"class": "message"},
+          "body": {"class": "scalar"},
+          "httpMethod": {"class": "enum", "zero": "HTTP_METHOD_UNSPECIFIED"},
+          "headers": {"class": "map"},
+          "relativeUri": {"class": "scalar"}
+        }
+      },
+      "AppEngineRouting": {
+        "message": "google.cloud.tasks.v2.AppEngineRouting",
+        "members": {
+          "instance": {"class": "scalar"},
+          "host": {"class": "scalar"},
+          "service": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "Attempt": {
+        "message": "google.cloud.tasks.v2.Attempt",
+        "members": {
+          "scheduleTime": {"class": "message", "wkt": "Timestamp"},
+          "responseTime": {"class": "message", "wkt": "Timestamp"},
+          "responseStatus": {"class": "message"},
+          "dispatchTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "BatchCreateTasksRequest": {
+        "message": "google.cloud.tasks.v2.BatchCreateTasksRequest",
+        "members": {
+          "requests": {"class": "repeated"},
+          "requestId": {"class": "scalar"}
+        }
+      },
+      "BatchDeleteTasksRequest": {
+        "message": "google.cloud.tasks.v2.BatchDeleteTasksRequest",
+        "members": {
+          "requestId": {"class": "scalar"},
+          "names": {"class": "repeated"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "BufferTaskRequest": {
+        "message": null,
+        "unmatched": ["body"]
+      },
+      "BufferTaskResponse": {
+        "message": null,
+        "unmatched": ["task"]
+      },
+      "CmekConfig": {
+        "message": "google.cloud.tasks.v2.CmekConfig",
+        "members": {
+          "kmsKey": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "CreateTaskRequest": {
+        "message": "google.cloud.tasks.v2.CreateTaskRequest",
+        "members": {
+          "parent": {"class": "scalar"},
+          "responseView": {"class": "enum", "zero": "VIEW_UNSPECIFIED"},
+          "task": {"class": "message"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "expression": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "Header": {
+        "message": "google.cloud.tasks.v2.HttpTarget.Header",
+        "members": {
+          "value": {"class": "scalar"},
+          "key": {"class": "scalar"}
+        }
+      },
+      "HeaderOverride": {
+        "message": "google.cloud.tasks.v2.HttpTarget.HeaderOverride",
+        "members": {
+          "header": {"class": "message"}
+        }
+      },
+      "HttpBody": {
+        "message": null,
+        "unmatched": ["contentType", "data", "extensions"]
+      },
+      "HttpRequest": {
+        "message": "google.cloud.tasks.v2.HttpRequest",
+        "members": {
+          "oauthToken": {"class": "oneof", "oneof": "authorization_header"},
+          "body": {"class": "scalar"},
+          "headers": {"class": "map"},
+          "url": {"class": "scalar"},
+          "oidcToken": {"class": "oneof", "oneof": "authorization_header"},
+          "httpMethod": {"class": "enum", "zero": "HTTP_METHOD_UNSPECIFIED"}
+        }
+      },
+      "HttpTarget": {
+        "message": "google.cloud.tasks.v2.HttpTarget",
+        "members": {
+          "httpMethod": {"class": "enum", "zero": "HTTP_METHOD_UNSPECIFIED"},
+          "oidcToken": {"class": "oneof", "oneof": "authorization_header"},
+          "uriOverride": {"class": "message"},
+          "oauthToken": {"class": "oneof", "oneof": "authorization_header"},
+          "headerOverrides": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListQueuesResponse": {
+        "message": "google.cloud.tasks.v2.ListQueuesResponse",
+        "members": {
+          "queues": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListTasksResponse": {
+        "message": "google.cloud.tasks.v2.ListTasksResponse",
+        "members": {
+          "tasks": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "OAuthToken": {
+        "message": "google.cloud.tasks.v2.OAuthToken",
+        "members": {
+          "scope": {"class": "scalar"},
+          "serviceAccountEmail": {"class": "scalar"}
+        }
+      },
+      "OidcToken": {
+        "message": "google.cloud.tasks.v2.OidcToken",
+        "members": {
+          "audience": {"class": "scalar"},
+          "serviceAccountEmail": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "PathOverride": {
+        "message": "google.cloud.tasks.v2.PathOverride",
+        "members": {
+          "path": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "QueryOverride": {
+        "message": "google.cloud.tasks.v2.QueryOverride",
+        "members": {
+          "queryParams": {"class": "scalar"}
+        }
+      },
+      "Queue": {
+        "message": "google.cloud.tasks.v2.Queue",
+        "members": {
+          "appEngineRoutingOverride": {"class": "message"},
+          "retryConfig": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "httpTarget": {"class": "message"},
+          "purgeTime": {"class": "message", "wkt": "Timestamp"},
+          "rateLimits": {"class": "message"},
+          "name": {"class": "scalar"},
+          "stackdriverLoggingConfig": {"class": "message"}
+        }
+      },
+      "RateLimits": {
+        "message": "google.cloud.tasks.v2.RateLimits",
+        "members": {
+          "maxBurstSize": {"class": "scalar"},
+          "maxConcurrentDispatches": {"class": "scalar"},
+          "maxDispatchesPerSecond": {"class": "scalar"}
+        }
+      },
+      "RetryConfig": {
+        "message": "google.cloud.tasks.v2.RetryConfig",
+        "members": {
+          "minBackoff": {"class": "message", "wkt": "Duration"},
+          "maxDoublings": {"class": "scalar"},
+          "maxBackoff": {"class": "message", "wkt": "Duration"},
+          "maxAttempts": {"class": "scalar"},
+          "maxRetryDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "RunTaskRequest": {
+        "message": "google.cloud.tasks.v2.RunTaskRequest",
+        "members": {
+          "responseView": {"class": "enum", "zero": "VIEW_UNSPECIFIED"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"}
+        }
+      },
+      "StackdriverLoggingConfig": {
+        "message": "google.cloud.tasks.v2.StackdriverLoggingConfig",
+        "members": {
+          "samplingRatio": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "Task": {
+        "message": "google.cloud.tasks.v2.Task",
+        "members": {
+          "dispatchCount": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "responseCount": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "appEngineHttpRequest": {"class": "oneof", "oneof": "message_type"},
+          "retryConfig": {"class": "message"},
+          "firstAttempt": {"class": "message"},
+          "scheduleTime": {"class": "message", "wkt": "Timestamp"},
+          "view": {"class": "enum", "zero": "VIEW_UNSPECIFIED"},
+          "dispatchDeadline": {"class": "message", "wkt": "Duration"},
+          "lastAttempt": {"class": "message"},
+          "httpRequest": {"class": "oneof", "oneof": "message_type"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "UriOverride": {
+        "message": "google.cloud.tasks.v2.UriOverride",
+        "members": {
+          "uriOverrideEnforceMode": {"class": "enum", "zero": "URI_OVERRIDE_ENFORCE_MODE_UNSPECIFIED"},
+          "scheme": {"class": "optional", "zero": "SCHEME_UNSPECIFIED"},
+          "queryOverride": {"class": "message"},
+          "host": {"class": "optional"},
+          "port": {"class": "optional"},
+          "pathOverride": {"class": "message"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of cloudtasks:v2, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "cloudtasks.projects.locations.queues.tasks.batchCreate": {
+      "response": null,
+      "metadata": null,
+      "rpc": "google.cloud.tasks.v2.CloudTasks/BatchCreateTasks",
+      "match": "path",
+      "why": "response_type BatchCreateTasksResponse is not a schema of the document"
+    },
+    "cloudtasks.projects.locations.queues.tasks.batchDelete": {
+      "response": "google.protobuf.Empty",
+      "metadata": null,
+      "rpc": "google.cloud.tasks.v2.CloudTasks/BatchDeleteTasks",
+      "match": "path"
+    }
+  }
+}

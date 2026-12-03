@@ -1,0 +1,382 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of alertcenter:v1beta1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.apps.alertcenter.v1beta1"
+    ],
+    "schemas": {
+      "AbuseDetected": {
+        "message": null,
+        "unmatched": ["additionalDetails", "product", "subAlertId", "variationType"]
+      },
+      "AccessApproval": {
+        "message": null,
+        "unmatched": ["justificationReason", "officeLocation", "products", "requestId", "scope", "tickets"]
+      },
+      "AccountSuspensionDetails": {
+        "message": null,
+        "unmatched": ["abuseReason", "productName"]
+      },
+      "AccountSuspensionWarning": {
+        "message": null,
+        "unmatched": ["appealWindow", "state", "suspensionDetails"]
+      },
+      "AccountWarning": {
+        "message": null,
+        "unmatched": ["email", "loginDetails"]
+      },
+      "ActionInfo": {
+        "message": null,
+        "unmatched": ["evidenceLockerFilePath"]
+      },
+      "ActivityRule": {
+        "message": null,
+        "unmatched": ["actionNames", "createTime", "description", "displayName", "name", "query", "supersededAlerts", "supersedingAlert", "threshold", "triggerSource", "updateTime", "windowSize"]
+      },
+      "Alert": {
+        "message": "google.apps.alertcenter.v1beta1.Alert",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "data": {"class": "message", "wkt": "Any"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "type": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "customerId": {"class": "scalar"},
+          "alertId": {"class": "scalar"},
+          "securityInvestigationToolLink": {"class": "scalar"},
+          "source": {"class": "scalar"},
+          "metadata": {"class": "message"},
+          "deleted": {"class": "scalar"}
+        }
+      },
+      "AlertDetail": {
+        "message": null,
+        "unmatched": ["fieldName", "fieldValues"]
+      },
+      "AlertFeedback": {
+        "message": "google.apps.alertcenter.v1beta1.AlertFeedback",
+        "members": {
+          "alertId": {"class": "scalar"},
+          "customerId": {"class": "scalar"},
+          "feedbackId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "email": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "ALERT_FEEDBACK_TYPE_UNSPECIFIED"}
+        }
+      },
+      "AlertMetadata": {
+        "message": "google.apps.alertcenter.v1beta1.AlertMetadata",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "alertId": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "status": {"class": "scalar"},
+          "assignee": {"class": "scalar"},
+          "severity": {"class": "scalar"},
+          "customerId": {"class": "scalar"}
+        }
+      },
+      "ApnsCertificateExpirationInfo": {
+        "message": null,
+        "unmatched": ["appleId", "expirationTime", "uid"]
+      },
+      "AppMakerSqlSetupNotification": {
+        "message": null,
+        "unmatched": ["requestInfo"]
+      },
+      "AppSettingsChanged": {
+        "message": null,
+        "unmatched": ["alertDetails", "name"]
+      },
+      "AppsOutage": {
+        "message": null,
+        "unmatched": ["dashboardUri", "incidentTrackingId", "mergeInfo", "nextUpdateTime", "products", "resolutionTime", "status"]
+      },
+      "Attachment": {
+        "message": null,
+        "unmatched": ["csv"]
+      },
+      "BadWhitelist": {
+        "message": null,
+        "unmatched": ["domainId", "maliciousEntity", "messages", "sourceIp"]
+      },
+      "BatchDeleteAlertsRequest": {
+        "message": "google.apps.alertcenter.v1beta1.BatchDeleteAlertsRequest",
+        "members": {
+          "customerId": {"class": "scalar"},
+          "alertId": {"class": "repeated"}
+        }
+      },
+      "BatchDeleteAlertsResponse": {
+        "message": "google.apps.alertcenter.v1beta1.BatchDeleteAlertsResponse",
+        "members": {
+          "failedAlertStatus": {"class": "map"},
+          "successAlertIds": {"class": "repeated"}
+        }
+      },
+      "BatchUndeleteAlertsRequest": {
+        "message": "google.apps.alertcenter.v1beta1.BatchUndeleteAlertsRequest",
+        "members": {
+          "customerId": {"class": "scalar"},
+          "alertId": {"class": "repeated"}
+        }
+      },
+      "BatchUndeleteAlertsResponse": {
+        "message": "google.apps.alertcenter.v1beta1.BatchUndeleteAlertsResponse",
+        "members": {
+          "failedAlertStatus": {"class": "map"},
+          "successAlertIds": {"class": "repeated"}
+        }
+      },
+      "ClientSideEncryptionServiceUnavailable": {
+        "message": null,
+        "unmatched": ["idpError", "keyServiceError"]
+      },
+      "CloudPubsubTopic": {
+        "message": "google.apps.alertcenter.v1beta1.Settings.Notification.CloudPubsubTopic",
+        "members": {
+          "topicName": {"class": "scalar"},
+          "payloadFormat": {"class": "enum", "zero": "PAYLOAD_FORMAT_UNSPECIFIED"}
+        }
+      },
+      "Csv": {
+        "message": null,
+        "unmatched": ["dataRows", "headers"]
+      },
+      "CsvRow": {
+        "message": null,
+        "unmatched": ["entries"]
+      },
+      "DeviceCompromised": {
+        "message": null,
+        "unmatched": ["email", "events"]
+      },
+      "DeviceCompromisedSecurityDetail": {
+        "message": null,
+        "unmatched": ["deviceCompromisedState", "deviceId", "deviceModel", "deviceType", "iosVendorId", "resourceId", "serialNumber"]
+      },
+      "DeviceManagementRule": {
+        "message": null,
+        "unmatched": ["deviceId", "deviceModel", "deviceType", "email", "id", "iosVendorId", "ownerId", "resourceId", "ruleAction", "serialNumber"]
+      },
+      "DlpRuleViolation": {
+        "message": null,
+        "unmatched": ["ruleViolationInfo"]
+      },
+      "DomainId": {
+        "message": null,
+        "unmatched": ["customerPrimaryDomain"]
+      },
+      "DomainWideTakeoutInitiated": {
+        "message": null,
+        "unmatched": ["email", "takeoutRequestId"]
+      },
+      "DriveSyncStateChanged": {
+        "message": null,
+        "unmatched": ["email", "syncPauseStartTime", "syncState", "syncStateChangeReason"]
+      },
+      "Entity": {
+        "message": null,
+        "unmatched": ["link", "name", "values"]
+      },
+      "EntityList": {
+        "message": null,
+        "unmatched": ["entities", "headers", "name"]
+      },
+      "GmailMessageInfo": {
+        "message": null,
+        "unmatched": ["attachmentsSha256Hash", "date", "md5HashMessageBody", "md5HashSubject", "messageBodySnippet", "messageId", "recipient", "sentTime", "subjectText"]
+      },
+      "GoogleOperations": {
+        "message": null,
+        "unmatched": ["affectedUserEmails", "attachmentData", "description", "domain", "header", "title"]
+      },
+      "IdentityProviderError": {
+        "message": null,
+        "unmatched": ["authorizationBaseUrl", "errorCount", "errorInfo"]
+      },
+      "KeyServiceError": {
+        "message": null,
+        "unmatched": ["errorCount", "errorInfo", "httpResponseCode", "keyServiceUrl"]
+      },
+      "ListAlertFeedbackResponse": {
+        "message": "google.apps.alertcenter.v1beta1.ListAlertFeedbackResponse",
+        "members": {
+          "feedback": {"class": "repeated"}
+        }
+      },
+      "ListAlertsResponse": {
+        "message": "google.apps.alertcenter.v1beta1.ListAlertsResponse",
+        "members": {
+          "alerts": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "LoginDetails": {
+        "message": null,
+        "unmatched": ["ipAddress", "loginTime"]
+      },
+      "MailPhishing": {
+        "message": null,
+        "unmatched": ["domainId", "isInternal", "maliciousEntity", "messages", "systemActionType"]
+      },
+      "MaliciousEntity": {
+        "message": null,
+        "unmatched": ["displayName", "entity", "fromHeader"]
+      },
+      "MandatoryServiceAnnouncement": {
+        "message": null,
+        "unmatched": ["description", "title"]
+      },
+      "MatchInfo": {
+        "message": null,
+        "unmatched": ["predefinedDetector", "userDefinedDetector"]
+      },
+      "MergeInfo": {
+        "message": null,
+        "unmatched": ["newAlertId", "newIncidentTrackingId"]
+      },
+      "Notification": {
+        "message": "google.apps.alertcenter.v1beta1.Settings.Notification",
+        "members": {
+          "cloudPubsubTopic": {"class": "oneof", "oneof": "destination"}
+        }
+      },
+      "PhishingSpike": {
+        "message": null,
+        "unmatched": ["domainId", "isInternal", "maliciousEntity", "messages"]
+      },
+      "PredefinedDetectorInfo": {
+        "message": null,
+        "unmatched": ["detectorName"]
+      },
+      "PrimaryAdminChangedEvent": {
+        "message": null,
+        "unmatched": ["domain", "previousAdminEmail", "updatedAdminEmail"]
+      },
+      "ReportingRule": {
+        "message": null,
+        "unmatched": ["alertDetails", "name", "query"]
+      },
+      "RequestInfo": {
+        "message": null,
+        "unmatched": ["appDeveloperEmail", "appKey", "numberOfRequests"]
+      },
+      "ResourceInfo": {
+        "message": null,
+        "unmatched": ["chatAttachmentId", "chatMessageId", "deviceId", "documentId", "messageId", "resourceTitle"]
+      },
+      "RuleInfo": {
+        "message": null,
+        "unmatched": ["displayName", "resourceName"]
+      },
+      "RuleViolationInfo": {
+        "message": null,
+        "unmatched": ["agentType", "dataSource", "eventType", "matchInfo", "recipients", "resourceInfo", "ruleInfo", "suppressedActionTypes", "trigger", "triggeredActionInfo", "triggeredActionTypes", "triggeringUserEmail"]
+      },
+      "SSOProfileCreatedEvent": {
+        "message": null,
+        "unmatched": ["inboundSsoProfileName"]
+      },
+      "SSOProfileDeletedEvent": {
+        "message": null,
+        "unmatched": ["inboundSsoProfileName"]
+      },
+      "SSOProfileUpdatedEvent": {
+        "message": null,
+        "unmatched": ["inboundSsoProfileChanges", "inboundSsoProfileName"]
+      },
+      "SensitiveAdminAction": {
+        "message": null,
+        "unmatched": ["actorEmail", "eventTime", "primaryAdminChangedEvent", "ssoProfileCreatedEvent", "ssoProfileDeletedEvent", "ssoProfileUpdatedEvent", "superAdminPasswordResetEvent"]
+      },
+      "Settings": {
+        "message": "google.apps.alertcenter.v1beta1.Settings",
+        "members": {
+          "notifications": {"class": "repeated"}
+        }
+      },
+      "StateSponsoredAttack": {
+        "message": null,
+        "unmatched": ["email"]
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"}
+        }
+      },
+      "SuperAdminPasswordResetEvent": {
+        "message": null,
+        "unmatched": ["userEmail"]
+      },
+      "SupportTicket": {
+        "message": null,
+        "unmatched": ["ticketId", "ticketUrl"]
+      },
+      "SuspiciousActivity": {
+        "message": null,
+        "unmatched": ["email", "events"]
+      },
+      "SuspiciousActivitySecurityDetail": {
+        "message": null,
+        "unmatched": ["deviceId", "deviceModel", "deviceProperty", "deviceType", "iosVendorId", "newValue", "oldValue", "resourceId", "serialNumber"]
+      },
+      "SystemDefinedAlertData": {
+        "message": null,
+        "unmatched": ["alertDetails"]
+      },
+      "SystemDefinedAlertDataAlertDetailFieldValue": {
+        "message": null,
+        "unmatched": ["boolValue", "intValue", "stringValue", "timestampValue"]
+      },
+      "TransferError": {
+        "message": null,
+        "unmatched": ["email", "entityType", "id", "invalidReason", "name"]
+      },
+      "TransferMisconfiguration": {
+        "message": null,
+        "unmatched": ["errors"]
+      },
+      "UndeleteAlertRequest": {
+        "message": "google.apps.alertcenter.v1beta1.UndeleteAlertRequest",
+        "members": {
+          "customerId": {"class": "scalar"}
+        }
+      },
+      "User": {
+        "message": null,
+        "unmatched": ["displayName", "emailAddress"]
+      },
+      "UserChanges": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "UserDefinedDetectorInfo": {
+        "message": null,
+        "unmatched": ["displayName", "resourceName"]
+      },
+      "VaultAcceleratedDeletion": {
+        "message": null,
+        "unmatched": ["actionType", "appType", "createTime", "deletionRequestId", "matterId"]
+      },
+      "VoiceMisconfiguration": {
+        "message": null,
+        "unmatched": ["entityName", "entityType", "fixUri", "membersMisconfiguration", "transferMisconfiguration", "voicemailMisconfiguration"]
+      },
+      "VoicemailMisconfiguration": {
+        "message": null,
+        "unmatched": ["errors"]
+      },
+      "VoicemailRecipientError": {
+        "message": null,
+        "unmatched": ["email", "invalidReason"]
+      }
+    }
+  }
+}

@@ -1,0 +1,589 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of analyticsdata:v1beta matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.analytics.data.v1beta"
+    ],
+    "schemas": {
+      "ActiveMetricRestriction": {
+        "message": "google.analytics.data.v1beta.ResponseMetaData.SchemaRestrictionResponse.ActiveMetricRestriction",
+        "members": {
+          "metricName": {"class": "optional"},
+          "restrictedMetricTypes": {"class": "repeated"}
+        }
+      },
+      "AudienceExport": {
+        "message": "google.analytics.data.v1beta.AudienceExport",
+        "members": {
+          "errorMessage": {"class": "optional"},
+          "percentageCompleted": {"class": "optional"},
+          "name": {"class": "scalar"},
+          "dimensions": {"class": "repeated"},
+          "rowCount": {"class": "optional"},
+          "audience": {"class": "scalar"},
+          "audienceDisplayName": {"class": "scalar"},
+          "creationQuotaTokensCharged": {"class": "scalar"},
+          "beginCreatingTime": {"class": "optional", "wkt": "Timestamp"},
+          "state": {"class": "optional", "zero": "STATE_UNSPECIFIED"}
+        }
+      },
+      "BatchRunPivotReportsRequest": {
+        "message": "google.analytics.data.v1beta.BatchRunPivotReportsRequest",
+        "members": {
+          "requests": {"class": "repeated"}
+        }
+      },
+      "BatchRunPivotReportsResponse": {
+        "message": "google.analytics.data.v1beta.BatchRunPivotReportsResponse",
+        "members": {
+          "pivotReports": {"class": "repeated"},
+          "kind": {"class": "scalar"}
+        }
+      },
+      "BatchRunReportsRequest": {
+        "message": "google.analytics.data.v1beta.BatchRunReportsRequest",
+        "members": {
+          "requests": {"class": "repeated"}
+        }
+      },
+      "BatchRunReportsResponse": {
+        "message": "google.analytics.data.v1beta.BatchRunReportsResponse",
+        "members": {
+          "reports": {"class": "repeated"},
+          "kind": {"class": "scalar"}
+        }
+      },
+      "BetweenFilter": {
+        "message": "google.analytics.data.v1beta.Filter.BetweenFilter",
+        "members": {
+          "fromValue": {"class": "message"},
+          "toValue": {"class": "message"}
+        }
+      },
+      "CaseExpression": {
+        "message": "google.analytics.data.v1beta.DimensionExpression.CaseExpression",
+        "members": {
+          "dimensionName": {"class": "scalar"}
+        }
+      },
+      "CheckCompatibilityRequest": {
+        "message": "google.analytics.data.v1beta.CheckCompatibilityRequest",
+        "members": {
+          "dimensions": {"class": "repeated"},
+          "dimensionFilter": {"class": "message"},
+          "compatibilityFilter": {"class": "enum", "zero": "COMPATIBILITY_UNSPECIFIED"},
+          "metricFilter": {"class": "message"},
+          "metrics": {"class": "repeated"}
+        }
+      },
+      "CheckCompatibilityResponse": {
+        "message": "google.analytics.data.v1beta.CheckCompatibilityResponse",
+        "members": {
+          "dimensionCompatibilities": {"class": "repeated"},
+          "metricCompatibilities": {"class": "repeated"}
+        }
+      },
+      "Cohort": {
+        "message": "google.analytics.data.v1beta.Cohort",
+        "members": {
+          "name": {"class": "scalar"},
+          "dateRange": {"class": "message"},
+          "dimension": {"class": "scalar"}
+        }
+      },
+      "CohortReportSettings": {
+        "message": "google.analytics.data.v1beta.CohortReportSettings",
+        "members": {
+          "accumulate": {"class": "scalar"}
+        }
+      },
+      "CohortSpec": {
+        "message": "google.analytics.data.v1beta.CohortSpec",
+        "members": {
+          "cohortReportSettings": {"class": "message"},
+          "cohortsRange": {"class": "message"},
+          "cohorts": {"class": "repeated"}
+        }
+      },
+      "CohortsRange": {
+        "message": "google.analytics.data.v1beta.CohortsRange",
+        "members": {
+          "startOffset": {"class": "scalar"},
+          "granularity": {"class": "enum", "zero": "GRANULARITY_UNSPECIFIED"},
+          "endOffset": {"class": "scalar"}
+        }
+      },
+      "Comparison": {
+        "message": "google.analytics.data.v1beta.Comparison",
+        "members": {
+          "name": {"class": "optional"},
+          "dimensionFilter": {"class": "oneof", "oneof": "one_comparison"},
+          "comparison": {"class": "oneof", "oneof": "one_comparison"}
+        }
+      },
+      "ComparisonMetadata": {
+        "message": "google.analytics.data.v1beta.ComparisonMetadata",
+        "members": {
+          "description": {"class": "scalar"},
+          "apiName": {"class": "scalar"},
+          "uiName": {"class": "scalar"}
+        }
+      },
+      "ConcatenateExpression": {
+        "message": "google.analytics.data.v1beta.DimensionExpression.ConcatenateExpression",
+        "members": {
+          "dimensionNames": {"class": "repeated"},
+          "delimiter": {"class": "scalar"}
+        }
+      },
+      "DataTruncationDateRange": {
+        "message": "google.analytics.data.v1beta.ResponseMetaData.DataTruncationReason.DataTruncationDateRange",
+        "members": {
+          "startDate": {"class": "optional"},
+          "endDate": {"class": "optional"}
+        }
+      },
+      "DataTruncationReason": {
+        "message": "google.analytics.data.v1beta.ResponseMetaData.DataTruncationReason",
+        "members": {
+          "dataTruncationMessage": {"class": "optional"},
+          "dataTruncationDateRanges": {"class": "repeated"},
+          "dataTruncationType": {"class": "optional", "zero": "DATA_TRUNCATION_TYPE_UNSPECIFIED"},
+          "dataTruncationDate": {"class": "optional"}
+        }
+      },
+      "DateRange": {
+        "message": "google.analytics.data.v1beta.DateRange",
+        "members": {
+          "startDate": {"class": "scalar"},
+          "endDate": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Dimension": {
+        "message": "google.analytics.data.v1beta.Dimension",
+        "members": {
+          "name": {"class": "scalar"},
+          "dimensionExpression": {"class": "message"}
+        }
+      },
+      "DimensionCompatibility": {
+        "message": "google.analytics.data.v1beta.DimensionCompatibility",
+        "members": {
+          "compatibility": {"class": "optional", "zero": "COMPATIBILITY_UNSPECIFIED"},
+          "dimensionMetadata": {"class": "optional"}
+        }
+      },
+      "DimensionExpression": {
+        "message": "google.analytics.data.v1beta.DimensionExpression",
+        "members": {
+          "upperCase": {"class": "oneof", "oneof": "one_expression"},
+          "lowerCase": {"class": "oneof", "oneof": "one_expression"},
+          "concatenate": {"class": "oneof", "oneof": "one_expression"}
+        }
+      },
+      "DimensionHeader": {
+        "message": "google.analytics.data.v1beta.DimensionHeader",
+        "members": {
+          "name": {"class": "scalar"}
+        }
+      },
+      "DimensionMetadata": {
+        "message": "google.analytics.data.v1beta.DimensionMetadata",
+        "members": {
+          "deprecatedApiNames": {"class": "repeated"},
+          "uiName": {"class": "scalar"},
+          "apiName": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "category": {"class": "scalar"},
+          "customDefinition": {"class": "scalar"}
+        }
+      },
+      "DimensionOrderBy": {
+        "message": "google.analytics.data.v1beta.OrderBy.DimensionOrderBy",
+        "members": {
+          "dimensionName": {"class": "scalar"},
+          "orderType": {"class": "enum", "zero": "ORDER_TYPE_UNSPECIFIED"}
+        }
+      },
+      "DimensionValue": {
+        "message": "google.analytics.data.v1beta.DimensionValue",
+        "members": {
+          "value": {"class": "oneof", "oneof": "one_value"}
+        }
+      },
+      "Filter": {
+        "message": "google.analytics.data.v1beta.Filter",
+        "members": {
+          "stringFilter": {"class": "oneof", "oneof": "one_filter"},
+          "numericFilter": {"class": "oneof", "oneof": "one_filter"},
+          "inListFilter": {"class": "oneof", "oneof": "one_filter"},
+          "emptyFilter": {"class": "oneof", "oneof": "one_filter"},
+          "fieldName": {"class": "scalar"},
+          "betweenFilter": {"class": "oneof", "oneof": "one_filter"}
+        }
+      },
+      "FilterExpression": {
+        "message": "google.analytics.data.v1beta.FilterExpression",
+        "members": {
+          "notExpression": {"class": "oneof", "oneof": "expr"},
+          "filter": {"class": "oneof", "oneof": "expr"},
+          "andGroup": {"class": "oneof", "oneof": "expr"},
+          "orGroup": {"class": "oneof", "oneof": "expr"}
+        }
+      },
+      "FilterExpressionList": {
+        "message": "google.analytics.data.v1beta.FilterExpressionList",
+        "members": {
+          "expressions": {"class": "repeated"}
+        }
+      },
+      "InListFilter": {
+        "message": "google.analytics.data.v1beta.Filter.InListFilter",
+        "members": {
+          "values": {"class": "repeated"},
+          "caseSensitive": {"class": "scalar"}
+        }
+      },
+      "ListAudienceExportsResponse": {
+        "message": "google.analytics.data.v1beta.ListAudienceExportsResponse",
+        "members": {
+          "audienceExports": {"class": "repeated"},
+          "nextPageToken": {"class": "optional"}
+        }
+      },
+      "Metadata": {
+        "message": "google.analytics.data.v1beta.Metadata",
+        "members": {
+          "name": {"class": "scalar"},
+          "dimensions": {"class": "repeated"},
+          "comparisons": {"class": "repeated"},
+          "metrics": {"class": "repeated"}
+        }
+      },
+      "Metric": {
+        "message": "google.analytics.data.v1beta.Metric",
+        "members": {
+          "expression": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "invisible": {"class": "scalar"}
+        }
+      },
+      "MetricCompatibility": {
+        "message": "google.analytics.data.v1beta.MetricCompatibility",
+        "members": {
+          "metricMetadata": {"class": "optional"},
+          "compatibility": {"class": "optional", "zero": "COMPATIBILITY_UNSPECIFIED"}
+        }
+      },
+      "MetricHeader": {
+        "message": "google.analytics.data.v1beta.MetricHeader",
+        "members": {
+          "name": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "METRIC_TYPE_UNSPECIFIED"}
+        }
+      },
+      "MetricMetadata": {
+        "message": "google.analytics.data.v1beta.MetricMetadata",
+        "members": {
+          "blockedReasons": {"class": "repeated"},
+          "category": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "customDefinition": {"class": "scalar"},
+          "uiName": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "deprecatedApiNames": {"class": "repeated"},
+          "apiName": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "METRIC_TYPE_UNSPECIFIED"}
+        }
+      },
+      "MetricOrderBy": {
+        "message": "google.analytics.data.v1beta.OrderBy.MetricOrderBy",
+        "members": {
+          "metricName": {"class": "scalar"}
+        }
+      },
+      "MetricValue": {
+        "message": "google.analytics.data.v1beta.MetricValue",
+        "members": {
+          "value": {"class": "oneof", "oneof": "one_value"}
+        }
+      },
+      "MinuteRange": {
+        "message": "google.analytics.data.v1beta.MinuteRange",
+        "members": {
+          "name": {"class": "scalar"},
+          "endMinutesAgo": {"class": "optional"},
+          "startMinutesAgo": {"class": "optional"}
+        }
+      },
+      "NumericFilter": {
+        "message": "google.analytics.data.v1beta.Filter.NumericFilter",
+        "members": {
+          "value": {"class": "message"},
+          "operation": {"class": "enum", "zero": "OPERATION_UNSPECIFIED"}
+        }
+      },
+      "NumericValue": {
+        "message": "google.analytics.data.v1beta.NumericValue",
+        "members": {
+          "int64Value": {"class": "oneof", "oneof": "one_value"},
+          "doubleValue": {"class": "oneof", "oneof": "one_value"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "OrderBy": {
+        "message": "google.analytics.data.v1beta.OrderBy",
+        "members": {
+          "pivot": {"class": "oneof", "oneof": "one_order_by"},
+          "dimension": {"class": "oneof", "oneof": "one_order_by"},
+          "desc": {"class": "scalar"},
+          "metric": {"class": "oneof", "oneof": "one_order_by"}
+        }
+      },
+      "Pivot": {
+        "message": "google.analytics.data.v1beta.Pivot",
+        "members": {
+          "offset": {"class": "scalar"},
+          "fieldNames": {"class": "repeated"},
+          "orderBys": {"class": "repeated"},
+          "metricAggregations": {"class": "repeated"},
+          "limit": {"class": "scalar"}
+        }
+      },
+      "PivotDimensionHeader": {
+        "message": "google.analytics.data.v1beta.PivotDimensionHeader",
+        "members": {
+          "dimensionValues": {"class": "repeated"}
+        }
+      },
+      "PivotHeader": {
+        "message": "google.analytics.data.v1beta.PivotHeader",
+        "members": {
+          "rowCount": {"class": "scalar"},
+          "pivotDimensionHeaders": {"class": "repeated"}
+        }
+      },
+      "PivotOrderBy": {
+        "message": "google.analytics.data.v1beta.OrderBy.PivotOrderBy",
+        "members": {
+          "pivotSelections": {"class": "repeated"},
+          "metricName": {"class": "scalar"}
+        }
+      },
+      "PivotSelection": {
+        "message": "google.analytics.data.v1beta.OrderBy.PivotOrderBy.PivotSelection",
+        "members": {
+          "dimensionName": {"class": "scalar"},
+          "dimensionValue": {"class": "scalar"}
+        }
+      },
+      "PropertyQuota": {
+        "message": "google.analytics.data.v1beta.PropertyQuota",
+        "members": {
+          "concurrentRequests": {"class": "message"},
+          "tokensPerProjectPerHour": {"class": "message"},
+          "potentiallyThresholdedRequestsPerHour": {"class": "message"},
+          "serverErrorsPerProjectPerHour": {"class": "message"},
+          "tokensPerDay": {"class": "message"},
+          "tokensPerHour": {"class": "message"}
+        }
+      },
+      "QueryAudienceExportRequest": {
+        "message": "google.analytics.data.v1beta.QueryAudienceExportRequest",
+        "members": {
+          "limit": {"class": "scalar"},
+          "offset": {"class": "scalar"}
+        }
+      },
+      "QueryAudienceExportResponse": {
+        "message": "google.analytics.data.v1beta.QueryAudienceExportResponse",
+        "members": {
+          "audienceExport": {"class": "optional"},
+          "audienceRows": {"class": "repeated"},
+          "rowCount": {"class": "optional"}
+        }
+      },
+      "QuotaStatus": {
+        "message": "google.analytics.data.v1beta.QuotaStatus",
+        "members": {
+          "remaining": {"class": "optional"},
+          "consumed": {"class": "optional"}
+        }
+      },
+      "ResponseMetaData": {
+        "message": "google.analytics.data.v1beta.ResponseMetaData",
+        "members": {
+          "timeZone": {"class": "optional"},
+          "emptyReason": {"class": "optional"},
+          "currencyCode": {"class": "optional"},
+          "dataTruncationReasons": {"class": "repeated"},
+          "dataLossFromOtherRow": {"class": "scalar"},
+          "subjectToThresholding": {"class": "optional"},
+          "schemaRestrictionResponse": {"class": "optional"},
+          "samplingMetadatas": {"class": "repeated"}
+        }
+      },
+      "Row": {
+        "message": "google.analytics.data.v1beta.Row",
+        "members": {
+          "metricValues": {"class": "repeated"},
+          "dimensionValues": {"class": "repeated"}
+        }
+      },
+      "RunPivotReportRequest": {
+        "message": "google.analytics.data.v1beta.RunPivotReportRequest",
+        "members": {
+          "property": {"class": "scalar"},
+          "keepEmptyRows": {"class": "scalar"},
+          "dimensions": {"class": "repeated"},
+          "comparisons": {"class": "repeated"},
+          "dateRanges": {"class": "repeated"},
+          "metricFilter": {"class": "message"},
+          "currencyCode": {"class": "scalar"},
+          "dimensionFilter": {"class": "message"},
+          "cohortSpec": {"class": "message"},
+          "returnPropertyQuota": {"class": "scalar"},
+          "metrics": {"class": "repeated"},
+          "pivots": {"class": "repeated"}
+        }
+      },
+      "RunPivotReportResponse": {
+        "message": "google.analytics.data.v1beta.RunPivotReportResponse",
+        "members": {
+          "propertyQuota": {"class": "message"},
+          "rows": {"class": "repeated"},
+          "pivotHeaders": {"class": "repeated"},
+          "metricHeaders": {"class": "repeated"},
+          "dimensionHeaders": {"class": "repeated"},
+          "kind": {"class": "scalar"},
+          "metadata": {"class": "message"},
+          "aggregates": {"class": "repeated"}
+        }
+      },
+      "RunRealtimeReportRequest": {
+        "message": "google.analytics.data.v1beta.RunRealtimeReportRequest",
+        "members": {
+          "minuteRanges": {"class": "repeated"},
+          "returnPropertyQuota": {"class": "scalar"},
+          "dimensionFilter": {"class": "message"},
+          "metricAggregations": {"class": "repeated"},
+          "limit": {"class": "scalar"},
+          "orderBys": {"class": "repeated"},
+          "metricFilter": {"class": "message"},
+          "dimensions": {"class": "repeated"},
+          "metrics": {"class": "repeated"}
+        }
+      },
+      "RunRealtimeReportResponse": {
+        "message": "google.analytics.data.v1beta.RunRealtimeReportResponse",
+        "members": {
+          "rows": {"class": "repeated"},
+          "totals": {"class": "repeated"},
+          "maximums": {"class": "repeated"},
+          "metricHeaders": {"class": "repeated"},
+          "minimums": {"class": "repeated"},
+          "rowCount": {"class": "scalar"},
+          "kind": {"class": "scalar"},
+          "propertyQuota": {"class": "message"},
+          "dimensionHeaders": {"class": "repeated"}
+        }
+      },
+      "RunReportRequest": {
+        "message": "google.analytics.data.v1beta.RunReportRequest",
+        "members": {
+          "metrics": {"class": "repeated"},
+          "returnPropertyQuota": {"class": "scalar"},
+          "cohortSpec": {"class": "message"},
+          "orderBys": {"class": "repeated"},
+          "metricAggregations": {"class": "repeated"},
+          "property": {"class": "scalar"},
+          "limit": {"class": "scalar"},
+          "keepEmptyRows": {"class": "scalar"},
+          "comparisons": {"class": "repeated"},
+          "dimensionFilter": {"class": "message"},
+          "metricFilter": {"class": "message"},
+          "currencyCode": {"class": "scalar"},
+          "dimensions": {"class": "repeated"},
+          "offset": {"class": "scalar"},
+          "dateRanges": {"class": "repeated"}
+        }
+      },
+      "RunReportResponse": {
+        "message": "google.analytics.data.v1beta.RunReportResponse",
+        "members": {
+          "propertyQuota": {"class": "message"},
+          "minimums": {"class": "repeated"},
+          "rowCount": {"class": "scalar"},
+          "totals": {"class": "repeated"},
+          "maximums": {"class": "repeated"},
+          "rows": {"class": "repeated"},
+          "dimensionHeaders": {"class": "repeated"},
+          "metadata": {"class": "message"},
+          "kind": {"class": "scalar"},
+          "metricHeaders": {"class": "repeated"}
+        }
+      },
+      "SamplingMetadata": {
+        "message": "google.analytics.data.v1beta.SamplingMetadata",
+        "members": {
+          "samplingSpaceSize": {"class": "scalar"},
+          "samplesReadCount": {"class": "scalar"}
+        }
+      },
+      "SchemaRestrictionResponse": {
+        "message": "google.analytics.data.v1beta.ResponseMetaData.SchemaRestrictionResponse",
+        "members": {
+          "activeMetricRestrictions": {"class": "repeated"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "StringFilter": {
+        "message": "google.analytics.data.v1beta.Filter.StringFilter",
+        "members": {
+          "value": {"class": "scalar"},
+          "caseSensitive": {"class": "scalar"},
+          "matchType": {"class": "enum", "zero": "MATCH_TYPE_UNSPECIFIED"}
+        }
+      },
+      "V1betaAudienceDimension": {
+        "message": null,
+        "unmatched": ["dimensionName"]
+      },
+      "V1betaAudienceDimensionValue": {
+        "message": null,
+        "unmatched": ["value"]
+      },
+      "V1betaAudienceRow": {
+        "message": null,
+        "unmatched": ["dimensionValues"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of analyticsdata:v1beta, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "analyticsdata.properties.audienceExports.create": {
+      "response": "AudienceExport",
+      "metadata": null,
+      "rpc": "google.analytics.data.v1beta.BetaAnalyticsData/CreateAudienceExport",
+      "match": "path"
+    }
+  }
+}

@@ -1,0 +1,539 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of accesscontextmanager:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.identity.accesscontextmanager.v1"
+    ],
+    "schemas": {
+      "AccessLevel": {
+        "message": "google.identity.accesscontextmanager.v1.AccessLevel",
+        "members": {
+          "name": {"class": "scalar"},
+          "basic": {"class": "oneof", "oneof": "level"},
+          "custom": {"class": "oneof", "oneof": "level"},
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "AccessPolicy": {
+        "message": "google.identity.accesscontextmanager.v1.AccessPolicy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "scopes": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "parent": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "AccessScope": {
+        "message": null,
+        "unmatched": ["clientScope"]
+      },
+      "AccessSettings": {
+        "message": null,
+        "unmatched": ["accessLevels", "sessionSettings"]
+      },
+      "AddRequestHeader": {
+        "message": null,
+        "unmatched": ["key", "value"]
+      },
+      "ApiOperation": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.ApiOperation",
+        "members": {
+          "methodSelectors": {"class": "repeated"},
+          "serviceName": {"class": "scalar"}
+        }
+      },
+      "Application": {
+        "message": null,
+        "unmatched": ["clientId", "name"]
+      },
+      "AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "AuthorizedOrgsDesc": {
+        "message": null,
+        "unmatched": ["assetType", "authorizationDirection", "authorizationType", "name", "orgs"]
+      },
+      "BasicLevel": {
+        "message": "google.identity.accesscontextmanager.v1.BasicLevel",
+        "members": {
+          "conditions": {"class": "repeated"},
+          "combiningFunction": {"class": "enum", "zero": "AND"}
+        }
+      },
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "ClientScope": {
+        "message": null,
+        "unmatched": ["restrictedClientApplication", "restrictedProject"]
+      },
+      "CommitServicePerimetersRequest": {
+        "message": "google.identity.accesscontextmanager.v1.CommitServicePerimetersRequest",
+        "members": {
+          "etag": {"class": "scalar"}
+        }
+      },
+      "CommitServicePerimetersResponse": {
+        "message": "google.identity.accesscontextmanager.v1.CommitServicePerimetersResponse",
+        "members": {
+          "servicePerimeters": {"class": "repeated"}
+        }
+      },
+      "Condition": {
+        "message": "google.identity.accesscontextmanager.v1.Condition",
+        "members": {
+          "negate": {"class": "scalar"},
+          "regions": {"class": "repeated"},
+          "devicePolicy": {"class": "message"},
+          "ipSubnetworks": {"class": "repeated"},
+          "members": {"class": "repeated"},
+          "requiredAccessLevels": {"class": "repeated"}
+        },
+        "unmatched": ["vpcNetworkSources"]
+      },
+      "CustomLevel": {
+        "message": "google.identity.accesscontextmanager.v1.CustomLevel",
+        "members": {
+          "expr": {"class": "message"}
+        }
+      },
+      "DevicePolicy": {
+        "message": "google.identity.accesscontextmanager.v1.DevicePolicy",
+        "members": {
+          "allowedDeviceManagementLevels": {"class": "repeated"},
+          "osConstraints": {"class": "repeated"},
+          "requireScreenlock": {"class": "scalar"},
+          "allowedEncryptionStatuses": {"class": "repeated"},
+          "requireAdminApproval": {"class": "scalar"},
+          "requireCorpOwned": {"class": "scalar"}
+        }
+      },
+      "EgressFrom": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.EgressFrom",
+        "members": {
+          "identities": {"class": "repeated"},
+          "identityType": {"class": "enum", "zero": "IDENTITY_TYPE_UNSPECIFIED"}
+        },
+        "unmatched": ["sourceRestriction", "sources"]
+      },
+      "EgressPolicy": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.EgressPolicy",
+        "members": {
+          "egressFrom": {"class": "message"},
+          "egressTo": {"class": "message"}
+        },
+        "unmatched": ["title"]
+      },
+      "EgressSource": {
+        "message": null,
+        "unmatched": ["accessLevel", "pscEndpoint", "resource"]
+      },
+      "EgressTo": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.EgressTo",
+        "members": {
+          "externalResources": {"class": "repeated"},
+          "resources": {"class": "repeated"},
+          "operations": {"class": "repeated"}
+        },
+        "unmatched": ["roles"]
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "expression": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "title": {"class": "scalar"}
+        }
+      },
+      "GcpUserAccessBinding": {
+        "message": "google.identity.accesscontextmanager.v1.GcpUserAccessBinding",
+        "members": {
+          "name": {"class": "scalar"},
+          "accessLevels": {"class": "repeated"},
+          "groupKey": {"class": "scalar"}
+        },
+        "unmatched": ["dryRunAccessLevels", "principal", "scopedAccessSettings", "sessionSettings"]
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "IngressFrom": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.IngressFrom",
+        "members": {
+          "sources": {"class": "repeated"},
+          "identityType": {"class": "enum", "zero": "IDENTITY_TYPE_UNSPECIFIED"},
+          "identities": {"class": "repeated"}
+        }
+      },
+      "IngressPolicy": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.IngressPolicy",
+        "members": {
+          "ingressFrom": {"class": "message"},
+          "ingressTo": {"class": "message"}
+        },
+        "unmatched": ["title"]
+      },
+      "IngressSource": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.IngressSource",
+        "members": {
+          "accessLevel": {"class": "oneof", "oneof": "source"},
+          "resource": {"class": "oneof", "oneof": "source"}
+        },
+        "unmatched": ["pscEndpoint"]
+      },
+      "IngressTo": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.IngressTo",
+        "members": {
+          "operations": {"class": "repeated"},
+          "resources": {"class": "repeated"}
+        },
+        "unmatched": ["roles"]
+      },
+      "ListAccessLevelsResponse": {
+        "message": "google.identity.accesscontextmanager.v1.ListAccessLevelsResponse",
+        "members": {
+          "accessLevels": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListAccessPoliciesResponse": {
+        "message": "google.identity.accesscontextmanager.v1.ListAccessPoliciesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "accessPolicies": {"class": "repeated"}
+        }
+      },
+      "ListAuthorizedOrgsDescsResponse": {
+        "message": null,
+        "unmatched": ["authorizedOrgsDescs", "nextPageToken"]
+      },
+      "ListGcpUserAccessBindingsResponse": {
+        "message": "google.identity.accesscontextmanager.v1.ListGcpUserAccessBindingsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "gcpUserAccessBindings": {"class": "repeated"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListServicePerimetersResponse": {
+        "message": "google.identity.accesscontextmanager.v1.ListServicePerimetersResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "servicePerimeters": {"class": "repeated"}
+        }
+      },
+      "ListSupportedPermissionsResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "supportedPermissions"]
+      },
+      "ListSupportedServicesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "supportedServices"]
+      },
+      "LookupConfiguredServicePerimeterResponse": {
+        "message": null,
+        "unmatched": ["restrictedResource", "restrictedResourceDryRun", "servicePerimeter", "servicePerimeterDryRun"]
+      },
+      "MethodSelector": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.MethodSelector",
+        "members": {
+          "permission": {"class": "oneof", "oneof": "kind"},
+          "method": {"class": "oneof", "oneof": "kind"}
+        }
+      },
+      "Modifier": {
+        "message": null,
+        "unmatched": ["addRequestHeader"]
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OsConstraint": {
+        "message": "google.identity.accesscontextmanager.v1.OsConstraint",
+        "members": {
+          "requireVerifiedChromeOs": {"class": "scalar"},
+          "minimumVersion": {"class": "scalar"},
+          "osType": {"class": "enum", "zero": "OS_UNSPECIFIED"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "auditConfigs": {"class": "repeated"},
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "Principal": {
+        "message": null,
+        "unmatched": ["federatedPrincipal", "serviceAccount", "serviceAccountProjectNumber"]
+      },
+      "PrivateServiceConnectEndpoint": {
+        "message": null,
+        "unmatched": ["forwardingRule"]
+      },
+      "Project": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "ReplaceAccessLevelsRequest": {
+        "message": "google.identity.accesscontextmanager.v1.ReplaceAccessLevelsRequest",
+        "members": {
+          "accessLevels": {"class": "repeated"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "ReplaceAccessLevelsResponse": {
+        "message": "google.identity.accesscontextmanager.v1.ReplaceAccessLevelsResponse",
+        "members": {
+          "accessLevels": {"class": "repeated"}
+        }
+      },
+      "ReplaceServicePerimetersRequest": {
+        "message": "google.identity.accesscontextmanager.v1.ReplaceServicePerimetersRequest",
+        "members": {
+          "servicePerimeters": {"class": "repeated"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "ReplaceServicePerimetersResponse": {
+        "message": "google.identity.accesscontextmanager.v1.ReplaceServicePerimetersResponse",
+        "members": {
+          "servicePerimeters": {"class": "repeated"}
+        }
+      },
+      "ScopedAccessSettings": {
+        "message": null,
+        "unmatched": ["activeSettings", "dryRunSettings", "scope"]
+      },
+      "ServicePattern": {
+        "message": null,
+        "unmatched": ["modifiers", "pattern", "service"]
+      },
+      "ServicePerimeter": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeter",
+        "members": {
+          "perimeterType": {"class": "enum", "zero": "PERIMETER_TYPE_REGULAR"},
+          "title": {"class": "scalar"},
+          "spec": {"class": "message"},
+          "description": {"class": "scalar"},
+          "useExplicitDryRunSpec": {"class": "scalar"},
+          "status": {"class": "message"},
+          "name": {"class": "scalar"}
+        },
+        "unmatched": ["etag"]
+      },
+      "ServicePerimeterConfig": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig",
+        "members": {
+          "vpcAccessibleServices": {"class": "message"},
+          "ingressPolicies": {"class": "repeated"},
+          "restrictedServices": {"class": "repeated"},
+          "egressPolicies": {"class": "repeated"},
+          "accessLevels": {"class": "repeated"},
+          "resources": {"class": "repeated"}
+        }
+      },
+      "SessionSettings": {
+        "message": null,
+        "unmatched": ["maxInactivity", "sessionLength", "sessionLengthEnabled", "sessionReauthMethod", "useOidcMaxAge"]
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"},
+          "updateMask": {"class": "message", "wkt": "FieldMask"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "SupportedService": {
+        "message": null,
+        "unmatched": ["availableOnRestrictedVip", "knownLimitations", "name", "serviceSupportStage", "supportStage", "supportedMethods", "title"]
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "VpcAccessibleServices": {
+        "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.VpcAccessibleServices",
+        "members": {
+          "allowedServices": {"class": "repeated"},
+          "enableRestriction": {"class": "scalar"}
+        },
+        "unmatched": ["allowedServicePatterns", "servicePatternsEnforcementScopes"]
+      },
+      "VpcNetworkSource": {
+        "message": null,
+        "unmatched": ["vpcSubnetwork"]
+      },
+      "VpcSubNetwork": {
+        "message": null,
+        "unmatched": ["network", "vpcIpSubnetworks"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of accesscontextmanager:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "accesscontextmanager.accessPolicies.accessLevels.create": {
+      "response": "AccessLevel",
+      "metadata": "AccessContextManagerOperationMetadata",
+      "rpc": "google.identity.accesscontextmanager.v1.AccessContextManager/CreateAccessLevel",
+      "match": "path"
+    },
+    "accesscontextmanager.accessPolicies.accessLevels.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "AccessContextManagerOperationMetadata",
+      "rpc": "google.identity.accesscontextmanager.v1.AccessContextManager/DeleteAccessLevel",
+      "match": "path"
+    },
+    "accesscontextmanager.accessPolicies.accessLevels.patch": {
+      "response": "AccessLevel",
+      "metadata": "AccessContextManagerOperationMetadata",
+      "rpc": "google.identity.accesscontextmanager.v1.AccessContextManager/UpdateAccessLevel",
+      "match": "path"
+    },
+    "accesscontextmanager.accessPolicies.accessLevels.replaceAll": {
+      "response": "ReplaceAccessLevelsResponse",
+      "metadata": "AccessContextManagerOperationMetadata",
+      "rpc": "google.identity.accesscontextmanager.v1.AccessContextManager/ReplaceAccessLevels",
+      "match": "path"
+    },
+    "accesscontextmanager.accessPolicies.authorizedOrgsDescs.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "accesscontextmanager.accessPolicies.authorizedOrgsDescs.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "accesscontextmanager.accessPolicies.authorizedOrgsDescs.patch": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "accesscontextmanager.accessPolicies.create": {
+      "response": "AccessPolicy",
+      "metadata": "AccessContextManagerOperationMetadata",
+      "rpc": "google.identity.accesscontextmanager.v1.AccessContextManager/CreateAccessPolicy",
+      "match": "path"
+    },
+    "accesscontextmanager.accessPolicies.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "AccessContextManagerOperationMetadata",
+      "rpc": "google.identity.accesscontextmanager.v1.AccessContextManager/DeleteAccessPolicy",
+      "match": "path"
+    },
+    "accesscontextmanager.accessPolicies.patch": {
+      "response": "AccessPolicy",
+      "metadata": "AccessContextManagerOperationMetadata",
+      "rpc": "google.identity.accesscontextmanager.v1.AccessContextManager/UpdateAccessPolicy",
+      "match": "path"
+    },
+    "accesscontextmanager.accessPolicies.servicePerimeters.commit": {
+      "response": "CommitServicePerimetersResponse",
+      "metadata": "AccessContextManagerOperationMetadata",
+      "rpc": "google.identity.accesscontextmanager.v1.AccessContextManager/CommitServicePerimeters",
+      "match": "path"
+    },
+    "accesscontextmanager.accessPolicies.servicePerimeters.create": {
+      "response": "ServicePerimeter",
+      "metadata": "AccessContextManagerOperationMetadata",
+      "rpc": "google.identity.accesscontextmanager.v1.AccessContextManager/CreateServicePerimeter",
+      "match": "path"
+    },
+    "accesscontextmanager.accessPolicies.servicePerimeters.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "AccessContextManagerOperationMetadata",
+      "rpc": "google.identity.accesscontextmanager.v1.AccessContextManager/DeleteServicePerimeter",
+      "match": "path"
+    },
+    "accesscontextmanager.accessPolicies.servicePerimeters.patch": {
+      "response": "ServicePerimeter",
+      "metadata": "AccessContextManagerOperationMetadata",
+      "rpc": "google.identity.accesscontextmanager.v1.AccessContextManager/UpdateServicePerimeter",
+      "match": "path"
+    },
+    "accesscontextmanager.accessPolicies.servicePerimeters.replaceAll": {
+      "response": "ReplaceServicePerimetersResponse",
+      "metadata": "AccessContextManagerOperationMetadata",
+      "rpc": "google.identity.accesscontextmanager.v1.AccessContextManager/ReplaceServicePerimeters",
+      "match": "path"
+    },
+    "accesscontextmanager.organizations.gcpUserAccessBindings.create": {
+      "response": "GcpUserAccessBinding",
+      "metadata": "GcpUserAccessBindingOperationMetadata",
+      "rpc": "google.identity.accesscontextmanager.v1.AccessContextManager/CreateGcpUserAccessBinding",
+      "match": "path"
+    },
+    "accesscontextmanager.organizations.gcpUserAccessBindings.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "GcpUserAccessBindingOperationMetadata",
+      "rpc": "google.identity.accesscontextmanager.v1.AccessContextManager/DeleteGcpUserAccessBinding",
+      "match": "path"
+    },
+    "accesscontextmanager.organizations.gcpUserAccessBindings.patch": {
+      "response": "GcpUserAccessBinding",
+      "metadata": "GcpUserAccessBindingOperationMetadata",
+      "rpc": "google.identity.accesscontextmanager.v1.AccessContextManager/UpdateGcpUserAccessBinding",
+      "match": "path"
+    }
+  }
+}

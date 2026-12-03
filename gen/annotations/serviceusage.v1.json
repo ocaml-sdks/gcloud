@@ -1,0 +1,973 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of serviceusage:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.api.serviceusage.v1"
+    ],
+    "schemas": {
+      "AddEnableRulesResponse": {
+        "message": null,
+        "unmatched": ["addedValues", "parent"]
+      },
+      "AdminQuotaPolicy": {
+        "message": "google.api.serviceusage.v1beta1.AdminQuotaPolicy",
+        "members": {
+          "metric": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "policyValue": {"class": "scalar"},
+          "unit": {"class": "scalar"},
+          "container": {"class": "scalar"},
+          "dimensions": {"class": "map"}
+        }
+      },
+      "Analysis": {
+        "message": null,
+        "unmatched": ["analysisResult", "analysisType", "displayName", "service"]
+      },
+      "AnalysisResult": {
+        "message": null,
+        "unmatched": ["blockers", "warnings"]
+      },
+      "AnalyzeConsumerPolicyResponse": {
+        "message": null,
+        "unmatched": ["analysis"]
+      },
+      "Api": {
+        "message": "google.protobuf.Api",
+        "members": {
+          "sourceContext": {"class": "message"},
+          "mixins": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "edition": {"class": "scalar"},
+          "options": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "syntax": {"class": "enum", "zero": "SYNTAX_PROTO2"},
+          "methods": {"class": "repeated"}
+        }
+      },
+      "Aspect": {
+        "message": null,
+        "unmatched": ["kind", "rules", "spec"]
+      },
+      "AspectRule": {
+        "message": null,
+        "unmatched": ["config", "selector"]
+      },
+      "AuthProvider": {
+        "message": "google.api.AuthProvider",
+        "members": {
+          "authorizationUrl": {"class": "scalar"},
+          "issuer": {"class": "scalar"},
+          "jwtLocations": {"class": "repeated"},
+          "id": {"class": "scalar"},
+          "audiences": {"class": "scalar"},
+          "jwksUri": {"class": "scalar"}
+        }
+      },
+      "AuthRequirement": {
+        "message": "google.api.AuthRequirement",
+        "members": {
+          "audiences": {"class": "scalar"},
+          "providerId": {"class": "scalar"}
+        }
+      },
+      "Authentication": {
+        "message": "google.api.Authentication",
+        "members": {
+          "providers": {"class": "repeated"},
+          "rules": {"class": "repeated"}
+        }
+      },
+      "AuthenticationRule": {
+        "message": "google.api.AuthenticationRule",
+        "members": {
+          "allowWithoutCredential": {"class": "scalar"},
+          "requirements": {"class": "repeated"},
+          "oauth": {"class": "message"},
+          "selector": {"class": "scalar"}
+        }
+      },
+      "Backend": {
+        "message": "google.api.Backend",
+        "members": {
+          "rules": {"class": "repeated"}
+        }
+      },
+      "BackendRule": {
+        "message": "google.api.BackendRule",
+        "members": {
+          "jwtAudience": {"class": "oneof", "oneof": "authentication"},
+          "address": {"class": "scalar"},
+          "disableAuth": {"class": "oneof", "oneof": "authentication"},
+          "selector": {"class": "scalar"},
+          "protocol": {"class": "scalar"},
+          "pathTranslation": {"class": "enum", "zero": "PATH_TRANSLATION_UNSPECIFIED"},
+          "loadBalancingPolicy": {"class": "scalar"},
+          "overridesByRequestProtocol": {"class": "map"},
+          "deadline": {"class": "scalar"},
+          "minDeadline": {"class": "scalar"},
+          "operationDeadline": {"class": "scalar"}
+        }
+      },
+      "BatchCreateAdminOverridesResponse": {
+        "message": "google.api.serviceusage.v1beta1.BatchCreateAdminOverridesResponse",
+        "members": {
+          "overrides": {"class": "repeated"}
+        }
+      },
+      "BatchCreateConsumerOverridesResponse": {
+        "message": "google.api.serviceusage.v1beta1.BatchCreateConsumerOverridesResponse",
+        "members": {
+          "overrides": {"class": "repeated"}
+        }
+      },
+      "BatchEnableServicesRequest": {
+        "message": "google.api.serviceusage.v1.BatchEnableServicesRequest",
+        "members": {
+          "serviceIds": {"class": "repeated"}
+        }
+      },
+      "BatchEnableServicesResponse": {
+        "message": "google.api.serviceusage.v1.BatchEnableServicesResponse",
+        "members": {
+          "services": {"class": "repeated"},
+          "failures": {"class": "repeated"}
+        }
+      },
+      "BatchGetServicesResponse": {
+        "message": "google.api.serviceusage.v1.BatchGetServicesResponse",
+        "members": {
+          "services": {"class": "repeated"}
+        }
+      },
+      "BatchingConfigProto": {
+        "message": "google.api.BatchingConfigProto",
+        "members": {
+          "thresholds": {"class": "message"},
+          "batchDescriptor": {"class": "message"}
+        }
+      },
+      "BatchingDescriptorProto": {
+        "message": "google.api.BatchingDescriptorProto",
+        "members": {
+          "discriminatorFields": {"class": "repeated"},
+          "subresponseField": {"class": "scalar"},
+          "batchedField": {"class": "scalar"}
+        }
+      },
+      "BatchingSettingsProto": {
+        "message": "google.api.BatchingSettingsProto",
+        "members": {
+          "flowControlByteLimit": {"class": "scalar"},
+          "elementCountLimit": {"class": "scalar"},
+          "requestByteThreshold": {"class": "scalar"},
+          "flowControlLimitExceededBehavior": {"class": "enum", "zero": "UNSET_BEHAVIOR"},
+          "elementCountThreshold": {"class": "scalar"},
+          "flowControlElementLimit": {"class": "scalar"},
+          "delayThreshold": {"class": "message", "wkt": "Duration"},
+          "requestByteLimit": {"class": "scalar"}
+        }
+      },
+      "Billing": {
+        "message": "google.api.Billing",
+        "members": {
+          "consumerDestinations": {"class": "repeated"}
+        }
+      },
+      "BillingDestination": {
+        "message": "google.api.Billing.BillingDestination",
+        "members": {
+          "metrics": {"class": "repeated"},
+          "monitoredResource": {"class": "scalar"}
+        }
+      },
+      "ClientLibrarySettings": {
+        "message": "google.api.ClientLibrarySettings",
+        "members": {
+          "goSettings": {"class": "message"},
+          "restNumericEnums": {"class": "scalar"},
+          "cppSettings": {"class": "message"},
+          "pythonSettings": {"class": "message"},
+          "rubySettings": {"class": "message"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "javaSettings": {"class": "message"},
+          "phpSettings": {"class": "message"},
+          "dotnetSettings": {"class": "message"},
+          "version": {"class": "scalar"},
+          "nodeSettings": {"class": "message"}
+        }
+      },
+      "CommonLanguageSettings": {
+        "message": "google.api.CommonLanguageSettings",
+        "members": {
+          "destinations": {"class": "repeated"},
+          "selectiveGapicGeneration": {"class": "message"},
+          "referenceDocsUri": {"class": "scalar"}
+        }
+      },
+      "ConsumerPolicy": {
+        "message": null,
+        "unmatched": ["createTime", "enableRules", "etag", "name", "updateTime"]
+      },
+      "ContentSecurity": {
+        "message": null,
+        "unmatched": ["contentSecurityProviders"]
+      },
+      "ContentSecurityPolicy": {
+        "message": null,
+        "unmatched": ["mcpContentSecurity", "name"]
+      },
+      "ContentSecurityProvider": {
+        "message": null,
+        "unmatched": ["name"]
+      },
+      "Context": {
+        "message": "google.api.Context",
+        "members": {
+          "rules": {"class": "repeated"}
+        }
+      },
+      "ContextRule": {
+        "message": "google.api.ContextRule",
+        "members": {
+          "allowedResponseExtensions": {"class": "repeated"},
+          "allowedRequestExtensions": {"class": "repeated"},
+          "provided": {"class": "repeated"},
+          "requested": {"class": "repeated"},
+          "selector": {"class": "scalar"}
+        }
+      },
+      "Control": {
+        "message": "google.api.Control",
+        "members": {
+          "methodPolicies": {"class": "repeated"},
+          "environment": {"class": "scalar"}
+        }
+      },
+      "CppSettings": {
+        "message": "google.api.CppSettings",
+        "members": {
+          "common": {"class": "message"}
+        }
+      },
+      "CustomError": {
+        "message": null,
+        "unmatched": ["rules", "types"]
+      },
+      "CustomErrorRule": {
+        "message": null,
+        "unmatched": ["isErrorType", "selector"]
+      },
+      "CustomHttpPattern": {
+        "message": "google.api.CustomHttpPattern",
+        "members": {
+          "path": {"class": "scalar"},
+          "kind": {"class": "scalar"}
+        }
+      },
+      "DisableServiceRequest": {
+        "message": "google.api.serviceusage.v1.DisableServiceRequest",
+        "members": {
+          "disableDependentServices": {"class": "scalar"},
+          "checkIfServiceHasUsage": {"class": "enum", "zero": "CHECK_IF_SERVICE_HAS_USAGE_UNSPECIFIED"}
+        }
+      },
+      "DisableServiceResponse": {
+        "message": "google.api.serviceusage.v1.DisableServiceResponse",
+        "members": {
+          "service": {"class": "message"}
+        }
+      },
+      "Documentation": {
+        "message": "google.api.Documentation",
+        "members": {
+          "overview": {"class": "scalar"},
+          "summary": {"class": "scalar"},
+          "documentationRootUrl": {"class": "scalar"},
+          "serviceRootUrl": {"class": "scalar"},
+          "pages": {"class": "repeated"},
+          "rules": {"class": "repeated"}
+        },
+        "unmatched": ["additionalIamInfo", "sectionOverrides"]
+      },
+      "DocumentationRule": {
+        "message": "google.api.DocumentationRule",
+        "members": {
+          "selector": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "deprecationDescription": {"class": "scalar"}
+        },
+        "unmatched": ["disableReplacementWords"]
+      },
+      "DotnetSettings": {
+        "message": "google.api.DotnetSettings",
+        "members": {
+          "handwrittenSignatures": {"class": "repeated"},
+          "renamedServices": {"class": "map"},
+          "forcedNamespaceAliases": {"class": "repeated"},
+          "ignoredResources": {"class": "repeated"},
+          "common": {"class": "message"},
+          "renamedResources": {"class": "map"}
+        }
+      },
+      "EnableFailure": {
+        "message": "google.api.serviceusage.v1.BatchEnableServicesResponse.EnableFailure",
+        "members": {
+          "errorMessage": {"class": "scalar"},
+          "serviceId": {"class": "scalar"}
+        }
+      },
+      "EnableRule": {
+        "message": null,
+        "unmatched": ["catalogs", "services", "values"]
+      },
+      "EnableServiceResponse": {
+        "message": "google.api.serviceusage.v1.EnableServiceResponse",
+        "members": {
+          "service": {"class": "message"}
+        }
+      },
+      "Endpoint": {
+        "message": "google.api.Endpoint",
+        "members": {
+          "target": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "aliases": {"class": "repeated"},
+          "allowCors": {"class": "scalar"}
+        }
+      },
+      "Enum": {
+        "message": "google.protobuf.Enum",
+        "members": {
+          "sourceContext": {"class": "message"},
+          "edition": {"class": "scalar"},
+          "options": {"class": "repeated"},
+          "enumvalue": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "syntax": {"class": "enum", "zero": "SYNTAX_PROTO2"}
+        }
+      },
+      "EnumValue": {
+        "message": "google.protobuf.EnumValue",
+        "members": {
+          "name": {"class": "scalar"},
+          "options": {"class": "repeated"},
+          "number": {"class": "scalar"}
+        }
+      },
+      "ExperimentalFeatures": {
+        "message": "google.api.PythonSettings.ExperimentalFeatures",
+        "members": {
+          "restAsyncIoEnabled": {"class": "scalar"},
+          "protobufPythonicTypesEnabled": {"class": "scalar"},
+          "unversionedPackageDisabled": {"class": "scalar"}
+        }
+      },
+      "Field": {
+        "message": "google.protobuf.Field",
+        "members": {
+          "oneofIndex": {"class": "scalar"},
+          "packed": {"class": "scalar"},
+          "cardinality": {"class": "enum", "zero": "CARDINALITY_UNKNOWN"},
+          "name": {"class": "scalar"},
+          "typeUrl": {"class": "scalar"},
+          "jsonName": {"class": "scalar"},
+          "number": {"class": "scalar"},
+          "kind": {"class": "enum", "zero": "TYPE_UNKNOWN"},
+          "options": {"class": "repeated"},
+          "defaultValue": {"class": "scalar"}
+        }
+      },
+      "FieldPolicy": {
+        "message": "google.api.FieldPolicy",
+        "members": {
+          "resourcePermission": {"class": "scalar"},
+          "selector": {"class": "scalar"},
+          "resourceType": {"class": "scalar"}
+        }
+      },
+      "GetServiceIdentityResponse": {
+        "message": "google.api.serviceusage.v1beta1.GetServiceIdentityResponse",
+        "members": {
+          "state": {"class": "enum", "zero": "IDENTITY_STATE_UNSPECIFIED"},
+          "identity": {"class": "message"}
+        }
+      },
+      "GoSettings": {
+        "message": "google.api.GoSettings",
+        "members": {
+          "common": {"class": "message"},
+          "renamedServices": {"class": "map"}
+        }
+      },
+      "GoogleApiService": {
+        "message": "google.api.Service",
+        "members": {
+          "quota": {"class": "message"},
+          "documentation": {"class": "message"},
+          "configVersion": {"class": "message", "wrapper": "UInt32Value"},
+          "name": {"class": "scalar"},
+          "types": {"class": "repeated"},
+          "usage": {"class": "message"},
+          "systemParameters": {"class": "message"},
+          "control": {"class": "message"},
+          "http": {"class": "message"},
+          "backend": {"class": "message"},
+          "billing": {"class": "message"},
+          "authentication": {"class": "message"},
+          "title": {"class": "scalar"},
+          "logging": {"class": "message"},
+          "context": {"class": "message"},
+          "id": {"class": "scalar"},
+          "publishing": {"class": "message"},
+          "producerProjectId": {"class": "scalar"},
+          "enums": {"class": "repeated"},
+          "apis": {"class": "repeated"},
+          "endpoints": {"class": "repeated"},
+          "monitoredResources": {"class": "repeated"},
+          "monitoring": {"class": "message"},
+          "metrics": {"class": "repeated"},
+          "logs": {"class": "repeated"},
+          "sourceInfo": {"class": "message"}
+        },
+        "unmatched": ["aspects", "customError", "systemTypes"]
+      },
+      "GoogleApiServiceusageV1OperationMetadata": {
+        "message": "google.api.serviceusage.v1.OperationMetadata",
+        "members": {
+          "resourceNames": {"class": "repeated"}
+        }
+      },
+      "GoogleApiServiceusageV1Service": {
+        "message": "google.api.serviceusage.v1.Service",
+        "members": {
+          "config": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "parent": {"class": "scalar"}
+        }
+      },
+      "GoogleApiServiceusageV1ServiceConfig": {
+        "message": "google.api.serviceusage.v1.ServiceConfig",
+        "members": {
+          "usage": {"class": "message"},
+          "authentication": {"class": "message"},
+          "quota": {"class": "message"},
+          "name": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "apis": {"class": "repeated"},
+          "monitoredResources": {"class": "repeated"},
+          "endpoints": {"class": "repeated"},
+          "monitoring": {"class": "message"},
+          "documentation": {"class": "message"}
+        }
+      },
+      "GoogleApiServiceusageV1beta1GetServiceIdentityResponse": {
+        "message": "google.api.serviceusage.v1beta1.GetServiceIdentityResponse",
+        "members": {
+          "identity": {"class": "message"},
+          "state": {"class": "enum", "zero": "IDENTITY_STATE_UNSPECIFIED"}
+        }
+      },
+      "GoogleApiServiceusageV1beta1ServiceIdentity": {
+        "message": "google.api.serviceusage.v1beta1.ServiceIdentity",
+        "members": {
+          "uniqueId": {"class": "scalar"},
+          "email": {"class": "scalar"}
+        }
+      },
+      "GoogleApiServiceusageV2alphaAnalysis": {
+        "message": null,
+        "unmatched": ["analysisResult", "analysisType", "displayName", "service"]
+      },
+      "GoogleApiServiceusageV2alphaAnalysisResult": {
+        "message": null,
+        "unmatched": ["blockers", "warnings"]
+      },
+      "GoogleApiServiceusageV2alphaAnalyzeConsumerPolicyResponse": {
+        "message": null,
+        "unmatched": ["analysis"]
+      },
+      "GoogleApiServiceusageV2alphaConsumerPolicy": {
+        "message": null,
+        "unmatched": ["annotations", "createTime", "enableRules", "etag", "name", "updateTime"]
+      },
+      "GoogleApiServiceusageV2alphaEnableRule": {
+        "message": null,
+        "unmatched": ["services"]
+      },
+      "GoogleApiServiceusageV2alphaImpact": {
+        "message": null,
+        "unmatched": ["detail", "impactType", "parent"]
+      },
+      "GoogleApiServiceusageV2betaAnalysis": {
+        "message": null,
+        "unmatched": ["analysisResult", "analysisType", "displayName", "service"]
+      },
+      "GoogleApiServiceusageV2betaAnalysisResult": {
+        "message": null,
+        "unmatched": ["blockers", "warnings"]
+      },
+      "GoogleApiServiceusageV2betaAnalyzeConsumerPolicyResponse": {
+        "message": null,
+        "unmatched": ["analysis"]
+      },
+      "GoogleApiServiceusageV2betaConsumerPolicy": {
+        "message": null,
+        "unmatched": ["createTime", "enableRules", "etag", "name", "updateTime"]
+      },
+      "GoogleApiServiceusageV2betaEnableRule": {
+        "message": null,
+        "unmatched": ["catalogs", "services"]
+      },
+      "GoogleApiServiceusageV2betaImpact": {
+        "message": null,
+        "unmatched": ["detail", "impactType", "missingDependency"]
+      },
+      "GoogleApiServiceusageV2betaMcpEnableRule": {
+        "message": null,
+        "unmatched": ["mcpServices"]
+      },
+      "GoogleApiServiceusageV2betaMcpPolicy": {
+        "message": null,
+        "unmatched": ["createTime", "etag", "mcpEnableRules", "name", "updateTime"]
+      },
+      "GoogleApiServiceusageV2betaMcpService": {
+        "message": null,
+        "unmatched": ["service"]
+      },
+      "Http": {
+        "message": "google.api.Http",
+        "members": {
+          "rules": {"class": "repeated"},
+          "fullyDecodeReservedExpansion": {"class": "scalar"}
+        }
+      },
+      "HttpRule": {
+        "message": "google.api.HttpRule",
+        "members": {
+          "put": {"class": "oneof", "oneof": "pattern"},
+          "custom": {"class": "oneof", "oneof": "pattern"},
+          "delete": {"class": "oneof", "oneof": "pattern"},
+          "post": {"class": "oneof", "oneof": "pattern"},
+          "additionalBindings": {"class": "repeated"},
+          "get": {"class": "oneof", "oneof": "pattern"},
+          "patch": {"class": "oneof", "oneof": "pattern"},
+          "responseBody": {"class": "scalar"},
+          "selector": {"class": "scalar"},
+          "body": {"class": "scalar"}
+        }
+      },
+      "Impact": {
+        "message": null,
+        "unmatched": ["detail", "impactType", "missingDependency"]
+      },
+      "ImportAdminOverridesResponse": {
+        "message": "google.api.serviceusage.v1beta1.ImportAdminOverridesResponse",
+        "members": {
+          "overrides": {"class": "repeated"}
+        }
+      },
+      "ImportAdminQuotaPoliciesResponse": {
+        "message": "google.api.serviceusage.v1beta1.ImportAdminQuotaPoliciesResponse",
+        "members": {
+          "policies": {"class": "repeated"}
+        }
+      },
+      "ImportConsumerOverridesResponse": {
+        "message": "google.api.serviceusage.v1beta1.ImportConsumerOverridesResponse",
+        "members": {
+          "overrides": {"class": "repeated"}
+        }
+      },
+      "JavaSettings": {
+        "message": "google.api.JavaSettings",
+        "members": {
+          "common": {"class": "message"},
+          "libraryPackage": {"class": "scalar"},
+          "serviceClassNames": {"class": "map"}
+        }
+      },
+      "JwtLocation": {
+        "message": "google.api.JwtLocation",
+        "members": {
+          "cookie": {"class": "oneof", "oneof": "in"},
+          "query": {"class": "oneof", "oneof": "in"},
+          "valuePrefix": {"class": "scalar"},
+          "header": {"class": "oneof", "oneof": "in"}
+        }
+      },
+      "LabelDescriptor": {
+        "message": "google.api.LabelDescriptor",
+        "members": {
+          "description": {"class": "scalar"},
+          "key": {"class": "scalar"},
+          "valueType": {"class": "enum", "zero": "STRING"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListServicesResponse": {
+        "message": "google.api.serviceusage.v1.ListServicesResponse",
+        "members": {
+          "services": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "LogDescriptor": {
+        "message": "google.api.LogDescriptor",
+        "members": {
+          "labels": {"class": "repeated"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "Logging": {
+        "message": "google.api.Logging",
+        "members": {
+          "producerDestinations": {"class": "repeated"},
+          "consumerDestinations": {"class": "repeated"}
+        }
+      },
+      "LoggingDestination": {
+        "message": "google.api.Logging.LoggingDestination",
+        "members": {
+          "monitoredResource": {"class": "scalar"},
+          "logs": {"class": "repeated"}
+        }
+      },
+      "LongRunning": {
+        "message": "google.api.MethodSettings.LongRunning",
+        "members": {
+          "initialPollDelay": {"class": "message", "wkt": "Duration"},
+          "pollDelayMultiplier": {"class": "scalar"},
+          "maxPollDelay": {"class": "message", "wkt": "Duration"},
+          "totalPollTimeout": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "Method": {
+        "message": "google.protobuf.Method",
+        "members": {
+          "responseTypeUrl": {"class": "scalar"},
+          "requestStreaming": {"class": "scalar"},
+          "syntax": {"class": "enum", "zero": "SYNTAX_PROTO2"},
+          "options": {"class": "repeated"},
+          "requestTypeUrl": {"class": "scalar"},
+          "responseStreaming": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "edition": {"class": "scalar"}
+        }
+      },
+      "MethodPolicy": {
+        "message": "google.api.MethodPolicy",
+        "members": {
+          "requestPolicies": {"class": "repeated"},
+          "selector": {"class": "scalar"}
+        }
+      },
+      "MethodSettings": {
+        "message": "google.api.MethodSettings",
+        "members": {
+          "longRunning": {"class": "message"},
+          "selector": {"class": "scalar"},
+          "batching": {"class": "message"},
+          "autoPopulatedFields": {"class": "repeated"}
+        }
+      },
+      "MetricDescriptor": {
+        "message": "google.api.MetricDescriptor",
+        "members": {
+          "metadata": {"class": "message"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "valueType": {"class": "enum", "zero": "VALUE_TYPE_UNSPECIFIED"},
+          "description": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "monitoredResourceTypes": {"class": "repeated"},
+          "metricKind": {"class": "enum", "zero": "METRIC_KIND_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "unit": {"class": "scalar"},
+          "labels": {"class": "repeated"}
+        }
+      },
+      "MetricDescriptorMetadata": {
+        "message": "google.api.MetricDescriptor.MetricDescriptorMetadata",
+        "members": {
+          "timeSeriesResourceHierarchyLevel": {"class": "repeated"},
+          "samplePeriod": {"class": "message", "wkt": "Duration"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "ingestDelay": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "MetricRule": {
+        "message": "google.api.MetricRule",
+        "members": {
+          "metricCosts": {"class": "map"},
+          "selector": {"class": "scalar"}
+        },
+        "unmatched": ["agenticMetricCosts", "nonagenticMetricCosts"]
+      },
+      "Mixin": {
+        "message": "google.protobuf.Mixin",
+        "members": {
+          "name": {"class": "scalar"},
+          "root": {"class": "scalar"}
+        }
+      },
+      "MonitoredResourceDescriptor": {
+        "message": "google.api.MonitoredResourceDescriptor",
+        "members": {
+          "labels": {"class": "repeated"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "launchStage": {"class": "enum", "zero": "LAUNCH_STAGE_UNSPECIFIED"},
+          "type": {"class": "scalar"}
+        }
+      },
+      "Monitoring": {
+        "message": "google.api.Monitoring",
+        "members": {
+          "consumerDestinations": {"class": "repeated"},
+          "producerDestinations": {"class": "repeated"}
+        }
+      },
+      "MonitoringDestination": {
+        "message": "google.api.Monitoring.MonitoringDestination",
+        "members": {
+          "metrics": {"class": "repeated"},
+          "monitoredResource": {"class": "scalar"}
+        }
+      },
+      "NodeSettings": {
+        "message": "google.api.NodeSettings",
+        "members": {
+          "common": {"class": "message"}
+        }
+      },
+      "OAuthRequirements": {
+        "message": "google.api.OAuthRequirements",
+        "members": {
+          "canonicalScopes": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.api.serviceusage.v1.OperationMetadata",
+        "members": {
+          "resourceNames": {"class": "repeated"}
+        }
+      },
+      "Option": {
+        "message": "google.protobuf.Option",
+        "members": {
+          "value": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Page": {
+        "message": "google.api.Page",
+        "members": {
+          "subpages": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "content": {"class": "scalar"}
+        }
+      },
+      "PhpSettings": {
+        "message": "google.api.PhpSettings",
+        "members": {
+          "common": {"class": "message"},
+          "libraryPackage": {"class": "scalar"}
+        }
+      },
+      "Publishing": {
+        "message": "google.api.Publishing",
+        "members": {
+          "githubLabel": {"class": "scalar"},
+          "methodSettings": {"class": "repeated"},
+          "protoReferenceDocumentationUri": {"class": "scalar"},
+          "librarySettings": {"class": "repeated"},
+          "newIssueUri": {"class": "scalar"},
+          "restReferenceDocumentationUri": {"class": "scalar"},
+          "organization": {"class": "enum", "zero": "CLIENT_LIBRARY_ORGANIZATION_UNSPECIFIED"},
+          "documentationUri": {"class": "scalar"},
+          "apiShortName": {"class": "scalar"},
+          "docTagPrefix": {"class": "scalar"},
+          "codeownerGithubTeams": {"class": "repeated"}
+        }
+      },
+      "PythonSettings": {
+        "message": "google.api.PythonSettings",
+        "members": {
+          "common": {"class": "message"},
+          "experimentalFeatures": {"class": "message"}
+        }
+      },
+      "Quota": {
+        "message": "google.api.Quota",
+        "members": {
+          "limits": {"class": "repeated"},
+          "metricRules": {"class": "repeated"}
+        }
+      },
+      "QuotaLimit": {
+        "message": "google.api.QuotaLimit",
+        "members": {
+          "metric": {"class": "scalar"},
+          "maxLimit": {"class": "scalar"},
+          "values": {"class": "map"},
+          "name": {"class": "scalar"},
+          "defaultLimit": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "unit": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "freeTier": {"class": "scalar"},
+          "duration": {"class": "scalar"}
+        },
+        "unmatched": ["trafficSource"]
+      },
+      "QuotaOverride": {
+        "message": "google.api.serviceusage.v1beta1.QuotaOverride",
+        "members": {
+          "dimensions": {"class": "map"},
+          "metric": {"class": "scalar"},
+          "overrideValue": {"class": "scalar"},
+          "unit": {"class": "scalar"},
+          "adminOverrideAncestor": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "RemoveEnableRulesResponse": {
+        "message": null,
+        "unmatched": ["parent", "removedValues"]
+      },
+      "RubySettings": {
+        "message": "google.api.RubySettings",
+        "members": {
+          "common": {"class": "message"}
+        }
+      },
+      "SelectiveGapicGeneration": {
+        "message": "google.api.SelectiveGapicGeneration",
+        "members": {
+          "methods": {"class": "repeated"},
+          "generateOmittedAsInternal": {"class": "scalar"}
+        }
+      },
+      "ServiceIdentity": {
+        "message": "google.api.serviceusage.v1beta1.ServiceIdentity",
+        "members": {
+          "email": {"class": "scalar"},
+          "uniqueId": {"class": "scalar"}
+        }
+      },
+      "SourceContext": {
+        "message": "google.protobuf.SourceContext",
+        "members": {
+          "fileName": {"class": "scalar"}
+        }
+      },
+      "SourceInfo": {
+        "message": "google.api.SourceInfo",
+        "members": {
+          "sourceFiles": {"class": "repeated"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "SystemParameter": {
+        "message": "google.api.SystemParameter",
+        "members": {
+          "name": {"class": "scalar"},
+          "httpHeader": {"class": "scalar"},
+          "urlQueryParameter": {"class": "scalar"}
+        }
+      },
+      "SystemParameterRule": {
+        "message": "google.api.SystemParameterRule",
+        "members": {
+          "parameters": {"class": "repeated"},
+          "selector": {"class": "scalar"}
+        }
+      },
+      "SystemParameters": {
+        "message": "google.api.SystemParameters",
+        "members": {
+          "rules": {"class": "repeated"}
+        }
+      },
+      "Type": {
+        "message": "google.protobuf.Type",
+        "members": {
+          "fields": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "oneofs": {"class": "repeated"},
+          "edition": {"class": "scalar"},
+          "syntax": {"class": "enum", "zero": "SYNTAX_PROTO2"},
+          "sourceContext": {"class": "message"},
+          "options": {"class": "repeated"}
+        }
+      },
+      "Usage": {
+        "message": "google.api.Usage",
+        "members": {
+          "requirements": {"class": "repeated"},
+          "producerNotificationChannel": {"class": "scalar"},
+          "rules": {"class": "repeated"}
+        }
+      },
+      "UsageRule": {
+        "message": "google.api.UsageRule",
+        "members": {
+          "allowUnregisteredCalls": {"class": "scalar"},
+          "skipServiceControl": {"class": "scalar"},
+          "selector": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of serviceusage:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "serviceusage.services.batchEnable": {
+      "response": "BatchEnableServicesResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.api.serviceusage.v1.ServiceUsage/BatchEnableServices",
+      "match": "path"
+    },
+    "serviceusage.services.disable": {
+      "response": "DisableServiceResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.api.serviceusage.v1.ServiceUsage/DisableService",
+      "match": "path"
+    },
+    "serviceusage.services.enable": {
+      "response": "EnableServiceResponse",
+      "metadata": "OperationMetadata",
+      "rpc": "google.api.serviceusage.v1.ServiceUsage/EnableService",
+      "match": "path"
+    }
+  }
+}

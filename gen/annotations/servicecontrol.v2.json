@@ -1,0 +1,237 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of servicecontrol:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.api.servicecontrol.v2"
+    ],
+    "schemas": {
+      "Api": {
+        "message": "google.rpc.context.AttributeContext.Api",
+        "members": {
+          "operation": {"class": "scalar"},
+          "protocol": {"class": "scalar"},
+          "service": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "AttributeContext": {
+        "message": "google.rpc.context.AttributeContext",
+        "members": {
+          "origin": {"class": "message"},
+          "request": {"class": "message"},
+          "response": {"class": "message"},
+          "api": {"class": "message"},
+          "destination": {"class": "message"},
+          "extensions": {"class": "repeated"},
+          "resource": {"class": "message"},
+          "source": {"class": "message"}
+        }
+      },
+      "AuditLog": {
+        "message": null,
+        "unmatched": ["apiVersionIdentifier", "authenticationInfo", "authorizationInfo", "callerAgent", "metadata", "methodName", "numResponseItems", "policyViolationInfo", "request", "requestMetadata", "resourceLocation", "resourceName", "resourceOriginalState", "response", "serviceData", "serviceName", "status"]
+      },
+      "AuditPamBindingId": {
+        "message": null,
+        "unmatched": ["container", "grantUuid"]
+      },
+      "Auth": {
+        "message": "google.rpc.context.AttributeContext.Auth",
+        "members": {
+          "presenter": {"class": "scalar"},
+          "claims": {"class": "message", "wkt": "Struct"},
+          "audiences": {"class": "repeated"},
+          "accessLevels": {"class": "repeated"},
+          "principal": {"class": "scalar"}
+        },
+        "unmatched": ["credentialId", "oauth"]
+      },
+      "AuthenticationInfo": {
+        "message": null,
+        "unmatched": ["authoritySelector", "loggableShortLivedCredential", "oauthInfo", "principalEmail", "principalSubject", "serviceAccountDelegationInfo", "serviceAccountKeyName", "serviceDelegationHistory", "thirdPartyPrincipal"]
+      },
+      "AuthorizationInfo": {
+        "message": null,
+        "unmatched": ["granted", "permission", "permissionType", "privilegedAccessManagerMetadata", "resource", "resourceAttributes"]
+      },
+      "CheckRequest": {
+        "message": "google.api.servicecontrol.v2.CheckRequest",
+        "members": {
+          "flags": {"class": "scalar"},
+          "resources": {"class": "repeated"},
+          "serviceConfigId": {"class": "scalar"},
+          "attributes": {"class": "message"}
+        }
+      },
+      "CheckResponse": {
+        "message": "google.api.servicecontrol.v2.CheckResponse",
+        "members": {
+          "headers": {"class": "map"},
+          "status": {"class": "message"}
+        },
+        "unmatched": ["dynamicMetadata"]
+      },
+      "FirstPartyPrincipal": {
+        "message": null,
+        "unmatched": ["principalEmail", "serviceMetadata"]
+      },
+      "OAuthInfo": {
+        "message": null,
+        "unmatched": ["oauthClientId"]
+      },
+      "Oauth": {
+        "message": null,
+        "unmatched": ["clientId"]
+      },
+      "OrgPolicyViolationInfo": {
+        "message": null,
+        "unmatched": ["payload", "resourceTags", "resourceType", "violationInfo"]
+      },
+      "Peer": {
+        "message": "google.rpc.context.AttributeContext.Peer",
+        "members": {
+          "ip": {"class": "scalar"},
+          "regionCode": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "port": {"class": "scalar"},
+          "principal": {"class": "scalar"}
+        }
+      },
+      "PolicyViolationInfo": {
+        "message": null,
+        "unmatched": ["orgPolicyViolationInfo"]
+      },
+      "PrivilegedAccessManagerMetadata": {
+        "message": null,
+        "unmatched": ["pamBindingIds"]
+      },
+      "ReportRequest": {
+        "message": "google.api.servicecontrol.v2.ReportRequest",
+        "members": {
+          "serviceConfigId": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ReportResponse": {
+        "message": null,
+        "unmatched": ["extensions"]
+      },
+      "Request": {
+        "message": "google.rpc.context.AttributeContext.Request",
+        "members": {
+          "origin": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "path": {"class": "scalar"},
+          "query": {"class": "scalar"},
+          "size": {"class": "scalar"},
+          "auth": {"class": "message"},
+          "method": {"class": "scalar"},
+          "protocol": {"class": "scalar"},
+          "reason": {"class": "scalar"},
+          "time": {"class": "message", "wkt": "Timestamp"},
+          "scheme": {"class": "scalar"},
+          "headers": {"class": "map"},
+          "host": {"class": "scalar"}
+        }
+      },
+      "RequestMetadata": {
+        "message": null,
+        "unmatched": ["callerIp", "callerNetwork", "callerSuppliedUserAgent", "destinationAttributes", "requestAttributes"]
+      },
+      "Resource": {
+        "message": "google.rpc.context.AttributeContext.Resource",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "annotations": {"class": "map"},
+          "name": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "service": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ResourceInfo": {
+        "message": "google.api.servicecontrol.v2.ResourceInfo",
+        "members": {
+          "permission": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "container": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "ResourceLocation": {
+        "message": null,
+        "unmatched": ["currentLocations", "originalLocations"]
+      },
+      "Response": {
+        "message": "google.rpc.context.AttributeContext.Response",
+        "members": {
+          "size": {"class": "scalar"},
+          "time": {"class": "message", "wkt": "Timestamp"},
+          "code": {"class": "scalar"},
+          "headers": {"class": "map"},
+          "backendLatency": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "ServiceAccountDelegationInfo": {
+        "message": null,
+        "unmatched": ["firstPartyPrincipal", "principalSubject", "thirdPartyPrincipal"]
+      },
+      "ServiceDelegationHistory": {
+        "message": null,
+        "unmatched": ["originalPrincipal", "serviceMetadata"]
+      },
+      "ServiceMetadata": {
+        "message": null,
+        "unmatched": ["jobMetadata", "principalSubject", "serviceDomain"]
+      },
+      "SpanContext": {
+        "message": null,
+        "unmatched": ["spanName"]
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "ThirdPartyPrincipal": {
+        "message": null,
+        "unmatched": ["thirdPartyClaims"]
+      },
+      "V2HttpRequest": {
+        "message": null,
+        "unmatched": ["cacheFillBytes", "cacheHit", "cacheLookup", "cacheValidatedWithOriginServer", "latency", "protocol", "referer", "remoteIp", "requestMethod", "requestSize", "requestUrl", "responseSize", "serverIp", "status", "userAgent"]
+      },
+      "V2LogEntry": {
+        "message": null,
+        "unmatched": ["httpRequest", "insertId", "labels", "monitoredResourceLabels", "name", "operation", "protoPayload", "severity", "sourceLocation", "structPayload", "textPayload", "timestamp", "trace"]
+      },
+      "V2LogEntryOperation": {
+        "message": null,
+        "unmatched": ["first", "id", "last", "producer"]
+      },
+      "V2LogEntrySourceLocation": {
+        "message": null,
+        "unmatched": ["file", "function", "line"]
+      },
+      "V2ResourceEvent": {
+        "message": null,
+        "unmatched": ["contextId", "destinations", "parent", "path", "payload", "resource", "type"]
+      },
+      "ViolationInfo": {
+        "message": null,
+        "unmatched": ["checkedValue", "constraint", "constraintViolationInfo", "errorMessage", "policyType"]
+      }
+    }
+  }
+}

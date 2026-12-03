@@ -1,0 +1,85 @@
+{
+  "_comment": "gen/annotations: result types of the long-running operations of healthcare:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "healthcare.projects.locations.datasets.consentStores.queryAccessibleData": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.create": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.deidentify": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.dicomStores.deidentify": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.dicomStores.dicomWeb.studies.setBlobStorageSettings": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.dicomStores.export": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.dicomStores.import": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.dicomStores.setBlobStorageSettings": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.dicomStores.studies.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.dicomStores.studies.series.delete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.fhirStores.applyAdminConsents": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.fhirStores.applyConsents": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.fhirStores.bulkDelete": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.fhirStores.deidentify": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.fhirStores.export": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.fhirStores.import": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.fhirStores.rollback": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.hl7V2Stores.export": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.hl7V2Stores.import": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "healthcare.projects.locations.datasets.hl7V2Stores.rollback": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

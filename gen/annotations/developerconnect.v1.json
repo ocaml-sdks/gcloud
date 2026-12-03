@@ -1,0 +1,781 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of developerconnect:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.developerconnect.v1"
+    ],
+    "schemas": {
+      "AccountConnector": {
+        "message": "google.cloud.developerconnect.v1.AccountConnector",
+        "members": {
+          "labels": {"class": "map"},
+          "providerOauthConfig": {"class": "oneof", "oneof": "account_connector_config"},
+          "oauthStartUri": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "etag": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "annotations": {"class": "map"}
+        },
+        "unmatched": ["customOauthConfig", "proxyConfig", "uid"]
+      },
+      "AddGitRepositoryLinkPullRequestCommentRequest": {
+        "message": "google.cloud.developerconnect.v1.AddGitRepositoryLinkPullRequestCommentRequest",
+        "members": {
+          "comment": {"class": "message"},
+          "pullRequestId": {"class": "scalar"}
+        }
+      },
+      "AddGitRepositoryLinkPullRequestReviewCommentRequest": {
+        "message": "google.cloud.developerconnect.v1.AddGitRepositoryLinkPullRequestReviewCommentRequest",
+        "members": {
+          "commitId": {"class": "scalar"},
+          "comment": {"class": "message"},
+          "pullRequestId": {"class": "scalar"}
+        }
+      },
+      "AppHubService": {
+        "message": "google.cloud.developerconnect.v1.AppHubService",
+        "members": {
+          "apphubService": {"class": "scalar"},
+          "environment": {"class": "scalar"},
+          "criticality": {"class": "scalar"}
+        }
+      },
+      "AppHubWorkload": {
+        "message": "google.cloud.developerconnect.v1.AppHubWorkload",
+        "members": {
+          "criticality": {"class": "scalar"},
+          "environment": {"class": "scalar"},
+          "workload": {"class": "scalar"}
+        }
+      },
+      "ArtifactConfig": {
+        "message": "google.cloud.developerconnect.v1.ArtifactConfig",
+        "members": {
+          "googleArtifactRegistry": {"class": "oneof", "oneof": "artifact_storage"},
+          "uri": {"class": "scalar"},
+          "googleArtifactAnalysis": {"class": "oneof", "oneof": "artifact_metadata_storage"}
+        }
+      },
+      "ArtifactDeployment": {
+        "message": "google.cloud.developerconnect.v1.ArtifactDeployment",
+        "members": {
+          "artifactReference": {"class": "scalar"},
+          "containerStatusSummary": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "deployTime": {"class": "message", "wkt": "Timestamp"},
+          "sourceCommitUris": {"class": "repeated"},
+          "undeployTime": {"class": "message", "wkt": "Timestamp"},
+          "artifactAlias": {"class": "scalar"}
+        },
+        "unmatched": ["sourceCodeUris"]
+      },
+      "BasicAuthentication": {
+        "message": "google.cloud.developerconnect.v1.GenericHTTPEndpointConfig.BasicAuthentication",
+        "members": {
+          "username": {"class": "scalar"},
+          "passwordSecretVersion": {"class": "oneof", "oneof": "password"}
+        }
+      },
+      "BearerTokenAuthentication": {
+        "message": "google.cloud.developerconnect.v1.GenericHTTPEndpointConfig.BearerTokenAuthentication",
+        "members": {
+          "tokenSecretVersion": {"class": "oneof", "oneof": "token"}
+        }
+      },
+      "BitbucketCloudConfig": {
+        "message": "google.cloud.developerconnect.v1.BitbucketCloudConfig",
+        "members": {
+          "readAuthorizerCredential": {"class": "message"},
+          "webhookSecretSecretVersion": {"class": "scalar"},
+          "authorizerCredential": {"class": "message"},
+          "workspace": {"class": "scalar"}
+        }
+      },
+      "BitbucketDataCenterConfig": {
+        "message": "google.cloud.developerconnect.v1.BitbucketDataCenterConfig",
+        "members": {
+          "authorizerCredential": {"class": "message"},
+          "sslCaCertificate": {"class": "scalar"},
+          "readAuthorizerCredential": {"class": "message"},
+          "webhookSecretSecretVersion": {"class": "scalar"},
+          "hostUri": {"class": "scalar"},
+          "serviceDirectoryConfig": {"class": "message"},
+          "serverVersion": {"class": "scalar"}
+        }
+      },
+      "BlameRange": {
+        "message": "google.cloud.developerconnect.v1.BlameRange",
+        "members": {
+          "lastLine": {"class": "scalar"},
+          "commit": {"class": "message"},
+          "firstLine": {"class": "scalar"}
+        }
+      },
+      "Connection": {
+        "message": "google.cloud.developerconnect.v1.Connection",
+        "members": {
+          "disabled": {"class": "scalar"},
+          "bitbucketDataCenterConfig": {"class": "oneof", "oneof": "connection_config"},
+          "githubConfig": {"class": "oneof", "oneof": "connection_config"},
+          "gitlabEnterpriseConfig": {"class": "oneof", "oneof": "connection_config"},
+          "httpConfig": {"class": "oneof", "oneof": "connection_config"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "annotations": {"class": "map"},
+          "etag": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "githubEnterpriseConfig": {"class": "oneof", "oneof": "connection_config"},
+          "installationState": {"class": "message"},
+          "gitProxyConfig": {"class": "message"},
+          "cryptoKeyConfig": {"class": "message"},
+          "secureSourceManagerInstanceConfig": {"class": "oneof", "oneof": "connection_config"},
+          "reconciling": {"class": "scalar"},
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "bitbucketCloudConfig": {"class": "oneof", "oneof": "connection_config"},
+          "gitlabConfig": {"class": "oneof", "oneof": "connection_config"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "CryptoKeyConfig": {
+        "message": "google.cloud.developerconnect.v1.CryptoKeyConfig",
+        "members": {
+          "keyReference": {"class": "scalar"}
+        }
+      },
+      "CustomOAuthConfig": {
+        "message": null,
+        "unmatched": ["authUri", "clientId", "clientSecret", "hostUri", "pkceDisabled", "scmProvider", "scopes", "serverVersion", "serviceDirectoryConfig", "sslCaCertificate", "tokenUri"]
+      },
+      "DeploymentEvent": {
+        "message": "google.cloud.developerconnect.v1.DeploymentEvent",
+        "members": {
+          "runtimeDeploymentUri": {"class": "scalar"},
+          "deployTime": {"class": "message", "wkt": "Timestamp"},
+          "undeployTime": {"class": "message", "wkt": "Timestamp"},
+          "runtimeConfig": {"class": "message"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "artifactDeployments": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "DiffGitRepositoryLinkCommitResponse": {
+        "message": "google.cloud.developerconnect.v1.DiffGitRepositoryLinkCommitResponse",
+        "members": {
+          "files": {"class": "repeated"}
+        }
+      },
+      "ExchangeError": {
+        "message": "google.cloud.developerconnect.v1.ExchangeError",
+        "members": {
+          "description": {"class": "scalar"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "FetchAccessTokenResponse": {
+        "message": "google.cloud.developerconnect.v1.FetchAccessTokenResponse",
+        "members": {
+          "expirationTime": {"class": "message", "wkt": "Timestamp"},
+          "token": {"class": "scalar"},
+          "scopes": {"class": "repeated"},
+          "exchangeError": {"class": "message"}
+        }
+      },
+      "FetchGitHubInstallationsResponse": {
+        "message": "google.cloud.developerconnect.v1.FetchGitHubInstallationsResponse",
+        "members": {
+          "installations": {"class": "repeated"}
+        }
+      },
+      "FetchGitRefsResponse": {
+        "message": "google.cloud.developerconnect.v1.FetchGitRefsResponse",
+        "members": {
+          "refNames": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "FetchGitRepositoryLinkCommitListResponse": {
+        "message": "google.cloud.developerconnect.v1.FetchGitRepositoryLinkCommitListResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "commits": {"class": "repeated"}
+        }
+      },
+      "FetchGitRepositoryLinkCommitResponse": {
+        "message": "google.cloud.developerconnect.v1.FetchGitRepositoryLinkCommitResponse",
+        "members": {
+          "files": {"class": "repeated"},
+          "commit": {"class": "message"}
+        }
+      },
+      "FetchGitRepositoryLinkFileBlameResponse": {
+        "message": "google.cloud.developerconnect.v1.FetchGitRepositoryLinkFileBlameResponse",
+        "members": {
+          "ranges": {"class": "repeated"}
+        }
+      },
+      "FetchGitRepositoryLinkPullRequestListResponse": {
+        "message": "google.cloud.developerconnect.v1.FetchGitRepositoryLinkPullRequestListResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "pullRequests": {"class": "repeated"}
+        }
+      },
+      "FetchLinkableGitRepositoriesResponse": {
+        "message": "google.cloud.developerconnect.v1.FetchLinkableGitRepositoriesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "linkableGitRepositories": {"class": "repeated"}
+        }
+      },
+      "FetchReadTokenResponse": {
+        "message": "google.cloud.developerconnect.v1.FetchReadTokenResponse",
+        "members": {
+          "expirationTime": {"class": "message", "wkt": "Timestamp"},
+          "token": {"class": "scalar"},
+          "gitUsername": {"class": "scalar"}
+        }
+      },
+      "FetchReadWriteTokenResponse": {
+        "message": "google.cloud.developerconnect.v1.FetchReadWriteTokenResponse",
+        "members": {
+          "gitUsername": {"class": "scalar"},
+          "expirationTime": {"class": "message", "wkt": "Timestamp"},
+          "token": {"class": "scalar"}
+        }
+      },
+      "FetchUserRepositoriesResponse": {
+        "message": null,
+        "unmatched": ["nextPageToken", "userRepos"]
+      },
+      "FieldVisibility": {
+        "message": null,
+        "unmatched": ["restriction", "selector"]
+      },
+      "FileDiff": {
+        "message": "google.cloud.developerconnect.v1.FileDiff",
+        "members": {
+          "status": {"class": "scalar"},
+          "patch": {"class": "scalar"},
+          "path": {"class": "scalar"}
+        }
+      },
+      "FinishOAuthResponse": {
+        "message": "google.cloud.developerconnect.v1.FinishOAuthResponse",
+        "members": {
+          "exchangeError": {"class": "message"}
+        }
+      },
+      "GKEWorkload": {
+        "message": "google.cloud.developerconnect.v1.GKEWorkload",
+        "members": {
+          "cluster": {"class": "scalar"},
+          "deployment": {"class": "scalar"}
+        }
+      },
+      "GenericHTTPEndpointConfig": {
+        "message": "google.cloud.developerconnect.v1.GenericHTTPEndpointConfig",
+        "members": {
+          "sslCaCertificate": {"class": "scalar"},
+          "bearerTokenAuthentication": {"class": "oneof", "oneof": "authentication"},
+          "basicAuthentication": {"class": "oneof", "oneof": "authentication"},
+          "serviceDirectoryConfig": {"class": "message"},
+          "hostUri": {"class": "scalar"}
+        }
+      },
+      "GitHubConfig": {
+        "message": "google.cloud.developerconnect.v1.GitHubConfig",
+        "members": {
+          "githubApp": {"class": "enum", "zero": "GIT_HUB_APP_UNSPECIFIED"},
+          "installationUri": {"class": "scalar"},
+          "appInstallationId": {"class": "scalar"},
+          "authorizerCredential": {"class": "message"}
+        }
+      },
+      "GitHubEnterpriseConfig": {
+        "message": "google.cloud.developerconnect.v1.GitHubEnterpriseConfig",
+        "members": {
+          "appSlug": {"class": "scalar"},
+          "serviceDirectoryConfig": {"class": "message"},
+          "appId": {"class": "scalar"},
+          "hostUri": {"class": "scalar"},
+          "serverVersion": {"class": "scalar"},
+          "privateKeySecretVersion": {"class": "scalar"},
+          "installationUri": {"class": "scalar"},
+          "organization": {"class": "scalar"},
+          "appInstallationId": {"class": "scalar"},
+          "webhookSecretSecretVersion": {"class": "scalar"},
+          "sslCaCertificate": {"class": "scalar"}
+        }
+      },
+      "GitLabConfig": {
+        "message": "google.cloud.developerconnect.v1.GitLabConfig",
+        "members": {
+          "readAuthorizerCredential": {"class": "message"},
+          "authorizerCredential": {"class": "message"},
+          "webhookSecretSecretVersion": {"class": "scalar"}
+        }
+      },
+      "GitLabEnterpriseConfig": {
+        "message": "google.cloud.developerconnect.v1.GitLabEnterpriseConfig",
+        "members": {
+          "authorizerCredential": {"class": "message"},
+          "readAuthorizerCredential": {"class": "message"},
+          "webhookSecretSecretVersion": {"class": "scalar"},
+          "sslCaCertificate": {"class": "scalar"},
+          "serviceDirectoryConfig": {"class": "message"},
+          "serverVersion": {"class": "scalar"},
+          "hostUri": {"class": "scalar"}
+        }
+      },
+      "GitProxyConfig": {
+        "message": "google.cloud.developerconnect.v1.GitProxyConfig",
+        "members": {
+          "enabled": {"class": "scalar"},
+          "httpProxyBaseUri": {"class": "scalar"}
+        }
+      },
+      "GitRepositoryLink": {
+        "message": "google.cloud.developerconnect.v1.GitRepositoryLink",
+        "members": {
+          "deleteTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "annotations": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "etag": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "gitProxyUri": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "webhookId": {"class": "scalar"},
+          "cloneUri": {"class": "scalar"}
+        }
+      },
+      "GoogleArtifactAnalysis": {
+        "message": "google.cloud.developerconnect.v1.GoogleArtifactAnalysis",
+        "members": {
+          "projectId": {"class": "scalar"}
+        }
+      },
+      "GoogleArtifactRegistry": {
+        "message": "google.cloud.developerconnect.v1.GoogleArtifactRegistry",
+        "members": {
+          "projectId": {"class": "scalar"},
+          "artifactRegistryPackage": {"class": "scalar"}
+        }
+      },
+      "GoogleCloudRun": {
+        "message": "google.cloud.developerconnect.v1.GoogleCloudRun",
+        "members": {
+          "serviceUri": {"class": "scalar"}
+        }
+      },
+      "HttpBody": {
+        "message": null,
+        "unmatched": ["contentType", "data", "extensions"]
+      },
+      "InsightsConfig": {
+        "message": "google.cloud.developerconnect.v1.InsightsConfig",
+        "members": {
+          "projects": {"class": "oneof", "oneof": "insights_config_context"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "artifactConfigs": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "reconciling": {"class": "scalar"},
+          "runtimeConfigs": {"class": "repeated"},
+          "appHubApplication": {"class": "oneof", "oneof": "insights_config_context"},
+          "errors": {"class": "repeated"},
+          "annotations": {"class": "map"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Installation": {
+        "message": "google.cloud.developerconnect.v1.FetchGitHubInstallationsResponse.Installation",
+        "members": {
+          "id": {"class": "scalar"},
+          "type": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "InstallationState": {
+        "message": "google.cloud.developerconnect.v1.InstallationState",
+        "members": {
+          "actionUri": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "stage": {"class": "enum", "zero": "STAGE_UNSPECIFIED"}
+        }
+      },
+      "LinkableGitRepository": {
+        "message": "google.cloud.developerconnect.v1.LinkableGitRepository",
+        "members": {
+          "cloneUri": {"class": "scalar"}
+        }
+      },
+      "ListAccountConnectorsResponse": {
+        "message": "google.cloud.developerconnect.v1.ListAccountConnectorsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "accountConnectors": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListConnectionsResponse": {
+        "message": "google.cloud.developerconnect.v1.ListConnectionsResponse",
+        "members": {
+          "connections": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListDeploymentEventsResponse": {
+        "message": "google.cloud.developerconnect.v1.ListDeploymentEventsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "deploymentEvents": {"class": "repeated"}
+        }
+      },
+      "ListGitRepositoryLinksResponse": {
+        "message": "google.cloud.developerconnect.v1.ListGitRepositoryLinksResponse",
+        "members": {
+          "gitRepositoryLinks": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListInsightsConfigsResponse": {
+        "message": "google.cloud.developerconnect.v1.ListInsightsConfigsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "insightsConfigs": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListUsersResponse": {
+        "message": "google.cloud.developerconnect.v1.ListUsersResponse",
+        "members": {
+          "users": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "McpToolVisibility": {
+        "message": null,
+        "unmatched": ["fieldVisibility", "visibilityEnforcementStrategy", "visibilityRestriction"]
+      },
+      "ModifyGitRepositoryLinkPullRequestRequest": {
+        "message": "google.cloud.developerconnect.v1.ModifyGitRepositoryLinkPullRequestRequest",
+        "members": {
+          "title": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "body": {"class": "scalar"},
+          "pullRequestId": {"class": "scalar"},
+          "baseRef": {"class": "scalar"}
+        }
+      },
+      "OAuthCredential": {
+        "message": "google.cloud.developerconnect.v1.OAuthCredential",
+        "members": {
+          "oauthTokenSecretVersion": {"class": "scalar"},
+          "username": {"class": "scalar"}
+        }
+      },
+      "OpenGitRepositoryLinkPullRequestRequest": {
+        "message": "google.cloud.developerconnect.v1.OpenGitRepositoryLinkPullRequestRequest",
+        "members": {
+          "pullRequest": {"class": "message"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "done": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "error": {"class": "oneof", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.developerconnect.v1.OperationMetadata",
+        "members": {
+          "requestedCancellation": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"},
+          "verb": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "ProcessBitbucketCloudWebhookRequest": {
+        "message": null,
+        "unmatched": ["body"]
+      },
+      "ProcessBitbucketDataCenterWebhookRequest": {
+        "message": null,
+        "unmatched": ["body"]
+      },
+      "ProcessGitHubEnterpriseWebhookRequest": {
+        "message": null,
+        "unmatched": ["body"]
+      },
+      "ProcessGitLabEnterpriseWebhookRequest": {
+        "message": null,
+        "unmatched": ["body"]
+      },
+      "ProcessGitLabWebhookRequest": {
+        "message": null,
+        "unmatched": ["body"]
+      },
+      "Projects": {
+        "message": "google.cloud.developerconnect.v1.Projects",
+        "members": {
+          "projectIds": {"class": "repeated"}
+        }
+      },
+      "ProviderOAuthConfig": {
+        "message": "google.cloud.developerconnect.v1.ProviderOAuthConfig",
+        "members": {
+          "scopes": {"class": "repeated"},
+          "systemProviderId": {"class": "oneof", "oneof": "oauth_provider_id", "zero": "SYSTEM_PROVIDER_UNSPECIFIED"}
+        }
+      },
+      "ProxyConfig": {
+        "message": null,
+        "unmatched": ["enabled", "httpProxyBaseUri"]
+      },
+      "PullRequest": {
+        "message": "google.cloud.developerconnect.v1.PullRequest",
+        "members": {
+          "baseRef": {"class": "scalar"},
+          "declineTime": {"class": "message", "wkt": "Timestamp"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "headRef": {"class": "scalar"},
+          "mergeTime": {"class": "message", "wkt": "Timestamp"},
+          "closeTime": {"class": "message", "wkt": "Timestamp"},
+          "id": {"class": "scalar"},
+          "body": {"class": "scalar"},
+          "author": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "mergeability": {"class": "enum", "zero": "MERGEABILITY_UNSPECIFIED"},
+          "htmlUrl": {"class": "scalar"}
+        }
+      },
+      "PullRequestComment": {
+        "message": "google.cloud.developerconnect.v1.PullRequestComment",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "author": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "body": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "PullRequestReviewComment": {
+        "message": "google.cloud.developerconnect.v1.PullRequestReviewComment",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "firstLine": {"class": "scalar"},
+          "lastLine": {"class": "scalar"},
+          "side": {"class": "enum", "zero": "DIFF_SIDE_UNSPECIFIED"},
+          "id": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "path": {"class": "scalar"},
+          "author": {"class": "scalar"},
+          "body": {"class": "scalar"},
+          "commitId": {"class": "scalar"}
+        }
+      },
+      "RuntimeConfig": {
+        "message": "google.cloud.developerconnect.v1.RuntimeConfig",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "appHubWorkload": {"class": "oneof", "oneof": "derived_from"},
+          "googleCloudRun": {"class": "oneof", "oneof": "runtime"},
+          "appHubService": {"class": "oneof", "oneof": "derived_from"},
+          "uri": {"class": "scalar"},
+          "gkeWorkload": {"class": "oneof", "oneof": "runtime"}
+        }
+      },
+      "SCMCommit": {
+        "message": "google.cloud.developerconnect.v1.SCMCommit",
+        "members": {
+          "message": {"class": "scalar"},
+          "url": {"class": "scalar"},
+          "commitTime": {"class": "message", "wkt": "Timestamp"},
+          "sha": {"class": "scalar"},
+          "author": {"class": "scalar"},
+          "authorEmail": {"class": "scalar"}
+        }
+      },
+      "SecureSourceManagerInstanceConfig": {
+        "message": "google.cloud.developerconnect.v1.SecureSourceManagerInstanceConfig",
+        "members": {
+          "instance": {"class": "scalar"}
+        }
+      },
+      "ServiceDirectoryConfig": {
+        "message": "google.cloud.developerconnect.v1.ServiceDirectoryConfig",
+        "members": {
+          "service": {"class": "scalar"}
+        }
+      },
+      "StartOAuthResponse": {
+        "message": "google.cloud.developerconnect.v1.StartOAuthResponse",
+        "members": {
+          "scopes": {"class": "repeated"},
+          "authUri": {"class": "scalar"},
+          "codeChallenge": {"class": "scalar"},
+          "codeChallengeMethod": {"class": "scalar"},
+          "systemProviderId": {"class": "oneof", "oneof": "id", "zero": "SYSTEM_PROVIDER_UNSPECIFIED"},
+          "ticket": {"class": "scalar"},
+          "clientId": {"class": "scalar"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "code": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "User": {
+        "message": "google.cloud.developerconnect.v1.User",
+        "members": {
+          "lastTokenRequestTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "UserCredential": {
+        "message": "google.cloud.developerconnect.v1.UserCredential",
+        "members": {
+          "userTokenSecretVersion": {"class": "scalar"},
+          "username": {"class": "scalar"}
+        }
+      },
+      "UserRepository": {
+        "message": null,
+        "unmatched": ["cloneUri", "displayName", "gitProxyUri"]
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of developerconnect:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "developerconnect.projects.locations.accountConnectors.create": {
+      "response": "AccountConnector",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.developerconnect.v1.DeveloperConnect/CreateAccountConnector",
+      "match": "path"
+    },
+    "developerconnect.projects.locations.accountConnectors.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.developerconnect.v1.DeveloperConnect/DeleteAccountConnector",
+      "match": "path"
+    },
+    "developerconnect.projects.locations.accountConnectors.patch": {
+      "response": "AccountConnector",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.developerconnect.v1.DeveloperConnect/UpdateAccountConnector",
+      "match": "path"
+    },
+    "developerconnect.projects.locations.accountConnectors.users.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.developerconnect.v1.DeveloperConnect/DeleteUser",
+      "match": "path"
+    },
+    "developerconnect.projects.locations.accountConnectors.users.deleteSelf": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.developerconnect.v1.DeveloperConnect/DeleteSelf",
+      "match": "path"
+    },
+    "developerconnect.projects.locations.connections.create": {
+      "response": "Connection",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.developerconnect.v1.DeveloperConnect/CreateConnection",
+      "match": "path"
+    },
+    "developerconnect.projects.locations.connections.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.developerconnect.v1.DeveloperConnect/DeleteConnection",
+      "match": "path"
+    },
+    "developerconnect.projects.locations.connections.gitRepositoryLinks.create": {
+      "response": "GitRepositoryLink",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.developerconnect.v1.DeveloperConnect/CreateGitRepositoryLink",
+      "match": "path"
+    },
+    "developerconnect.projects.locations.connections.gitRepositoryLinks.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.developerconnect.v1.DeveloperConnect/DeleteGitRepositoryLink",
+      "match": "path"
+    },
+    "developerconnect.projects.locations.connections.patch": {
+      "response": "Connection",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.developerconnect.v1.DeveloperConnect/UpdateConnection",
+      "match": "path"
+    },
+    "developerconnect.projects.locations.insightsConfigs.create": {
+      "response": "InsightsConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.developerconnect.v1.InsightsConfigService/CreateInsightsConfig",
+      "match": "path"
+    },
+    "developerconnect.projects.locations.insightsConfigs.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.developerconnect.v1.InsightsConfigService/DeleteInsightsConfig",
+      "match": "path"
+    },
+    "developerconnect.projects.locations.insightsConfigs.patch": {
+      "response": "InsightsConfig",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.developerconnect.v1.InsightsConfigService/UpdateInsightsConfig",
+      "match": "path"
+    }
+  }
+}

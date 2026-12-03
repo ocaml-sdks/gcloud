@@ -1,0 +1,145 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of servicedirectory:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.servicedirectory.v1"
+    ],
+    "schemas": {
+      "Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "role": {"class": "scalar"},
+          "members": {"class": "repeated"},
+          "condition": {"class": "message"}
+        }
+      },
+      "Endpoint": {
+        "message": "google.cloud.servicedirectory.v1.Endpoint",
+        "members": {
+          "annotations": {"class": "map"},
+          "network": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "address": {"class": "scalar"},
+          "port": {"class": "scalar"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "title": {"class": "scalar"},
+          "location": {"class": "scalar"},
+          "expression": {"class": "scalar"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "GetIamPolicyRequest": {
+        "message": "google.iam.v1.GetIamPolicyRequest",
+        "members": {
+          "options": {"class": "message"}
+        }
+      },
+      "GetPolicyOptions": {
+        "message": "google.iam.v1.GetPolicyOptions",
+        "members": {
+          "requestedPolicyVersion": {"class": "scalar"}
+        }
+      },
+      "ListEndpointsResponse": {
+        "message": "google.cloud.servicedirectory.v1.ListEndpointsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "endpoints": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "locations": {"class": "repeated"}
+        }
+      },
+      "ListNamespacesResponse": {
+        "message": "google.cloud.servicedirectory.v1.ListNamespacesResponse",
+        "members": {
+          "namespaces": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListServicesResponse": {
+        "message": "google.cloud.servicedirectory.v1.ListServicesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "services": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "Namespace": {
+        "message": "google.cloud.servicedirectory.v1.Namespace",
+        "members": {
+          "name": {"class": "scalar"},
+          "labels": {"class": "map"},
+          "uid": {"class": "scalar"}
+        }
+      },
+      "Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "bindings": {"class": "repeated"},
+          "version": {"class": "scalar"},
+          "etag": {"class": "scalar"}
+        }
+      },
+      "ResolveServiceRequest": {
+        "message": "google.cloud.servicedirectory.v1.ResolveServiceRequest",
+        "members": {
+          "maxEndpoints": {"class": "scalar"},
+          "endpointFilter": {"class": "scalar"}
+        }
+      },
+      "ResolveServiceResponse": {
+        "message": "google.cloud.servicedirectory.v1.ResolveServiceResponse",
+        "members": {
+          "service": {"class": "message"}
+        }
+      },
+      "Service": {
+        "message": "google.cloud.servicedirectory.v1.Service",
+        "members": {
+          "uid": {"class": "scalar"},
+          "endpoints": {"class": "repeated"},
+          "annotations": {"class": "map"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "policy": {"class": "message"}
+        }
+      },
+      "TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      }
+    }
+  }
+}

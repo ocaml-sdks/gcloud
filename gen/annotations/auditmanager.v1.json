@@ -1,0 +1,345 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of auditmanager:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.auditmanager.v1"
+    ],
+    "schemas": {
+      "AuditReport": {
+        "message": "google.cloud.auditmanager.v1.AuditReport",
+        "members": {
+          "controlDetails": {"class": "repeated"},
+          "reportGenerationState": {"class": "enum", "zero": "REPORT_GENERATION_STATE_UNSPECIFIED"},
+          "operationId": {"class": "scalar"},
+          "destinationDetails": {"class": "message"},
+          "complianceStandard": {"class": "scalar"},
+          "scope": {"class": "scalar"},
+          "reportSummary": {"class": "message"},
+          "complianceFramework": {"class": "scalar"},
+          "reportExportFormats": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "cloudControlParameterStates": {"class": "map"},
+          "scopeId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "AuditSchedule": {
+        "message": "google.cloud.auditmanager.v1.AuditSchedule",
+        "members": {
+          "parameterOverrides": {"class": "map"},
+          "nextRunTime": {"class": "message", "wkt": "Timestamp"},
+          "complianceFramework": {"class": "scalar"},
+          "gcsUri": {"class": "scalar"},
+          "reportExportFormats": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "lastTriggerTime": {"class": "message", "wkt": "Timestamp"},
+          "state": {"class": "enum", "zero": "SCHEDULE_STATE_UNSPECIFIED"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "errorMessage": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "reportFormat": {"class": "enum", "zero": "AUDIT_REPORT_FORMAT_UNSPECIFIED"},
+          "scheduleConfig": {"class": "message"}
+        }
+      },
+      "AuditScopeReport": {
+        "message": "google.cloud.auditmanager.v1.AuditScopeReport",
+        "members": {
+          "scopeReportContents": {"class": "oneof", "oneof": "audit_report"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "CloudControlParameterStates": {
+        "message": "google.cloud.auditmanager.v1.CloudControlParameterStates",
+        "members": {
+          "parameterStates": {"class": "repeated"}
+        }
+      },
+      "Control": {
+        "message": "google.cloud.auditmanager.v1.Control",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "customerResponsibilityDescription": {"class": "scalar"},
+          "googleResponsibilityImplementation": {"class": "scalar"},
+          "controlFamily": {"class": "message"},
+          "customerResponsibilityImplementation": {"class": "scalar"},
+          "id": {"class": "scalar"},
+          "responsibilityType": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "family": {"class": "enum", "zero": "FAMILY_UNSPECIFIED"},
+          "googleResponsibilityDescription": {"class": "scalar"}
+        }
+      },
+      "ControlDetails": {
+        "message": "google.cloud.auditmanager.v1.ControlDetails",
+        "members": {
+          "control": {"class": "message"},
+          "controlReportSummary": {"class": "message"},
+          "complianceState": {"class": "enum", "zero": "COMPLIANCE_STATE_UNSPECIFIED"}
+        }
+      },
+      "ControlFamily": {
+        "message": "google.cloud.auditmanager.v1.ControlFamily",
+        "members": {
+          "familyId": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "DestinationDetails": {
+        "message": "google.cloud.auditmanager.v1.DestinationDetails",
+        "members": {
+          "gcsBucketUri": {"class": "oneof", "oneof": "destination"}
+        }
+      },
+      "EligibleDestination": {
+        "message": "google.cloud.auditmanager.v1.EnrollResourceRequest.EligibleDestination",
+        "members": {
+          "eligibleGcsBucket": {"class": "oneof", "oneof": "eligible_destinations"}
+        }
+      },
+      "EnrollResourceRequest": {
+        "message": "google.cloud.auditmanager.v1.EnrollResourceRequest",
+        "members": {
+          "destinations": {"class": "repeated"},
+          "validateOnly": {"class": "scalar"}
+        }
+      },
+      "Enrollment": {
+        "message": "google.cloud.auditmanager.v1.Enrollment",
+        "members": {
+          "name": {"class": "scalar"},
+          "destinationDetails": {"class": "repeated"}
+        }
+      },
+      "GenerateAuditReportRequest": {
+        "message": "google.cloud.auditmanager.v1.GenerateAuditReportRequest",
+        "members": {
+          "validateOnly": {"class": "scalar"},
+          "reportFormat": {"class": "enum", "zero": "AUDIT_REPORT_FORMAT_UNSPECIFIED"},
+          "parameterOverrides": {"class": "map"},
+          "gcsUri": {"class": "oneof", "oneof": "destination"},
+          "complianceStandard": {"class": "scalar"},
+          "reportExportFormats": {"class": "repeated"},
+          "complianceFramework": {"class": "scalar"}
+        }
+      },
+      "GenerateAuditScopeReportRequest": {
+        "message": "google.cloud.auditmanager.v1.GenerateAuditScopeReportRequest",
+        "members": {
+          "complianceFramework": {"class": "scalar"},
+          "parameterOverrides": {"class": "map"},
+          "validateOnly": {"class": "scalar"},
+          "reportFormat": {"class": "enum", "zero": "AUDIT_SCOPE_REPORT_FORMAT_UNSPECIFIED"},
+          "complianceStandard": {"class": "scalar"}
+        }
+      },
+      "ListAuditReportsResponse": {
+        "message": "google.cloud.auditmanager.v1.ListAuditReportsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "auditReports": {"class": "repeated"}
+        }
+      },
+      "ListAuditSchedulesResponse": {
+        "message": "google.cloud.auditmanager.v1.ListAuditSchedulesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "auditSchedules": {"class": "repeated"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListControlsResponse": {
+        "message": "google.cloud.auditmanager.v1.ListControlsResponse",
+        "members": {
+          "controls": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"}
+        }
+      },
+      "ListResourceEnrollmentStatusesResponse": {
+        "message": "google.cloud.auditmanager.v1.ListResourceEnrollmentStatusesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "resourceEnrollmentStatuses": {"class": "repeated"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "labels": {"class": "map"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "locationId": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "done": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.auditmanager.v1.OperationMetadata",
+        "members": {
+          "requestedCancellation": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "scalar"},
+          "statusMessage": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "verb": {"class": "scalar"},
+          "apiVersion": {"class": "scalar"}
+        }
+      },
+      "ParamValue": {
+        "message": "google.cloud.auditmanager.v1.ParamValue",
+        "members": {
+          "stringValue": {"class": "oneof", "oneof": "kind"},
+          "numberValue": {"class": "oneof", "oneof": "kind"},
+          "boolValue": {"class": "oneof", "oneof": "kind"},
+          "oneofValue": {"class": "oneof", "oneof": "kind"},
+          "stringListValue": {"class": "oneof", "oneof": "kind"}
+        }
+      },
+      "Parameter": {
+        "message": "google.cloud.auditmanager.v1.Parameter",
+        "members": {
+          "name": {"class": "scalar"},
+          "parameterValue": {"class": "message"}
+        }
+      },
+      "ParameterOverrides": {
+        "message": "google.cloud.auditmanager.v1.ParameterOverrides",
+        "members": {
+          "parameters": {"class": "repeated"}
+        }
+      },
+      "ParameterState": {
+        "message": "google.cloud.auditmanager.v1.ParameterState",
+        "members": {
+          "isOverridden": {"class": "scalar"},
+          "parameter": {"class": "message"}
+        }
+      },
+      "ReportGenerationProgress": {
+        "message": "google.cloud.auditmanager.v1.ReportGenerationProgress",
+        "members": {
+          "reportUploadingPercentComplete": {"class": "scalar"},
+          "destinationGcsBucket": {"class": "scalar"},
+          "reportGenerationPercentComplete": {"class": "scalar"},
+          "failureReason": {"class": "scalar"},
+          "state": {"class": "enum", "zero": "OPERATION_STATE_UNSPECIFIED"},
+          "evaluationPercentComplete": {"class": "scalar"},
+          "auditReport": {"class": "scalar"}
+        }
+      },
+      "ReportSummary": {
+        "message": "google.cloud.auditmanager.v1.ReportSummary",
+        "members": {
+          "compliantCount": {"class": "scalar"},
+          "totalCount": {"class": "scalar"},
+          "errorCount": {"class": "scalar"},
+          "manualReviewNeededCount": {"class": "scalar"},
+          "violationCount": {"class": "scalar"}
+        }
+      },
+      "ResourceEnrollmentStatus": {
+        "message": "google.cloud.auditmanager.v1.ResourceEnrollmentStatus",
+        "members": {
+          "name": {"class": "scalar"},
+          "enrollmentState": {"class": "enum", "zero": "RESOURCE_ENROLLMENT_STATE_UNSPECIFIED"},
+          "enrolled": {"class": "scalar"},
+          "enrollment": {"class": "message"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "ScheduleConfig": {
+        "message": "google.cloud.auditmanager.v1.ScheduleConfig",
+        "members": {
+          "startTime": {"class": "message", "wkt": "Timestamp"},
+          "frequency": {"class": "enum", "zero": "FREQUENCY_UNSPECIFIED"},
+          "timeZone": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"},
+          "code": {"class": "scalar"}
+        }
+      },
+      "StringList": {
+        "message": "google.cloud.auditmanager.v1.StringList",
+        "members": {
+          "values": {"class": "repeated"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of auditmanager:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "auditmanager.folders.locations.auditReports.generate": {
+      "response": "AuditReport",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.auditmanager.v1.AuditManager/GenerateAuditReport",
+      "match": "path"
+    },
+    "auditmanager.folders.locations.operationDetails.get": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "auditmanager.folders.locations.operationIds.get": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "auditmanager.organizations.locations.auditReports.generate": {
+      "response": "AuditReport",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.auditmanager.v1.AuditManager/GenerateAuditReport",
+      "match": "path"
+    },
+    "auditmanager.organizations.locations.operationDetails.get": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "auditmanager.organizations.locations.operationIds.get": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "auditmanager.projects.locations.auditReports.generate": {
+      "response": "AuditReport",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.auditmanager.v1.AuditManager/GenerateAuditReport",
+      "match": "path"
+    },
+    "auditmanager.projects.locations.operationDetails.get": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    },
+    "auditmanager.projects.locations.operationIds.get": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of cloudscheduler:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.scheduler.v1"
+    ],
+    "schemas": {
+      "AppEngineHttpTarget": {
+        "message": "google.cloud.scheduler.v1.AppEngineHttpTarget",
+        "members": {
+          "httpMethod": {"class": "enum", "zero": "HTTP_METHOD_UNSPECIFIED"},
+          "relativeUri": {"class": "scalar"},
+          "appEngineRouting": {"class": "message"},
+          "headers": {"class": "map"},
+          "body": {"class": "scalar"}
+        }
+      },
+      "AppEngineRouting": {
+        "message": "google.cloud.scheduler.v1.AppEngineRouting",
+        "members": {
+          "instance": {"class": "scalar"},
+          "service": {"class": "scalar"},
+          "host": {"class": "scalar"},
+          "version": {"class": "scalar"}
+        }
+      },
+      "CmekConfig": {
+        "message": null,
+        "unmatched": ["kmsKeyName", "name"]
+      },
+      "HttpTarget": {
+        "message": "google.cloud.scheduler.v1.HttpTarget",
+        "members": {
+          "httpMethod": {"class": "enum", "zero": "HTTP_METHOD_UNSPECIFIED"},
+          "oauthToken": {"class": "oneof", "oneof": "authorization_header"},
+          "body": {"class": "scalar"},
+          "oidcToken": {"class": "oneof", "oneof": "authorization_header"},
+          "uri": {"class": "scalar"},
+          "headers": {"class": "map"}
+        }
+      },
+      "Job": {
+        "message": "google.cloud.scheduler.v1.Job",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "timeZone": {"class": "scalar"},
+          "pubsubTarget": {"class": "oneof", "oneof": "target"},
+          "lastAttemptTime": {"class": "message", "wkt": "Timestamp"},
+          "userUpdateTime": {"class": "message", "wkt": "Timestamp"},
+          "schedule": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "httpTarget": {"class": "oneof", "oneof": "target"},
+          "retryConfig": {"class": "message"},
+          "attemptDeadline": {"class": "message", "wkt": "Duration"},
+          "appEngineHttpTarget": {"class": "oneof", "oneof": "target"},
+          "scheduleTime": {"class": "message", "wkt": "Timestamp"},
+          "status": {"class": "message"},
+          "description": {"class": "scalar"}
+        },
+        "unmatched": ["satisfiesPzs"]
+      },
+      "ListJobsResponse": {
+        "message": "google.cloud.scheduler.v1.ListJobsResponse",
+        "members": {
+          "jobs": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "labels": {"class": "map"},
+          "locationId": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"}
+        }
+      },
+      "OAuthToken": {
+        "message": "google.cloud.scheduler.v1.OAuthToken",
+        "members": {
+          "serviceAccountEmail": {"class": "scalar"},
+          "scope": {"class": "scalar"}
+        }
+      },
+      "OidcToken": {
+        "message": "google.cloud.scheduler.v1.OidcToken",
+        "members": {
+          "audience": {"class": "scalar"},
+          "serviceAccountEmail": {"class": "scalar"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "name": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
+          "done": {"class": "scalar"}
+        }
+      },
+      "OperationMetadata": {
+        "message": null,
+        "unmatched": ["apiVersion", "cancelRequested", "createTime", "endTime", "statusDetail", "target", "verb"]
+      },
+      "PubsubMessage": {
+        "message": null,
+        "unmatched": ["attributes", "data", "messageId", "orderingKey", "publishTime"]
+      },
+      "PubsubTarget": {
+        "message": "google.cloud.scheduler.v1.PubsubTarget",
+        "members": {
+          "topicName": {"class": "scalar"},
+          "attributes": {"class": "map"},
+          "data": {"class": "scalar"}
+        }
+      },
+      "RetryConfig": {
+        "message": "google.cloud.scheduler.v1.RetryConfig",
+        "members": {
+          "maxRetryDuration": {"class": "message", "wkt": "Duration"},
+          "retryCount": {"class": "scalar"},
+          "maxDoublings": {"class": "scalar"},
+          "maxBackoffDuration": {"class": "message", "wkt": "Duration"},
+          "minBackoffDuration": {"class": "message", "wkt": "Duration"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of cloudscheduler:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "cloudscheduler.projects.locations.updateCmekConfig": {
+      "response": null,
+      "why": "no RPC with operation_info found"
+    }
+  }
+}

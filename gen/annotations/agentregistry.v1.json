@@ -1,0 +1,675 @@
+{
+  "presence": {
+    "_comment": "gen/annotations: proto3 presence of the members of agentregistry:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
+    "packages": [
+      "google.cloud.agentregistry.v1"
+    ],
+    "schemas": {
+      "A2ASkill": {
+        "message": null,
+        "unmatched": ["description", "examples", "id", "name", "tags"]
+      },
+      "Agent": {
+        "message": "google.cloud.agentregistry.v1.Agent",
+        "members": {
+          "uid": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "protocols": {"class": "repeated"},
+          "card": {"class": "message"},
+          "location": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "version": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "skills": {"class": "repeated"},
+          "attributes": {"class": "map"},
+          "agentId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "AgentSpec": {
+        "message": "google.cloud.agentregistry.v1.Service.AgentSpec",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "content": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "AiApplication": {
+        "message": "google.cloud.agentregistry.v1.AiApplication",
+        "members": {
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "attributes": {"class": "message"},
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "uid": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "applicationProperties": {"class": "message"}
+        }
+      },
+      "Annotations": {
+        "message": "google.cloud.agentregistry.v1.McpServer.Tool.Annotations",
+        "members": {
+          "destructiveHint": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "readOnlyHint": {"class": "scalar"},
+          "idempotentHint": {"class": "scalar"},
+          "openWorldHint": {"class": "scalar"}
+        }
+      },
+      "ApplicationProperties": {
+        "message": "google.cloud.apphub.v1.ApplicationProperties",
+        "members": {
+          "extendedMetadata": {"class": "map"}
+        }
+      },
+      "ArchiveUploadSource": {
+        "message": "google.cloud.agentregistry.v1.ArchiveUploadSource",
+        "members": {
+          "archiveContent": {"class": "scalar"}
+        }
+      },
+      "Attributes": {
+        "message": "google.cloud.apphub.v1.Attributes",
+        "members": {
+          "developerOwners": {"class": "repeated"},
+          "operatorOwners": {"class": "repeated"},
+          "criticality": {"class": "message"},
+          "environment": {"class": "message"},
+          "businessOwners": {"class": "repeated"}
+        }
+      },
+      "AuthProviderBinding": {
+        "message": "google.cloud.agentregistry.v1.Binding.AuthProviderBinding",
+        "members": {
+          "scopes": {"class": "repeated"},
+          "authProvider": {"class": "scalar"},
+          "continueUri": {"class": "scalar"}
+        }
+      },
+      "Binding": {
+        "message": "google.cloud.agentregistry.v1.Binding",
+        "members": {
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "displayName": {"class": "scalar"},
+          "authProviderBinding": {"class": "oneof", "oneof": "binding"},
+          "source": {"class": "message"},
+          "name": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "target": {"class": "message"},
+          "description": {"class": "scalar"}
+        }
+      },
+      "Card": {
+        "message": "google.cloud.agentregistry.v1.Agent.Card",
+        "members": {
+          "content": {"class": "message", "wkt": "Struct"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "ContactInfo": {
+        "message": "google.cloud.apphub.v1.ContactInfo",
+        "members": {
+          "email": {"class": "scalar"},
+          "displayName": {"class": "scalar"}
+        }
+      },
+      "Criticality": {
+        "message": "google.cloud.apphub.v1.Criticality",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Endpoint": {
+        "message": "google.cloud.agentregistry.v1.Endpoint",
+        "members": {
+          "attributes": {"class": "map"},
+          "description": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "interfaces": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "endpointId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "EndpointSpec": {
+        "message": "google.cloud.agentregistry.v1.Service.EndpointSpec",
+        "members": {
+          "content": {"class": "message", "wkt": "Struct"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Environment": {
+        "message": "google.cloud.apphub.v1.Environment",
+        "members": {
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Expr": {
+        "message": "google.type.Expr",
+        "members": {
+          "expression": {"class": "scalar"},
+          "title": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "location": {"class": "scalar"}
+        }
+      },
+      "ExtendedMetadata": {
+        "message": "google.cloud.apphub.v1.ExtendedMetadata",
+        "members": {
+          "metadataStruct": {"class": "message", "wkt": "Struct"}
+        }
+      },
+      "FetchAvailableBindingsResponse": {
+        "message": "google.cloud.agentregistry.v1.FetchAvailableBindingsResponse",
+        "members": {
+          "bindings": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "File": {
+        "message": "google.cloud.agentregistry.v1.Finding.File",
+        "members": {
+          "path": {"class": "scalar"},
+          "lineNumber": {"class": "scalar"}
+        }
+      },
+      "Finding": {
+        "message": "google.cloud.agentregistry.v1.Finding",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "resource": {"class": "scalar"},
+          "detail": {"class": "scalar"},
+          "files": {"class": "repeated"},
+          "name": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "findingClass": {"class": "enum", "zero": "FINDING_CLASS_UNSPECIFIED"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"}
+        }
+      },
+      "Frontmatter": {
+        "message": "google.cloud.agentregistry.v1.Frontmatter",
+        "members": {
+          "license": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "metadata": {"class": "map"},
+          "compatibility": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "GcsSource": {
+        "message": "google.cloud.agentregistry.v1.GcsSource",
+        "members": {
+          "uri": {"class": "scalar"},
+          "generation": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1AuditConfig": {
+        "message": "google.iam.v1.AuditConfig",
+        "members": {
+          "service": {"class": "scalar"},
+          "auditLogConfigs": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1AuditLogConfig": {
+        "message": "google.iam.v1.AuditLogConfig",
+        "members": {
+          "logType": {"class": "enum", "zero": "LOG_TYPE_UNSPECIFIED"},
+          "exemptedMembers": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1Binding": {
+        "message": "google.iam.v1.Binding",
+        "members": {
+          "condition": {"class": "message"},
+          "members": {"class": "repeated"},
+          "role": {"class": "scalar"}
+        }
+      },
+      "GoogleIamV1Policy": {
+        "message": "google.iam.v1.Policy",
+        "members": {
+          "etag": {"class": "scalar"},
+          "version": {"class": "scalar"},
+          "bindings": {"class": "repeated"},
+          "auditConfigs": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1SetIamPolicyRequest": {
+        "message": "google.iam.v1.SetIamPolicyRequest",
+        "members": {
+          "updateMask": {"class": "message", "wkt": "FieldMask"},
+          "policy": {"class": "message"}
+        }
+      },
+      "GoogleIamV1TestIamPermissionsRequest": {
+        "message": "google.iam.v1.TestIamPermissionsRequest",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "GoogleIamV1TestIamPermissionsResponse": {
+        "message": "google.iam.v1.TestIamPermissionsResponse",
+        "members": {
+          "permissions": {"class": "repeated"}
+        }
+      },
+      "Interface": {
+        "message": "google.cloud.agentregistry.v1.Interface",
+        "members": {
+          "protocolBinding": {"class": "enum", "zero": "PROTOCOL_BINDING_UNSPECIFIED"},
+          "url": {"class": "scalar"}
+        }
+      },
+      "ListAgentsResponse": {
+        "message": "google.cloud.agentregistry.v1.ListAgentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "agents": {"class": "repeated"}
+        }
+      },
+      "ListAiApplicationAgentsResponse": {
+        "message": "google.cloud.agentregistry.v1.ListAiApplicationAgentsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "agents": {"class": "repeated"}
+        }
+      },
+      "ListAiApplicationEndpointsResponse": {
+        "message": "google.cloud.agentregistry.v1.ListAiApplicationEndpointsResponse",
+        "members": {
+          "endpoints": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListAiApplicationMcpServersResponse": {
+        "message": "google.cloud.agentregistry.v1.ListAiApplicationMcpServersResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "mcpServers": {"class": "repeated"}
+        }
+      },
+      "ListAiApplicationsResponse": {
+        "message": "google.cloud.agentregistry.v1.ListAiApplicationsResponse",
+        "members": {
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "aiApplications": {"class": "repeated"}
+        }
+      },
+      "ListBindingsResponse": {
+        "message": "google.cloud.agentregistry.v1.ListBindingsResponse",
+        "members": {
+          "bindings": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListEndpointsResponse": {
+        "message": "google.cloud.agentregistry.v1.ListEndpointsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "endpoints": {"class": "repeated"}
+        }
+      },
+      "ListFindingsResponse": {
+        "message": "google.cloud.agentregistry.v1.ListFindingsResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "findings": {"class": "repeated"}
+        }
+      },
+      "ListLocationsResponse": {
+        "message": "google.cloud.location.ListLocationsResponse",
+        "members": {
+          "locations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListMcpServersResponse": {
+        "message": "google.cloud.agentregistry.v1.ListMcpServersResponse",
+        "members": {
+          "mcpServers": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListOperationsResponse": {
+        "message": "google.longrunning.ListOperationsResponse",
+        "members": {
+          "operations": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"},
+          "unreachable": {"class": "repeated"}
+        }
+      },
+      "ListPublishersResponse": {
+        "message": "google.cloud.agentregistry.v1.ListPublishersResponse",
+        "members": {
+          "publishers": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListServicesResponse": {
+        "message": "google.cloud.agentregistry.v1.ListServicesResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "services": {"class": "repeated"}
+        }
+      },
+      "ListSkillRevisionsResponse": {
+        "message": "google.cloud.agentregistry.v1.ListSkillRevisionsResponse",
+        "members": {
+          "skillRevisions": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "ListSkillsResponse": {
+        "message": "google.cloud.agentregistry.v1.ListSkillsResponse",
+        "members": {
+          "skills": {"class": "repeated"},
+          "unreachable": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Location": {
+        "message": "google.cloud.location.Location",
+        "members": {
+          "name": {"class": "scalar"},
+          "metadata": {"class": "message", "wkt": "Any"},
+          "locationId": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "labels": {"class": "map"}
+        }
+      },
+      "McpServer": {
+        "message": "google.cloud.agentregistry.v1.McpServer",
+        "members": {
+          "tools": {"class": "repeated"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "mcpServerId": {"class": "scalar"},
+          "description": {"class": "scalar"},
+          "attributes": {"class": "map"},
+          "name": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "interfaces": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"}
+        }
+      },
+      "McpServerSpec": {
+        "message": "google.cloud.agentregistry.v1.Service.McpServerSpec",
+        "members": {
+          "content": {"class": "message", "wkt": "Struct"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Operation": {
+        "message": "google.longrunning.Operation",
+        "members": {
+          "metadata": {"class": "message", "wkt": "Any"},
+          "done": {"class": "scalar"},
+          "error": {"class": "oneof", "oneof": "result"},
+          "name": {"class": "scalar"},
+          "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        }
+      },
+      "OperationMetadata": {
+        "message": "google.cloud.agentregistry.v1.OperationMetadata",
+        "members": {
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "apiVersion": {"class": "scalar"},
+          "requestedCancellation": {"class": "scalar"},
+          "target": {"class": "scalar"},
+          "endTime": {"class": "message", "wkt": "Timestamp"},
+          "statusMessage": {"class": "scalar"},
+          "verb": {"class": "scalar"}
+        }
+      },
+      "Protocol": {
+        "message": "google.cloud.agentregistry.v1.Agent.Protocol",
+        "members": {
+          "interfaces": {"class": "repeated"},
+          "protocolVersion": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        }
+      },
+      "Publisher": {
+        "message": "google.cloud.agentregistry.v1.Publisher",
+        "members": {
+          "supportUri": {"class": "scalar"},
+          "displayName": {"class": "scalar"},
+          "verifiedPrefix": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "publisherTier": {"class": "enum", "zero": "PUBLISHER_TIER_UNSPECIFIED"},
+          "documentationUri": {"class": "scalar"}
+        }
+      },
+      "ScanResult": {
+        "message": "google.cloud.agentregistry.v1.SkillRevision.ScanResult",
+        "members": {
+          "scanState": {"class": "enum", "zero": "SCAN_STATE_UNSPECIFIED"},
+          "errorMessage": {"class": "scalar"},
+          "scanTime": {"class": "message", "wkt": "Timestamp"},
+          "findings": {"class": "repeated"}
+        }
+      },
+      "ScanningConfig": {
+        "message": "google.cloud.agentregistry.v1.ScanningConfig",
+        "members": {
+          "policy": {"class": "enum", "zero": "POLICY_UNSPECIFIED"}
+        }
+      },
+      "SearchAgentsRequest": {
+        "message": "google.cloud.agentregistry.v1.SearchAgentsRequest",
+        "members": {
+          "pageSize": {"class": "scalar"},
+          "pageToken": {"class": "scalar"},
+          "searchString": {"class": "scalar"}
+        }
+      },
+      "SearchAgentsResponse": {
+        "message": "google.cloud.agentregistry.v1.SearchAgentsResponse",
+        "members": {
+          "agents": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "SearchMcpServersRequest": {
+        "message": "google.cloud.agentregistry.v1.SearchMcpServersRequest",
+        "members": {
+          "searchString": {"class": "scalar"},
+          "pageSize": {"class": "scalar"},
+          "pageToken": {"class": "scalar"}
+        }
+      },
+      "SearchMcpServersResponse": {
+        "message": "google.cloud.agentregistry.v1.SearchMcpServersResponse",
+        "members": {
+          "nextPageToken": {"class": "scalar"},
+          "mcpServers": {"class": "repeated"}
+        }
+      },
+      "SearchSkillsRequest": {
+        "message": "google.cloud.agentregistry.v1.SearchSkillsRequest",
+        "members": {
+          "searchType": {"class": "enum", "zero": "SEARCH_TYPE_UNSPECIFIED"},
+          "pageSize": {"class": "scalar"},
+          "filter": {"class": "scalar"},
+          "pageToken": {"class": "scalar"},
+          "searchString": {"class": "scalar"}
+        }
+      },
+      "SearchSkillsResponse": {
+        "message": "google.cloud.agentregistry.v1.SearchSkillsResponse",
+        "members": {
+          "skills": {"class": "repeated"},
+          "nextPageToken": {"class": "scalar"}
+        }
+      },
+      "Service": {
+        "message": "google.cloud.agentregistry.v1.Service",
+        "members": {
+          "description": {"class": "scalar"},
+          "interfaces": {"class": "repeated"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"},
+          "registryResource": {"class": "scalar"},
+          "endpointSpec": {"class": "oneof", "oneof": "spec"},
+          "displayName": {"class": "scalar"},
+          "agentSpec": {"class": "oneof", "oneof": "spec"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "mcpServerSpec": {"class": "oneof", "oneof": "spec"}
+        }
+      },
+      "Skill": {
+        "message": "google.cloud.agentregistry.v1.Skill",
+        "members": {
+          "displayName": {"class": "scalar"},
+          "name": {"class": "scalar"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "skillId": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "description": {"class": "scalar"},
+          "initialRevision": {"class": "message"},
+          "defaultRevision": {"class": "scalar"},
+          "frontmatter": {"class": "message"},
+          "uid": {"class": "scalar"},
+          "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
+          "targetState": {"class": "enum", "zero": "TARGET_STATE_UNSPECIFIED"},
+          "scanningConfig": {"class": "message"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "publisher": {"class": "scalar"}
+        }
+      },
+      "SkillEncryptionSpec": {
+        "message": "google.cloud.agentregistry.v1.SkillEncryptionSpec",
+        "members": {
+          "cryptoKeyName": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "updateTime": {"class": "message", "wkt": "Timestamp"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "SkillRevision": {
+        "message": "google.cloud.agentregistry.v1.SkillRevision",
+        "members": {
+          "gcsSource": {"class": "oneof", "oneof": "source"},
+          "archiveUploadSource": {"class": "oneof", "oneof": "source"},
+          "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
+          "scanResult": {"class": "message"},
+          "sha256Hash": {"class": "scalar"},
+          "createTime": {"class": "message", "wkt": "Timestamp"},
+          "frontmatter": {"class": "message"},
+          "sizeBytes": {"class": "scalar"},
+          "uid": {"class": "scalar"},
+          "name": {"class": "scalar"}
+        }
+      },
+      "Source": {
+        "message": "google.cloud.agentregistry.v1.Binding.Source",
+        "members": {
+          "identifier": {"class": "oneof", "oneof": "source_type"}
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {"class": "scalar"},
+          "message": {"class": "scalar"},
+          "details": {"class": "repeated"}
+        }
+      },
+      "Target": {
+        "message": "google.cloud.agentregistry.v1.Binding.Target",
+        "members": {
+          "identifier": {"class": "oneof", "oneof": "target_type"}
+        }
+      },
+      "Tool": {
+        "message": "google.cloud.agentregistry.v1.McpServer.Tool",
+        "members": {
+          "description": {"class": "scalar"},
+          "annotations": {"class": "message"},
+          "_meta": {"class": "message", "wkt": "Struct"},
+          "name": {"class": "scalar"}
+        }
+      }
+    }
+  },
+  "_comment": "gen/annotations: result types of the long-running operations of agentregistry:v1, from the operation_info of googleapis at fc38bc19 (2026-11-26), by dev/tools/lro_annotations.py. response: a schema of the Discovery document, or google.protobuf.Empty; null: untyped (why). match: how the RPC was found (path, name, name in another version, table).",
+  "operations": {
+    "agentregistry.projects.locations.bindings.create": {
+      "response": "Binding",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.agentregistry.v1.AgentRegistry/CreateBinding",
+      "match": "path"
+    },
+    "agentregistry.projects.locations.bindings.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.agentregistry.v1.AgentRegistry/DeleteBinding",
+      "match": "path"
+    },
+    "agentregistry.projects.locations.bindings.patch": {
+      "response": "Binding",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.agentregistry.v1.AgentRegistry/UpdateBinding",
+      "match": "path"
+    },
+    "agentregistry.projects.locations.services.create": {
+      "response": "Service",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.agentregistry.v1.AgentRegistry/CreateService",
+      "match": "path"
+    },
+    "agentregistry.projects.locations.services.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.agentregistry.v1.AgentRegistry/DeleteService",
+      "match": "path"
+    },
+    "agentregistry.projects.locations.services.patch": {
+      "response": "Service",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.agentregistry.v1.AgentRegistry/UpdateService",
+      "match": "path"
+    },
+    "agentregistry.projects.locations.skills.create": {
+      "response": "Skill",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.agentregistry.v1.AgentRegistry/CreateSkill",
+      "match": "path"
+    },
+    "agentregistry.projects.locations.skills.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.agentregistry.v1.AgentRegistry/DeleteSkill",
+      "match": "path"
+    },
+    "agentregistry.projects.locations.skills.patch": {
+      "response": "Skill",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.agentregistry.v1.AgentRegistry/UpdateSkill",
+      "match": "path"
+    },
+    "agentregistry.projects.locations.skills.revisions.create": {
+      "response": "SkillRevision",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.agentregistry.v1.AgentRegistry/CreateSkillRevision",
+      "match": "path"
+    },
+    "agentregistry.projects.locations.skills.revisions.delete": {
+      "response": "google.protobuf.Empty",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.agentregistry.v1.AgentRegistry/DeleteSkillRevision",
+      "match": "path"
+    },
+    "agentregistry.projects.locations.updateSkillEncryptionSpec": {
+      "response": "SkillEncryptionSpec",
+      "metadata": "OperationMetadata",
+      "rpc": "google.cloud.agentregistry.v1.AgentRegistry/UpdateSkillEncryptionSpec",
+      "match": "path"
+    }
+  }
+}

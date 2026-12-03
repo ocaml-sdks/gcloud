@@ -1023,6 +1023,10 @@ module Api = struct
     let headers = []
   end)
 
+  (* Env_api's is GCLOUD_BASE_URL when set: none, whatever the
+     environment (each operation has its root URL; a client's ~base_url
+     replaces them). *)
+  let base_url = None
   let user_agent = google_user_agent
   let retry_rules = google_retry_rules
   let log_redact = google_log_redact
@@ -1365,7 +1369,7 @@ module Operation = struct
       Float.min b.max_delay
         (b.initial *. (b.multiplier ** float (max 0 (attempt - 1))))
     in
-    Float.max 0. d *. (1. -. Random.State.float (Domain.DLS.get rng) 0.25)
+    Float.max 0. d *. (1. -. Random.State.float (rng ()) 0.25)
 end
 
 module type RUNNER = sig

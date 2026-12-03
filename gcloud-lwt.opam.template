@@ -1,6 +1,6 @@
 pin-depends: [
-  ["openapi-runtime.dev" "git+https://github.com/vouillon/openapi-gen.git#f7cace65f7add25d60e5632ff0c4a51b5af3a5f6"]
-  ["openapi-lwt.dev" "git+https://github.com/vouillon/openapi-gen.git#f7cace65f7add25d60e5632ff0c4a51b5af3a5f6"]
-  ["openapi-lwt-curl.dev" "git+https://github.com/vouillon/openapi-gen.git#f7cace65f7add25d60e5632ff0c4a51b5af3a5f6"]
-  ["openapi-lwt-cohttp.dev" "git+https://github.com/vouillon/openapi-gen.git#f7cace65f7add25d60e5632ff0c4a51b5af3a5f6"]
+  ["openapi-runtime.dev" "git+https://github.com/vouillon/openapi-gen.git#2f40a4f21bc24df90ec83c3d8a9dea2f1f0acdba"]
+  ["openapi-lwt.dev" "git+https://github.com/vouillon/openapi-gen.git#2f40a4f21bc24df90ec83c3d8a9dea2f1f0acdba"]
+  ["openapi-lwt-curl.dev" "git+https://github.com/vouillon/openapi-gen.git#2f40a4f21bc24df90ec83c3d8a9dea2f1f0acdba"]
+  ["openapi-lwt-cohttp.dev" "git+https://github.com/vouillon/openapi-gen.git#2f40a4f21bc24df90ec83c3d8a9dea2f1f0acdba"]
 ]

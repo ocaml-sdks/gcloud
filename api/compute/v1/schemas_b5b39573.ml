@@ -452,5 +452,22 @@ module Image = struct
           storage_locations;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "creationTimestamp" ];
+          [ "deprecated" ];
+          [ "enableConfidentialCompute" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "satisfiesPzi" ];
+          [ "satisfiesPzs" ];
+          [ "selfLink" ];
+          [ "sourceDiskId" ];
+          [ "sourceImageId" ];
+          [ "sourceSnapshotId" ];
+          [ "status" ];
+        ]
+      jsont ?before after
 end

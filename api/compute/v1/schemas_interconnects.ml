@@ -948,7 +948,30 @@ module Interconnect = struct
         Gcloud_runtime.Patch.value "subzone" Interconnect_subzone.jsont subzone;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "circuitInfos" ];
+          [ "creationTimestamp" ];
+          [ "effectiveLocation" ];
+          [ "expectedOutages" ];
+          [ "googleIpAddress" ];
+          [ "googleReferenceId" ];
+          [ "id" ];
+          [ "interconnectAttachments" ];
+          [ "interconnectGroups" ];
+          [ "kind" ];
+          [ "operationalStatus" ];
+          [ "peerIpAddress" ];
+          [ "provisionedLinkCount" ];
+          [ "satisfiesPzs" ];
+          [ "selfLink" ];
+          [ "selfLinkWithId" ];
+          [ "state" ];
+          [ "wireGroups" ];
+        ]
+      jsont ?before after
 end
 
 module Interconnect_list_warning_code = struct

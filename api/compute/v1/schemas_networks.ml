@@ -731,7 +731,13 @@ module Network_peering = struct
           Network_peering_update_strategy.jsont update_strategy;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "connectionStatus" ]; [ "peerMtu" ]; [ "state" ]; [ "stateDetails" ];
+        ]
+      jsont ?before after
 end
 
 module Network_routing_config_bgp_best_path_selection_mode = struct
@@ -894,7 +900,13 @@ module Network_routing_config = struct
           Network_routing_config_routing_mode.jsont routing_mode;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "effectiveBgpAlwaysCompareMed" ]; [ "effectiveBgpInterRegionCost" ];
+        ]
+      jsont ?before after
 end
 
 module Network = struct
@@ -1103,7 +1115,21 @@ module Network = struct
           subnetworks;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "additionalTags" ];
+          [ "creationTimestamp" ];
+          [ "firewallPolicy" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "peerings" ];
+          [ "routingConfig"; "effectiveBgpAlwaysCompareMed" ];
+          [ "routingConfig"; "effectiveBgpInterRegionCost" ];
+          [ "selfLinkWithId" ];
+        ]
+      jsont ?before after
 end
 
 module Network_list_warning_code = struct
@@ -1521,5 +1547,14 @@ module Networks_update_peering_request = struct
           network_peering;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "networkPeering"; "connectionStatus" ];
+          [ "networkPeering"; "peerMtu" ];
+          [ "networkPeering"; "state" ];
+          [ "networkPeering"; "stateDetails" ];
+        ]
+      jsont ?before after
 end

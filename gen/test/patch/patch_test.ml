@@ -138,7 +138,10 @@ let () =
       ~labels:(map [ ("env", "dev"); ("team", "a"); ("keep", "k") ])
       ~config:
         (P.Widget_config.make ~mode:"m" ~depth:2
-           ~inner:(P.Widget_config_inner.make ~flag:true ())
+           ~inner:
+             (P.Widget_config_inner.make ~flag:true
+                ~update_time:(Ptime.v (20000, 0L))
+                ())
            ())
       ~parts:[ P.Part.make ~name:"a" () ]
       ~owner:(P.Owner.make ~email:"e@x" ())
@@ -160,7 +163,11 @@ let () =
          owner = None;
          count = Some 5L;
        });
-  show "without before" (P.Widget.patch_of before)
+  (* Review 2, finding 9: read-only members (id, config.inner.updateTime)
+     are left out, as patch leaves them out. *)
+  show "without before" (P.Widget.patch_of before);
+  show "a read-only member changed"
+    (P.Widget.patch_of ~before { before with id = Some "2" })
 
 let () =
   print_endline "== requests";

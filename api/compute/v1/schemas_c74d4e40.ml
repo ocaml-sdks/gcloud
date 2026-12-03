@@ -1928,7 +1928,10 @@ module Url_map = struct
         Gcloud_runtime.Patch.value "tests" (Jsont.list Url_map_test.jsont) tests;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "creationTimestamp" ]; [ "kind" ]; [ "region" ]; [ "status" ] ]
+      jsont ?before after
 end
 
 module Test_failure = struct

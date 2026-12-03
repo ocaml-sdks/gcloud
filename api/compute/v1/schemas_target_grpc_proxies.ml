@@ -106,7 +106,17 @@ module Target_grpc_proxy = struct
           validate_for_proxyless;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "creationTimestamp" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "selfLink" ];
+          [ "selfLinkWithId" ];
+        ]
+      jsont ?before after
 end
 
 module Target_grpc_proxy_list_warning_code = struct

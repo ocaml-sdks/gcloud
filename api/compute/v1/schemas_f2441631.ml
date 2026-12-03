@@ -531,7 +531,20 @@ module Public_delegated_prefix = struct
           status;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "byoipApiVersion" ];
+          [ "creationTimestamp" ];
+          [ "enableEnhancedIpv4Allocation" ];
+          [ "id" ];
+          [ "ipv6AccessType" ];
+          [ "kind" ];
+          [ "region" ];
+          [ "selfLink" ];
+        ]
+      jsont ?before after
 end
 
 module Public_delegated_prefix_list_warning_code = struct

@@ -32,5 +32,6 @@ module Fixed_or_percent = struct
         Gcloud_runtime.Patch.value "percent" Jsont.int percent;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:[ [ "calculated" ] ] jsont ?before after
 end

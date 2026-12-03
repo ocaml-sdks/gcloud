@@ -305,7 +305,18 @@ module Preview_feature = struct
           Preview_feature_rollout_operation.patch_jsont rollout_operation;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "creationTimestamp" ];
+          [ "description" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "selfLink" ];
+          [ "status" ];
+        ]
+      jsont ?before after
 end
 
 module Preview_feature_list_warning_code = struct

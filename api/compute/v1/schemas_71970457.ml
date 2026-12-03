@@ -345,5 +345,8 @@ module Firewall = struct
           target_tags;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "creationTimestamp" ]; [ "id" ]; [ "kind" ] ]
+      jsont ?before after
 end

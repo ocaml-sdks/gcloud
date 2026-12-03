@@ -440,7 +440,10 @@ module Differential_privacy_policy = struct
           privacy_unit_column;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "deltaBudgetRemaining" ]; [ "epsilonBudgetRemaining" ] ]
+      jsont ?before after
 end
 
 module Ser_de_info = struct
@@ -740,7 +743,9 @@ module Materialized_view_definition = struct
           Gcloud_runtime.int64_string refresh_interval_ms;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:[ [ "lastRefreshTime" ] ] jsont ?before
+      after
 end
 
 module Materialized_view_status = struct
@@ -943,7 +948,14 @@ module Privacy_policy = struct
           Join_restriction_policy.patch_jsont join_restriction_policy;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "differentialPrivacyPolicy"; "deltaBudgetRemaining" ];
+          [ "differentialPrivacyPolicy"; "epsilonBudgetRemaining" ];
+        ]
+      jsont ?before after
 end
 
 module Resource_policy_member = struct
@@ -1311,7 +1323,15 @@ module Table_replication_info = struct
           Schemas_3602571c.Table_reference.patch_jsont source_table;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "replicatedSourceLastRefreshTime" ];
+          [ "replicationError" ];
+          [ "replicationStatus" ];
+        ]
+      jsont ?before after
 end
 
 module View_definition = struct
@@ -1401,7 +1421,20 @@ module View_definition = struct
           user_defined_function_resources;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [
+            "privacyPolicy"; "differentialPrivacyPolicy"; "deltaBudgetRemaining";
+          ];
+          [
+            "privacyPolicy";
+            "differentialPrivacyPolicy";
+            "epsilonBudgetRemaining";
+          ];
+        ]
+      jsont ?before after
 end
 
 module Table = struct
@@ -1906,7 +1939,56 @@ module Table = struct
         Gcloud_runtime.Patch.value "view" View_definition.patch_jsont view;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "cloneDefinition" ];
+          [ "creationTime" ];
+          [ "etag" ];
+          [ "externalDataConfiguration"; "hivePartitioningOptions"; "fields" ];
+          [ "id" ];
+          [ "lastModifiedTime" ];
+          [ "location" ];
+          [ "materializedView"; "lastRefreshTime" ];
+          [ "materializedViewStatus" ];
+          [ "numActiveLogicalBytes" ];
+          [ "numActivePhysicalBytes" ];
+          [ "numBytes" ];
+          [ "numCurrentPhysicalBytes" ];
+          [ "numLongTermBytes" ];
+          [ "numLongTermLogicalBytes" ];
+          [ "numLongTermPhysicalBytes" ];
+          [ "numPartitions" ];
+          [ "numPhysicalBytes" ];
+          [ "numRows" ];
+          [ "numTimeTravelPhysicalBytes" ];
+          [ "numTotalLogicalBytes" ];
+          [ "numTotalPhysicalBytes" ];
+          [ "policyMember" ];
+          [ "replicas" ];
+          [ "restrictions" ];
+          [ "selfLink" ];
+          [ "snapshotDefinition" ];
+          [ "streamingBuffer" ];
+          [ "tableReplicationInfo"; "replicatedSourceLastRefreshTime" ];
+          [ "tableReplicationInfo"; "replicationError" ];
+          [ "tableReplicationInfo"; "replicationStatus" ];
+          [ "type" ];
+          [
+            "view";
+            "privacyPolicy";
+            "differentialPrivacyPolicy";
+            "deltaBudgetRemaining";
+          ];
+          [
+            "view";
+            "privacyPolicy";
+            "differentialPrivacyPolicy";
+            "epsilonBudgetRemaining";
+          ];
+        ]
+      jsont ?before after
 end
 
 module Table_list_tables_item_view = struct

@@ -2157,7 +2157,10 @@ module Router = struct
         Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "creationTimestamp" ]; [ "kind" ] ]
+      jsont ?before after
 end
 
 module Routers_scoped_list_warning_code = struct

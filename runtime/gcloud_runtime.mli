@@ -74,14 +74,18 @@ module Patch : sig
   val make : member list -> Jsont.json
   (** The JSON object of the members not left out, in order. *)
 
-  val diff : 'a Jsont.t -> ?before:'a -> 'a -> Jsont.json
+  val diff :
+    ?omit:string list list -> 'a Jsont.t -> ?before:'a -> 'a -> Jsont.json
   (** [diff codec ~before after]: the JSON merge patch (RFC 7396) turning
       [before] into [after], both encoded with [codec]: a member equal in
       both is left out, one [after] lacks is [null], two objects (nested
       objects, maps) are diffed member by member, anything else (arrays
       included) is [after]'s value. Without [before], [after] encoded: what
-      it has is set, the rest left as it is. Raises [Invalid_argument] if a
-      value does not encode, or does not encode to an object. *)
+      it has is set, the rest left as it is. [omit]: members left out
+      whatever their values, each a path of member names (the generated
+      [patch_of] gives the schema's read-only members, which [patch] leaves
+      out too). Raises [Invalid_argument] if a value does not encode, or
+      does not encode to an object. *)
 end
 
 val with_nulls : string list list -> 'a op -> 'a op

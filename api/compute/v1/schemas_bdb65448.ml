@@ -225,7 +225,10 @@ module Autoscaling_policy_scale_in_control = struct
         Gcloud_runtime.Patch.value "timeWindowSec" Jsont.int time_window_sec;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "maxScaledInReplicas"; "calculated" ] ]
+      jsont ?before after
 end
 
 module Autoscaling_policy_scaling_schedule = struct
@@ -417,7 +420,10 @@ module Autoscaling_policy = struct
           stabilization_period_sec;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "scaleInControl"; "maxScaledInReplicas"; "calculated" ] ]
+      jsont ?before after
 end
 
 module Scaling_schedule_status_state = struct
@@ -736,5 +742,23 @@ module Autoscaler = struct
         Gcloud_runtime.Patch.value "target" Jsont.string target;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [
+            "autoscalingPolicy";
+            "scaleInControl";
+            "maxScaledInReplicas";
+            "calculated";
+          ];
+          [ "creationTimestamp" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "recommendedSize" ];
+          [ "region" ];
+          [ "scalingScheduleStatus" ];
+          [ "zone" ];
+        ]
+      jsont ?before after
 end

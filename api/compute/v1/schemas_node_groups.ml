@@ -190,7 +190,10 @@ module Node_group_maintenance_window = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "startTime" Jsont.string start_time ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "maintenanceDuration" ] ]
+      jsont ?before after
 end
 
 module Node_group_status = struct
@@ -385,7 +388,20 @@ module Node_group = struct
           Schemas_7b68a5fa.Share_settings.patch_jsont share_settings;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "creationTimestamp" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "maintenanceWindow"; "maintenanceDuration" ];
+          [ "selfLink" ];
+          [ "size" ];
+          [ "status" ];
+          [ "zone" ];
+        ]
+      jsont ?before after
 end
 
 module Node_groups_scoped_list_warning_code = struct

@@ -356,7 +356,8 @@ module Global_vm_extension_policy_rollout_operation = struct
           rollout_input;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:[ [ "rolloutStatus" ] ] jsont ?before after
 end
 
 module Global_vm_extension_policy_scoped_resource_status = struct
@@ -522,7 +523,20 @@ module Global_vm_extension_policy = struct
           rollout_operation;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "creationTimestamp" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "rolloutOperation"; "rolloutStatus" ];
+          [ "scopedResourceStatus" ];
+          [ "selfLink" ];
+          [ "selfLinkWithId" ];
+          [ "updateTimestamp" ];
+        ]
+      jsont ?before after
 end
 
 module Global_vm_extension_policy_list_warning_code = struct

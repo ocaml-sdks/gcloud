@@ -851,7 +851,22 @@ module Subnetwork = struct
           stack_type;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "creationTimestamp" ];
+          [ "gatewayAddress" ];
+          [ "id" ];
+          [ "ipv6CidrRange" ];
+          [ "ipv6GceEndpoint" ];
+          [ "kind" ];
+          [ "state" ];
+          [ "systemReservedExternalIpv6Ranges" ];
+          [ "systemReservedInternalIpv6Ranges" ];
+          [ "utilizationDetails" ];
+        ]
+      jsont ?before after
 end
 
 module Subnetworks_scoped_list_warning_code = struct

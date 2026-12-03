@@ -783,7 +783,10 @@ module Network_interface = struct
         Gcloud_runtime.Patch.value "vlan" Jsont.int vlan;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "ipv6AccessType" ]; [ "kind" ] ]
+      jsont ?before after
 end
 
 module Network_performance_config_total_egress_bandwidth_tier = struct

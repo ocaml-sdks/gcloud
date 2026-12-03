@@ -282,7 +282,18 @@ module Public_advertised_prefix = struct
           Public_advertised_prefix_status.jsont status;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "byoipApiVersion" ];
+          [ "creationTimestamp" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "publicDelegatedPrefixs" ];
+          [ "selfLink" ];
+        ]
+      jsont ?before after
 end
 
 module Public_advertised_prefix_list_warning_code = struct

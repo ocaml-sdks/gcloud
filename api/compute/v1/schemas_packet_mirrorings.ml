@@ -26,7 +26,8 @@ module Packet_mirroring_forwarding_rule_info = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "url" Jsont.string url ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:[ [ "canonicalUrl" ] ] jsont ?before after
 end
 
 module Packet_mirroring_enable = struct
@@ -217,7 +218,8 @@ module Packet_mirroring_network_info = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "url" Jsont.string url ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:[ [ "canonicalUrl" ] ] jsont ?before after
 end
 
 module Packet_mirroring = struct
@@ -355,7 +357,18 @@ module Packet_mirroring = struct
         Gcloud_runtime.Patch.value "region" Jsont.string region;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "collectorIlb"; "canonicalUrl" ];
+          [ "creationTimestamp" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "network"; "canonicalUrl" ];
+          [ "selfLink" ];
+        ]
+      jsont ?before after
 end
 
 module Packet_mirrorings_scoped_list_warning_code = struct

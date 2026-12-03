@@ -1350,7 +1350,10 @@ module Backend_service_iap = struct
           oauth2_client_secret;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "oauth2ClientSecretSha256" ] ]
+      jsont ?before after
 end
 
 module Backend_service_ip_address_selection_policy = struct
@@ -2859,7 +2862,17 @@ module Backend_service = struct
           Backend_service_tls_settings.patch_jsont tls_settings;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "creationTimestamp" ];
+          [ "iap"; "oauth2ClientSecretSha256" ];
+          [ "kind" ];
+          [ "region" ];
+          [ "usedBy" ];
+        ]
+      jsont ?before after
 end
 
 module Backend_service_group_health = struct

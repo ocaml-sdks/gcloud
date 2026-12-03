@@ -904,7 +904,7 @@ end
 module Property_mask : sig
   type t = {
     paths : string list;
-        (** The paths to the properties covered by this mask. A path is a list of property names separated by dots ([.]), for example [foo.bar] means the property [bar] inside the entity property [foo] inside the entity associated with this path. If a property name contains a dot [.] or a backslash [\\], then that name must be escaped. A path must not be empty, and may not reference a value inside an array value. *)
+        (** The paths to the properties covered by this mask. A path is a list of property names separated by dots ([.]), for example [foo.bar] means the property [bar] inside the entity property [foo] inside the entity associated with this path. If a property name contains a dot [.] or a backslash [\\ ], then that name must be escaped. A path must not be empty, and may not reference a value inside an array value. *)
   }
 
   val jsont : t Jsont.t
@@ -953,7 +953,7 @@ module Property_transform : sig
            property names separated by dots ([.])) may be used to refer to \
            properties inside entity values. For example [foo.bar] means the \
            property [bar] inside the entity property [foo]. If a property name \
-           contains a dot [.] or a backlslash [\\\\], then that name must be \
+           contains a dot [.] or a backlslash [\\\\ ], then that name must be \
            escaped. Absent or null in a response: [\"\"], as an empty value."]
     remove_all_from_array : Array_value.t option;
         (** Removes all of the given elements from the array in the property. If the property is not an array, or if the property does not yet exist, it is set to the empty array. Equivalent numbers of different types (e.g. 3L and 3.0) are considered equal when deciding whether an element should be removed. NaN is equal to NaN, and the null value is equal to the null value. This will remove all equivalent values if there are duplicates. The corresponding transform result will be the null value. *)

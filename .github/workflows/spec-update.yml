@@ -28,7 +28,7 @@ jobs:
           ocaml-compiler: "5.4"
       # What the generator needs (openapi-gen, not released yet), and the
       # formatter CI checks with.
-      - run: opam pin add -n "git+https://github.com/vouillon/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: opam install --deps-only ./gcloud-gen.opam
       - run: opam install ocamlformat.0.30.0
       - id: update

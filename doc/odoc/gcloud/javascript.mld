@@ -3,7 +3,7 @@
 [gcloud-lwt] runs under js_of_ocaml and wasm_of_ocaml with the [fetch] backend, [openapi-lwt-js] (js_of_ocaml ≥ 6.4.0): the generated APIs, the credentials and the Lwt service layers are the same code as natively. Eio and Async do not apply. No package depends on [openapi-lwt-js], so the opam files do not pin it: pin openapi-gen at the commit this repository records ([vendor/OPENAPI_GEN_VERSION]) before installing it:
 
 {[
-opam pin add -n git+https://github.com/vouillon/openapi-gen.git#COMMIT
+opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#COMMIT
 opam install openapi-lwt-js
 ]}
 

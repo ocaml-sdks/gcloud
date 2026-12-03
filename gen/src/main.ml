@@ -672,8 +672,8 @@ let patchable (shared : Openapi_gen.Shared.t) roots =
    implementation). [is_patch m]: whether module [m] (resolved) has a
    patch type; [qualify]: a module's path from [u]; [rec_names]: the
    [_rec] modules of the schema's recursive group, as Emit names them. *)
-let patch_items ~is_patch ~resolve ~qualify ~rec_names ~read_only
-    (e : N.entry) =
+let patch_items ~is_patch ~resolve ~qualify ~rec_names ~read_only (e : N.entry)
+    =
   let fields =
     match e.def with
     | Record fs -> List.filter (fun (f : N.field) -> not f.read_only) fs
@@ -730,8 +730,8 @@ let patch_items ~is_patch ~resolve ~qualify ~rec_names ~read_only
       \  val patch_of : ?before:t -> t -> patch\n\
       \  (** [patch_of ~before after]: the patch turning [before] into \
        [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without \
-       [before], the members [after] has, set. Read-only members (nested \
-       ones too) are left out. *)\n"
+       [before], the members [after] has, set. Read-only members (nested ones \
+       too) are left out. *)\n"
       (String.concat ""
          (List.map
             (fun (n, t, _) ->
@@ -761,7 +761,9 @@ let patch_items ~is_patch ~resolve ~qualify ~rec_names ~read_only
             (String.concat "; "
                (List.map
                   (fun p ->
-                    "[ " ^ String.concat "; " (List.map (Printf.sprintf "%S") p) ^ " ]")
+                    "[ "
+                    ^ String.concat "; " (List.map (Printf.sprintf "%S") p)
+                    ^ " ]")
                   l)))
   in
   (mli, ml)

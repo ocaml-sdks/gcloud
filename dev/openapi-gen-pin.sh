@@ -1,5 +1,5 @@
 #!/bin/sh
-# dev/openapi-gen-pin.sh [REV]: pin openapi-gen (github.com/vouillon/openapi-gen,
+# dev/openapi-gen-pin.sh [REV]: pin openapi-gen (github.com/ocaml-sdks/openapi-gen,
 # not released) to REV (a commit, branch or tag; default: the commit in
 # vendor/OPENAPI_GEN_VERSION). Records the commit in vendor/OPENAPI_GEN_VERSION,
 # the one place it is written; writes the pin-depends of the opam files that
@@ -9,7 +9,7 @@
 # (git-ignored) or with the pinned packages installed.
 set -eu
 cd "$(dirname "$0")/.."
-REPO=vouillon/openapi-gen
+REPO=ocaml-sdks/openapi-gen
 REV=${1:-$(cat vendor/OPENAPI_GEN_VERSION)}
 info=$(curl -sfL "https://api.github.com/repos/$REPO/commits/$REV") || { echo "cannot find $REPO@$REV on GitHub" >&2; exit 1; }
 SHA=$(printf '%s' "$info" | sed -n 's/^  "sha": "\([0-9a-f]*\)".*/\1/p' | head -1)

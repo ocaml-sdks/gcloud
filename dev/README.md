@@ -9,7 +9,7 @@ phase and study in `dev/notes/` (`phase0.md`, `phase1.md`, `auth.md`,
 ## openapi-gen
 
 The generator library, the runtime and the runners are
-[openapi-gen](https://github.com/vouillon/openapi-gen), not released.
+[openapi-gen](https://github.com/ocaml-sdks/openapi-gen), not released.
 `vendor/OPENAPI_GEN_VERSION` is the commit this repository is tested
 with, and the one place it is written: the opam files pin it
 (`pin-depends`, from the `*.opam.template` files) and CI reads it.
@@ -19,7 +19,7 @@ rewrites the templates and regenerates and lints the opam files.
 Either pin it in the switch:
 
 ```sh
-opam pin add -n git+https://github.com/vouillon/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)
+opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)
 opam install --deps-only --with-test ./*.opam
 ```
 
@@ -28,7 +28,7 @@ or, to work on both, put a checkout of it at `vendor/openapi-gen`
 e.g. a symbolic link to a sibling checkout at that commit:
 
 ```sh
-git clone https://github.com/vouillon/openapi-gen.git ../openapi-gen
+git clone https://github.com/ocaml-sdks/openapi-gen.git ../openapi-gen
 git -C ../openapi-gen checkout --detach $(cat vendor/OPENAPI_GEN_VERSION)
 ln -s ../../openapi-gen vendor/openapi-gen
 ```

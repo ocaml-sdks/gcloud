@@ -2,10 +2,10 @@
 
 {1 Installing}
 
-The packages are not released yet: pin them from this repository. Their opam files pin the [openapi-*] packages they need (the generator, the runtime and the runners, {{:https://github.com/vouillon/openapi-gen} openapi-gen}, not released either) to the commit this repository is tested with.
+The packages are not released yet: pin them from this repository. Their opam files pin the [openapi-*] packages they need (the generator, the runtime and the runners, {{:https://github.com/ocaml-sdks/openapi-gen} openapi-gen}, not released either) to the commit this repository is tested with.
 
 {[
-opam pin add -n git+https://github.com/vouillon/gcloud.git
+opam pin add -n git+https://github.com/ocaml-sdks/gcloud.git
 opam install gcloud-lwt openapi-lwt-curl gcloud-api-storage   # for example
 ]}
 
@@ -13,7 +13,7 @@ Pick what you need:
 
 {ul
 {- a runner: [gcloud-lwt] (with a backend: [openapi-lwt-curl] or [openapi-lwt-cohttp] natively, [openapi-lwt-js] under js_of_ocaml and wasm_of_ocaml: see {{!page-javascript} JavaScript} for its pin), [gcloud-eio] or [gcloud-async];}
-{- the APIs, one package each: [gcloud-api-storage] (library [gcloud-api-storage.v1], module [Gcloud_storage_v1]), [gcloud-api-pubsub], ... (the list is in the {{:https://github.com/vouillon/gcloud/tree/main/README.md#packages} README}); any other API is generated in your project by [gcloud-gen] ({{!page-generating} Generating other APIs});}
+{- the APIs, one package each: [gcloud-api-storage] (library [gcloud-api-storage.v1], module [Gcloud_storage_v1]), [gcloud-api-pubsub], ... (the list is in the {{:https://github.com/ocaml-sdks/gcloud/tree/main/README.md#packages} README}); any other API is generated in your project by [gcloud-gen] ({{!page-generating} Generating other APIs});}
 {- the service layers, if they cover what you do: [gcloud-services-lwt] ([-eio], [-async]), for Cloud Storage, Pub/Sub, Secret Manager, BigQuery and Cloud Logging ({{!page-services} Service layers});}
 {- [gcloud-auth-service-account] if you use service-account key files.}}
 
@@ -145,4 +145,4 @@ let exists client ~bucket =
 {- {{!page-media} Uploads and downloads}.}
 {- {{!page-services} Service layers}: Storage, Pub/Sub, Secret Manager, BigQuery, Logging.}
 {- {{!page-generating} Generating other APIs}, {{!page-javascript} JavaScript}, {{!page-limits} Limits}.}
-{- The {{:https://github.com/vouillon/gcloud/tree/main/examples/} examples}: complete programs that build outside this repository.}}
+{- The {{:https://github.com/ocaml-sdks/gcloud/tree/main/examples/} examples}: complete programs that build outside this repository.}}

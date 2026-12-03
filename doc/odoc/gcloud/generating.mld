@@ -41,7 +41,7 @@ dune build
  (libraries gcloud_serviceusage_v1 gcloud-lwt openapi-lwt-curl lwt.unix))
 ]}
 
-{{:https://github.com/vouillon/gcloud/tree/main/examples/generate_api/} examples/generate_api} is this, complete: the services enabled in a project.
+{{:https://github.com/ocaml-sdks/gcloud/tree/main/examples/generate_api/} examples/generate_api} is this, complete: the services enabled in a project.
 
 {1 Costs}
 

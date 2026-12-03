@@ -64,9 +64,7 @@ let record () =
                 fmt));
     }
 
-(* [known]: the upstream issue a leak is, until fixed (the expected output
-   then changes). *)
-let report ?known name =
+let report name =
   Logs.set_reporter Logs.nop_reporter;
   Logs.set_level None;
   let sources = List.sort compare !sources in
@@ -77,7 +75,4 @@ let report ?known name =
       match hits.(i) with
       | 0 -> Printf.printf "  %s: in no message\n" what
       | n -> Printf.printf "  %s: in %d messages\n" what n)
-    [ "bearer token"; "request body"; "response body" ];
-  match known with
-  | Some k when hits.(0) > 0 -> Printf.printf "  KNOWN UPSTREAM ISSUE: %s\n" k
-  | _ -> ()
+    [ "bearer token"; "request body"; "response body" ]

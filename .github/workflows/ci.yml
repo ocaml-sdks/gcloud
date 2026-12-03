@@ -47,7 +47,13 @@ jobs:
           opam exec -- ./gen/gen-api.sh
           git diff --stat --exit-code -- api dune-project '*.opam'
           test -z "$(git status --porcelain -- api dune-project '*.opam')"
-      # The API documentation, with no odoc warning.
+      # The API documentation, with no odoc warning. With openapi-gen as a
+      # vendored checkout (at the same commit): references to Openapi_runtime
+      # do not resolve against the installed package, which has no odoc
+      # files (7 warnings).
+      - run: |
+          git clone -q https://github.com/vouillon/openapi-gen.git vendor/openapi-gen
+          git -C vendor/openapi-gen checkout -q --detach "$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: opam install odoc
       - run: |
           set -o pipefail

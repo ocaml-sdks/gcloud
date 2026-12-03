@@ -1,7 +1,7 @@
 ; The storage layer under js_of_ocaml, live with credentials (node
 ; checks/services/storage/js/storage_js.bc.js, GCLOUD_CHECK_PROJECT set):
-; Gcloud_storage_lwt with openapi-lwt-js's fetch. Optional: skipped where
-; js_of_ocaml's libraries are not installed.
+; Gcloud_storage_lwt with openapi-lwt-js's fetch. Built only when asked for
+; (not by dune build: openapi-lwt-js may be absent).
 
 (executable
  (name storage_js)
@@ -30,3 +30,7 @@
  (modes js)
  (optional)
  (libraries gcloud-services.storage jsont jsont.bytesrw ptime))
+
+(rule
+ (alias default)
+ (action (progn)))

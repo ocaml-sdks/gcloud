@@ -30,7 +30,7 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} ../../getting-started.md))))
+   (run %{exe:../../md2mld.exe} doc ../../getting-started.md))))
 
 (rule
  (target authentication.mld)
@@ -41,7 +41,7 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} ../../authentication.md))))
+   (run %{exe:../../md2mld.exe} doc ../../authentication.md))))
 
 (rule
  (target generated_api.mld)
@@ -52,7 +52,7 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} ../../generated-api.md))))
+   (run %{exe:../../md2mld.exe} doc ../../generated-api.md))))
 
 (rule
  (target media.mld)
@@ -63,7 +63,7 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} ../../media.md))))
+   (run %{exe:../../md2mld.exe} doc ../../media.md))))
 
 (rule
  (target services.mld)
@@ -74,7 +74,7 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} ../../services.md))))
+   (run %{exe:../../md2mld.exe} doc ../../services.md))))
 
 (rule
  (target storage.mld)
@@ -85,7 +85,7 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} ../../services/storage.md))))
+   (run %{exe:../../md2mld.exe} doc/services ../../services/storage.md))))
 
 (rule
  (target pubsub.mld)
@@ -96,7 +96,7 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} ../../services/pubsub.md))))
+   (run %{exe:../../md2mld.exe} doc/services ../../services/pubsub.md))))
 
 (rule
  (target secretmanager.mld)
@@ -107,7 +107,7 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} ../../services/secretmanager.md))))
+   (run %{exe:../../md2mld.exe} doc/services ../../services/secretmanager.md))))
 
 (rule
  (target bigquery.mld)
@@ -118,7 +118,7 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} ../../services/bigquery.md))))
+   (run %{exe:../../md2mld.exe} doc/services ../../services/bigquery.md))))
 
 (rule
  (target logging.mld)
@@ -129,7 +129,7 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} ../../services/logging.md))))
+   (run %{exe:../../md2mld.exe} doc/services ../../services/logging.md))))
 
 (rule
  (target generating.mld)
@@ -140,7 +140,7 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} ../../generating.md))))
+   (run %{exe:../../md2mld.exe} doc ../../generating.md))))
 
 (rule
  (target javascript.mld)
@@ -151,7 +151,7 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} ../../javascript.md))))
+   (run %{exe:../../md2mld.exe} doc ../../javascript.md))))
 
 (rule
  (target limits.mld)
@@ -162,4 +162,4 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} ../../limits.md))))
+   (run %{exe:../../md2mld.exe} doc ../../limits.md))))

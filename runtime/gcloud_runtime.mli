@@ -35,22 +35,52 @@ val with_headers : (string * string) list -> 'a op -> 'a op
 (** The operation with these headers added, replacing any of the same name
     (case-insensitively): per-request credentials. *)
 
-(** {1 Members sent as [null]} *)
+(** {1 Merge patches}
+
+    The [PATCH] methods of APIs with merge-patch semantics (Storage,
+    Compute, BigQuery: [doc/generated-api.md]) take a patch built by the
+    generated [patch] and [patch_of] of their body's schema
+    ([Gcloud_storage_v1.Bucket.patch]); {!Patch} is what those call. *)
+
+module Patch : sig
+  type member
+  (** A member of a patch: left out, [null], or a value. *)
+
+  val value : string -> 'a Jsont.t -> 'a option option -> member
+  (** [value name codec x]: left out if [x] is [None], [null] if
+      [Some None], [v] encoded if [Some (Some v)]. Raises
+      [Invalid_argument] if [v] does not encode. *)
+
+  val map :
+    string -> 'a Jsont.t -> 'a option String_map.t option option -> member
+  (** A map: as {!value}, each entry of [Some (Some m)] being set ([Some v])
+      or removed ([None], sent as [null]); the other entries are left as
+      they are. *)
+
+  val make : member list -> Jsont.json
+  (** The JSON object of the members not left out, in order. *)
+
+  val diff : 'a Jsont.t -> ?before:'a -> 'a -> Jsont.json
+  (** [diff codec ~before after]: the JSON merge patch (RFC 7396) turning
+      [before] into [after], both encoded with [codec]: a member equal in
+      both is left out, one [after] lacks is [null], two objects (nested
+      objects, maps) are diffed member by member, anything else (arrays
+      included) is [after]'s value. Without [before], [after] encoded: what
+      it has is set, the rest left as it is. Raises [Invalid_argument] if a
+      value does not encode, or does not encode to an object. *)
+end
 
 val with_nulls : string list list -> 'a op -> 'a op
 (** [with_nulls paths op]: [op] whose JSON body also has a [null] at each
     path, a list of JSON member names (camel case, as the API names them;
-    a map's key is a name like any other): how APIs with merge-patch
-    semantics (Storage, Compute, BigQuery: [PATCH] methods) remove a
-    member or a map's entry, which the generated records cannot say (their
-    [None] is "left out", "unchanged" in a patch). E.g. a bucket's label
-    [env] removed and [team] set, its default event-based hold cleared:
+    a map's key is a name like any other): a member or a map's entry
+    removed in a merge patch where the body is not built by a [patch]
+    constructor (a method the generator does not give one, e.g. a request
+    built by hand). E.g. a label [env] removed beside the patch's members:
 
     {[
-      Buckets.patch ~bucket
-        ~body:(Bucket.make ~labels:(String_map.singleton "team" "a") ())
-        ()
-      |> with_nulls [ [ "labels"; "env" ]; [ "defaultEventBasedHold" ] ]
+      Buckets.patch ~bucket ~body:(Bucket.patch ~rpo:(Some "DEFAULT") ()) ()
+      |> with_nulls [ [ "labels"; "env" ] ]
     ]}
 
     Objects on a path are created where the body has none, and kept with
@@ -58,7 +88,8 @@ val with_nulls : string list list -> 'a op -> 'a op
     the request has no body or one that is not JSON, if a path is empty, or names a member the body
     sets (other than to [null]), or goes through one that is not an
     object. Proto3 APIs (with [updateMask]) clear a member by naming it in
-    the mask instead. *)
+    the mask instead. An escape hatch: generated [patch] constructors say
+    the same with types. *)
 
 (** {1 URLs} *)
 

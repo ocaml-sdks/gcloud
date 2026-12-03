@@ -42,13 +42,17 @@ end
 module Monitored_resource_descriptor : sig
   type t = {
     description : string;
-        (** Optional. A detailed description of the monitored resource type that might be used in documentation. *)
+        [@ocaml.doc
+          "Optional. A detailed description of the monitored resource type \
+           that might be used in documentation. Absent or null in a response: \
+           [\"\"], as an empty value."]
     display_name : string;
         [@ocaml.doc
           "Optional. A concise name for the monitored resource type that might \
            be displayed in user interfaces. It should be a Title Cased Noun \
            Phrase, without any article or other determiners. For example, \
-           \"Google Cloud SQL Database\"."]
+           \"Google Cloud SQL Database\". Absent or null in a response: \
+           [\"\"], as an empty value."]
     labels : Schemas_118973f3.Label_descriptor.t list;
         [@ocaml.doc
           "Required. A set of labels used to describe instances of this \
@@ -65,7 +69,8 @@ module Monitored_resource_descriptor : sig
            \\{project_id\\} is a project ID that provides API-specific context \
            for accessing the type. APIs that do not use project information \
            can use the resource name format \
-           \"monitoredResourceDescriptors/\\{type\\}\"."]
+           \"monitoredResourceDescriptors/\\{type\\}\". Absent or null in a \
+           response: [\"\"], as an empty value."]
     type_ : string;
         [@ocaml.doc
           "Required. The monitored resource type. For example, the type \
@@ -73,7 +78,8 @@ module Monitored_resource_descriptor : sig
            a list of types, see Monitored resource types \
            (https://cloud.google.com/monitoring/api/resources) and Logging \
            resource types \
-           (https://cloud.google.com/logging/docs/api/v2/resource-list)."]
+           (https://cloud.google.com/logging/docs/api/v2/resource-list). \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -106,7 +112,11 @@ end
 module List_monitored_resource_descriptors_response : sig
   type t = {
     next_page_token : string;
-        (** If there might be more results than those appearing in this response, then nextPageToken is included. To get the next set of results, call this method again using the value of nextPageToken as pageToken. *)
+        [@ocaml.doc
+          "If there might be more results than those appearing in this \
+           response, then nextPageToken is included. To get the next set of \
+           results, call this method again using the value of nextPageToken as \
+           pageToken. Absent or null in a response: [\"\"], as an empty value."]
     resource_descriptors : Monitored_resource_descriptor.t list;
         (** A list of resource descriptors. *)
   }

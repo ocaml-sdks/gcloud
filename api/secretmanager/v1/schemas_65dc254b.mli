@@ -71,7 +71,11 @@ module Audit_config : sig
     audit_log_configs : Audit_log_config.t list;
         (** The configuration for logging of each type of permission. *)
     service : string;
-        (** Specifies a service that will be enabled for audit logging. For example, [storage.googleapis.com], [cloudsql.googleapis.com]. [allServices] is a special value that covers all services. *)
+        [@ocaml.doc
+          "Specifies a service that will be enabled for audit logging. For \
+           example, [storage.googleapis.com], [cloudsql.googleapis.com]. \
+           [allServices] is a special value that covers all services. Absent \
+           or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -108,7 +112,15 @@ end
 module Customer_managed_encryption : sig
   type t = {
     kms_key_name : string;
-        (** Required. The resource name of the Cloud KMS CryptoKey used to encrypt secret payloads. For secrets using the UserManaged replication policy type, Cloud KMS CryptoKeys must reside in the same location as the replica location. For secrets using the Automatic replication policy type, Cloud KMS CryptoKeys must reside in [global]. The expected format is [projects/*/locations/*/keyRings/*/cryptoKeys/*]. *)
+        [@ocaml.doc
+          "Required. The resource name of the Cloud KMS CryptoKey used to \
+           encrypt secret payloads. For secrets using the UserManaged \
+           replication policy type, Cloud KMS CryptoKeys must reside in the \
+           same location as the replica location. For secrets using the \
+           Automatic replication policy type, Cloud KMS CryptoKeys must reside \
+           in [global]. The expected format is \
+           [projects/*/locations/*/keyRings/*/cryptoKeys/*]. Absent or null in \
+           a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -138,13 +150,26 @@ end
 module Expr : sig
   type t = {
     description : string;
-        (** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. *)
+        [@ocaml.doc
+          "Optional. Description of the expression. This is a longer text \
+           which describes the expression, e.g. when hovered over it in a UI. \
+           Absent or null in a response: [\"\"], as an empty value."]
     expression : string;
-        (** Textual representation of an expression in Common Expression Language syntax. *)
+        [@ocaml.doc
+          "Textual representation of an expression in Common Expression \
+           Language syntax. Absent or null in a response: [\"\"], as an empty \
+           value."]
     location : string;
-        (** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. *)
+        [@ocaml.doc
+          "Optional. String indicating the location of the expression for \
+           error reporting, e.g. a file name and a position in the file. \
+           Absent or null in a response: [\"\"], as an empty value."]
     title : string;
-        (** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. *)
+        [@ocaml.doc
+          "Optional. Title for the expression, i.e. a short string describing \
+           its purpose. This can be used e.g. in UIs which allow to enter the \
+           expression. Absent or null in a response: [\"\"], as an empty \
+           value."]
   }
 
   val jsont : t Jsont.t
@@ -188,7 +213,14 @@ module Binding : sig
     members : string list;
         (** Specifies the principals requesting access for a Google Cloud resource. [members] can have the following values: * [allUsers]: A special identifier that represents anyone who is on the internet; with or without a Google account. * [allAuthenticatedUsers]: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * [user:{emailid}]: An email address that represents a specific Google account. For example, [alice@example.com] . * [serviceAccount:{emailid}]: An email address that represents a Google service account. For example, [my-other-app@appspot.gserviceaccount.com]. * [serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]]: An identifier for a {{:https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts} Kubernetes service account}. For example, [my-project.svc.id.goog[my-namespace/my-kubernetes-sa]]. * [group:{emailid}]: An email address that represents a Google group. For example, [admins@example.com]. * [domain:{domain}]: The G Suite domain (primary) that represents all the users of that domain. For example, [google.com] or [example.com]. * [principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}]: A single identity in a workforce identity pool. * [principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}]: All workforce identities in a group. * [principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}]: All workforce identities with a specific attribute value. * [principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*]: All identities in a workforce identity pool. * [principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}]: A single identity in a workload identity pool. * [principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}]: A workload identity pool group. * [principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}]: All identities in a workload identity pool with a certain attribute. * [principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*]: All identities in a workload identity pool. * [deleted:user:{emailid}?uid={uniqueid}]: An email address (plus unique identifier) representing a user that has been recently deleted. For example, [alice@example.com?uid=123456789012345678901]. If the user is recovered, this value reverts to [user:{emailid}] and the recovered user retains the role in the binding. * [deleted:serviceAccount:{emailid}?uid={uniqueid}]: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, [my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901]. If the service account is undeleted, this value reverts to [serviceAccount:{emailid}] and the undeleted service account retains the role in the binding. * [deleted:group:{emailid}?uid={uniqueid}]: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, [admins@example.com?uid=123456789012345678901]. If the group is recovered, this value reverts to [group:{emailid}] and the recovered group retains the role in the binding. * [deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}]: Deleted single identity in a workforce identity pool. For example, [deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value]. *)
     role : string;
-        (** Role that is assigned to the list of [members], or principals. For example, [roles/viewer], [roles/editor], or [roles/owner]. For an overview of the IAM roles and permissions, see the {{:https://cloud.google.com/iam/docs/roles-overview} IAM documentation}. For a list of the available pre-defined roles, see {{:https://cloud.google.com/iam/docs/understanding-roles} here}. *)
+        [@ocaml.doc
+          "Role that is assigned to the list of [members], or principals. For \
+           example, [roles/viewer], [roles/editor], or [roles/owner]. For an \
+           overview of the IAM roles and permissions, see the \
+           {{:https://cloud.google.com/iam/docs/roles-overview} IAM \
+           documentation}. For a list of the available pre-defined roles, see \
+           {{:https://cloud.google.com/iam/docs/understanding-roles} here}. \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -205,10 +237,18 @@ end
 module Cloud_sql_single_user_credentials : sig
   type t = {
     instance_id : string;
-        (** Required. Instance ID of the Cloud SQL instance. *)
+        [@ocaml.doc
+          "Required. Instance ID of the Cloud SQL instance. Absent or null in \
+           a response: [\"\"], as an empty value."]
     password : string;
-        (** Optional. Password of the Cloud SQL instance. If this is not provided, a random password will be generated. *)
-    username : string;  (** Required. Username of the Cloud SQL instance. *)
+        [@ocaml.doc
+          "Optional. Password of the Cloud SQL instance. If this is not \
+           provided, a random password will be generated. Absent or null in a \
+           response: [\"\"], as an empty value."]
+    username : string;
+        [@ocaml.doc
+          "Required. Username of the Cloud SQL instance. Absent or null in a \
+           response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -256,9 +296,22 @@ end
 module Resource_policy_member : sig
   type t = {
     iam_policy_name_principal : string;
-        (** Output only. IAM policy binding member referring to a Google Cloud resource by user-assigned name (https://google.aip.dev/122). If a resource is deleted and recreated with the same name, the binding will be applicable to the new resource. Example: [principal://parametermanager.googleapis.com/projects/12345/name/locations/us-central1-a/parameters/my-parameter] *)
+        [@ocaml.doc
+          "Output only. IAM policy binding member referring to a Google Cloud \
+           resource by user-assigned name (https://google.aip.dev/122). If a \
+           resource is deleted and recreated with the same name, the binding \
+           will be applicable to the new resource. Example: \
+           [principal://parametermanager.googleapis.com/projects/12345/name/locations/us-central1-a/parameters/my-parameter] \
+           Absent or null in a response: [\"\"], as an empty value."]
     iam_policy_uid_principal : string;
-        (** Output only. IAM policy binding member referring to a Google Cloud resource by system-assigned unique identifier (https://google.aip.dev/148#uid). If a resource is deleted and recreated with the same name, the binding will not be applicable to the new resource Example: [principal://parametermanager.googleapis.com/projects/12345/uid/locations/us-central1-a/parameters/a918fed5] *)
+        [@ocaml.doc
+          "Output only. IAM policy binding member referring to a Google Cloud \
+           resource by system-assigned unique identifier \
+           (https://google.aip.dev/148#uid). If a resource is deleted and \
+           recreated with the same name, the binding will not be applicable to \
+           the new resource Example: \
+           [principal://parametermanager.googleapis.com/projects/12345/uid/locations/us-central1-a/parameters/a918fed5] \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -282,7 +335,8 @@ module Replica : sig
     location : string;
         [@ocaml.doc
           "The canonical IDs of the location to replicate data. For example: \
-           [\"us-east1\"]."]
+           [\"us-east1\"]. Absent or null in a response: [\"\"], as an empty \
+           value."]
   }
 
   val jsont : t Jsont.t
@@ -340,7 +394,11 @@ module Status : sig
     details : Jsont.json Gcloud_runtime.String_map.t list;
         (** A list of messages that carry the error details. There is a common set of message types for APIs to use. *)
     message : string;
-        (** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. *)
+        [@ocaml.doc
+          "A developer-facing error message, which should be in English. Any \
+           user-facing error message should be localized and sent in the \
+           google.rpc.Status.details field, or localized by the client. Absent \
+           or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -454,7 +512,13 @@ end
 module Topic : sig
   type t = {
     name : string;
-        (** Identifier. The resource name of the Pub/Sub topic that will be published to, in the following format: [projects/*/topics/*]. For publication to succeed, the Secret Manager service agent must have the [pubsub.topic.publish] permission on the topic. The Pub/Sub Publisher role ([roles/pubsub.publisher]) includes this permission. *)
+        [@ocaml.doc
+          "Identifier. The resource name of the Pub/Sub topic that will be \
+           published to, in the following format: [projects/*/topics/*]. For \
+           publication to succeed, the Secret Manager service agent must have \
+           the [pubsub.topic.publish] permission on the topic. The Pub/Sub \
+           Publisher role ([roles/pubsub.publisher]) includes this permission. \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -475,13 +539,19 @@ module Secret : sig
         (** Output only. The time at which the Secret was created. *)
     customer_managed_encryption : Customer_managed_encryption.t option;
         (** Optional. The customer-managed encryption configuration of the regionalized secrets. If no configuration is provided, Google-managed default encryption is used. Updates to the Secret encryption configuration only apply to SecretVersions added afterwards. They do not apply retroactively to existing SecretVersions. *)
-    etag : string;  (** Optional. Etag of the currently stored Secret. *)
+    etag : string;
+        [@ocaml.doc
+          "Optional. Etag of the currently stored Secret. Absent or null in a \
+           response: [\"\"], as an empty value."]
     expire_time : Ptime.t option;
         (** Optional. Timestamp in UTC when the Secret is scheduled to expire. This is always provided on output, regardless of what was sent on input. *)
     labels : string Gcloud_runtime.String_map.t;
         (** The labels assigned to this Secret. Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [\\p{Ll}\\p{Lo}{0,62}] Label values must be between 0 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [[\\p{Ll}\\p{Lo}\\p{N}_-]{0,63}] No more than 64 labels can be assigned to a given resource. *)
     name : string;
-        (** Output only. The resource name of the Secret in the format [projects/*/secrets/*]. *)
+        [@ocaml.doc
+          "Output only. The resource name of the Secret in the format \
+           [projects/*/secrets/*]. Absent or null in a response: [\"\"], as an \
+           empty value."]
     policy_member : Resource_policy_member.t option;
         (** Output only. Defines the policy member for the secret. This will be used to check if the caller has the permission to perform certain operations on the typed secret. *)
     replication : Replication.t option;
@@ -537,7 +607,10 @@ end
 module List_secrets_response : sig
   type t = {
     next_page_token : string;
-        (** A token to retrieve the next page of results. Pass this value in ListSecretsRequest.page_token to retrieve the next page. *)
+        [@ocaml.doc
+          "A token to retrieve the next page of results. Pass this value in \
+           ListSecretsRequest.page_token to retrieve the next page. Absent or \
+           null in a response: [\"\"], as an empty value."]
     secrets : Secret.t list;
         (** The list of Secrets sorted in reverse by create_time (newest first). *)
     total_size : int;
@@ -563,7 +636,20 @@ module Policy : sig
     bindings : Binding.t list;
         (** Associates a list of [members], or principals, with a [role]. Optionally, may specify a [condition] that determines how and when the [bindings] are applied. Each of the [bindings] must contain at least one principal. The [bindings] in a [Policy] can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the [bindings] grant 50 different roles to [user:alice@example.com], and not to any other principal, then you can add another 1,450 principals to the [bindings] in the [Policy]. *)
     etag : string;
-        (** [etag] is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the [etag] in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An [etag] is returned in the response to [getIamPolicy], and systems are expected to put that etag in the request to [setIamPolicy] to ensure that their change will be applied to the same version of the policy. {b Important:} If you use IAM Conditions, you must include the [etag] field whenever you call [setIamPolicy]. If you omit this field, then IAM allows you to overwrite a version [3] policy with a version [1] policy, and all of the conditions in the version [3] policy are lost. *)
+        [@ocaml.doc
+          "[etag] is used for optimistic concurrency control as a way to help \
+           prevent simultaneous updates of a policy from overwriting each \
+           other. It is strongly suggested that systems make use of the [etag] \
+           in the read-modify-write cycle to perform policy updates in order \
+           to avoid race conditions: An [etag] is returned in the response to \
+           [getIamPolicy], and systems are expected to put that etag in the \
+           request to [setIamPolicy] to ensure that their change will be \
+           applied to the same version of the policy. {b Important:} If you \
+           use IAM Conditions, you must include the [etag] field whenever you \
+           call [setIamPolicy]. If you omit this field, then IAM allows you to \
+           overwrite a version [3] policy with a version [1] policy, and all \
+           of the conditions in the version [3] policy are lost. Absent or \
+           null in a response: [\"\"], as an empty value."]
     version : int;
         (** Specifies the format of the policy. Valid values are [0], [1], and [3]. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version [3]. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions {b Important:} If you use IAM Conditions, you must include the [etag] field whenever you call [setIamPolicy]. If you omit this field, then IAM allows you to overwrite a version [3] policy with a version [1] policy, and all of the conditions in the version [3] policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the {{:https://cloud.google.com/iam/help/conditions/resource-policies} IAM documentation}. *)
   }

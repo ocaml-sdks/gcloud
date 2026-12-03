@@ -113,9 +113,14 @@ module Instance : sig
     annotations : string Gcloud_runtime.String_map.t;
     binary_authorization : Schemas_409d9a5d.Binary_authorization.t option;
         (** Settings for the Binary Authorization feature. *)
-    client : string;  (** Arbitrary identifier for the API client. *)
+    client : string;
+        [@ocaml.doc
+          "Arbitrary identifier for the API client. Absent or null in a \
+           response: [\"\"], as an empty value."]
     client_version : string;
-        (** Arbitrary version identifier for the API client. *)
+        [@ocaml.doc
+          "Arbitrary version identifier for the API client. Absent or null in \
+           a response: [\"\"], as an empty value."]
     conditions : Schemas_21b6faff.Condition.t list;
         (** Output only. The Conditions of all other associated sub-resources. They contain additional diagnostics information in case the Instance does not reach its Serving state. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
     container_statuses : Schemas_01bd76a9.Container_status.t list;
@@ -124,25 +129,42 @@ module Instance : sig
         (** Required. Holds the single container that defines the unit of execution for this Instance. *)
     create_time : Ptime.t option;  (** Output only. The creation time. *)
     creator : string;
-        (** Output only. Email address of the authenticated creator. *)
+        [@ocaml.doc
+          "Output only. Email address of the authenticated creator. Absent or \
+           null in a response: [\"\"], as an empty value."]
     default_uri_disabled : bool;
         (** Optional. Disables public resolution of the default URI of this Instance. *)
     delete_time : Ptime.t option;  (** Output only. The deletion time. *)
     description : string;
-        (** User-provided description of the Instance. This field currently has a 512-character limit. *)
+        [@ocaml.doc
+          "User-provided description of the Instance. This field currently has \
+           a 512-character limit. Absent or null in a response: [\"\"], as an \
+           empty value."]
     encryption_key : string;
-        (** A reference to a customer managed encryption key (CMEK) to use to encrypt this container image. For more information, go to https://cloud.google.com/run/docs/securing/using-cmek *)
+        [@ocaml.doc
+          "A reference to a customer managed encryption key (CMEK) to use to \
+           encrypt this container image. For more information, go to \
+           https://cloud.google.com/run/docs/securing/using-cmek Absent or \
+           null in a response: [\"\"], as an empty value."]
     encryption_key_revocation_action :
       Instance_encryption_key_revocation_action.t;
         (** The action to take if the encryption key is revoked. *)
     encryption_key_shutdown_duration : Ptime.Span.t option;
         (** If [encryption_key_revocation_action] is [SHUTDOWN], the duration before shutting down all instances. The minimum increment is 1 hour. *)
     etag : string;
-        (** Optional. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. *)
+        [@ocaml.doc
+          "Optional. A system-generated fingerprint for this version of the \
+           resource. May be used to detect modification conflict during \
+           updates. Absent or null in a response: [\"\"], as an empty value."]
     expire_time : Ptime.t option;
         (** Output only. For a deleted resource, the time after which it will be permamently deleted. *)
     generation : int64;
-        (** Output only. A number that monotonically increases every time the user modifies the desired state. Please note that unlike v1, this is an [int64] value. As with most Google APIs, its JSON representation will be a [string] instead of an [integer]. *)
+        [@ocaml.doc
+          "Output only. A number that monotonically increases every time the \
+           user modifies the desired state. Please note that unlike v1, this \
+           is an [int64] value. As with most Google APIs, its JSON \
+           representation will be a [string] instead of an [integer]. Absent \
+           or null in a response: [\"\"], as an empty value."]
     gpu_zonal_redundancy_disabled : bool option;
         (** Optional. True if GPU zonal redundancy is disabled on this instance. *)
     iap_enabled : bool;  (** Optional. IAP settings on the Instance. *)
@@ -152,17 +174,32 @@ module Instance : sig
         (** Optional. Disables IAM permission check for [run.routes.invoke] for callers of this Instance. For more information, visit https://cloud.google.com/run/docs/securing/managing-access#invoker_check. *)
     labels : string Gcloud_runtime.String_map.t;
     last_modifier : string;
-        (** Output only. Email address of the last authenticated modifier. *)
+        [@ocaml.doc
+          "Output only. Email address of the last authenticated modifier. \
+           Absent or null in a response: [\"\"], as an empty value."]
     launch_stage : Instance_launch_stage.t;
         (** The launch stage as defined by {{:https://cloud.google.com/terms/launch-stages} Google Cloud Platform Launch Stages}. Cloud Run supports [ALPHA], [BETA], and [GA]. If no value is specified, [GA] is assumed. Set the launch stage to a preview stage on input to allow use of preview features in that stage. On read (or output), describes whether the resource uses preview features. For example, if [ALPHA] is provided as input, but only [BETA] and [GA]-level features are used, this field will be [BETA] on output. *)
     log_uri : string;
-        (** Output only. The Google Console URI to obtain logs for the Instance. *)
+        [@ocaml.doc
+          "Output only. The Google Console URI to obtain logs for the \
+           Instance. Absent or null in a response: [\"\"], as an empty value."]
     name : string;
-        (** The fully qualified name of this Instance. In [CreateInstanceRequest], this field is ignored, and instead composed from [CreateInstanceRequest.parent] and [CreateInstanceRequest.instance_id]. *)
+        [@ocaml.doc
+          "The fully qualified name of this Instance. In \
+           [CreateInstanceRequest], this field is ignored, and instead \
+           composed from [CreateInstanceRequest.parent] and \
+           [CreateInstanceRequest.instance_id]. Absent or null in a response: \
+           [\"\"], as an empty value."]
     node_selector : Schemas_21b6faff.Node_selector.t option;
         (** Optional. The node selector for the instance. *)
     observed_generation : int64;
-        (** Output only. The generation of this Instance currently serving traffic. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. Please note that unlike v1, this is an [int64] value. As with most Google APIs, its JSON representation will be a [string] instead of an [integer]. *)
+        [@ocaml.doc
+          "Output only. The generation of this Instance currently serving \
+           traffic. See comments in [reconciling] for additional information \
+           on reconciliation process in Cloud Run. Please note that unlike v1, \
+           this is an [int64] value. As with most Google APIs, its JSON \
+           representation will be a [string] instead of an [integer]. Absent \
+           or null in a response: [\"\"], as an empty value."]
     reconciling : bool;
         (** Output only. Returns [true] if the Instance is currently being acted upon by the system to bring it into the desired state. When a new Instance is created, or an existing one is updated, Cloud Run will asynchronously perform all necessary steps to bring the Instance to the desired serving state. This process is called reconciliation. While reconciliation is in process, [observed_generation] will have a transient value that might mismatch the intended state. Once reconciliation is over (and this field is [false]), there are two possible outcomes: reconciliation succeeded and the serving state matches the Instance, or there was an error, and reconciliation failed. This state can be found in [terminal_condition.state]. *)
     restart_policy : Instance_restart_policy.t;
@@ -176,7 +213,11 @@ module Instance : sig
     terminal_condition : Schemas_21b6faff.Condition.t option;
         (** Output only. The Condition of this Instance, containing its readiness status, and detailed error information in case it did not reach a serving state. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
     uid : string;
-        (** Output only. Server assigned unique identifier for the trigger. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. *)
+        [@ocaml.doc
+          "Output only. Server assigned unique identifier for the trigger. The \
+           value is a UUID4 string and guaranteed to remain unchanged until \
+           the resource is deleted. Absent or null in a response: [\"\"], as \
+           an empty value."]
     update_time : Ptime.t option;  (** Output only. The last-modified time. *)
     urls : string list;
         (** Output only. All URLs serving traffic for this Instance. *)
@@ -244,7 +285,10 @@ module List_instances_response : sig
   type t = {
     instances : Instance.t list;  (** The resulting list of Instances. *)
     next_page_token : string;
-        (** A token indicating there are more items than page_size. Use it in the next ListInstances request to continue. *)
+        [@ocaml.doc
+          "A token indicating there are more items than page_size. Use it in \
+           the next ListInstances request to continue. Absent or null in a \
+           response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -260,7 +304,10 @@ end
 module Start_instance_request : sig
   type t = {
     etag : string;
-        (** Optional. A system-generated fingerprint for this version of the resource. This may be used to detect modification conflict during updates. *)
+        [@ocaml.doc
+          "Optional. A system-generated fingerprint for this version of the \
+           resource. This may be used to detect modification conflict during \
+           updates. Absent or null in a response: [\"\"], as an empty value."]
     validate_only : bool;
         (** Optional. Indicates that the request should be validated without actually stopping any resources. *)
   }
@@ -278,7 +325,10 @@ end
 module Stop_instance_request : sig
   type t = {
     etag : string;
-        (** Optional. A system-generated fingerprint for this version of the resource. This may be used to detect modification conflict during updates. *)
+        [@ocaml.doc
+          "Optional. A system-generated fingerprint for this version of the \
+           resource. This may be used to detect modification conflict during \
+           updates. Absent or null in a response: [\"\"], as an empty value."]
     validate_only : bool;
         (** Optional. Indicates that the request should be validated without actually stopping any resources. *)
   }

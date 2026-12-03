@@ -55,14 +55,26 @@ module Permission : sig
     custom_roles_support_level : Permission_custom_roles_support_level.t;
         (** The current custom role support level. *)
     description : string;
-        (** A brief description of what this Permission is used for. *)
-    name : string;  (** The name of this Permission. *)
+        [@ocaml.doc
+          "A brief description of what this Permission is used for. Absent or \
+           null in a response: [\"\"], as an empty value."]
+    name : string;
+        [@ocaml.doc
+          "The name of this Permission. Absent or null in a response: [\"\"], \
+           as an empty value."]
     only_in_predefined_roles : bool;  (** {b Deprecated.} *)
     primary_permission : string;
-        (** The preferred name for this permission. If present, then this permission is an alias of, and equivalent to, the listed primary_permission. *)
+        [@ocaml.doc
+          "The preferred name for this permission. If present, then this \
+           permission is an alias of, and equivalent to, the listed \
+           primary_permission. Absent or null in a response: [\"\"], as an \
+           empty value."]
     stage : Permission_stage.t;
         (** The current launch stage of the permission. *)
-    title : string;  (** The title of this Permission. *)
+    title : string;
+        [@ocaml.doc
+          "The title of this Permission. Absent or null in a response: [\"\"], \
+           as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -88,11 +100,20 @@ end
 module Query_testable_permissions_request : sig
   type t = {
     full_resource_name : string;
-        (** Required. The full resource name to query from the list of testable permissions. The name follows the Google Cloud Platform resource format. For example, a Cloud Platform project with id [my-project] will be named [//cloudresourcemanager.googleapis.com/projects/my-project]. *)
+        [@ocaml.doc
+          "Required. The full resource name to query from the list of testable \
+           permissions. The name follows the Google Cloud Platform resource \
+           format. For example, a Cloud Platform project with id [my-project] \
+           will be named \
+           [//cloudresourcemanager.googleapis.com/projects/my-project]. Absent \
+           or null in a response: [\"\"], as an empty value."]
     page_size : int;
         (** Optional limit on the number of permissions to include in the response. The default is 100, and the maximum is 1,000. *)
     page_token : string;
-        (** Optional pagination token returned in an earlier QueryTestablePermissionsRequest. *)
+        [@ocaml.doc
+          "Optional pagination token returned in an earlier \
+           QueryTestablePermissionsRequest. Absent or null in a response: \
+           [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -113,7 +134,10 @@ end
 module Query_testable_permissions_response : sig
   type t = {
     next_page_token : string;
-        (** To retrieve the next page of results, set [QueryTestableRolesRequest.page_token] to this value. *)
+        [@ocaml.doc
+          "To retrieve the next page of results, set \
+           [QueryTestableRolesRequest.page_token] to this value. Absent or \
+           null in a response: [\"\"], as an empty value."]
     permissions : Permission.t list;
         (** The Permissions testable on the requested resource. *)
   }

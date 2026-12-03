@@ -12,7 +12,11 @@ module Status : sig
     details : Jsont.json Gcloud_runtime.String_map.t list;
         (** A list of messages that carry the error details. There is a common set of message types for APIs to use. *)
     message : string;
-        (** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. *)
+        [@ocaml.doc
+          "A developer-facing error message, which should be in English. Any \
+           user-facing error message should be localized and sent in the \
+           google.rpc.Status.details field, or localized by the client. Absent \
+           or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t

@@ -67,7 +67,11 @@ module Task_template : sig
     containers : Schemas_21b6faff.Container.t list;
         (** Holds the single container that defines the unit of execution for this task. *)
     encryption_key : string;
-        (** A reference to a customer managed encryption key (CMEK) to use to encrypt this container image. For more information, go to https://cloud.google.com/run/docs/securing/using-cmek *)
+        [@ocaml.doc
+          "A reference to a customer managed encryption key (CMEK) to use to \
+           encrypt this container image. For more information, go to \
+           https://cloud.google.com/run/docs/securing/using-cmek Absent or \
+           null in a response: [\"\"], as an empty value."]
     execution_environment : Task_template_execution_environment.t;
         (** Optional. The execution environment being used to host this Task. *)
     gpu_zonal_redundancy_disabled : bool option;
@@ -79,7 +83,12 @@ module Task_template : sig
     sandboxes : Schemas_21b6faff.Sandbox_configuration.t option;
         (** Optional. Configuration for sandboxes. *)
     service_account : string;
-        (** Optional. Email address of the IAM service account associated with the Task of a Job. The service account represents the identity of the running task, and determines what permissions the task has. If not provided, the task will use the project's default service account. *)
+        [@ocaml.doc
+          "Optional. Email address of the IAM service account associated with \
+           the Task of a Job. The service account represents the identity of \
+           the running task, and determines what permissions the task has. If \
+           not provided, the task will use the project's default service \
+           account. Absent or null in a response: [\"\"], as an empty value."]
     timeout : Ptime.Span.t option;
         (** Optional. Max allowed time duration the Task may be active before the system will actively try to mark it failed and kill associated containers. This applies per attempt of a task, meaning each retry can run for the full timeout. Defaults to 600 seconds. *)
     volumes : Schemas_21b6faff.Volume.t list;
@@ -122,9 +131,13 @@ module Execution : sig
     cancelled_count : int;
         (** Output only. The number of tasks which reached phase Cancelled. *)
     client : string;
-        (** Output only. Arbitrary identifier for the API client. *)
+        [@ocaml.doc
+          "Output only. Arbitrary identifier for the API client. Absent or \
+           null in a response: [\"\"], as an empty value."]
     client_version : string;
-        (** Output only. Arbitrary version identifier for the API client. *)
+        [@ocaml.doc
+          "Output only. Arbitrary version identifier for the API client. \
+           Absent or null in a response: [\"\"], as an empty value."]
     completion_time : Ptime.t option;
         (** Output only. Represents time when the execution was completed. It is not guaranteed to be set in happens-before order across separate operations. *)
     conditions : Schemas_21b6faff.Condition.t list;
@@ -132,27 +145,48 @@ module Execution : sig
     create_time : Ptime.t option;
         (** Output only. Represents time when the execution was acknowledged by the execution controller. It is not guaranteed to be set in happens-before order across separate operations. *)
     creator : string;
-        (** Output only. Email address of the authenticated creator. *)
+        [@ocaml.doc
+          "Output only. Email address of the authenticated creator. Absent or \
+           null in a response: [\"\"], as an empty value."]
     delete_time : Ptime.t option;
         (** Output only. For a deleted resource, the deletion time. It is only populated as a response to a Delete request. *)
     etag : string;
-        (** Output only. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. *)
+        [@ocaml.doc
+          "Output only. A system-generated fingerprint for this version of the \
+           resource. May be used to detect modification conflict during \
+           updates. Absent or null in a response: [\"\"], as an empty value."]
     expire_time : Ptime.t option;
         (** Output only. For a deleted resource, the time after which it will be permamently deleted. It is only populated as a response to a Delete request. *)
     failed_count : int;
         (** Output only. The number of tasks which reached phase Failed. *)
     generation : int64;
-        (** Output only. A number that monotonically increases every time the user modifies the desired state. *)
-    job : string;  (** Output only. The name of the parent Job. *)
+        [@ocaml.doc
+          "Output only. A number that monotonically increases every time the \
+           user modifies the desired state. Absent or null in a response: \
+           [\"\"], as an empty value."]
+    job : string;
+        [@ocaml.doc
+          "Output only. The name of the parent Job. Absent or null in a \
+           response: [\"\"], as an empty value."]
     labels : string Gcloud_runtime.String_map.t;
         (** Output only. Unstructured key value map that can be used to organize and categorize objects. User-provided labels are shared with Google's billing system, so they can be used to filter, or break down billing charges by team, component, environment, state, etc. For more information, visit https://cloud.google.com/resource-manager/docs/creating-managing-labels or https://cloud.google.com/run/docs/configuring/labels *)
     launch_stage : Execution_launch_stage.t;
         (** The least stable launch stage needed to create this resource, as defined by {{:https://cloud.google.com/terms/launch-stages} Google Cloud Platform Launch Stages}. Cloud Run supports [ALPHA], [BETA], and [GA]. Note that this value might not be what was used as input. For example, if ALPHA was provided as input in the parent resource, but only BETA and GA-level features are used, this field will be BETA. *)
     log_uri : string;
-        (** Output only. URI where logs for this execution can be found in Cloud Console. *)
-    name : string;  (** Output only. The unique name of this Execution. *)
+        [@ocaml.doc
+          "Output only. URI where logs for this execution can be found in \
+           Cloud Console. Absent or null in a response: [\"\"], as an empty \
+           value."]
+    name : string;
+        [@ocaml.doc
+          "Output only. The unique name of this Execution. Absent or null in a \
+           response: [\"\"], as an empty value."]
     observed_generation : int64;
-        (** Output only. The generation of this Execution. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
+        [@ocaml.doc
+          "Output only. The generation of this Execution. See comments in \
+           [reconciling] for additional information on reconciliation process \
+           in Cloud Run. Absent or null in a response: [\"\"], as an empty \
+           value."]
     parallelism : int;
         (** Output only. Specifies the maximum desired number of tasks the execution should run at any given time. Must be <= task_count. The actual number of tasks running in steady state will be less than this number when ((.spec.task_count - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. *)
     reconciling : bool;
@@ -171,7 +205,11 @@ module Execution : sig
     template : Task_template.t option;
         (** Output only. The template used to create tasks for this execution. *)
     uid : string;
-        (** Output only. Server assigned unique identifier for the Execution. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. *)
+        [@ocaml.doc
+          "Output only. Server assigned unique identifier for the Execution. \
+           The value is a UUID4 string and guaranteed to remain unchanged \
+           until the resource is deleted. Absent or null in a response: \
+           [\"\"], as an empty value."]
     update_time : Ptime.t option;  (** Output only. The last-modified time. *)
   }
 

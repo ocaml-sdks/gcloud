@@ -27,12 +27,14 @@ module Analytics_hub_subscription_info : sig
         [@ocaml.doc
           "Optional. The name of the associated Analytics Hub listing \
            resource. Pattern: \
-           \"projects/\\{project\\}/locations/\\{location\\}/dataExchanges/\\{data_exchange\\}/listings/\\{listing\\}\""]
+           \"projects/\\{project\\}/locations/\\{location\\}/dataExchanges/\\{data_exchange\\}/listings/\\{listing\\}\" \
+           Absent or null in a response: [\"\"], as an empty value."]
     subscription : string;
         [@ocaml.doc
           "Optional. The name of the associated Analytics Hub subscription \
            resource. Pattern: \
-           \"projects/\\{project\\}/locations/\\{location\\}/subscriptions/\\{subscription\\}\""]
+           \"projects/\\{project\\}/locations/\\{location\\}/subscriptions/\\{subscription\\}\" \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -97,11 +99,22 @@ module Big_query_config : sig
     drop_unknown_fields : bool;
         (** Optional. If true and [use_topic_schema] is true, drops any fields that are part of the topic schema that are not part of the BigQuery table schema when writing to BigQuery. Otherwise, the schemas must be kept in sync and any messages with extra fields are not written and remain in the subscription's backlog. If true and [use_table_schema] is true, drops any fields in the message that are not part of the BigQuery table schema when writing to BigQuery. Otherwise, the write to BigQuery will fail. *)
     service_account_email : string;
-        (** Optional. The service account to use to write to BigQuery. The subscription creator or updater that specifies this field must have [iam.serviceAccounts.actAs] permission on the service account. If not specified, the Pub/Sub {{:https://cloud.google.com/iam/docs/service-agents} service agent}, service-\{project_number\}\@gcp-sa-pubsub.iam.gserviceaccount.com, is used. *)
+        [@ocaml.doc
+          "Optional. The service account to use to write to BigQuery. The \
+           subscription creator or updater that specifies this field must have \
+           [iam.serviceAccounts.actAs] permission on the service account. If \
+           not specified, the Pub/Sub \
+           {{:https://cloud.google.com/iam/docs/service-agents} service \
+           agent}, \
+           service-\\{project_number\\}\\@gcp-sa-pubsub.iam.gserviceaccount.com, \
+           is used. Absent or null in a response: [\"\"], as an empty value."]
     state : Big_query_config_state.t;
         (** Output only. An output-only field that indicates whether or not the subscription can receive messages. *)
     table : string;
-        (** Optional. The name of the table to which to write data, of the form \{projectId\}.\{datasetId\}.\{tableId\} *)
+        [@ocaml.doc
+          "Optional. The name of the table to which to write data, of the form \
+           \\{projectId\\}.\\{datasetId\\}.\\{tableId\\} Absent or null in a \
+           response: [\"\"], as an empty value."]
     use_table_schema : bool;
         (** Optional. When true, use the BigQuery table's schema as the columns to write to in BigQuery. [use_table_schema] and [use_topic_schema] cannot be enabled at the same time. *)
     use_topic_schema : bool;
@@ -132,7 +145,11 @@ end
 module Delimited_key : sig
   type t = {
     delimiter : string;
-        (** Optional. Byte sequence used to delimit concatenated fields. Must be specified if multiple key fields are used. The delimiter must contain at least 1 character and at most 50 characters. *)
+        [@ocaml.doc
+          "Optional. Byte sequence used to delimit concatenated fields. Must \
+           be specified if multiple key fields are used. The delimiter must \
+           contain at least 1 character and at most 50 characters. Absent or \
+           null in a response: [\"\"], as an empty value."]
     key_fields : string list;
         (** Required. The key fields to construct from the row key. The fields must be present in the message as a top-level field, i.e. JSON path expressions will not traverse into nested objects. *)
   }
@@ -217,15 +234,27 @@ module Bigtable_config : sig
         [@ocaml.doc
           "Optional. The app profile to use for the Bigtable writes. If not \
            specified, the \"default\" application profile will be used. The \
-           app profile must use single-cluster routing."]
+           app profile must use single-cluster routing. Absent or null in a \
+           response: [\"\"], as an empty value."]
     column_family_mapping : Column_family_mapping.t option;
         (** Optional. Configuration that allows writing row keys and/or columns based on fields in the input message. The input message format must be JSON if this field is set. *)
     service_account_email : string;
-        (** Optional. The service account to use to write to Bigtable. The subscription creator or updater that specifies this field must have [iam.serviceAccounts.actAs] permission on the service account. If not specified, the Pub/Sub {{:https://cloud.google.com/iam/docs/service-agents} service agent}, service-\{project_number\}\@gcp-sa-pubsub.iam.gserviceaccount.com, is used. *)
+        [@ocaml.doc
+          "Optional. The service account to use to write to Bigtable. The \
+           subscription creator or updater that specifies this field must have \
+           [iam.serviceAccounts.actAs] permission on the service account. If \
+           not specified, the Pub/Sub \
+           {{:https://cloud.google.com/iam/docs/service-agents} service \
+           agent}, \
+           service-\\{project_number\\}\\@gcp-sa-pubsub.iam.gserviceaccount.com, \
+           is used. Absent or null in a response: [\"\"], as an empty value."]
     state : Bigtable_config_state.t;
         (** Output only. An output-only field that indicates whether or not the subscription can receive messages. *)
     table : string;
-        (** Optional. The unique name of the table to write messages to. Values are of the form [projects//instances//tables/]. *)
+        [@ocaml.doc
+          "Optional. The unique name of the table to write messages to. Values \
+           are of the form [projects//instances//tables/]. Absent or null in a \
+           response: [\"\"], as an empty value."]
     write_metadata : bool;
         (** Optional. When true, write the subscription name, message_id, publish_time, attributes, and ordering_key to additional columns in the table under the pubsub_metadata column family. The subscription name, message_id, and publish_time fields are put in their own columns while all other message properties (other than data) are written to a JSON object in the attributes column. *)
   }
@@ -298,24 +327,51 @@ module Cloud_storage_config : sig
           "Required. User-provided name for the Cloud Storage bucket. The \
            bucket must be created by the user. The bucket name must be without \
            any prefix like \"gs://\". See the \\[bucket naming requirements\\] \
-           (https://cloud.google.com/storage/docs/buckets#naming)."]
+           (https://cloud.google.com/storage/docs/buckets#naming). Absent or \
+           null in a response: [\"\"], as an empty value."]
     filename_datetime_format : string;
-        (** Optional. User-provided format string specifying how to represent datetimes in Cloud Storage filenames. See the {{:https://cloud.google.com/pubsub/docs/create-cloudstorage-subscription#file_names} datetime format guidance}. *)
+        [@ocaml.doc
+          "Optional. User-provided format string specifying how to represent \
+           datetimes in Cloud Storage filenames. See the \
+           {{:https://cloud.google.com/pubsub/docs/create-cloudstorage-subscription#file_names} \
+           datetime format guidance}. Absent or null in a response: [\"\"], as \
+           an empty value."]
     filename_prefix : string;
-        (** Optional. User-provided prefix for Cloud Storage filename. See the {{:https://cloud.google.com/storage/docs/objects#naming} object naming requirements}. *)
+        [@ocaml.doc
+          "Optional. User-provided prefix for Cloud Storage filename. See the \
+           {{:https://cloud.google.com/storage/docs/objects#naming} object \
+           naming requirements}. Absent or null in a response: [\"\"], as an \
+           empty value."]
     filename_suffix : string;
         [@ocaml.doc
           "Optional. User-provided suffix for Cloud Storage filename. See the \
            {{:https://cloud.google.com/storage/docs/objects#naming} object \
-           naming requirements}. Must not end in \"/\"."]
+           naming requirements}. Must not end in \"/\". Absent or null in a \
+           response: [\"\"], as an empty value."]
     max_bytes : int64;
-        (** Optional. The maximum bytes that can be written to a Cloud Storage file before a new file is created. Min 1 KB, max 10 GiB. The max_bytes limit may be exceeded in cases where messages are larger than the limit. *)
+        [@ocaml.doc
+          "Optional. The maximum bytes that can be written to a Cloud Storage \
+           file before a new file is created. Min 1 KB, max 10 GiB. The \
+           max_bytes limit may be exceeded in cases where messages are larger \
+           than the limit. Absent or null in a response: [\"\"], as an empty \
+           value."]
     max_duration : Ptime.Span.t option;
         (** Optional. The maximum duration that can elapse before a new Cloud Storage file is created. Min 1 minute, max 10 minutes, default 5 minutes. May not exceed the subscription's acknowledgment deadline. *)
     max_messages : int64;
-        (** Optional. The maximum number of messages that can be written to a Cloud Storage file before a new file is created. Min 1000 messages. *)
+        [@ocaml.doc
+          "Optional. The maximum number of messages that can be written to a \
+           Cloud Storage file before a new file is created. Min 1000 messages. \
+           Absent or null in a response: [\"\"], as an empty value."]
     service_account_email : string;
-        (** Optional. The service account to use to write to Cloud Storage. The subscription creator or updater that specifies this field must have [iam.serviceAccounts.actAs] permission on the service account. If not specified, the Pub/Sub {{:https://cloud.google.com/iam/docs/service-agents} service agent}, service-\{project_number\}\@gcp-sa-pubsub.iam.gserviceaccount.com, is used. *)
+        [@ocaml.doc
+          "Optional. The service account to use to write to Cloud Storage. The \
+           subscription creator or updater that specifies this field must have \
+           [iam.serviceAccounts.actAs] permission on the service account. If \
+           not specified, the Pub/Sub \
+           {{:https://cloud.google.com/iam/docs/service-agents} service \
+           agent}, \
+           service-\\{project_number\\}\\@gcp-sa-pubsub.iam.gserviceaccount.com, \
+           is used. Absent or null in a response: [\"\"], as an empty value."]
     state : Cloud_storage_config_state.t;
         (** Output only. An output-only field that indicates whether or not the subscription can receive messages. *)
     text_config : Text_config.t option;
@@ -348,7 +404,17 @@ end
 module Dead_letter_policy : sig
   type t = {
     dead_letter_topic : string;
-        (** Optional. The name of the topic to which dead letter messages should be published. Format is [projects/{project}/topics/{topic}].The Pub/Sub service account associated with the enclosing subscription's parent project (i.e., service-\{project_number\}\@gcp-sa-pubsub.iam.gserviceaccount.com) must have permission to Publish() to this topic. The operation will fail if the topic does not exist. Users should ensure that there is a subscription attached to this topic since messages published to a topic with no subscriptions are lost. *)
+        [@ocaml.doc
+          "Optional. The name of the topic to which dead letter messages \
+           should be published. Format is \
+           [projects/{project}/topics/{topic}].The Pub/Sub service account \
+           associated with the enclosing subscription's parent project (i.e., \
+           service-\\{project_number\\}\\@gcp-sa-pubsub.iam.gserviceaccount.com) \
+           must have permission to Publish() to this topic. The operation will \
+           fail if the topic does not exist. Users should ensure that there is \
+           a subscription attached to this topic since messages published to a \
+           topic with no subscriptions are lost. Absent or null in a response: \
+           [\"\"], as an empty value."]
     max_delivery_attempts : int;
         (** Optional. The maximum number of delivery attempts for any message. The value must be between 5 and 100. The number of delivery attempts is defined as 1 + (the sum of number of NACKs and number of times the acknowledgment deadline has been exceeded for the message). A NACK is any call to ModifyAckDeadline with a 0 deadline. Note that client libraries may automatically extend ack_deadlines. This field will be honored on a best effort basis. If this parameter is 0, a default value of 5 is used. *)
   }
@@ -416,9 +482,22 @@ end
 module Oidc_token : sig
   type t = {
     audience : string;
-        (** Optional. Audience to be used when generating OIDC token. The audience claim identifies the recipients that the JWT is intended for. The audience value is a single case-sensitive string. Having multiple values (array) for the audience field is not supported. More info about the OIDC JWT token audience here: https://tools.ietf.org/html/rfc7519#section-4.1.3 Note: if not specified, the Push endpoint URL will be used. *)
+        [@ocaml.doc
+          "Optional. Audience to be used when generating OIDC token. The \
+           audience claim identifies the recipients that the JWT is intended \
+           for. The audience value is a single case-sensitive string. Having \
+           multiple values (array) for the audience field is not supported. \
+           More info about the OIDC JWT token audience here: \
+           https://tools.ietf.org/html/rfc7519#section-4.1.3 Note: if not \
+           specified, the Push endpoint URL will be used. Absent or null in a \
+           response: [\"\"], as an empty value."]
     service_account_email : string;
-        (** Optional. {{:https://cloud.google.com/iam/docs/service-accounts} Service account email} used for generating the OIDC token. For more information on setting up authentication, see {{:https://cloud.google.com/pubsub/docs/push} Push subscriptions}. *)
+        [@ocaml.doc
+          "Optional. {{:https://cloud.google.com/iam/docs/service-accounts} \
+           Service account email} used for generating the OIDC token. For more \
+           information on setting up authentication, see \
+           {{:https://cloud.google.com/pubsub/docs/push} Push subscriptions}. \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -469,7 +548,11 @@ module Push_config : sig
     pubsub_wrapper : Pubsub_wrapper.t option;
         (** Optional. When set, the payload to the push endpoint is in the form of the JSON representation of a {{:https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage} PubsubMessage}. *)
     push_endpoint : string;
-        (** Optional. A URL locating the endpoint to which messages should be pushed. For example, a Webhook endpoint might use [https://example.com/push]. *)
+        [@ocaml.doc
+          "Optional. A URL locating the endpoint to which messages should be \
+           pushed. For example, a Webhook endpoint might use \
+           [https://example.com/push]. Absent or null in a response: [\"\"], \
+           as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -552,7 +635,13 @@ module Subscription : sig
     expiration_policy : Expiration_policy.t option;
         (** Optional. A policy that specifies the conditions for this subscription's expiration. A subscription is considered active as long as any connected subscriber is successfully consuming messages from the subscription or is issuing operations on the subscription. If [expiration_policy] is not set, a {e default policy} with [ttl] of 31 days will be used. The minimum allowed value for [expiration_policy.ttl] is 1 day. If [expiration_policy] is set, but [expiration_policy.ttl] is not set, the subscription never expires. *)
     filter : string;
-        (** Optional. An expression written in the Pub/Sub {{:https://cloud.google.com/pubsub/docs/filtering} filter language}. If non-empty, then only [PubsubMessage]s whose [attributes] field matches the filter are delivered on this subscription. If empty, then no messages are filtered out. *)
+        [@ocaml.doc
+          "Optional. An expression written in the Pub/Sub \
+           {{:https://cloud.google.com/pubsub/docs/filtering} filter \
+           language}. If non-empty, then only [PubsubMessage]s whose \
+           [attributes] field matches the filter are delivered on this \
+           subscription. If empty, then no messages are filtered out. Absent \
+           or null in a response: [\"\"], as an empty value."]
     labels : string Gcloud_runtime.String_map.t;
         (** Optional. See {{:https://cloud.google.com/pubsub/docs/labels} Creating and managing labels}. *)
     message_retention_duration : Ptime.Span.t option;
@@ -567,7 +656,8 @@ module Subscription : sig
            ([[A-Za-z]]), numbers ([[0-9]]), dashes ([-]), underscores ([_]), \
            periods ([.]), tildes ([~]), plus ([+]) or percent signs ([%]). It \
            must be between 3 and 255 characters in length, and it must not \
-           start with [\"goog\"]."]
+           start with [\"goog\"]. Absent or null in a response: [\"\"], as an \
+           empty value."]
     push_config : Push_config.t option;
         (** Optional. If push delivery is used with this subscription, this field is used to configure it. *)
     retain_acked_messages : bool;
@@ -584,7 +674,12 @@ module Subscription : sig
            https://\\{$universe.dns_names.final_documentation_domain\\}/pubsub/docs/tags \
            for more information on using tags with Pub/Sub resources."]
     topic : string;
-        (** Required. The name of the topic from which this subscription is receiving messages. Format is [projects/{project}/topics/{topic}]. The value of this field will be [_deleted-topic_] if the topic has been deleted. *)
+        [@ocaml.doc
+          "Required. The name of the topic from which this subscription is \
+           receiving messages. Format is [projects/{project}/topics/{topic}]. \
+           The value of this field will be [_deleted-topic_] if the topic has \
+           been deleted. Absent or null in a response: [\"\"], as an empty \
+           value."]
     topic_message_retention_duration : Ptime.Span.t option;
         (** Output only. Indicates the minimum duration for which a message is retained after it is published to the subscription's topic. If this field is set, messages published to the subscription's topic in the last [topic_message_retention_duration] are always available to subscribers. See the [message_retention_duration] field in [Topic]. This field is set only in responses from the server; it is ignored if it is set in any requests. *)
   }
@@ -626,7 +721,11 @@ end
 module List_subscriptions_response : sig
   type t = {
     next_page_token : string;
-        (** Optional. If not empty, indicates that there may be more subscriptions that match the request; this value should be passed in a new [ListSubscriptionsRequest] to get more subscriptions. *)
+        [@ocaml.doc
+          "Optional. If not empty, indicates that there may be more \
+           subscriptions that match the request; this value should be passed \
+           in a new [ListSubscriptionsRequest] to get more subscriptions. \
+           Absent or null in a response: [\"\"], as an empty value."]
     subscriptions : Subscription.t list;
         (** Optional. The subscriptions that match the request. *)
   }
@@ -698,7 +797,9 @@ end
 module Received_message : sig
   type t = {
     ack_id : string;
-        (** Optional. This ID can be used to acknowledge the received message. *)
+        [@ocaml.doc
+          "Optional. This ID can be used to acknowledge the received message. \
+           Absent or null in a response: [\"\"], as an empty value."]
     delivery_attempt : int;
         (** Optional. The approximate number of times that Pub/Sub has attempted to deliver the associated message to a subscriber. More precisely, this is 1 + (number of NACKs) + (number of ack_deadline exceeds) for this message. A NACK is any call to ModifyAckDeadline with a 0 deadline. An ack_deadline exceeds event is whenever a message is not acknowledged within ack_deadline. Note that ack_deadline is initially Subscription.ackDeadlineSeconds, but may get extended automatically by the client library. Upon the first delivery of a given message, [delivery_attempt] will have a value of 1. The value is calculated at best effort and is approximate. If a DeadLetterPolicy is not set on the subscription, this will be 0. *)
     message : Schemas_5ec9d213.Pubsub_message.t option;

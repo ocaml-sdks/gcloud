@@ -55,7 +55,10 @@ module Log_sink : sig
     create_time : Ptime.t option;
         (** Output only. The creation timestamp of the sink.This field may not be present for older sinks. *)
     description : string;
-        (** Optional. A description of this sink.The maximum length of the description is 8000 characters. *)
+        [@ocaml.doc
+          "Optional. A description of this sink.The maximum length of the \
+           description is 8000 characters. Absent or null in a response: \
+           [\"\"], as an empty value."]
     destination : string;
         [@ocaml.doc
           "Required. The export destination: \
@@ -68,7 +71,8 @@ module Log_sink : sig
            permission to write to the destination or else the log entries are \
            not exported. For more information, see Route logs to supported \
            destinations \
-           (https://docs.cloud.google.com/logging/docs/export/configure_export_v2)."]
+           (https://docs.cloud.google.com/logging/docs/export/configure_export_v2). \
+           Absent or null in a response: [\"\"], as an empty value."]
     disabled : bool;
         (** Optional. If set to true, then this sink is disabled and it does not export any log entries. *)
     exclusions : Schemas_f57f222b.Log_exclusion.t list;
@@ -80,7 +84,8 @@ module Log_sink : sig
            The only exported log entries are those that are in the resource \
            owning the sink and that match the filter.For \
            example:logName=\"projects/\\[PROJECT_ID\\]/logs/\\[LOG_ID\\]\" AND \
-           severity>=ERROR"]
+           severity>=ERROR Absent or null in a response: [\"\"], as an empty \
+           value."]
     include_children : bool;
         [@ocaml.doc
           "Optional. This field applies only to sinks owned by organizations \
@@ -114,7 +119,8 @@ module Log_sink : sig
            identifiers are limited to 100 characters and can include only the \
            following characters: upper and lower-case alphanumeric characters, \
            underscores, hyphens, periods.First character has to be \
-           alphanumeric."]
+           alphanumeric. Absent or null in a response: [\"\"], as an empty \
+           value."]
     output_version_format : Log_sink_output_version_format.t;
         (** Deprecated. This field is unused.
 
@@ -130,7 +136,22 @@ module Log_sink : sig
     update_time : Ptime.t option;
         (** Output only. The last update timestamp of the sink.This field may not be present for older sinks. *)
     writer_identity : string;
-        (** Output only. An IAM identity—a service account or group—under which Cloud Logging writes the exported log entries to the sink's destination. This field is either set by specifying custom_writer_identity or set automatically by sinks.create and sinks.update based on the value of unique_writer_identity in those methods.Until you grant this identity write-access to the destination, log entry exports from this sink will fail. For more information, see Manage access to projects, folders, and organizations (https://docs.cloud.google.com/iam/docs/granting-roles-to-service-accounts#granting_access_to_a_service_account_for_a_resource). Consult the destination service's documentation to determine the appropriate IAM roles to assign to the identity.Sinks that have a destination that is a log bucket in the same project as the sink cannot have a writer_identity and no additional permissions are required. *)
+        [@ocaml.doc
+          "Output only. An IAM identity\226\128\148a service account or \
+           group\226\128\148under which Cloud Logging writes the exported log \
+           entries to the sink's destination. This field is either set by \
+           specifying custom_writer_identity or set automatically by \
+           sinks.create and sinks.update based on the value of \
+           unique_writer_identity in those methods.Until you grant this \
+           identity write-access to the destination, log entry exports from \
+           this sink will fail. For more information, see Manage access to \
+           projects, folders, and organizations \
+           (https://docs.cloud.google.com/iam/docs/granting-roles-to-service-accounts#granting_access_to_a_service_account_for_a_resource). \
+           Consult the destination service's documentation to determine the \
+           appropriate IAM roles to assign to the identity.Sinks that have a \
+           destination that is a log bucket in the same project as the sink \
+           cannot have a writer_identity and no additional permissions are \
+           required. Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -162,7 +183,11 @@ end
 module List_sinks_response : sig
   type t = {
     next_page_token : string;
-        (** If there might be more results than appear in this response, then nextPageToken is included. To get the next set of results, call the same method again using the value of nextPageToken as pageToken. *)
+        [@ocaml.doc
+          "If there might be more results than appear in this response, then \
+           nextPageToken is included. To get the next set of results, call the \
+           same method again using the value of nextPageToken as pageToken. \
+           Absent or null in a response: [\"\"], as an empty value."]
     sinks : Log_sink.t list;  (** A list of sinks. *)
   }
 

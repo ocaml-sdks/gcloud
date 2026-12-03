@@ -137,9 +137,15 @@ end
 @canonical Gcloud_cloudresourcemanager_v3.Create_folder_metadata *)
 module Create_folder_metadata : sig
   type t = {
-    display_name : string;  (** The display name of the folder. *)
+    display_name : string;
+        [@ocaml.doc
+          "The display name of the folder. Absent or null in a response: \
+           [\"\"], as an empty value."]
     parent : string;
-        (** The resource name of the folder or organization we are creating the folder under. *)
+        [@ocaml.doc
+          "The resource name of the folder or organization we are creating the \
+           folder under. Absent or null in a response: [\"\"], as an empty \
+           value."]
   }
 
   val jsont : t Jsont.t
@@ -442,9 +448,17 @@ end
 module Move_folder_metadata : sig
   type t = {
     destination_parent : string;
-        (** The resource name of the folder or organization to move the folder to. *)
-    display_name : string;  (** The display name of the folder. *)
-    source_parent : string;  (** The resource name of the folder's parent. *)
+        [@ocaml.doc
+          "The resource name of the folder or organization to move the folder \
+           to. Absent or null in a response: [\"\"], as an empty value."]
+    display_name : string;
+        [@ocaml.doc
+          "The display name of the folder. Absent or null in a response: \
+           [\"\"], as an empty value."]
+    source_parent : string;
+        [@ocaml.doc
+          "The resource name of the folder's parent. Absent or null in a \
+           response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t

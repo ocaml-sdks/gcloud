@@ -252,13 +252,26 @@ module Service_account_key : sig
     key_origin : Service_account_key_key_origin.t;  (** The key origin. *)
     key_type : Service_account_key_key_type.t;  (** The key type. *)
     name : string;
-        (** The resource name of the service account key in the following format [projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT}/keys/{key}]. *)
+        [@ocaml.doc
+          "The resource name of the service account key in the following \
+           format \
+           [projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT}/keys/{key}]. \
+           Absent or null in a response: [\"\"], as an empty value."]
     private_key_data : string;
-        (** The private key data. Only provided in [CreateServiceAccountKey] responses. Make sure to keep the private key data secure because it allows for the assertion of the service account identity. When base64 decoded, the private key data can be used to authenticate with Google API client libraries and with gcloud auth activate-service-account. *)
+        [@ocaml.doc
+          "The private key data. Only provided in [CreateServiceAccountKey] \
+           responses. Make sure to keep the private key data secure because it \
+           allows for the assertion of the service account identity. When \
+           base64 decoded, the private key data can be used to authenticate \
+           with Google API client libraries and with gcloud auth \
+           activate-service-account. Absent or null in a response: [\"\"], as \
+           an empty value."]
     private_key_type : Service_account_key_private_key_type.t;
         (** The output format for the private key. Only provided in [CreateServiceAccountKey] responses, not in [GetServiceAccountKey] or [ListServiceAccountKey] responses. Google never exposes system-managed private keys, and never retains user-managed private keys. *)
     public_key_data : string;
-        (** The public key data. Only provided in [GetServiceAccountKey] responses. *)
+        [@ocaml.doc
+          "The public key data. Only provided in [GetServiceAccountKey] \
+           responses. Absent or null in a response: [\"\"], as an empty value."]
     valid_after_time : Ptime.t option;
         (** The key can be used after this timestamp. *)
     valid_before_time : Ptime.t option;
@@ -308,7 +321,12 @@ end
 module Upload_service_account_key_request : sig
   type t = {
     public_key_data : string;
-        (** The public key to associate with the service account. Must be an RSA public key that is wrapped in an X.509 v3 certificate. Include the first line, [-----BEGIN CERTIFICATE-----], and the last line, [-----END CERTIFICATE-----]. *)
+        [@ocaml.doc
+          "The public key to associate with the service account. Must be an \
+           RSA public key that is wrapped in an X.509 v3 certificate. Include \
+           the first line, [-----BEGIN CERTIFICATE-----], and the last line, \
+           [-----END CERTIFICATE-----]. Absent or null in a response: [\"\"], \
+           as an empty value."]
   }
 
   val jsont : t Jsont.t

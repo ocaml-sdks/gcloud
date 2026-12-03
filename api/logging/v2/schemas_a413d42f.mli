@@ -13,7 +13,11 @@ module List_logs_response : sig
            \"projects/my-project/logs/syslog\" or \
            \"organizations/123/logs/cloudresourcemanager.googleapis.com%2Factivity\"."]
     next_page_token : string;
-        (** If there might be more results than those appearing in this response, then nextPageToken is included. To get the next set of results, call this method again using the value of nextPageToken as pageToken. *)
+        [@ocaml.doc
+          "If there might be more results than those appearing in this \
+           response, then nextPageToken is included. To get the next set of \
+           results, call this method again using the value of nextPageToken as \
+           pageToken. Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t

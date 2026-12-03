@@ -82,14 +82,33 @@ module Settings : sig
            for the Log Router, set this field to an empty string.See Configure \
            CMEK for Cloud Logging \
            (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) \
-           for more information."]
+           for more information. Absent or null in a response: [\"\"], as an \
+           empty value."]
     kms_service_account_id : string;
-        (** Output only. The service account that will be used by the Log Router to access your Cloud KMS key.Before enabling CMEK, you must first assign the role roles/cloudkms.cryptoKeyEncrypterDecrypter to the service account that will be used to access your Cloud KMS key. Use GetSettings to obtain the service account ID.See Configure CMEK for Cloud Logging (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) for more information. *)
+        [@ocaml.doc
+          "Output only. The service account that will be used by the Log \
+           Router to access your Cloud KMS key.Before enabling CMEK, you must \
+           first assign the role roles/cloudkms.cryptoKeyEncrypterDecrypter to \
+           the service account that will be used to access your Cloud KMS key. \
+           Use GetSettings to obtain the service account ID.See Configure CMEK \
+           for Cloud Logging \
+           (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) \
+           for more information. Absent or null in a response: [\"\"], as an \
+           empty value."]
     logging_service_account_id : string option;
         (** Output only. The service account for the given resource container, such as project or folder. Log sinks use this service account as their writer_identity if no custom service account is provided in the request when calling the create sink method. *)
-    name : string;  (** Output only. The resource name of the settings. *)
+    name : string;
+        [@ocaml.doc
+          "Output only. The resource name of the settings. Absent or null in a \
+           response: [\"\"], as an empty value."]
     storage_location : string;
-        (** Optional. The storage location for the _Default and _Required log buckets of newly created projects and folders, unless the storage location is explicitly provided.Example value: europe-west1.Note: this setting does not affect the location of resources where a location is explicitly provided when created, such as custom log buckets. *)
+        [@ocaml.doc
+          "Optional. The storage location for the _Default and _Required log \
+           buckets of newly created projects and folders, unless the storage \
+           location is explicitly provided.Example value: europe-west1.Note: \
+           this setting does not affect the location of resources where a \
+           location is explicitly provided when created, such as custom log \
+           buckets. Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t

@@ -8,7 +8,10 @@
 module Cancel_execution_request : sig
   type t = {
     etag : string;
-        (** A system-generated fingerprint for this version of the resource. This may be used to detect modification conflict during updates. *)
+        [@ocaml.doc
+          "A system-generated fingerprint for this version of the resource. \
+           This may be used to detect modification conflict during updates. \
+           Absent or null in a response: [\"\"], as an empty value."]
     validate_only : bool;
         (** Indicates that the request should be validated without actually cancelling any resources. *)
   }
@@ -28,7 +31,10 @@ module List_executions_response : sig
     executions : Schemas_83922caf.Execution.t list;
         (** The resulting list of Executions. *)
     next_page_token : string;
-        (** A token indicating there are more items than page_size. Use it in the next ListExecutions request to continue. *)
+        [@ocaml.doc
+          "A token indicating there are more items than page_size. Use it in \
+           the next ListExecutions request to continue. Absent or null in a \
+           response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t

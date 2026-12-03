@@ -46,13 +46,23 @@ module Approval_result : sig
     approval_time : Ptime.t option;
         (** Output only. The time when the approval decision was made. *)
     approver_account : string;
-        (** Output only. Email of the user that called the ApproveBuild API to approve or reject a build at the time that the API was called. *)
+        [@ocaml.doc
+          "Output only. Email of the user that called the ApproveBuild API to \
+           approve or reject a build at the time that the API was called. \
+           Absent or null in a response: [\"\"], as an empty value."]
     comment : string;
-        (** Optional. An optional comment for this manual approval result. *)
+        [@ocaml.doc
+          "Optional. An optional comment for this manual approval result. \
+           Absent or null in a response: [\"\"], as an empty value."]
     decision : Approval_result_decision.t;
         (** Required. The decision of this manual approval. *)
     url : string;
-        (** Optional. An optional URL tied to this manual approval result. This field is essentially the same as comment, except that it will be rendered by the UI differently. An example use case is a link to an external job that approved this Build. *)
+        [@ocaml.doc
+          "Optional. An optional URL tied to this manual approval result. This \
+           field is essentially the same as comment, except that it will be \
+           rendered by the UI differently. An example use case is a link to an \
+           external job that approved this Build. Absent or null in a \
+           response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -97,7 +107,8 @@ module Artifact_objects : sig
            {{:https://cloud.google.com/storage/docs/bucket-naming#requirements} \
            Bucket Name Requirements}). Files in the workspace matching any \
            path pattern will be uploaded to Cloud Storage with this location \
-           as a prefix."]
+           as a prefix. Absent or null in a response: [\"\"], as an empty \
+           value."]
     paths : string list;
         (** Path globs used to match files in the build's workspace. *)
     timing : Time_span.t option;
@@ -137,17 +148,37 @@ module Go_module : sig
   type t = {
     module_path : string;
         [@ocaml.doc
-          "Optional. The Go module's \"module path\". e.g. example.com/foo/v2"]
+          "Optional. The Go module's \"module path\". e.g. example.com/foo/v2 \
+           Absent or null in a response: [\"\"], as an empty value."]
     module_version : string;
-        (** Optional. The Go module's semantic version in the form vX.Y.Z. e.g. v0.1.1 Pre-release identifiers can also be added by appending a dash and dot separated ASCII alphanumeric characters and hyphens. e.g. v0.2.3-alpha.x.12m.5 *)
+        [@ocaml.doc
+          "Optional. The Go module's semantic version in the form vX.Y.Z. e.g. \
+           v0.1.1 Pre-release identifiers can also be added by appending a \
+           dash and dot separated ASCII alphanumeric characters and hyphens. \
+           e.g. v0.2.3-alpha.x.12m.5 Absent or null in a response: [\"\"], as \
+           an empty value."]
     repository_location : string;
-        (** Optional. Location of the Artifact Registry repository. i.e. us-east1 Defaults to the build’s location. *)
+        [@ocaml.doc
+          "Optional. Location of the Artifact Registry repository. i.e. \
+           us-east1 Defaults to the build\226\128\153s location. Absent or \
+           null in a response: [\"\"], as an empty value."]
     repository_name : string;
-        (** Optional. Artifact Registry repository name. Specified Go modules will be zipped and uploaded to Artifact Registry with this location as a prefix. e.g. my-go-repo *)
+        [@ocaml.doc
+          "Optional. Artifact Registry repository name. Specified Go modules \
+           will be zipped and uploaded to Artifact Registry with this location \
+           as a prefix. e.g. my-go-repo Absent or null in a response: [\"\"], \
+           as an empty value."]
     repository_project_id : string;
-        (** Optional. Project ID of the Artifact Registry repository. Defaults to the build project. *)
+        [@ocaml.doc
+          "Optional. Project ID of the Artifact Registry repository. Defaults \
+           to the build project. Absent or null in a response: [\"\"], as an \
+           empty value."]
     source_path : string;
-        (** Optional. Source path of the go.mod file in the build's workspace. If not specified, this will default to the current directory. e.g. ~/code/go/mypackage *)
+        [@ocaml.doc
+          "Optional. Source path of the go.mod file in the build's workspace. \
+           If not specified, this will default to the current directory. e.g. \
+           ~/code/go/mypackage Absent or null in a response: [\"\"], as an \
+           empty value."]
   }
 
   val jsont : t Jsont.t
@@ -171,21 +202,34 @@ end
 module Maven_artifact : sig
   type t = {
     artifact_id : string;
-        (** Maven [artifactId] value used when uploading the artifact to Artifact Registry. *)
+        [@ocaml.doc
+          "Maven [artifactId] value used when uploading the artifact to \
+           Artifact Registry. Absent or null in a response: [\"\"], as an \
+           empty value."]
     deploy_folder : string option;
         (** Optional. Path to a folder containing the files to upload to Artifact Registry. This can be either an absolute path, e.g. [/workspace/my-app/target/], or a relative path from /workspace, e.g. [my-app/target/]. This field is mutually exclusive with the [path] field. *)
     group_id : string;
-        (** Maven [groupId] value used when uploading the artifact to Artifact Registry. *)
+        [@ocaml.doc
+          "Maven [groupId] value used when uploading the artifact to Artifact \
+           Registry. Absent or null in a response: [\"\"], as an empty value."]
     path : string;
-        (** Optional. Path to an artifact in the build's workspace to be uploaded to Artifact Registry. This can be either an absolute path, e.g. /workspace/my-app/target/my-app-1.0.SNAPSHOT.jar or a relative path from /workspace, e.g. my-app/target/my-app-1.0.SNAPSHOT.jar. *)
+        [@ocaml.doc
+          "Optional. Path to an artifact in the build's workspace to be \
+           uploaded to Artifact Registry. This can be either an absolute path, \
+           e.g. /workspace/my-app/target/my-app-1.0.SNAPSHOT.jar or a relative \
+           path from /workspace, e.g. my-app/target/my-app-1.0.SNAPSHOT.jar. \
+           Absent or null in a response: [\"\"], as an empty value."]
     repository : string;
         [@ocaml.doc
           "Artifact Registry repository, in the form \
            \"https://[REGION-maven.pkg.dev/]PROJECT/$REPOSITORY\" Artifact in \
            the workspace specified by path will be uploaded to Artifact \
-           Registry with this location as a prefix."]
+           Registry with this location as a prefix. Absent or null in a \
+           response: [\"\"], as an empty value."]
     version : string;
-        (** Maven [version] value used when uploading the artifact to Artifact Registry. *)
+        [@ocaml.doc
+          "Maven [version] value used when uploading the artifact to Artifact \
+           Registry. Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -209,13 +253,17 @@ end
 module Npm_package : sig
   type t = {
     package_path : string;
-        (** Optional. Path to the package.json. e.g. workspace/path/to/package Only one of [archive] or [package_path] can be specified. *)
+        [@ocaml.doc
+          "Optional. Path to the package.json. e.g. workspace/path/to/package \
+           Only one of [archive] or [package_path] can be specified. Absent or \
+           null in a response: [\"\"], as an empty value."]
     repository : string;
         [@ocaml.doc
           "Artifact Registry repository, in the form \
            \"https://[REGION-npm.pkg.dev/]PROJECT/$REPOSITORY\" Npm package in \
            the workspace specified by path will be zipped and uploaded to \
-           Artifact Registry with this location as a prefix."]
+           Artifact Registry with this location as a prefix. Absent or null in \
+           a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -258,7 +306,8 @@ module Python_package : sig
           "Artifact Registry repository, in the form \
            \"https://[REGION-python.pkg.dev/]PROJECT/$REPOSITORY\" Files in \
            the workspace matching any path pattern will be uploaded to \
-           Artifact Registry with this location as a prefix."]
+           Artifact Registry with this location as a prefix. Absent or null in \
+           a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -363,7 +412,11 @@ module Inline_secret : sig
     env_map : string Gcloud_runtime.String_map.t;
         (** Map of environment variable name to its encrypted value. Secret environment variables must be unique across all of a build's secrets, and must be used by at least one build step. Values can be at most 64 KB in size. There can be at most 100 secret values across all of a build's secrets. *)
     kms_key_name : string;
-        (** Resource name of Cloud KMS crypto key to decrypt the encrypted value. In format: projects/{e /locations/}/keyRings/{e /cryptoKeys/} *)
+        [@ocaml.doc
+          "Resource name of Cloud KMS crypto key to decrypt the encrypted \
+           value. In format: projects/{e /locations/}/keyRings/{e \
+           /cryptoKeys/} Absent or null in a response: [\"\"], as an empty \
+           value."]
   }
 
   val jsont : t Jsont.t
@@ -383,11 +436,16 @@ end
 module Secret_manager_secret : sig
   type t = {
     env : string;
-        (** Environment variable name to associate with the secret. Secret environment variables must be unique across all of a build's secrets, and must be used by at least one build step. *)
+        [@ocaml.doc
+          "Environment variable name to associate with the secret. Secret \
+           environment variables must be unique across all of a build's \
+           secrets, and must be used by at least one build step. Absent or \
+           null in a response: [\"\"], as an empty value."]
     version_name : string;
         [@ocaml.doc
           "Resource name of the SecretVersion. In format: projects/{e \
-           /secrets/}/versions/*"]
+           /secrets/}/versions/* Absent or null in a response: [\"\"], as an \
+           empty value."]
   }
 
   val jsont : t Jsont.t
@@ -460,9 +518,14 @@ end
 module Git_source_dependency : sig
   type t = {
     depth : int64;
-        (** Optional. How much history should be fetched for the build (default 1, -1 for all history). *)
+        [@ocaml.doc
+          "Optional. How much history should be fetched for the build (default \
+           1, -1 for all history). Absent or null in a response: [\"\"], as an \
+           empty value."]
     dest_path : string;
-        (** Required. Where should the files be placed on the worker. *)
+        [@ocaml.doc
+          "Required. Where should the files be placed on the worker. Absent or \
+           null in a response: [\"\"], as an empty value."]
     fetch_tags : bool;
         (** Optional. True if remote tags should be fetched too (default false). Note: when depth is 1 (default), git fetch only retrieves tags pointing to commits within the shallow boundary. Set depth to -1 to fetch all historical tags. *)
     recurse_submodules : bool;
@@ -470,7 +533,9 @@ module Git_source_dependency : sig
     repository : Git_source_repository.t option;
         (** Required. The kind of repo (url or dev connect). *)
     revision : string;
-        (** Required. The revision that we will fetch the repo at. *)
+        [@ocaml.doc
+          "Required. The revision that we will fetch the repo at. Absent or \
+           null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -543,7 +608,9 @@ end
 module Failure_info : sig
   type t = {
     detail : string;
-        (** Explains the failure issue in more detail using hard-coded text. *)
+        [@ocaml.doc
+          "Explains the failure issue in more detail using hard-coded text. \
+           Absent or null in a response: [\"\"], as an empty value."]
     type_ : Failure_info_type.t;  (** The name of the failure. *)
   }
 
@@ -560,7 +627,13 @@ end
 module Http_config : sig
   type t = {
     proxy_secret_version_name : string;
-        (** SecretVersion resource of the HTTP proxy URL. The Service Account used in the build (either the default Service Account or user-specified Service Account) should have [secretmanager.versions.access] permissions on this secret. The proxy URL should be in format [protocol://@\]proxyhost[:port]]. *)
+        [@ocaml.doc
+          "SecretVersion resource of the HTTP proxy URL. The Service Account \
+           used in the build (either the default Service Account or \
+           user-specified Service Account) should have \
+           [secretmanager.versions.access] permissions on this secret. The \
+           proxy URL should be in format [protocol://@\\]proxyhost[:port]]. \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -694,11 +767,23 @@ end
 module Pool_option : sig
   type t = {
     name : string;
-        (** The [WorkerPool] resource to execute the build on. You must have [cloudbuild.workerpools.use] on the project hosting the WorkerPool. Format projects/\{project\}/locations/\{location\}/workerPools/\{workerPoolId\} *)
+        [@ocaml.doc
+          "The [WorkerPool] resource to execute the build on. You must have \
+           [cloudbuild.workerpools.use] on the project hosting the WorkerPool. \
+           Format \
+           projects/\\{project\\}/locations/\\{location\\}/workerPools/\\{workerPoolId\\} \
+           Absent or null in a response: [\"\"], as an empty value."]
     resolved_worker_release : string;
-        (** Output only. OUTPUT_ONLY. Worker release resolved from the release channel. *)
+        [@ocaml.doc
+          "Output only. OUTPUT_ONLY. Worker release resolved from the release \
+           channel. Absent or null in a response: [\"\"], as an empty value."]
     worker_release : string;
-        (** Output only. OUTPUT_ONLY. The release or release channel used to run the Build. This is set to the same value as [PrivatePoolV1Config.WorkerConfig.worker_release] for the UI to easily access. *)
+        [@ocaml.doc
+          "Output only. OUTPUT_ONLY. The release or release channel used to \
+           run the Build. This is set to the same value as \
+           [PrivatePoolV1Config.WorkerConfig.worker_release] for the UI to \
+           easily access. Absent or null in a response: [\"\"], as an empty \
+           value."]
   }
 
   val jsont : t Jsont.t
@@ -806,9 +891,17 @@ end
 module Volume_devtools_cloudbuild_v1 : sig
   type t = {
     name : string;
-        (** Name of the volume to mount. Volume names must be unique per build step and must be valid names for Docker volumes. Each named volume must be used by at least two build steps. *)
+        [@ocaml.doc
+          "Name of the volume to mount. Volume names must be unique per build \
+           step and must be valid names for Docker volumes. Each named volume \
+           must be used by at least two build steps. Absent or null in a \
+           response: [\"\"], as an empty value."]
     path : string;
-        (** Path at which to mount the volume. Paths must be absolute and cannot conflict with other volume paths on the same build step or with certain reserved volume paths. *)
+        [@ocaml.doc
+          "Path at which to mount the volume. Paths must be absolute and \
+           cannot conflict with other volume paths on the same build step or \
+           with certain reserved volume paths. Absent or null in a response: \
+           [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -835,7 +928,8 @@ module Build_options : sig
            minimum disk size that will be allocated for the build -- the build \
            may run with a larger disk than requested. At present, the maximum \
            disk size is 4000GB; builds that request more than the maximum are \
-           rejected with an error."]
+           rejected with an error. Absent or null in a response: [\"\"], as an \
+           empty value."]
     dynamic_substitutions : bool;
         (** Option to specify whether or not to apply bash style string operations to the substitutions. NOTE: this is always enabled for triggered builds and cannot be overridden in the build configuration file. *)
     enable_structured_logging : bool;
@@ -865,7 +959,9 @@ module Build_options : sig
     requested_verify_option : Build_options_requested_verify_option.t;
         (** Requested verifiability options. *)
     resolved_worker_release : string;
-        (** Output only. Worker release resolved from the release channel. *)
+        [@ocaml.doc
+          "Output only. Worker release resolved from the release channel. \
+           Absent or null in a response: [\"\"], as an empty value."]
     secret_env : string list;
         (** A list of global environment variables, which are encrypted using a Cloud Key Management Service crypto key. These values must be specified in the build's [Secret]. These variables will be available to all build steps in this build. *)
     source_provenance_hash : Build_options_source_provenance_hash_item.t list;
@@ -875,11 +971,15 @@ module Build_options : sig
     volumes : Volume_devtools_cloudbuild_v1.t list;
         (** Global list of volumes to mount for ALL build steps Each volume is created as an empty volume prior to starting the build process. Upon completion of the build, volumes and their contents are discarded. Global volume names and paths cannot conflict with the volumes defined a build step. Using a global volume in a build with only one step is not valid as it is indicative of a build request with an incorrect configuration. *)
     worker_pool : string;
-        (** This field deprecated; please use [pool.name] instead.
-
-{b Deprecated.} *)
+        [@ocaml.doc
+          "This field deprecated; please use [pool.name] instead. Absent or \
+           null in a response: [\"\"], as an empty value.\n\n\
+           {b Deprecated.}"]
     worker_release : string;
-        (** Optional. Option to specify which release or release channel (rapid|regular|stable) to use to run this build. *)
+        [@ocaml.doc
+          "Optional. Option to specify which release or release channel \
+           (rapid|regular|stable) to use to run this build. Absent or null in \
+           a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -957,7 +1057,10 @@ end
 module Hash : sig
   type t = {
     type_ : Hash_type.t;  (** The type of hash that was performed. *)
-    value : string;  (** The hash value. *)
+    value : string;
+        [@ocaml.doc
+          "The hash value. Absent or null in a response: [\"\"], as an empty \
+           value."]
   }
 
   val jsont : t Jsont.t
@@ -1017,12 +1120,17 @@ end
 module Uploaded_go_module : sig
   type t = {
     artifact_registry_package : string;
-        (** Output only. Path to the artifact in Artifact Registry. *)
+        [@ocaml.doc
+          "Output only. Path to the artifact in Artifact Registry. Absent or \
+           null in a response: [\"\"], as an empty value."]
     file_hashes : File_hashes.t option;
         (** Hash types and values of the Go Module Artifact. *)
     push_timing : Time_span.t option;
         (** Output only. Stores timing information for pushing the specified artifact. *)
-    uri : string;  (** URI of the uploaded artifact. *)
+    uri : string;
+        [@ocaml.doc
+          "URI of the uploaded artifact. Absent or null in a response: [\"\"], \
+           as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -1066,10 +1174,18 @@ end
 module Built_image : sig
   type t = {
     artifact_registry_package : string;
-        (** Output only. Path to the artifact in Artifact Registry. *)
-    digest : string;  (** Docker Registry 2.0 digest. *)
+        [@ocaml.doc
+          "Output only. Path to the artifact in Artifact Registry. Absent or \
+           null in a response: [\"\"], as an empty value."]
+    digest : string;
+        [@ocaml.doc
+          "Docker Registry 2.0 digest. Absent or null in a response: [\"\"], \
+           as an empty value."]
     name : string;
-        (** Name used to push the container image to Google Container Registry, as presented to [docker push]. *)
+        [@ocaml.doc
+          "Name used to push the container image to Google Container Registry, \
+           as presented to [docker push]. Absent or null in a response: \
+           [\"\"], as an empty value."]
     oci_media_type : Built_image_oci_media_type.t option;
         (** Output only. The OCI media type of the artifact. Non-OCI images, such as Docker images, will have an unspecified value. *)
     push_timing : Time_span.t option;
@@ -1096,12 +1212,17 @@ end
 module Uploaded_maven_artifact : sig
   type t = {
     artifact_registry_package : string;
-        (** Output only. Path to the artifact in Artifact Registry. *)
+        [@ocaml.doc
+          "Output only. Path to the artifact in Artifact Registry. Absent or \
+           null in a response: [\"\"], as an empty value."]
     file_hashes : File_hashes.t option;
         (** Hash types and values of the Maven Artifact. *)
     push_timing : Time_span.t option;
         (** Output only. Stores timing information for pushing the specified artifact. *)
-    uri : string;  (** URI of the uploaded artifact. *)
+    uri : string;
+        [@ocaml.doc
+          "URI of the uploaded artifact. Absent or null in a response: [\"\"], \
+           as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -1123,12 +1244,17 @@ end
 module Uploaded_npm_package : sig
   type t = {
     artifact_registry_package : string;
-        (** Output only. Path to the artifact in Artifact Registry. *)
+        [@ocaml.doc
+          "Output only. Path to the artifact in Artifact Registry. Absent or \
+           null in a response: [\"\"], as an empty value."]
     file_hashes : File_hashes.t option;
         (** Hash types and values of the npm package. *)
     push_timing : Time_span.t option;
         (** Output only. Stores timing information for pushing the specified artifact. *)
-    uri : string;  (** URI of the uploaded npm package. *)
+    uri : string;
+        [@ocaml.doc
+          "URI of the uploaded npm package. Absent or null in a response: \
+           [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -1150,12 +1276,17 @@ end
 module Uploaded_python_package : sig
   type t = {
     artifact_registry_package : string;
-        (** Output only. Path to the artifact in Artifact Registry. *)
+        [@ocaml.doc
+          "Output only. Path to the artifact in Artifact Registry. Absent or \
+           null in a response: [\"\"], as an empty value."]
     file_hashes : File_hashes.t option;
         (** Hash types and values of the Python Artifact. *)
     push_timing : Time_span.t option;
         (** Output only. Stores timing information for pushing the specified artifact. *)
-    uri : string;  (** URI of the uploaded artifact. *)
+    uri : string;
+        [@ocaml.doc
+          "URI of the uploaded artifact. Absent or null in a response: [\"\"], \
+           as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -1208,7 +1339,11 @@ end
 module Results : sig
   type t = {
     artifact_manifest : string;
-        (** Path to the artifact manifest for non-container artifacts uploaded to Cloud Storage. Only populated when artifacts are uploaded to Cloud Storage. *)
+        [@ocaml.doc
+          "Path to the artifact manifest for non-container artifacts uploaded \
+           to Cloud Storage. Only populated when artifacts are uploaded to \
+           Cloud Storage. Absent or null in a response: [\"\"], as an empty \
+           value."]
     artifact_timing : Time_span.t option;
         (** Time to push all non-container artifacts to Cloud Storage. *)
     build_step_images : string list;
@@ -1229,7 +1364,10 @@ module Results : sig
     npm_packages : Uploaded_npm_package.t list;
         (** Npm packages uploaded to Artifact Registry at the end of the build. *)
     num_artifacts : int64;
-        (** Number of non-container artifacts uploaded to Cloud Storage. Only populated when artifacts are uploaded to Cloud Storage. *)
+        [@ocaml.doc
+          "Number of non-container artifacts uploaded to Cloud Storage. Only \
+           populated when artifacts are uploaded to Cloud Storage. Absent or \
+           null in a response: [\"\"], as an empty value."]
     python_packages : Uploaded_python_package.t list;
         (** Python artifacts uploaded to Artifact Registry at the end of the build. *)
     resource_usage : Build_resource_usage.t option;
@@ -1264,7 +1402,9 @@ end
 module Secret : sig
   type t = {
     kms_key_name : string;
-        (** Cloud KMS key name to use to decrypt these envs. *)
+        [@ocaml.doc
+          "Cloud KMS key name to use to decrypt these envs. Absent or null in \
+           a response: [\"\"], as an empty value."]
     secret_env : string Gcloud_runtime.String_map.t;
         (** Map of environment variable name to its encrypted value. Secret environment variables must be unique across all of a build's secrets, and must be used by at least one build step. Values can be at most 64 KB in size. There can be at most 100 secret values across all of a build's secrets. *)
   }
@@ -1286,11 +1426,19 @@ end
 module Connected_repository : sig
   type t = {
     dir : string;
-        (** Optional. Directory, relative to the source root, in which to run the build. *)
+        [@ocaml.doc
+          "Optional. Directory, relative to the source root, in which to run \
+           the build. Absent or null in a response: [\"\"], as an empty value."]
     repository : string;
-        (** Required. Name of the Google Cloud Build repository, formatted as [projects/*/locations/*/connections/*/repositories/*]. *)
+        [@ocaml.doc
+          "Required. Name of the Google Cloud Build repository, formatted as \
+           [projects/*/locations/*/connections/*/repositories/*]. Absent or \
+           null in a response: [\"\"], as an empty value."]
     revision : string;
-        (** Required. The revision to fetch from the Git repository such as a branch, a tag, a commit SHA, or any Git ref. *)
+        [@ocaml.doc
+          "Required. The revision to fetch from the Git repository such as a \
+           branch, a tag, a commit SHA, or any Git ref. Absent or null in a \
+           response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -1327,11 +1475,28 @@ end
 module Git_source : sig
   type t = {
     dir : string;
-        (** Optional. Directory, relative to the source root, in which to run the build. This must be a relative path. If a step's [dir] is specified and is an absolute path, this value is ignored for that step's execution. *)
+        [@ocaml.doc
+          "Optional. Directory, relative to the source root, in which to run \
+           the build. This must be a relative path. If a step's [dir] is \
+           specified and is an absolute path, this value is ignored for that \
+           step's execution. Absent or null in a response: [\"\"], as an empty \
+           value."]
     revision : string;
-        (** Optional. The revision to fetch from the Git repository such as a branch, a tag, a commit SHA, or any Git ref. Cloud Build uses [git fetch] to fetch the revision from the Git repository; therefore make sure that the string you provide for [revision] is parsable by the command. For information on string values accepted by [git fetch], see https://git-scm.com/docs/gitrevisions#_specifying_revisions. For information on [git fetch], see https://git-scm.com/docs/git-fetch. *)
+        [@ocaml.doc
+          "Optional. The revision to fetch from the Git repository such as a \
+           branch, a tag, a commit SHA, or any Git ref. Cloud Build uses [git \
+           fetch] to fetch the revision from the Git repository; therefore \
+           make sure that the string you provide for [revision] is parsable by \
+           the command. For information on string values accepted by [git \
+           fetch], see \
+           https://git-scm.com/docs/gitrevisions#_specifying_revisions. For \
+           information on [git fetch], see https://git-scm.com/docs/git-fetch. \
+           Absent or null in a response: [\"\"], as an empty value."]
     url : string;
-        (** Required. Location of the Git repo to build. This will be used as a [git remote], see https://git-scm.com/docs/git-remote. *)
+        [@ocaml.doc
+          "Required. Location of the Git repo to build. This will be used as a \
+           [git remote], see https://git-scm.com/docs/git-remote. Absent or \
+           null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -1350,12 +1515,23 @@ module Repo_source : sig
         (** Regex matching branches to build. The syntax of the regular expressions accepted is the syntax accepted by RE2 and described at https://github.com/google/re2/wiki/Syntax *)
     commit_sha : string option;  (** Explicit commit SHA to build. *)
     dir : string;
-        (** Optional. Directory, relative to the source root, in which to run the build. This must be a relative path. If a step's [dir] is specified and is an absolute path, this value is ignored for that step's execution. *)
+        [@ocaml.doc
+          "Optional. Directory, relative to the source root, in which to run \
+           the build. This must be a relative path. If a step's [dir] is \
+           specified and is an absolute path, this value is ignored for that \
+           step's execution. Absent or null in a response: [\"\"], as an empty \
+           value."]
     invert_regex : bool;
         (** Optional. Only trigger a build if the revision regex does NOT match the revision regex. *)
     project_id : string;
-        (** Optional. ID of the project that owns the Cloud Source Repository. If omitted, the project ID requesting the build is assumed. *)
-    repo_name : string;  (** Required. Name of the Cloud Source Repository. *)
+        [@ocaml.doc
+          "Optional. ID of the project that owns the Cloud Source Repository. \
+           If omitted, the project ID requesting the build is assumed. Absent \
+           or null in a response: [\"\"], as an empty value."]
+    repo_name : string;
+        [@ocaml.doc
+          "Required. Name of the Cloud Source Repository. Absent or null in a \
+           response: [\"\"], as an empty value."]
     substitutions : string Gcloud_runtime.String_map.t;
         (** Optional. Substitutions to use in a triggered build. Should only be used with RunBuildTrigger *)
     tag_name : string option;
@@ -1406,11 +1582,22 @@ end
 module Storage_source_devtools_cloudbuild_v1 : sig
   type t = {
     bucket : string;
-        (** Cloud Storage bucket containing the source (see {{:https://cloud.google.com/storage/docs/bucket-naming#requirements} Bucket Name Requirements}). *)
+        [@ocaml.doc
+          "Cloud Storage bucket containing the source (see \
+           {{:https://cloud.google.com/storage/docs/bucket-naming#requirements} \
+           Bucket Name Requirements}). Absent or null in a response: [\"\"], \
+           as an empty value."]
     generation : int64;
-        (** Optional. Cloud Storage generation for the object. If the generation is omitted, the latest generation will be used. *)
+        [@ocaml.doc
+          "Optional. Cloud Storage generation for the object. If the \
+           generation is omitted, the latest generation will be used. Absent \
+           or null in a response: [\"\"], as an empty value."]
     object_ : string;
-        (** Required. Cloud Storage object containing the source. This object must be a zipped ([.zip]) or gzipped archive file ([.tar.gz]) containing source to build. *)
+        [@ocaml.doc
+          "Required. Cloud Storage object containing the source. This object \
+           must be a zipped ([.zip]) or gzipped archive file ([.tar.gz]) \
+           containing source to build. Absent or null in a response: [\"\"], \
+           as an empty value."]
     source_fetcher : Storage_source_devtools_cloudbuild_v1_source_fetcher.t;
         (** Optional. Option to specify the tool to fetch the source file for the build. *)
   }
@@ -1434,11 +1621,21 @@ end
 module Storage_source_manifest : sig
   type t = {
     bucket : string;
-        (** Required. Cloud Storage bucket containing the source manifest (see {{:https://cloud.google.com/storage/docs/bucket-naming#requirements} Bucket Name Requirements}). *)
+        [@ocaml.doc
+          "Required. Cloud Storage bucket containing the source manifest (see \
+           {{:https://cloud.google.com/storage/docs/bucket-naming#requirements} \
+           Bucket Name Requirements}). Absent or null in a response: [\"\"], \
+           as an empty value."]
     generation : int64;
-        (** Cloud Storage generation for the object. If the generation is omitted, the latest generation will be used. *)
+        [@ocaml.doc
+          "Cloud Storage generation for the object. If the generation is \
+           omitted, the latest generation will be used. Absent or null in a \
+           response: [\"\"], as an empty value."]
     object_ : string;
-        (** Required. Cloud Storage object containing the source manifest. This object must be a JSON file. *)
+        [@ocaml.doc
+          "Required. Cloud Storage object containing the source manifest. This \
+           object must be a JSON file. Absent or null in a response: [\"\"], \
+           as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -1612,9 +1809,21 @@ module Build_step : sig
     automap_substitutions : bool option;
         (** Option to include built-in and custom substitutions as env variables for this build step. This option will override the global option in BuildOption. *)
     dir : string;
-        (** Working directory to use when running this step's container. If this value is a relative path, it is relative to the build's working directory. If this value is absolute, it may be outside the build's working directory, in which case the contents of the path may not be persisted across build step executions, unless a [volume] for that path is specified. If the build specifies a [RepoSource] with [dir] and a step with a [dir], which specifies an absolute path, the [RepoSource] [dir] is ignored for the step's execution. *)
+        [@ocaml.doc
+          "Working directory to use when running this step's container. If \
+           this value is a relative path, it is relative to the build's \
+           working directory. If this value is absolute, it may be outside the \
+           build's working directory, in which case the contents of the path \
+           may not be persisted across build step executions, unless a \
+           [volume] for that path is specified. If the build specifies a \
+           [RepoSource] with [dir] and a step with a [dir], which specifies an \
+           absolute path, the [RepoSource] [dir] is ignored for the step's \
+           execution. Absent or null in a response: [\"\"], as an empty value."]
     entrypoint : string;
-        (** Entrypoint to be used instead of the build step image's default entrypoint. If unset, the image's default entrypoint is used. *)
+        [@ocaml.doc
+          "Entrypoint to be used instead of the build step image's default \
+           entrypoint. If unset, the image's default entrypoint is used. \
+           Absent or null in a response: [\"\"], as an empty value."]
     env : string list;
         [@ocaml.doc
           "A list of environment variable definitions to be used when running \
@@ -1622,7 +1831,10 @@ module Build_step : sig
            environment variable \"KEY\" being given the value \"VALUE\"."]
     exit_code : int;  (** Output only. Return code from running the step. *)
     id : string;
-        (** Unique identifier for this build step, used in [wait_for] to reference this build step as a dependency. *)
+        [@ocaml.doc
+          "Unique identifier for this build step, used in [wait_for] to \
+           reference this build step as a dependency. Absent or null in a \
+           response: [\"\"], as an empty value."]
     name : string;
         [@ocaml.doc
           "Required. The name of the container image that will run this \
@@ -1639,13 +1851,17 @@ module Build_step : sig
            the time you attempt to use them. If you built an image in a \
            previous build step, it will be stored in the host's Docker \
            daemon's cache and is available to use as the name for a later \
-           build step."]
+           build step. Absent or null in a response: [\"\"], as an empty \
+           value."]
     pull_timing : Time_span.t option;
         (** Output only. Stores timing information for pulling this build step's builder image only. *)
     results : Step_result.t list option;
         (** Declaration of results for this build step. *)
     script : string;
-        (** A shell script to be executed in the step. When script is provided, the user cannot specify the entrypoint or args. *)
+        [@ocaml.doc
+          "A shell script to be executed in the step. When script is provided, \
+           the user cannot specify the entrypoint or args. Absent or null in a \
+           response: [\"\"], as an empty value."]
     secret_env : string list;
         (** A list of environment variables which are encrypted using a Cloud Key Management Service crypto key. These values must be specified in the build's [Secret]. *)
     status : Build_step_status.t;
@@ -1717,7 +1933,10 @@ end
 module Warning : sig
   type t = {
     priority : Warning_priority.t;  (** The priority for this warning. *)
-    text : string;  (** Explanation of the warning generated. *)
+    text : string;
+        [@ocaml.doc
+          "Explanation of the warning generated. Absent or null in a response: \
+           [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -1739,7 +1958,10 @@ module Build : sig
     available_secrets : Secrets.t option;
         (** Secrets and secret environment variables. *)
     build_trigger_id : string;
-        (** Output only. The ID of the [BuildTrigger] that triggered this build, if it was triggered automatically. *)
+        [@ocaml.doc
+          "Output only. The ID of the [BuildTrigger] that triggered this \
+           build, if it was triggered automatically. Absent or null in a \
+           response: [\"\"], as an empty value."]
     create_time : Ptime.t option;
         (** Output only. Time at which the request to create the build was received. *)
     dependencies : Dependency.t list;
@@ -1750,24 +1972,46 @@ module Build : sig
         (** Output only. Time at which execution of the build was finished. The difference between finish_time and start_time is the duration of the build's execution. *)
     git_config : Git_config.t option;
         (** Optional. Configuration for git operations. *)
-    id : string;  (** Output only. Unique identifier of the build. *)
+    id : string;
+        [@ocaml.doc
+          "Output only. Unique identifier of the build. Absent or null in a \
+           response: [\"\"], as an empty value."]
     images : string list;
         (** A list of images to be pushed upon the successful completion of all build steps. The images are pushed using the builder service account's credentials. The digests of the pushed images will be stored in the [Build] resource's results field. If any of the images fail to be pushed, the build status is marked [FAILURE]. *)
     log_url : string;
-        (** Output only. URL to logs for this build in Google Cloud Console. *)
+        [@ocaml.doc
+          "Output only. URL to logs for this build in Google Cloud Console. \
+           Absent or null in a response: [\"\"], as an empty value."]
     logs_bucket : string;
-        (** Cloud Storage bucket where logs should be written (see {{:https://cloud.google.com/storage/docs/bucket-naming#requirements} Bucket Name Requirements}). Logs file names will be of the format [${logs_bucket}/log-${build_id}.txt]. *)
+        [@ocaml.doc
+          "Cloud Storage bucket where logs should be written (see \
+           {{:https://cloud.google.com/storage/docs/bucket-naming#requirements} \
+           Bucket Name Requirements}). Logs file names will be of the format \
+           [${logs_bucket}/log-${build_id}.txt]. Absent or null in a response: \
+           [\"\"], as an empty value."]
     name : string;
-        (** Output only. The 'Build' name with format: [projects/{project}/locations/{location}/builds/{build}], where \{build\} is a unique identifier generated by the service. *)
+        [@ocaml.doc
+          "Output only. The 'Build' name with format: \
+           [projects/{project}/locations/{location}/builds/{build}], where \
+           \\{build\\} is a unique identifier generated by the service. Absent \
+           or null in a response: [\"\"], as an empty value."]
     options : Build_options.t option;  (** Special options for this build. *)
-    project_id : string;  (** Output only. ID of the project. *)
+    project_id : string;
+        [@ocaml.doc
+          "Output only. ID of the project. Absent or null in a response: \
+           [\"\"], as an empty value."]
     queue_ttl : Ptime.Span.t option;
         (** TTL in queue for this build. If provided and the build is enqueued longer than this value, the build will expire and the build status will be [EXPIRED]. The TTL starts ticking from create_time. *)
     results : Results.t option;  (** Output only. Results of the build. *)
     secrets : Secret.t list;
         (** Secrets to decrypt using Cloud Key Management Service. Note: Secret Manager is the recommended technique for managing sensitive data with Cloud Build. Use [available_secrets] to configure builds to access secrets from Secret Manager. For instructions, see: https://cloud.google.com/cloud-build/docs/securing-builds/use-secrets *)
     service_account : string;
-        (** IAM service account whose credentials will be used at build runtime. Must be of the format [projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT}]. ACCOUNT can be email address or uniqueId of the service account. *)
+        [@ocaml.doc
+          "IAM service account whose credentials will be used at build \
+           runtime. Must be of the format \
+           [projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT}]. ACCOUNT can be \
+           email address or uniqueId of the service account. Absent or null in \
+           a response: [\"\"], as an empty value."]
     source : Source.t option;
         (** Optional. The location of the source files to build. *)
     source_provenance : Source_provenance.t option;
@@ -1776,7 +2020,9 @@ module Build : sig
         (** Output only. Time at which execution of the build was started. *)
     status : Build_status2.t;  (** Output only. Status of the build. *)
     status_detail : string;
-        (** Output only. Customer-readable message about the current status. *)
+        [@ocaml.doc
+          "Output only. Customer-readable message about the current status. \
+           Absent or null in a response: [\"\"], as an empty value."]
     steps : Build_step.t list;
         (** Required. The operations to be performed on the workspace. *)
     substitutions : string Gcloud_runtime.String_map.t;

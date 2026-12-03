@@ -69,7 +69,7 @@ val reporter :
     Given a writer's [add], the writer's own requests do not come back to
     it: what they log (their transport's messages, a client's [~log]
     forwarded to [Logs], an [on_error] that logs) is dropped by the writer
-    ({!Gcloud_logging.S.writer}). *)
+    ({!Gcloud_logging.S.val-writer}). *)
 
 val stdout_reporter :
   ?src_label:string ->

@@ -363,3 +363,101 @@ brief: `checks/live` (both runners), `checks/auth/live_{lwt,eio}`
 `checks/js/gzip` (all checks passed). No `gcloud-ocaml-check-` topic,
 subscription, secret, bucket (live or soft-deleted) or Run service
 (europe-west1) left.
+
+# Review 2, fixed (2026-12-03)
+
+The second review (`gcloud-scratch/review2/findings.md`, of `da0c824`,
+with experiments) fixed on branch `split-and-fixes`, from `main` at
+`8f7138d`, first moved to openapi-gen `8c9140e` (the runtime split, below),
+then to `07887a9` (green on CI, run 47143062920: `ec58257`'s fixes for
+findings 1 and 3, `c7d22a4`'s docs, the `ocaml-sdks` URLs; `4bf4c75` and
+later, merge-patch constructors upstream, are another task). Each
+finding reproduced as a failing test first (output kept in
+`gcloud-scratch/fix2/`), then fixed. Every test bounded (a cap on
+requests or messages and a deadline in the test itself) and run under a
+cgroup memory limit: a first version of the loop test (finding 1) was
+not, and grew to 11 GB under Eio (a request's logged text inside the next
+request, escaped again at each round).
+
+| # | Finding | Status | Commit | Test |
+|---|---|---|---|---|
+| 1 | Eio: tokens and bodies in `Logs` at Debug; the reporter over a writer feeds on its own requests | fixed: the writer drops the entries of its own work (`RUNNER.own`/`in_own`: an Eio fibre binding, an Lwt key, an Async execution-context local, around each send) and those written from `on_error` (a flag); `Gcloud_logging_logs.reporter ?filter`, by default no `Info`/`Debug` of the HTTP stacks' sources (`is_transport`); upstream `ec58257` (openapi-eio's own IO), pinned | `6000155`, `3b0a64f`, `63b40e6` | `test/io/test_logs_{lwt,cohttp,eio,async}` (a recording reporter at Debug, counts only); `test/services/logging/test_loop_{lwt,eio,async}` (four vectors: the transport, a client `~log` forwarded to Logs, `on_error` on failed writes, `on_error` after close; before: more than 5 requests in 1.5 s with each runner for the last three, Eio for all four, the token in 6; after: 1 request, `on_error` once); `test_logging_logs` (the filter) |
+| 2 | BigQuery `load`: any 409 taken for its own job | fixed: read back only with the call's own random job id, and only a load into the call's table; a job id given that is taken fails with the 409 (as google-cloud-python's `query_jobs_insert`) | `fd9307b` | `test/services/bigquery`: yesterday's id (another table: was returned as success; the same table), a lost answer (503) then 409 (read back), a 409 whose job loads another table |
+| 3 | Dot segments in ids and names | fixed: Pub/Sub and Secret Manager ids (no `/`, not `.`/`..`; full names without such segments), Storage object names (`check_object_name`, every object operation, `public_url`, signed URLs, with bucket names there), Logging log ids; the generated API: `Gcloud_runtime.path_segment`/`path_reserved` refused them until upstream's `ec58257` (pinned: removed) | `8227cb7`, `63b40e6` | `test/services/names` (Lwt with curl, Eio, against the fake): the review's examples, refused with `Invalid_argument` and no request (before: `GET .../tenant-b/secrets/db-password/...`, `DELETE /storage/v1/b/my-bucket/`, raw `..` with Eio) |
+| 4 | Invalid UTF-8 in entries | fixed: U+FFFD for each invalid sequence, `Entry.to_raw` (all strings, payloads, HTTP request, resource) and `Structured.to_json` | `c89574d` | `test_logging_pure` "invalid UTF-8" |
+| 5 | `Publisher.flush` waits for idle | fixed: epochs (messages per flush call); the Logging writer's `flush` had the same flaw (fixed: entries accepted and finished; `close` refuses new entries first) | `2c2b84a` | pubsub virtual: flush at 0.1 s while publishing for 5 s (returned after 5 s, now at once); logging: while another fibre adds |
+| 6 | Ordering key after a handler failure | documented (mli, guide): the key's later messages are handled before the failed one comes again | `7937cd7` | pubsub virtual: `m000 m001 m002 m000 m001 m002` |
+| 7 | A located client and APIs without regional endpoints | fixed in `Endpoint.resolve`: an API listing no regional endpoint at all stays global (IAM Credentials, IAM, Resource Manager, Cloud Tasks, Cloud Functions, Monitoring among the packaged); one listing some but not this location: `Invalid_argument` as before | `9273ca9` | `test_runtime` "Endpoint.resolve", `gen_test` |
+| 8 | Unknown location, routing by name | fixed: `Invalid_argument` (the global endpoint would answer an error for a regional resource: checked live earlier for Secret Manager) | `9273ca9` | `test_runtime`, `gen_test` |
+| 9 | `patch_of` without `~before`: read-only members | fixed: `Patch.diff ?omit` with the schema's read-only paths (nested too), given by the generator, with or without `~before` | `0b73637` | `gen/test/patch` (`id`, a nested `updateTime`) |
+| 10 | Nits | Eio `add` after the switch finished: the writer closes, drops and reports (`373fbd2`); universe domains must be host names (`6bd646f`); `list_entries` filters must balance their parentheses outside strings (`3a8fb14`); `destroy_version` returns a version found destroyed or scheduled after `FAILED_PRECONDITION` (`82b6a33`); Pub/Sub `max_bytes` capped at 10 MB (`b31ecd3`); CI `opam-alone` (each package alone) and the spec-update PR fence (`0df0fa6`) | see commits | `test_logging_*` "add once the writer's switch has finished", `test_runtime` "universe domains", `test_logging_*` "filters with ~since", `test_sm_*` (a lost answer), `test_batching`; CI: written, not run |
+| — | `test_media_lwt` killed by SIGPIPE | already fixed on main (`09ad323`: the fakes ignore it) | — | — |
+
+Decisions. 1: the guard is in the writer, not the reporter (the reporter
+does not know the runner); "while" a send is the send's own fibre and
+what it starts, which each runner can mark (Lwt's key is captured by the
+callbacks registered under it, the curl worker thread logs nothing; Async's
+local likewise; Eio's binding is inherited by forked fibres), so other
+fibres' messages are kept; a message logged synchronously inside
+`on_error` is dropped (flag). The source filter keeps transport details
+out of Cloud Logging for the user's own requests too. 2: the caller's id
+cannot be told from an earlier job, so it gets the 409 even when the
+first attempt was its own (documented: `get_job`). 3: Storage refuses an
+object named `.` or `..` (Storage documents them as invalid, and no
+encoding survives curl or fetch, `%2E%2E` included: upstream checked
+libcurl 8.20); bucket names are checked where the layer builds URLs
+itself (public and signed URLs), not on every call (path_segment refuses
+dot segments). 7: the location is a routing choice among regional
+endpoints; with none listed, there is none to make. A Discovery document
+missing an API's regional endpoints would make it global silently: the
+weekly spec update brings them. 8: a clear error before any request
+rather than a server's.
+
+Changed public signatures: `Gcloud_runtime` (aliases, below;
+`Endpoint.check_universe`; `Patch.diff ?omit`); `Gcloud_logging.RUNNER`
+(`own`, `in_own`: the three instances implement them);
+`Gcloud_logging_logs` (`is_transport`, `default_filter`, `reporter
+?filter`, `stdout_reporter ?filter`). Behaviours: the `Invalid_argument`s
+above; `flush` semantics; `Patch` bodies.
+
+## The runtime split (openapi-gen 8c9140e)
+
+`Openapi_runtime` now holds what generated code needs; `Openapi_runner`
+(`openapi-runtime.runner`) the runners' errors, credentials, requests,
+retries, redirects, pacing, cache, logs, settings and `API`. Applied the
+maintainer's patches (`gcloud-scratch/../openapi-scratch/runtime-split`):
+2 with `git apply --3way` (`runtime/dune` merged by hand with the 4.14
+`Compat` rules), 3 directly; its `.mld` edits are produced by `md2mld`
+instead (a code span `Gcloud_runtime.Error` becomes a reference), since
+the build promotes the pages from the Markdown. `Gcloud_runtime` includes
+`Openapi_runtime` only and keeps the moved names as aliases: modules
+`Retry`, `Redirect`, `Pacing`, `Cache`, `Log`, `Config`, `Env_api`,
+`Default_api`, module types `IO`, `API`, types `message`, `http_request`,
+values `poll_interval`, `default_user_agent`, `to_http`, `of_http`,
+`rate_limit_headers`, `utc`, `failure_jsont` (`version` is gcloud's own,
+as before). Not kept (gcloud has its own, as before): `error`, `Error`,
+`pp_error`, `auth`, `with_headers`, `RUNNER`; the runner error's
+constructors (`Transport`, `Status`...), reachable before as
+`Gcloud_runtime.Transport`, are `Openapi_runner`'s; `Loop`,
+`upload_content_type` were hidden. The runners' `.mli` name
+`Openapi_runner.Retry.t` and the like (the same types). A guide example
+uses the aliases (compiled). `uint32` parameters: `Profile.param_formats`
+instead of the `uint32-parameter` renaming; `api/` regenerated: 1,698
+files parsed and printed without docs, no difference (`.ml` included);
+the docs differ by upstream's backslash fixes (`Markdown_odoc`). The
+endpoint registry's lock is `Openapi_runtime.lock` (gcloud's `Compat`
+unit removed; 4.14 set and js links checked).
+
+## For upstream (openapi-gen)
+
+1. openapi-lwt-cohttp: cohttp-lwt-unix's `Io` (`cohttp-lwt-unix/src/io.ml`
+   34-73) logs every line written and read at `Debug`, source
+   `cohttp.lwt.io` (`>>> %s`, `<<< %s`, `<<<[%d] %s`): with `Logs` at
+   Debug a bearer token and the bodies reach the reporter, past
+   `Log`'s redaction, as cohttp-eio's did before `ec58257`. Seen with a
+   recording reporter (`test/io/test_logs_cohttp`, still expected as a
+   known issue), e.g. `[cohttp.lwt.io debug] >>> Authorization: Bearer
+   ya29.<MASKED>\r\nContent-Type: application/json\r\n...` and `<<<[68]
+   {"name":...,"labels":{"k":"RESPONSE-BODY-MARKER"}}`. The same fix as
+   for Eio (an IO without logging) would do.
+2. `Openapi_runtime.lock`/`locked` (now documented) replace gcloud's copy.

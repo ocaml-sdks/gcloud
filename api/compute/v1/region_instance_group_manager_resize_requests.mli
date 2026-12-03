@@ -130,7 +130,7 @@ val list :
   region:string ->
   instance_group_manager:string ->
   ?filter:string ->
-  ?max_results:Gcloud_runtime.Uint32.t ->
+  ?max_results:int ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->

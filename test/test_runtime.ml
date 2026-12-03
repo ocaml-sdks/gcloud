@@ -62,9 +62,7 @@ let () =
     (S.Objects.get ~bucket:"gcp-public-data-landsat"
        ~object_:"LC08/01/index.csv" ());
   request ~base_url:"http://localhost:4443"
-    (S.Buckets.list ~project:"p"
-       ~max_results:(Gcloud_runtime.Uint32.of_int_exn 2)
-       ());
+    (S.Buckets.list ~project:"p" ~max_results:2 ());
   request ~auth:(Gcloud_runtime.Bearer "ya29.token") ~user_agent:"my-app/1.0"
     (P.Projects.Topics.get ~topic:"projects/p/topics/t" ());
   request ~auth:(Gcloud_runtime.Api_key "AIza")

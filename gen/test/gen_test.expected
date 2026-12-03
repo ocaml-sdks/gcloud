@@ -116,7 +116,7 @@ val aggregated_list :
 val rows :
   name:string ->
   ?page_token:string ->
-  ?max_results:Gcloud_runtime.Uint32.t ->
+  ?max_results:int ->
   unit ->
   ((Schemas_projects_items.Rows_response.t, string) Gcloud_runtime.Page.t) Gcloud_runtime.op
 
@@ -280,6 +280,8 @@ uint32 negative: decode error: -1 is not uint32 (0 to 4294967295) (at .asns[0])
 uint32 not an integer: decode error: "1e3" is not uint32 (0 to 4294967295) (at .asn)
 uint32 in a query:
 GET https://example.googleapis.com/v1/projects/p/items/i/rows?maxResults=4294967295
+max_results -1: -1 is not a uint32 parameter (0 to 4294967295)
+max_results 4294967296: 4294967296 is not a uint32 parameter (0 to 4294967295)
 == operations
 archive: projects/p/operations/o1, done false: running
 GET https://example.googleapis.com/v1/projects/p/operations/o1

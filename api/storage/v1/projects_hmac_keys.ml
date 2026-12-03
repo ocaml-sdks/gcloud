@@ -66,8 +66,8 @@ let list ~project_id ?max_results ?page_token ?service_account_email
     ~query:
       (Stdlib.List.concat
          [
-           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
-             max_results;
+           Gcloud_runtime.Query.opt "maxResults"
+             Gcloud_runtime.uint32_int_to_string max_results;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "serviceAccountEmail" Stdlib.Fun.id
              service_account_email;

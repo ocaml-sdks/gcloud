@@ -343,6 +343,27 @@ end
    google-duration and google-fieldmask, protobuf's JSON mapping of
    Duration and FieldMask, are here. *)
 
+(* uint32 parameters as ints: checked when the request is made. *)
+let uint32_int_to_string i =
+  match Uint32.of_int i with
+  | Some v -> Uint32.to_string v
+  | None ->
+      invalid_arg
+        (Printf.sprintf "%d is not a uint32 parameter (0 to 4294967295)" i)
+
+let uint32_int =
+  Jsont.map ~kind:"uint32"
+    ~dec:(fun v ->
+      let v = Uint32.to_int64 v in
+      if Int64.compare v (Int64.of_int max_int) > 0 then
+        Jsont.Error.msgf Jsont.Meta.none "%Ld is beyond an int here" v
+      else Int64.to_int v)
+    ~enc:(fun i ->
+      match Uint32.of_int i with
+      | Some v -> v
+      | None -> Jsont.Error.msgf Jsont.Meta.none "%d is not a uint32" i)
+    Uint32.jsont
+
 (* A Duration: seconds with up to 9 fractional digits and the suffix s,
    negative or not ("-3.5s"), within protobuf's range (10,000 years). *)
 let max_duration_s = 315_576_000_000L

@@ -170,11 +170,15 @@ let () =
   roundtrip "uint32 too big" Ex.Widget.jsont {|{"asn":4294967296}|};
   roundtrip "uint32 negative" Ex.Widget.jsont {|{"asns":[-1]}|};
   roundtrip "uint32 not an integer" Ex.Widget.jsont {|{"asn":"1e3"}|};
+  (* Parameters are ints, checked when the request is made. *)
   print_endline "uint32 in a query:";
-  request
-    (Items.rows ~name:"projects/p/items/i"
-       ~max_results:(Gcloud_runtime.Uint32.of_int64_exn 4294967295L)
-       ())
+  request (Items.rows ~name:"projects/p/items/i" ~max_results:4294967295 ());
+  List.iter
+    (fun n ->
+      match Items.rows ~name:"projects/p/items/i" ~max_results:n () with
+      | _ -> Printf.printf "max_results %d: made?!\n" n
+      | exception Invalid_argument m -> Printf.printf "max_results %d: %s\n" n m)
+    [ -1; 4294967296 ]
 
 (* A response, through an operation's codec. *)
 let decode (op : 'a Gcloud_runtime.op) s =

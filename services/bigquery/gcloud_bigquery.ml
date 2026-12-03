@@ -1256,6 +1256,11 @@ let ms seconds =
     (Int64.of_float
        (Float.min 4e9 (Float.max 0. (Float.ceil (seconds *. 1000.)))))
 
+(* uint32 parameters are ints (members are Uint32.t); at most 2e9 ms, which
+   an int holds on every target. *)
+let ms_param seconds =
+  int_of_float (Float.min 2e9 (Float.max 0. (Float.ceil (seconds *. 1000.))))
+
 let bad_response reason =
   G.Error (Other (Unexpected { status = 200; reason; body = "" }))
 
@@ -1480,8 +1485,8 @@ module Make (R : RUNNER) = struct
                     R.run ~idempotent:true ~timeout:(wait +. 30.) t.client
                       (V2.Jobs.get_query_results ~project_id:job.project
                          ~job_id:job.job_id ?location:job.location
-                         ~timeout_ms:(ms wait)
-                         ?max_results:(Option.map uint32 page_size)
+                         ~timeout_ms:(ms_param wait)
+                         ?max_results:(Option.map (max 0) page_size)
                          ~format_options_use_int64_timestamp:true ()))
                   (function
                     | G.Error (Api _) as e -> job_or_error t job e
@@ -1574,7 +1579,7 @@ module Make (R : RUNNER) = struct
               R.run ~idempotent:true t.client
                 (V2.Jobs.get_query_results ~project_id:job.project
                    ~job_id:job.job_id ?location:job.location ~page_token:c.token
-                   ?max_results:(Option.map uint32 c.page_size)
+                   ?max_results:(Option.map (max 0) c.page_size)
                    ~format_options_use_int64_timestamp:true ())
             in
             let resp : V2.Get_query_results_response.t = p.response in
@@ -1599,7 +1604,7 @@ module Make (R : RUNNER) = struct
               R.run t.client
                 (V2.Tabledata.list ~project_id:project ~dataset_id:dataset
                    ~table_id:table ~page_token:c.token
-                   ?max_results:(Option.map uint32 c.page_size)
+                   ?max_results:(Option.map (max 0) c.page_size)
                    ?selected_fields:
                      (Option.map (String.concat ",") selected_fields)
                    ~format_options_use_int64_timestamp:true ())
@@ -1751,7 +1756,7 @@ module Make (R : RUNNER) = struct
       R.run t.client
         (V2.Tabledata.list ~project_id:project ~dataset_id:dataset
            ~table_id:table ?start_index
-           ?max_results:(Option.map uint32 page_size)
+           ?max_results:(Option.map (max 0) page_size)
            ?selected_fields:(Option.map (String.concat ",") selected_fields)
            ~format_options_use_int64_timestamp:true ())
     in

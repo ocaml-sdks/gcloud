@@ -49,8 +49,8 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
            Gcloud_runtime.Query.opt "filter" Stdlib.Fun.id filter;
            Gcloud_runtime.Query.opt "includeAllScopes" Stdlib.string_of_bool
              include_all_scopes;
-           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
-             max_results;
+           Gcloud_runtime.Query.opt "maxResults"
+             Gcloud_runtime.uint32_int_to_string max_results;
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "serviceProjectNumber"
@@ -151,8 +151,8 @@ let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
       (Stdlib.List.concat
          [
            Gcloud_runtime.Query.opt "filter" Stdlib.Fun.id filter;
-           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
-             max_results;
+           Gcloud_runtime.Query.opt "maxResults"
+             Gcloud_runtime.uint32_int_to_string max_results;
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
@@ -187,8 +187,8 @@ let list_instances ~project ~zone ~instance_group ?filter ?max_results ?order_by
       (Stdlib.List.concat
          [
            Gcloud_runtime.Query.opt "filter" Stdlib.Fun.id filter;
-           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
-             max_results;
+           Gcloud_runtime.Query.opt "maxResults"
+             Gcloud_runtime.uint32_int_to_string max_results;
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])

@@ -58,8 +58,8 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
            Gcloud_runtime.Query.opt "filter" Stdlib.Fun.id filter;
            Gcloud_runtime.Query.opt "includeAllScopes" Stdlib.string_of_bool
              include_all_scopes;
-           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
-             max_results;
+           Gcloud_runtime.Query.opt "maxResults"
+             Gcloud_runtime.uint32_int_to_string max_results;
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "serviceProjectNumber"
@@ -229,8 +229,8 @@ let get_nat_mapping_info ~project ~region ~router ?filter ?max_results ?nat_name
       (Stdlib.List.concat
          [
            Gcloud_runtime.Query.opt "filter" Stdlib.Fun.id filter;
-           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
-             max_results;
+           Gcloud_runtime.Query.opt "maxResults"
+             Gcloud_runtime.uint32_int_to_string max_results;
            Gcloud_runtime.Query.opt "natName" Stdlib.Fun.id nat_name;
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
@@ -324,8 +324,8 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
       (Stdlib.List.concat
          [
            Gcloud_runtime.Query.opt "filter" Stdlib.Fun.id filter;
-           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
-             max_results;
+           Gcloud_runtime.Query.opt "maxResults"
+             Gcloud_runtime.uint32_int_to_string max_results;
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
@@ -364,8 +364,8 @@ let list_bgp_routes ~project ~region ~router ?address_family ?destination_prefix
            Gcloud_runtime.Query.opt "destinationPrefix" Stdlib.Fun.id
              destination_prefix;
            Gcloud_runtime.Query.opt "filter" Stdlib.Fun.id filter;
-           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
-             max_results;
+           Gcloud_runtime.Query.opt "maxResults"
+             Gcloud_runtime.uint32_int_to_string max_results;
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "peer" Stdlib.Fun.id peer;
@@ -404,8 +404,8 @@ let list_named_sets ~project ~region ~router ?filter ?max_results ?order_by
       (Stdlib.List.concat
          [
            Gcloud_runtime.Query.opt "filter" Stdlib.Fun.id filter;
-           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
-             max_results;
+           Gcloud_runtime.Query.opt "maxResults"
+             Gcloud_runtime.uint32_int_to_string max_results;
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
@@ -440,8 +440,8 @@ let list_route_policies ~project ~region ~router ?filter ?max_results ?order_by
       (Stdlib.List.concat
          [
            Gcloud_runtime.Query.opt "filter" Stdlib.Fun.id filter;
-           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
-             max_results;
+           Gcloud_runtime.Query.opt "maxResults"
+             Gcloud_runtime.uint32_int_to_string max_results;
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])

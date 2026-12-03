@@ -13,8 +13,7 @@ let () =
         (fun () ->
           let* (p : (_, S.Object.t) Gcloud_runtime.Page.t) =
             Gcloud_lwt.run client
-              (S.Objects.list ~bucket:"gcp-public-data-landsat"
-                 ~max_results:(Gcloud_runtime.Uint32.of_int_exn 2)
+              (S.Objects.list ~bucket:"gcp-public-data-landsat" ~max_results:2
                  ())
           in
           List.iter

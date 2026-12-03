@@ -8,6 +8,7 @@ module S = Loop_scenarios.Make (struct
   type switch = unit
 
   let name = "Async"
+  let all_sources = false
 
   let client ?log ~base_url () =
     Gcloud_async.Client.make ?log ~base_url ~timeout:10.

@@ -8,7 +8,7 @@ the opam files do not pin it: pin openapi-gen at the commit this
 repository records (`vendor/OPENAPI_GEN_VERSION`) before installing it:
 
 ```sh
-opam pin add -n git+https://github.com/vouillon/openapi-gen.git#COMMIT
+opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#COMMIT
 opam install openapi-lwt-js
 ```
 

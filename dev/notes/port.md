@@ -1,7 +1,7 @@
 # The move to openapi-gen (2026-12-02)
 
 PLAN 6.2 (overtaken, then done) and 6.7. The generator, runtime and
-runners now come from `openapi-gen` (`github.com/vouillon/openapi-gen`,
+runners now come from `openapi-gen` (`github.com/ocaml-sdks/openapi-gen`,
 `~/tmp/openapi-gen`), no longer from a worktree of the Cloudflare
 repository from before the split (`~/tmp/cloudflare-gcloud`, branch
 `gcloud-support`, 4 commits on `a734d639`, not 6 as first said). Everything

@@ -363,7 +363,7 @@ Cloudflare's `auth` type and client.
   step 4 done once Google's requirements have shaped the interfaces.
 
 Overtaken (2026-12-02): step 4 was done on 2026-12-01. The generator, runtime and runners are
-now `github.com/vouillon/openapi-gen` (`~/tmp/openapi-gen`; packages `openapi-gen`,
+now `github.com/ocaml-sdks/openapi-gen` (`~/tmp/openapi-gen`; packages `openapi-gen`,
 `openapi-runtime`, `openapi-lwt` with its backends, `openapi-eio`, `openapi-async`), and the
 Cloudflare bindings depend on it. This project still vendors a worktree of the Cloudflare
 repository from before the split (`~/tmp/cloudflare-gcloud`, branch `gcloud-support`). To do: port

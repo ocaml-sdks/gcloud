@@ -9,7 +9,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 ### The generated APIs
 
 - `gcloud-gen`: bindings to Google's REST APIs from their Discovery
-  documents, on [openapi-gen](https://github.com/vouillon/openapi-gen)'s
+  documents, on [openapi-gen](https://github.com/ocaml-sdks/openapi-gen)'s
   generator: one library per API version, a module per schema and per
   resource (nested as the API's: `Gcloud_pubsub_v1.Projects.Topics`), the
   API's documentation converted to odoc. Every one of the 523 documents of

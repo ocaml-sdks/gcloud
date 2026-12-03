@@ -21,13 +21,13 @@ the three runners and live in a test project with Lwt and Eio; the
 no BigQuery Storage API, no Pub/Sub StreamingPull, no streaming RPCs);
 service-account keys, the metadata server and workload identity
 federation are tested offline only; no mTLS endpoints. The generator,
-runtime and runners are [openapi-gen](https://github.com/vouillon/openapi-gen),
+runtime and runners are [openapi-gen](https://github.com/ocaml-sdks/openapi-gen),
 not released yet either.
 
 ## Install
 
 ```sh
-opam pin add -n git+https://github.com/vouillon/gcloud.git
+opam pin add -n git+https://github.com/ocaml-sdks/gcloud.git
 opam install gcloud-lwt openapi-lwt-curl gcloud-api-storage
 ```
 

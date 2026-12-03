@@ -4,7 +4,7 @@
 (license ISC)
 (authors "Jérôme Vouillon")
 (maintainers "Jérôme Vouillon <jerome.vouillon@gmail.com>")
-(source (github vouillon/gcloud))
+(source (github ocaml-sdks/gcloud))
 (maintenance_intent "(latest)")
 
 ; As openapi-gen's: the runtime and credentials in one package, a package

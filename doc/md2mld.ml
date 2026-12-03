@@ -5,7 +5,7 @@
    README) go to the repository on GitHub: DIR is FILE's directory in
    the repository. Code spans naming {!references} become references. *)
 
-let repository = "https://github.com/vouillon/gcloud/tree/main/"
+let repository = "https://github.com/ocaml-sdks/gcloud/tree/main/"
 
 let resolve dir dest =
   let parts =

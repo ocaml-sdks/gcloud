@@ -1,9 +1,9 @@
 # Releasing 0.1.0
 
 Prepared on branch `release-prep` (2026-12-03); nothing is published. The
-GitHub repository `github.com/vouillon/gcloud` is assumed by the opam
-files (`dune-project`'s `source`), the README and the guides' links: it
-does not exist yet.
+GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
+2026-12-03; the old URL redirects): the opam files
+(`dune-project`'s `source`), the README and the guides' links name it.
 
 ## Before the release
 
@@ -25,10 +25,10 @@ does not exist yet.
 
 ## Publishing
 
-1. Create the GitHub repository `vouillon/gcloud` (public, empty), then:
+1. The GitHub repository `ocaml-sdks/gcloud` exists (transferred); then:
 
    ```sh
-   git remote add origin git@github.com:vouillon/gcloud.git
+   git remote add origin git@github.com:ocaml-sdks/gcloud.git
    git push -u origin release-prep:main
    ```
 
@@ -57,7 +57,7 @@ does not exist yet.
    version. Expect review comments on the number of packages (30).
 
 While openapi-gen is not released, the release is pin-only: steps 1 and
-4, and the README's `opam pin add -n git+https://github.com/vouillon/gcloud.git`
+4, and the README's `opam pin add -n git+https://github.com/ocaml-sdks/gcloud.git`
 (which pins openapi-gen through `pin-depends`).
 
 ## Which packages could go to opam-repository
@@ -93,8 +93,8 @@ None before openapi-gen: every package depends on `openapi-runtime`
    On 4.14, `gcloud.runtime`'s endpoint registry has no lock (written at
    initialisation; `Mutex` is the threads library's there, which
    js_of_ocaml cannot link).
-2. **Repository and package names.** `github.com/vouillon/gcloud`
-   (assumed, by analogy with `vouillon/cloudflare`); packages `gcloud`,
+2. **Repository and package names.** `github.com/ocaml-sdks/gcloud`
+   (the organization of openapi-gen, 2026-12-03); packages `gcloud`,
    `gcloud-<runner>`, `gcloud-services*`, `gcloud-gen`, and
    `gcloud-api-<api>` with a library per version (`gcloud-api-storage.v1`).
    PLAN 6.3 asked whether generated packages should be named

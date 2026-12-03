@@ -4,11 +4,11 @@
 
 The packages are not released yet: pin them from this repository. Their
 opam files pin the `openapi-*` packages they need (the generator, the
-runtime and the runners, [openapi-gen](https://github.com/vouillon/openapi-gen),
+runtime and the runners, [openapi-gen](https://github.com/ocaml-sdks/openapi-gen),
 not released either) to the commit this repository is tested with.
 
 ```sh
-opam pin add -n git+https://github.com/vouillon/gcloud.git
+opam pin add -n git+https://github.com/ocaml-sdks/gcloud.git
 opam install gcloud-lwt openapi-lwt-curl gcloud-api-storage   # for example
 ```
 

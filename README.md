@@ -150,6 +150,34 @@ let* folder (* JSON: an RPC of storage.control.v2 *) =
 in
 ```
 
+## Endpoints, projects, requests
+
+- Each library lists its API's endpoints (`Gcloud_secretmanager_v1.endpoints`,
+  `endpoint "europe-west1"`, `locations`; `Gcloud_runtime.Endpoint`). The
+  runners send a Secret Manager request naming a location
+  (`projects/P/locations/L/...`) to that location's regional endpoint (the
+  global one refuses it); a client made with `~location:"europe-west1"`
+  sends every other request to its API's regional endpoint there, and
+  refuses (`Invalid_argument`) requests of APIs that list none;
+  `Gcloud_runtime.Endpoint.at` chooses one per operation (regional or
+  locational). `~universe_domain` moves `*.googleapis.com` hosts to another
+  universe. mTLS endpoints are not supported. Details and live answers:
+  `dev/notes/generator-pass-2.md`.
+- `Client.project` (the client's `~project`, else the credentials'
+  project id: `GOOGLE_CLOUD_PROJECT`, a key's, gcloud's configuration, the
+  metadata server; else the quota project): the service layers' default.
+- Merge patches (Storage, Compute, BigQuery): `Gcloud_runtime.with_nulls
+  [ [ "labels"; "env" ]; [ "lifecycle" ] ] (Buckets.patch ...)` sends those
+  members as `null`, which removes them.
+- `run ?headers ?on_response` per call; `Client.make ?cache` for
+  conditional requests (`Openapi_runtime.Cache`).
+
+```ocaml
+let client = Gcloud_lwt.Client.of_credentials ~location:"europe-west1" creds in
+Gcloud_lwt.run client (Gcloud_pubsub_v1.Projects.Topics.publish ~topic ~body ())
+(* to https://pubsub.europe-west1.rep.googleapis.com/ *)
+```
+
 ## Uploads and downloads
 
 Media methods have a `_media` variant returning a `Gcloud_media.upload` or

@@ -34,7 +34,10 @@ PLAN Phase 4, `services/secretmanager/` (guide:
   the generator (`gen/src/discovery.ml`, `main.ml`): emit the document's
   `endpoints` (`Gcloud_secretmanager_v1.endpoint : string -> string
   option`), or give `Projects.Locations.*` operations the endpoint of the
-  location in their path.
+  location in their path. Done (2026-12-03, `generator-pass-2.md`): the
+  runners send Secret Manager requests naming a location to its endpoint
+  (`Gcloud_runtime.Endpoint`); `regional` and `endpoint` are gone from
+  this layer.
 - Names come back with the project number
   (`projects/NUMBER/secrets/...`) whatever was sent; callers
   comparing names must not compare with the id-based name.

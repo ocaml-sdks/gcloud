@@ -28,7 +28,7 @@ Async), live checks (`checks/services/pubsub`, Lwt and Eio) in project
   (unresolved once `RUNNER` is expanded elsewhere). Proposed, not done:
   `Client.project` in the runners (each instance computes the default
   project from `Client.credentials`: `Auth.project_id`, else
-  `Auth.quota_project`).
+  `Auth.quota_project`). Done (`generator-pass-2.md`).
 
 ## Compared with the official clients
 

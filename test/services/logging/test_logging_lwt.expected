@@ -26,6 +26,12 @@
   > write [b]
   > write [c]
   Block: 0 failures
+== Lwt: filters with ~since
+  "severity>=ERROR": (severity>=ERROR) AND timestamp >= "2024-10-04T00:00:00Z"
+  "textPayload:\"a) OR (b\"": (textPayload:"a) OR (b") AND timestamp >= "2024-10-04T00:00:00Z"
+  "severity>=ERROR) OR (true": Invalid_argument: Gcloud_logging: filter "severity>=ERROR) OR (true": a ) without its (
+  "(severity>=ERROR": Invalid_argument: Gcloud_logging: filter "(severity>=ERROR": an unclosed (
+  "textPayload:\"unterminated": Invalid_argument: Gcloud_logging: filter "textPayload:\"unterminated": an unterminated string
 == Lwt: entries.list in pages, logs.list, logs.delete
   INFO one
   ERROR two

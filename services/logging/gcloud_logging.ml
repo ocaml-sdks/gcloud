@@ -862,8 +862,33 @@ module Make (R : RUNNER) = struct
   let time_filter op t =
     Printf.sprintf "timestamp %s \"%s\"" op (G.date_time_to_string t)
 
+  (* A filter is wrapped in parentheses, ANDed with the time bounds: its
+     own must balance (outside strings), or it would close the group early
+     and escape them (review 2, nit). *)
+  let check_filter f =
+    let fail why =
+      invalid_arg (Printf.sprintf "Gcloud_logging: filter %S: %s" f why)
+    in
+    let n = String.length f in
+    let rec go i depth quoted =
+      if i >= n then (
+        if quoted then fail "an unterminated string";
+        if depth > 0 then fail "an unclosed (")
+      else
+        match (f.[i], quoted) with
+        | '\\', true -> go (i + 2) depth true
+        | '"', q -> go (i + 1) depth (not q)
+        | '(', false -> go (i + 1) (depth + 1) false
+        | ')', false ->
+            if depth = 0 then fail "a ) without its (";
+            go (i + 1) (depth - 1) false
+        | _ -> go (i + 1) depth quoted
+    in
+    go 0 0 false
+
   let list_entries_op ?resource_names ?filter ?order ?since ?until ?page_size
       project =
+    Option.iter check_filter filter;
     let filter =
       String.concat " AND "
         (List.filter_map Fun.id
@@ -889,9 +914,13 @@ module Make (R : RUNNER) = struct
   let list_entries ?project ?resource_names ?filter ?order ?since ?until
       ?page_size ?max t =
     let* project = resolve ?project t in
-    let op =
-      list_entries_op ?resource_names ?filter ?order ?since ?until ?page_size
-        project
+    let* op =
+      match
+        list_entries_op ?resource_names ?filter ?order ?since ?until ?page_size
+          project
+      with
+      | op -> return op
+      | exception e -> R.fail e
     in
     let rec loop acc n op sent =
       let* (p : _ G.Page.t) = R.run ~idempotent:true t.client op in

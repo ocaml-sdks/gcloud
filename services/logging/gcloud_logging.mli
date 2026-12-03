@@ -342,7 +342,9 @@ module type S = sig
   (** [list_entries_op project]: the [entries.list] request (the page token
       in its body), for the runners' [items] and [fold_pages].
       [resource_names] default [projects/PROJECT]; [filter] (the logging
-      query language), with [since] and [until] added
+      query language; [Invalid_argument] if its parentheses, outside
+      strings, do not balance, as it is one group), with [since] and [until]
+      added
       ([timestamp >= "..."]: without a time, Logging searches the last 24
       hours only); [order] by timestamp (default [`Asc]; [`Desc] finds
       recent entries faster). *)

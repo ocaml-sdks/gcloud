@@ -33,7 +33,8 @@ which methods stream.
   refused (`Unsupported`).
 - **Emulators**: the Pub/Sub and Datastore emulators were not tried.
 - **`Logs` at `Debug`** with Eio over TLS (`tls.tracing`): the transport's
-  messages carry access tokens and bodies
+  messages carry access tokens and bodies (Lwt's cohttp backend over TLS:
+  not measured)
   ([Tokens in logs](authentication.md#tokens-in-logs)).
 - The APIs beyond those the checks call: generated, compiled and their
   codecs tested on synthetic documents; the APIs with hand-written protos

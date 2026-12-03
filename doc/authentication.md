@@ -141,10 +141,12 @@ statuses and errors, never headers or bodies. What reaches `Logs`
 depends on the runner's HTTP stack (openapi-gen a3214d6, the pinned
 version; `test/io/test_logs_*`, a recording reporter at `Debug`):
 
-- Lwt with curl (`openapi-lwt-curl`) or cohttp (`openapi-lwt-cohttp`),
-  and Async: nothing. (Before openapi-gen a3214d6 the cohttp backend
-  wrote and read through cohttp-lwt-unix's `Io`, which logs every line at
-  `Debug`, source `cohttp.lwt.io`: tokens and bodies.)
+- Lwt with curl (`openapi-lwt-curl`) and Async: nothing.
+- Lwt with cohttp (`openapi-lwt-cohttp`): nothing from openapi-lwt-cohttp
+  (before openapi-gen a3214d6 it wrote and read through cohttp-lwt-unix's
+  `Io`, which logs every line at `Debug`, source `cohttp.lwt.io`: tokens
+  and bodies). Measured over plain HTTP; its TLS (conduit-lwt-unix's
+  choice of library) was not.
 - Eio: nothing from openapi-eio (before openapi-gen ec58257 it wrote and
   read through cohttp-eio's IO, which logs every line at `Debug`, source
   `cohttp.eio.io`); but over TLS, the `tls` library's `tls.tracing`

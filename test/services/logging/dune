@@ -98,7 +98,7 @@
  (name test_loop_lwt)
  (modules test_loop_lwt)
  (package gcloud-services-lwt)
- (enabled_if %{lib-available:logs})
+ (enabled_if %{lib-available:gcloud-services.logging-logs})
  (libraries
   loop_scenarios
   fake_api
@@ -113,7 +113,7 @@
  (name test_loop_eio)
  (modules test_loop_eio)
  (package gcloud-services-eio)
- (enabled_if %{lib-available:logs})
+ (enabled_if %{lib-available:gcloud-services.logging-logs})
  (libraries
   loop_scenarios
   fake_api
@@ -127,7 +127,7 @@
  (name test_loop_async)
  (modules test_loop_async)
  (package gcloud-services-async)
- (enabled_if %{lib-available:logs})
+ (enabled_if %{lib-available:gcloud-services.logging-logs})
  (libraries
   loop_scenarios
   fake_api
@@ -137,3 +137,18 @@
   async_kernel
   async_unix
   core))
+
+(test
+ (name test_loop_cohttp)
+ (modules test_loop_cohttp)
+ (package gcloud-services-lwt)
+ (enabled_if %{lib-available:gcloud-services.logging-logs})
+ (libraries
+  loop_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-lwt
+  gcloud-services-lwt.logging
+  openapi-lwt-cohttp
+  lwt
+  lwt.unix))

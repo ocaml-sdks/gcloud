@@ -10,6 +10,7 @@ let () =
         type switch = Eio.Switch.t
 
         let name = "Eio"
+        let all_sources = false
 
         let client ?log ~base_url () =
           Gcloud_eio.Client.make ?log ~base_url ~timeout:10.

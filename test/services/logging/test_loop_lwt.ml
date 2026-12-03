@@ -6,6 +6,7 @@ module S = Loop_scenarios.Make (struct
   type switch = unit
 
   let name = "Lwt"
+  let all_sources = false
 
   let client ?log ~base_url () =
     Gcloud_lwt.Client.make ?log ~base_url ~timeout:10.

@@ -42,6 +42,10 @@ module type RUNNER = sig
 
   val name : string
 
+  val all_sources : bool
+  (** The reporter keeps every source (no transport filter), so that only
+      the writer's own mark stands between its requests and itself. *)
+
   val client :
     ?log:(Gcloud_runtime.Log.event -> unit) -> base_url:string -> unit -> client
 
@@ -94,7 +98,8 @@ module Make (R : RUNNER) = struct
             R.Lg.writer ~config ~overflow:Drop ~on_error (R.Lg.v ~project:"p" c)
               sw
           in
-          Logs.set_reporter (LL.reporter (fun e -> R.Lg.add w (cut e)));
+          let filter = if R.all_sources then Some (fun _ _ -> true) else None in
+          Logs.set_reporter (LL.reporter ?filter (fun e -> R.Lg.add w (cut e)));
           Logs.set_level (Some Logs.Debug);
           Logs.info (fun m -> m "started");
           let rec watch t =

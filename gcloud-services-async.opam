@@ -13,6 +13,7 @@ depends: [
   "dune" {>= "3.18"}
   "gcloud" {= version}
   "gcloud-async" {= version}
+  "logs" {with-test}
   "gcloud-services" {= version}
   "gcloud-api-pubsub" {= version}
   "gcloud-api-secretmanager" {= version}

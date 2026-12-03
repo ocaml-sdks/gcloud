@@ -1,0 +1,4 @@
+Lwt cohttp, Logs at Debug: 1 requests (0 with the token in their entries), on_error called 0 times
+Lwt cohttp, a client's log function forwarded to Logs: 1 requests (0 with the token in their entries), on_error called 0 times
+Lwt cohttp, on_error logging failed writes: 1 requests (0 with the token in their entries), on_error called 1 times
+Lwt cohttp, on_error logging after close: 1 requests (0 with the token in their entries), on_error called 1 times

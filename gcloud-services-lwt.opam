@@ -13,12 +13,14 @@ depends: [
   "dune" {>= "3.18"}
   "gcloud" {= version}
   "gcloud-lwt" {= version}
+  "logs" {with-test}
   "gcloud-services" {= version}
   "gcloud-api-pubsub" {= version}
   "gcloud-api-secretmanager" {= version}
   "lwt" {>= "5.7.0"}
   "openapi-runtime" {with-test}
   "openapi-lwt-curl" {with-test}
+  "openapi-lwt-cohttp" {with-test}
   "gcloud-api-bigquery" {= version & with-test}
   "gcloud-api-logging" {= version & with-test}
   "gcloud-api-storage" {= version & with-test}
@@ -44,4 +46,5 @@ x-maintenance-intent: ["(latest)"]
 pin-depends: [
   ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#07887a9c1124a20cff2eb73cf3a82ddecac3f382"]
   ["openapi-lwt-curl.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#07887a9c1124a20cff2eb73cf3a82ddecac3f382"]
+  ["openapi-lwt-cohttp.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#07887a9c1124a20cff2eb73cf3a82ddecac3f382"]
 ]

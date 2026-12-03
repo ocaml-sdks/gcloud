@@ -1,5 +1,5 @@
 (** Cloud Storage with Async: {!Gcloud_storage.S} over [Gcloud_async]
-    (failures raise [Gcloud_runtime.Error] to the current monitor), with
+    (failures raise {!Gcloud_runtime.Error} to the current monitor), with
     pipes of results. *)
 
 (** @inline *)

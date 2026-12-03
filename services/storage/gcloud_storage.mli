@@ -8,7 +8,7 @@
     streams. This module also has what needs no I/O: names and URIs, error
     recognisers, the resource types, and the construction of signed URLs.
 
-    Failures are [Gcloud_runtime.Error], as with the generated API. An
+    Failures are {!Gcloud_runtime.Error}, as with the generated API. An
     absent object or bucket is [None] where reading it is the point
     ([stat], [get_string], {!S.Buckets.get}), an error elsewhere
     ({!is_not_found}).
@@ -65,7 +65,7 @@ val encode_path : string -> string
 (** {1 Errors} *)
 
 val status : exn -> int option
-(** The HTTP status of a [Gcloud_runtime.Error] that has one: an answer of
+(** The HTTP status of a {!Gcloud_runtime.Error} that has one: an answer of
     the API (in its JSON form or not, as on media paths and session URIs). *)
 
 val is_not_found : exn -> bool
@@ -225,7 +225,7 @@ module type RUNNER = sig
     client ->
     'a Gcloud_runtime.op ->
     'a io
-  (** Fails with [Gcloud_runtime.Error]. *)
+  (** Fails with {!Gcloud_runtime.Error}. *)
 
   val sleep : client -> float -> unit io
   val now : client -> float
@@ -251,7 +251,7 @@ module type S = sig
   type 'a stream = unit -> 'a option io
   (** The next item, [None] at the end. A page is fetched when the
       previous one is used up; failing to fetch it fails the call (with
-      [Gcloud_runtime.Error]). Pull from one fiber at a time. *)
+      {!Gcloud_runtime.Error}). Pull from one fiber at a time. *)
 
   val fold : ('acc -> 'a -> 'acc io) -> 'acc -> 'a stream -> 'acc io
   val iter : ('a -> unit io) -> 'a stream -> unit io

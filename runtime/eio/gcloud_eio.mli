@@ -2,7 +2,7 @@
 
     A thin layer over [Openapi_eio.Make (Gcloud_runtime.Api)] (cohttp-eio,
     TLS from tls-eio): the client holds Google credentials and a connection
-    context, and failures raise [Gcloud_runtime.Error]. Retries as
+    context, and failures raise {!Gcloud_runtime.Error}. Retries as
     [Gcloud_lwt]'s. *)
 
 type conn = Openapi_eio.t
@@ -109,7 +109,7 @@ val run :
   'a Gcloud_runtime.op ->
   'a
 (** Send the request and decode the response; raises
-    [Gcloud_runtime.Error]. Retries, [headers] and [on_response] as
+    {!Gcloud_runtime.Error}. Retries, [headers] and [on_response] as
     [Gcloud_lwt.run]. *)
 
 (** {!run}, and [sleep] and the clock of the client's connection context:
@@ -169,7 +169,7 @@ end
 
     Uploads and downloads of media methods ({!Gcloud_media}): e.g.
     [Media.upload client (Objects.insert_media ~bucket ~name ()) (String
-    data)]. Failures raise [Gcloud_runtime.Error]. *)
+    data)]. Failures raise {!Gcloud_runtime.Error}. *)
 
 module Media : sig
   (** @inline *)

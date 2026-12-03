@@ -2,7 +2,7 @@
 
     A thin layer over [Openapi_lwt.Make (Gcloud_runtime.Api)] (link one of
     its backends, e.g. [openapi-lwt-curl]): the client holds Google
-    credentials, and failures are [Gcloud_runtime.Error]. Retries follow
+    credentials, and failures are {!Gcloud_runtime.Error}. Retries follow
     the client's policy and {!Gcloud_runtime.retry_rules}. *)
 
 (** {1 Credentials} *)
@@ -145,7 +145,7 @@ val run :
   'a Gcloud_runtime.op ->
   'a Lwt.t
 (** Send the request and decode the response; fails with
-    [Gcloud_runtime.Error]. [timeout]: per attempt (default: the
+    {!Gcloud_runtime.Error}. [timeout]: per attempt (default: the
     client's). Requests are retried with [retry] (default: the client's
     policy): rate limits
     whatever the method, other failures only if the request is idempotent
@@ -234,7 +234,7 @@ end
     Uploads and downloads of media methods ({!Gcloud_media}): e.g.
     [Media.upload client (Objects.insert_media ~bucket ~name ()) (String
     data)], [Media.download client (Objects.get_media ~bucket ~object_ ())].
-    Failures are [Gcloud_runtime.Error]. *)
+    Failures are {!Gcloud_runtime.Error}. *)
 
 module Media : sig
   (** @inline *)

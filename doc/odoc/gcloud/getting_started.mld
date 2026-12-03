@@ -117,7 +117,7 @@ let main () =
 
 {1 Errors}
 
-Failures are the exception [Gcloud_runtime.Error] (raised; with Lwt, a failed promise; with Async, raised to the current monitor): [Api] (the API's answer, with its HTTP status, canonical status and details), [Auth] (no token could be had), [Other] (transport, timeout, an answer that does not decode), and the pagination and long-running operation cases ({{!page-generated_api} Calling the generated API}).
+Failures are the exception {!Gcloud_runtime.Error} (raised; with Lwt, a failed promise; with Async, raised to the current monitor): [Api] (the API's answer, with its HTTP status, canonical status and details), [Auth] (no token could be had), [Other] (transport, timeout, an answer that does not decode), and the pagination and long-running operation cases ({{!page-generated_api} Calling the generated API}).
 
 <!-- example: getting_started.ml errors -->
 

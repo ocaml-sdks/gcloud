@@ -1,5 +1,5 @@
 (** Cloud Storage with Eio: {!Gcloud_storage.S} over [Gcloud_eio], in
-    direct style (failures raise [Gcloud_runtime.Error]), with Eio flows.
+    direct style (failures raise {!Gcloud_runtime.Error}), with Eio flows.
 
     {[
       let client = Gcloud_eio.Client.default conn in

@@ -16,7 +16,7 @@
     measured here), and loading is by [insertAll] or load jobs, not the
     Storage Write API.
 
-    Failures are [Gcloud_runtime.Error] (API errors, timeouts), except a
+    Failures are {!Gcloud_runtime.Error} (API errors, timeouts), except a
     job that ends with an error: {!Gcloud_bigquery.exception-Job_failed}. *)
 
 module V2 = Gcloud_bigquery_v2
@@ -358,7 +358,7 @@ exception Job_failed of job_failure
 (** A job ended with an error ([status.errorResult]): a query, load or
     other job, after it was accepted. Requests refused before a job starts
     (a syntax error answered by [jobs.query], a missing table) are
-    [Gcloud_runtime.Error]. *)
+    {!Gcloud_runtime.Error}. *)
 
 val pp_job_failure : Format.formatter -> job_failure -> unit
 
@@ -366,7 +366,7 @@ val job_failure : exn -> job_failure option
 (** The failure, if the exception is {!Gcloud_bigquery.exception-Job_failed}. *)
 
 val is_not_found : exn -> bool
-(** A [Gcloud_runtime.Error] with HTTP status 404. *)
+(** A {!Gcloud_runtime.Error} with HTTP status 404. *)
 
 (** {1 Results} *)
 

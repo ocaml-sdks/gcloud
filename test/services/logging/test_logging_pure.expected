@@ -1,0 +1,41 @@
+== Batch: thresholds, with an injected clock
+  add a (10 bytes) at 0: true
+  add b (10 bytes) at 0.5: true
+  take at 1 (2 entries, 20 bytes)    nothing due
+  due: 2.
+  take at 2 (delay of a)             batch [a;b]
+  add c (10 bytes) at 3: true
+  add d (10 bytes) at 3: true
+  add e (10 bytes) at 3: true
+  add f (10 bytes) at 3: true
+  take at 3 (count 3 reached)        batch [c;d;e]
+  take at 3 (1 left)                 nothing due
+  take at 3, forced                  batch [f]
+  buffered (in flight) 60 bytes
+  add big1 (60 bytes) at 4: true
+  add big2 (60 bytes) at 4: true
+  take at 4 (bytes 120 >= 100)       batch [big1]
+  buffered 180 bytes, waiting 1
+  add big3 (60 bytes) at 4: true
+  add nope (250 bytes at most) (60 bytes) at 4: false
+  the batches done with
+  b2: false while 200 in flight
+  b2: true once sent
+  an entry larger than the buffer, alone: true
+  then another: false
+  take (the huge one alone)          batch [huge]
+== Structured lines
+{"severity":"WARNING","message":"disk \"almost\" full\n"}
+{"severity":"ERROR","message":"failed","count":3,"time":"2026-12-03T10:11:12.345Z","logging.googleapis.com/labels":{"env":"prod","team":"a"},"logging.googleapis.com/insertId":"id-1","logging.googleapis.com/trace":"projects/my-project/traces/0123456789abcdef0123456789abcdef","logging.googleapis.com/spanId":"0011223344556677","logging.googleapis.com/trace_sampled":true,"logging.googleapis.com/sourceLocation":{"file":"main.ml","line":"42","function":"Main.run"},"httpRequest":{"latency":"0.250s","requestMethod":"GET","requestUrl":"https://x/y","status":500}}
+{"severity":"DEFAULT","logging.googleapis.com/trace":"projects/other/traces/abc"}
+{"severity":"DEBUG","message":"one"}
+{"severity":"DEFAULT","message":"two"}
+
+== Entries, as the API has them
+  {"insertId":"i","jsonPayload":{"a":1,"b":true},"labels":{"k":"v"},"logName":"projects/p/logs/app","resource":{"labels":{"project_id":"p"},"type":"global"},"severity":"NOTICE","timestamp":"2026-12-03T10:11:12.345Z"}
+  read back: severity NOTICE, payload members a,b, message none
+  unknown severity read as DEFAULT, text hi, receiveTimestamp kept: true
+  log_name: projects/p/logs/a%2Fb%20c
+  logs.delete of a/b sends the path /v2/projects/p/logs/a%252Fb (the %2F encoded again)
+  logs.delete of a plain id: /v2/projects/p/logs/gcloud-ocaml-check-x
+  severities in order: DEFAULT < DEBUG < INFO < NOTICE < WARNING < ERROR < CRITICAL < ALERT < EMERGENCY

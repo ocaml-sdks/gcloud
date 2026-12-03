@@ -106,6 +106,10 @@ and extra = {
   operation : operation option;  (** a long-running operation *)
   upload : upload option;  (** [mediaUpload] *)
   download : bool;  (** [supportsMediaDownload] *)
+  merge_patch : string option;
+      (** its body is a merge patch, of this schema (new name): a [PATCH]
+          of an API with merge-patch semantics ([convert ~merge_patch]),
+          whose request is an object schema, without field mask *)
 }
 
 (* A method's [mediaUpload]: its paths (templates from the root URL, as
@@ -834,7 +838,8 @@ let mark_plain ~presence ~ignored name (original : json) (lifted : json) =
     | j -> j )
 
 let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
-    ?(status_operations = []) ?(operation_names = []) (doc : json) : t =
+    ?(status_operations = []) ?(operation_names = []) ?(merge_patch = false)
+    (doc : json) : t =
   let doc = fix_docs doc in
   let get k = Option.value ~default:"" (str k doc) in
   let name = get "name" and version = get "version" in
@@ -1027,7 +1032,15 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
           skip ("HTTP method " ^ http);
           (* Its media variants are reported as not generated. *)
           extras :=
-            (mname, { id; page = None; operation = None; upload; download })
+            ( mname,
+              {
+                id;
+                page = None;
+                operation = None;
+                upload;
+                download;
+                merge_patch = None;
+              } )
             :: !extras)
         else
           let p, reserved = path ~service_path raw_path in
@@ -1054,6 +1067,26 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
             pages ~schema_of ?override:(List.assoc_opt id pages_overrides) m
           in
           let response_ref = Option.bind (member "response" m) (str "$ref") in
+          (* A merge patch: no field mask, as a parameter (updateMask) or a
+             member of the request (Pub/Sub's UpdateTopicRequest), says what
+             to change; the body does, null removing. *)
+          let merge_patch =
+            let mask s = str "format" s = Some "google-fieldmask" in
+            match Option.bind (member "request" m) (str "$ref") with
+            | Some r
+              when merge_patch && http = "PATCH"
+                   && not (List.exists (fun (_, p) -> mask p) params) -> (
+                match schema_of r with
+                | Some s
+                  when is_object s
+                       && not
+                            (List.exists
+                               (fun (_, p) -> mask p)
+                               (assoc "properties" s)) ->
+                    Some (rename r)
+                | _ -> None)
+            | _ -> None
+          in
           let operation =
             match (response_ref, status_operation) with
             | Some r, Some so when r = so.schema -> Some (Self_link (rename r))
@@ -1073,7 +1106,8 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
             | _ -> None
           in
           extras :=
-            (mname, { id; page; operation; upload; download }) :: !extras;
+            (mname, { id; page; operation; upload; download; merge_patch })
+            :: !extras;
           Option.iter (fun pg -> all_pages := (id, pg) :: !all_pages) page;
           let response =
             match Option.bind (member "response" m) (str "$ref") with
@@ -1150,6 +1184,9 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
                 ]
               @ ext "scopes" @ ext "flatPath" @ ext "mediaUpload"
               @ ext "supportsMediaDownload"
+              @ (if merge_patch <> None then
+                   [ ("x-google-merge-patch", `Bool true) ]
+                 else [])
               @ (match operation with
                 | Some (Standard r) ->
                     [

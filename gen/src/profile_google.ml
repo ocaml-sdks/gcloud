@@ -87,6 +87,34 @@ let presence_excluded =
     ("container", "REST-first API (PLAN 6.6)");
   ]
 
+(* APIs whose PATCH methods are JSON merge patches (RFC 7396): a member
+   sent as null is removed, one left out is unchanged, objects merge,
+   arrays are replaced. Their PATCH methods without field mask take a
+   patch built by the body schema's generated [patch] constructor
+   (Discovery.convert ~merge_patch; dev/notes/patch-constructors.md), and
+   why each API is here. Discovery does not say it: "supports patch
+   semantics" in a method's description is the Apiary-era APIs' phrase for
+   it (Google's "Performance tips", "Patch semantics": "To delete a field,
+   ... set it to null"), but proto-backed APIs say it of masked updates
+   (oslogin) and fitness denies it. gcloud-gen --merge-patch adds an API. *)
+let merge_patch =
+  [
+    ("storage", "live (dev/notes/generator-pass-2.md, patch-constructors.md)");
+    ("bigquery", "live (dev/notes/patch-constructors.md); tables.patch says it");
+    ("compute", "its backendServices.patch: \"the JSON merge patch format\"");
+    ("sqladmin", "\"This method supports patch semantics\"");
+    ("admin", "\"supports patch semantics\" (directory_v1)");
+    ("calendar", "\"This method supports patch semantics\"");
+    ("dfareporting", "\"This method supports patch semantics\"");
+    ("drive", "\"supports patch semantics\" (v3)");
+    ("groupssettings", "\"This method supports patch semantics\"");
+    ("licensing", "\"This method supports patch semantics\"");
+    ("reseller", "\"supports patch semantics\"");
+    ("siteVerification", "\"This method supports patch semantics\"");
+    ("tasks", "\"This method supports patch semantics\"");
+    ("walletobjects", "\"This method supports patch semantics\"");
+  ]
+
 (* APIs whose resources of a location (projects/P/locations/L/...) are
    served on that location's regional endpoint only: their operations are
    sent there by the runners (Gcloud_runtime.Endpoint.resolve). Checked
@@ -108,23 +136,44 @@ let media_pins =
       ("Gcloud_media.storage_generation", "the generation first served") );
   ]
 
+(* The module of an operation's JSON request body, if a schema. *)
+let request_schema o =
+  match
+    Option.bind (Profile.member "requestBody" o) (fun b ->
+        Option.bind (Profile.member "content" b) (fun c ->
+            Option.bind (Profile.member "application/json" c) (fun j ->
+                Option.bind (Profile.member "schema" j) (str "$ref"))))
+  with
+  | Some r ->
+      let i = String.rindex r '/' in
+      Some
+        (Openapi_gen.Normalise.module_name
+           (String.sub r (i + 1) (String.length r - i - 1)))
+  | None -> None
+
 (* Paragraphs added to a method's docs. [lib]: the library's main module,
    through which docs refer to its schemas. *)
 let docs ?lib o =
   (match str "operationId" o with
     | Some id -> [ "{b Method:} " ^ code id ^ "." ]
     | None -> [])
-  (* The REST-first APIs' patches are merge patches: null removes. *)
-  @ (match str "operationId" o with
-    | Some id
-      when String.ends_with ~suffix:".patch" id
-           && List.mem_assoc
-                (List.hd (String.split_on_char '.' id))
-                presence_excluded ->
+  (* Merge patches: what the body's patch says. *)
+  @ (match (Profile.member "x-google-merge-patch" o, request_schema o) with
+    | Some (`Bool true), Some m ->
+        let m =
+          match lib with
+          | Some l -> Printf.sprintf "{!%s.%s.val-patch}" l m
+          | None -> code (m ^ ".patch")
+        in
         [
-          "{b Removing members:} a merge patch: a member, or a map's entry, \
-           sent as [null] is removed (some scalars are cleared with their zero \
-           value instead); see [Gcloud_runtime.with_nulls].";
+          Printf.sprintf
+            "{b Merge patch:} [body] says what changes (%s, or [patch_of] for \
+             the difference of two records): a member left out is unchanged, \
+             one given as [None] is removed (sent as [null]; some servers \
+             clear a scalar with its zero value instead), a map's entries are \
+             set or removed one by one, nested objects are patched, arrays \
+             replaced."
+            m;
         ]
     | _ -> [])
   @ (match Profile.strings "x-google-scopes" o with

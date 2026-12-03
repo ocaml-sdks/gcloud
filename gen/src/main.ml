@@ -606,8 +606,152 @@ let media ~entries (g : Discovery.group) (ops : N.op list) =
     not_generated = List.rev !not_generated;
   }
 
-let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
-    public_name =
+(* Merge patches (dev/notes/patch-constructors.md): each schema reachable
+   from the body of a merge-patch method through object members (not
+   arrays or maps, sent whole) gets [type patch], [patch_jsont], a [patch]
+   constructor and [patch_of], inserted into its module in the units
+   Shared.emit_units wrote (no hook there to add items to a module); the
+   method takes a [patch]. *)
+
+(* The schemas with a patch type (modules), from the merge-patch bodies. *)
+let patchable (shared : Openapi_gen.Shared.t) roots =
+  let entry = Hashtbl.create 1024 in
+  List.iter
+    (fun (e : N.entry) -> Hashtbl.replace entry e.mname e)
+    shared.entries;
+  let rec record m =
+    match Hashtbl.find_opt entry m with
+    | Some { def = Record _; _ } -> Some m
+    | Some { def = Alias t; _ } -> record t
+    | _ -> None
+  in
+  let seen = Hashtbl.create 64 in
+  let rec visit m =
+    match record m with
+    | Some m when not (Hashtbl.mem seen m) -> (
+        Hashtbl.add seen m ();
+        match Hashtbl.find entry m with
+        | { def = Record fields; _ } ->
+            List.iter
+              (fun (f : N.field) ->
+                match f.ty with
+                | Named n when not f.read_only -> visit n
+                | _ -> ())
+              fields
+        | _ -> ())
+    | _ -> ()
+  in
+  List.iter visit roots;
+  (seen, record)
+
+(* The items added to a schema's module in unit [u] (interface,
+   implementation). [is_patch m]: whether module [m] (resolved) has a
+   patch type; [qualify]: a module's path from [u]; [rec_names]: the
+   [_rec] modules of the schema's recursive group, as Emit names them. *)
+let patch_items ~is_patch ~resolve ~qualify ~rec_names (e : N.entry) =
+  let fields =
+    match e.def with
+    | Record fs -> List.filter (fun (f : N.field) -> not f.read_only) fs
+    | _ -> []
+  in
+  let ienv = env and cenv = { env with E.in_group = rec_names } in
+  let rt = Profile_google.rt in
+  let args =
+    List.map
+      (fun (f : N.field) ->
+        let ty = N.map_ty qualify f.ty in
+        (* A nested patch is sent as it is: its codec is its module's
+           [patch_jsont], or [Jsont.json] in its own recursive group, whose
+           later modules are not defined yet (their [patch] is a
+           [Jsont.json] there). *)
+        let nested t c =
+          (f.name, t, Printf.sprintf "%s.Patch.value %S %s" rt f.json_name c)
+        in
+        match f.ty with
+        | Self -> nested "patch" "Jsont.json"
+        | Named n when Option.fold ~none:false ~some:is_patch (resolve n) ->
+            nested
+              (qualify n ^ ".patch")
+              (if List.mem_assoc n rec_names then "Jsont.json"
+               else qualify n ^ ".patch_jsont")
+        | Map v ->
+            ( f.name,
+              Printf.sprintf "%s option %s.String_map.t"
+                (E.ty_atom ienv (N.map_ty qualify v))
+                rt,
+              Printf.sprintf "%s.Patch.map %S %s" rt f.json_name
+                (E.codec cenv (N.map_ty qualify v)) )
+        | _ ->
+            ( f.name,
+              E.ty_s ienv ty,
+              Printf.sprintf "%s.Patch.value %S %s" rt f.json_name
+                (E.codec cenv ty) ))
+      fields
+  in
+  let mli =
+    Printf.sprintf
+      "\n\
+      \  type patch = private Jsont.json\n\
+      \  (** A JSON merge patch of a {!type-t}. *)\n\n\
+      \  val patch_jsont : patch Jsont.t\n\
+      \  (** JSON codec of patches. *)\n\n\
+      \  val patch :\n\
+       %s    unit ->\n\
+      \    patch\n\
+      \  (** [Some v] sets a member, [None] removes it ([null]), one left out \
+       is unchanged; a nested object takes a patch, a map has its entries set \
+       or removed one by one, an array is replaced whole. Read-only members \
+       are left out. *)\n\n\
+      \  val patch_of : ?before:t -> t -> patch\n\
+      \  (** [patch_of ~before after]: the patch turning [before] into \
+       [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without \
+       [before], the members [after] has, set. *)\n"
+      (String.concat ""
+         (List.map
+            (fun (n, t, _) ->
+              Printf.sprintf "    ?%s:%s option ->\n" n
+                (if String.contains t ' ' then "(" ^ t ^ ")" else t))
+            args))
+  in
+  let ml =
+    Printf.sprintf
+      "\n\
+      \  type patch = Jsont.json\n\n\
+      \  let patch_jsont = Jsont.json\n\n\
+      \  let patch %s () =\n\
+      \    %s.Patch.make [\n\
+       %s    ]\n\n\
+      \  let patch_of ?before after = %s.Patch.diff jsont ?before after\n"
+      (String.concat " " (List.map (fun (n, _, _) -> "?" ^ n) args))
+      rt
+      (String.concat ""
+         (List.map (fun (n, _, c) -> Printf.sprintf "      %s %s;\n" c n) args))
+      rt
+  in
+  (mli, ml)
+
+(* [s] with [items] inserted before the [end] closing module [m]'s
+   signature or structure (the first line, at column 0, of [heads]). *)
+let insert_items s ~heads ~what items =
+  let find_head () =
+    List.find_map
+      (fun h ->
+        let h = h ^ "\n" in
+        if String.starts_with ~prefix:h s then Some 0
+        else
+          match Str.search_forward (Str.regexp_string ("\n" ^ h)) s 0 with
+          | i -> Some (i + 1)
+          | exception Not_found -> None)
+      heads
+  in
+  match find_head () with
+  | None -> failwith ("patch constructors: no module " ^ what)
+  | Some i ->
+      let j = Str.search_forward (Str.regexp_string "\nend") s i + 1 in
+      String.sub s 0 j ^ items ^ String.sub s j (String.length s - j)
+
+let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file file outdir
+    lib public_name =
   let json = Yojson.Safe.from_file file in
   let api = Option.value ~default:"" (Discovery.str "id" json) in
   let name = Option.value ~default:"" (Discovery.str "name" json)
@@ -620,7 +764,10 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
       ~annotations:(annotations file)
       ~presence:(if excluded = None then presence file else [])
       ~status_operations:Profile_google.status_operations
-      ~operation_names:Profile_google.operation_names json
+      ~operation_names:Profile_google.operation_names
+      ~merge_patch:
+        (merge_patch || List.mem_assoc name Profile_google.merge_patch)
+      json
   in
   let profile = Profile_google.for_api ~lib:(String.capitalize_ascii lib) d in
   let code = Openapi_gen.Markdown_odoc.code_span in
@@ -682,8 +829,60 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
            })
          flat)
   in
+  (* The schemas with a patch type, from the merge-patch bodies. *)
+  let patch_roots =
+    List.sort_uniq compare
+      (List.concat_map
+         (fun (g : Discovery.group) ->
+           List.filter_map
+             (fun (_, (x : Discovery.extra)) ->
+               Option.bind x.merge_patch (fun r ->
+                   match shared.module_of r with
+                   | m -> Some m
+                   | exception Failure _ -> None))
+             g.extras)
+         d.groups)
+  in
+  let patch_set, resolve = patchable shared patch_roots in
+  let is_patch m = Hashtbl.mem patch_set m in
+  let home = Hashtbl.create 1024 in
+  List.iter
+    (fun (u, es) ->
+      List.iter (fun (e : N.entry) -> Hashtbl.replace home e.mname u) es)
+    shared.units;
   List.iter
     (fun (u, mli, ml) ->
+      let es = List.assoc u shared.units in
+      let names = List.map (fun (e : N.entry) -> e.mname) es in
+      let qualify m =
+        match Hashtbl.find_opt home m with
+        | Some u' when u' <> u -> u' ^ "." ^ m
+        | _ -> m
+      in
+      (* As Emit.emit_entries names the [_rec] modules. *)
+      let rec fresh n = if List.mem n names then fresh (n ^ "_") else n in
+      let mli, ml =
+        List.fold_left
+          (fun (mli, ml) (e : N.entry) ->
+            if not (is_patch e.mname) then (mli, ml)
+            else
+              let rec_names =
+                List.map (fun m -> (m, fresh (m ^ "_rec"))) e.recursive
+              in
+              let i, c = patch_items ~is_patch ~resolve ~qualify ~rec_names e in
+              let m = e.mname in
+              ( insert_items mli ~what:m
+                  ~heads:
+                    [
+                      "module " ^ m ^ " : sig";
+                      "module rec " ^ m ^ " : sig";
+                      "and " ^ m ^ " : sig";
+                    ]
+                  i,
+                insert_items ml ~what:m ~heads:[ "module " ^ m ^ " = struct" ] c
+              ))
+          (mli, ml) es
+      in
       let f = String.lowercase_ascii u in
       write outdir (f ^ ".mli") mli;
       write outdir (f ^ ".ml") ml)
@@ -725,6 +924,7 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
     }
   in
   let ops = ref 0
+  and patches = ref 0
   and skipped = ref 0
   and variants = ref []
   and variants_not = ref [] in
@@ -768,6 +968,37 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
             (List.concat_map (fun (_, o, _) -> o) runs)
         in
         let gops = custom_responses ~d ~shared g gops in
+        (* Merge-patch methods take their body's patch. *)
+        let gops =
+          List.map
+            (fun (op : N.op) ->
+              match
+                ( List.find_opt (fun (m, _) -> N.value_name m = op.fn) g.extras,
+                  op.body )
+              with
+              | ( Some (_, { merge_patch = Some r; _ }),
+                  Some (Json_body (Named p)) )
+                when match shared.module_of r with
+                     | m -> is_patch m
+                     | exception Failure _ -> false ->
+                  incr patches;
+                  {
+                    op with
+                    body =
+                      Some
+                        (Json_body
+                           (Prim
+                              (Scalar
+                                 {
+                                   ocaml = p ^ ".patch";
+                                   codec = p ^ ".patch_jsont";
+                                   to_text = "Stdlib.Fun.id";
+                                   zero = None;
+                                 })));
+                  }
+              | _ -> op)
+            gops
+        in
         let gskipped = List.concat_map (fun (_, _, s) -> s) runs in
         let gmedia = media ~entries g gops in
         let front =
@@ -1019,7 +1250,8 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
   Printf.fprintf !report
     "%s:%s: %d schemas (%d renamed), %d types, %d resources, %d methods \
      generated, %d skipped, media variants: %d uploads, %d downloads, %d not \
-     generated, %d paginated (%d resolved), %d of %d members plain\n"
+     generated, %d paginated (%d resolved), %d of %d members plain, %d merge \
+     patches (%d patch types)\n"
     d.name d.version (List.length d.schemas) (List.length d.renamed)
     (List.length shared.entries)
     (List.length modules) !ops
@@ -1027,7 +1259,8 @@ let generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
     uploads
     (List.length !variants - uploads)
     (List.length !variants_not)
-    (List.length d.pages) resolved d.plain d.members
+    (List.length d.pages) resolved d.plain d.members !patches
+    (Hashtbl.length patch_set)
 
 (* The data installed with gcloud-gen (share/gcloud-gen: pages.json and
    annotations/ for the preferred versions of the Discovery directory),
@@ -1067,13 +1300,14 @@ let quote s =
 (* --dune-inc: the dune stanzas that generate and build the library in a
    user's project (a rule with the files as targets, and the library),
    found by generating once into a temporary directory. *)
-let dune_inc ~pages ~annotations_dir ~names_file ~flags file lib =
+let dune_inc ~merge_patch ~pages ~annotations_dir ~names_file ~flags file lib =
   let tmp = Filename.temp_dir "gcloud-gen" "" in
   Fun.protect
     ~finally:(fun () -> rm_rf tmp)
     (fun () ->
       report := stderr;
-      generate ~dune:true ~pages ~annotations_dir ~names_file file tmp lib lib;
+      generate ~merge_patch ~dune:true ~pages ~annotations_dir ~names_file file
+        tmp lib lib;
       let files =
         List.sort compare
           (List.filter (fun f -> f <> "dune") (Array.to_list (Sys.readdir tmp)))
@@ -1191,9 +1425,14 @@ let package name dir files =
 
 let () =
   let annotations_dir = ref None in
+  let merge_patch = ref false in
   let explicit = ref [] in
   let rec args ~dune ~pages ~names_file = function
     | "--no-dune" :: rest -> args ~dune:false ~pages ~names_file rest
+    | "--merge-patch" :: rest ->
+        explicit := !explicit @ [ "--merge-patch" ];
+        merge_patch := true;
+        args ~dune ~pages ~names_file rest
     | "--pages" :: f :: rest ->
         explicit := !explicit @ [ "--pages"; f ];
         args ~dune ~pages:(Some f) ~names_file rest
@@ -1217,16 +1456,16 @@ let () =
         in
         match rest with
         | [ "--dune-inc"; file; lib ] ->
-            dune_inc ~pages ~annotations_dir ~names_file ~flags:!explicit file
-              lib
+            dune_inc ~merge_patch:!merge_patch ~pages ~annotations_dir
+              ~names_file ~flags:!explicit file lib
         | [ file; outdir; lib; public_name ] ->
-            generate ~dune ~pages ~annotations_dir ~names_file file outdir lib
-              public_name
+            generate ~merge_patch:!merge_patch ~dune ~pages ~annotations_dir
+              ~names_file file outdir lib public_name
         | _ ->
             prerr_endline
               "usage: gcloud-gen [--no-dune] [--pages FILE] [--annotations \
-               DIR] [--names FILE] [--chunk N] DISCOVERY.json OUTDIR LIBRARY \
-               PUBLIC_NAME\n\
+               DIR] [--names FILE] [--chunk N] [--merge-patch] DISCOVERY.json \
+               OUTDIR LIBRARY PUBLIC_NAME\n\
               \       gcloud-gen [options] --dune-inc DISCOVERY.json LIBRARY\n\
               \       gcloud-gen --package PACKAGE DIR DISCOVERY.json...";
             exit 2)

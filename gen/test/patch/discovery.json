@@ -1,0 +1,394 @@
+{
+ "kind": "discovery#restDescription",
+ "discoveryVersion": "v1",
+ "id": "patchtest:v1",
+ "name": "patchtest",
+ "version": "v1",
+ "revision": "20261203",
+ "title": "Patch Test API",
+ "description": "A synthetic API with merge patches, for the generator test.",
+ "rootUrl": "https://patchtest.googleapis.com/",
+ "servicePath": "",
+ "schemas": {
+  "Widget": {
+   "id": "Widget",
+   "type": "object",
+   "description": "A widget.",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Its name."
+    },
+    "id": {
+     "type": "string",
+     "readOnly": true,
+     "description": "Set by the server."
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "count": {
+     "type": "string",
+     "format": "int64"
+    },
+    "ratio": {
+     "type": "number",
+     "format": "double"
+    },
+    "enabled": {
+     "type": "boolean"
+    },
+    "expireTime": {
+     "type": "string",
+     "format": "google-datetime"
+    },
+    "ttl": {
+     "type": "string",
+     "format": "google-duration"
+    },
+    "state": {
+     "type": "string",
+     "enum": [
+      "STATE_UNSPECIFIED",
+      "ACTIVE",
+      "RETIRED"
+     ]
+    },
+    "labels": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "limits": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string",
+      "format": "int64"
+     }
+    },
+    "parts": {
+     "type": "array",
+     "items": {
+      "$ref": "Part"
+     }
+    },
+    "attrs": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "Part"
+     }
+    },
+    "config": {
+     "type": "object",
+     "description": "Inline.",
+     "properties": {
+      "mode": {
+       "type": "string"
+      },
+      "depth": {
+       "type": "integer",
+       "format": "int32"
+      },
+      "tags": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "inner": {
+       "type": "object",
+       "properties": {
+        "flag": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    },
+    "owner": {
+     "$ref": "Owner"
+    },
+    "tree": {
+     "$ref": "Node"
+    },
+    "ping": {
+     "$ref": "Ping"
+    },
+    "extra": {
+     "type": "any"
+    }
+   }
+  },
+  "Part": {
+   "id": "Part",
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "weight": {
+     "type": "integer",
+     "format": "int32"
+    }
+   }
+  },
+  "Owner": {
+   "id": "Owner",
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string"
+    },
+    "team": {
+     "type": "string"
+    }
+   }
+  },
+  "Node": {
+   "id": "Node",
+   "type": "object",
+   "description": "Recursive.",
+   "properties": {
+    "value": {
+     "type": "string"
+    },
+    "child": {
+     "$ref": "Node"
+    },
+    "children": {
+     "type": "array",
+     "items": {
+      "$ref": "Node"
+     }
+    }
+   }
+  },
+  "Ping": {
+   "id": "Ping",
+   "type": "object",
+   "description": "Mutually recursive with Pong.",
+   "properties": {
+    "pong": {
+     "$ref": "Pong"
+    },
+    "n": {
+     "type": "integer",
+     "format": "int32"
+    }
+   }
+  },
+  "Pong": {
+   "id": "Pong",
+   "type": "object",
+   "properties": {
+    "ping": {
+     "$ref": "Ping"
+    },
+    "n": {
+     "type": "integer",
+     "format": "int32"
+    }
+   }
+  },
+  "UpdateWidgetRequest": {
+   "id": "UpdateWidgetRequest",
+   "type": "object",
+   "properties": {
+    "widget": {
+     "$ref": "Widget"
+    },
+    "updateMask": {
+     "type": "string",
+     "format": "google-fieldmask"
+    }
+   }
+  },
+  "Settings": {
+   "id": "Settings",
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  }
+ },
+ "resources": {
+  "widgets": {
+   "methods": {
+    "get": {
+     "id": "patchtest.widgets.get",
+     "path": "v1/{+name}",
+     "httpMethod": "GET",
+     "description": "Gets a widget.",
+     "parameters": {
+      "name": {
+       "type": "string",
+       "location": "path",
+       "required": true,
+       "pattern": "^widgets/[^/]+$"
+      }
+     },
+     "parameterOrder": [
+      "name"
+     ],
+     "response": {
+      "$ref": "Widget"
+     }
+    },
+    "patch": {
+     "id": "patchtest.widgets.patch",
+     "path": "v1/{+name}",
+     "httpMethod": "PATCH",
+     "description": "Patches a widget: a merge patch.",
+     "parameters": {
+      "name": {
+       "type": "string",
+       "location": "path",
+       "required": true,
+       "pattern": "^widgets/[^/]+$"
+      }
+     },
+     "parameterOrder": [
+      "name"
+     ],
+     "request": {
+      "$ref": "Widget"
+     },
+     "response": {
+      "$ref": "Widget"
+     }
+    },
+    "update": {
+     "id": "patchtest.widgets.update",
+     "path": "v1/{+name}",
+     "httpMethod": "PUT",
+     "description": "Replaces a widget.",
+     "parameters": {
+      "name": {
+       "type": "string",
+       "location": "path",
+       "required": true,
+       "pattern": "^widgets/[^/]+$"
+      }
+     },
+     "parameterOrder": [
+      "name"
+     ],
+     "request": {
+      "$ref": "Widget"
+     },
+     "response": {
+      "$ref": "Widget"
+     }
+    },
+    "patchMasked": {
+     "id": "patchtest.widgets.patchMasked",
+     "path": "v1/{+name}:masked",
+     "httpMethod": "PATCH",
+     "description": "Updates the members in the mask.",
+     "parameters": {
+      "name": {
+       "type": "string",
+       "location": "path",
+       "required": true,
+       "pattern": "^widgets/[^/]+$"
+      },
+      "updateMask": {
+       "type": "string",
+       "format": "google-fieldmask",
+       "location": "query"
+      }
+     },
+     "parameterOrder": [
+      "name"
+     ],
+     "request": {
+      "$ref": "Widget"
+     },
+     "response": {
+      "$ref": "Widget"
+     }
+    },
+    "patchWrapped": {
+     "id": "patchtest.widgets.patchWrapped",
+     "path": "v1/{+name}:wrapped",
+     "httpMethod": "PATCH",
+     "description": "Updates the members in the request's mask.",
+     "parameters": {
+      "name": {
+       "type": "string",
+       "location": "path",
+       "required": true,
+       "pattern": "^widgets/[^/]+$"
+      }
+     },
+     "parameterOrder": [
+      "name"
+     ],
+     "request": {
+      "$ref": "UpdateWidgetRequest"
+     },
+     "response": {
+      "$ref": "Widget"
+     }
+    },
+    "patchSettings": {
+     "id": "patchtest.widgets.patchSettings",
+     "path": "v1/{+name}/settings",
+     "httpMethod": "PATCH",
+     "description": "A map body.",
+     "parameters": {
+      "name": {
+       "type": "string",
+       "location": "path",
+       "required": true,
+       "pattern": "^widgets/[^/]+$"
+      }
+     },
+     "parameterOrder": [
+      "name"
+     ],
+     "request": {
+      "$ref": "Settings"
+     },
+     "response": {
+      "$ref": "Settings"
+     }
+    },
+    "attach": {
+     "id": "patchtest.widgets.attach",
+     "path": "v1/{+name}:attach",
+     "httpMethod": "PATCH",
+     "description": "Patches a widget's data and metadata.",
+     "parameters": {
+      "name": {
+       "type": "string",
+       "location": "path",
+       "required": true,
+       "pattern": "^widgets/[^/]+$"
+      }
+     },
+     "parameterOrder": [
+      "name"
+     ],
+     "request": {
+      "$ref": "Widget"
+     },
+     "response": {
+      "$ref": "Widget"
+     },
+     "supportsMediaUpload": true,
+     "mediaUpload": {
+      "protocols": {
+       "simple": {
+        "multipart": true,
+        "path": "/upload/v1/{+name}:attach"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

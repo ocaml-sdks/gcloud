@@ -481,8 +481,8 @@ unit removed; 4.14 set and js links checked).
    `cohttp.lwt.io` (`>>> %s`, `<<< %s`, `<<<[%d] %s`): with `Logs` at
    Debug a bearer token and the bodies reach the reporter, past
    `Log`'s redaction, as cohttp-eio's did before `ec58257`. Seen with a
-   recording reporter (`test/io/test_logs_cohttp`, still expected as a
-   known issue), e.g. `[cohttp.lwt.io debug] >>> Authorization: Bearer
+   recording reporter (`test/io/test_logs_cohttp`, then expected as a
+   known issue; fixed by openapi-gen `a3214d6`, the test now passes), e.g. `[cohttp.lwt.io debug] >>> Authorization: Bearer
    ya29.<MASKED>\r\nContent-Type: application/json\r\n...` and `<<<[68]
    {"name":...,"labels":{"k":"RESPONSE-BODY-MARKER"}}`. The same fix as
    for Eio (an IO without logging) would do.
@@ -503,7 +503,8 @@ unit removed; 4.14 set and js links checked).
    read-only members (finding 9, `Patch.diff ?omit` with the schema's
    read-only paths from the generator); the port should do the same, or
    the task replacing gcloud's patches by upstream's brings finding 9
-   back.
+   back. Done upstream (`75cae67`, `patch_read_only`), and gcloud uses
+   it (`dev/notes/patch-constructors.md`).
 
 ## Checks (2026-12-03, code of 7c677ea, then 28f22df; openapi-gen 07887a9)
 

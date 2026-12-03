@@ -474,6 +474,7 @@ module type S = sig
       max_lease : float;
       ack_delay : float;
       nack_on_error : bool;
+      pull_timeout : float;
     }
 
     val default : settings
@@ -986,6 +987,7 @@ module Make (R : RUNNER) = struct
       max_lease : float;
       ack_delay : float;
       nack_on_error : bool;
+      pull_timeout : float;
     }
 
     let default =
@@ -998,6 +1000,7 @@ module Make (R : RUNNER) = struct
         max_lease = 3600.;
         ack_delay = 0.1;
         nack_on_error = true;
+        pull_timeout = 90.;
       }
 
     type event =
@@ -1253,7 +1256,8 @@ module Make (R : RUNNER) = struct
               R.catch
                 (fun () ->
                   let* msgs =
-                    pull t.client t.name ~max_messages:(min room t.s.pull_max)
+                    pull t.client t.name ~timeout:t.s.pull_timeout
+                      ~max_messages:(min room t.s.pull_max)
                   in
                   R.return (Ok msgs))
                 (fun e -> R.return (Error e))
@@ -1308,21 +1312,29 @@ module Make (R : RUNNER) = struct
       | None -> loop 0.1 0.05
 
     let extend t hs =
-      let* failures =
+      let* r =
         R.catch
           (fun () ->
-            modify_with t.client t.name t.s.lease_deadline
-              (List.map (fun h -> h.m.ack_id) hs))
-          (fun e ->
-            report t (Ack_request_failed e);
-            R.return [])
+            let* f =
+              modify_with t.client t.name t.s.lease_deadline
+                (List.map (fun h -> h.m.ack_id) hs)
+            in
+            R.return (Ok f))
+          (fun e -> R.return (Error e))
       in
-      t.st <- { t.st with extensions = t.st.extensions + List.length hs };
-      List.iter
-        (fun (h, f) ->
-          h.leased <- false;
-          report t (Ack_failed (h.m, f)))
-        (by_ack_id hs failures);
+      (match r with
+      | Ok failures ->
+          t.st <- { t.st with extensions = t.st.extensions + List.length hs };
+          List.iter
+            (fun (h, f) ->
+              h.leased <- false;
+              report t (Ack_failed (h.m, f)))
+            (by_ack_id hs failures)
+      | Error e ->
+          report t (Ack_request_failed e);
+          (* Try again soon, before the lease ends. *)
+          let soon = R.now t.client +. 1. in
+          List.iter (fun h -> h.due <- soon) hs);
       R.return ()
 
     let rec lease_loop t =

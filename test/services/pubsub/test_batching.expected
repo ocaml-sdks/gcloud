@@ -1,0 +1,20 @@
+== thresholds
+a 10: added (timer 1)
+b 10: added
+c 10: added
+d 60: added (timer 2)
+e 60: added (timer 3)
+f 150: added
+sendable (2 requests at most): [] a,b,c (30 bytes) [] d (60 bytes)
+expire a cut batch: nothing more open, in flight 2
+next after both: [] e (60 bytes)
+== ordering keys
+sendable: [k] 1,2,3 (30 bytes) [j] x (10 bytes)
+k fails: dropped 4; paused true; pending bytes 10
+k again: refused: Gcloud_pubsub.Paused "k": publishing an earlier message of this ordering key failed; resume it
+resumed: added (timer 4)
+== overflow
+p: added
+q: added
+r: refused: Gcloud_pubsub.Overflow: the publisher is full
+idle after all sent: true

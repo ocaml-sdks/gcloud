@@ -72,6 +72,11 @@ available again at once: 16
 == subscriber: exactly-once, a lease ended
 deliveries 2; lease ended 1; acks refused 1 (invalid ack id: true); received 2, acked 1, nacked 0, handled 2, failed 0, extensions 2, max running 2
 ack of stale ids: projects/p/subscriptions/s-1-1 invalid, bogus invalid
+== subscriber: exactly-once, transient refusals
+ack refused: Transient TRANSIENT_FAILURE_UNORDERED_ACK_ID
+2 messages, the first 2 acks refused as transient: received 2, acked 2, nacked 0, handled 2, failed 0, extensions 0, max running 1; acked by 2.0 s; events 0; unacked 0
+== subscriber: a lease extension failing
+a 20 s handler, the first extension failing: delivered 1 time(s); request failures 1; received 1, acked 1, nacked 0, handled 1, failed 0, extensions 1, max running 1
 == subscriber: pull failures
 3 failed pulls (3 reported), then 3 handled at 0.90 s (backoff 0.1, 0.2, 0.4)
 == subscriber: a missing subscription

@@ -47,7 +47,7 @@
     PUT /resumable/upload/storage/v1/b/bk-1/o?uploadType=resumable&upload_id=session1 (75712 bytes)
   progress: 262144 524288 600000
   stored true, crc32c true
-    POST /upload/storage/v1/b/bk-1/o?uploadType=multipart (248 bytes)
+    POST /upload/storage/v1/b/bk-1/o?uploadType=multipart (268 bytes)
   small stream of known length: 6 bytes
 == update
     PATCH /storage/v1/b/bk-1/o/dir%2Fa.txt?ifMetagenerationMatch=1 {"contentType":"text/markdown","cacheControl":null,"metadata":{"a":null,"n":"1"}}
@@ -130,6 +130,14 @@
   resumed, wrong crc32c expected: HTTP 400 (Provided CRC32C "uTja5A==" doesn't match calculated CRC32C "rth90Q==".)
   after cancel: HTTP 499 (clientClosedRequest)
   of_string garbage: Error: not a Gcloud_storage upload session
+== reserved characters
+  put: "odd/a+b c&d#e%f?g=\195\169.txt"
+  put (resumable): "odd/plain+big"
+  stat: "odd/a+b c&d#e%f?g=\195\169.txt"
+  get_string: odd
+  list, prefix "odd/a+b c&": "odd/a+b c&d#e%f?g=\195\169.txt#1027"
+  list, prefix odd/, delimiter +: "odd/a+(prefix)" "odd/plain+(prefix)"
+  deleted: exists false
 == requester pays
     GET /storage/v1/b/bk-1/o/dir%2Fa.txt?userProject=payer (0 bytes)
     GET /storage/v1/b/bk-1/o/dir%2Fa.txt?userProject=payer&alt=media (0 bytes)

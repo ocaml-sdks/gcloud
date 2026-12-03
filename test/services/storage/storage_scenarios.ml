@@ -696,6 +696,38 @@ module Make (R : RUNNER) = struct
     in
     return ()
 
+  (* Reserved characters in a name and a prefix, through paths (objects)
+     and queries (uploads' name, listings' prefix). *)
+  let odd_names server c =
+    section "reserved characters";
+    let bucket = "bk-1" in
+    let name = "odd/a+b c&d#e%f?g=\xc3\xa9.txt" in
+    let* o = St.Objects.put_string c ~bucket ~name "odd" in
+    pr "  put: %S" o.name;
+    let* o =
+      St.Objects.put_string c ~bucket ~name:"odd/plain+big"
+        (String.make 300_000 'x')
+    in
+    pr "  put (resumable): %S" o.name;
+    let* s = St.Objects.stat c ~bucket ~name in
+    opt "stat" (fun (o : Gcloud_storage.obj) -> Printf.sprintf "%S" o.name) s;
+    let* s = St.Objects.get_string c ~bucket ~name in
+    opt "get_string" Fun.id s;
+    let* l = R.names (St.Objects.list ~prefix:"odd/a+b c&" c ~bucket) in
+    pr "  list, prefix \"odd/a+b c&\": %s"
+      (String.concat " " (List.map (Printf.sprintf "%S") l));
+    let* l =
+      R.names (St.Objects.list ~prefix:"odd/" ~delimiter:"+" c ~bucket)
+    in
+    pr "  list, prefix odd/, delimiter +: %s"
+      (String.concat " " (List.map (Printf.sprintf "%S") l));
+    let* () = St.Objects.delete c ~bucket ~name in
+    let* () = St.Objects.delete c ~bucket ~name:"odd/plain+big" in
+    let* e = St.Objects.exists c ~bucket ~name in
+    pr "  deleted: exists %b" e;
+    Fake_gcs.clear server;
+    return ()
+
   let requester_pays server c =
     section "requester pays";
     let* _ =
@@ -720,6 +752,7 @@ module Make (R : RUNNER) = struct
     let* () = listings server c in
     let* () = deletes_and_retries server c in
     let* () = sessions server in
+    let* () = odd_names server c in
     let* () = requester_pays server c in
     signing server c
 end

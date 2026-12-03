@@ -605,6 +605,7 @@ module type S = sig
       ?cache_control:string ->
       ?metadata:(string * string) list ->
       ?storage_class:string ->
+      ?kms_key_name:string ->
       ?if_generation_match:int64 ->
       ?if_generation_not_match:int64 ->
       ?if_metageneration_match:int64 ->
@@ -1090,49 +1091,69 @@ module Make (R : RUNNER) = struct
   module Objects = struct
     module O = V1.Objects
 
-    let put ?content_type ?content_encoding ?content_disposition
+    let rec read_all read b =
+      let* x = read () in
+      match x with
+      | None -> return (Buffer.contents b)
+      | Some s ->
+          Buffer.add_string b s;
+          read_all read b
+
+    let rec put ?content_type ?content_encoding ?content_disposition
         ?content_language ?cache_control ?metadata ?storage_class ?kms_key_name
         ?crc32c ?if_generation_match ?if_generation_not_match
         ?if_metageneration_match ?if_metageneration_not_match
         ?(resumable_threshold = default_threshold) ?chunk_size ?progress
         ?user_project client ~bucket ~name data =
-      guard @@ fun () ->
-      let crc32c =
-        match (crc32c, data) with
-        | Some c, _ -> Some c
-        | None, String s -> Some (Gm.Crc32c.string s)
-        | None, Stream _ -> None
-      in
-      let body =
-        object_body ?content_type ?content_encoding ?content_disposition
-          ?content_language ?cache_control ?metadata ?storage_class ?crc32c
-          ~name ()
-      in
-      let upload =
-        O.insert_media ~bucket ?if_generation_match ?if_generation_not_match
-          ?if_metageneration_match ?if_metageneration_not_match ?kms_key_name
-          ?user_project ~body ()
-      in
-      let threshold = Int64.of_int resumable_threshold in
-      let protocol =
-        match data with
-        | String s when Int64.of_int (String.length s) <= threshold ->
-            `Multipart
-        | Stream { length = Some n; _ } when n <= threshold -> `Multipart
-        | String _ | Stream _ -> `Resumable
-      in
-      map obj_of_raw
-        (R.Media.upload ~protocol ?content_type ?chunk_size
-           ~idempotent:(if_generation_match <> None)
-           ?progress client upload data)
+      match data with
+      | Stream { read; length = Some n }
+        when n <= Int64.of_int resumable_threshold ->
+          (* Read first, so that its CRC32C goes with it and the server
+             refuses a mismatch, as for a string. *)
+          let* s = read_all read (Buffer.create (Int64.to_int n)) in
+          put ?content_type ?content_encoding ?content_disposition
+            ?content_language ?cache_control ?metadata ?storage_class
+            ?kms_key_name ?crc32c ?if_generation_match ?if_generation_not_match
+            ?if_metageneration_match ?if_metageneration_not_match
+            ~resumable_threshold ?chunk_size ?progress ?user_project client
+            ~bucket ~name (String s)
+      | String _ | Stream _ ->
+          guard @@ fun () ->
+          let crc32c =
+            match (crc32c, data) with
+            | Some c, _ -> Some c
+            | None, String s -> Some (Gm.Crc32c.string s)
+            | None, Stream _ -> None
+          in
+          let body =
+            object_body ?content_type ?content_encoding ?content_disposition
+              ?content_language ?cache_control ?metadata ?storage_class ?crc32c
+              ~name ()
+          in
+          let upload =
+            O.insert_media ~bucket ?if_generation_match ?if_generation_not_match
+              ?if_metageneration_match ?if_metageneration_not_match
+              ?kms_key_name ?user_project ~body ()
+          in
+          let threshold = Int64.of_int resumable_threshold in
+          let protocol =
+            match data with
+            | String s when Int64.of_int (String.length s) <= threshold ->
+                `Multipart
+            | String _ | Stream _ -> `Resumable
+          in
+          map obj_of_raw
+            (R.Media.upload ~protocol ?content_type ?chunk_size
+               ~idempotent:(if_generation_match <> None)
+               ?progress client upload data)
 
     let put_string ?content_type ?content_encoding ?content_disposition
-        ?content_language ?cache_control ?metadata ?storage_class
+        ?content_language ?cache_control ?metadata ?storage_class ?kms_key_name
         ?if_generation_match ?if_generation_not_match ?if_metageneration_match
         ?if_metageneration_not_match ?user_project client ~bucket ~name s =
       put ?content_type ?content_encoding ?content_disposition ?content_language
-        ?cache_control ?metadata ?storage_class ?if_generation_match
-        ?if_generation_not_match ?if_metageneration_match
+        ?cache_control ?metadata ?storage_class ?kms_key_name
+        ?if_generation_match ?if_generation_not_match ?if_metageneration_match
         ?if_metageneration_not_match ?user_project client ~bucket ~name
         (String s)
 

@@ -68,34 +68,37 @@
  (name gcloud-services)
  (synopsis "Hand-written layers over Google APIs for the common tasks")
  (description "Gcloud_storage (gcloud-services.storage): Cloud Storage buckets, objects, resumable uploads and V4 signed URLs, written once over a runner; instances in gcloud-services-lwt, gcloud-services-eio and gcloud-services-async.")
- (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-api (= :version))
-  (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0)) openapi-runtime (ptime (>= 1.1.0))
-  (gcloud-auth-service-account (and (= :version) :with-test))))
-
-(package
- (name gcloud-services-lwt)
- (synopsis "Google service layers with Lwt")
- (description "Gcloud_storage_lwt (gcloud-services-lwt.storage): the service layers over gcloud-lwt, with Lwt streams.")
- (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-api (= :version))
-  (gcloud-lwt (= :version)) (gcloud-services (= :version)) (lwt (>= 5.7.0))
+ (depends (bytesrw (>= 0.1.0)) dune (gcloud (= :version))
+  (gcloud-api (= :version))
   (gcloud-auth-service-account (and (= :version) :with-test))
-  (openapi-lwt-curl :with-test)))
-
-(package
- (name gcloud-services-eio)
- (synopsis "Google service layers with Eio")
- (description "Gcloud_storage_eio (gcloud-services-eio.storage): the service layers over gcloud-eio, with Eio flows.")
- (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-api (= :version))
-  (eio (>= 1.0)) (gcloud-eio (= :version)) (gcloud-services (= :version))
-  (eio_main :with-test)))
+  (jsont (>= 0.4.0)) (ocaml (>= 5.1)) openapi-runtime (ptime (>= 1.1.0))))
 
 (package
  (name gcloud-services-async)
  (synopsis "Google service layers with Async")
  (description "Gcloud_storage_async (gcloud-services-async.storage): the service layers over gcloud-async, with Async pipes.")
- (depends (ocaml (>= 5.1)) dune (async_kernel (>= v0.16)) (gcloud (= :version))
-  (gcloud-api (= :version)) (gcloud-async (= :version))
-  (gcloud-services (= :version)) (async_unix :with-test)))
+ (depends (async_kernel (>= v0.16)) (async_unix :with-test) dune
+  (gcloud (= :version)) (gcloud-api (= :version)) (gcloud-async (= :version))
+  (gcloud-auth-service-account (and (= :version) :with-test))
+  (gcloud-services (= :version)) (ocaml (>= 5.1))))
+
+(package
+ (name gcloud-services-eio)
+ (synopsis "Google service layers with Eio")
+ (description "Gcloud_storage_eio (gcloud-services-eio.storage): the service layers over gcloud-eio, with Eio flows.")
+ (depends dune (eio (>= 1.0)) (eio_main :with-test) (gcloud (= :version))
+  (gcloud-api (= :version))
+  (gcloud-auth-service-account (and (= :version) :with-test))
+  (gcloud-eio (= :version)) (gcloud-services (= :version)) (ocaml (>= 5.1))))
+
+(package
+ (name gcloud-services-lwt)
+ (synopsis "Google service layers with Lwt")
+ (description "Gcloud_storage_lwt (gcloud-services-lwt.storage): the service layers over gcloud-lwt, with Lwt streams.")
+ (depends dune (gcloud (= :version)) (gcloud-api (= :version))
+  (gcloud-auth-service-account (and (= :version) :with-test))
+  (gcloud-lwt (= :version)) (gcloud-services (= :version)) (lwt (>= 5.7.0))
+  (ocaml (>= 5.1)) (openapi-lwt-curl :with-test)))
 
 (package
  (name gcloud-gen)

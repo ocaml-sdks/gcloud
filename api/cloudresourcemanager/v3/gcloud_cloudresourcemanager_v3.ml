@@ -47,6 +47,18 @@ module Tag_values = Tag_values
 module V3 = V3
 (** Resource [v3]. *)
 
+(** {1 Endpoints} *)
+
+(** The API's root URL ([https://cloudresourcemanager.googleapis.com/]) and the endpoints its Discovery document lists (none): see [Gcloud_runtime.Endpoint], and the runners' [Client.make ~location]. *)
+let endpoints = Api_endpoints.api
+
+(** The endpoint of [kind] (default [Regional]) for a location, if listed. *)
+let endpoint ?kind location =
+  Gcloud_runtime.Endpoint.url ?kind endpoints location
+
+(** The locations with an endpoint. *)
+let locations = Gcloud_runtime.Endpoint.locations endpoints
+
 (** {1 Schemas} *)
 
 module Audit_log_config_log_type = Schemas_5e4df6d6.Audit_log_config_log_type

@@ -16,6 +16,18 @@ module Projects = struct
   (** Resource [projects.secrets]. *)
 end
 
+(** {1 Endpoints} *)
+
+(** The API's root URL ([https://secretmanager.googleapis.com/]) and the endpoints its Discovery document lists (52 regional, in 52 locations): see [Gcloud_runtime.Endpoint], and the runners' [Client.make ~location]. Requests naming a location ([projects/P/locations/L/...]) go to its regional endpoint: the global one refuses them. *)
+let endpoints = Api_endpoints.api
+
+(** The endpoint of [kind] (default [Regional]) for a location, if listed. *)
+let endpoint ?kind location =
+  Gcloud_runtime.Endpoint.url ?kind endpoints location
+
+(** The locations with an endpoint. *)
+let locations = Gcloud_runtime.Endpoint.locations endpoints
+
 (** {1 Schemas} *)
 
 module Secret_payload = Schemas_f04a4414.Secret_payload

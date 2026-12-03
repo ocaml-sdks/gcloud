@@ -3,7 +3,7 @@ projects/p/secrets/s
 projects/p/locations/europe-west1/secrets/s
 projects/q/secrets/t
 projects/p/secrets/s/versions/3
-regional: https://secretmanager.l1.rep.googleapis.com/
+regional: https://secretmanager.europe-west1.rep.googleapis.com/
 global: https://secretmanager.googleapis.com/
 crc32c of "hello": 2591144780, of 0xff bytes: 1655221059
 == no project

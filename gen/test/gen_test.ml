@@ -470,3 +470,91 @@ let () =
   download (Ex.Files.get_media ~bucket:"b" ~file:"d/e" ());
   download
     (Ex.Files.export_media ~bucket:"b" ~file:"f" ~mime_type:"text/csv" ())
+
+(* Endpoints: the document's, registered by the library; where an
+   operation goes with a location, by name, in another universe. *)
+let () =
+  print_endline "== endpoints";
+  let module E = Gcloud_runtime.Endpoint in
+  let e = Ex.endpoints in
+  Printf.printf "root %s, mtls %s, by name %b\n" (E.root_url e)
+    (Option.value ~default:"-" (E.mtls_root_url e))
+    (E.by_name e);
+  List.iter
+    (fun (x : E.t) ->
+      Printf.printf "  %s %s %s\n" x.location
+        (match x.kind with
+        | Regional -> "regional"
+        | Locational -> "locational")
+        x.url)
+    (E.endpoints e);
+  Printf.printf "locations: %s; locational: %s\n"
+    (String.concat " " Ex.locations)
+    (String.concat " " (E.locations ~kind:Locational e));
+  let show what = function
+    | Some u -> Printf.printf "%s: %s\n" what u
+    | None -> Printf.printf "%s: none\n" what
+  in
+  show "endpoint europe-west1" (Ex.endpoint "europe-west1");
+  show "endpoint europe-west1, locational"
+    (Ex.endpoint ~kind:Locational "europe-west1");
+  show "endpoint asia-east1" (Ex.endpoint "asia-east1");
+  show "registered"
+    (Option.map E.root_url (E.find "https://example.googleapis.com/"));
+  let get = Locations.get ~name:"projects/p/locations/us-east1" () in
+  let base what (op : _ Gcloud_runtime.op) = show what op.base_url in
+  let attempt what f =
+    match f () with
+    | op -> base what op
+    | exception Invalid_argument m ->
+        Printf.printf "%s: Invalid_argument %s\n" what m
+  in
+  base "get" get;
+  attempt "at europe-west1" (fun () -> E.at "europe-west1" get);
+  attempt "at europe-west1, locational" (fun () ->
+      E.at ~kind:Locational "europe-west1" get);
+  attempt "at asia-east1" (fun () -> E.at "asia-east1" get);
+  attempt "at, not a root URL" (fun () ->
+      E.at "europe-west1" { get with base_url = Some "https://other.example/" });
+  attempt "resolve (not by name)" (fun () -> E.resolve get);
+  attempt "resolve, the client's location" (fun () ->
+      E.resolve ~location:"europe-west1" get);
+  attempt "resolve, a location without endpoint" (fun () ->
+      E.resolve ~location:"asia-east1" get);
+  attempt "resolve, after at" (fun () ->
+      E.resolve ~location:"europe-west1" (E.at "us-east1" get));
+  (* An API whose located resources are on their regional endpoint. *)
+  let by_name =
+    E.api ~root_url:"https://byname.googleapis.com/" ~by_name:true
+      [
+        {
+          location = "europe-west1";
+          url = "https://byname.europe-west1.rep.googleapis.com/";
+          kind = Regional;
+        };
+      ]
+  in
+  ignore by_name;
+  let op path =
+    Gcloud_runtime.make ~meth:`GET ~base_url:"https://byname.googleapis.com/"
+      ~path ~response:Gcloud_runtime.Empty ()
+  in
+  attempt "by name, located" (fun () ->
+      E.resolve (op "/v1/projects/p/locations/europe-west1/secrets/s"));
+  attempt "by name, located, the client elsewhere" (fun () ->
+      E.resolve ~location:"us-east1"
+        (op "/v1/projects/p/locations/europe-west1/secrets/s"));
+  attempt "by name, global" (fun () ->
+      E.resolve (op "/v1/projects/p/secrets/s"));
+  attempt "by name, global, the client in europe-west1" (fun () ->
+      E.resolve ~location:"europe-west1" (op "/v1/projects/p/secrets/s"));
+  attempt "by name, locations/global" (fun () ->
+      E.resolve (op "/v1/projects/p/locations/global/secrets/s"));
+  attempt "by name, a location without endpoint" (fun () ->
+      E.resolve (op "/v1/projects/p/locations/mars-north1/secrets/s"));
+  attempt "universe example.goog" (fun () ->
+      E.universe "example.goog" (E.resolve ~location:"europe-west1" get));
+  attempt "universe googleapis.com" (fun () -> E.universe "googleapis.com" get);
+  attempt "universe, another host" (fun () ->
+      E.universe "example.goog"
+        { get with base_url = Some "http://localhost:8085/" })

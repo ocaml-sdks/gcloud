@@ -39,11 +39,13 @@ module Client = struct
     credentials : credentials;
     quota_project : string option;
     project : string option;
+    location : string option;
+    universe_domain : string;
     allow_http : bool;
   }
 
   let make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?quota_project
-      ?project ?(allow_http = false) auth =
+      ?project ?location ?universe_domain ?(allow_http = false) auth =
     {
       allow_http;
       runner =
@@ -52,10 +54,18 @@ module Client = struct
       credentials = Static auth;
       quota_project;
       project;
+      location;
+      universe_domain =
+        (match universe_domain with
+        | Some u -> u
+        | None -> (
+            match Sys.getenv_opt "GOOGLE_CLOUD_UNIVERSE_DOMAIN" with
+            | Some u when u <> "" -> u
+            | _ -> Gcloud_runtime.Endpoint.default_universe));
     }
 
   let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache ?project
-      ?(allow_http = false) c =
+      ?location ?(allow_http = false) c =
     {
       allow_http;
       runner =
@@ -64,10 +74,12 @@ module Client = struct
       credentials = Provider c;
       quota_project = None;
       project;
+      location;
+      universe_domain = Auth.universe_domain c;
     }
 
   let default ?base_url ?timeout ?retry ?log ?user_agent ?cache ?allow_http
-      ?trust_urls ?universe_domain ?scopes ?quota_project ?project
+      ?trust_urls ?universe_domain ?scopes ?quota_project ?project ?location
       ?signer_of_pem () =
     Deferred.map
       (Auth.default (http ?log ?user_agent ()) ?trust_urls ?universe_domain
@@ -75,7 +87,7 @@ module Client = struct
       ~f:(function
         | Ok c ->
             of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache
-              ?project ?allow_http c
+              ?project ?location ?allow_http c
         | Error e -> raise (Gcloud_runtime.Error (Gcloud_runtime.Auth e)))
 
   let credentials c =
@@ -104,6 +116,15 @@ let static (client : Client.t) auth op =
   | Some p -> Gcloud_runtime.with_headers [ ("x-goog-user-project", p) ] op
   | None -> op
 
+(* The operation's endpoint (Gcloud_runtime.Endpoint.resolve: by its
+   resource name's location, the client's location) and universe; not with
+   a client's base URL (an emulator's), which replaces it anyway. *)
+let locate (client : Client.t) op =
+  if (R.Client.config client.runner).base_url <> None then op
+  else
+    Gcloud_runtime.Endpoint.universe client.universe_domain
+      (Gcloud_runtime.Endpoint.resolve ?location:client.location op)
+
 (* No credentials over plain http to another machine, unless allowed. *)
 let check_http (client : Client.t) op =
   match client.credentials with
@@ -113,11 +134,17 @@ let check_http (client : Client.t) op =
         ~allow:client.allow_http
         ?base_url:(R.Client.config client.runner).base_url op
 
+(* What [run] and media requests send: located, then checked. *)
+let prepare client op =
+  let op = locate client op in
+  check_http client op;
+  op
+
 let run ?timeout ?retry ?idempotent ?headers ?on_response (client : Client.t) op
     =
-  match check_http client op with
+  match prepare client op with
   | exception e -> Io.fail e
-  | () -> (
+  | op -> (
       let send op =
         result (fun () ->
             R.Client.run ?timeout ?retry ?idempotent ?headers ?on_response
@@ -207,9 +234,9 @@ let runner_errors f =
 
 (* [send op] with the client's credentials, as [run] sends requests. *)
 let authorised (client : Client.t) send op =
-  match check_http client op with
+  match prepare client op with
   | exception e -> Io.fail e
-  | () -> (
+  | op -> (
       match client.credentials with
       | Static auth -> runner_errors (fun () -> send (static client auth op))
       | Provider c ->
@@ -260,12 +287,14 @@ module Media = struct
             else r)
       in
       match
+        let op = locate client op in
         if credentials then
           Gcloud_runtime.check_plain_http ~what:"Gcloud_async"
-            ~allow:client.allow_http op
+            ~allow:client.allow_http op;
+        op
       with
       | exception e -> Io.fail e
-      | () -> (
+      | op -> (
           match client.credentials with
           | Provider _ when credentials -> authorised client send op
           | Static _ when credentials ->

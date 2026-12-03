@@ -68,6 +68,95 @@ val check_plain_http :
     the operation would go over plain [http] to another machine, unless
     [allow]: how the runners refuse it. *)
 
+(** {1 Endpoints}
+
+    Each API has a global root URL ([https://secretmanager.googleapis.com/]),
+    which its operations carry; 78 APIs also list regional or locational
+    endpoints in their Discovery documents. A generated library describes
+    its API with an {!Endpoint.api} ([Gcloud_secretmanager_v1.endpoints]),
+    registered when its operations' modules are initialised, so that the
+    runners find it from an operation's root URL. *)
+module Endpoint : sig
+  type kind =
+    | Regional
+        (** [S.L.rep.googleapis.com]: requests are served in the location
+            and never re-routed (data residency; for Pub/Sub, the topic's
+            message storage policy must allow the region, with
+            [enforceInTransit]). *)
+    | Locational
+        (** [L-S.googleapis.com] (Cloud Run, Composer, Vertex AI): routed
+            to the location, without the regional endpoints' guarantees. *)
+
+  type t = { location : string; url : string; kind : kind }
+  (** An endpoint as the Discovery document lists it ([kind] from its
+      description). *)
+
+  type api
+  (** An API's root URL and endpoints. *)
+
+  val api :
+    root_url:string -> ?mtls_root_url:string -> ?by_name:bool -> t list -> api
+  (** Generated code's: describes an API, and registers it (versions of an
+      API sharing a root URL are merged). [by_name] (default [false]): the
+      API serves resources of a location ([projects/P/locations/L/...]) on
+      that location's regional endpoint only (Secret Manager), so that
+      {!resolve} sends such requests there. *)
+
+  val root_url : api -> string
+
+  val mtls_root_url : api -> string option
+  (** Listed, not used: mTLS is not supported. *)
+
+  val by_name : api -> bool
+  val endpoints : api -> t list
+
+  val locations : ?kind:kind -> api -> string list
+  (** The locations with an endpoint (of [kind]), sorted. *)
+
+  val url : ?kind:kind -> api -> string -> string option
+  (** The endpoint of [kind] (default [Regional]) for a location, if the
+      API lists one. Of several (Datastore's [batch-] hosts, Vertex AI's
+      [-preprod]), the service's own ([S.L.rep.googleapis.com],
+      [L-S.googleapis.com]). *)
+
+  val find : string -> api option
+  (** The registered API of a root URL. *)
+
+  val at : ?kind:kind -> string -> 'a op -> 'a op
+  (** [at l op]: [op] sent to its API's endpoint of [kind] (default
+      [Regional]) for location [l], e.g. [at "europe-west1" (Topics.publish
+      ...)]. Raises [Invalid_argument] if [op]'s base URL is not a
+      registered root URL or its API lists no such endpoint. A client's
+      [base_url] (an emulator's) still replaces it. *)
+
+  val location_of_path : string -> string option
+  (** [L] in [.../locations/L/...] (the first such segment; not [global]
+      nor [-]). *)
+
+  val resolve : ?location:string -> 'a op -> 'a op
+  (** Where a runner sends an operation whose base URL is a registered root
+      URL (others are left alone, e.g. after {!at}): for an API [by_name],
+      the regional endpoint of the location in its path if listed, else
+      the root URL, whatever [location] (Secret Manager serves its global
+      secrets on the global endpoint only, and its regional ones on their
+      regional endpoint only: checked live); for other APIs, with
+      [location] (a client's), its API's regional endpoint there,
+      [Invalid_argument] if it lists none (no silent fallback to the
+      global endpoint: give a client without [location] to such APIs);
+      else unchanged. *)
+
+  val default_universe : string
+  (** [googleapis.com]. *)
+
+  val in_universe : string -> string -> string
+  (** [in_universe u url]: a URL whose host ends in [.googleapis.com], with
+      that domain replaced by [u] ([https://pubsub.example.goog/] in
+      universe [example.goog]); others unchanged. *)
+
+  val universe : string -> 'a op -> 'a op
+  (** The operation's base URL {!in_universe}. *)
+end
+
 (** {1 Formats}
 
     Google's string formats, as the generated types have them (PLAN 6.7):

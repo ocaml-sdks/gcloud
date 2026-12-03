@@ -8,6 +8,13 @@
   "title": "Example API",
   "description": "A synthetic API for the generator test.",
   "rootUrl": "https://example.googleapis.com/",
+  "mtlsRootUrl": "https://example.mtls.googleapis.com/",
+  "endpoints": [
+    {"description": "Regional Endpoint", "endpointUrl": "https://batch-example.europe-west1.rep.googleapis.com/", "location": "europe-west1"},
+    {"description": "Regional Endpoint", "endpointUrl": "https://example.europe-west1.rep.googleapis.com/", "location": "europe-west1"},
+    {"description": "Locational Endpoint", "endpointUrl": "https://europe-west1-example.googleapis.com/", "location": "europe-west1"},
+    {"description": "Regional Endpoint", "endpointUrl": "https://example.us-east1.rep.googleapis.com/", "location": "us-east1"}
+  ],
   "servicePath": "",
   "batchPath": "batch",
   "parameters": {

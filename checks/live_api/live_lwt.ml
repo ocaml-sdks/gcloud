@@ -26,5 +26,11 @@ let () =
 
     let wait op = Gcloud_lwt.Operation.wait ~deadline:300. client op
     let sleep = Lwt_unix.sleep
+
+    let run_in ~location op =
+      Gcloud_lwt.run
+        (Gcloud_lwt.Client.of_credentials ~location
+           (Option.get (Gcloud_lwt.Client.credentials client)))
+        op
   end) in
   exit (Lwt_main.run (S.main ()))

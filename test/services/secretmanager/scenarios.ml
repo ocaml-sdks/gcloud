@@ -51,14 +51,15 @@ module Make (R : RUNNER) = struct
     pr "%s" (Sm.secret_name ~location:"europe-west1" ~project "s");
     pr "%s" (Sm.secret_name ~project "projects/q/secrets/t");
     pr "%s" (Sm.version_name "projects/p/secrets/s" "3");
-    let op =
-      V1.Projects.Secrets.get ~name:"projects/p/locations/l1/secrets/s" ()
+    (* Where the runners send them (Gcloud_runtime.Endpoint.resolve). *)
+    let where name =
+      Option.value ~default:"-"
+        (Gcloud_runtime.Endpoint.resolve
+           (V1.Projects.Locations.Secrets.get ~name ()))
+          .base_url
     in
-    pr "regional: %s"
-      (Option.value ~default:"-"
-         (R.regional "projects/p/locations/l1/secrets/s" op).base_url);
-    pr "global: %s"
-      (Option.value ~default:"-" (R.regional "projects/p/secrets/s" op).base_url);
+    pr "regional: %s" (where "projects/p/locations/europe-west1/secrets/s");
+    pr "global: %s" (where "projects/p/secrets/s");
     pr "crc32c of \"hello\": %Lu, of 0xff bytes: %Lu" (Sm.crc32c "hello")
       (Sm.crc32c (String.make 32 '\xff'));
     pr "== no project";

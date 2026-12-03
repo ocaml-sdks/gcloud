@@ -191,7 +191,8 @@ module Make (R : RUNNER) = struct
                ~name:(Sm.secret_name ~location ~project id)
                ()))
     in
-    pr "the generated get, on the global endpoint: %s" (describe r);
+    pr "the generated get (to the regional endpoint by name): %s" (describe r);
+    check "the generated get" (Result.is_ok r);
     let* () = R.delete ~project ~location c id in
     let* b = R.exists ~project ~location c id in
     check "deleted" (not b);

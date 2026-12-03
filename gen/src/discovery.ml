@@ -123,6 +123,11 @@ and upload = {
    plain; optional, message, oneof: option), and an enum's value 0. *)
 type presence = { cls : string; zero : string option }
 
+(* An endpoint the document lists ([endpoints]): its location, URL, and
+   whether it is locational ([L-S.googleapis.com], "Locational Endpoint")
+   rather than regional. *)
+type endpoint = { location : string; url : string; locational : bool }
+
 type t = {
   name : string;  (** storage *)
   version : string;  (** v1 *)
@@ -130,6 +135,8 @@ type t = {
   description : string;
   revision : string;
   root_url : string;
+  mtls_root_url : string option;
+  endpoints : endpoint list;
   schemas : (string * json) list;
       (** OpenAPI schemas, shared by the groups, by their new names *)
   renamed : (string * string) list;  (** Discovery name, new name *)
@@ -1235,6 +1242,23 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
     description = get "description";
     revision = get "revision";
     root_url;
+    mtls_root_url = str "mtlsRootUrl" doc;
+    endpoints =
+      (match member "endpoints" doc with
+      | Some (`List l) ->
+          List.filter_map
+            (fun e ->
+              match (str "location" e, str "endpointUrl" e) with
+              | Some location, Some url ->
+                  let locational =
+                    match str "description" e with
+                    | Some d -> String.lowercase_ascii d = "locational endpoint"
+                    | None -> false
+                  in
+                  Some { location; url; locational }
+              | _ -> None)
+            l
+      | _ -> []);
     schemas = List.map (fun (n, s) -> (n, schema ~rename s)) schemas;
     renamed = List.filter (fun (n, r) -> n <> r) renamed;
     groups = List.rev !groups;

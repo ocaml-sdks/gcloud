@@ -22,6 +22,18 @@ module Projects = struct
   (** Resource [projects.topics]. *)
 end
 
+(** {1 Endpoints} *)
+
+(** The API's root URL ([https://pubsub.googleapis.com/]) and the endpoints its Discovery document lists (47 regional, in 47 locations): see [Gcloud_runtime.Endpoint], and the runners' [Client.make ~location]. *)
+let endpoints = Api_endpoints.api
+
+(** The endpoint of [kind] (default [Regional]) for a location, if listed. *)
+let endpoint ?kind location =
+  Gcloud_runtime.Endpoint.url ?kind endpoints location
+
+(** The locations with an endpoint. *)
+let locations = Gcloud_runtime.Endpoint.locations endpoints
+
 (** {1 Schemas} *)
 
 module Unstructured_inference = Schemas_5ec9d213.Unstructured_inference

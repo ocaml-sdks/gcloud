@@ -47,6 +47,18 @@ end
 module Rapid_caches = Rapid_caches
 (** Resource [rapidCaches]. *)
 
+(** {1 Endpoints} *)
+
+(** The API's root URL ([https://storage.googleapis.com/]) and the endpoints its Discovery document lists (45 regional, in 45 locations): see [Gcloud_runtime.Endpoint], and the runners' [Client.make ~location]. *)
+let endpoints = Api_endpoints.api
+
+(** The endpoint of [kind] (default [Regional]) for a location, if listed. *)
+let endpoint ?kind location =
+  Gcloud_runtime.Endpoint.url ?kind endpoints location
+
+(** The locations with an endpoint. *)
+let locations = Gcloud_runtime.Endpoint.locations endpoints
+
 (** {1 Schemas} *)
 
 module Advance_relocate_bucket_operation_request =

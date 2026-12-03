@@ -24,7 +24,9 @@ runner: `Gcloud_secretmanager_lwt`, `Gcloud_secretmanager_eio`,
 - **Regional secrets**: `~location:"europe-west1"` (or a full name
   `projects/P/locations/L/secrets/S`): requests go to the location's
   endpoint, `https://secretmanager.L.rep.googleapis.com/` (the global one
-  refuses them).
+  refuses them): the runners send every Secret Manager request naming a
+  location there (`Gcloud_runtime.Endpoint.resolve`), the generated
+  layer's too.
 - **Errors**: `is_not_found`, `is_already_exists`, `is_failed_precondition`
   (a disabled or destroyed version, a stale etag).
 
@@ -59,13 +61,12 @@ let%bind password = Gcloud_secretmanager_async.get client "db-password" in
 ## The generated layer
 
 IAM, rotation, annotations, version aliases, customer-managed keys:
-`Gcloud_secretmanager_v1`, run with the same client; `resolve` gives a
-secret's full name and `regional name op` sends an operation of
-`Projects.Locations` to its location's endpoint:
+`Gcloud_secretmanager_v1`, run with the same client (a regional
+secret's operations go to its endpoint by themselves); `resolve` gives a
+secret's full name:
 
 ```ocaml
 let* name = Gcloud_secretmanager_lwt.resolve ~location:"europe-west1" client "s" in
 Gcloud_lwt.run client
-  (Gcloud_secretmanager_lwt.regional name
-     (Gcloud_secretmanager_v1.Projects.Locations.Secrets.get_iam_policy ~resource:name ()))
+  (Gcloud_secretmanager_v1.Projects.Locations.Secrets.get_iam_policy ~resource:name ())
 ```

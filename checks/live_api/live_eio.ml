@@ -24,6 +24,13 @@ let () =
 
       let wait op = Gcloud_eio.Operation.wait ~deadline:300. client op
       let sleep d = Eio.Time.sleep (Eio.Stdenv.clock env) d
+
+      let run_in ~location op =
+        Gcloud_eio.run
+          (Gcloud_eio.Client.of_credentials ~location
+             (Option.get (Gcloud_eio.Client.credentials client))
+             conn)
+          op
     end) in
     S.main ()
   in

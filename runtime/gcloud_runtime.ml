@@ -141,6 +141,164 @@ let check_plain_http ~what ~allow ?base_url op =
              what h)
     | None -> ()
 
+(* Endpoints: an API's root URL and the regional and locational endpoints
+   its Discovery document lists, registered by the generated library when
+   its operations' modules are initialised, so that runners find them from
+   an operation's base URL (its root URL). *)
+module Endpoint = struct
+  type kind = Regional | Locational
+  type t = { location : string; url : string; kind : kind }
+
+  type api = {
+    root_url : string;
+    mtls_root_url : string option;
+    by_name : bool;
+    endpoints : t list;
+  }
+
+  let registry : (string, api) Hashtbl.t = Hashtbl.create 16
+  let lock = Mutex.create ()
+
+  let locked f =
+    Mutex.lock lock;
+    Fun.protect ~finally:(fun () -> Mutex.unlock lock) f
+
+  (* Versions of one API share a root URL: their endpoints are merged. *)
+  let register a =
+    locked (fun () ->
+        match Hashtbl.find_opt registry a.root_url with
+        | None -> Hashtbl.replace registry a.root_url a
+        | Some old ->
+            Hashtbl.replace registry a.root_url
+              {
+                old with
+                by_name = old.by_name || a.by_name;
+                endpoints =
+                  old.endpoints
+                  @ List.filter
+                      (fun e -> not (List.mem e old.endpoints))
+                      a.endpoints;
+              })
+
+  let api ~root_url ?mtls_root_url ?(by_name = false) endpoints =
+    let a = { root_url; mtls_root_url; by_name; endpoints } in
+    register a;
+    a
+
+  let root_url a = a.root_url
+  let mtls_root_url a = a.mtls_root_url
+  let by_name a = a.by_name
+  let endpoints a = a.endpoints
+  let find root = locked (fun () -> Hashtbl.find_opt registry root)
+
+  let locations ?kind a =
+    List.sort_uniq compare
+      (List.filter_map
+         (fun e ->
+           match kind with
+           | Some k when k <> e.kind -> None
+           | _ -> Some e.location)
+         a.endpoints)
+
+  (* The service's own label (secretmanager), from the root URL's host. *)
+  let service a =
+    match parse_url a.root_url with
+    | Some u -> List.hd (String.split_on_char '.' u.host)
+    | None -> ""
+
+  (* Of several endpoints for one location and kind (Datastore's batch-,
+     Vertex AI's -preprod), the service's own: S.L.rep.* or L-S.*. *)
+  let url ?(kind = Regional) a location =
+    let candidates =
+      List.filter (fun e -> e.location = location && e.kind = kind) a.endpoints
+    in
+    let own e =
+      let s = service a in
+      match parse_url e.url with
+      | Some u ->
+          String.starts_with ~prefix:(s ^ "." ^ location ^ ".") u.host
+          || String.starts_with ~prefix:(location ^ "-" ^ s ^ ".") u.host
+      | None -> false
+    in
+    match List.find_opt own candidates with
+    | Some e -> Some e.url
+    | None -> Option.map (fun e -> e.url) (List.nth_opt candidates 0)
+
+  let kind_name = function Regional -> "regional" | Locational -> "locational"
+
+  let no_endpoint ~what ~kind a location =
+    invalid_arg
+      (Printf.sprintf "%s: %s lists no %s endpoint for %s%s" what a.root_url
+         (kind_name kind) location
+         (match locations ~kind a with
+         | [] -> ""
+         | l -> " (it has: " ^ String.concat ", " l ^ ")"))
+
+  let at ?(kind = Regional) location (op : _ op) =
+    let what = "Gcloud_runtime.Endpoint.at" in
+    match Option.bind op.base_url find with
+    | None ->
+        invalid_arg
+          (Printf.sprintf "%s: %s is not an API's root URL" what
+             (Option.value ~default:"no base URL" op.base_url))
+    | Some a -> (
+        match url ~kind a location with
+        | Some u -> { op with base_url = Some u }
+        | None -> no_endpoint ~what ~kind a location)
+
+  (* The location of a resource name in a path: the segment after the
+     first "locations" (not global, not "-"). *)
+  let location_of_path path =
+    let rec go = function
+      | "locations" :: l :: _ when l <> "" && l <> "global" && l <> "-" ->
+          Some l
+      | _ :: rest -> go rest
+      | [] -> None
+    in
+    go (String.split_on_char '/' path)
+
+  let resolve ?location (op : _ op) =
+    match Option.bind op.base_url find with
+    | None -> op (* not an API's root: another endpoint, a session URI *)
+    | Some a -> (
+        if a.by_name then
+          (* Its global resources are on the global endpoint only (Secret
+             Manager: live), whatever the client's location. *)
+          match
+            Option.bind (location_of_path op.path) (url ~kind:Regional a)
+          with
+          | Some u -> { op with base_url = Some u }
+          | None -> op
+        else
+          match location with
+          | None -> op
+          | Some l -> (
+              match url ~kind:Regional a l with
+              | Some u -> { op with base_url = Some u }
+              | None ->
+                  no_endpoint ~what:"the client's ~location" ~kind:Regional a l)
+        )
+
+  let default_universe = "googleapis.com"
+
+  let in_universe universe u =
+    if universe = default_universe then u
+    else
+      match parse_url u with
+      | Some p when String.ends_with ~suffix:("." ^ default_universe) p.host ->
+          let host =
+            String.sub p.host 0
+              (String.length p.host - String.length default_universe)
+            ^ universe
+          in
+          url_origin { p with host } ^ p.target
+      | _ -> u
+
+  let universe universe (op : _ op) =
+    if universe = default_universe then op
+    else { op with base_url = Option.map (in_universe universe) op.base_url }
+end
+
 (* Formats (PLAN 6.7): date-time and date are Openapi_runtime's;
    google-duration and google-fieldmask, protobuf's JSON mapping of
    Duration and FieldMask, are here. *)

@@ -34,6 +34,18 @@ end
 module V1 = V1
 (** Resource [v1]. *)
 
+(** {1 Endpoints} *)
+
+(** The API's root URL ([https://sts.googleapis.com/]) and the endpoints its Discovery document lists (48 regional, in 48 locations): see [Gcloud_runtime.Endpoint], and the runners' [Client.make ~location]. *)
+let endpoints = Api_endpoints.api
+
+(** The endpoint of [kind] (default [Regional]) for a location, if listed. *)
+let endpoint ?kind location =
+  Gcloud_runtime.Endpoint.url ?kind endpoints location
+
+(** The locations with an endpoint. *)
+let locations = Gcloud_runtime.Endpoint.locations endpoints
+
 (** {1 Schemas} *)
 
 module Expr = Schemas_unused.Expr

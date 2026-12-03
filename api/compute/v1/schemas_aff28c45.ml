@@ -45,7 +45,10 @@ module Awsv4_signature = struct
         Gcloud_runtime.Patch.value "originRegion" Jsont.string origin_region;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_balancing_mode = struct
@@ -427,7 +430,10 @@ module Cache_key_policy = struct
           (Jsont.list Jsont.string) query_string_whitelist;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_cdn_policy_cache_mode = struct
@@ -621,7 +627,12 @@ module Backend_service_cdn_policy = struct
           signed_url_key_names;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [ List.map (List.cons "cacheKeyPolicy") Cache_key_policy.patch_read_only ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Circuit_breakers = struct
@@ -693,7 +704,10 @@ module Circuit_breakers = struct
         Gcloud_runtime.Patch.value "maxRetries" Jsont.int max_retries;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_compression_mode = struct
@@ -738,7 +752,10 @@ module Connection_draining = struct
           draining_timeout_sec;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module
@@ -866,7 +883,10 @@ module Backend_service_connection_tracking_policy = struct
           tracking_mode;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Consistent_hash_load_balancer_settings_http_cookie = struct
@@ -905,7 +925,12 @@ module Consistent_hash_load_balancer_settings_http_cookie = struct
           ttl;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [ List.map (List.cons "ttl") Schemas_8d29f933.Duration.patch_read_only ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Consistent_hash_load_balancer_settings = struct
@@ -951,7 +976,15 @@ module Consistent_hash_load_balancer_settings = struct
           minimum_ring_size;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [
+        List.map (List.cons "httpCookie")
+          Consistent_hash_load_balancer_settings_http_cookie.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_custom_metric = struct
@@ -1025,7 +1058,10 @@ module Backend_service_dynamic_forwarding_forward_proxy = struct
           proxy_mode;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_dynamic_forwarding_ip_port_selection = struct
@@ -1050,7 +1086,10 @@ module Backend_service_dynamic_forwarding_ip_port_selection = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "enabled" Jsont.bool enabled ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_dynamic_forwarding = struct
@@ -1093,7 +1132,18 @@ module Backend_service_dynamic_forwarding = struct
           ip_port_selection;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [
+        List.map (List.cons "forwardProxy")
+          Backend_service_dynamic_forwarding_forward_proxy.patch_read_only;
+        List.map
+          (List.cons "ipPortSelection")
+          Backend_service_dynamic_forwarding_ip_port_selection.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_external_managed_migration_state = struct
@@ -1170,7 +1220,10 @@ module Backend_service_failover_policy = struct
         Gcloud_runtime.Patch.value "failoverRatio" Jsont.number failover_ratio;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_ha_policy_fast_ip_move = struct
@@ -1212,7 +1265,10 @@ module Backend_service_ha_policy_leader_network_endpoint = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "instance" Jsont.string instance ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_ha_policy_leader = struct
@@ -1251,7 +1307,16 @@ module Backend_service_ha_policy_leader = struct
           network_endpoint;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [
+        List.map
+          (List.cons "networkEndpoint")
+          Backend_service_ha_policy_leader_network_endpoint.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_ha_policy = struct
@@ -1288,7 +1353,15 @@ module Backend_service_ha_policy = struct
           Backend_service_ha_policy_leader.patch_jsont leader;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [
+        List.map (List.cons "leader")
+          Backend_service_ha_policy_leader.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_iap = struct
@@ -1350,10 +1423,10 @@ module Backend_service_iap = struct
           oauth2_client_secret;
       ]
 
+  let patch_read_only = [ [ "oauth2ClientSecretSha256" ] ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:[ [ "oauth2ClientSecretSha256" ] ]
-      jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_ip_address_selection_policy = struct
@@ -1710,7 +1783,10 @@ module Backend_service_log_config = struct
         Gcloud_runtime.Patch.value "sampleRate" Jsont.number sample_rate;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module
@@ -1782,7 +1858,10 @@ struct
         Gcloud_runtime.Patch.value "spilloverRatio" Jsont.number spillover_ratio;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_network_pass_through_lb_traffic_policy = struct
@@ -1818,7 +1897,17 @@ module Backend_service_network_pass_through_lb_traffic_policy = struct
           .patch_jsont zonal_affinity;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [
+        List.map
+          (List.cons "zonalAffinity")
+          Backend_service_network_pass_through_lb_traffic_policy_zonal_affinity
+          .patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_orchestration_info = struct
@@ -1842,7 +1931,10 @@ module Backend_service_orchestration_info = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "resourceUri" Jsont.string resource_uri ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Outlier_detection = struct
@@ -1980,7 +2072,18 @@ module Outlier_detection = struct
           success_rate_stdev_factor;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [
+        List.map
+          (List.cons "baseEjectionTime")
+          Schemas_8d29f933.Duration.patch_read_only;
+        List.map (List.cons "interval")
+          Schemas_8d29f933.Duration.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_params = struct
@@ -2008,7 +2111,10 @@ module Backend_service_params = struct
           resource_manager_tags;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_protocol = struct
@@ -2095,7 +2201,16 @@ module Security_settings = struct
           subject_alt_names;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [
+        List.map
+          (List.cons "awsV4Authentication")
+          Awsv4_signature.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_session_affinity = struct
@@ -2176,7 +2291,12 @@ module Backend_service_http_cookie = struct
           ttl;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [ List.map (List.cons "ttl") Schemas_8d29f933.Duration.patch_read_only ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Subsetting_policy = struct
@@ -2217,7 +2337,10 @@ module Subsetting = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "policy" Subsetting_policy.jsont policy ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_tls_settings_subject_alt_name = struct
@@ -2290,7 +2413,10 @@ module Backend_service_tls_settings = struct
           subject_alt_names;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_used_by = struct
@@ -2862,17 +2988,59 @@ module Backend_service = struct
           Backend_service_tls_settings.patch_jsont tls_settings;
       ]
 
+  let patch_read_only =
+    List.concat
+      [
+        [ [ "creationTimestamp" ]; [ "kind" ]; [ "region" ]; [ "usedBy" ] ];
+        List.map (List.cons "cdnPolicy")
+          Backend_service_cdn_policy.patch_read_only;
+        List.map (List.cons "circuitBreakers") Circuit_breakers.patch_read_only;
+        List.map
+          (List.cons "connectionDraining")
+          Connection_draining.patch_read_only;
+        List.map
+          (List.cons "connectionTrackingPolicy")
+          Backend_service_connection_tracking_policy.patch_read_only;
+        List.map
+          (List.cons "consistentHash")
+          Consistent_hash_load_balancer_settings.patch_read_only;
+        List.map
+          (List.cons "dynamicForwarding")
+          Backend_service_dynamic_forwarding.patch_read_only;
+        List.map
+          (List.cons "failoverPolicy")
+          Backend_service_failover_policy.patch_read_only;
+        List.map (List.cons "haPolicy")
+          Backend_service_ha_policy.patch_read_only;
+        List.map (List.cons "iap") Backend_service_iap.patch_read_only;
+        List.map (List.cons "logConfig")
+          Backend_service_log_config.patch_read_only;
+        List.map
+          (List.cons "maxStreamDuration")
+          Schemas_8d29f933.Duration.patch_read_only;
+        List.map
+          (List.cons "networkPassThroughLbTrafficPolicy")
+          Backend_service_network_pass_through_lb_traffic_policy.patch_read_only;
+        List.map
+          (List.cons "orchestrationInfo")
+          Backend_service_orchestration_info.patch_read_only;
+        List.map
+          (List.cons "outlierDetection")
+          Outlier_detection.patch_read_only;
+        List.map (List.cons "params") Backend_service_params.patch_read_only;
+        List.map
+          (List.cons "securitySettings")
+          Security_settings.patch_read_only;
+        List.map
+          (List.cons "strongSessionAffinityCookie")
+          Backend_service_http_cookie.patch_read_only;
+        List.map (List.cons "subsetting") Subsetting.patch_read_only;
+        List.map (List.cons "tlsSettings")
+          Backend_service_tls_settings.patch_read_only;
+      ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
-        [
-          [ "creationTimestamp" ];
-          [ "iap"; "oauth2ClientSecretSha256" ];
-          [ "kind" ];
-          [ "region" ];
-          [ "usedBy" ];
-        ]
-      jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_service_group_health = struct

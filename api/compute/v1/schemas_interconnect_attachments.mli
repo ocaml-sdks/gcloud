@@ -178,16 +178,19 @@ module Interconnect_attachment_l2_forwarding_geneve_header : sig
   (** A {!type-t}, from its fields. *)
 
   type patch = private Jsont.json
-  (** A JSON merge patch of a {!type-t}. *)
+  (** A JSON merge patch (RFC 7396) of a {!type-t}. *)
 
   val patch_jsont : patch Jsont.t
   (** JSON codec of patches. *)
 
   val patch : ?vni:Gcloud_runtime.Uint32.t option -> unit -> patch
-  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+  (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. Read-only members, of nested objects too (not inside arrays or maps, sent whole), are left out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
+
+  val patch_read_only : string list list
+  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
 end
 
 (** L2 Interconnect Attachment related configuration.
@@ -233,7 +236,7 @@ Unset field (null-value) indicates the unmatched packet should be dropped. *)
   (** A {!type-t}, from its fields. *)
 
   type patch = private Jsont.json
-  (** A JSON merge patch of a {!type-t}. *)
+  (** A JSON merge patch (RFC 7396) of a {!type-t}. *)
 
   val patch_jsont : patch Jsont.t
   (** JSON codec of patches. *)
@@ -250,10 +253,13 @@ Unset field (null-value) indicates the unmatched packet should be dropped. *)
     ?tunnel_endpoint_ip_address:string option ->
     unit ->
     patch
-  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+  (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. Read-only members, of nested objects too (not inside arrays or maps, sent whole), are left out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
+
+  val patch_read_only : string list list
+  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
 end
 
 (** Output only. \[Output Only\] The current status of whether or not this interconnect attachment is functional, which can take one of the following values:
@@ -304,7 +310,7 @@ module Interconnect_attachment_params : sig
   (** A {!type-t}, from its fields. *)
 
   type patch = private Jsont.json
-  (** A JSON merge patch of a {!type-t}. *)
+  (** A JSON merge patch (RFC 7396) of a {!type-t}. *)
 
   val patch_jsont : patch Jsont.t
   (** JSON codec of patches. *)
@@ -313,10 +319,13 @@ module Interconnect_attachment_params : sig
     ?resource_manager_tags:string option Gcloud_runtime.String_map.t option ->
     unit ->
     patch
-  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+  (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. Read-only members, of nested objects too (not inside arrays or maps, sent whole), are left out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
+
+  val patch_read_only : string list list
+  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
 end
 
 (** Informational metadata about Partner attachments from Partners to display to customers.  These fields are propagated from PARTNER_PROVIDER attachments to their corresponding PARTNER attachments.
@@ -344,7 +353,7 @@ module Interconnect_attachment_partner_metadata : sig
   (** A {!type-t}, from its fields. *)
 
   type patch = private Jsont.json
-  (** A JSON merge patch of a {!type-t}. *)
+  (** A JSON merge patch (RFC 7396) of a {!type-t}. *)
 
   val patch_jsont : patch Jsont.t
   (** JSON codec of patches. *)
@@ -355,10 +364,13 @@ module Interconnect_attachment_partner_metadata : sig
     ?portal_url:string option ->
     unit ->
     patch
-  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+  (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. Read-only members, of nested objects too (not inside arrays or maps, sent whole), are left out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
+
+  val patch_read_only : string list list
+  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
 end
 
 (** Information for an interconnect attachment when this belongs to an interconnect of type DEDICATED.
@@ -705,7 +717,7 @@ Where both 29 and 30 are allowed, 29 is preferred, because it gives Google Cloud
   (** A {!type-t}, from its fields. *)
 
   type patch = private Jsont.json
-  (** A JSON merge patch of a {!type-t}. *)
+  (** A JSON merge patch (RFC 7396) of a {!type-t}. *)
 
   val patch_jsont : patch Jsont.t
   (** JSON codec of patches. *)
@@ -743,10 +755,13 @@ Where both 29 and 30 are allowed, 29 is preferred, because it gives Google Cloud
     ?vlan_tag8021q:int option ->
     unit ->
     patch
-  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+  (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. Read-only members, of nested objects too (not inside arrays or maps, sent whole), are left out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
+
+  val patch_read_only : string list list
+  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
 end
 
 (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response.

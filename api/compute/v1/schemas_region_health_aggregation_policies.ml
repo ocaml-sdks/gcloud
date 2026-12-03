@@ -145,18 +145,18 @@ module Health_aggregation_policy = struct
           Health_aggregation_policy_policy_type.jsont policy_type;
       ]
 
+  let patch_read_only =
+    [
+      [ "creationTimestamp" ];
+      [ "id" ];
+      [ "kind" ];
+      [ "region" ];
+      [ "selfLink" ];
+      [ "selfLinkWithId" ];
+    ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
-        [
-          [ "creationTimestamp" ];
-          [ "id" ];
-          [ "kind" ];
-          [ "region" ];
-          [ "selfLink" ];
-          [ "selfLinkWithId" ];
-        ]
-      jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Health_aggregation_policies_scoped_list_warning_code = struct

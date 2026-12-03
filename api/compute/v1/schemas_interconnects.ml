@@ -97,7 +97,10 @@ struct
           bandwidth_percentages;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Interconnect_application_aware_interconnect_strict_priority_policy =
@@ -191,7 +194,17 @@ module Interconnect_application_aware_interconnect = struct
           .jsont strict_priority_policy;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [
+        List.map
+          (List.cons "bandwidthPercentagePolicy")
+          Interconnect_application_aware_interconnect_bandwidth_percentage_policy
+          .patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Interconnect_available_features_item = struct
@@ -491,7 +504,10 @@ module Interconnect_macsec = struct
           pre_shared_keys;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Interconnect_operational_status = struct
@@ -537,7 +553,10 @@ module Interconnect_params = struct
           resource_manager_tags;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Interconnect_requested_features_item = struct
@@ -948,9 +967,9 @@ module Interconnect = struct
         Gcloud_runtime.Patch.value "subzone" Interconnect_subzone.jsont subzone;
       ]
 
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
+  let patch_read_only =
+    List.concat
+      [
         [
           [ "circuitInfos" ];
           [ "creationTimestamp" ];
@@ -970,8 +989,16 @@ module Interconnect = struct
           [ "selfLinkWithId" ];
           [ "state" ];
           [ "wireGroups" ];
-        ]
-      jsont ?before after
+        ];
+        List.map
+          (List.cons "applicationAwareInterconnect")
+          Interconnect_application_aware_interconnect.patch_read_only;
+        List.map (List.cons "macsec") Interconnect_macsec.patch_read_only;
+        List.map (List.cons "params") Interconnect_params.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Interconnect_list_warning_code = struct

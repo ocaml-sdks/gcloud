@@ -5,8 +5,10 @@
 ; one nested in it, a schema of its own, a recursive one, two mutually
 ; recursive ones, any, a read-only member), one with a media upload, and
 ; the PATCH methods that keep their body: with an updateMask parameter,
-; with a mask in the request, with a map as body; a PUT. patch_test prints
-; parts of the interfaces and the JSON bodies sent.
+; with a mask in the request, with a map as body; a PUT; a schema named
+; Patch with members named patch, self and jsont (the generated code's
+; names); a read-only member reached through mutually recursive schemas.
+; patch_test prints parts of the interfaces and the JSON bodies sent.
 
 (rule
  (targets

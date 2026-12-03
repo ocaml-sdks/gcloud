@@ -282,18 +282,18 @@ module Public_advertised_prefix = struct
           Public_advertised_prefix_status.jsont status;
       ]
 
+  let patch_read_only =
+    [
+      [ "byoipApiVersion" ];
+      [ "creationTimestamp" ];
+      [ "id" ];
+      [ "kind" ];
+      [ "publicDelegatedPrefixs" ];
+      [ "selfLink" ];
+    ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
-        [
-          [ "byoipApiVersion" ];
-          [ "creationTimestamp" ];
-          [ "id" ];
-          [ "kind" ];
-          [ "publicDelegatedPrefixs" ];
-          [ "selfLink" ];
-        ]
-      jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Public_advertised_prefix_list_warning_code = struct

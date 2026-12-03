@@ -209,19 +209,19 @@ module Vm_extension_policy = struct
         Gcloud_runtime.Patch.value "priority" Jsont.int priority;
       ]
 
+  let patch_read_only =
+    [
+      [ "creationTimestamp" ];
+      [ "globalResourceLink" ];
+      [ "id" ];
+      [ "kind" ];
+      [ "managedByGlobal" ];
+      [ "selfLink" ];
+      [ "selfLinkWithId" ];
+      [ "state" ];
+      [ "updateTimestamp" ];
+    ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
-        [
-          [ "creationTimestamp" ];
-          [ "globalResourceLink" ];
-          [ "id" ];
-          [ "kind" ];
-          [ "managedByGlobal" ];
-          [ "selfLink" ];
-          [ "selfLinkWithId" ];
-          [ "state" ];
-          [ "updateTimestamp" ];
-        ]
-      jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end

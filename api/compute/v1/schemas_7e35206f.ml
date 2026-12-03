@@ -66,7 +66,10 @@ module Customer_encryption_key = struct
         Gcloud_runtime.Patch.value "sha256" Jsont.string sha256;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Guest_os_feature_type = struct

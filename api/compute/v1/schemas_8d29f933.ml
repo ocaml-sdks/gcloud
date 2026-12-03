@@ -28,5 +28,8 @@ module Duration = struct
         Gcloud_runtime.Patch.value "seconds" Gcloud_runtime.int64_string seconds;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end

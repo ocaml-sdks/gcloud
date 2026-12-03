@@ -115,18 +115,18 @@ module Composite_health_check = struct
         Gcloud_runtime.Patch.value "name" Jsont.string name;
       ]
 
+  let patch_read_only =
+    [
+      [ "creationTimestamp" ];
+      [ "id" ];
+      [ "kind" ];
+      [ "region" ];
+      [ "selfLink" ];
+      [ "selfLinkWithId" ];
+    ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
-        [
-          [ "creationTimestamp" ];
-          [ "id" ];
-          [ "kind" ];
-          [ "region" ];
-          [ "selfLink" ];
-          [ "selfLinkWithId" ];
-        ]
-      jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Composite_health_checks_scoped_list_warning_code = struct

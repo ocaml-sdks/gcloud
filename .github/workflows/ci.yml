@@ -30,8 +30,8 @@ jobs:
       - run: opam install --deps-only --with-test ./*.opam
       # Not dependencies of any package: gen/gen-api.sh formats its output;
       # logs builds gcloud-services.logging-logs (a depopt); the checks and
-      # examples link the curl and cohttp backends.
-      - run: opam install ocamlformat.0.30.0 logs openapi-lwt-curl openapi-lwt-cohttp
+      # examples link the curl and cohttp backends; doc/examples links async.
+      - run: opam install ocamlformat.0.30.0 logs openapi-lwt-curl openapi-lwt-cohttp async
       # The opam files (generated from dune-project and the templates) as
       # opam-repository checks them.
       - run: opam lint ./*.opam
@@ -45,8 +45,8 @@ jobs:
       # gen/gen-api.sh produces from gen/spec/ and gen/annotations/.
       - run: |
           opam exec -- ./gen/gen-api.sh
-          git diff --stat --exit-code
-          test -z "$(git status --porcelain)"
+          git diff --stat --exit-code -- api dune-project '*.opam'
+          test -z "$(git status --porcelain -- api dune-project '*.opam')"
       # The API documentation, with no odoc warning.
       - run: opam install odoc
       - run: |

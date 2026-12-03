@@ -40,7 +40,7 @@
  (synopsis "Run Google API operations with Eio")
  (description "openapi-eio's runner (cohttp-eio, tls-eio) with Google's credentials, endpoints, pages, operations and media.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) openapi-runtime
-  openapi-eio (eio (>= 1.0)) x509
+  openapi-eio (eio (>= 1.0)) (x509 (>= 1.0.0))
   (eio_main :with-test)
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-compute (and (= :version) :with-test))
@@ -67,8 +67,9 @@
  (name gcloud-auth-service-account)
  (synopsis "RS256 signing of service-account keys for gcloud's credentials")
  (description "Gcloud_auth_service_account.signer, for ~signer_of_pem: PEM (PKCS#8 or PKCS#1) keys, with mirage-crypto and x509. Apart so that programs without keys do not link them.")
- (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) mirage-crypto-pk
-  mirage-crypto-rng x509 (jsont (and (>= 0.4.0) :with-test))))
+ (depends (ocaml (>= 5.1)) dune (gcloud (= :version))
+  (mirage-crypto-pk (>= 1.0.0)) (mirage-crypto-rng (>= 1.2.0)) (x509 (>= 1.0.0))
+  (jsont (and (>= 0.4.0) :with-test))))
 
 (package
  (name gcloud-services)

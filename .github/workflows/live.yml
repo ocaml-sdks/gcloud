@@ -44,7 +44,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       - run: opam pin add -n "git+https://github.com/vouillon/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: opam install --deps-only --with-test ./*.opam
-      - run: opam install openapi-lwt-curl logs
+      - run: opam install openapi-lwt-curl logs async
       - run: opam exec -- dune build ./checks
       # Sets GOOGLE_APPLICATION_CREDENTIALS to the external_account file.
       - uses: google-github-actions/auth@v2

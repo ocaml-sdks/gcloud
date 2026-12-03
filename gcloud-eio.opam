@@ -15,7 +15,7 @@ depends: [
   "openapi-runtime"
   "openapi-eio"
   "eio" {>= "1.0"}
-  "x509"
+  "x509" {>= "1.0.0"}
   "eio_main" {with-test}
   "gcloud-auth-service-account" {= version & with-test}
   "gcloud-api-compute" {= version & with-test}

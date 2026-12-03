@@ -15,7 +15,7 @@ val rows :
     fetching. *)
 
 (** What {!Gcloud_bigquery.Make} was given: [Gcloud_async.Runner],
-    [Gcloud_async.Media], and the project of the client's credentials (else
+    [Gcloud_async.Media], and the project of the client's credentials (else their quota project, else
     [GOOGLE_CLOUD_PROJECT]). *)
 module Runner :
   Gcloud_bigquery.RUNNER

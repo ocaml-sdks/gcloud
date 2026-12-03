@@ -25,7 +25,7 @@ val entries :
     element if a page cannot be fetched. *)
 
 (** What {!Gcloud_logging.Make} was given: [Gcloud_async.Runner], the
-    project of the client's credentials (else [GOOGLE_CLOUD_PROJECT]),
+    project of the client's credentials (else their quota project, else [GOOGLE_CLOUD_PROJECT]),
     [don't_wait_for] and [Ivar]. *)
 module Runner :
   Gcloud_logging.RUNNER

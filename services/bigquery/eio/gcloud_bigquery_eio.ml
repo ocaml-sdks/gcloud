@@ -4,7 +4,10 @@ module Runner = struct
 
   let project_id c =
     match Gcloud_eio.Client.credentials c with
-    | Some cr -> Gcloud_eio.Auth.project_id cr
+    | Some cr -> (
+        match Gcloud_eio.Auth.project_id cr with
+        | Some _ as p -> p
+        | None -> Gcloud_eio.Auth.quota_project cr)
     | None -> Sys.getenv_opt "GOOGLE_CLOUD_PROJECT"
 end
 

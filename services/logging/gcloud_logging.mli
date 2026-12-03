@@ -154,7 +154,7 @@ end
 
 (** {1 Batching}
 
-    The writer's policy, without I/O: what {!S.writer} runs. *)
+    The writer's policy, without I/O: what {!S.val-writer} runs. *)
 module Batch : sig
   type config = {
     max_count : int;  (** Send once this many entries are waiting. *)
@@ -235,8 +235,9 @@ module type S = sig
   (** A client and a default project. *)
 
   val v : ?project:string -> client -> t
-  (** [project]: else the credentials' ([GOOGLE_CLOUD_PROJECT], gcloud's
-      configuration, the metadata server). *)
+  (** [project]: else the runner's ({!Gcloud_logging.RUNNER.project_id}: the
+      credentials' project, from [GOOGLE_CLOUD_PROJECT], gcloud's
+      configuration or the metadata server, else their quota project). *)
 
   val client : t -> client
 
@@ -276,7 +277,7 @@ module type S = sig
     writer
   (** A writer to [log_name] (an id or [projects/.../logs/...]; default
       [gcloud-ocaml]), its batches sent one at a time from [switch]
-      ({!Batch}: [config]). Entries get a timestamp and an insert id when
+      ({!Gcloud_logging.Batch}: [config]). Entries get a timestamp and an insert id when
       written to the writer if they have none, so that a batch is retried
       safely. Failures go to [on_error] (default: ignored), never to the
       code writing: a failed batch is lost after the client's retries.

@@ -16,7 +16,7 @@
     [insertAll] or load jobs, not the Storage Write API.
 
     Failures are [Gcloud_runtime.Error] (API errors, timeouts), except a
-    job that ends with an error: {!Job_failed}. *)
+    job that ends with an error: {!Gcloud_bigquery.exception-Job_failed}. *)
 
 module V2 = Gcloud_bigquery_v2
 
@@ -358,7 +358,7 @@ exception Job_failed of job_failure
 val pp_job_failure : Format.formatter -> job_failure -> unit
 
 val job_failure : exn -> job_failure option
-(** The failure, if the exception is {!Job_failed}. *)
+(** The failure, if the exception is {!Gcloud_bigquery.exception-Job_failed}. *)
 
 val is_not_found : exn -> bool
 (** A [Gcloud_runtime.Error] with HTTP status 404. *)
@@ -442,8 +442,9 @@ module type S = sig
 
   val v : ?project:string -> ?location:string -> client -> t
   (** [project]: the default project (billed for queries, owner of datasets
-      and jobs), else the credentials' (from [GOOGLE_CLOUD_PROJECT],
-      gcloud's configuration or the metadata server); [location]: of new
+      and jobs), else the runner's ({!Gcloud_bigquery.RUNNER.project_id}: the credentials'
+      project, from [GOOGLE_CLOUD_PROJECT], gcloud's configuration or the
+      metadata server, else their quota project); [location]: of new
       datasets and jobs (default: BigQuery's, [US]). *)
 
   val client : t -> client
@@ -488,7 +489,7 @@ module type S = sig
         {!cancel_job});
       - [request]: changes to the request before it is sent (any other
         member of [jobs.query]'s).
-      Fails with {!Job_failed} if the job fails after it started. *)
+      Fails with {!Gcloud_bigquery.exception-Job_failed} if the job fails after it started. *)
 
   val dry_run :
     ?params:params ->
@@ -639,7 +640,7 @@ module type S = sig
       [job_id] (default: a random [gcloud_ocaml_...] one): chosen by the
       client, so that the insertion is retried safely (a job id already
       taken is that job, read back); [configure]: other members of the load
-      configuration. Fails with {!Job_failed} if the job fails. *)
+      configuration. Fails with {!Gcloud_bigquery.exception-Job_failed} if the job fails. *)
 
   (** {2 Jobs}
 
@@ -659,7 +660,7 @@ module type S = sig
     V2.Job.t io
   (** Poll [jobs.get] ([backoff], default
       {!Gcloud_runtime.Operation.default_backoff}) until the job is [DONE],
-      and return it. Fails with {!Job_failed} if it ended with an error,
+      and return it. Fails with {!Gcloud_bigquery.exception-Job_failed} if it ended with an error,
       [Gcloud_runtime.Error (Operation_timeout _)] after [deadline] seconds
       (default 3600). *)
 

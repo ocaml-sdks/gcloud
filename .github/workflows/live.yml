@@ -1,0 +1,65 @@
+# The live checks (checks/), against a Google Cloud project, with Workload
+# Identity Federation from GitHub Actions: no stored key. The credential
+# file google-github-actions/auth writes is an external_account file with
+# a URL subject token (GitHub's OIDC token) and service-account
+# impersonation, so the SDK's own federation path (Gcloud_auth's URL
+# source, STS, IAM Credentials) is what authenticates the checks.
+#
+# Manual and disabled until set up. Set up once (not done):
+# - in the project: a workload identity pool and a GitHub OIDC provider
+#   restricted to this repository (attribute condition on
+#   assertion.repository), a service account the provider's principals may
+#   impersonate (roles/iam.workloadIdentityUser), with the roles the checks
+#   need on the project (Pub/Sub, Secret Manager, Storage, Cloud Run,
+#   Logging, BigQuery: create and delete gcloud-ocaml-check-* resources),
+#   and the APIs enabled (IAM Credentials, STS, and those);
+# - in the repository's Actions variables: GCLOUD_LIVE_ENABLED=true,
+#   GCLOUD_CHECK_PROJECT, GCLOUD_WIF_PROVIDER
+#   (projects/NUMBER/locations/global/workloadIdentityPools/POOL/providers/PROVIDER),
+#   GCLOUD_WIF_SERVICE_ACCOUNT (its email).
+# The checks create resources named gcloud-ocaml-check-* (datasets
+# gcloud_ocaml_check_*) and delete them, also on failure.
+name: Live checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  live:
+    if: vars.GCLOUD_LIVE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    env:
+      GCLOUD_CHECK_PROJECT: ${{ vars.GCLOUD_CHECK_PROJECT }}
+      GOOGLE_CLOUD_PROJECT: ${{ vars.GCLOUD_CHECK_PROJECT }}
+      NO_GCE_CHECK: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.4"
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      - run: opam pin add -n "git+https://github.com/vouillon/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam install --deps-only --with-test ./*.opam
+      - run: opam install openapi-lwt-curl logs
+      - run: opam exec -- dune build ./checks
+      # Sets GOOGLE_APPLICATION_CREDENTIALS to the external_account file.
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCLOUD_WIF_PROVIDER }}
+          service_account: ${{ vars.GCLOUD_WIF_SERVICE_ACCOUNT }}
+      - run: ./_build/default/checks/auth/auth_check.exe
+      - run: ./_build/default/checks/live/live_lwt.exe
+      - run: ./_build/default/checks/live_api/live_lwt.exe
+      - run: ./_build/default/checks/live_api/live_eio.exe
+      - run: ./_build/default/checks/media/live_lwt.exe
+      - run: ./_build/default/checks/media/live_eio.exe
+      - run: |
+          for s in storage pubsub secretmanager bigquery logging; do
+            ./_build/default/checks/services/$s/live_lwt.exe
+            ./_build/default/checks/services/$s/live_eio.exe
+          done
+          ./_build/default/checks/services/storage/live_async.exe

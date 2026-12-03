@@ -1,0 +1,66 @@
+# Weekly: update gen/spec to the latest Discovery documents of
+# googleapis/discovery-artifact-manager, regenerate api/ (gen/update-spec.sh),
+# and open or update a pull request from the branch spec-update, with what
+# changed (renamed schemas, interfaces changed per API version). Pull
+# requests opened with the workflow's token do not start other workflows:
+# CI is started on the branch explicitly (workflow_dispatch). Needs "Allow
+# GitHub Actions to create and approve pull requests" in the repository's
+# Actions settings.
+name: Spec update
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.4"
+      # What the generator needs (openapi-gen, not released yet), and the
+      # formatter CI checks with.
+      - run: opam pin add -n "git+https://github.com/vouillon/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam install --deps-only ./gcloud-gen.opam
+      - run: opam install ocamlformat.0.30.0
+      - id: update
+        run: |
+          opam exec -- ./gen/update-spec.sh > summary.txt 2>&1 || { cat summary.txt; exit 1; }
+          cat summary.txt
+          if git diff --quiet && test -z "$(git status --porcelain -- api gen)"; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.update.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cat gen/spec/VERSION)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b spec-update
+          git add gen/spec api dune-project ./*.opam
+          git commit -q -m "Spec: $version" -m "$(tail -1 summary.txt)"
+          git push --force origin spec-update
+          {
+            echo "Regenerated from $version by \`gen/update-spec.sh\`. What changed in the interfaces (renamed schemas: \`dev/tools/names_diff.py\`; interfaces changed per API version):"
+            echo
+            echo '```'
+            grep -v '^[a-z0-9]*:v[0-9a-z]*: [0-9]* schemas' summary.txt | head -c 60000
+            echo '```'
+          } > body.md
+          if [ -n "$(gh pr list --head spec-update --state open --json number --jq '.[].number')" ]; then
+            gh pr edit spec-update --title "Spec: $version" --body-file body.md
+          else
+            gh pr create --base main --head spec-update --title "Spec: $version" --body-file body.md
+          fi
+          gh workflow run ci.yml --ref spec-update

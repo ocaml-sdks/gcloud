@@ -190,7 +190,7 @@ let patch ~project ~region ~public_delegated_prefix ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_f2441631.Public_delegated_prefix.jsont, body))
+         (Schemas_f2441631.Public_delegated_prefix.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

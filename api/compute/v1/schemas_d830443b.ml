@@ -581,6 +581,79 @@ module Forwarding_rule = struct
       subnetwork;
       target;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?ip_address ?ip_addresses ?ip_protocol ?all_ports
+      ?allow_global_access ?allow_psc_global_access ?backend_service
+      ?description ?external_managed_backend_bucket_migration_state
+      ?external_managed_backend_bucket_migration_testing_percentage ?fingerprint
+      ?id ?ip_collection ?ip_version ?is_mirroring_collector ?label_fingerprint
+      ?labels ?load_balancing_scheme ?metadata_filters ?name ?network
+      ?network_tier ?no_automate_dns_zone ?port_range ?ports ?psc_connection_id
+      ?self_link ?service_directory_registrations ?service_label ?service_name
+      ?source_ip_ranges ?subnetwork ?target () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "IPAddress" Jsont.string ip_address;
+        Gcloud_runtime.Patch.value "IPAddresses" (Jsont.list Jsont.string)
+          ip_addresses;
+        Gcloud_runtime.Patch.value "IPProtocol"
+          Forwarding_rule_ip_protocol.jsont ip_protocol;
+        Gcloud_runtime.Patch.value "allPorts" Jsont.bool all_ports;
+        Gcloud_runtime.Patch.value "allowGlobalAccess" Jsont.bool
+          allow_global_access;
+        Gcloud_runtime.Patch.value "allowPscGlobalAccess" Jsont.bool
+          allow_psc_global_access;
+        Gcloud_runtime.Patch.value "backendService" Jsont.string backend_service;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "externalManagedBackendBucketMigrationState"
+          Forwarding_rule_external_managed_backend_bucket_migration_state.jsont
+          external_managed_backend_bucket_migration_state;
+        Gcloud_runtime.Patch.value
+          "externalManagedBackendBucketMigrationTestingPercentage" Jsont.number
+          external_managed_backend_bucket_migration_testing_percentage;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "id" Gcloud_runtime.uint64_string id;
+        Gcloud_runtime.Patch.value "ipCollection" Jsont.string ip_collection;
+        Gcloud_runtime.Patch.value "ipVersion" Forwarding_rule_ip_version.jsont
+          ip_version;
+        Gcloud_runtime.Patch.value "isMirroringCollector" Jsont.bool
+          is_mirroring_collector;
+        Gcloud_runtime.Patch.value "labelFingerprint" Gcloud_runtime.base64
+          label_fingerprint;
+        Gcloud_runtime.Patch.map "labels" Jsont.string labels;
+        Gcloud_runtime.Patch.value "loadBalancingScheme"
+          Forwarding_rule_load_balancing_scheme.jsont load_balancing_scheme;
+        Gcloud_runtime.Patch.value "metadataFilters"
+          (Jsont.list Schemas_08b1b19b.Metadata_filter.jsont)
+          metadata_filters;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "network" Jsont.string network;
+        Gcloud_runtime.Patch.value "networkTier"
+          Forwarding_rule_network_tier.jsont network_tier;
+        Gcloud_runtime.Patch.value "noAutomateDnsZone" Jsont.bool
+          no_automate_dns_zone;
+        Gcloud_runtime.Patch.value "portRange" Jsont.string port_range;
+        Gcloud_runtime.Patch.value "ports" (Jsont.list Jsont.string) ports;
+        Gcloud_runtime.Patch.value "pscConnectionId"
+          Gcloud_runtime.uint64_string psc_connection_id;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+        Gcloud_runtime.Patch.value "serviceDirectoryRegistrations"
+          (Jsont.list Forwarding_rule_service_directory_registration.jsont)
+          service_directory_registrations;
+        Gcloud_runtime.Patch.value "serviceLabel" Jsont.string service_label;
+        Gcloud_runtime.Patch.value "serviceName" Jsont.string service_name;
+        Gcloud_runtime.Patch.value "sourceIpRanges" (Jsont.list Jsont.string)
+          source_ip_ranges;
+        Gcloud_runtime.Patch.value "subnetwork" Jsont.string subnetwork;
+        Gcloud_runtime.Patch.value "target" Jsont.string target;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Forwarding_rule_list_warning_code = struct

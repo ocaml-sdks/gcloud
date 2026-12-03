@@ -32,6 +32,24 @@ module Bucket_autoclass : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?enabled:bool option ->
+    ?terminal_storage_class:string option ->
+    ?terminal_storage_class_update_time:Ptime.t option ->
+    ?toggle_time:Ptime.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The bucket's billing configuration.
@@ -48,6 +66,18 @@ module Bucket_billing : sig
 
   val make : ?requester_pays:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?requester_pays:bool option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [cors] member of {!Gcloud_storage_v1.Bucket.t}.
@@ -98,6 +128,18 @@ module Bucket_custom_placement_config : sig
 
   val make : ?data_locations:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?data_locations:string list option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Restriction mode for Customer-Managed Encryption Keys. Defaults to NotRestricted.
@@ -147,6 +189,25 @@ module Bucket_encryption_customer_managed_encryption_enforcement_config : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?effective_time:Ptime.t option ->
+    ?restriction_mode:
+      Bucket_encryption_customer_managed_encryption_enforcement_config_restriction_mode
+      .t
+      option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Restriction mode for Customer-Supplied Encryption Keys. Defaults to NotRestricted.
@@ -196,6 +257,25 @@ module Bucket_encryption_customer_supplied_encryption_enforcement_config : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?effective_time:Ptime.t option ->
+    ?restriction_mode:
+      Bucket_encryption_customer_supplied_encryption_enforcement_config_restriction_mode
+      .t
+      option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Restriction mode for Google-Managed Encryption Keys. Defaults to NotRestricted.
@@ -245,6 +325,25 @@ module Bucket_encryption_google_managed_encryption_enforcement_config : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?effective_time:Ptime.t option ->
+    ?restriction_mode:
+      Bucket_encryption_google_managed_encryption_enforcement_config_restriction_mode
+      .t
+      option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Encryption configuration for a bucket.
@@ -279,6 +378,30 @@ module Bucket_encryption : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?customer_managed_encryption_enforcement_config:
+      Bucket_encryption_customer_managed_encryption_enforcement_config.patch
+      option ->
+    ?customer_supplied_encryption_enforcement_config:
+      Bucket_encryption_customer_supplied_encryption_enforcement_config.patch
+      option ->
+    ?default_kms_key_name:string option ->
+    ?google_managed_encryption_enforcement_config:
+      Bucket_encryption_google_managed_encryption_enforcement_config.patch
+      option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The bucket's hierarchical namespace configuration.
@@ -295,6 +418,18 @@ module Bucket_hierarchical_namespace : sig
 
   val make : ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?enabled:bool option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The bucket's uniform bucket-level access configuration. The feature was formerly known as Bucket Policy Only. For backward compatibility, this field will be populated with identical information as the uniformBucketLevelAccess field. We recommend using the uniformBucketLevelAccess field to enable and disable the feature.
@@ -313,6 +448,19 @@ module Bucket_iam_configuration_bucket_policy_only : sig
 
   val make : ?enabled:bool -> ?locked_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?enabled:bool option -> ?locked_time:Ptime.t option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The bucket's uniform bucket-level access configuration.
@@ -331,6 +479,19 @@ module Bucket_iam_configuration_uniform_bucket_level_access : sig
 
   val make : ?enabled:bool -> ?locked_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?enabled:bool option -> ?locked_time:Ptime.t option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The bucket's IAM configuration.
@@ -358,6 +519,24 @@ module Bucket_iam_configuration : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?bucket_policy_only:Bucket_iam_configuration_bucket_policy_only.patch option ->
+    ?public_access_prevention:string option ->
+    ?uniform_bucket_level_access:
+      Bucket_iam_configuration_uniform_bucket_level_access.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The public network source of the bucket's IP filter.
@@ -374,6 +553,18 @@ module Bucket_ip_filter_public_network_source : sig
 
   val make : ?allowed_ip_cidr_ranges:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?allowed_ip_cidr_ranges:string list option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [vpcNetworkSources] member of {!Gcloud_storage_v1.Bucket_ip_filter.t}.
@@ -424,6 +615,25 @@ module Bucket_ip_filter : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?allow_all_service_agent_access:bool option ->
+    ?allow_cross_org_vpcs:bool option ->
+    ?mode:string option ->
+    ?public_network_source:Bucket_ip_filter_public_network_source.patch option ->
+    ?vpc_network_sources:Bucket_ip_filter_vpc_network_sources_item.t list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The action to take.
@@ -554,6 +764,18 @@ module Bucket_lifecycle : sig
 
   val make : ?rule:Bucket_lifecycle_rule_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?rule:Bucket_lifecycle_rule_item.t list option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The bucket's logging configuration, which defines the destination bucket and optional name prefix for the current bucket's logs.
@@ -571,6 +793,22 @@ module Bucket_logging : sig
 
   val make : ?log_bucket:string -> ?log_object_prefix:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?log_bucket:string option ->
+    ?log_object_prefix:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The bucket's object retention config.
@@ -587,6 +825,18 @@ module Bucket_object_retention : sig
 
   val make : ?mode:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?mode:string option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The owner of the bucket. This is always the project team's owner group.
@@ -604,6 +854,18 @@ module Bucket_owner : sig
 
   val make : ?entity:string -> ?entity_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?entity:string option -> ?entity_id:string option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The bucket's retention policy. The retention policy enforces a minimum retention time for all objects contained in the bucket, based on their creation time. Any attempt to overwrite or delete objects younger than the retention period will result in a PERMISSION_DENIED error. An unlocked retention policy can be modified or removed from the bucket via a storage.buckets.update operation. A locked retention policy cannot be removed or shortened in duration for the lifetime of the bucket. Attempting to remove or decrease period of a locked retention policy will result in a PERMISSION_DENIED error.
@@ -629,6 +891,23 @@ module Bucket_retention_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?effective_time:Ptime.t option ->
+    ?is_locked:bool option ->
+    ?retention_period:int64 option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The bucket's hard delete pause configuration. If set, soft-deleted objects in the bucket will not be permanently deleted until the hard delete pause is disabled.
@@ -646,6 +925,19 @@ module Bucket_soft_delete_policy_hard_delete_pause : sig
 
   val make : ?effective_time:Ptime.t -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?effective_time:Ptime.t option -> ?enabled:bool option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The bucket's soft delete policy, which defines the period of time that soft-deleted objects will be retained, and cannot be permanently deleted.
@@ -671,6 +963,23 @@ module Bucket_soft_delete_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?effective_time:Ptime.t option ->
+    ?hard_delete_pause:Bucket_soft_delete_policy_hard_delete_pause.patch option ->
+    ?retention_duration_seconds:int64 option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The bucket's versioning configuration.
@@ -687,6 +996,18 @@ module Bucket_versioning : sig
 
   val make : ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?enabled:bool option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The bucket's website configuration, controlling how the service behaves when accessing bucket contents as a web site. See the {{:https://cloud.google.com/storage/docs/static-website} Static Website Examples} for more information.
@@ -705,6 +1026,22 @@ module Bucket_website : sig
 
   val make : ?main_page_suffix:string -> ?not_found_page:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?main_page_suffix:string option ->
+    ?not_found_page:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** A bucket.
@@ -828,6 +1165,58 @@ module Bucket : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?acl:Schemas_c4722c14.Bucket_access_control.t list option ->
+    ?autoclass:Bucket_autoclass.patch option ->
+    ?billing:Bucket_billing.patch option ->
+    ?cors:Bucket_cors_item.t list option ->
+    ?custom_placement_config:Bucket_custom_placement_config.patch option ->
+    ?default_event_based_hold:bool option ->
+    ?default_object_acl:Schemas_84ff86a7.Object_access_control.t list option ->
+    ?encryption:Bucket_encryption.patch option ->
+    ?etag:string option ->
+    ?generation:int64 option ->
+    ?hard_delete_time:Ptime.t option ->
+    ?hierarchical_namespace:Bucket_hierarchical_namespace.patch option ->
+    ?iam_configuration:Bucket_iam_configuration.patch option ->
+    ?id:string option ->
+    ?ip_filter:Bucket_ip_filter.patch option ->
+    ?kind:string option ->
+    ?labels:string option Gcloud_runtime.String_map.t option ->
+    ?lifecycle:Bucket_lifecycle.patch option ->
+    ?location:string option ->
+    ?location_type:string option ->
+    ?logging:Bucket_logging.patch option ->
+    ?metageneration:int64 option ->
+    ?name:string option ->
+    ?object_retention:Bucket_object_retention.patch option ->
+    ?owner:Bucket_owner.patch option ->
+    ?project_number:int64 option ->
+    ?retention_policy:Bucket_retention_policy.patch option ->
+    ?rpo:string option ->
+    ?satisfies_pzi:bool option ->
+    ?satisfies_pzs:bool option ->
+    ?self_link:string option ->
+    ?soft_delete_policy:Bucket_soft_delete_policy.patch option ->
+    ?soft_delete_time:Ptime.t option ->
+    ?storage_class:string option ->
+    ?time_created:Ptime.t option ->
+    ?updated:Ptime.t option ->
+    ?versioning:Bucket_versioning.patch option ->
+    ?website:Bucket_website.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The bucket's custom placement configuration for Custom Dual Regions.

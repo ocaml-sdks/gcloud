@@ -97,6 +97,23 @@ module Node_group_autoscaling_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?max_nodes:int option ->
+    ?min_nodes:int option ->
+    ?mode:Node_group_autoscaling_policy_mode.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Specifies the frequency of planned maintenance events. The accepted values are: [AS_NEEDED] and [RECURRENT].
@@ -164,6 +181,18 @@ module Node_group_maintenance_window : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?start_time:string option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [status] member of {!Gcloud_compute_v1.Node_group.t}.
@@ -252,6 +281,30 @@ module Node_group : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?autoscaling_policy:Node_group_autoscaling_policy.patch option ->
+    ?description:string option ->
+    ?fingerprint:string option ->
+    ?location_hint:string option ->
+    ?maintenance_interval:Node_group_maintenance_interval.t option ->
+    ?maintenance_policy:Node_group_maintenance_policy.t option ->
+    ?maintenance_window:Node_group_maintenance_window.patch option ->
+    ?name:string option ->
+    ?node_template:string option ->
+    ?share_settings:Schemas_7b68a5fa.Share_settings.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response.

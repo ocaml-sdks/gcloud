@@ -124,6 +124,27 @@ module Global_vm_extension_policy_rollout_operation_rollout_input : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?conflict_behavior:string option ->
+    ?name:string option ->
+    ?predefined_rollout_plan:
+      Global_vm_extension_policy_rollout_operation_rollout_input_predefined_rollout_plan
+      .t
+      option ->
+    ?retry_uuid:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Output only. \[Output Only\] The state of the location rollout.
@@ -302,6 +323,22 @@ module Global_vm_extension_policy_rollout_operation : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?rollout_input:
+      Global_vm_extension_policy_rollout_operation_rollout_input.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Output only. \[Output Only\] The scoped resource status. It's only for tracking the purging status of the policy.
@@ -389,6 +426,30 @@ Larger the number, higher the priority. When the priority is the same, the polic
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?description:string option ->
+    ?extension_policies:
+      Global_vm_extension_policy_extension_policy.t option
+      Gcloud_runtime.String_map.t
+      option ->
+    ?instance_selectors:
+      Global_vm_extension_policy_instance_selector.t list option ->
+    ?name:string option ->
+    ?priority:int option ->
+    ?rollout_operation:Global_vm_extension_policy_rollout_operation.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response.

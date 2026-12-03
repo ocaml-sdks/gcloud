@@ -248,7 +248,7 @@ let patch ~bucket ?if_metageneration_match ?if_metageneration_not_match
            Gcloud_runtime.Query.opt "projection" Projection.to_string projection;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_buckets.Bucket.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_buckets.Bucket.patch_jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_buckets.Bucket.jsont) ()
 
 let relocate ~bucket ~body () =

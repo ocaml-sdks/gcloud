@@ -38,6 +38,22 @@ module Backend_bucket_cdn_policy_cache_key_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?include_http_headers:string list option ->
+    ?query_string_whitelist:string list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 module Backend_bucket_cdn_policy_cache_mode : sig
@@ -217,6 +233,34 @@ module Backend_bucket_cdn_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?bypass_cache_on_request_headers:
+      Backend_bucket_cdn_policy_bypass_cache_on_request_header.t list option ->
+    ?cache_key_policy:Backend_bucket_cdn_policy_cache_key_policy.patch option ->
+    ?cache_mode:Backend_bucket_cdn_policy_cache_mode.t option ->
+    ?client_ttl:int option ->
+    ?default_ttl:int option ->
+    ?max_ttl:int option ->
+    ?negative_caching:bool option ->
+    ?negative_caching_policy:
+      Backend_bucket_cdn_policy_negative_caching_policy.t list option ->
+    ?request_coalescing:bool option ->
+    ?serve_while_stale:int option ->
+    ?signed_url_cache_max_age_sec:int64 option ->
+    ?signed_url_key_names:string list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Compress text responses using Brotli or gzip compression, based on the client's Accept-Encoding header.
@@ -291,6 +335,21 @@ module Backend_bucket_params : sig
   val make :
     ?resource_manager_tags:string Gcloud_runtime.String_map.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?resource_manager_tags:string option Gcloud_runtime.String_map.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [usedBy] member of {!Gcloud_compute_v1.Backend_bucket.t}.
@@ -374,6 +433,33 @@ If loadBalancingScheme is not specified, the backend bucket can be used by class
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?bucket_name:string option ->
+    ?cdn_policy:Backend_bucket_cdn_policy.patch option ->
+    ?compression_mode:Backend_bucket_compression_mode.t option ->
+    ?creation_timestamp:string option ->
+    ?custom_response_headers:string list option ->
+    ?description:string option ->
+    ?edge_security_policy:string option ->
+    ?enable_cdn:bool option ->
+    ?id:int64 option ->
+    ?load_balancing_scheme:Backend_bucket_load_balancing_scheme.t option ->
+    ?name:string option ->
+    ?params:Backend_bucket_params.patch option ->
+    ?self_link:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response.

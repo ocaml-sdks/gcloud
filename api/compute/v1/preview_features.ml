@@ -63,7 +63,7 @@ let update ~project ~preview_feature ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_preview_features.Preview_feature.jsont, body))
+         (Schemas_preview_features.Preview_feature.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

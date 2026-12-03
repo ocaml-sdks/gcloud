@@ -87,6 +87,28 @@ module Health_check_service : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?description:string option ->
+    ?fingerprint:string option ->
+    ?health_checks:string list option ->
+    ?health_status_aggregation_policy:
+      Health_check_service_health_status_aggregation_policy.t option ->
+    ?name:string option ->
+    ?network_endpoint_groups:string list option ->
+    ?notification_endpoints:string list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response.

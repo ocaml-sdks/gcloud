@@ -140,7 +140,7 @@ let patch ~project_id ~dataset_id ~table_id ?autodetect_schema ~body () =
            Gcloud_runtime.Query.opt "autodetect_schema" Stdlib.string_of_bool
              autodetect_schema;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_tables.Table.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_tables.Table.patch_jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_tables.Table.jsont) ()
 
 let set_iam_policy ~resource ~body () =

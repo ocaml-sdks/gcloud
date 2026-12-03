@@ -213,6 +213,36 @@ For newly created service attachment, this boolean defaults to false. *)
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?connection_preference:Service_attachment_connection_preference.t option ->
+    ?consumer_accept_lists:
+      Service_attachment_consumer_project_limit.t list option ->
+    ?consumer_reject_lists:string list option ->
+    ?description:string option ->
+    ?domain_names:string list option ->
+    ?enable_proxy_protocol:bool option ->
+    ?fingerprint:string option ->
+    ?metadata:string option Gcloud_runtime.String_map.t option ->
+    ?name:string option ->
+    ?nat_ips_per_endpoint:Gcloud_runtime.Uint32.t option ->
+    ?nat_subnets:string list option ->
+    ?producer_forwarding_rule:string option ->
+    ?propagated_connection_limit:Gcloud_runtime.Uint32.t option ->
+    ?reconcile_connections:bool option ->
+    ?target_service:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response.

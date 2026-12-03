@@ -250,6 +250,40 @@ module Firewall_policy = struct
       self_link_with_id;
       short_name;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?associations ?description ?display_name ?fingerprint ?id ?name
+      ?packet_mirroring_rules ?policy_source ?policy_type ?rules ?self_link
+      ?short_name () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "associations"
+          (Jsont.list Firewall_policy_association.jsont)
+          associations;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "displayName" Jsont.string display_name;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "id" Gcloud_runtime.uint64_string id;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "packetMirroringRules"
+          (Jsont.list Schemas_30ca9752.Firewall_policy_rule.jsont)
+          packet_mirroring_rules;
+        Gcloud_runtime.Patch.value "policySource"
+          Firewall_policy_policy_source.jsont policy_source;
+        Gcloud_runtime.Patch.value "policyType"
+          Firewall_policy_policy_type.jsont policy_type;
+        Gcloud_runtime.Patch.value "rules"
+          (Jsont.list Schemas_30ca9752.Firewall_policy_rule.jsont)
+          rules;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+        Gcloud_runtime.Patch.value "shortName" Jsont.string short_name;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Firewall_policy_list_warning_code = struct

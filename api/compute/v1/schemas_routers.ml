@@ -953,6 +953,30 @@ module Router_bgp = struct
       identifier_range;
       keepalive_interval;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?advertise_mode ?advertised_groups ?advertised_ip_ranges ?asn
+      ?identifier_range ?keepalive_interval () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "advertiseMode"
+          Router_bgp_advertise_mode.jsont advertise_mode;
+        Gcloud_runtime.Patch.value "advertisedGroups" (Jsont.list Jsont.string)
+          advertised_groups;
+        Gcloud_runtime.Patch.value "advertisedIpRanges"
+          (Jsont.list Router_advertised_ip_range.jsont)
+          advertised_ip_ranges;
+        Gcloud_runtime.Patch.value "asn" Gcloud_runtime.Uint32.jsont asn;
+        Gcloud_runtime.Patch.value "identifierRange" Jsont.string
+          identifier_range;
+        Gcloud_runtime.Patch.value "keepaliveInterval"
+          Gcloud_runtime.Uint32.jsont keepalive_interval;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Router_bgp_peer_advertise_mode = struct
@@ -1951,6 +1975,19 @@ module Router_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?resource_manager_tags () = { resource_manager_tags }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?resource_manager_tags () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.map "resourceManagerTags" Jsont.string
+          resource_manager_tags;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Router = struct
@@ -2087,6 +2124,40 @@ module Router = struct
       region;
       self_link;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?bgp ?bgp_peers ?description ?encrypted_interconnect_router ?id
+      ?interfaces ?md5_authentication_keys ?name ?nats ?ncc_gateway ?network
+      ?params ?region ?self_link () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "bgp" Router_bgp.patch_jsont bgp;
+        Gcloud_runtime.Patch.value "bgpPeers"
+          (Jsont.list Router_bgp_peer.jsont)
+          bgp_peers;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "encryptedInterconnectRouter" Jsont.bool
+          encrypted_interconnect_router;
+        Gcloud_runtime.Patch.value "id" Gcloud_runtime.uint64_string id;
+        Gcloud_runtime.Patch.value "interfaces"
+          (Jsont.list Router_interface.jsont)
+          interfaces;
+        Gcloud_runtime.Patch.value "md5AuthenticationKeys"
+          (Jsont.list Router_md5_authentication_key.jsont)
+          md5_authentication_keys;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "nats" (Jsont.list Router_nat.jsont) nats;
+        Gcloud_runtime.Patch.value "nccGateway" Jsont.string ncc_gateway;
+        Gcloud_runtime.Patch.value "network" Jsont.string network;
+        Gcloud_runtime.Patch.value "params" Router_params.patch_jsont params;
+        Gcloud_runtime.Patch.value "region" Jsont.string region;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Routers_scoped_list_warning_code = struct

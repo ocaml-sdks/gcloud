@@ -48,6 +48,25 @@ module Customer_encryption_key = struct
       rsa_encrypted_key;
       sha256;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?kms_key_name ?kms_key_service_account ?raw_key ?rsa_encrypted_key
+      ?sha256 () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "kmsKeyName" Jsont.string kms_key_name;
+        Gcloud_runtime.Patch.value "kmsKeyServiceAccount" Jsont.string
+          kms_key_service_account;
+        Gcloud_runtime.Patch.value "rawKey" Jsont.string raw_key;
+        Gcloud_runtime.Patch.value "rsaEncryptedKey" Jsont.string
+          rsa_encrypted_key;
+        Gcloud_runtime.Patch.value "sha256" Jsont.string sha256;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Guest_os_feature_type = struct

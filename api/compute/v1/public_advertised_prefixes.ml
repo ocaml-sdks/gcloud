@@ -143,7 +143,8 @@ let patch ~project ~public_advertised_prefix ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_public_advertised_prefixes.Public_advertised_prefix.jsont,
+         ( Schemas_public_advertised_prefixes.Public_advertised_prefix
+           .patch_jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json

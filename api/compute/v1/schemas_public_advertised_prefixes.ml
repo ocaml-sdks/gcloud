@@ -257,6 +257,32 @@ module Public_advertised_prefix = struct
       shared_secret;
       status;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?description ?dns_verification_ip ?fingerprint ?ip_cidr_range
+      ?ipv6_access_type ?name ?pdp_scope ?shared_secret ?status () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "dnsVerificationIp" Jsont.string
+          dns_verification_ip;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "ipCidrRange" Jsont.string ip_cidr_range;
+        Gcloud_runtime.Patch.value "ipv6AccessType"
+          Public_advertised_prefix_ipv6_access_type.jsont ipv6_access_type;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "pdpScope"
+          Public_advertised_prefix_pdp_scope.jsont pdp_scope;
+        Gcloud_runtime.Patch.value "sharedSecret" Jsont.string shared_secret;
+        Gcloud_runtime.Patch.value "status"
+          Public_advertised_prefix_status.jsont status;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Public_advertised_prefix_list_warning_code = struct

@@ -127,6 +127,32 @@ module Health_check_service = struct
       region;
       self_link;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?description ?fingerprint ?health_checks
+      ?health_status_aggregation_policy ?name ?network_endpoint_groups
+      ?notification_endpoints () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "healthChecks" (Jsont.list Jsont.string)
+          health_checks;
+        Gcloud_runtime.Patch.value "healthStatusAggregationPolicy"
+          Health_check_service_health_status_aggregation_policy.jsont
+          health_status_aggregation_policy;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "networkEndpointGroups"
+          (Jsont.list Jsont.string) network_endpoint_groups;
+        Gcloud_runtime.Patch.value "notificationEndpoints"
+          (Jsont.list Jsont.string) notification_endpoints;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Health_check_services_scoped_list_warning_code = struct

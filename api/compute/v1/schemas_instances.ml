@@ -35,6 +35,16 @@ module Display_device = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?enable_display () = { enable_display }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enable_display () =
+    Gcloud_runtime.Patch.make
+      [ Gcloud_runtime.Patch.value "enableDisplay" Jsont.bool enable_display ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Guest_attributes_entry = struct
@@ -640,6 +650,19 @@ module Shielded_instance_integrity_policy = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?update_auto_learn_policy () = { update_auto_learn_policy }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?update_auto_learn_policy () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "updateAutoLearnPolicy" Jsont.bool
+          update_auto_learn_policy;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_status = struct

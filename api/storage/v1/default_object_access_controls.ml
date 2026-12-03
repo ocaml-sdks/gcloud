@@ -91,7 +91,7 @@ let patch ~bucket ~entity ?user_project ~body () =
          [ Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_84ff86a7.Object_access_control.jsont, body))
+         (Schemas_84ff86a7.Object_access_control.patch_jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_84ff86a7.Object_access_control.jsont)
     ()
 

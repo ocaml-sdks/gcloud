@@ -20,6 +20,18 @@ module Avro_options : sig
 
   val make : ?use_avro_logical_types:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?use_avro_logical_types:bool option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Information related to a Bigtable protobuf column.
@@ -137,6 +149,24 @@ module Bigtable_options : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?column_families:Bigtable_column_family.t list option ->
+    ?ignore_unspecified_column_families:bool option ->
+    ?output_column_families_as_json:bool option ->
+    ?read_rowkey_as_string:bool option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Configures table clustering.
@@ -153,6 +183,18 @@ module Clustering : sig
 
   val make : ?fields:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?fields:string list option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Information related to a CSV data source.
@@ -227,6 +269,30 @@ module Csv_options : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?allow_jagged_rows:bool option ->
+    ?allow_quoted_newlines:bool option ->
+    ?encoding:string option ->
+    ?field_delimiter:string option ->
+    ?null_marker:string option ->
+    ?null_markers:string list option ->
+    ?preserve_ascii_control_characters:bool option ->
+    ?quote:string option ->
+    ?skip_leading_rows:int64 option ->
+    ?source_column_match:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Data policy option. For more information, see {{:https://docs.cloud.google.com/bigquery/docs/column-data-masking#data-policies-on-column} Mask data by applying data policies to a column}.
@@ -319,6 +385,19 @@ module Google_sheets_options : sig
 
   val make : ?range:string -> ?skip_leading_rows:int64 -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?range:string option -> ?skip_leading_rows:int64 option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Options for configuring hive partitioning detect.
@@ -347,6 +426,23 @@ module Hive_partitioning_options : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?mode:string option ->
+    ?require_partition_filter:bool option ->
+    ?source_uri_prefix:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Optional. Load option to be used together with source_format newline-delimited JSON to indicate that a variant of JSON is being loaded. To load newline-delimited GeoJSON, specify GEOJSON (and source_format must be set to NEWLINE_DELIMITED_JSON).
@@ -384,6 +480,18 @@ module Json_options : sig
 
   val make : ?encoding:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?encoding:string option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Optional. Metadata Cache Mode for the table. Set this to enable caching of metadata from external data source.
@@ -472,6 +580,23 @@ module Parquet_options : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?enable_list_inference:bool option ->
+    ?enum_as_string:bool option ->
+    ?map_target_type:Parquet_options_map_target_type.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Deprecated.
@@ -778,6 +903,19 @@ module Foreign_type_info : sig
 
   val make : ?type_system:Foreign_type_info_type_system.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?type_system:Foreign_type_info_type_system.t option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Schema of a table
@@ -800,6 +938,22 @@ module Table_schema : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?fields:Table_field_schema.t list option ->
+    ?foreign_type_info:Foreign_type_info.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [tableDefinitions] member of {!Gcloud_bigquery_v2.Job_configuration_query.t}.
@@ -930,6 +1084,49 @@ module External_data_configuration : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?autodetect:bool option ->
+    ?avro_options:Avro_options.patch option ->
+    ?bigtable_options:Bigtable_options.patch option ->
+    ?compression:string option ->
+    ?connection_id:string option ->
+    ?csv_options:Csv_options.patch option ->
+    ?date_format:string option ->
+    ?datetime_format:string option ->
+    ?decimal_target_types:
+      External_data_configuration_decimal_target_types_item.t list option ->
+    ?file_set_spec_type:External_data_configuration_file_set_spec_type.t option ->
+    ?google_sheets_options:Google_sheets_options.patch option ->
+    ?hive_partitioning_options:Hive_partitioning_options.patch option ->
+    ?ignore_unknown_values:bool option ->
+    ?json_extension:External_data_configuration_json_extension.t option ->
+    ?json_options:Json_options.patch option ->
+    ?max_bad_records:int option ->
+    ?metadata_cache_mode:
+      External_data_configuration_metadata_cache_mode.t option ->
+    ?object_metadata:External_data_configuration_object_metadata.t option ->
+    ?parquet_options:Parquet_options.patch option ->
+    ?reference_file_schema_uri:string option ->
+    ?schema:Table_schema.patch option ->
+    ?source_format:string option ->
+    ?source_uris:string list option ->
+    ?time_format:string option ->
+    ?time_zone:string option ->
+    ?timestamp_format:string option ->
+    ?timestamp_target_precision:int list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** \[Experimental\] Defines the ranges for range partitioning.
@@ -950,6 +1147,23 @@ module Range_partitioning_range : sig
 
   val make : ?end_:int64 -> ?interval:int64 -> ?start:int64 -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?end_:int64 option ->
+    ?interval:int64 option ->
+    ?start:int64 option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [rangePartitioning] member of {!Gcloud_bigquery_v2.Job_configuration_load.t}.
@@ -968,6 +1182,22 @@ module Range_partitioning : sig
 
   val make : ?field:string -> ?range:Range_partitioning_range.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?field:string option ->
+    ?range:Range_partitioning_range.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [timePartitioning] member of {!Gcloud_bigquery_v2.Job_configuration_load.t}.
@@ -998,6 +1228,24 @@ module Time_partitioning : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?expiration_ms:int64 option ->
+    ?field:string option ->
+    ?require_partition_filter:bool option ->
+    ?type_:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** This is used for defining User Defined Function (UDF) resources only when using legacy SQL. Users of GoogleSQL should leverage either DDL (e.g. CREATE \[TEMPORARY\] FUNCTION ... ) or the Routines API to define UDF resources. For additional information on migrating, see: https://cloud.google.com/bigquery/docs/reference/standard-sql/migrating-from-legacy-sql#differences_in_user-defined_javascript_functions

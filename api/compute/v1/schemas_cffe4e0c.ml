@@ -96,6 +96,28 @@ module Target_http_proxy = struct
       self_link;
       url_map;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?description ?fingerprint ?http_keep_alive_timeout_sec ?id ?name
+      ?proxy_bind ?self_link ?url_map () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "httpKeepAliveTimeoutSec" Jsont.int
+          http_keep_alive_timeout_sec;
+        Gcloud_runtime.Patch.value "id" Gcloud_runtime.uint64_string id;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "proxyBind" Jsont.bool proxy_bind;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+        Gcloud_runtime.Patch.value "urlMap" Jsont.string url_map;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Target_http_proxy_list_warning_code = struct

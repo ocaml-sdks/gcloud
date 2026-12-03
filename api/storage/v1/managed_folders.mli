@@ -172,7 +172,7 @@ val update :
   managed_folder:string ->
   ?if_metageneration_match:int64 ->
   ?if_metageneration_not_match:int64 ->
-  body:Schemas_managed_folders.Managed_folder.t ->
+  body:Schemas_managed_folders.Managed_folder.patch ->
   unit ->
   Schemas_managed_folders.Managed_folder.t Gcloud_runtime.op
 (** Updates a managed folder using patch semantics.
@@ -180,6 +180,8 @@ val update :
 {b Request:} [PATCH /storage/v1/b/{bucket}/managedFolders/{managedFolder}]
 
 {b Method:} [storage.managedFolders.update].
+
+{b Merge patch:} [body] says what changes ({!Gcloud_storage_v1.Managed_folder.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
 

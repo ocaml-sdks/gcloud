@@ -110,6 +110,35 @@ module Http_health_check2 = struct
       timeout_sec;
       unhealthy_threshold;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?check_interval_sec ?creation_timestamp ?description
+      ?healthy_threshold ?host ?id ?name ?port ?request_path ?self_link
+      ?timeout_sec ?unhealthy_threshold () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "checkIntervalSec" Jsont.int
+          check_interval_sec;
+        Gcloud_runtime.Patch.value "creationTimestamp" Jsont.string
+          creation_timestamp;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "healthyThreshold" Jsont.int
+          healthy_threshold;
+        Gcloud_runtime.Patch.value "host" Jsont.string host;
+        Gcloud_runtime.Patch.value "id" Gcloud_runtime.uint64_string id;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "port" Jsont.int port;
+        Gcloud_runtime.Patch.value "requestPath" Jsont.string request_path;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+        Gcloud_runtime.Patch.value "timeoutSec" Jsont.int timeout_sec;
+        Gcloud_runtime.Patch.value "unhealthyThreshold" Jsont.int
+          unhealthy_threshold;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Http_health_check_list_warning_code = struct

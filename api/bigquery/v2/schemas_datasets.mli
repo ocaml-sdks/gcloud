@@ -151,6 +151,22 @@ module External_catalog_dataset_options : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?default_storage_location_uri:string option ->
+    ?parameters:string option Gcloud_runtime.String_map.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Configures the access a dataset defined in an external metadata storage.
@@ -169,6 +185,19 @@ module External_dataset_reference : sig
 
   val make : ?connection:string -> ?external_source:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?connection:string option -> ?external_source:string option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Output only. Specifies whether Linked Dataset is currently in a linked state or not.
@@ -224,6 +253,21 @@ module Linked_dataset_source : sig
 
   val make : ?source_dataset:Schemas_772cd1af.Dataset_reference.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?source_dataset:Schemas_772cd1af.Dataset_reference.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Options set by the user when creating the replica. These include region-specific dataset values, for example default KMS key name. When a resource is replicated, the destination region's replica contains values that should be overwritten in the destination region.
@@ -487,6 +531,42 @@ module Dataset : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?access:Dataset_access_item.t list option ->
+    ?dataset_reference:Schemas_772cd1af.Dataset_reference.patch option ->
+    ?default_collation:string option ->
+    ?default_encryption_configuration:
+      Schemas_3602571c.Encryption_configuration.patch option ->
+    ?default_partition_expiration_ms:int64 option ->
+    ?default_rounding_mode:Dataset_default_rounding_mode.t option ->
+    ?default_table_expiration_ms:int64 option ->
+    ?description:string option ->
+    ?external_catalog_dataset_options:
+      External_catalog_dataset_options.patch option ->
+    ?external_dataset_reference:External_dataset_reference.patch option ->
+    ?failover_reservation_id:string option ->
+    ?friendly_name:string option ->
+    ?is_case_insensitive:bool option ->
+    ?labels:string option Gcloud_runtime.String_map.t option ->
+    ?linked_dataset_source:Linked_dataset_source.patch option ->
+    ?location:string option ->
+    ?max_time_travel_hours:int64 option ->
+    ?replicas:Replica.t list option ->
+    ?resource_tags:string option Gcloud_runtime.String_map.t option ->
+    ?storage_billing_model:Dataset_storage_billing_model.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** A dataset resource with only a subset of fields, to be returned in a list of datasets.

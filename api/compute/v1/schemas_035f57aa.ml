@@ -41,6 +41,20 @@ module File_content_buffer = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?content ?file_type () = { content; file_type }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?content ?file_type () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "content" Gcloud_runtime.base64 content;
+        Gcloud_runtime.Patch.value "fileType"
+          File_content_buffer_file_type.jsont file_type;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Initial_state_config = struct
@@ -72,4 +86,25 @@ module Initial_state_config = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?dbs ?dbxs ?keks ?pk () = { dbs; dbxs; keks; pk }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?dbs ?dbxs ?keks ?pk () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "dbs"
+          (Jsont.list File_content_buffer.jsont)
+          dbs;
+        Gcloud_runtime.Patch.value "dbxs"
+          (Jsont.list File_content_buffer.jsont)
+          dbxs;
+        Gcloud_runtime.Patch.value "keks"
+          (Jsont.list File_content_buffer.jsont)
+          keks;
+        Gcloud_runtime.Patch.value "pk" File_content_buffer.patch_jsont pk;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end

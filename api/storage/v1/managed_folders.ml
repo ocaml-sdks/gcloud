@@ -173,6 +173,6 @@ let update ~bucket ~managed_folder ?if_metageneration_match
          ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_managed_folders.Managed_folder.jsont, body))
+         (Schemas_managed_folders.Managed_folder.patch_jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_managed_folders.Managed_folder.jsont)
     ()

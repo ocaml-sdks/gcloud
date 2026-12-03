@@ -402,6 +402,32 @@ The supported values are:
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?allocatable_prefix_length:int option ->
+    ?description:string option ->
+    ?fingerprint:string option ->
+    ?ip_cidr_range:string option ->
+    ?is_live_migration:bool option ->
+    ?mode:Public_delegated_prefix_mode.t option ->
+    ?name:string option ->
+    ?parent_prefix:string option ->
+    ?public_delegated_sub_prefixs:
+      Public_delegated_prefix_public_delegated_sub_prefix.t list option ->
+    ?purpose:Public_delegated_prefix_purpose.t option ->
+    ?status:Public_delegated_prefix_status.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response.

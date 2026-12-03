@@ -156,6 +156,27 @@ module Subnetwork_log_config = struct
       metadata;
       metadata_fields;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?aggregation_interval ?enable ?filter_expr ?flow_sampling ?metadata
+      ?metadata_fields () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "aggregationInterval"
+          Subnetwork_log_config_aggregation_interval.jsont aggregation_interval;
+        Gcloud_runtime.Patch.value "enable" Jsont.bool enable;
+        Gcloud_runtime.Patch.value "filterExpr" Jsont.string filter_expr;
+        Gcloud_runtime.Patch.value "flowSampling" Jsont.number flow_sampling;
+        Gcloud_runtime.Patch.value "metadata"
+          Subnetwork_log_config_metadata.jsont metadata;
+        Gcloud_runtime.Patch.value "metadataFields" (Jsont.list Jsont.string)
+          metadata_fields;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Subnetwork_params = struct
@@ -171,6 +192,19 @@ module Subnetwork_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?resource_manager_tags () = { resource_manager_tags }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?resource_manager_tags () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.map "resourceManagerTags" Jsont.string
+          resource_manager_tags;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Subnetwork_private_ipv6_google_access = struct
@@ -766,6 +800,58 @@ module Subnetwork = struct
       system_reserved_internal_ipv6_ranges;
       utilization_details;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?allow_subnet_cidr_routes_overlap ?description ?enable_flow_logs
+      ?external_ipv6_prefix ?fingerprint ?internal_ipv6_prefix ?ip_cidr_range
+      ?ip_collection ?ipv6_access_type ?log_config ?name ?network ?params
+      ?private_ip_google_access ?private_ipv6_google_access ?purpose ?region
+      ?reserved_internal_range ?resolve_subnet_mask ?role ?secondary_ip_ranges
+      ?self_link ?stack_type () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "allowSubnetCidrRoutesOverlap" Jsont.bool
+          allow_subnet_cidr_routes_overlap;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "enableFlowLogs" Jsont.bool enable_flow_logs;
+        Gcloud_runtime.Patch.value "externalIpv6Prefix" Jsont.string
+          external_ipv6_prefix;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "internalIpv6Prefix" Jsont.string
+          internal_ipv6_prefix;
+        Gcloud_runtime.Patch.value "ipCidrRange" Jsont.string ip_cidr_range;
+        Gcloud_runtime.Patch.value "ipCollection" Jsont.string ip_collection;
+        Gcloud_runtime.Patch.value "ipv6AccessType"
+          Subnetwork_ipv6_access_type.jsont ipv6_access_type;
+        Gcloud_runtime.Patch.value "logConfig" Subnetwork_log_config.patch_jsont
+          log_config;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "network" Jsont.string network;
+        Gcloud_runtime.Patch.value "params" Subnetwork_params.patch_jsont params;
+        Gcloud_runtime.Patch.value "privateIpGoogleAccess" Jsont.bool
+          private_ip_google_access;
+        Gcloud_runtime.Patch.value "privateIpv6GoogleAccess"
+          Subnetwork_private_ipv6_google_access.jsont private_ipv6_google_access;
+        Gcloud_runtime.Patch.value "purpose" Subnetwork_purpose.jsont purpose;
+        Gcloud_runtime.Patch.value "region" Jsont.string region;
+        Gcloud_runtime.Patch.value "reservedInternalRange" Jsont.string
+          reserved_internal_range;
+        Gcloud_runtime.Patch.value "resolveSubnetMask"
+          Subnetwork_resolve_subnet_mask.jsont resolve_subnet_mask;
+        Gcloud_runtime.Patch.value "role" Subnetwork_role.jsont role;
+        Gcloud_runtime.Patch.value "secondaryIpRanges"
+          (Jsont.list Subnetwork_secondary_range.jsont)
+          secondary_ip_ranges;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+        Gcloud_runtime.Patch.value "stackType" Subnetwork_stack_type.jsont
+          stack_type;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Subnetworks_scoped_list_warning_code = struct

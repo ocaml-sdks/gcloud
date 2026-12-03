@@ -733,6 +733,57 @@ module Network_interface = struct
       subnetwork;
       vlan;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?access_configs ?alias_ip_ranges ?alias_ipv6_ranges
+      ?enable_vpc_scoped_dns ?fingerprint ?igmp_query
+      ?internal_ipv6_prefix_length ?ipv6_access_configs ?ipv6_address ?name
+      ?network ?network_attachment ?network_ip ?nic_type ?parent_nic_name
+      ?queue_count ?service_class_id ?stack_type ?subnetwork ?vlan () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "accessConfigs"
+          (Jsont.list Access_config.jsont)
+          access_configs;
+        Gcloud_runtime.Patch.value "aliasIpRanges"
+          (Jsont.list Alias_ip_range.jsont)
+          alias_ip_ranges;
+        Gcloud_runtime.Patch.value "aliasIpv6Ranges"
+          (Jsont.list Alias_ip_range.jsont)
+          alias_ipv6_ranges;
+        Gcloud_runtime.Patch.value "enableVpcScopedDns" Jsont.bool
+          enable_vpc_scoped_dns;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "igmpQuery"
+          Network_interface_igmp_query.jsont igmp_query;
+        Gcloud_runtime.Patch.value "internalIpv6PrefixLength" Jsont.int
+          internal_ipv6_prefix_length;
+        Gcloud_runtime.Patch.value "ipv6AccessConfigs"
+          (Jsont.list Access_config.jsont)
+          ipv6_access_configs;
+        Gcloud_runtime.Patch.value "ipv6Address" Jsont.string ipv6_address;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "network" Jsont.string network;
+        Gcloud_runtime.Patch.value "networkAttachment" Jsont.string
+          network_attachment;
+        Gcloud_runtime.Patch.value "networkIP" Jsont.string network_ip;
+        Gcloud_runtime.Patch.value "nicType" Network_interface_nic_type.jsont
+          nic_type;
+        Gcloud_runtime.Patch.value "parentNicName" Jsont.string parent_nic_name;
+        Gcloud_runtime.Patch.value "queueCount" Jsont.int queue_count;
+        Gcloud_runtime.Patch.value "serviceClassId" Jsont.string
+          service_class_id;
+        Gcloud_runtime.Patch.value "stackType"
+          Network_interface_stack_type.jsont stack_type;
+        Gcloud_runtime.Patch.value "subnetwork" Jsont.string subnetwork;
+        Gcloud_runtime.Patch.value "vlan" Jsont.int vlan;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Network_performance_config_total_egress_bandwidth_tier = struct
@@ -1236,6 +1287,22 @@ module Shielded_instance_config = struct
 
   let make ?enable_integrity_monitoring ?enable_secure_boot ?enable_vtpm () =
     { enable_integrity_monitoring; enable_secure_boot; enable_vtpm }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enable_integrity_monitoring ?enable_secure_boot ?enable_vtpm () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "enableIntegrityMonitoring" Jsont.bool
+          enable_integrity_monitoring;
+        Gcloud_runtime.Patch.value "enableSecureBoot" Jsont.bool
+          enable_secure_boot;
+        Gcloud_runtime.Patch.value "enableVtpm" Jsont.bool enable_vtpm;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Tags = struct

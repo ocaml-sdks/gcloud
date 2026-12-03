@@ -96,6 +96,26 @@ module Composite_health_check = struct
       self_link;
       self_link_with_id;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?description ?fingerprint ?health_destination ?health_sources ?name
+      () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "healthDestination" Jsont.string
+          health_destination;
+        Gcloud_runtime.Patch.value "healthSources" (Jsont.list Jsont.string)
+          health_sources;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Composite_health_checks_scoped_list_warning_code = struct

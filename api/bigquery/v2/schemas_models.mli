@@ -551,6 +551,29 @@ module Model : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?best_trial_id:int64 option ->
+    ?description:string option ->
+    ?encryption_configuration:
+      Schemas_3602571c.Encryption_configuration.patch option ->
+    ?expiration_time:int64 option ->
+    ?friendly_name:string option ->
+    ?labels:string option Gcloud_runtime.String_map.t option ->
+    ?model_reference:Schemas_e5198e3e.Model_reference.patch option ->
+    ?training_runs:Training_run.t list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Response format for a single page when listing BigQuery ML models.

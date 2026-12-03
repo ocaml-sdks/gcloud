@@ -73,6 +73,23 @@ module Interconnect_application_aware_interconnect_bandwidth_percentage_policy :
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?bandwidth_percentages:
+      Interconnect_application_aware_interconnect_bandwidth_percentage.t list
+      option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Specify configuration for StrictPriorityPolicy.
@@ -120,6 +137,31 @@ module Interconnect_application_aware_interconnect : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?bandwidth_percentage_policy:
+      Interconnect_application_aware_interconnect_bandwidth_percentage_policy
+      .patch
+      option ->
+    ?profile_description:string option ->
+    ?shape_average_percentages:
+      Interconnect_application_aware_interconnect_bandwidth_percentage.t list
+      option ->
+    ?strict_priority_policy:
+      Interconnect_application_aware_interconnect_strict_priority_policy.t
+      option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [availableFeatures] member of {!Gcloud_compute_v1.Interconnect.t}.
@@ -420,6 +462,22 @@ module Interconnect_macsec : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?fail_open:bool option ->
+    ?pre_shared_keys:Interconnect_macsec_pre_shared_key.t list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Output only. \[Output Only\] The current status of this Interconnect's functionality, which can take one of the following values:
@@ -479,6 +537,21 @@ module Interconnect_params : sig
   val make :
     ?resource_manager_tags:string Gcloud_runtime.String_map.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?resource_manager_tags:string option Gcloud_runtime.String_map.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [requestedFeatures] member of {!Gcloud_compute_v1.Interconnect.t}.
@@ -710,6 +783,41 @@ Note that this field indicates the speed of each of the links in the bundle, not
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?aai_enabled:bool option ->
+    ?admin_enabled:bool option ->
+    ?application_aware_interconnect:
+      Interconnect_application_aware_interconnect.patch option ->
+    ?available_features:Interconnect_available_features_item.t list option ->
+    ?customer_name:string option ->
+    ?description:string option ->
+    ?interconnect_type:Interconnect_interconnect_type.t option ->
+    ?label_fingerprint:string option ->
+    ?labels:string option Gcloud_runtime.String_map.t option ->
+    ?link_type:Interconnect_link_type.t option ->
+    ?location:string option ->
+    ?macsec:Interconnect_macsec.patch option ->
+    ?macsec_enabled:bool option ->
+    ?name:string option ->
+    ?noc_contact_email:string option ->
+    ?params:Interconnect_params.patch option ->
+    ?remote_location:string option ->
+    ?requested_features:Interconnect_requested_features_item.t list option ->
+    ?requested_link_count:int option ->
+    ?subzone:Interconnect_subzone.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response.

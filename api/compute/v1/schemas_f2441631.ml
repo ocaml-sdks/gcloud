@@ -500,6 +500,38 @@ module Public_delegated_prefix = struct
       self_link;
       status;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?allocatable_prefix_length ?description ?fingerprint ?ip_cidr_range
+      ?is_live_migration ?mode ?name ?parent_prefix
+      ?public_delegated_sub_prefixs ?purpose ?status () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "allocatablePrefixLength" Jsont.int
+          allocatable_prefix_length;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "ipCidrRange" Jsont.string ip_cidr_range;
+        Gcloud_runtime.Patch.value "isLiveMigration" Jsont.bool
+          is_live_migration;
+        Gcloud_runtime.Patch.value "mode" Public_delegated_prefix_mode.jsont
+          mode;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "parentPrefix" Jsont.string parent_prefix;
+        Gcloud_runtime.Patch.value "publicDelegatedSubPrefixs"
+          (Jsont.list Public_delegated_prefix_public_delegated_sub_prefix.jsont)
+          public_delegated_sub_prefixs;
+        Gcloud_runtime.Patch.value "purpose"
+          Public_delegated_prefix_purpose.jsont purpose;
+        Gcloud_runtime.Patch.value "status" Public_delegated_prefix_status.jsont
+          status;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Public_delegated_prefix_list_warning_code = struct

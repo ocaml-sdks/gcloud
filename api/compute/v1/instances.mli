@@ -1372,7 +1372,7 @@ val set_shielded_instance_integrity_policy :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_instances.Shielded_instance_integrity_policy.t ->
+  body:Schemas_instances.Shielded_instance_integrity_policy.patch ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Sets the Shielded Instance integrity policy for an instance. You can only use this method on a running instance. This method supports PATCH semantics and uses the JSON merge patch format and processing rules.
@@ -1380,6 +1380,8 @@ val set_shielded_instance_integrity_policy :
 {b Request:} [PATCH /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/setShieldedInstanceIntegrityPolicy]
 
 {b Method:} [compute.instances.setShieldedInstanceIntegrityPolicy].
+
+{b Merge patch:} [body] says what changes ({!Gcloud_compute_v1.Shielded_instance_integrity_policy.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
@@ -1683,7 +1685,7 @@ val update_display_device :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_instances.Display_device.t ->
+  body:Schemas_instances.Display_device.patch ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the Display config for a VM instance. You can only use this method on a stopped VM instance. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
@@ -1691,6 +1693,8 @@ val update_display_device :
 {b Request:} [PATCH /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/updateDisplayDevice]
 
 {b Method:} [compute.instances.updateDisplayDevice].
+
+{b Merge patch:} [body] says what changes ({!Gcloud_compute_v1.Display_device.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
@@ -1714,7 +1718,7 @@ val update_network_interface :
   instance:string ->
   network_interface:string ->
   ?request_id:string ->
-  body:Schemas_29b1e9eb.Network_interface.t ->
+  body:Schemas_29b1e9eb.Network_interface.patch ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates an instance's network interface. This method can only update an interface's alias IP range and attached network. See Modifying alias IP ranges for an existing instance for instructions on changing alias IP ranges. See Migrating a VM between networks for instructions on migrating an interface. This method follows PATCH semantics.
@@ -1722,6 +1726,8 @@ val update_network_interface :
 {b Request:} [PATCH /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/updateNetworkInterface]
 
 {b Method:} [compute.instances.updateNetworkInterface].
+
+{b Merge patch:} [body] says what changes ({!Gcloud_compute_v1.Network_interface.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
@@ -1746,7 +1752,7 @@ val update_shielded_instance_config :
   zone:string ->
   instance:string ->
   ?request_id:string ->
-  body:Schemas_29b1e9eb.Shielded_instance_config.t ->
+  body:Schemas_29b1e9eb.Shielded_instance_config.patch ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
 (** Updates the Shielded Instance config for an instance. You can only use this method on a stopped instance. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
@@ -1754,6 +1760,8 @@ val update_shielded_instance_config :
 {b Request:} [PATCH /compute/v1/projects/{project}/zones/{zone}/instances/{instance}/updateShieldedInstanceConfig]
 
 {b Method:} [compute.instances.updateShieldedInstanceConfig].
+
+{b Merge patch:} [body] says what changes ({!Gcloud_compute_v1.Shielded_instance_config.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 

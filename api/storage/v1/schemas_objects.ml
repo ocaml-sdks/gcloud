@@ -122,6 +122,19 @@ module Object_contexts = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?custom () = { custom }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?custom () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.map "custom" Object_custom_context_payload.jsont
+          custom;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Object_customer_encryption = struct
@@ -141,6 +154,20 @@ module Object_customer_encryption = struct
 
   let make ?encryption_algorithm ?key_sha256 () =
     { encryption_algorithm; key_sha256 }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?encryption_algorithm ?key_sha256 () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "encryptionAlgorithm" Jsont.string
+          encryption_algorithm;
+        Gcloud_runtime.Patch.value "keySha256" Jsont.string key_sha256;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Object_owner = struct
@@ -158,6 +185,19 @@ module Object_owner = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?entity ?entity_id () = { entity; entity_id }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?entity ?entity_id () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "entity" Jsont.string entity;
+        Gcloud_runtime.Patch.value "entityId" Jsont.string entity_id;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Object_retention = struct
@@ -176,6 +216,20 @@ module Object_retention = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?mode ?retain_until_time () = { mode; retain_until_time }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?mode ?retain_until_time () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "mode" Jsont.string mode;
+        Gcloud_runtime.Patch.value "retainUntilTime" Gcloud_runtime.date_time
+          retain_until_time;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Object_zonal_availability_info = struct
@@ -191,6 +245,19 @@ module Object_zonal_availability_info = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?available_zones () = { available_zones }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?available_zones () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "availableZones" (Jsont.list Jsont.string)
+          available_zones;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Object = struct
@@ -503,6 +570,82 @@ module Object = struct
       updated;
       zonal_availability_info;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?acl ?bucket ?cache_control ?component_count ?content_disposition
+      ?content_encoding ?content_language ?content_type ?contexts ?crc32c
+      ?custom_time ?customer_encryption ?etag ?event_based_hold ?generation
+      ?hard_delete_time ?id ?kind ?kms_key_name ?md5_hash ?media_link ?metadata
+      ?metageneration ?name ?owner ?restore_token ?retention
+      ?retention_expiration_time ?self_link ?size ?soft_delete_time
+      ?storage_class ?temporary_hold ?time_created ?time_deleted ?time_finalized
+      ?time_storage_class_updated ?updated ?zonal_availability_info () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "acl"
+          (Jsont.list Schemas_84ff86a7.Object_access_control.jsont)
+          acl;
+        Gcloud_runtime.Patch.value "bucket" Jsont.string bucket;
+        Gcloud_runtime.Patch.value "cacheControl" Jsont.string cache_control;
+        Gcloud_runtime.Patch.value "componentCount" Jsont.int component_count;
+        Gcloud_runtime.Patch.value "contentDisposition" Jsont.string
+          content_disposition;
+        Gcloud_runtime.Patch.value "contentEncoding" Jsont.string
+          content_encoding;
+        Gcloud_runtime.Patch.value "contentLanguage" Jsont.string
+          content_language;
+        Gcloud_runtime.Patch.value "contentType" Jsont.string content_type;
+        Gcloud_runtime.Patch.value "contexts" Object_contexts.patch_jsont
+          contexts;
+        Gcloud_runtime.Patch.value "crc32c" Jsont.string crc32c;
+        Gcloud_runtime.Patch.value "customTime" Gcloud_runtime.date_time
+          custom_time;
+        Gcloud_runtime.Patch.value "customerEncryption"
+          Object_customer_encryption.patch_jsont customer_encryption;
+        Gcloud_runtime.Patch.value "etag" Jsont.string etag;
+        Gcloud_runtime.Patch.value "eventBasedHold" Jsont.bool event_based_hold;
+        Gcloud_runtime.Patch.value "generation" Gcloud_runtime.int64_string
+          generation;
+        Gcloud_runtime.Patch.value "hardDeleteTime" Gcloud_runtime.date_time
+          hard_delete_time;
+        Gcloud_runtime.Patch.value "id" Jsont.string id;
+        Gcloud_runtime.Patch.value "kind" Jsont.string kind;
+        Gcloud_runtime.Patch.value "kmsKeyName" Jsont.string kms_key_name;
+        Gcloud_runtime.Patch.value "md5Hash" Jsont.string md5_hash;
+        Gcloud_runtime.Patch.value "mediaLink" Jsont.string media_link;
+        Gcloud_runtime.Patch.map "metadata" Jsont.string metadata;
+        Gcloud_runtime.Patch.value "metageneration" Gcloud_runtime.int64_string
+          metageneration;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "owner" Object_owner.patch_jsont owner;
+        Gcloud_runtime.Patch.value "restoreToken" Jsont.string restore_token;
+        Gcloud_runtime.Patch.value "retention" Object_retention.patch_jsont
+          retention;
+        Gcloud_runtime.Patch.value "retentionExpirationTime"
+          Gcloud_runtime.date_time retention_expiration_time;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+        Gcloud_runtime.Patch.value "size" Gcloud_runtime.uint64_string size;
+        Gcloud_runtime.Patch.value "softDeleteTime" Gcloud_runtime.date_time
+          soft_delete_time;
+        Gcloud_runtime.Patch.value "storageClass" Jsont.string storage_class;
+        Gcloud_runtime.Patch.value "temporaryHold" Jsont.bool temporary_hold;
+        Gcloud_runtime.Patch.value "timeCreated" Gcloud_runtime.date_time
+          time_created;
+        Gcloud_runtime.Patch.value "timeDeleted" Gcloud_runtime.date_time
+          time_deleted;
+        Gcloud_runtime.Patch.value "timeFinalized" Gcloud_runtime.date_time
+          time_finalized;
+        Gcloud_runtime.Patch.value "timeStorageClassUpdated"
+          Gcloud_runtime.date_time time_storage_class_updated;
+        Gcloud_runtime.Patch.value "updated" Gcloud_runtime.date_time updated;
+        Gcloud_runtime.Patch.value "zonalAvailabilityInfo"
+          Object_zonal_availability_info.patch_jsont zonal_availability_info;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Compose_request_source_objects_item_object_preconditions = struct

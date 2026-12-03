@@ -169,7 +169,7 @@ val patch :
   dataset_id:string ->
   ?access_policy_version:int ->
   ?update_mode:Update_mode.t ->
-  body:Schemas_datasets.Dataset.t ->
+  body:Schemas_datasets.Dataset.patch ->
   unit ->
   Schemas_datasets.Dataset.t Gcloud_runtime.op
 (** Updates information in an existing dataset. The update method replaces the entire dataset resource, whereas the patch method only replaces fields that are provided in the submitted dataset resource. This method supports RFC5789 patch semantics. # IAM Permissions Requires the following IAM permission(s) to use this method: - [bigquery.datasets.update] on the dataset. - [bigquery.datasets.get] on the dataset.
@@ -178,7 +178,7 @@ val patch :
 
 {b Method:} [bigquery.datasets.patch].
 
-{b Removing members:} a merge patch: a member, or a map's entry, sent as [null] is removed (some scalars are cleared with their zero value instead); see [Gcloud_runtime.with_nulls].
+{b Merge patch:} [body] says what changes ({!Gcloud_bigquery_v2.Dataset.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], [https://www.googleapis.com/auth/cloud-platform].
 

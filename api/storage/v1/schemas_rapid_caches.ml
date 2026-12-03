@@ -119,6 +119,36 @@ module Rapid_cache = struct
       update_time;
       zone;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?admission_policy ?bucket ?cache_type ?create_time ?id
+      ?ingest_on_write ?kind ?pending_update ?rapid_cache_id ?self_link ?state
+      ?ttl ?update_time ?zone () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "admissionPolicy" Jsont.string
+          admission_policy;
+        Gcloud_runtime.Patch.value "bucket" Jsont.string bucket;
+        Gcloud_runtime.Patch.value "cacheType" Jsont.string cache_type;
+        Gcloud_runtime.Patch.value "createTime" Gcloud_runtime.date_time
+          create_time;
+        Gcloud_runtime.Patch.value "id" Jsont.string id;
+        Gcloud_runtime.Patch.value "ingestOnWrite" Jsont.bool ingest_on_write;
+        Gcloud_runtime.Patch.value "kind" Jsont.string kind;
+        Gcloud_runtime.Patch.value "pendingUpdate" Jsont.bool pending_update;
+        Gcloud_runtime.Patch.value "rapidCacheId" Jsont.string rapid_cache_id;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+        Gcloud_runtime.Patch.value "state" Jsont.string state;
+        Gcloud_runtime.Patch.value "ttl" Gcloud_runtime.duration ttl;
+        Gcloud_runtime.Patch.value "updateTime" Gcloud_runtime.date_time
+          update_time;
+        Gcloud_runtime.Patch.value "zone" Jsont.string zone;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Rapid_caches_schema = struct

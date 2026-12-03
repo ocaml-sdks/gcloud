@@ -196,7 +196,8 @@ let patch ~project ~region ~composite_health_check ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         ( Schemas_region_composite_health_checks.Composite_health_check.jsont,
+         ( Schemas_region_composite_health_checks.Composite_health_check
+           .patch_jsont,
            body ))
     ~response:
       (Gcloud_runtime.Json

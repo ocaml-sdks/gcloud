@@ -14,6 +14,19 @@ module Avro_options = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?use_avro_logical_types () = { use_avro_logical_types }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?use_avro_logical_types () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "useAvroLogicalTypes" Jsont.bool
+          use_avro_logical_types;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bigtable_proto_config = struct
@@ -191,6 +204,27 @@ module Bigtable_options = struct
       output_column_families_as_json;
       read_rowkey_as_string;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?column_families ?ignore_unspecified_column_families
+      ?output_column_families_as_json ?read_rowkey_as_string () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "columnFamilies"
+          (Jsont.list Bigtable_column_family.jsont)
+          column_families;
+        Gcloud_runtime.Patch.value "ignoreUnspecifiedColumnFamilies" Jsont.bool
+          ignore_unspecified_column_families;
+        Gcloud_runtime.Patch.value "outputColumnFamiliesAsJson" Jsont.bool
+          output_column_families_as_json;
+        Gcloud_runtime.Patch.value "readRowkeyAsString" Jsont.bool
+          read_rowkey_as_string;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Clustering = struct
@@ -205,6 +239,16 @@ module Clustering = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?fields () = { fields }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?fields () =
+    Gcloud_runtime.Patch.make
+      [ Gcloud_runtime.Patch.value "fields" (Jsont.list Jsont.string) fields ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Csv_options = struct
@@ -297,6 +341,35 @@ module Csv_options = struct
       skip_leading_rows;
       source_column_match;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?allow_jagged_rows ?allow_quoted_newlines ?encoding ?field_delimiter
+      ?null_marker ?null_markers ?preserve_ascii_control_characters ?quote
+      ?skip_leading_rows ?source_column_match () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "allowJaggedRows" Jsont.bool
+          allow_jagged_rows;
+        Gcloud_runtime.Patch.value "allowQuotedNewlines" Jsont.bool
+          allow_quoted_newlines;
+        Gcloud_runtime.Patch.value "encoding" Jsont.string encoding;
+        Gcloud_runtime.Patch.value "fieldDelimiter" Jsont.string field_delimiter;
+        Gcloud_runtime.Patch.value "nullMarker" Jsont.string null_marker;
+        Gcloud_runtime.Patch.value "nullMarkers" (Jsont.list Jsont.string)
+          null_markers;
+        Gcloud_runtime.Patch.value "preserveAsciiControlCharacters" Jsont.bool
+          preserve_ascii_control_characters;
+        Gcloud_runtime.Patch.value "quote" Jsont.string quote;
+        Gcloud_runtime.Patch.value "skipLeadingRows" Gcloud_runtime.int64_string
+          skip_leading_rows;
+        Gcloud_runtime.Patch.value "sourceColumnMatch" Jsont.string
+          source_column_match;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Data_policy_option = struct
@@ -395,6 +468,20 @@ module Google_sheets_options = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?range ?skip_leading_rows () = { range; skip_leading_rows }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?range ?skip_leading_rows () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "range" Jsont.string range;
+        Gcloud_runtime.Patch.value "skipLeadingRows" Gcloud_runtime.int64_string
+          skip_leading_rows;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Hive_partitioning_options = struct
@@ -426,6 +513,22 @@ module Hive_partitioning_options = struct
 
   let make ?fields ?mode ?require_partition_filter ?source_uri_prefix () =
     { fields; mode; require_partition_filter; source_uri_prefix }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?mode ?require_partition_filter ?source_uri_prefix () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "mode" Jsont.string mode;
+        Gcloud_runtime.Patch.value "requirePartitionFilter" Jsont.bool
+          require_partition_filter;
+        Gcloud_runtime.Patch.value "sourceUriPrefix" Jsont.string
+          source_uri_prefix;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module External_data_configuration_json_extension = struct
@@ -457,6 +560,16 @@ module Json_options = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?encoding () = { encoding }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?encoding () =
+    Gcloud_runtime.Patch.make
+      [ Gcloud_runtime.Patch.value "encoding" Jsont.string encoding ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module External_data_configuration_metadata_cache_mode = struct
@@ -546,6 +659,22 @@ module Parquet_options = struct
 
   let make ?enable_list_inference ?enum_as_string ?map_target_type () =
     { enable_list_inference; enum_as_string; map_target_type }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enable_list_inference ?enum_as_string ?map_target_type () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "enableListInference" Jsont.bool
+          enable_list_inference;
+        Gcloud_runtime.Patch.value "enumAsString" Jsont.bool enum_as_string;
+        Gcloud_runtime.Patch.value "mapTargetType"
+          Parquet_options_map_target_type.jsont map_target_type;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Table_field_schema_categories = struct
@@ -910,6 +1039,19 @@ module Foreign_type_info = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?type_system () = { type_system }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?type_system () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "typeSystem"
+          Foreign_type_info_type_system.jsont type_system;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Table_schema = struct
@@ -931,6 +1073,22 @@ module Table_schema = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?fields ?foreign_type_info () = { fields; foreign_type_info }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?fields ?foreign_type_info () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "fields"
+          (Jsont.list Table_field_schema.jsont)
+          fields;
+        Gcloud_runtime.Patch.value "foreignTypeInfo"
+          Foreign_type_info.patch_jsont foreign_type_info;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module External_data_configuration = struct
@@ -1158,6 +1316,72 @@ module External_data_configuration = struct
       timestamp_format;
       timestamp_target_precision;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?autodetect ?avro_options ?bigtable_options ?compression
+      ?connection_id ?csv_options ?date_format ?datetime_format
+      ?decimal_target_types ?file_set_spec_type ?google_sheets_options
+      ?hive_partitioning_options ?ignore_unknown_values ?json_extension
+      ?json_options ?max_bad_records ?metadata_cache_mode ?object_metadata
+      ?parquet_options ?reference_file_schema_uri ?schema ?source_format
+      ?source_uris ?time_format ?time_zone ?timestamp_format
+      ?timestamp_target_precision () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "autodetect" Jsont.bool autodetect;
+        Gcloud_runtime.Patch.value "avroOptions" Avro_options.patch_jsont
+          avro_options;
+        Gcloud_runtime.Patch.value "bigtableOptions"
+          Bigtable_options.patch_jsont bigtable_options;
+        Gcloud_runtime.Patch.value "compression" Jsont.string compression;
+        Gcloud_runtime.Patch.value "connectionId" Jsont.string connection_id;
+        Gcloud_runtime.Patch.value "csvOptions" Csv_options.patch_jsont
+          csv_options;
+        Gcloud_runtime.Patch.value "dateFormat" Jsont.string date_format;
+        Gcloud_runtime.Patch.value "datetimeFormat" Jsont.string datetime_format;
+        Gcloud_runtime.Patch.value "decimalTargetTypes"
+          (Jsont.list
+             External_data_configuration_decimal_target_types_item.jsont)
+          decimal_target_types;
+        Gcloud_runtime.Patch.value "fileSetSpecType"
+          External_data_configuration_file_set_spec_type.jsont
+          file_set_spec_type;
+        Gcloud_runtime.Patch.value "googleSheetsOptions"
+          Google_sheets_options.patch_jsont google_sheets_options;
+        Gcloud_runtime.Patch.value "hivePartitioningOptions"
+          Hive_partitioning_options.patch_jsont hive_partitioning_options;
+        Gcloud_runtime.Patch.value "ignoreUnknownValues" Jsont.bool
+          ignore_unknown_values;
+        Gcloud_runtime.Patch.value "jsonExtension"
+          External_data_configuration_json_extension.jsont json_extension;
+        Gcloud_runtime.Patch.value "jsonOptions" Json_options.patch_jsont
+          json_options;
+        Gcloud_runtime.Patch.value "maxBadRecords" Jsont.int max_bad_records;
+        Gcloud_runtime.Patch.value "metadataCacheMode"
+          External_data_configuration_metadata_cache_mode.jsont
+          metadata_cache_mode;
+        Gcloud_runtime.Patch.value "objectMetadata"
+          External_data_configuration_object_metadata.jsont object_metadata;
+        Gcloud_runtime.Patch.value "parquetOptions" Parquet_options.patch_jsont
+          parquet_options;
+        Gcloud_runtime.Patch.value "referenceFileSchemaUri" Jsont.string
+          reference_file_schema_uri;
+        Gcloud_runtime.Patch.value "schema" Table_schema.patch_jsont schema;
+        Gcloud_runtime.Patch.value "sourceFormat" Jsont.string source_format;
+        Gcloud_runtime.Patch.value "sourceUris" (Jsont.list Jsont.string)
+          source_uris;
+        Gcloud_runtime.Patch.value "timeFormat" Jsont.string time_format;
+        Gcloud_runtime.Patch.value "timeZone" Jsont.string time_zone;
+        Gcloud_runtime.Patch.value "timestampFormat" Jsont.string
+          timestamp_format;
+        Gcloud_runtime.Patch.value "timestampTargetPrecision"
+          (Jsont.list Jsont.int) timestamp_target_precision;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Range_partitioning_range = struct
@@ -1182,6 +1406,21 @@ module Range_partitioning_range = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?end_ ?interval ?start () = { end_; interval; start }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?end_ ?interval ?start () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "end" Gcloud_runtime.int64_string end_;
+        Gcloud_runtime.Patch.value "interval" Gcloud_runtime.int64_string
+          interval;
+        Gcloud_runtime.Patch.value "start" Gcloud_runtime.int64_string start;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Range_partitioning = struct
@@ -1199,6 +1438,20 @@ module Range_partitioning = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?field ?range () = { field; range }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?field ?range () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "field" Jsont.string field;
+        Gcloud_runtime.Patch.value "range" Range_partitioning_range.patch_jsont
+          range;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Time_partitioning = struct
@@ -1230,6 +1483,23 @@ module Time_partitioning = struct
 
   let make ?expiration_ms ?field ?require_partition_filter ?type_ () =
     { expiration_ms; field; require_partition_filter; type_ }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?expiration_ms ?field ?require_partition_filter ?type_ () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "expirationMs" Gcloud_runtime.int64_string
+          expiration_ms;
+        Gcloud_runtime.Patch.value "field" Jsont.string field;
+        Gcloud_runtime.Patch.value "requirePartitionFilter" Jsont.bool
+          require_partition_filter;
+        Gcloud_runtime.Patch.value "type" Jsont.string type_;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module User_defined_function_resource = struct

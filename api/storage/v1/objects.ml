@@ -421,7 +421,7 @@ let patch ~bucket ~object_ ?generation ?if_generation_match
            Gcloud_runtime.Query.opt "projection" Projection.to_string projection;
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_objects.Object.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_objects.Object.patch_jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_objects.Object.jsont) ()
 
 let restore ~bucket ~object_ ~generation ?copy_source_acl ?if_generation_match

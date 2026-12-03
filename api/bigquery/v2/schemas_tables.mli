@@ -22,6 +22,22 @@ module Aggregation_threshold_policy : sig
 
   val make : ?privacy_unit_columns:string list -> ?threshold:int64 -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?privacy_unit_columns:string list option ->
+    ?threshold:int64 option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 [@@ocaml.doc
   "Represents privacy policy associated with \"aggregation threshold\" method.\n\n\
@@ -120,6 +136,25 @@ module Big_lake_configuration : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?connection_id:string option ->
+    ?file_format:Big_lake_configuration_file_format.t option ->
+    ?metadata_export_mode:Big_lake_configuration_metadata_export_mode.t option ->
+    ?storage_uri:string option ->
+    ?table_format:Big_lake_configuration_table_format.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [iterationResults] member of {!Gcloud_bigquery_v2.Bqml_training_run.t}.
@@ -264,6 +299,26 @@ module Differential_privacy_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?delta_budget:float option ->
+    ?delta_per_query:float option ->
+    ?epsilon_budget:float option ->
+    ?max_epsilon_per_query:float option ->
+    ?max_groups_contributed:int64 option ->
+    ?privacy_unit_column:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 [@@ocaml.doc
   "Represents privacy policy associated with \"differential privacy\" method.\n\n\
@@ -292,6 +347,23 @@ module Ser_de_info : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?name:string option ->
+    ?parameters:string option Gcloud_runtime.String_map.t option ->
+    ?serialization_library:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Contains information about how a table's data is stored and accessed by open source query engines.
@@ -328,6 +400,24 @@ module Storage_descriptor : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?input_format:string option ->
+    ?location_uri:string option ->
+    ?output_format:string option ->
+    ?serde_info:Ser_de_info.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Metadata about open source compatible table. The fields contained in these options correspond to Hive metastore's table-level properties.
@@ -353,6 +443,23 @@ module External_catalog_table_options : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?connection_id:string option ->
+    ?parameters:string option Gcloud_runtime.String_map.t option ->
+    ?storage_descriptor:Storage_descriptor.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** A view can be represented in multiple ways. Each representation has its own dialect. This message stores the metadata required for these representations.
@@ -414,6 +521,22 @@ module Join_restriction_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?join_allowed_columns:string list option ->
+    ?join_condition:Join_restriction_policy_join_condition.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 [@@ocaml.doc
   "Represents privacy policy associated with \"join restrictions\". Join \
@@ -457,6 +580,25 @@ module Materialized_view_definition : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?allow_non_incremental_definition:bool option ->
+    ?enable_refresh:bool option ->
+    ?max_staleness:string option ->
+    ?query:string option ->
+    ?refresh_interval_ms:int64 option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Status of a materialized view. The last refresh timestamp status is omitted here, but is present in the MaterializedViewDefinition message.
@@ -497,6 +639,23 @@ module Model_definition_model_options : sig
   val make :
     ?labels:string list -> ?loss_type:string -> ?model_type:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?labels:string list option ->
+    ?loss_type:string option ->
+    ?model_type:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [model] member of {!Gcloud_bigquery_v2.Table.t}.
@@ -517,6 +676,22 @@ module Model_definition : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?model_options:Model_definition_model_options.patch option ->
+    ?training_runs:Bqml_training_run.t list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The partitioning column information.
@@ -548,6 +723,19 @@ module Partitioning_definition : sig
 
   val make : ?partitioned_column:Partitioned_column.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?partitioned_column:Partitioned_column.t list option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Represents privacy policy that contains the privacy requirements specified by the data owner. Currently, this is only supported on views.
@@ -573,6 +761,23 @@ module Privacy_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?aggregation_threshold_policy:Aggregation_threshold_policy.patch option ->
+    ?differential_privacy_policy:Differential_privacy_policy.patch option ->
+    ?join_restriction_policy:Join_restriction_policy.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Output-only policy member strings of a Google Cloud resource's built-in identity.
@@ -766,6 +971,18 @@ module Table_constraints_primary_key : sig
 
   val make : ?columns:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?columns:string list option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The TableConstraints defines the primary key and foreign key.
@@ -788,6 +1005,22 @@ module Table_constraints : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?foreign_keys:Table_constraints_foreign_keys_item.t list option ->
+    ?primary_key:Table_constraints_primary_key.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Optional. Output only. Replication status of configured replication.
@@ -842,6 +1075,22 @@ module Table_replication_info : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?replication_interval_ms:int64 option ->
+    ?source_table:Schemas_3602571c.Table_reference.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Describes the definition of a logical view.
@@ -878,6 +1127,27 @@ module View_definition : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?foreign_definitions:Foreign_view_definition.t list option ->
+    ?privacy_policy:Privacy_policy.patch option ->
+    ?query:string option ->
+    ?use_explicit_column_names:bool option ->
+    ?use_legacy_sql:bool option ->
+    ?user_defined_function_resources:
+      Schemas_849f0641.User_defined_function_resource.t list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** @canonical Gcloud_bigquery_v2.Table *)
@@ -1059,6 +1329,48 @@ module Table : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?biglake_configuration:Big_lake_configuration.patch option ->
+    ?clustering:Schemas_849f0641.Clustering.patch option ->
+    ?default_collation:string option ->
+    ?default_rounding_mode:Table_default_rounding_mode.t option ->
+    ?description:string option ->
+    ?encryption_configuration:
+      Schemas_3602571c.Encryption_configuration.patch option ->
+    ?expiration_time:int64 option ->
+    ?external_catalog_table_options:External_catalog_table_options.patch option ->
+    ?external_data_configuration:
+      Schemas_849f0641.External_data_configuration.patch option ->
+    ?friendly_name:string option ->
+    ?kind:string option ->
+    ?labels:string option Gcloud_runtime.String_map.t option ->
+    ?managed_table_type:Table_managed_table_type.t option ->
+    ?materialized_view:Materialized_view_definition.patch option ->
+    ?max_staleness:string option ->
+    ?model:Model_definition.patch option ->
+    ?partition_definition:Partitioning_definition.patch option ->
+    ?range_partitioning:Schemas_849f0641.Range_partitioning.patch option ->
+    ?require_partition_filter:bool option ->
+    ?resource_tags:string option Gcloud_runtime.String_map.t option ->
+    ?schema:Schemas_849f0641.Table_schema.patch option ->
+    ?table_constraints:Table_constraints.patch option ->
+    ?table_reference:Schemas_3602571c.Table_reference.patch option ->
+    ?table_replication_info:Table_replication_info.patch option ->
+    ?time_partitioning:Schemas_849f0641.Time_partitioning.patch option ->
+    ?view:View_definition.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Information about a logical view.

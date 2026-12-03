@@ -104,6 +104,26 @@ module Health_source = struct
       source_type;
       sources;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?description ?fingerprint ?health_aggregation_policy ?name
+      ?source_type ?sources () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "healthAggregationPolicy" Jsont.string
+          health_aggregation_policy;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "sourceType" Jsont.string source_type;
+        Gcloud_runtime.Patch.value "sources" (Jsont.list Jsont.string) sources;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Health_sources_scoped_list_warning_code = struct

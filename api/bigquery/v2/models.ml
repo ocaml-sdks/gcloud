@@ -75,5 +75,5 @@ let patch ~project_id ~dataset_id ~model_id ~body () =
            "/models/";
            Gcloud_runtime.path_reserved (Stdlib.Fun.id model_id);
          ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_models.Model.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_models.Model.patch_jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_models.Model.jsont) ()

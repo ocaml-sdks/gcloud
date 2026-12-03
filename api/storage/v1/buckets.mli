@@ -267,7 +267,7 @@ val patch :
   ?predefined_default_object_acl:Predefined_default_object_acl.t ->
   ?projection:Projection.t ->
   ?user_project:string ->
-  body:Schemas_buckets.Bucket.t ->
+  body:Schemas_buckets.Bucket.patch ->
   unit ->
   Schemas_buckets.Bucket.t Gcloud_runtime.op
 (** Patches a bucket. Changes to the bucket will be readable immediately after writing, but configuration changes may take time to propagate.
@@ -276,7 +276,7 @@ val patch :
 
 {b Method:} [storage.buckets.patch].
 
-{b Removing members:} a merge patch: a member, or a map's entry, sent as [null] is removed (some scalars are cleared with their zero value instead); see [Gcloud_runtime.with_nulls].
+{b Merge patch:} [body] says what changes ({!Gcloud_storage_v1.Bucket.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control].
 

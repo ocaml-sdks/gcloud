@@ -20,4 +20,17 @@ module Fixed_or_percent = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?calculated ?fixed ?percent () = { calculated; fixed; percent }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?fixed ?percent () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "fixed" Jsont.int fixed;
+        Gcloud_runtime.Patch.value "percent" Jsont.int percent;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end

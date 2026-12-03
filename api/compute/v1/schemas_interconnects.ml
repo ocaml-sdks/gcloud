@@ -82,6 +82,22 @@ struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?bandwidth_percentages () = { bandwidth_percentages }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?bandwidth_percentages () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "bandwidthPercentages"
+          (Jsont.list
+             Interconnect_application_aware_interconnect_bandwidth_percentage
+             .jsont)
+          bandwidth_percentages;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Interconnect_application_aware_interconnect_strict_priority_policy =
@@ -151,6 +167,31 @@ module Interconnect_application_aware_interconnect = struct
       shape_average_percentages;
       strict_priority_policy;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?bandwidth_percentage_policy ?profile_description
+      ?shape_average_percentages ?strict_priority_policy () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "bandwidthPercentagePolicy"
+          Interconnect_application_aware_interconnect_bandwidth_percentage_policy
+          .patch_jsont bandwidth_percentage_policy;
+        Gcloud_runtime.Patch.value "profileDescription" Jsont.string
+          profile_description;
+        Gcloud_runtime.Patch.value "shapeAveragePercentages"
+          (Jsont.list
+             Interconnect_application_aware_interconnect_bandwidth_percentage
+             .jsont)
+          shape_average_percentages;
+        Gcloud_runtime.Patch.value "strictPriorityPolicy"
+          Interconnect_application_aware_interconnect_strict_priority_policy
+          .jsont strict_priority_policy;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Interconnect_available_features_item = struct
@@ -436,6 +477,21 @@ module Interconnect_macsec = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?fail_open ?pre_shared_keys () = { fail_open; pre_shared_keys }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?fail_open ?pre_shared_keys () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "failOpen" Jsont.bool fail_open;
+        Gcloud_runtime.Patch.value "preSharedKeys"
+          (Jsont.list Interconnect_macsec_pre_shared_key.jsont)
+          pre_shared_keys;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Interconnect_operational_status = struct
@@ -469,6 +525,19 @@ module Interconnect_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?resource_manager_tags () = { resource_manager_tags }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?resource_manager_tags () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.map "resourceManagerTags" Jsont.string
+          resource_manager_tags;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Interconnect_requested_features_item = struct
@@ -832,6 +901,54 @@ module Interconnect = struct
       subzone;
       wire_groups;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?aai_enabled ?admin_enabled ?application_aware_interconnect
+      ?available_features ?customer_name ?description ?interconnect_type
+      ?label_fingerprint ?labels ?link_type ?location ?macsec ?macsec_enabled
+      ?name ?noc_contact_email ?params ?remote_location ?requested_features
+      ?requested_link_count ?subzone () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "aaiEnabled" Jsont.bool aai_enabled;
+        Gcloud_runtime.Patch.value "adminEnabled" Jsont.bool admin_enabled;
+        Gcloud_runtime.Patch.value "applicationAwareInterconnect"
+          Interconnect_application_aware_interconnect.patch_jsont
+          application_aware_interconnect;
+        Gcloud_runtime.Patch.value "availableFeatures"
+          (Jsont.list Interconnect_available_features_item.jsont)
+          available_features;
+        Gcloud_runtime.Patch.value "customerName" Jsont.string customer_name;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "interconnectType"
+          Interconnect_interconnect_type.jsont interconnect_type;
+        Gcloud_runtime.Patch.value "labelFingerprint" Gcloud_runtime.base64
+          label_fingerprint;
+        Gcloud_runtime.Patch.map "labels" Jsont.string labels;
+        Gcloud_runtime.Patch.value "linkType" Interconnect_link_type.jsont
+          link_type;
+        Gcloud_runtime.Patch.value "location" Jsont.string location;
+        Gcloud_runtime.Patch.value "macsec" Interconnect_macsec.patch_jsont
+          macsec;
+        Gcloud_runtime.Patch.value "macsecEnabled" Jsont.bool macsec_enabled;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "nocContactEmail" Jsont.string
+          noc_contact_email;
+        Gcloud_runtime.Patch.value "params" Interconnect_params.patch_jsont
+          params;
+        Gcloud_runtime.Patch.value "remoteLocation" Jsont.string remote_location;
+        Gcloud_runtime.Patch.value "requestedFeatures"
+          (Jsont.list Interconnect_requested_features_item.jsont)
+          requested_features;
+        Gcloud_runtime.Patch.value "requestedLinkCount" Jsont.int
+          requested_link_count;
+        Gcloud_runtime.Patch.value "subzone" Interconnect_subzone.jsont subzone;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Interconnect_list_warning_code = struct

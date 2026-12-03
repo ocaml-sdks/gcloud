@@ -143,4 +143,25 @@ module Vm_extension_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?description:string option ->
+    ?extension_policies:
+      Vm_extension_policy_extension_policy.t option Gcloud_runtime.String_map.t
+      option ->
+    ?instance_selectors:Vm_extension_policy_instance_selector.t list option ->
+    ?name:string option ->
+    ?priority:int option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end

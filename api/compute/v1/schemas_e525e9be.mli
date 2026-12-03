@@ -63,6 +63,22 @@ module Distribution_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?target_shape:Distribution_policy_target_shape.t option ->
+    ?zones:Distribution_policy_zone_configuration.t list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Represents the change that you want to make to the instance properties.
@@ -88,6 +104,23 @@ module Instance_properties_patch : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?expose_host_topology:bool option ->
+    ?labels:string option Gcloud_runtime.String_map.t option ->
+    ?metadata:string option Gcloud_runtime.String_map.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [allInstancesConfig] member of {!Gcloud_compute_v1.Instance_group_manager.t}.
@@ -106,6 +139,19 @@ You can add or modify properties using theinstanceGroupManagers.patch orregionIn
 
   val make : ?properties:Instance_properties_patch.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?properties:Instance_properties_patch.patch option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [autoHealingPolicies] member of {!Gcloud_compute_v1.Instance_group_manager.t}.
@@ -233,6 +279,25 @@ module Instance_group_manager_instance_flexibility_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?instance_selections:
+      Instance_group_manager_instance_flexibility_policy_instance_selection.t
+      option
+      Gcloud_runtime.String_map.t
+      option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The action that a MIG performs on a failed VM. If the value of the onFailedHealthCheck field is [DEFAULT_ACTION], then the same action also applies to the VMs on which your application fails a health check. Valid values are
@@ -364,6 +429,24 @@ module Instance_group_manager_instance_lifecycle_policy_on_repair : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?allow_changing_zone:
+      Instance_group_manager_instance_lifecycle_policy_on_repair_allow_changing_zone
+      .t
+      option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [instanceLifecyclePolicy] member of {!Gcloud_compute_v1.Instance_group_manager.t}.
@@ -422,6 +505,32 @@ module Instance_group_manager_instance_lifecycle_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?default_action_on_failure:
+      Instance_group_manager_instance_lifecycle_policy_default_action_on_failure
+      .t
+      option ->
+    ?force_update_on_repair:
+      Instance_group_manager_instance_lifecycle_policy_force_update_on_repair.t
+      option ->
+    ?on_failed_health_check:
+      Instance_group_manager_instance_lifecycle_policy_on_failed_health_check.t
+      option ->
+    ?on_repair:
+      Instance_group_manager_instance_lifecycle_policy_on_repair.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Pagination behavior of the listManagedInstances API method for this managed instance group.
@@ -465,6 +574,18 @@ module Instance_group_manager_resource_policies : sig
 
   val make : ?workload_policy:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?workload_policy:string option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Defines how a MIG resumes or starts VMs from a standby pool when the group scales out. The default mode is [MANUAL].
@@ -508,6 +629,22 @@ module Instance_group_manager_standby_policy : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?initial_delay_sec:int option ->
+    ?mode:Instance_group_manager_standby_policy_mode.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** These stateful disks will never be deleted during autohealing, update or VM instance recreate operations. This flag is used to configure if the disk should be deleted after it is no longer used by the group, e.g. when the given instance or the whole group is deleted. Note: disks attached inREAD_ONLY mode cannot be auto-deleted.
@@ -620,6 +757,32 @@ module Stateful_policy_preserved_state : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?disks:
+      Stateful_policy_preserved_state_disk_device.t option
+      Gcloud_runtime.String_map.t
+      option ->
+    ?external_i_ps:
+      Stateful_policy_preserved_state_network_ip.t option
+      Gcloud_runtime.String_map.t
+      option ->
+    ?internal_i_ps:
+      Stateful_policy_preserved_state_network_ip.t option
+      Gcloud_runtime.String_map.t
+      option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [statefulPolicy] member of {!Gcloud_compute_v1.Instance_group_manager.t}.
@@ -636,6 +799,21 @@ module Stateful_policy : sig
 
   val make : ?preserved_state:Stateful_policy_preserved_state.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?preserved_state:Stateful_policy_preserved_state.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [allInstancesConfig] member of {!Gcloud_compute_v1.Instance_group_manager_status.t}.
@@ -1175,6 +1353,21 @@ module Instance_group_manager_target_size_policy : sig
 
   val make : ?mode:Instance_group_manager_target_size_policy_mode.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?mode:Instance_group_manager_target_size_policy_mode.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The instance redistribution policy for regional managed instance groups. Valid values are:
@@ -1356,6 +1549,31 @@ At least one of either maxSurge ormaxUnavailable must be greater than 0. Learn m
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?instance_redistribution_type:
+      Instance_group_manager_update_policy_instance_redistribution_type.t option ->
+    ?max_surge:Schemas_40a85162.Fixed_or_percent.patch option ->
+    ?max_unavailable:Schemas_40a85162.Fixed_or_percent.patch option ->
+    ?minimal_action:Instance_group_manager_update_policy_minimal_action.t option ->
+    ?most_disruptive_allowed_action:
+      Instance_group_manager_update_policy_most_disruptive_allowed_action.t
+      option ->
+    ?replacement_method:
+      Instance_group_manager_update_policy_replacement_method.t option ->
+    ?type_:Instance_group_manager_update_policy_type.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [versions] member of {!Gcloud_compute_v1.Instance_group_manager.t}.
@@ -1541,6 +1759,47 @@ Each version is defined by an instanceTemplate and aname. Every version can appe
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?all_instances_config:
+      Instance_group_manager_all_instances_config.patch option ->
+    ?auto_healing_policies:
+      Instance_group_manager_auto_healing_policy.t list option ->
+    ?base_instance_name:string option ->
+    ?description:string option ->
+    ?distribution_policy:Distribution_policy.patch option ->
+    ?fingerprint:string option ->
+    ?instance_flexibility_policy:
+      Instance_group_manager_instance_flexibility_policy.patch option ->
+    ?instance_lifecycle_policy:
+      Instance_group_manager_instance_lifecycle_policy.patch option ->
+    ?instance_template:string option ->
+    ?list_managed_instances_results:
+      Instance_group_manager_list_managed_instances_results.t option ->
+    ?name:string option ->
+    ?named_ports:Schemas_322e2ac5.Named_port.t list option ->
+    ?resource_policies:Instance_group_manager_resource_policies.patch option ->
+    ?standby_policy:Instance_group_manager_standby_policy.patch option ->
+    ?stateful_policy:Stateful_policy.patch option ->
+    ?target_pools:string list option ->
+    ?target_size:int option ->
+    ?target_size_policy:Instance_group_manager_target_size_policy.patch option ->
+    ?target_stopped_size:int option ->
+    ?target_suspended_size:int option ->
+    ?update_policy:Instance_group_manager_update_policy.patch option ->
+    ?versions:Instance_group_manager_version.t list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Type of the [error] member of {!Gcloud_compute_v1.Instance_managed_by_igm_error.t}.

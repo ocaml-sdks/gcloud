@@ -35,6 +35,19 @@ module Image_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?resource_manager_tags () = { resource_manager_tags }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?resource_manager_tags () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.map "resourceManagerTags" Jsont.string
+          resource_manager_tags;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Image_raw_disk = struct
@@ -61,6 +74,20 @@ module Image_raw_disk = struct
 
   let make ?container_type ?sha1_checksum ?source () =
     { container_type; sha1_checksum; source }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?container_type ?sha1_checksum ?source () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "containerType" Jsont.string container_type;
+        Gcloud_runtime.Patch.value "sha1Checksum" Jsont.string sha1_checksum;
+        Gcloud_runtime.Patch.value "source" Jsont.string source;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Image_status = struct
@@ -368,4 +395,62 @@ module Image = struct
       status;
       storage_locations;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?architecture ?archive_size_bytes ?description ?disk_size_gb ?family
+      ?guest_os_features ?image_encryption_key ?label_fingerprint ?labels
+      ?license_codes ?licenses ?name ?params ?raw_disk
+      ?shielded_instance_initial_state ?source_disk ?source_disk_encryption_key
+      ?source_image ?source_image_encryption_key ?source_snapshot
+      ?source_snapshot_encryption_key ?source_type ?storage_locations () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "architecture" Image_architecture.jsont
+          architecture;
+        Gcloud_runtime.Patch.value "archiveSizeBytes"
+          Gcloud_runtime.int64_string archive_size_bytes;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "diskSizeGb" Gcloud_runtime.int64_string
+          disk_size_gb;
+        Gcloud_runtime.Patch.value "family" Jsont.string family;
+        Gcloud_runtime.Patch.value "guestOsFeatures"
+          (Jsont.list Schemas_7e35206f.Guest_os_feature.jsont)
+          guest_os_features;
+        Gcloud_runtime.Patch.value "imageEncryptionKey"
+          Schemas_7e35206f.Customer_encryption_key.patch_jsont
+          image_encryption_key;
+        Gcloud_runtime.Patch.value "labelFingerprint" Gcloud_runtime.base64
+          label_fingerprint;
+        Gcloud_runtime.Patch.map "labels" Jsont.string labels;
+        Gcloud_runtime.Patch.value "licenseCodes"
+          (Jsont.list Gcloud_runtime.int64_string)
+          license_codes;
+        Gcloud_runtime.Patch.value "licenses" (Jsont.list Jsont.string) licenses;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "params" Image_params.patch_jsont params;
+        Gcloud_runtime.Patch.value "rawDisk" Image_raw_disk.patch_jsont raw_disk;
+        Gcloud_runtime.Patch.value "shieldedInstanceInitialState"
+          Schemas_035f57aa.Initial_state_config.patch_jsont
+          shielded_instance_initial_state;
+        Gcloud_runtime.Patch.value "sourceDisk" Jsont.string source_disk;
+        Gcloud_runtime.Patch.value "sourceDiskEncryptionKey"
+          Schemas_7e35206f.Customer_encryption_key.patch_jsont
+          source_disk_encryption_key;
+        Gcloud_runtime.Patch.value "sourceImage" Jsont.string source_image;
+        Gcloud_runtime.Patch.value "sourceImageEncryptionKey"
+          Schemas_7e35206f.Customer_encryption_key.patch_jsont
+          source_image_encryption_key;
+        Gcloud_runtime.Patch.value "sourceSnapshot" Jsont.string source_snapshot;
+        Gcloud_runtime.Patch.value "sourceSnapshotEncryptionKey"
+          Schemas_7e35206f.Customer_encryption_key.patch_jsont
+          source_snapshot_encryption_key;
+        Gcloud_runtime.Patch.value "sourceType" Jsont.string source_type;
+        Gcloud_runtime.Patch.value "storageLocations" (Jsont.list Jsont.string)
+          storage_locations;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end

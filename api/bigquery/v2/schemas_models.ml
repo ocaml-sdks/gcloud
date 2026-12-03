@@ -894,6 +894,34 @@ module Model = struct
       training_runs;
       transform_columns;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?best_trial_id ?description ?encryption_configuration
+      ?expiration_time ?friendly_name ?labels ?model_reference ?training_runs ()
+      =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "bestTrialId" Gcloud_runtime.int64_string
+          best_trial_id;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "encryptionConfiguration"
+          Schemas_3602571c.Encryption_configuration.patch_jsont
+          encryption_configuration;
+        Gcloud_runtime.Patch.value "expirationTime" Gcloud_runtime.int64_string
+          expiration_time;
+        Gcloud_runtime.Patch.value "friendlyName" Jsont.string friendly_name;
+        Gcloud_runtime.Patch.map "labels" Jsont.string labels;
+        Gcloud_runtime.Patch.value "modelReference"
+          Schemas_e5198e3e.Model_reference.patch_jsont model_reference;
+        Gcloud_runtime.Patch.value "trainingRuns"
+          (Jsont.list Training_run.jsont)
+          training_runs;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module List_models_response = struct

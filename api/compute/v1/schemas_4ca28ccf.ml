@@ -190,4 +190,24 @@ module Vm_extension_policy = struct
       state;
       update_timestamp;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?description ?extension_policies ?instance_selectors ?name ?priority
+      () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.map "extensionPolicies"
+          Vm_extension_policy_extension_policy.jsont extension_policies;
+        Gcloud_runtime.Patch.value "instanceSelectors"
+          (Jsont.list Vm_extension_policy_instance_selector.jsont)
+          instance_selectors;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "priority" Jsont.int priority;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end

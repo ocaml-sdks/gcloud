@@ -168,6 +168,16 @@ module Interconnect_attachment_l2_forwarding_geneve_header = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?vni () = { vni }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?vni () =
+    Gcloud_runtime.Patch.make
+      [ Gcloud_runtime.Patch.value "vni" Gcloud_runtime.Uint32.jsont vni ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Interconnect_attachment_l2_forwarding = struct
@@ -229,6 +239,29 @@ module Interconnect_attachment_l2_forwarding = struct
       network;
       tunnel_endpoint_ip_address;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?appliance_mappings ?default_appliance_ip_address ?geneve_header
+      ?network ?tunnel_endpoint_ip_address () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.map "applianceMappings"
+          Interconnect_attachment_l2_forwarding_appliance_mapping.jsont
+          appliance_mappings;
+        Gcloud_runtime.Patch.value "defaultApplianceIpAddress" Jsont.string
+          default_appliance_ip_address;
+        Gcloud_runtime.Patch.value "geneveHeader"
+          Interconnect_attachment_l2_forwarding_geneve_header.patch_jsont
+          geneve_header;
+        Gcloud_runtime.Patch.value "network" Jsont.string network;
+        Gcloud_runtime.Patch.value "tunnelEndpointIpAddress" Jsont.string
+          tunnel_endpoint_ip_address;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Interconnect_attachment_operational_status = struct
@@ -262,6 +295,19 @@ module Interconnect_attachment_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?resource_manager_tags () = { resource_manager_tags }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?resource_manager_tags () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.map "resourceManagerTags" Jsont.string
+          resource_manager_tags;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Interconnect_attachment_partner_metadata = struct
@@ -288,6 +334,21 @@ module Interconnect_attachment_partner_metadata = struct
 
   let make ?interconnect_name ?partner_name ?portal_url () =
     { interconnect_name; partner_name; portal_url }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?interconnect_name ?partner_name ?portal_url () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "interconnectName" Jsont.string
+          interconnect_name;
+        Gcloud_runtime.Patch.value "partnerName" Jsont.string partner_name;
+        Gcloud_runtime.Patch.value "portalUrl" Jsont.string portal_url;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Interconnect_attachment_private_info = struct
@@ -767,6 +828,74 @@ module Interconnect_attachment = struct
       type_;
       vlan_tag8021q;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?admin_enabled ?bandwidth ?candidate_cloud_router_ip_address
+      ?candidate_cloud_router_ipv6_address ?candidate_customer_router_ip_address
+      ?candidate_customer_router_ipv6_address ?candidate_ipv6_subnets
+      ?candidate_subnets ?cloud_router_ipv6_interface_id
+      ?customer_router_ipv6_interface_id ?description ?edge_availability_domain
+      ?encryption ?interconnect ?ipsec_internal_addresses ?l2_forwarding
+      ?label_fingerprint ?labels ?mtu ?name ?pairing_key ?params ?partner_asn
+      ?partner_metadata ?router ?stack_type ?subnet_length ?type_ ?vlan_tag8021q
+      () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "adminEnabled" Jsont.bool admin_enabled;
+        Gcloud_runtime.Patch.value "bandwidth"
+          Interconnect_attachment_bandwidth.jsont bandwidth;
+        Gcloud_runtime.Patch.value "candidateCloudRouterIpAddress" Jsont.string
+          candidate_cloud_router_ip_address;
+        Gcloud_runtime.Patch.value "candidateCloudRouterIpv6Address"
+          Jsont.string candidate_cloud_router_ipv6_address;
+        Gcloud_runtime.Patch.value "candidateCustomerRouterIpAddress"
+          Jsont.string candidate_customer_router_ip_address;
+        Gcloud_runtime.Patch.value "candidateCustomerRouterIpv6Address"
+          Jsont.string candidate_customer_router_ipv6_address;
+        Gcloud_runtime.Patch.value "candidateIpv6Subnets"
+          (Jsont.list Jsont.string) candidate_ipv6_subnets;
+        Gcloud_runtime.Patch.value "candidateSubnets" (Jsont.list Jsont.string)
+          candidate_subnets;
+        Gcloud_runtime.Patch.value "cloudRouterIpv6InterfaceId" Jsont.string
+          cloud_router_ipv6_interface_id;
+        Gcloud_runtime.Patch.value "customerRouterIpv6InterfaceId" Jsont.string
+          customer_router_ipv6_interface_id;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "edgeAvailabilityDomain"
+          Interconnect_attachment_edge_availability_domain.jsont
+          edge_availability_domain;
+        Gcloud_runtime.Patch.value "encryption"
+          Interconnect_attachment_encryption.jsont encryption;
+        Gcloud_runtime.Patch.value "interconnect" Jsont.string interconnect;
+        Gcloud_runtime.Patch.value "ipsecInternalAddresses"
+          (Jsont.list Jsont.string) ipsec_internal_addresses;
+        Gcloud_runtime.Patch.value "l2Forwarding"
+          Interconnect_attachment_l2_forwarding.patch_jsont l2_forwarding;
+        Gcloud_runtime.Patch.value "labelFingerprint" Gcloud_runtime.base64
+          label_fingerprint;
+        Gcloud_runtime.Patch.map "labels" Jsont.string labels;
+        Gcloud_runtime.Patch.value "mtu" Jsont.int mtu;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "pairingKey" Jsont.string pairing_key;
+        Gcloud_runtime.Patch.value "params"
+          Interconnect_attachment_params.patch_jsont params;
+        Gcloud_runtime.Patch.value "partnerAsn" Gcloud_runtime.int64_string
+          partner_asn;
+        Gcloud_runtime.Patch.value "partnerMetadata"
+          Interconnect_attachment_partner_metadata.patch_jsont partner_metadata;
+        Gcloud_runtime.Patch.value "router" Jsont.string router;
+        Gcloud_runtime.Patch.value "stackType"
+          Interconnect_attachment_stack_type.jsont stack_type;
+        Gcloud_runtime.Patch.value "subnetLength" Jsont.int subnet_length;
+        Gcloud_runtime.Patch.value "type" Interconnect_attachment_type.jsont
+          type_;
+        Gcloud_runtime.Patch.value "vlanTag8021q" Jsont.int vlan_tag8021q;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Interconnect_attachments_scoped_list_warning_code = struct

@@ -167,7 +167,8 @@ let patch ~project ~region ~forwarding_rule ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_d830443b.Forwarding_rule.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_d830443b.Forwarding_rule.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

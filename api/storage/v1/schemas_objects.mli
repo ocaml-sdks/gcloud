@@ -83,6 +83,22 @@ module Object_contexts : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?custom:
+      Object_custom_context_payload.t option Gcloud_runtime.String_map.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Metadata of customer-supplied encryption key, if the object is encrypted by such a key.
@@ -99,6 +115,22 @@ module Object_customer_encryption : sig
 
   val make : ?encryption_algorithm:string -> ?key_sha256:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?encryption_algorithm:string option ->
+    ?key_sha256:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** The owner of the object. This will always be the uploader of the object.
@@ -115,6 +147,18 @@ module Object_owner : sig
 
   val make : ?entity:string -> ?entity_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?entity:string option -> ?entity_id:string option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** A collection of object level retention parameters.
@@ -133,6 +177,19 @@ module Object_retention : sig
 
   val make : ?mode:string -> ?retain_until_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?mode:string option -> ?retain_until_time:Ptime.t option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Information about the object's availability in Rapid Cache Ultra (RCU) zonal caches. This field will only populate once the object is loaded into the cache.
@@ -149,6 +206,18 @@ module Object_zonal_availability_info : sig
 
   val make : ?available_zones:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?available_zones:string list option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** An object.
@@ -277,6 +346,59 @@ module Object : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?acl:Schemas_84ff86a7.Object_access_control.t list option ->
+    ?bucket:string option ->
+    ?cache_control:string option ->
+    ?component_count:int option ->
+    ?content_disposition:string option ->
+    ?content_encoding:string option ->
+    ?content_language:string option ->
+    ?content_type:string option ->
+    ?contexts:Object_contexts.patch option ->
+    ?crc32c:string option ->
+    ?custom_time:Ptime.t option ->
+    ?customer_encryption:Object_customer_encryption.patch option ->
+    ?etag:string option ->
+    ?event_based_hold:bool option ->
+    ?generation:int64 option ->
+    ?hard_delete_time:Ptime.t option ->
+    ?id:string option ->
+    ?kind:string option ->
+    ?kms_key_name:string option ->
+    ?md5_hash:string option ->
+    ?media_link:string option ->
+    ?metadata:string option Gcloud_runtime.String_map.t option ->
+    ?metageneration:int64 option ->
+    ?name:string option ->
+    ?owner:Object_owner.patch option ->
+    ?restore_token:string option ->
+    ?retention:Object_retention.patch option ->
+    ?retention_expiration_time:Ptime.t option ->
+    ?self_link:string option ->
+    ?size:int64 option ->
+    ?soft_delete_time:Ptime.t option ->
+    ?storage_class:string option ->
+    ?temporary_hold:bool option ->
+    ?time_created:Ptime.t option ->
+    ?time_deleted:Ptime.t option ->
+    ?time_finalized:Ptime.t option ->
+    ?time_storage_class_updated:Ptime.t option ->
+    ?updated:Ptime.t option ->
+    ?zonal_availability_info:Object_zonal_availability_info.patch option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
 (** Conditions that must be met for this operation to execute.

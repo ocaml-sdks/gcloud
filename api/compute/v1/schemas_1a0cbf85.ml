@@ -191,6 +191,42 @@ module Target_https_proxy = struct
       tls_early_data;
       url_map;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?authorization_policy ?certificate_map ?description ?fingerprint
+      ?http_keep_alive_timeout_sec ?id ?name ?proxy_bind ?quic_override
+      ?self_link ?server_tls_policy ?ssl_certificates ?ssl_policy
+      ?tls_early_data ?url_map () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "authorizationPolicy" Jsont.string
+          authorization_policy;
+        Gcloud_runtime.Patch.value "certificateMap" Jsont.string certificate_map;
+        Gcloud_runtime.Patch.value "description" Jsont.string description;
+        Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
+          fingerprint;
+        Gcloud_runtime.Patch.value "httpKeepAliveTimeoutSec" Jsont.int
+          http_keep_alive_timeout_sec;
+        Gcloud_runtime.Patch.value "id" Gcloud_runtime.uint64_string id;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "proxyBind" Jsont.bool proxy_bind;
+        Gcloud_runtime.Patch.value "quicOverride"
+          Target_https_proxy_quic_override.jsont quic_override;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+        Gcloud_runtime.Patch.value "serverTlsPolicy" Jsont.string
+          server_tls_policy;
+        Gcloud_runtime.Patch.value "sslCertificates" (Jsont.list Jsont.string)
+          ssl_certificates;
+        Gcloud_runtime.Patch.value "sslPolicy" Jsont.string ssl_policy;
+        Gcloud_runtime.Patch.value "tlsEarlyData"
+          Target_https_proxy_tls_early_data.jsont tls_early_data;
+        Gcloud_runtime.Patch.value "urlMap" Jsont.string url_map;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Target_https_proxy_list_warning_code = struct

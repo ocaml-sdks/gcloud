@@ -163,7 +163,7 @@ let patch ~project ~image ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~body:(Gcloud_runtime.Json_body (Schemas_b5b39573.Image.jsont, body))
+    ~body:(Gcloud_runtime.Json_body (Schemas_b5b39573.Image.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

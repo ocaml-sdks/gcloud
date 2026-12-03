@@ -48,6 +48,25 @@ module Bucket_autoclass = struct
       terminal_storage_class_update_time;
       toggle_time;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enabled ?terminal_storage_class ?terminal_storage_class_update_time
+      ?toggle_time () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "enabled" Jsont.bool enabled;
+        Gcloud_runtime.Patch.value "terminalStorageClass" Jsont.string
+          terminal_storage_class;
+        Gcloud_runtime.Patch.value "terminalStorageClassUpdateTime"
+          Gcloud_runtime.date_time terminal_storage_class_update_time;
+        Gcloud_runtime.Patch.value "toggleTime" Gcloud_runtime.date_time
+          toggle_time;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_billing = struct
@@ -62,6 +81,16 @@ module Bucket_billing = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?requester_pays () = { requester_pays }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?requester_pays () =
+    Gcloud_runtime.Patch.make
+      [ Gcloud_runtime.Patch.value "requesterPays" Jsont.bool requester_pays ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_cors_item = struct
@@ -110,6 +139,19 @@ module Bucket_custom_placement_config = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?data_locations () = { data_locations }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?data_locations () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "dataLocations" (Jsont.list Jsont.string)
+          data_locations;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module
@@ -162,6 +204,22 @@ module Bucket_encryption_customer_managed_encryption_enforcement_config = struct
 
   let make ?effective_time ?restriction_mode () =
     { effective_time; restriction_mode }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?effective_time ?restriction_mode () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "effectiveTime" Gcloud_runtime.date_time
+          effective_time;
+        Gcloud_runtime.Patch.value "restrictionMode"
+          Bucket_encryption_customer_managed_encryption_enforcement_config_restriction_mode
+          .jsont restriction_mode;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module
@@ -215,6 +273,22 @@ struct
 
   let make ?effective_time ?restriction_mode () =
     { effective_time; restriction_mode }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?effective_time ?restriction_mode () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "effectiveTime" Gcloud_runtime.date_time
+          effective_time;
+        Gcloud_runtime.Patch.value "restrictionMode"
+          Bucket_encryption_customer_supplied_encryption_enforcement_config_restriction_mode
+          .jsont restriction_mode;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module
@@ -267,6 +341,22 @@ module Bucket_encryption_google_managed_encryption_enforcement_config = struct
 
   let make ?effective_time ?restriction_mode () =
     { effective_time; restriction_mode }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?effective_time ?restriction_mode () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "effectiveTime" Gcloud_runtime.date_time
+          effective_time;
+        Gcloud_runtime.Patch.value "restrictionMode"
+          Bucket_encryption_google_managed_encryption_enforcement_config_restriction_mode
+          .jsont restriction_mode;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_encryption = struct
@@ -325,6 +415,30 @@ module Bucket_encryption = struct
       default_kms_key_name;
       google_managed_encryption_enforcement_config;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?customer_managed_encryption_enforcement_config
+      ?customer_supplied_encryption_enforcement_config ?default_kms_key_name
+      ?google_managed_encryption_enforcement_config () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "customerManagedEncryptionEnforcementConfig"
+          Bucket_encryption_customer_managed_encryption_enforcement_config
+          .patch_jsont customer_managed_encryption_enforcement_config;
+        Gcloud_runtime.Patch.value "customerSuppliedEncryptionEnforcementConfig"
+          Bucket_encryption_customer_supplied_encryption_enforcement_config
+          .patch_jsont customer_supplied_encryption_enforcement_config;
+        Gcloud_runtime.Patch.value "defaultKmsKeyName" Jsont.string
+          default_kms_key_name;
+        Gcloud_runtime.Patch.value "googleManagedEncryptionEnforcementConfig"
+          Bucket_encryption_google_managed_encryption_enforcement_config
+          .patch_jsont google_managed_encryption_enforcement_config;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_hierarchical_namespace = struct
@@ -339,6 +453,16 @@ module Bucket_hierarchical_namespace = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?enabled () = { enabled }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enabled () =
+    Gcloud_runtime.Patch.make
+      [ Gcloud_runtime.Patch.value "enabled" Jsont.bool enabled ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_iam_configuration_bucket_policy_only = struct
@@ -357,6 +481,20 @@ module Bucket_iam_configuration_bucket_policy_only = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?enabled ?locked_time () = { enabled; locked_time }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enabled ?locked_time () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "enabled" Jsont.bool enabled;
+        Gcloud_runtime.Patch.value "lockedTime" Gcloud_runtime.date_time
+          locked_time;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_iam_configuration_uniform_bucket_level_access = struct
@@ -376,6 +514,20 @@ module Bucket_iam_configuration_uniform_bucket_level_access = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?enabled ?locked_time () = { enabled; locked_time }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enabled ?locked_time () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "enabled" Jsont.bool enabled;
+        Gcloud_runtime.Patch.value "lockedTime" Gcloud_runtime.date_time
+          locked_time;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_iam_configuration = struct
@@ -419,6 +571,26 @@ module Bucket_iam_configuration = struct
       public_access_prevention;
       uniform_bucket_level_access;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?bucket_policy_only ?public_access_prevention
+      ?uniform_bucket_level_access () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "bucketPolicyOnly"
+          Bucket_iam_configuration_bucket_policy_only.patch_jsont
+          bucket_policy_only;
+        Gcloud_runtime.Patch.value "publicAccessPrevention" Jsont.string
+          public_access_prevention;
+        Gcloud_runtime.Patch.value "uniformBucketLevelAccess"
+          Bucket_iam_configuration_uniform_bucket_level_access.patch_jsont
+          uniform_bucket_level_access;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_ip_filter_public_network_source = struct
@@ -434,6 +606,19 @@ module Bucket_ip_filter_public_network_source = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_ip_cidr_ranges () = { allowed_ip_cidr_ranges }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?allowed_ip_cidr_ranges () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "allowedIpCidrRanges"
+          (Jsont.list Jsont.string) allowed_ip_cidr_ranges;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_ip_filter_vpc_network_sources_item = struct
@@ -514,6 +699,29 @@ module Bucket_ip_filter = struct
       public_network_source;
       vpc_network_sources;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?allow_all_service_agent_access ?allow_cross_org_vpcs ?mode
+      ?public_network_source ?vpc_network_sources () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "allowAllServiceAgentAccess" Jsont.bool
+          allow_all_service_agent_access;
+        Gcloud_runtime.Patch.value "allowCrossOrgVpcs" Jsont.bool
+          allow_cross_org_vpcs;
+        Gcloud_runtime.Patch.value "mode" Jsont.string mode;
+        Gcloud_runtime.Patch.value "publicNetworkSource"
+          Bucket_ip_filter_public_network_source.patch_jsont
+          public_network_source;
+        Gcloud_runtime.Patch.value "vpcNetworkSources"
+          (Jsont.list Bucket_ip_filter_vpc_network_sources_item.jsont)
+          vpc_network_sources;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_lifecycle_rule_item_action = struct
@@ -693,6 +901,20 @@ module Bucket_lifecycle = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?rule () = { rule }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?rule () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "rule"
+          (Jsont.list Bucket_lifecycle_rule_item.jsont)
+          rule;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_logging = struct
@@ -710,6 +932,20 @@ module Bucket_logging = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?log_bucket ?log_object_prefix () = { log_bucket; log_object_prefix }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?log_bucket ?log_object_prefix () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "logBucket" Jsont.string log_bucket;
+        Gcloud_runtime.Patch.value "logObjectPrefix" Jsont.string
+          log_object_prefix;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_object_retention = struct
@@ -723,6 +959,16 @@ module Bucket_object_retention = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?mode () = { mode }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?mode () =
+    Gcloud_runtime.Patch.make
+      [ Gcloud_runtime.Patch.value "mode" Jsont.string mode ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_owner = struct
@@ -740,6 +986,19 @@ module Bucket_owner = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?entity ?entity_id () = { entity; entity_id }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?entity ?entity_id () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "entity" Jsont.string entity;
+        Gcloud_runtime.Patch.value "entityId" Jsont.string entity_id;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_retention_policy = struct
@@ -768,6 +1027,22 @@ module Bucket_retention_policy = struct
 
   let make ?effective_time ?is_locked ?retention_period () =
     { effective_time; is_locked; retention_period }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?effective_time ?is_locked ?retention_period () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "effectiveTime" Gcloud_runtime.date_time
+          effective_time;
+        Gcloud_runtime.Patch.value "isLocked" Jsont.bool is_locked;
+        Gcloud_runtime.Patch.value "retentionPeriod" Gcloud_runtime.int64_string
+          retention_period;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_soft_delete_policy_hard_delete_pause = struct
@@ -786,6 +1061,20 @@ module Bucket_soft_delete_policy_hard_delete_pause = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?effective_time ?enabled () = { effective_time; enabled }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?effective_time ?enabled () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "effectiveTime" Gcloud_runtime.date_time
+          effective_time;
+        Gcloud_runtime.Patch.value "enabled" Jsont.bool enabled;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_soft_delete_policy = struct
@@ -815,6 +1104,24 @@ module Bucket_soft_delete_policy = struct
 
   let make ?effective_time ?hard_delete_pause ?retention_duration_seconds () =
     { effective_time; hard_delete_pause; retention_duration_seconds }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?effective_time ?hard_delete_pause ?retention_duration_seconds () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "effectiveTime" Gcloud_runtime.date_time
+          effective_time;
+        Gcloud_runtime.Patch.value "hardDeletePause"
+          Bucket_soft_delete_policy_hard_delete_pause.patch_jsont
+          hard_delete_pause;
+        Gcloud_runtime.Patch.value "retentionDurationSeconds"
+          Gcloud_runtime.int64_string retention_duration_seconds;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_versioning = struct
@@ -828,6 +1135,16 @@ module Bucket_versioning = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?enabled () = { enabled }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enabled () =
+    Gcloud_runtime.Patch.make
+      [ Gcloud_runtime.Patch.value "enabled" Jsont.bool enabled ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_website = struct
@@ -847,6 +1164,20 @@ module Bucket_website = struct
 
   let make ?main_page_suffix ?not_found_page () =
     { main_page_suffix; not_found_page }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?main_page_suffix ?not_found_page () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "mainPageSuffix" Jsont.string
+          main_page_suffix;
+        Gcloud_runtime.Patch.value "notFoundPage" Jsont.string not_found_page;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket = struct
@@ -1155,6 +1486,86 @@ module Bucket = struct
       versioning;
       website;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?acl ?autoclass ?billing ?cors ?custom_placement_config
+      ?default_event_based_hold ?default_object_acl ?encryption ?etag
+      ?generation ?hard_delete_time ?hierarchical_namespace ?iam_configuration
+      ?id ?ip_filter ?kind ?labels ?lifecycle ?location ?location_type ?logging
+      ?metageneration ?name ?object_retention ?owner ?project_number
+      ?retention_policy ?rpo ?satisfies_pzi ?satisfies_pzs ?self_link
+      ?soft_delete_policy ?soft_delete_time ?storage_class ?time_created
+      ?updated ?versioning ?website () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "acl"
+          (Jsont.list Schemas_c4722c14.Bucket_access_control.jsont)
+          acl;
+        Gcloud_runtime.Patch.value "autoclass" Bucket_autoclass.patch_jsont
+          autoclass;
+        Gcloud_runtime.Patch.value "billing" Bucket_billing.patch_jsont billing;
+        Gcloud_runtime.Patch.value "cors"
+          (Jsont.list Bucket_cors_item.jsont)
+          cors;
+        Gcloud_runtime.Patch.value "customPlacementConfig"
+          Bucket_custom_placement_config.patch_jsont custom_placement_config;
+        Gcloud_runtime.Patch.value "defaultEventBasedHold" Jsont.bool
+          default_event_based_hold;
+        Gcloud_runtime.Patch.value "defaultObjectAcl"
+          (Jsont.list Schemas_84ff86a7.Object_access_control.jsont)
+          default_object_acl;
+        Gcloud_runtime.Patch.value "encryption" Bucket_encryption.patch_jsont
+          encryption;
+        Gcloud_runtime.Patch.value "etag" Jsont.string etag;
+        Gcloud_runtime.Patch.value "generation" Gcloud_runtime.int64_string
+          generation;
+        Gcloud_runtime.Patch.value "hardDeleteTime" Gcloud_runtime.date_time
+          hard_delete_time;
+        Gcloud_runtime.Patch.value "hierarchicalNamespace"
+          Bucket_hierarchical_namespace.patch_jsont hierarchical_namespace;
+        Gcloud_runtime.Patch.value "iamConfiguration"
+          Bucket_iam_configuration.patch_jsont iam_configuration;
+        Gcloud_runtime.Patch.value "id" Jsont.string id;
+        Gcloud_runtime.Patch.value "ipFilter" Bucket_ip_filter.patch_jsont
+          ip_filter;
+        Gcloud_runtime.Patch.value "kind" Jsont.string kind;
+        Gcloud_runtime.Patch.map "labels" Jsont.string labels;
+        Gcloud_runtime.Patch.value "lifecycle" Bucket_lifecycle.patch_jsont
+          lifecycle;
+        Gcloud_runtime.Patch.value "location" Jsont.string location;
+        Gcloud_runtime.Patch.value "locationType" Jsont.string location_type;
+        Gcloud_runtime.Patch.value "logging" Bucket_logging.patch_jsont logging;
+        Gcloud_runtime.Patch.value "metageneration" Gcloud_runtime.int64_string
+          metageneration;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "objectRetention"
+          Bucket_object_retention.patch_jsont object_retention;
+        Gcloud_runtime.Patch.value "owner" Bucket_owner.patch_jsont owner;
+        Gcloud_runtime.Patch.value "projectNumber" Gcloud_runtime.uint64_string
+          project_number;
+        Gcloud_runtime.Patch.value "retentionPolicy"
+          Bucket_retention_policy.patch_jsont retention_policy;
+        Gcloud_runtime.Patch.value "rpo" Jsont.string rpo;
+        Gcloud_runtime.Patch.value "satisfiesPZI" Jsont.bool satisfies_pzi;
+        Gcloud_runtime.Patch.value "satisfiesPZS" Jsont.bool satisfies_pzs;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+        Gcloud_runtime.Patch.value "softDeletePolicy"
+          Bucket_soft_delete_policy.patch_jsont soft_delete_policy;
+        Gcloud_runtime.Patch.value "softDeleteTime" Gcloud_runtime.date_time
+          soft_delete_time;
+        Gcloud_runtime.Patch.value "storageClass" Jsont.string storage_class;
+        Gcloud_runtime.Patch.value "timeCreated" Gcloud_runtime.date_time
+          time_created;
+        Gcloud_runtime.Patch.value "updated" Gcloud_runtime.date_time updated;
+        Gcloud_runtime.Patch.value "versioning" Bucket_versioning.patch_jsont
+          versioning;
+        Gcloud_runtime.Patch.value "website" Bucket_website.patch_jsont website;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_storage_layout_custom_placement_config = struct

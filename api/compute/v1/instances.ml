@@ -1064,7 +1064,7 @@ let set_shielded_instance_integrity_policy ~project ~zone ~instance ?request_id
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_instances.Shielded_instance_integrity_policy.jsont, body))
+         (Schemas_instances.Shielded_instance_integrity_policy.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -1347,7 +1347,8 @@ let update_display_device ~project ~zone ~instance ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_instances.Display_device.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_instances.Display_device.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -1378,7 +1379,8 @@ let update_network_interface ~project ~zone ~instance ~network_interface
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
          ])
     ~body:
-      (Gcloud_runtime.Json_body (Schemas_29b1e9eb.Network_interface.jsont, body))
+      (Gcloud_runtime.Json_body
+         (Schemas_29b1e9eb.Network_interface.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -1407,7 +1409,7 @@ let update_shielded_instance_config ~project ~zone ~instance ?request_id ~body
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_29b1e9eb.Shielded_instance_config.jsont, body))
+         (Schemas_29b1e9eb.Shielded_instance_config.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

@@ -57,6 +57,16 @@ module Rapid_cache_config = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?policies () = { policies }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?policies () =
+    Gcloud_runtime.Patch.make
+      [ Gcloud_runtime.Patch.map "policies" Rapid_cache_policy.jsont policies ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Managed_folder = struct
@@ -142,6 +152,31 @@ module Managed_folder = struct
       self_link;
       update_time;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?bucket ?create_time ?id ?kind ?metageneration ?name
+      ?rapid_cache_config ?self_link ?update_time () =
+    Gcloud_runtime.Patch.make
+      [
+        Gcloud_runtime.Patch.value "bucket" Jsont.string bucket;
+        Gcloud_runtime.Patch.value "createTime" Gcloud_runtime.date_time
+          create_time;
+        Gcloud_runtime.Patch.value "id" Jsont.string id;
+        Gcloud_runtime.Patch.value "kind" Jsont.string kind;
+        Gcloud_runtime.Patch.value "metageneration" Gcloud_runtime.int64_string
+          metageneration;
+        Gcloud_runtime.Patch.value "name" Jsont.string name;
+        Gcloud_runtime.Patch.value "rapidCacheConfig"
+          Rapid_cache_config.patch_jsont rapid_cache_config;
+        Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
+        Gcloud_runtime.Patch.value "updateTime" Gcloud_runtime.date_time
+          update_time;
+      ]
+
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Managed_folders_schema = struct

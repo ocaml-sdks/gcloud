@@ -471,7 +471,7 @@ let patch ~project ~zone ~instance_group_manager ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body
-         (Schemas_e525e9be.Instance_group_manager.jsont, body))
+         (Schemas_e525e9be.Instance_group_manager.patch_jsont, body))
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

@@ -1,8 +1,9 @@
 (* The live checks, once for every runner: Pub/Sub (topics, a
    subscription, publish, pull, acknowledge, topics listed by pages),
    Secret Manager (a secret, two versions, bytes read back, versions
-   listed), Storage (two buckets listed by pages, a label patched, folders
-   renamed and deleted through long-running operations), Logging (read
+   listed), Storage (two buckets listed by pages, merge patches of a bucket
+   and of an object's metadata, folders renamed and deleted through
+   long-running operations), BigQuery (a dataset's merge patch), Logging (read
    only: entries listed by pages, the token in the body; the _Default
    bucket), Cloud Run (a service created, listed, patched and deleted
    through typed long-running operations), and errors (404, 409, 400, 403
@@ -19,6 +20,7 @@ module S = Gcloud_storage_v1
 module Crm = Gcloud_cloudresourcemanager_v3
 module Lg = Gcloud_logging_v2
 module Run = Gcloud_run_v2
+module Bq = Gcloud_bigquery_v2
 module G = Gcloud_runtime
 
 module type RUNNER = sig
@@ -43,6 +45,9 @@ module type RUNNER = sig
 
   val run_in : location:string -> 'a G.op -> 'a io
   (** With a client of the same credentials made with [~location]. *)
+
+  val upload : 'a Gcloud_media.upload -> string -> 'a io
+  (** Through the runner's [Media.upload]. *)
 end
 
 let project () =
@@ -689,38 +694,40 @@ module Make (R : RUNNER) = struct
          "storage: buckets.list ~max_results:1: %d buckets in %d pages"
          (List.length names) pages)
       (List.sort compare names = [ b1; b2 ]);
+    (* Merge patches (S.Bucket.patch): what is left out is unchanged,
+       None removes (null). *)
+    let map l = G.String_map.of_list l in
+    let json p = Result.get_ok (Jsont_bytesrw.encode_string Jsont.json p) in
+    let patch ?(what = "storage: patch") (body : S.Bucket.patch) =
+      pr "%s: %s" what (json (body :> Jsont.json));
+      R.run (S.Buckets.patch ~bucket:b1 ~body ())
+    in
     let* (b : S.Bucket.t) =
-      R.run
-        (S.Buckets.patch ~bucket:b1
-           ~body:(S.Bucket.make ~labels:(G.String_map.singleton "phase" "3") ())
-           ())
+      patch (S.Bucket.patch ~labels:(Some (map [ ("phase", Some "3") ])) ())
     in
     check "storage: label patched"
       (Option.bind b.labels (G.String_map.find_opt "phase") = Some "3");
-    (* Merge-patch removals (G.with_nulls): a label, a scalar, the
-       lifecycle, sent as null, beside a label set. *)
     let* (b : S.Bucket.t) =
-      R.run
-        (S.Buckets.patch ~bucket:b1
-           ~body:
-             (S.Bucket.make
-                ~labels:(G.String_map.singleton "env" "check")
-                ~default_event_based_hold:true
-                ~lifecycle:
-                  (S.Bucket_lifecycle.make
-                     ~rule:
-                       [
-                         S.Bucket_lifecycle_rule_item.make
-                           ~action:
-                             (S.Bucket_lifecycle_rule_item_action.make
-                                ~type_:"Delete" ())
-                           ~condition:
-                             (S.Bucket_lifecycle_rule_item_condition.make
-                                ~age:30 ())
-                           ();
-                       ]
-                     ())
-                ())
+      patch
+        (S.Bucket.patch
+           ~labels:(Some (map [ ("env", Some "check") ]))
+           ~default_event_based_hold:(Some true)
+           ~lifecycle:
+             (Some
+                (S.Bucket_lifecycle.patch
+                   ~rule:
+                     (Some
+                        [
+                          S.Bucket_lifecycle_rule_item.make
+                            ~action:
+                              (S.Bucket_lifecycle_rule_item_action.make
+                                 ~type_:"Delete" ())
+                            ~condition:
+                              (S.Bucket_lifecycle_rule_item_condition.make
+                                 ~age:30 ())
+                            ();
+                        ])
+                   ()))
            ())
     in
     let labels (b : S.Bucket.t) =
@@ -742,17 +749,12 @@ module Make (R : RUNNER) = struct
     in
     pr "storage: set: %s" (describe b);
     let* (b : S.Bucket.t) =
-      R.run
-        (G.with_nulls
-           [
-             [ "labels"; "phase" ]; [ "defaultEventBasedHold" ]; [ "lifecycle" ];
-           ]
-           (S.Buckets.patch ~bucket:b1
-              ~body:
-                (S.Bucket.make ~labels:(G.String_map.singleton "team" "a") ())
-              ()))
+      patch
+        (S.Bucket.patch
+           ~labels:(Some (map [ ("phase", None); ("team", Some "a") ]))
+           ~default_event_based_hold:None ~lifecycle:None ())
     in
-    pr "storage: after nulls: %s" (describe b);
+    pr "storage: after the patch: %s" (describe b);
     check "storage: a label removed, one set, the lifecycle cleared"
       (labels b = "env=check,team=a"
       &&
@@ -762,13 +764,54 @@ module Make (R : RUNNER) = struct
     (* defaultEventBasedHold sent as null is ignored (live, 2026-12-03): it
        is cleared with false. *)
     let* (b : S.Bucket.t) =
-      R.run
-        (S.Buckets.patch ~bucket:b1
-           ~body:(S.Bucket.make ~default_event_based_hold:false ())
-           ())
+      patch (S.Bucket.patch ~default_event_based_hold:(Some false) ())
     in
     check "storage: default event-based hold cleared with false"
       (b.default_event_based_hold <> Some true);
+    (* The difference of two records: a label removed. *)
+    let* (b : S.Bucket.t) =
+      patch ~what:"storage: patch_of"
+        (S.Bucket.patch_of ~before:b
+           { b with labels = Option.map (G.String_map.remove "team") b.labels })
+    in
+    check "storage: patch_of: the label removed" (labels b = "env=check");
+    (* An object's metadata: cacheControl and a custom key removed. *)
+    let* (o : S.Object.t) =
+      R.upload
+        (S.Objects.insert_media ~bucket:b1
+           ~body:
+             (S.Object.make ~name:"o" ~cache_control:"no-cache"
+                ~metadata:(map [ ("check", "patch"); ("keep", "k") ])
+                ())
+           ())
+        "tiny"
+    in
+    on_cleanup
+      ("object " ^ b1 ^ "/o")
+      (fun () -> R.run (S.Objects.delete ~bucket:b1 ~object_:"o" ()));
+    let metadata (o : S.Object.t) =
+      Printf.sprintf "cacheControl %s, metadata %s"
+        (Option.value ~default:"absent" o.cache_control)
+        (String.concat ","
+           (List.map
+              (fun (k, v) -> k ^ "=" ^ v)
+              (G.String_map.bindings
+                 (Option.value ~default:G.String_map.empty o.metadata))))
+    in
+    pr "storage: object uploaded: %s" (metadata o);
+    let body =
+      S.Object.patch ~cache_control:None
+        ~metadata:(Some (map [ ("check", None) ]))
+        ()
+    in
+    pr "storage: object patch: %s" (json (body :> Jsont.json));
+    let* (o : S.Object.t) =
+      R.run (S.Objects.patch ~bucket:b1 ~object_:"o" ~body ())
+    in
+    pr "storage: object after the patch: %s" (metadata o);
+    check "storage: cacheControl and a metadata key removed"
+      (o.cache_control = None
+      && o.metadata = Some (G.String_map.singleton "keep" "k"));
     let* () =
       expect_error "storage: 409, a bucket created twice" (fun () -> insert b1)
     in
@@ -841,6 +884,56 @@ module Make (R : RUNNER) = struct
   (* Logging (enabled by default), read only: entries.list takes its page
      token in the request body. The project's audit log of the calls
      above has entries. *)
+  (* BigQuery: a dataset's merge patch (datasets.patch), its description
+     and a label removed, a label set. *)
+  let bigquery () =
+    let dataset = String.map (function '-' -> '_' | c -> c) prefix in
+    let map l = G.String_map.of_list l in
+    let* (d : Bq.Dataset.t) =
+      R.run
+        (Bq.Datasets.insert ~project_id:project
+           ~body:
+             (Bq.Dataset.make
+                ~dataset_reference:
+                  (Bq.Dataset_reference.make ~dataset_id:dataset
+                     ~project_id:project ())
+                ~location:"US" ~description:"a check"
+                ~labels:(map [ ("a", "1"); ("b", "2") ])
+                ())
+           ())
+    in
+    on_cleanup ("dataset " ^ dataset) (fun () ->
+        R.run
+          (Bq.Datasets.delete ~project_id:project ~dataset_id:dataset
+             ~delete_contents:true ()));
+    let describe (d : Bq.Dataset.t) =
+      Printf.sprintf "description %s, labels %s"
+        (match d.description with
+        | Some s -> Printf.sprintf "%S" s
+        | None -> "absent")
+        (String.concat ","
+           (List.map
+              (fun (k, v) -> k ^ "=" ^ v)
+              (G.String_map.bindings
+                 (Option.value ~default:G.String_map.empty d.labels))))
+    in
+    pr "bigquery: dataset created: %s" (describe d);
+    let body =
+      Bq.Dataset.patch ~description:None
+        ~labels:(Some (map [ ("a", None); ("c", Some "3") ]))
+        ()
+    in
+    pr "bigquery: patch: %s"
+      (Result.get_ok
+         (Jsont_bytesrw.encode_string Jsont.json (body :> Jsont.json)));
+    let* (d : Bq.Dataset.t) =
+      R.run (Bq.Datasets.patch ~project_id:project ~dataset_id:dataset ~body ())
+    in
+    pr "bigquery: after the patch: %s" (describe d);
+    check "bigquery: description removed, a label removed, one set"
+      (d.description = None && d.labels = Some (map [ ("b", "2"); ("c", "3") ]));
+    R.return ()
+
   let logging () =
     let list =
       Lg.Entries.list
@@ -1449,6 +1542,7 @@ module Make (R : RUNNER) = struct
     let* buckets =
       R.all (S.Buckets.list ~project ~prefix:"gcloud-ocaml-check-" ())
     in
+    let* datasets = R.all (Bq.Datasets.list ~project_id:project ~all:true ()) in
     let* services =
       R.all
         (Run.Projects.Locations.Services.list
@@ -1468,6 +1562,15 @@ module Make (R : RUNNER) = struct
                buckets) );
         ( "run services",
           count (List.map (fun (t : Run.Service.t) -> t.name) services) );
+        ( "datasets",
+          count
+            (List.map
+               (fun (d : Bq.Dataset_list_datasets_item.t) ->
+                 String.map
+                   (function '_' -> '-' | c -> c)
+                   (Option.value ~default:""
+                      (Option.bind d.dataset_reference (fun r -> r.dataset_id))))
+               datasets) );
       ]
     in
     check
@@ -1512,6 +1615,7 @@ module Make (R : RUNNER) = struct
           let* () = part "endpoints" endpoints in
           let* () = part "secretmanager" secretmanager in
           let* () = part "storage" storage in
+          let* () = part "bigquery" bigquery in
           let* () = part "logging" logging in
           let* () = part "run" run in
           part "disabled API" disabled_api)

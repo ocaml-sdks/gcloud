@@ -32,5 +32,7 @@ let () =
         (Gcloud_lwt.Client.of_credentials ~location
            (Option.get (Gcloud_lwt.Client.credentials client)))
         op
+
+    let upload u data = Gcloud_lwt.Media.upload client u (String data)
   end) in
   exit (Lwt_main.run (S.main ()))

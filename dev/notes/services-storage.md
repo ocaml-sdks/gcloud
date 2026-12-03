@@ -95,24 +95,37 @@ three runners, and `js/` under node) in project
 
 ## Parity with Go's and Python's clients
 
-Compared from their APIs as known (the fetch of their reference pages for
-this note failed: a usage limit), not from a fresh reading:
+From their reference pages, fetched 2026-12-03 (pkg.go.dev
+`cloud.google.com/go/storage` v1.71.1; docs.cloud.google.com, Python
+`google-cloud-storage` 3.12.0, `Blob` and `Bucket`):
 
-- Covered: bucket create/attrs/update/delete/list; object
-  writer (chunk size, progress, CRC32C sent, preconditions, content type,
-  metadata, cache control, storage class, KMS key), range readers, attrs,
-  update with deletions, delete, `Copier` (rewrite loop, progress, token),
-  `Composer`, listing query (prefix, delimiter, versions, offsets, glob,
-  trailing delimiter), generations, `Conditions` (`DoesNotExist` is
-  `~if_generation_match:0L`), user project, signed URLs V4 (method,
-  expiry, headers, query, path / virtual-hosted / bucket-bound styles,
-  key or `SignBytes`/`signBlob`), Python's
-  `create_resumable_upload_session` (with resumption from its URI).
+- Covered: Go's `Writer` (`ChunkSize`, `ProgressFunc`, `SendCRC32C`, the
+  embedded attributes), `NewRangeReader` with a non-negative offset,
+  `Attrs`, `Update`, `Delete`, `Generation`, `If` (`Conditions`:
+  `DoesNotExist` is `~if_generation_match:0L`), `CopierFrom` (the rewrite
+  loop, `ProgressFunc`, `RewriteToken`, `DestinationKMSKeyName`),
+  `ComposerFrom`, `Objects` (`Query`: prefix, delimiter, versions, offsets,
+  trailing delimiter, glob), `UserProject`, bucket `Create`, `Attrs`,
+  `Update`, `Delete`, `SignedURL` (method, expiry, headers, query, path /
+  virtual-hosted / bucket-bound, a key or `SignBytes`). Python's
+  `upload_from_*` (`checksum`, `crc32c_checksum_value`: here `~crc32c`),
+  `download_as_bytes` (`start`, `end` inclusive), `rewrite` (Python leaves
+  the loop to the caller), `compose`, `generate_signed_url`,
+  `create_resumable_upload_session` (here with resumption from a
+  description), `list_blobs`, `copy_blob`, `Bucket.delete(force=True)`
+  (Python refuses beyond 256 objects; here no cap, one request per
+  version).
 - Missing (generated API, or not done): suffix ranges (Go's negative
-  offset), `ReadCompressed`/`raw_download`, CSEK keys, `Move`, `Restore`,
-  retention and holds, IAM and ACLs, POST policies, MD5 sent with
-  uploads, `ChunkRetryDeadline`, Python's `open()` file objects, bucket
-  `force` delete's 256-object cap (here: no cap, one request per version).
+  offset), `ReadCompressed` / `raw_download`, `Key` (CSEK), `Move` /
+  `move_blob`, `rename_blob`, `Restore` and `SoftDeleted`, retention,
+  ACLs and IAM, notifications, POST policies (Go's
+  `GenerateSignedPostPolicyV4`), `NewMultiRangeDownloader`, appendable
+  objects, parallel uploads, `ChunkRetryDeadline` /
+  `ChunkTransferTimeout`, `include_folders_as_prefixes`, `soft_deleted`
+  and `filter` in listings, Python's `open()` file objects and
+  `response_disposition`/`response_type` in signed URLs (reachable
+  through `~query`: `response-content-disposition`), MD5 sent with
+  uploads.
 
 ## Live (2026-12-03)
 

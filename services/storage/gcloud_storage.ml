@@ -931,19 +931,6 @@ module Make (R : RUNNER) = struct
                  "Gcloud_storage: no project (none in the credentials): give \
                   ~project"))
 
-  (* Entries set ([Some]) and removed ([None], sent as null by
-     Gcloud_runtime.with_nulls): the map of those set ([None] if none), the
-     keys of those removed. *)
-  let split_removals = function
-    | None -> (None, [])
-    | Some l ->
-        let set =
-          List.filter_map (fun (k, v) -> Option.map (fun v -> (k, v)) v) l
-        and removed =
-          List.filter_map (fun (k, v) -> if v = None then Some k else None) l
-        in
-        ((if set = [] then None else Some (string_map set)), removed)
-
   let span_seconds s = Int64.of_float (Float.round (Ptime.Span.to_float_s s))
 
   (* Buckets *)
@@ -1014,18 +1001,23 @@ module Make (R : RUNNER) = struct
 
     let update ?labels ?versioning ?soft_delete_retention
         ?if_metageneration_match ?user_project client name =
-      let set, removed = split_removals labels in
+      (* A merge patch: labels set or removed (None: null), the rest
+         unchanged. *)
       let body =
-        V1.Bucket.make ?labels:set
+        V1.Bucket.patch
+          ?labels:(Option.map (fun l -> Some (string_map l)) labels)
           ?versioning:
             (Option.map
-               (fun enabled -> V1.Bucket_versioning.make ~enabled ())
+               (fun enabled ->
+                 Some (V1.Bucket_versioning.patch ~enabled:(Some enabled) ()))
                versioning)
           ?soft_delete_policy:
             (Option.map
                (fun s ->
-                 V1.Bucket_soft_delete_policy.make
-                   ~retention_duration_seconds:(span_seconds s) ())
+                 Some
+                   (V1.Bucket_soft_delete_policy.patch
+                      ~retention_duration_seconds:(Some (span_seconds s))
+                      ()))
                soft_delete_retention)
           ()
       in
@@ -1033,10 +1025,7 @@ module Make (R : RUNNER) = struct
         (R.run
            ~idempotent:(if_metageneration_match <> None)
            client
-           (G.with_nulls
-              (List.map (fun k -> [ "labels"; k ]) removed)
-              (B.patch ~bucket:name ?if_metageneration_match ?user_project ~body
-                 ())))
+           (B.patch ~bucket:name ?if_metageneration_match ?user_project ~body ()))
 
     let delete_objects ?user_project client name =
       let objects =
@@ -1203,31 +1192,24 @@ module Make (R : RUNNER) = struct
         ?content_language ?cache_control ?metadata ?generation
         ?if_generation_match ?if_metageneration_match ?user_project client
         ~bucket ~name () =
-      (* "" removes a member: sent as null. *)
-      let member k v =
-        match v with Some "" -> (None, [ [ k ] ]) | v -> (v, [])
-      in
-      let content_type, n1 = member "contentType" content_type in
-      let content_encoding, n2 = member "contentEncoding" content_encoding in
-      let content_disposition, n3 =
-        member "contentDisposition" content_disposition
-      in
-      let content_language, n4 = member "contentLanguage" content_language in
-      let cache_control, n5 = member "cacheControl" cache_control in
-      let metadata, removed = split_removals metadata in
+      (* A merge patch: "" removes a member (sent as null), a metadata key
+         is set or removed, the rest is unchanged. *)
+      let member = Option.map (function "" -> None | v -> Some v) in
       let body =
-        V1.Object.make ?content_type ?content_encoding ?content_disposition
-          ?content_language ?cache_control ?metadata ()
+        V1.Object.patch ?content_type:(member content_type)
+          ?content_encoding:(member content_encoding)
+          ?content_disposition:(member content_disposition)
+          ?content_language:(member content_language)
+          ?cache_control:(member cache_control)
+          ?metadata:(Option.map (fun l -> Some (string_map l)) metadata)
+          ()
       in
       map obj_of_raw
         (R.run
            ~idempotent:(if_metageneration_match <> None)
            client
-           (G.with_nulls
-              (n1 @ n2 @ n3 @ n4 @ n5
-              @ List.map (fun k -> [ "metadata"; k ]) removed)
-              (O.patch ~bucket ~object_:name ?generation ?if_generation_match
-                 ?if_metageneration_match ?user_project ~body ())))
+           (O.patch ~bucket ~object_:name ?generation ?if_generation_match
+              ?if_metageneration_match ?user_project ~body ()))
 
     let delete ?generation ?if_generation_match ?if_metageneration_match
         ?user_project client ~bucket ~name =

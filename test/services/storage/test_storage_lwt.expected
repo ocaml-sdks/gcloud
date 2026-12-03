@@ -8,7 +8,7 @@
   list (pages of 2): bk-1 bk-2 bk-3
     GET /storage/v1/b?project=p&maxResults=2&prefix=bk- (0 bytes)
     GET /storage/v1/b?project=p&maxResults=2&prefix=bk-&pageToken=2 (0 bytes)
-    PATCH /storage/v1/b/bk-1?ifMetagenerationMatch=1 {"labels":{"owner":"me","env":null}}
+    PATCH /storage/v1/b/bk-1?ifMetagenerationMatch=1 {"labels":{"env":null,"owner":"me"}}
   bk-1: EUROPE-WEST1 STANDARD, meta 2, versioning false, uniform true, soft delete 0s, labels owner=me,team=a
   update, stale metageneration: HTTP 412 (At least one of the pre-conditions you specified did not hold.) [precondition failed]
 == put, stat, get
@@ -50,7 +50,7 @@
     POST /upload/storage/v1/b/bk-1/o?uploadType=multipart (268 bytes)
   small stream of known length: 6 bytes
 == update
-    PATCH /storage/v1/b/bk-1/o/dir%2Fa.txt?ifMetagenerationMatch=1 {"contentType":"text/markdown","cacheControl":null,"metadata":{"n":"1","a":null}}
+    PATCH /storage/v1/b/bk-1/o/dir%2Fa.txt?ifMetagenerationMatch=1 {"cacheControl":null,"contentType":"text/markdown","metadata":{"a":null,"n":"1"}}
   bk-1/dir/a.txt: gen 1001 meta 2, 12 bytes, text/markdown, crc32c aZmkHw==, md5 yes, class STANDARD, updated 2026-12-03T10:02:00-00:00, metadata k=v,n=1
   update, stale metageneration: HTTP 412 (At least one of the pre-conditions you specified did not hold.) [precondition failed]
 == copy, rewrite, compose

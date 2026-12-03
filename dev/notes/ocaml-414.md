@@ -29,7 +29,11 @@ What moving needed:
   documentation says ("no default base URL"). Every generated operation
   has its own base URL, so the variable would only have reached
   hand-built operations without one, and `check_plain_http` (which
-  assumes no API default) would not have seen it.
+  assumes no API default) would not have seen it. Checked: an operation
+  without base URL, `GCLOUD_BASE_URL` set to a local listener, fails with
+  "no base URL" and the listener sees nothing. A choice for the author:
+  dropping the override would make `GCLOUD_BASE_URL` a fallback for
+  such operations.
 - The tests' fake servers ignore `SIGPIPE`. With the new curl backend a
   cancelled download's connection is closed at once, and the fake GCS,
   still writing the body, was killed by `SIGPIPE`: `test_media_lwt` died
@@ -40,8 +44,9 @@ What moving needed:
 
 Unchanged for gcloud: `API.headers` no longer replacing the body's
 `Content-Type` or the `User-Agent` (gcloud's `Api` has no headers; its
-`User-Agent` is `API.user_agent`): sent on the wire, through the curl
-backend, to a local listener, before and after the move alike:
+`User-Agent` is `API.user_agent`). Logs carry no headers, so a local
+listener read them, through the curl backend only, before and after the
+move alike:
 `my-app/1.0 gcloud-ocaml/dev (OCaml 5.4.0)` with `~user_agent`,
 `gcloud-ocaml/dev (OCaml 5.4.0)` without, the JSON body's
 `application/json` kept; `test/test_runtime` unchanged.
@@ -146,8 +151,14 @@ OCaml 5.4 (default switch, dune 3.24), openapi-gen vendored:
   the generator's), `dune build @doc` (0 warnings), `dune build @fmt`,
   `gen/gen-api.sh` twice (md5 of every file of `api/`, `dune-project`
   and the opam files: identical); `opam lint`: the 30 files pass.
-- `test_media_lwt` 40 times, 8 at once: all pass (before the `SIGPIPE`
-  fix: 6 of 32 killed).
+- With the fakes in threads, 8 at once, 24 runs each: `test_media_lwt`,
+  `_cohttp`, `_eio`, `_async`, `test_io_lwt`, `_eio`, `_async`,
+  `test_auth_lwt`: all pass (before the `SIGPIPE` fix, fakes in domains:
+  `test_media_lwt` killed in 6 of 32).
+- The test outputs come from `dune build`/`dune build @runtest` (dune
+  restores unchanged ones from its cache; `--force` does not rerun
+  them): the stress runs above and the `-p` builds in fresh clones ran
+  them for certain.
 - All documents (`gcloud-scratch/o414/scripts/genall_par.sh`): 523 of 523
   generated, the usual 322 compiled (311 preferred, 11 others with media
   methods), 0 failed; 12 min. Tree deleted.
@@ -157,9 +168,9 @@ OCaml 5.4 (default switch, dune 3.24), openapi-gen vendored:
   a prefix: all 30 passed.
 - Live, both runners: `checks/live`, `checks/auth/live_{lwt,eio}`
   (impersonation and key sections skipped: not set), `checks/live_api`
-  (0 failures; 3 min each), `checks/media` (all passed; 35 s and 39 s,
-  47 s for Lwt on `f7cace6`: resumable chunks on new connections cost
-  nothing visible), `checks/services/*` (storage with Async too;
+  (0 failures; 3 min each), `checks/media` (all passed; 35 s and 39 s;
+  about 47 s for Lwt on `f7cace6`, from another run's log times: the
+  resumable chunks on new connections cost nothing visible), `checks/services/*` (storage with Async too;
   0 failures each; the Pub/Sub publisher and subscriber as before),
   js_of_ocaml under node: `smoke`, `gzip`, `storage_js`, `signing_js`.
   `checks/live_api` ran before its `String_map` change (same maps).
@@ -196,6 +207,25 @@ in that switch); the cohttp backend live; OCaml 5.1.
 
 ## For upstream
 
-Nothing blocking. `Compat` (per-domain values, the lock) is not exported:
-gcloud has its own copy of the lock part; exporting it (or an
-`Openapi_runtime.Lock`) would serve SDKs on 4.14 and in JavaScript.
+Nothing blocking.
+
+- `Compat` (per-domain values, the lock) is not exported: gcloud has its
+  own copy of the lock part; exporting it (or an `Openapi_runtime.Lock`)
+  would serve SDKs on 4.14 and in JavaScript.
+- `Env_api`'s `NAME_BASE_URL` now applies to the API's default: an SDK
+  whose documentation promises no default base URL has to set
+  `base_url` back after the include (gcloud does). Worth a line in
+  `Env_api`'s docs next to the `User-Agent` one.
+- With one multi handle, a cancelled download closes its connection at
+  once: a test server in the same process must ignore `SIGPIPE` (gcloud's
+  fakes did not, and died intermittently).
+
+## Public signatures
+
+- Through `Gcloud_runtime` (which includes `Openapi_runtime`): `rng :
+  unit -> Random.State.t` (was a `Domain.DLS` key), `Retry.github_classify`
+  gone, `Retry.forbidden_rate_limits` new, and upstream's other changes
+  of `2f40a4f`; the runners' (`Openapi_http.send ?idempotent`).
+- gcloud's own `.mli` files: unchanged (the fakes' are tests').
+  `gcloud.runtime` now has a second unit, `Gcloud_runtime__Compat`
+  (hidden); `gcloud-auth-service-account` links `threads.posix`.

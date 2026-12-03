@@ -74,12 +74,7 @@ module Argument : sig
     data_type : Schemas_ccc1ea87.Standard_sql_data_type.t option;
         (** Set if argument_kind == FIXED_TYPE. *)
     is_aggregate : bool option;
-        [@ocaml.doc
-          "Optional. Whether the argument is an aggregate function parameter. \
-           Must be Unset for routine types other than AGGREGATE_FUNCTION. For \
-           AGGREGATE_FUNCTION, if set to false, it is equivalent to adding \
-           \"NOT AGGREGATE\" clause in DDL; Otherwise, it is equivalent to \
-           omitting \"NOT AGGREGATE\" clause in DDL."]
+        (** Optional. Whether the argument is an aggregate function parameter. Must be Unset for routine types other than AGGREGATE_FUNCTION. For AGGREGATE_FUNCTION, if set to false, it is equivalent to adding "NOT AGGREGATE" clause in DDL; Otherwise, it is equivalent to omitting "NOT AGGREGATE" clause in DDL. *)
     mode : Argument_mode.t option;
         (** Optional. Specifies whether the argument is input or output. Can be set for procedures only. *)
     name : string option;
@@ -129,22 +124,13 @@ module External_runtime_options : sig
     container_cpu : float option;
         (** Optional. Amount of CPU provisioned for a Python UDF container instance. For more information, see {{:https://cloud.google.com/bigquery/docs/user-defined-functions-python#configure-container-limits} Configure container limits for Python UDFs} *)
     container_memory : string option;
-        [@ocaml.doc
-          "Optional. Amount of memory provisioned for a Python UDF container \
-           instance. Format: \\{number\\}\\{unit\\} where unit is one of \
-           \"M\", \"G\", \"Mi\" and \"Gi\" (e.g. 1G, 512Mi). If not specified, \
-           the default value is 512Mi. For more information, see \
-           {{:https://cloud.google.com/bigquery/docs/user-defined-functions-python#configure-container-limits} \
-           Configure container limits for Python UDFs}"]
+        (** Optional. Amount of memory provisioned for a Python UDF container instance. Format: \{number\}\{unit\} where unit is one of "M", "G", "Mi" and "Gi" (e.g. 1G, 512Mi). If not specified, the default value is 512Mi. For more information, see {{:https://cloud.google.com/bigquery/docs/user-defined-functions-python#configure-container-limits} Configure container limits for Python UDFs} *)
     container_request_concurrency : int64 option;
         (** Optional. Maximum number of requests that a Python UDF instance can handle concurrently. If absent or if [0], the default concurrency value is used. For more information, see {{:https://cloud.google.com/bigquery/docs/user-defined-functions-python#configure-container-limits} Configure container limits for Python UDFs}. *)
     max_batching_rows : int64 option;
         (** Optional. Maximum number of rows in each batch sent to the external runtime. If absent or if 0, BigQuery dynamically decides the number of rows in a batch. *)
     runtime_connection : string option;
-        [@ocaml.doc
-          "Optional. Fully qualified name of the connection whose service \
-           account will be used to execute the code in the container. Format: \
-           [\"projects/{project_id}/locations/{location_id}/connections/{connection_id}\"]"]
+        (** Optional. Fully qualified name of the connection whose service account will be used to execute the code in the container. Format: ["projects/{project_id}/locations/{location_id}/connections/{connection_id}"] *)
     runtime_version : string option;
         (** Optional. Language runtime version. Example: [python-3.11]. *)
     volume_mounts : External_volume_mount.t list option;
@@ -285,6 +271,9 @@ module Routine_determinism_level : sig
   (** JSON codec. *)
 end
 
+(** Optional. Defaults to "SQL" if remote_function_options field is absent, not set otherwise.
+
+@canonical Gcloud_bigquery_v2.Routine_language *)
 module Routine_language : sig
   type t =
     | LANGUAGE_UNSPECIFIED  (** Default value. *)
@@ -304,10 +293,6 @@ module Routine_language : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Optional. Defaults to \"SQL\" if remote_function_options field is absent, \
-   not set otherwise.\n\n\
-   @canonical Gcloud_bigquery_v2.Routine_language"]
 
 (** Options for a user-defined Python function.
 
@@ -315,22 +300,13 @@ end
 module Python_options : sig
   type t = {
     build_connection : string option;
-        [@ocaml.doc
-          "Optional. Fully qualified name of the connection whose service \
-           account will be used to authenticate to private package \
-           repositories during build-time. Format: \
-           \"projects/\\{project_id\\}/locations/\\{location_id\\}/connections/\\{connection_id\\}\""]
+        (** Optional. Fully qualified name of the connection whose service account will be used to authenticate to private package repositories during build-time. Format: "projects/\{project_id\}/locations/\{location_id\}/connections/\{connection_id\}" *)
     entry_point : string option;
         (** Required. The name of the function defined in Python code as the entry point when the Python UDF is invoked. *)
     extra_package_repositories : string list option;
         (** Optional. The list of additional package repositories to search when resolving Python packages. These repositories are searched in addition to the default public PyPI. Only repositories hosted in Artifact Registry (.pkg.dev) are supported. Only pre-compiled Wheel (.whl) packages are supported from these repositories. E.g. \['https://my-region-python.pkg.dev/my-project/my-repo/simple'\] *)
     packages : string list option;
-        [@ocaml.doc
-          "Optional. A list of Python package names along with versions to be \
-           installed. Example: \\[\"pandas>=2.1\", \
-           \"google-cloud-translate==3.11\"\\]. For more information, see \
-           {{:https://cloud.google.com/bigquery/docs/user-defined-functions-python#third-party-packages} \
-           Use third-party packages}."]
+        (** Optional. A list of Python package names along with versions to be installed. Example: \["pandas>=2.1", "google-cloud-translate==3.11"\]. For more information, see {{:https://cloud.google.com/bigquery/docs/user-defined-functions-python#third-party-packages} Use third-party packages}. *)
   }
 
   val jsont : t Jsont.t
@@ -352,11 +328,7 @@ end
 module Remote_function_options : sig
   type t = {
     connection : string option;
-        [@ocaml.doc
-          "Fully qualified name of the user-provided connection object which \
-           holds the authentication information to send requests to the remote \
-           service. Format: \
-           [\"projects/{projectId}/locations/{locationId}/connections/{connectionId}\"]"]
+        (** Fully qualified name of the user-provided connection object which holds the authentication information to send requests to the remote service. Format: ["projects/{projectId}/locations/{locationId}/connections/{connectionId}"] *)
     endpoint : string option;
         (** Endpoint of the user-provided remote service, e.g. [https://us-east1-my_gcf_project.cloudfunctions.net/remote_add] *)
     max_batching_rows : int64 option;
@@ -431,10 +403,7 @@ module Spark_options : sig
     archive_uris : string list option;
         (** Archive files to be extracted into the working directory of each executor. For more information about Apache Spark, see {{:https://spark.apache.org/docs/latest/index.html} Apache Spark}. *)
     connection : string option;
-        [@ocaml.doc
-          "Fully qualified name of the user-provided Spark connection object. \
-           Format: \
-           [\"projects/{project_id}/locations/{location_id}/connections/{connection_id}\"]"]
+        (** Fully qualified name of the user-provided Spark connection object. Format: ["projects/{project_id}/locations/{location_id}/connections/{connection_id}"] *)
     container_image : string option;
         (** Custom container image for the runtime environment. *)
     file_uris : string list option;
@@ -485,20 +454,7 @@ module Routine : sig
     data_governance_type : Routine_data_governance_type.t option;
         (** Optional. If set to [DATA_MASKING], the function is validated and made available as a masking function. For more information, see {{:https://cloud.google.com/bigquery/docs/user-defined-functions#custom-mask} Create custom masking routines}. *)
     definition_body : string option;
-        [@ocaml.doc
-          "Required. The body of the routine. For functions, this is the \
-           expression in the AS clause. If [language = \"SQL\"], it is the \
-           substring inside (but excluding) the parentheses. For example, for \
-           the function created with the following statement: [CREATE FUNCTION \
-           JoinLines(x string, y string) as (concat(x, \"\\\\n\", y))] The \
-           definition_body is [concat(x, \"\\\\n\", y)] (\\\\n is not replaced \
-           with linebreak). If [language=\"JAVASCRIPT\"], it is the evaluated \
-           string in the AS clause. For example, for the function created with \
-           the following statement: [CREATE FUNCTION f() RETURNS STRING \
-           LANGUAGE js AS 'return \"\\\\n\";\\\\n'] The definition_body is \
-           [return \"\\\\n\";\\\\n] Note that both \\\\n are replaced with \
-           linebreaks. If [definition_body] references another routine, then \
-           that routine must be fully qualified with its project ID."]
+        (** Required. The body of the routine. For functions, this is the expression in the AS clause. If [language = "SQL"], it is the substring inside (but excluding) the parentheses. For example, for the function created with the following statement: [CREATE FUNCTION JoinLines(x string, y string) as (concat(x, "\\n", y))] The definition_body is [concat(x, "\\n", y)] (\\n is not replaced with linebreak). If [language="JAVASCRIPT"], it is the evaluated string in the AS clause. For example, for the function created with the following statement: [CREATE FUNCTION f() RETURNS STRING LANGUAGE js AS 'return "\\n";\\n'] The definition_body is [return "\\n";\\n] Note that both \\n are replaced with linebreaks. If [definition_body] references another routine, then that routine must be fully qualified with its project ID. *)
     description : string option;
         (** Optional. The description of the routine, if defined. *)
     determinism_level : Routine_determinism_level.t option;
@@ -507,13 +463,9 @@ module Routine : sig
     external_runtime_options : External_runtime_options.t option;
         (** Optional. Options for the runtime of the external system executing the routine. This field is only applicable for Python UDFs. {{:https://cloud.google.com/products/#product-launch-stages} Preview} *)
     imported_libraries : string list option;
-        [@ocaml.doc
-          "Optional. If language = \"JAVASCRIPT\", this field stores the path \
-           of the imported JAVASCRIPT libraries."]
+        (** Optional. If language = "JAVASCRIPT", this field stores the path of the imported JAVASCRIPT libraries. *)
     language : Routine_language.t option;
-        [@ocaml.doc
-          "Optional. Defaults to \"SQL\" if remote_function_options field is \
-           absent, not set otherwise."]
+        (** Optional. Defaults to "SQL" if remote_function_options field is absent, not set otherwise. *)
     last_modified_time : int64 option;
         (** Output only. The time when this routine was last modified, in milliseconds since the epoch. *)
     python_options : Python_options.t option;
@@ -521,31 +473,9 @@ module Routine : sig
     remote_function_options : Remote_function_options.t option;
         (** Optional. Remote function specific options. *)
     return_table_type : Standard_sql_table_type.t option;
-        [@ocaml.doc
-          "Optional. Can be set only if routine_type = \
-           \"TABLE_VALUED_FUNCTION\". If absent, the return table type is \
-           inferred from definition_body at query time in each query that \
-           references this routine. If present, then the columns in the \
-           evaluated table result will be cast to match the column types \
-           specified in return table type, at query time."]
+        (** Optional. Can be set only if routine_type = "TABLE_VALUED_FUNCTION". If absent, the return table type is inferred from definition_body at query time in each query that references this routine. If present, then the columns in the evaluated table result will be cast to match the column types specified in return table type, at query time. *)
     return_type : Schemas_ccc1ea87.Standard_sql_data_type.t option;
-        [@ocaml.doc
-          "Optional if language = \"SQL\"; required otherwise. Cannot be set \
-           if routine_type = \"TABLE_VALUED_FUNCTION\". If absent, the return \
-           type is inferred from definition_body at query time in each query \
-           that references this routine. If present, then the evaluated result \
-           will be cast to the specified returned type at query time. For \
-           example, for the functions created with the following statements: * \
-           [CREATE FUNCTION Add(x FLOAT64, y FLOAT64) RETURNS FLOAT64 AS (x + \
-           y);] * [CREATE FUNCTION Increment(x FLOAT64) AS (Add(x, 1));] * \
-           [CREATE FUNCTION Decrement(x FLOAT64) RETURNS FLOAT64 AS (Add(x, \
-           -1));] The return_type is [{type_kind: \"FLOAT64\"}] for [Add] and \
-           [Decrement], and is absent for [Increment] (inferred as FLOAT64 at \
-           query time). Suppose the function [Add] is replaced by [CREATE OR \
-           REPLACE FUNCTION Add(x INT64, y INT64) AS (x + y);] Then the \
-           inferred return type of [Increment] is automatically changed to \
-           INT64 at query time, while the return type of [Decrement] remains \
-           FLOAT64."]
+        (** Optional if language = "SQL"; required otherwise. Cannot be set if routine_type = "TABLE_VALUED_FUNCTION". If absent, the return type is inferred from definition_body at query time in each query that references this routine. If present, then the evaluated result will be cast to the specified returned type at query time. For example, for the functions created with the following statements: * [CREATE FUNCTION Add(x FLOAT64, y FLOAT64) RETURNS FLOAT64 AS (x + y);] * [CREATE FUNCTION Increment(x FLOAT64) AS (Add(x, 1));] * [CREATE FUNCTION Decrement(x FLOAT64) RETURNS FLOAT64 AS (Add(x, -1));] The return_type is [{type_kind: "FLOAT64"}] for [Add] and [Decrement], and is absent for [Increment] (inferred as FLOAT64 at query time). Suppose the function [Add] is replaced by [CREATE OR REPLACE FUNCTION Add(x INT64, y INT64) AS (x + y);] Then the inferred return type of [Increment] is automatically changed to INT64 at query time, while the return type of [Decrement] remains FLOAT64. *)
     routine_reference : Schemas_ac82f699.Routine_reference.t option;
         (** Required. Reference describing the ID of this routine. *)
     routine_type : Routine_routine_type.t option;

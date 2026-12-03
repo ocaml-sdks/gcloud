@@ -63,37 +63,27 @@ val get_iam_policy :
   body:Schemas_5e4df6d6.Get_iam_policy_request.t ->
   unit ->
   Schemas_5e4df6d6.Policy.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Gets the access control policy for a TagKey. The returned policy may be \
-   empty if no such policy or resource exists. The [resource] field should be \
-   the TagKey's resource name. For example, \"tagKeys/1234\". The caller must \
-   have [cloudresourcemanager.googleapis.com/tagKeys.getIamPolicy] permission \
-   on the specified TagKey.\n\n\
-   {b Request:} [POST /v3/{resource}:getIamPolicy]\n\n\
-   {b Method:} [cloudresourcemanager.tagKeys.getIamPolicy].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   @param resource REQUIRED: The resource for which the policy is being \
-   requested. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^tagKeys/[^/]+$]."]
+(** Gets the access control policy for a TagKey. The returned policy may be empty if no such policy or resource exists. The [resource] field should be the TagKey's resource name. For example, "tagKeys/1234". The caller must have [cloudresourcemanager.googleapis.com/tagKeys.getIamPolicy] permission on the specified TagKey.
+
+{b Request:} [POST /v3/{resource}:getIamPolicy]
+
+{b Method:} [cloudresourcemanager.tagKeys.getIamPolicy].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+@param resource REQUIRED: The resource for which the policy is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^tagKeys/[^/]+$]. *)
 
 val get_namespaced :
   ?name:string -> unit -> Schemas_tag_keys.Tag_key.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Retrieves a TagKey by its namespaced name. This method will return \
-   [PERMISSION_DENIED] if the key does not exist or the user does not have \
-   permission to view it.\n\n\
-   {b Request:} [GET /v3/tagKeys/namespaced]\n\n\
-   {b Method:} [cloudresourcemanager.tagKeys.getNamespaced].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   @param name Required. A namespaced tag key name in the format \
-   [{parentId}/{tagKeyShort}], such as [42/foo] for a key with short name \
-   \"foo\" under the organization with ID 42 or [r2-d2/bar] for a key with \
-   short name \"bar\" under the project [r2-d2]."]
+(** Retrieves a TagKey by its namespaced name. This method will return [PERMISSION_DENIED] if the key does not exist or the user does not have permission to view it.
+
+{b Request:} [GET /v3/tagKeys/namespaced]
+
+{b Method:} [cloudresourcemanager.tagKeys.getNamespaced].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+@param name Required. A namespaced tag key name in the format [{parentId}/{tagKeyShort}], such as [42/foo] for a key with short name "foo" under the organization with ID 42 or [r2-d2/bar] for a key with short name "bar" under the project [r2-d2]. *)
 
 val list :
   ?page_size:int ->
@@ -148,36 +138,27 @@ val set_iam_policy :
   body:Schemas_5e4df6d6.Set_iam_policy_request.t ->
   unit ->
   Schemas_5e4df6d6.Policy.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Sets the access control policy on a TagKey, replacing any existing policy. \
-   The [resource] field should be the TagKey's resource name. For example, \
-   \"tagKeys/1234\". The caller must have \
-   [resourcemanager.tagKeys.setIamPolicy] permission on the identified \
-   tagValue.\n\n\
-   {b Request:} [POST /v3/{resource}:setIamPolicy]\n\n\
-   {b Method:} [cloudresourcemanager.tagKeys.setIamPolicy].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   @param resource REQUIRED: The resource for which the policy is being \
-   specified. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^tagKeys/[^/]+$]."]
+(** Sets the access control policy on a TagKey, replacing any existing policy. The [resource] field should be the TagKey's resource name. For example, "tagKeys/1234". The caller must have [resourcemanager.tagKeys.setIamPolicy] permission on the identified tagValue.
+
+{b Request:} [POST /v3/{resource}:setIamPolicy]
+
+{b Method:} [cloudresourcemanager.tagKeys.setIamPolicy].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+@param resource REQUIRED: The resource for which the policy is being specified. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^tagKeys/[^/]+$]. *)
 
 val test_iam_permissions :
   resource:string ->
   body:Schemas_5e4df6d6.Test_iam_permissions_request.t ->
   unit ->
   Schemas_5e4df6d6.Test_iam_permissions_response.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Returns permissions that a caller has on the specified TagKey. The \
-   [resource] field should be the TagKey's resource name. For example, \
-   \"tagKeys/1234\". There are no permissions required for making this API \
-   call.\n\n\
-   {b Request:} [POST /v3/{resource}:testIamPermissions]\n\n\
-   {b Method:} [cloudresourcemanager.tagKeys.testIamPermissions].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   @param resource REQUIRED: The resource for which the policy detail is being \
-   requested. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^tagKeys/[^/]+$]."]
+(** Returns permissions that a caller has on the specified TagKey. The [resource] field should be the TagKey's resource name. For example, "tagKeys/1234". There are no permissions required for making this API call.
+
+{b Request:} [POST /v3/{resource}:testIamPermissions]
+
+{b Method:} [cloudresourcemanager.tagKeys.testIamPermissions].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+@param resource REQUIRED: The resource for which the policy detail is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^tagKeys/[^/]+$]. *)

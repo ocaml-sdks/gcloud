@@ -191,11 +191,7 @@ module Interconnect_location : sig
     address : string option;
         (** Output only. \[Output Only\] The postal address of the Point of Presence, each line in the address is separated by a newline character. *)
     availability_zone : string option;
-        [@ocaml.doc
-          "\\[Output Only\\] Availability zone for this InterconnectLocation. \
-           Within a metropolitan area (metro), maintenance will not be \
-           simultaneously scheduled in more than one availability zone.  \
-           Example: \"zone1\" or \"zone2\"."]
+        (** \[Output Only\] Availability zone for this InterconnectLocation. Within a metropolitan area (metro), maintenance will not be simultaneously scheduled in more than one availability zone.  Example: "zone1" or "zone2". *)
     available_features :
       Interconnect_location_available_features_item.t list option;
         (** \[Output only\] List of features available at this InterconnectLocation, which can take one of the following values:
@@ -212,10 +208,7 @@ module Interconnect_location : sig
 {- LINK_TYPE_ETHERNET_100G_LR}
 {- LINK_TYPE_ETHERNET_400G_LR4}} *)
     city : string option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metropolitan area designator that indicates which \
-           city an interconnect is located. For example: \"Chicago, IL\", \
-           \"Amsterdam, Netherlands\"."]
+        (** \[Output Only\] Metropolitan area designator that indicates which city an interconnect is located. For example: "Chicago, IL", "Amsterdam, Netherlands". *)
     continent : Interconnect_location_continent.t option;
         (** \[Output Only\] Continent for this location, which can take one of the following values:
 
@@ -391,11 +384,9 @@ module Interconnect_location_list_warning : sig
     code : Interconnect_location_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Interconnect_location_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

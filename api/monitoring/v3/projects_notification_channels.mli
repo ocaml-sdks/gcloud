@@ -63,34 +63,15 @@ val get_verification_code :
   .Get_notification_channel_verification_code_response
   .t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Requests a verification code for an already verified channel that can then \
-   be used in a call to VerifyNotificationChannel() on a different channel \
-   with an equivalent identity in the same or in a different project. This \
-   makes it possible to copy a channel between projects without requiring \
-   manual reverification of the channel. If the channel is not in the verified \
-   state, this method will fail (in other words, this may only be used if the \
-   SendNotificationChannelVerificationCode and VerifyNotificationChannel paths \
-   have already been used to put the given channel into the verified \
-   state).There is no guarantee that the verification codes returned by this \
-   method will be of a similar structure or form as the ones that are \
-   delivered to the channel via SendNotificationChannelVerificationCode; while \
-   VerifyNotificationChannel() will recognize both the codes delivered via \
-   SendNotificationChannelVerificationCode() and returned from \
-   GetNotificationChannelVerificationCode(), it is typically the case that the \
-   verification codes delivered via SendNotificationChannelVerificationCode() \
-   will be shorter and also have a shorter expiration (e.g. codes such as \
-   \"G-123456\") whereas GetVerificationCode() will typically return a much \
-   longer, websafe base 64 encoded string that has a longer expiration time.\n\n\
-   {b Request:} [POST /v3/{name}:getVerificationCode]\n\n\
-   {b Method:} [monitoring.projects.notificationChannels.getVerificationCode].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/monitoring].\n\n\
-   @param name Required. The notification channel for which a verification \
-   code is to be generated and retrieved. This must name a channel that is \
-   already verified; if the specified channel is not verified, the request \
-   will fail. Pattern: [^projects/[^/]+/notificationChannels/[^/]+$]."]
+(** Requests a verification code for an already verified channel that can then be used in a call to VerifyNotificationChannel() on a different channel with an equivalent identity in the same or in a different project. This makes it possible to copy a channel between projects without requiring manual reverification of the channel. If the channel is not in the verified state, this method will fail (in other words, this may only be used if the SendNotificationChannelVerificationCode and VerifyNotificationChannel paths have already been used to put the given channel into the verified state).There is no guarantee that the verification codes returned by this method will be of a similar structure or form as the ones that are delivered to the channel via SendNotificationChannelVerificationCode; while VerifyNotificationChannel() will recognize both the codes delivered via SendNotificationChannelVerificationCode() and returned from GetNotificationChannelVerificationCode(), it is typically the case that the verification codes delivered via SendNotificationChannelVerificationCode() will be shorter and also have a shorter expiration (e.g. codes such as "G-123456") whereas GetVerificationCode() will typically return a much longer, websafe base 64 encoded string that has a longer expiration time.
+
+{b Request:} [POST /v3/{name}:getVerificationCode]
+
+{b Method:} [monitoring.projects.notificationChannels.getVerificationCode].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/monitoring].
+
+@param name Required. The notification channel for which a verification code is to be generated and retrieved. This must name a channel that is already verified; if the specified channel is not verified, the request will fail. Pattern: [^projects/[^/]+/notificationChannels/[^/]+$]. *)
 
 val list :
   name:string ->

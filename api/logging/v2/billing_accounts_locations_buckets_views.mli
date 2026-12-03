@@ -14,55 +14,39 @@ val create :
   body:Schemas_8aa893e0.Log_view.t ->
   unit ->
   Schemas_8aa893e0.Log_view.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Creates a view over log entries in a log bucket. A bucket may contain a \
-   maximum of 30 views.\n\n\
-   {b Request:} [POST /v2/{parent}/views]\n\n\
-   {b Method:} [logging.billingAccounts.locations.buckets.views.create].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param parent Required. The bucket in which to create the view \
-   [\"projects/[PROJECT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]\"] For \
-   example:\"projects/my-project/locations/global/buckets/my-bucket\" Pattern: \
-   [^billingAccounts/[^/]+/locations/[^/]+/buckets/[^/]+$].\n\n\
-   @param view_id Required. A client-assigned identifier such as \"my-view\". \
-   Identifiers are limited to 100 characters and can include only letters, \
-   digits, underscores, and hyphens."]
+(** Creates a view over log entries in a log bucket. A bucket may contain a maximum of 30 views.
+
+{b Request:} [POST /v2/{parent}/views]
+
+{b Method:} [logging.billingAccounts.locations.buckets.views.create].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param parent Required. The bucket in which to create the view ["projects/[PROJECT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]"] For example:"projects/my-project/locations/global/buckets/my-bucket" Pattern: [^billingAccounts/[^/]+/locations/[^/]+/buckets/[^/]+$].
+
+@param view_id Required. A client-assigned identifier such as "my-view". Identifiers are limited to 100 characters and can include only letters, digits, underscores, and hyphens. *)
 
 val delete : name:string -> unit -> unit Gcloud_runtime.op
-[@@ocaml.doc
-  "Deletes a view on a log bucket. If an UNAVAILABLE error is returned, this \
-   indicates that system is not in a state where it can delete the view. If \
-   this occurs, please try again in a few minutes.\n\n\
-   {b Request:} [DELETE /v2/{name}]\n\n\
-   {b Method:} [logging.billingAccounts.locations.buckets.views.delete].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param name Required. The full resource name of the view to delete: \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/views/\\[VIEW_ID\\]\" \
-   For \
-   example:\"projects/my-project/locations/global/buckets/my-bucket/views/my-view\" \
-   Pattern: \
-   [^billingAccounts/[^/]+/locations/[^/]+/buckets/[^/]+/views/[^/]+$]."]
+(** Deletes a view on a log bucket. If an UNAVAILABLE error is returned, this indicates that system is not in a state where it can delete the view. If this occurs, please try again in a few minutes.
+
+{b Request:} [DELETE /v2/{name}]
+
+{b Method:} [logging.billingAccounts.locations.buckets.views.delete].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param name Required. The full resource name of the view to delete: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\]" For example:"projects/my-project/locations/global/buckets/my-bucket/views/my-view" Pattern: [^billingAccounts/[^/]+/locations/[^/]+/buckets/[^/]+/views/[^/]+$]. *)
 
 val get : name:string -> unit -> Schemas_8aa893e0.Log_view.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Gets a view on a log bucket.\n\n\
-   {b Request:} [GET /v2/{name}]\n\n\
-   {b Method:} [logging.billingAccounts.locations.buckets.views.get].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   @param name Required. The resource name of the policy: \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/views/\\[VIEW_ID\\]\" \
-   For \
-   example:\"projects/my-project/locations/global/buckets/my-bucket/views/my-view\" \
-   Pattern: \
-   [^billingAccounts/[^/]+/locations/[^/]+/buckets/[^/]+/views/[^/]+$]."]
+(** Gets a view on a log bucket.
+
+{b Request:} [GET /v2/{name}]
+
+{b Method:} [logging.billingAccounts.locations.buckets.views.get].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+@param name Required. The resource name of the policy: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\]" For example:"projects/my-project/locations/global/buckets/my-bucket/views/my-view" Pattern: [^billingAccounts/[^/]+/locations/[^/]+/buckets/[^/]+/views/[^/]+$]. *)
 
 val list :
   parent:string ->
@@ -73,28 +57,21 @@ val list :
     Schemas_8aa893e0.Log_view.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists views on a log bucket.\n\n\
-   {b Request:} [GET /v2/{parent}/views]\n\n\
-   {b Method:} [logging.billingAccounts.locations.buckets.views.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   {b Pages:} the items are in [views]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see the runners' [all] and [items] \
-   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The bucket whose views are to be listed: \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   Pattern: [^billingAccounts/[^/]+/locations/[^/]+/buckets/[^/]+$].\n\n\
-   @param page_size Optional. The maximum number of results to return from \
-   this request.Non-positive values are ignored. The presence of nextPageToken \
-   in the response indicates that more results might be available.\n\n\
-   @param page_token Optional. If present, then retrieve the next batch of \
-   results from the preceding call to this method. pageToken must be the value \
-   of nextPageToken from the previous response. The values of other method \
-   parameters should be identical to those in the previous call."]
+(** Lists views on a log bucket.
+
+{b Request:} [GET /v2/{parent}/views]
+
+{b Method:} [logging.billingAccounts.locations.buckets.views.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+{b Pages:} the items are in [views]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The bucket whose views are to be listed: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" Pattern: [^billingAccounts/[^/]+/locations/[^/]+/buckets/[^/]+$].
+
+@param page_size Optional. The maximum number of results to return from this request.Non-positive values are ignored. The presence of nextPageToken in the response indicates that more results might be available.
+
+@param page_token Optional. If present, then retrieve the next batch of results from the preceding call to this method. pageToken must be the value of nextPageToken from the previous response. The values of other method parameters should be identical to those in the previous call. *)
 
 val patch :
   name:string ->
@@ -102,29 +79,17 @@ val patch :
   body:Schemas_8aa893e0.Log_view.t ->
   unit ->
   Schemas_8aa893e0.Log_view.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Updates a view on a log bucket. This method replaces the value of the \
-   filter field from the existing view with the corresponding value from the \
-   new view. If an UNAVAILABLE error is returned, this indicates that system \
-   is not in a state where it can update the view. If this occurs, please try \
-   again in a few minutes.\n\n\
-   {b Request:} [PATCH /v2/{name}]\n\n\
-   {b Method:} [logging.billingAccounts.locations.buckets.views.patch].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param name Required. The full resource name of the view to update \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/views/\\[VIEW_ID\\]\" \
-   For \
-   example:\"projects/my-project/locations/global/buckets/my-bucket/views/my-view\" \
-   Pattern: \
-   [^billingAccounts/[^/]+/locations/[^/]+/buckets/[^/]+/views/[^/]+$].\n\n\
-   @param update_mask Optional. Field mask that specifies the fields in view \
-   that need an update. A field will be overwritten if, and only if, it is in \
-   the update mask. name and output only fields cannot be updated.For a \
-   detailed FieldMask definition, see \
-   https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.FieldMaskFor \
-   example: updateMask=filter"]
+(** Updates a view on a log bucket. This method replaces the value of the filter field from the existing view with the corresponding value from the new view. If an UNAVAILABLE error is returned, this indicates that system is not in a state where it can update the view. If this occurs, please try again in a few minutes.
+
+{b Request:} [PATCH /v2/{name}]
+
+{b Method:} [logging.billingAccounts.locations.buckets.views.patch].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param name Required. The full resource name of the view to update "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\]" For example:"projects/my-project/locations/global/buckets/my-bucket/views/my-view" Pattern: [^billingAccounts/[^/]+/locations/[^/]+/buckets/[^/]+/views/[^/]+$].
+
+@param update_mask Optional. Field mask that specifies the fields in view that need an update. A field will be overwritten if, and only if, it is in the update mask. name and output only fields cannot be updated.For a detailed FieldMask definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.FieldMaskFor example: updateMask=filter *)
 
 (** {1 Subresources} *)
 

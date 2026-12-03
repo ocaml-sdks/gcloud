@@ -46,30 +46,15 @@ end
 module Aws_kinesis : sig
   type t = {
     aws_role_arn : string;
-        [@ocaml.doc
-          "Required. AWS role ARN to be used for Federated Identity \
-           authentication with Kinesis. Check the Pub/Sub docs for how to set \
-           up this role and the required permissions that need to be attached \
-           to it. Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. AWS role ARN to be used for Federated Identity authentication with Kinesis. Check the Pub/Sub docs for how to set up this role and the required permissions that need to be attached to it. Absent or null in a response: [""], as an empty value. *)
     consumer_arn : string;
-        [@ocaml.doc
-          "Required. The Kinesis consumer ARN to used for ingestion in \
-           Enhanced Fan-Out mode. The consumer must be already created and \
-           ready to be used. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Required. The Kinesis consumer ARN to used for ingestion in Enhanced Fan-Out mode. The consumer must be already created and ready to be used. Absent or null in a response: [""], as an empty value. *)
     gcp_service_account : string;
-        [@ocaml.doc
-          "Required. The GCP service account to be used for Federated Identity \
-           authentication with Kinesis (via a [AssumeRoleWithWebIdentity] call \
-           for the provided role). The [aws_role_arn] must be set up with \
-           [accounts.google.com:sub] equals to this service account number. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The GCP service account to be used for Federated Identity authentication with Kinesis (via a [AssumeRoleWithWebIdentity] call for the provided role). The [aws_role_arn] must be set up with [accounts.google.com:sub] equals to this service account number. Absent or null in a response: [""], as an empty value. *)
     state : Aws_kinesis_state.t;
         (** Output only. An output-only field that indicates the state of the Kinesis ingestion source. *)
     stream_arn : string;
-        [@ocaml.doc
-          "Required. The Kinesis stream ARN to ingest data from. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Required. The Kinesis stream ARN to ingest data from. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -119,31 +104,15 @@ end
 module Aws_msk : sig
   type t = {
     aws_role_arn : string;
-        [@ocaml.doc
-          "Required. AWS role ARN to be used for Federated Identity \
-           authentication with Amazon MSK. Check the Pub/Sub docs for how to \
-           set up this role and the required permissions that need to be \
-           attached to it. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Required. AWS role ARN to be used for Federated Identity authentication with Amazon MSK. Check the Pub/Sub docs for how to set up this role and the required permissions that need to be attached to it. Absent or null in a response: [""], as an empty value. *)
     cluster_arn : string;
-        [@ocaml.doc
-          "Required. The Amazon Resource Name (ARN) that uniquely identifies \
-           the cluster. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Required. The Amazon Resource Name (ARN) that uniquely identifies the cluster. Absent or null in a response: [""], as an empty value. *)
     gcp_service_account : string;
-        [@ocaml.doc
-          "Required. The GCP service account to be used for Federated Identity \
-           authentication with Amazon MSK (via a [AssumeRoleWithWebIdentity] \
-           call for the provided role). The [aws_role_arn] must be set up with \
-           [accounts.google.com:sub] equals to this service account number. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The GCP service account to be used for Federated Identity authentication with Amazon MSK (via a [AssumeRoleWithWebIdentity] call for the provided role). The [aws_role_arn] must be set up with [accounts.google.com:sub] equals to this service account number. Absent or null in a response: [""], as an empty value. *)
     state : Aws_msk_state.t;
         (** Output only. An output-only field that indicates the state of the Amazon MSK ingestion source. *)
     topic : string;
-        [@ocaml.doc
-          "Required. The name of the topic in the Amazon MSK cluster that \
-           Pub/Sub will import from. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Required. The name of the topic in the Amazon MSK cluster that Pub/Sub will import from. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -198,38 +167,21 @@ end
 module Azure_event_hubs : sig
   type t = {
     client_id : string;
-        [@ocaml.doc
-          "Optional. The client id of the Azure application that is being used \
-           to authenticate Pub/Sub. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Optional. The client id of the Azure application that is being used to authenticate Pub/Sub. Absent or null in a response: [""], as an empty value. *)
     event_hub : string;
-        [@ocaml.doc
-          "Optional. The name of the Event Hub. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Optional. The name of the Event Hub. Absent or null in a response: [""], as an empty value. *)
     gcp_service_account : string;
-        [@ocaml.doc
-          "Optional. The GCP service account to be used for Federated Identity \
-           authentication. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Optional. The GCP service account to be used for Federated Identity authentication. Absent or null in a response: [""], as an empty value. *)
     namespace : string;
-        [@ocaml.doc
-          "Optional. The name of the Event Hubs namespace. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. The name of the Event Hubs namespace. Absent or null in a response: [""], as an empty value. *)
     resource_group : string;
-        [@ocaml.doc
-          "Optional. Name of the resource group within the azure subscription. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. Name of the resource group within the azure subscription. Absent or null in a response: [""], as an empty value. *)
     state : Azure_event_hubs_state.t;
         (** Output only. An output-only field that indicates the state of the Event Hubs ingestion source. *)
     subscription_id : string;
-        [@ocaml.doc
-          "Optional. The Azure subscription id. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Optional. The Azure subscription id. Absent or null in a response: [""], as an empty value. *)
     tenant_id : string;
-        [@ocaml.doc
-          "Optional. The tenant id of the Azure application that is being used \
-           to authenticate Pub/Sub. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Optional. The tenant id of the Azure application that is being used to authenticate Pub/Sub. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -311,19 +263,9 @@ module Cloud_storage : sig
     avro_format : Avro_format.t option;
         (** Optional. Data from Cloud Storage will be interpreted in Avro format. *)
     bucket : string;
-        [@ocaml.doc
-          "Optional. Cloud Storage bucket. The bucket name must be without any \
-           prefix like \"gs://\". See the \
-           {{:https://cloud.google.com/storage/docs/buckets#naming} bucket \
-           naming requirements}. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Optional. Cloud Storage bucket. The bucket name must be without any prefix like "gs://". See the {{:https://cloud.google.com/storage/docs/buckets#naming} bucket naming requirements}. Absent or null in a response: [""], as an empty value. *)
     match_glob : string;
-        [@ocaml.doc
-          "Optional. Glob pattern used to match objects that will be ingested. \
-           If unset, all objects will be ingested. See the \
-           {{:https://cloud.google.com/storage/docs/json_api/v1/objects/list#list-objects-and-prefixes-using-glob} \
-           supported patterns}. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Optional. Glob pattern used to match objects that will be ingested. If unset, all objects will be ingested. See the {{:https://cloud.google.com/storage/docs/json_api/v1/objects/list#list-objects-and-prefixes-using-glob} supported patterns}. Absent or null in a response: [""], as an empty value. *)
     minimum_object_create_time : Ptime.t option;
         (** Optional. Only objects with a larger or equal creation timestamp will be ingested. *)
     pubsub_avro_format : Pub_sub_avro_format.t option;
@@ -385,31 +327,17 @@ end
 module Confluent_cloud : sig
   type t = {
     bootstrap_server : string;
-        [@ocaml.doc
-          "Required. The address of the bootstrap server. The format is \
-           url:port. Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The address of the bootstrap server. The format is url:port. Absent or null in a response: [""], as an empty value. *)
     cluster_id : string;
-        [@ocaml.doc
-          "Required. The id of the cluster. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Required. The id of the cluster. Absent or null in a response: [""], as an empty value. *)
     gcp_service_account : string;
-        [@ocaml.doc
-          "Required. The GCP service account to be used for Federated Identity \
-           authentication with [identity_pool_id]. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Required. The GCP service account to be used for Federated Identity authentication with [identity_pool_id]. Absent or null in a response: [""], as an empty value. *)
     identity_pool_id : string;
-        [@ocaml.doc
-          "Required. The id of the identity pool to be used for Federated \
-           Identity authentication with Confluent Cloud. See \
-           https://docs.confluent.io/cloud/current/security/authenticate/workload-identities/identity-providers/oauth/identity-pools.html#add-oauth-identity-pools. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The id of the identity pool to be used for Federated Identity authentication with Confluent Cloud. See https://docs.confluent.io/cloud/current/security/authenticate/workload-identities/identity-providers/oauth/identity-pools.html#add-oauth-identity-pools. Absent or null in a response: [""], as an empty value. *)
     state : Confluent_cloud_state.t;
         (** Output only. An output-only field that indicates the state of the Confluent Cloud ingestion source. *)
     topic : string;
-        [@ocaml.doc
-          "Required. The name of the topic in the Confluent Cloud cluster that \
-           Pub/Sub will import from. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Required. The name of the topic in the Confluent Cloud cluster that Pub/Sub will import from. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -550,24 +478,11 @@ module Schema_settings : sig
     encoding : Schema_settings_encoding.t;
         (** Optional. The encoding of messages validated against [schema]. *)
     first_revision_id : string;
-        [@ocaml.doc
-          "Optional. The minimum (inclusive) revision allowed for validating \
-           messages. If empty or not present, allow any revision to be \
-           validated against last_revision or any revision created before. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. The minimum (inclusive) revision allowed for validating messages. If empty or not present, allow any revision to be validated against last_revision or any revision created before. Absent or null in a response: [""], as an empty value. *)
     last_revision_id : string;
-        [@ocaml.doc
-          "Optional. The maximum (inclusive) revision allowed for validating \
-           messages. If empty or not present, allow any revision to be \
-           validated against first_revision or any revision created after. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. The maximum (inclusive) revision allowed for validating messages. If empty or not present, allow any revision to be validated against first_revision or any revision created after. Absent or null in a response: [""], as an empty value. *)
     schema : string;
-        [@ocaml.doc
-          "Required. The name of the schema that messages published should be \
-           validated against. Format is [projects/{project}/schemas/{schema}]. \
-           The value of this field will be [_deleted-schema_] if the schema \
-           has been deleted. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Required. The name of the schema that messages published should be validated against. Format is [projects/{project}/schemas/{schema}]. The value of this field will be [_deleted-schema_] if the schema has been deleted. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -612,11 +527,7 @@ module Topic : sig
     ingestion_data_source_settings : Ingestion_data_source_settings.t option;
         (** Optional. Settings for ingestion from a data source into this topic. *)
     kms_key_name : string;
-        [@ocaml.doc
-          "Optional. The resource name of the Cloud KMS CryptoKey to be used \
-           to protect access to messages published on this topic. The expected \
-           format is [projects/*/locations/*/keyRings/*/cryptoKeys/*]. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Optional. The resource name of the Cloud KMS CryptoKey to be used to protect access to messages published on this topic. The expected format is [projects/*/locations/*/keyRings/*/cryptoKeys/*]. Absent or null in a response: [""], as an empty value. *)
     labels : string Gcloud_runtime.String_map.t;
         (** Optional. See {{:https://cloud.google.com/pubsub/docs/labels} Creating and managing labels}. *)
     message_retention_duration : Ptime.Span.t option;
@@ -626,14 +537,7 @@ module Topic : sig
     message_transforms : Schemas_5ec9d213.Message_transform.t list;
         (** Optional. Transforms to be applied to messages published to the topic. Transforms are applied in the order specified. *)
     name : string;
-        [@ocaml.doc
-          "Required. Identifier. The name of the topic. It must have the \
-           format [\"projects/{project}/topics/{topic}\"]. [{topic}] must \
-           start with a letter, and contain only letters ([[A-Za-z]]), numbers \
-           ([[0-9]]), dashes ([-]), underscores ([_]), periods ([.]), tildes \
-           ([~]), plus ([+]) or percent signs ([%]). It must be between 3 and \
-           255 characters in length, and it must not start with [\"goog\"]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. Identifier. The name of the topic. It must have the format ["projects/{project}/topics/{topic}"]. [{topic}] must start with a letter, and contain only letters ([[A-Za-z]]), numbers ([[0-9]]), dashes ([-]), underscores ([_]), periods ([.]), tildes ([~]), plus ([+]) or percent signs ([%]). It must be between 3 and 255 characters in length, and it must not start with ["goog"]. Absent or null in a response: [""], as an empty value. *)
     satisfies_pzs : bool;
         (** Optional. Reserved for future use. This field is set only in responses from the server; it is ignored if it is set in any requests. *)
     schema_settings : Schema_settings.t option;
@@ -641,12 +545,7 @@ module Topic : sig
     state : Topic_state.t;
         (** Output only. An output-only field indicating the state of the topic. *)
     tags : string Gcloud_runtime.String_map.t;
-        [@ocaml.doc
-          "Optional. Input only. Immutable. Tag keys/values directly bound to \
-           this resource. For example: \"123/environment\": \"production\", \
-           \"123/costCenter\": \"marketing\" See \
-           https://\\{$universe.dns_names.final_documentation_domain\\}/pubsub/docs/tags \
-           for more information on using tags with Pub/Sub resources."]
+        (** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" See https://\{$universe.dns_names.final_documentation_domain\}/pubsub/docs/tags for more information on using tags with Pub/Sub resources. *)
   }
 
   val jsont : t Jsont.t
@@ -675,11 +574,7 @@ end
 module List_topics_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "Optional. If not empty, indicates that there may be more topics \
-           that match the request; this value should be passed in a new \
-           [ListTopicsRequest]. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Optional. If not empty, indicates that there may be more topics that match the request; this value should be passed in a new [ListTopicsRequest]. Absent or null in a response: [""], as an empty value. *)
     topics : Topic.t list;  (** Optional. The resulting topics. *)
   }
 
@@ -729,13 +624,7 @@ module Update_topic_request : sig
   type t = {
     topic : Topic.t option;  (** Required. The updated topic object. *)
     update_mask : string list option;
-        [@ocaml.doc
-          "Required. Indicates which fields in the provided topic to update. \
-           Must be specified and non-empty. Note that if [update_mask] \
-           contains \"message_storage_policy\" but the \
-           [message_storage_policy] is not set in the [topic] provided above, \
-           then the updated value is determined by the policy configured at \
-           the project or organization level."]
+        (** Required. Indicates which fields in the provided topic to update. Must be specified and non-empty. Note that if [update_mask] contains "message_storage_policy" but the [message_storage_policy] is not set in the [topic] provided above, then the updated value is determined by the policy configured at the project or organization level. *)
   }
 
   val jsont : t Jsont.t

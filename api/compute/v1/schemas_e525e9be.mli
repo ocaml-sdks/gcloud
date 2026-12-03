@@ -237,7 +237,7 @@ module Instance_group_manager_instance_flexibility_policy_instance_selection : s
     disks : Schemas_f5da7df3.Attached_disk.t list option;
         (** List of disks to be attached to the instances created from this selection. *)
     machine_types : string list option;
-        [@ocaml.doc "Full machine-type names, e.g. \"n1-standard-16\"."]
+        (** Full machine-type names, e.g. "n1-standard-16". *)
     min_cpu_platform : string option;
         (** Name of the minimum CPU platform to be used by this instance selection. e.g. 'Intel Ice Lake'. *)
     rank : int option;
@@ -986,9 +986,7 @@ end
 module Instance_group_manager_status_accelerator_topology : sig
   type t = {
     accelerator_topology : string option;
-        [@ocaml.doc
-          "Output only. Topology in the format of: \"16x16\", \"4x4x4\", etc. \
-           The value is the same as configured in the WorkloadPolicy."]
+        (** Output only. Topology in the format of: "16x16", "4x4x4", etc. The value is the same as configured in the WorkloadPolicy. *)
     state : Instance_group_manager_status_accelerator_topology_state.t option;
         (** Output only. The state of the accelerator topology. *)
     state_details :
@@ -1630,17 +1628,9 @@ module Instance_group_manager : sig
       Instance_group_manager_auto_healing_policy.t list option;
         (** The autohealing policy for this managed instance group. You can specify only one value. *)
     base_instance_name : string option;
-        [@ocaml.doc
-          "The base instance name is a prefix that you want to attach to the \
-           names of all VMs in a MIG. The maximum character length is 58 and \
-           the name must comply with RFC1035 format.\n\n\
-           When a VM is created in the group, the MIG appends a hyphen and a \
-           random four-character string to the base instance name. If you want \
-           the MIG to assign sequential numbers instead of a random string, \
-           then end the base instance name with a hyphen followed by one or \
-           more hash symbols. The hash symbols indicate the number of digits. \
-           For example, a base instance name of \"vm-###\" results in \
-           \"vm-001\" as a VM name. \\@pattern a-z"]
+        (** The base instance name is a prefix that you want to attach to the names of all VMs in a MIG. The maximum character length is 58 and the name must comply with RFC1035 format.
+
+When a VM is created in the group, the MIG appends a hyphen and a random four-character string to the base instance name. If you want the MIG to assign sequential numbers instead of a random string, then end the base instance name with a hyphen followed by one or more hash symbols. The hash symbols indicate the number of digits. For example, a base instance name of "vm-###" results in "vm-001" as a VM name. \@pattern a-z *)
     creation_timestamp : string option;
         (** Output only. The creation timestamp for this managed instance group inRFC3339 text format. *)
     current_actions : Instance_group_manager_actions_summary.t option;

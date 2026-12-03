@@ -65,21 +65,11 @@ module Task : sig
     delete_time : Ptime.t option;
         (** Output only. For a deleted resource, the deletion time. It is only populated as a response to a Delete request. *)
     encryption_key : string;
-        [@ocaml.doc
-          "Output only. A reference to a customer managed encryption key \
-           (CMEK) to use to encrypt this container image. For more \
-           information, go to \
-           https://cloud.google.com/run/docs/securing/using-cmek Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Output only. A reference to a customer managed encryption key (CMEK) to use to encrypt this container image. For more information, go to https://cloud.google.com/run/docs/securing/using-cmek Absent or null in a response: [""], as an empty value. *)
     etag : string;
-        [@ocaml.doc
-          "Output only. A system-generated fingerprint for this version of the \
-           resource. May be used to detect modification conflict during \
-           updates. Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. Absent or null in a response: [""], as an empty value. *)
     execution : string;
-        [@ocaml.doc
-          "Output only. The name of the parent Execution. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. The name of the parent Execution. Absent or null in a response: [""], as an empty value. *)
     execution_environment : Task_execution_environment.t;
         (** The execution environment being used to host this Task. *)
     expire_time : Ptime.t option;
@@ -91,24 +81,17 @@ module Task : sig
     index : int;
         (** Output only. Index of the Task, unique per execution, and beginning at 0. *)
     job : string;
-        [@ocaml.doc
-          "Output only. The name of the parent Job. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. The name of the parent Job. Absent or null in a response: [""], as an empty value. *)
     labels : string Gcloud_runtime.String_map.t;
         (** Output only. Unstructured key value map that can be used to organize and categorize objects. User-provided labels are shared with Google's billing system, so they can be used to filter, or break down billing charges by team, component, environment, state, etc. For more information, visit https://cloud.google.com/resource-manager/docs/creating-managing-labels or https://cloud.google.com/run/docs/configuring/labels *)
     last_attempt_result : Task_attempt_result.t option;
         (** Output only. Result of the last attempt of this Task. *)
     log_uri : string;
-        [@ocaml.doc
-          "Output only. URI where logs for this execution can be found in \
-           Cloud Console. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Output only. URI where logs for this execution can be found in Cloud Console. Absent or null in a response: [""], as an empty value. *)
     max_retries : int;
         (** Number of retries allowed per Task, before marking this Task failed. *)
     name : string;
-        [@ocaml.doc
-          "Output only. The unique name of this Task. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. The unique name of this Task. Absent or null in a response: [""], as an empty value. *)
     node_selector : Schemas_21b6faff.Node_selector.t option;
         (** Output only. The node selector for the task. *)
     observed_generation : int64;
@@ -123,22 +106,13 @@ module Task : sig
     scheduled_time : Ptime.t option;
         (** Output only. Represents time when the task was scheduled to run by the system. It is not guaranteed to be set in happens-before order across separate operations. *)
     service_account : string;
-        [@ocaml.doc
-          "Email address of the IAM service account associated with the Task \
-           of a Job. The service account represents the identity of the \
-           running task, and determines what permissions the task has. If not \
-           provided, the task will use the project's default service account. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Email address of the IAM service account associated with the Task of a Job. The service account represents the identity of the running task, and determines what permissions the task has. If not provided, the task will use the project's default service account. Absent or null in a response: [""], as an empty value. *)
     start_time : Ptime.t option;
         (** Output only. Represents time when the task started to run. It is not guaranteed to be set in happens-before order across separate operations. *)
     timeout : Ptime.Span.t option;
         (** Max allowed time duration the Task may be active before the system will actively try to mark it failed and kill associated containers. This applies per attempt of a task, meaning each retry can run for the full timeout. *)
     uid : string;
-        [@ocaml.doc
-          "Output only. Server assigned unique identifier for the Task. The \
-           value is a UUID4 string and guaranteed to remain unchanged until \
-           the resource is deleted. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Output only. Server assigned unique identifier for the Task. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. Absent or null in a response: [""], as an empty value. *)
     update_time : Ptime.t option;  (** Output only. The last-modified time. *)
     volumes : Schemas_21b6faff.Volume.t list;
         (** A list of Volumes to make available to containers. *)
@@ -199,10 +173,7 @@ end
 module List_tasks_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "A token indicating there are more items than page_size. Use it in \
-           the next ListTasks request to continue. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** A token indicating there are more items than page_size. Use it in the next ListTasks request to continue. Absent or null in a response: [""], as an empty value. *)
     tasks : Task.t list;  (** The resulting list of Tasks. *)
   }
 

@@ -28,30 +28,15 @@ val create :
   body:Schemas_projects_subscriptions.Subscription.t ->
   unit ->
   Schemas_projects_subscriptions.Subscription.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Creates a subscription to a given topic. See the \
-   {{:https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names} \
-   resource name rules}. If the subscription already exists, returns \
-   [ALREADY_EXISTS]. If the corresponding topic doesn't exist, returns \
-   [NOT_FOUND]. If the name is not provided in the request, the server will \
-   assign a random name for this subscription on the same project as the \
-   topic, conforming to the \
-   {{:https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names} \
-   resource name format}. The generated name is populated in the returned \
-   Subscription object. Note that for REST API requests, you must specify a \
-   name in the request.\n\n\
-   {b Request:} [PUT /v1/{name}]\n\n\
-   {b Method:} [pubsub.projects.subscriptions.create].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/pubsub].\n\n\
-   @param name Required. Identifier. The name of the subscription. It must \
-   have the format [\"projects/{project}/subscriptions/{subscription}\"]. \
-   [{subscription}] must start with a letter, and contain only letters \
-   ([[A-Za-z]]), numbers ([[0-9]]), dashes ([-]), underscores ([_]), periods \
-   ([.]), tildes ([~]), plus ([+]) or percent signs ([%]). It must be between \
-   3 and 255 characters in length, and it must not start with [\"goog\"]. \
-   Pattern: [^projects/[^/]+/subscriptions/[^/]+$]."]
+(** Creates a subscription to a given topic. See the {{:https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names} resource name rules}. If the subscription already exists, returns [ALREADY_EXISTS]. If the corresponding topic doesn't exist, returns [NOT_FOUND]. If the name is not provided in the request, the server will assign a random name for this subscription on the same project as the topic, conforming to the {{:https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names} resource name format}. The generated name is populated in the returned Subscription object. Note that for REST API requests, you must specify a name in the request.
+
+{b Request:} [PUT /v1/{name}]
+
+{b Method:} [pubsub.projects.subscriptions.create].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/pubsub].
+
+@param name Required. Identifier. The name of the subscription. It must have the format ["projects/{project}/subscriptions/{subscription}"]. [{subscription}] must start with a letter, and contain only letters ([[A-Za-z]]), numbers ([[0-9]]), dashes ([-]), underscores ([_]), periods ([.]), tildes ([~]), plus ([+]) or percent signs ([%]). It must be between 3 and 255 characters in length, and it must not start with ["goog"]. Pattern: [^projects/[^/]+/subscriptions/[^/]+$]. *)
 
 val delete : subscription:string -> unit -> unit Gcloud_runtime.op
 (** Deletes an existing subscription. All messages retained in the subscription are immediately dropped. Calls to [Pull] after deletion will return [NOT_FOUND]. After a subscription is deleted, a new one may be created with the same name, but the new one has no association with the old subscription or its topic unless the same topic is specified.
@@ -170,22 +155,15 @@ val patch :
   body:Schemas_projects_subscriptions.Update_subscription_request.t ->
   unit ->
   Schemas_projects_subscriptions.Subscription.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Updates an existing subscription by updating the fields specified in the \
-   update mask. Note that certain properties of a subscription, such as its \
-   topic, are not modifiable.\n\n\
-   {b Request:} [PATCH /v1/{name}]\n\n\
-   {b Method:} [pubsub.projects.subscriptions.patch].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/pubsub].\n\n\
-   @param name Required. Identifier. The name of the subscription. It must \
-   have the format [\"projects/{project}/subscriptions/{subscription}\"]. \
-   [{subscription}] must start with a letter, and contain only letters \
-   ([[A-Za-z]]), numbers ([[0-9]]), dashes ([-]), underscores ([_]), periods \
-   ([.]), tildes ([~]), plus ([+]) or percent signs ([%]). It must be between \
-   3 and 255 characters in length, and it must not start with [\"goog\"]. \
-   Pattern: [^projects/[^/]+/subscriptions/[^/]+$]."]
+(** Updates an existing subscription by updating the fields specified in the update mask. Note that certain properties of a subscription, such as its topic, are not modifiable.
+
+{b Request:} [PATCH /v1/{name}]
+
+{b Method:} [pubsub.projects.subscriptions.patch].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/pubsub].
+
+@param name Required. Identifier. The name of the subscription. It must have the format ["projects/{project}/subscriptions/{subscription}"]. [{subscription}] must start with a letter, and contain only letters ([[A-Za-z]]), numbers ([[0-9]]), dashes ([-]), underscores ([_]), periods ([.]), tildes ([~]), plus ([+]) or percent signs ([%]). It must be between 3 and 255 characters in length, and it must not start with ["goog"]. Pattern: [^projects/[^/]+/subscriptions/[^/]+$]. *)
 
 val pull :
   subscription:string ->
@@ -237,18 +215,12 @@ val test_iam_permissions :
   body:Schemas_3bb5d264.Test_iam_permissions_request.t ->
   unit ->
   Schemas_3bb5d264.Test_iam_permissions_response.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Returns permissions that a caller has on the specified resource. If the \
-   resource does not exist, this will return an empty set of permissions, not \
-   a [NOT_FOUND] error. Note: This operation is designed to be used for \
-   building permission-aware UIs and command-line tools, not for authorization \
-   checking. This operation may \"fail open\" without warning.\n\n\
-   {b Request:} [POST /v1/{resource}:testIamPermissions]\n\n\
-   {b Method:} [pubsub.projects.subscriptions.testIamPermissions].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/pubsub].\n\n\
-   @param resource REQUIRED: The resource for which the policy detail is being \
-   requested. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^projects/[^/]+/subscriptions/[^/]+$]."]
+(** Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a [NOT_FOUND] error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
+
+{b Request:} [POST /v1/{resource}:testIamPermissions]
+
+{b Method:} [pubsub.projects.subscriptions.testIamPermissions].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/pubsub].
+
+@param resource REQUIRED: The resource for which the policy detail is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^projects/[^/]+/subscriptions/[^/]+$]. *)

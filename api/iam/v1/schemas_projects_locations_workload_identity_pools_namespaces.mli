@@ -8,9 +8,7 @@
 module Owner_service : sig
   type t = {
     principal_subject : string option;
-        [@ocaml.doc
-          "Required. The service agent principal subject, e.g. \
-           \"serviceAccount:service-1234\\@gcp-sa-gkehub.iam.gserviceaccount.com\"."]
+        (** Required. The service agent principal subject, e.g. "serviceAccount:service-1234\@gcp-sa-gkehub.iam.gserviceaccount.com". *)
   }
 
   val jsont : t Jsont.t

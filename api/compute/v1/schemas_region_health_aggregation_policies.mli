@@ -37,33 +37,13 @@ module Health_aggregation_policy : sig
     fingerprint : string option;
         (** Fingerprint of this resource. A hash of the contents stored in this object. This field is used in optimistic locking. This field will be ignored when inserting a HealthAggregationPolicy. An up-to-date fingerprint must be provided in order to patch the HealthAggregationPolicy; Otherwise, the request will fail with error 412 conditionNotMet. To see the latest fingerprint, make a get() request to retrieve the HealthAggregationPolicy. *)
     healthy_percent_threshold : Gcloud_runtime.Uint32.t option;
-        [@ocaml.doc
-          "Can only be set if the policyType field isBACKEND_SERVICE_POLICY. \
-           Specifies the threshold (as a percentage) of healthy endpoints \
-           required in order to consider the aggregated health result HEALTHY. \
-           Defaults to 60. Must be in range \\[0, 100\\]. Not applicable if \
-           the policyType field isDNB_PUBLIC_IP_POLICY. Can be mutated. This \
-           field is optional, and will be set to the default if unspecified. \
-           Note that both this threshold and minHealthyThreshold must be \
-           satisfied in order for HEALTHY to be the aggregated result. \
-           \"Endpoints\" refers to network endpoints within a Network Endpoint \
-           Group or instances within an Instance Group."]
+        (** Can only be set if the policyType field isBACKEND_SERVICE_POLICY. Specifies the threshold (as a percentage) of healthy endpoints required in order to consider the aggregated health result HEALTHY. Defaults to 60. Must be in range \[0, 100\]. Not applicable if the policyType field isDNB_PUBLIC_IP_POLICY. Can be mutated. This field is optional, and will be set to the default if unspecified. Note that both this threshold and minHealthyThreshold must be satisfied in order for HEALTHY to be the aggregated result. "Endpoints" refers to network endpoints within a Network Endpoint Group or instances within an Instance Group. *)
     id : int64 option;
         (** Output only. \[Output Only\] The unique identifier for the resource. This identifier is defined by the server. *)
     kind : string option;
         (** Output only. \[Output Only\] Type of the resource. Alwayscompute#healthAggregationPolicy for health aggregation policies. Default: [compute#healthAggregationPolicy]. *)
     min_healthy_threshold : Gcloud_runtime.Uint32.t option;
-        [@ocaml.doc
-          "Can only be set if the policyType field isBACKEND_SERVICE_POLICY. \
-           Specifies the minimum number of healthy endpoints required in order \
-           to consider the aggregated health result HEALTHY. Defaults to 1. \
-           Must be positive. Not applicable if the policyType field \
-           isDNB_PUBLIC_IP_POLICY. Can be mutated. This field is optional, and \
-           will be set to the default if unspecified. Note that both this \
-           threshold and healthyPercentThreshold must be satisfied in order \
-           for HEALTHY to be the aggregated result. \"Endpoints\" refers to \
-           network endpoints within a Network Endpoint Group or instances \
-           within an Instance Group."]
+        (** Can only be set if the policyType field isBACKEND_SERVICE_POLICY. Specifies the minimum number of healthy endpoints required in order to consider the aggregated health result HEALTHY. Defaults to 1. Must be positive. Not applicable if the policyType field isDNB_PUBLIC_IP_POLICY. Can be mutated. This field is optional, and will be set to the default if unspecified. Note that both this threshold and healthyPercentThreshold must be satisfied in order for HEALTHY to be the aggregated result. "Endpoints" refers to network endpoints within a Network Endpoint Group or instances within an Instance Group. *)
     name : string option;
         (** Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression [[a-z]([-a-z0-9]*[a-z0-9])?] which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. Pattern: [[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?]. *)
     policy_type : Health_aggregation_policy_policy_type.t option;
@@ -219,11 +199,9 @@ module Health_aggregation_policies_scoped_list_warning : sig
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data :
       Health_aggregation_policies_scoped_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -364,11 +342,9 @@ module Health_aggregation_policy_aggregated_list_warning : sig
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data :
       Health_aggregation_policy_aggregated_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -525,11 +501,9 @@ module Health_aggregation_policy_list_warning : sig
     code : Health_aggregation_policy_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Health_aggregation_policy_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

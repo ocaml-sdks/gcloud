@@ -133,7 +133,7 @@ end
 module Rollout_plan_wave_selector_location_selector : sig
   type t = {
     included_locations : string list option;
-        [@ocaml.doc "Optional. Example: \"us-central1-a\""]
+        (** Optional. Example: "us-central1-a" *)
   }
 
   val jsont : t Jsont.t
@@ -149,11 +149,11 @@ end
 module Rollout_plan_wave_selector_resource_hierarchy_selector : sig
   type t = {
     included_folders : string list option;
-        [@ocaml.doc "Optional. Format: \"folders/\\{folder_id\\}\""]
+        (** Optional. Format: "folders/\{folder_id\}" *)
     included_organizations : string list option;
-        [@ocaml.doc "Optional. Format: \"organizations/\\{organization_id\\}\""]
+        (** Optional. Format: "organizations/\{organization_id\}" *)
     included_projects : string list option;
-        [@ocaml.doc "Optional. Format: \"projects/\\{project_id\\}\""]
+        (** Optional. Format: "projects/\{project_id\}" *)
   }
 
   val jsont : t Jsont.t
@@ -192,6 +192,9 @@ module Rollout_plan_wave_selector : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Metadata required if type = "time".
+
+@canonical Gcloud_compute_v1.Rollout_plan_wave_validation_time_based_validation_metadata *)
 module Rollout_plan_wave_validation_time_based_validation_metadata : sig
   type t = {
     wait_duration : Ptime.Span.t option;
@@ -204,10 +207,6 @@ module Rollout_plan_wave_validation_time_based_validation_metadata : sig
   val make : ?wait_duration:Ptime.Span.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Metadata required if type = \"time\".\n\n\
-   @canonical \
-   Gcloud_compute_v1.Rollout_plan_wave_validation_time_based_validation_metadata"]
 
 (** The validation to be performed before progressing to the next wave.
 
@@ -216,17 +215,9 @@ module Rollout_plan_wave_validation : sig
   type t = {
     time_based_validation_metadata :
       Rollout_plan_wave_validation_time_based_validation_metadata.t option;
-        [@ocaml.doc "Optional. Metadata required if type = \"time\"."]
+        (** Optional. Metadata required if type = "time". *)
     type_ : string option;
-        [@ocaml.doc
-          "Required. The type of the validation. If a type of validation is \
-           associated with a metadata object, the appropriate metadata field \
-           mapping to the validation type must be provided in the validation \
-           message. Possible values are in quotes below alongside an \
-           explanation: \"manual\": The system waits for an end-user approval \
-           API before progressing to the next wave. \"time\": The system waits \
-           for a user specified duration before progressing to the next wave. \
-           TimeBasedValidation must be provided."]
+        (** Required. The type of the validation. If a type of validation is associated with a metadata object, the appropriate metadata field mapping to the validation type must be provided in the validation message. Possible values are in quotes below alongside an explanation: "manual": The system waits for an end-user approval API before progressing to the next wave. "time": The system waits for a user specified duration before progressing to the next wave. TimeBasedValidation must be provided. *)
   }
 
   val jsont : t Jsont.t
@@ -271,6 +262,11 @@ module Rollout_plan_wave : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** RolloutPlan resource.
+
+A RolloutPlan is the customer-defined strategy to divide a large-scale change into smaller increments, referred to as "waves". Each wave targets a specific portion of the overall affected area and defines criteria that must be met before progressing to the subsequent wave.
+
+@canonical Gcloud_compute_v1.Rollout_plan *)
 module Rollout_plan : sig
   type t = {
     creation_timestamp : string option;
@@ -310,13 +306,6 @@ module Rollout_plan : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "RolloutPlan resource.\n\n\
-   A RolloutPlan is the customer-defined strategy to divide a large-scale \
-   change into smaller increments, referred to as \"waves\". Each wave targets \
-   a specific portion of the overall affected area and defines criteria that \
-   must be met before progressing to the subsequent wave.\n\n\
-   @canonical Gcloud_compute_v1.Rollout_plan"]
 
 (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response.
 
@@ -419,11 +408,9 @@ module Rollout_plans_list_response_warning : sig
     code : Rollout_plans_list_response_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Rollout_plans_list_response_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

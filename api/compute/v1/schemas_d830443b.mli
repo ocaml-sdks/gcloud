@@ -204,11 +204,7 @@ module Forwarding_rule_service_directory_registration : sig
     service : string option;
         (** Service Directory service to register the forwarding rule under. *)
     service_directory_region : string option;
-        [@ocaml.doc
-          "\\[Optional\\] Service Directory region to register this global \
-           forwarding rule under. Default to \"us-central1\". Only used for \
-           PSC for Google APIs. All PSC for Google APIs forwarding rules on \
-           the same network should use the same Service Directory region."]
+        (** \[Optional\] Service Directory region to register this global forwarding rule under. Default to "us-central1". Only used for PSC for Google APIs. All PSC for Google APIs forwarding rules on the same network should use the same Service Directory region. *)
   }
 
   val jsont : t Jsont.t
@@ -484,37 +480,28 @@ This field is only used for internal load balancing. *)
 
 If the network specified is in auto subnet mode, this field is optional. However, a subnetwork must be specified if the network is in custom subnet mode or when creating external forwarding rule with IPv6. *)
     target : string option;
-        [@ocaml.doc
-          "The URL of the target resource to receive the matched traffic.  For \
-           regional forwarding rules, this target must be in the same region \
-           as the forwarding rule. For global forwarding rules, this target \
-           must be a global load balancing resource.\n\n\
-           The forwarded traffic must be of a type appropriate to the target \
-           object.\n\n\
-           {[\n\
-          \ -  For load balancers, see the \"Target\" column in [Port \
-           specifications](https://cloud.google.com/load-balancing/docs/forwarding-rule-concepts#ip_address_specifications).\n\
-          \ -  For Private Service Connect forwarding rules that forward \
-           traffic to Google APIs, provide the name of a supported Google API \
-           bundle:\n\
-          \   \n\
-          \  \n\
-          \        -  vpc-sc -  APIs that support VPC Service Controls. \n\
-          \        -  all-apis - All supported Google APIs. \n\
-          \      \n\
-          \ \n\
-          \ -  For Private Service Connect forwarding rules that forward \
-           traffic to managed services, the target must be a service \
-           attachment. The target is not mutable once set as a service \
-           attachment. \n\
-           ]}\n\n\
-           The following load balancers cannot set the target field (they \
-           should set the backendService field instead):\n\n\
-           {ul\n\
-           {- Internal passthrough Network Load Balancers}\n\
-           {- Backend service-based regional external passthrough Network Load \
-           Balancers}\n\
-           {- Global external passthrough Network Load Balancers}}"]
+        (** The URL of the target resource to receive the matched traffic.  For regional forwarding rules, this target must be in the same region as the forwarding rule. For global forwarding rules, this target must be a global load balancing resource.
+
+The forwarded traffic must be of a type appropriate to the target object.
+
+{[
+ -  For load balancers, see the "Target" column in [Port specifications](https://cloud.google.com/load-balancing/docs/forwarding-rule-concepts#ip_address_specifications).
+ -  For Private Service Connect forwarding rules that forward traffic to Google APIs, provide the name of a supported Google API bundle:
+   
+  
+        -  vpc-sc -  APIs that support VPC Service Controls. 
+        -  all-apis - All supported Google APIs. 
+      
+ 
+ -  For Private Service Connect forwarding rules that forward traffic to managed services, the target must be a service attachment. The target is not mutable once set as a service attachment. 
+]}
+
+The following load balancers cannot set the target field (they should set the backendService field instead):
+
+{ul
+{- Internal passthrough Network Load Balancers}
+{- Backend service-based regional external passthrough Network Load Balancers}
+{- Global external passthrough Network Load Balancers}} *)
   }
 
   val jsont : t Jsont.t
@@ -721,11 +708,9 @@ module Forwarding_rule_list_warning : sig
     code : Forwarding_rule_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Forwarding_rule_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

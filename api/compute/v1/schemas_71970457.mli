@@ -10,13 +10,9 @@ module Firewall_allowed_item : sig
     ip_protocol : string option;
         (** The IP protocol to which this rule applies. The protocol type is required when creating a firewall rule. This value can either be one of the following well known protocol strings (tcp, udp,icmp, esp, ah, ipip,sctp) or the IP protocol number. *)
     ports : string list option;
-        [@ocaml.doc
-          "An optional list of ports to which this rule applies. This field is \
-           only applicable for the UDP or TCP protocol. Each entry must be \
-           either an integer or a range. If not specified, this rule applies \
-           to connections through any port.\n\n\
-           Example inputs include: \\[\"22\"\\], \\[\"80\",\"443\"\\], and \
-           \\[\"12345-12349\"\\]."]
+        (** An optional list of ports to which this rule applies. This field is only applicable for the UDP or TCP protocol. Each entry must be either an integer or a range. If not specified, this rule applies to connections through any port.
+
+Example inputs include: \["22"\], \["80","443"\], and \["12345-12349"\]. *)
   }
 
   val jsont : t Jsont.t
@@ -34,13 +30,9 @@ module Firewall_denied_item : sig
     ip_protocol : string option;
         (** The IP protocol to which this rule applies. The protocol type is required when creating a firewall rule. This value can either be one of the following well known protocol strings (tcp, udp,icmp, esp, ah, ipip,sctp) or the IP protocol number. *)
     ports : string list option;
-        [@ocaml.doc
-          "An optional list of ports to which this rule applies. This field is \
-           only applicable for the UDP or TCP protocol. Each entry must be \
-           either an integer or a range. If not specified, this rule applies \
-           to connections through any port.\n\n\
-           Example inputs include: \\[\"22\"\\], \\[\"80\",\"443\"\\], and \
-           \\[\"12345-12349\"\\]."]
+        (** An optional list of ports to which this rule applies. This field is only applicable for the UDP or TCP protocol. Each entry must be either an integer or a range. If not specified, this rule applies to connections through any port.
+
+Example inputs include: \["22"\], \["80","443"\], and \["12345-12349"\]. *)
   }
 
   val jsont : t Jsont.t
@@ -129,20 +121,12 @@ end
 module Firewall_params : sig
   type t = {
     resource_manager_tags : string Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Tag keys/values directly bound to this resource. Tag keys and \
-           values have the same definition as resource manager tags. The field \
-           is allowed for INSERT only. The keys/values to set on the resource \
-           should be specified in either ID \\{ : \\} or Namespaced format \\{ \
-           : \\}. For example the following are valid inputs:\n\n\
-           {ul\n\
-           {- \\{\"tagKeys/333\" : \"tagValues/444\", \"tagKeys/123\" : \
-           \"tagValues/456\"\\}}\n\
-           {- \\{\"123/environment\" : \"production\", \"345/abc\" : \
-           \"xyz\"\\} Note:}\n\
-           {- Invalid combinations of ID & namespaced format is not supported. \
-           For instance: \\{\"123/environment\" : \"tagValues/444\"\\} is \
-           invalid.}}"]
+        (** Tag keys/values directly bound to this resource. Tag keys and values have the same definition as resource manager tags. The field is allowed for INSERT only. The keys/values to set on the resource should be specified in either ID \{ : \} or Namespaced format \{ : \}. For example the following are valid inputs:
+
+{ul
+{- \{"tagKeys/333" : "tagValues/444", "tagKeys/123" : "tagValues/456"\}}
+{- \{"123/environment" : "production", "345/abc" : "xyz"\} Note:}
+{- Invalid combinations of ID & namespaced format is not supported. For instance: \{"123/environment" : "tagValues/444"\} is invalid.}} *)
   }
 
   val jsont : t Jsont.t

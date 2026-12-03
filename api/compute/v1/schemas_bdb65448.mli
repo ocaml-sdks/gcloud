@@ -194,6 +194,16 @@ module Autoscaling_policy_load_balancing_utilization : sig
   (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
+(** Defines the operating mode for this policy. The following modes are available:
+
+{ul
+{- OFF: Disables the autoscaler but maintains its configuration.}
+{- ONLY_SCALE_OUT: Restricts the autoscaler to add VM instances only.}
+{- ON: Enables all autoscaler activities according to its policy.}}
+
+For more information, see "Turning off or restricting an autoscaler"
+
+@canonical Gcloud_compute_v1.Autoscaling_policy_mode *)
 module Autoscaling_policy_mode : sig
   type t =
     | OFF
@@ -214,15 +224,6 @@ module Autoscaling_policy_mode : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Defines the operating mode for this policy. The following modes are \
-   available:\n\n\
-   {ul\n\
-   {- OFF: Disables the autoscaler but maintains its configuration.}\n\
-   {- ONLY_SCALE_OUT: Restricts the autoscaler to add VM instances only.}\n\
-   {- ON: Enables all autoscaler activities according to its policy.}}\n\n\
-   For more information, see \"Turning off or restricting an autoscaler\"\n\n\
-   @canonical Gcloud_compute_v1.Autoscaling_policy_mode"]
 
 (** Configuration that allows for slower scale in so that even if Autoscaler recommends an abrupt scale in of a MIG, it will be throttled as specified by the parameters below.
 
@@ -277,11 +278,7 @@ module Autoscaling_policy_scaling_schedule : sig
     schedule : string option;
         (** The start timestamps of time intervals when this scaling schedule is to provide a scaling signal. This field uses the extended cron format (with an optional year field). The expression can describe a single timestamp if the optional year is set, in which case the scaling schedule runs once. The schedule is interpreted with respect to time_zone. This field is required. Note: These timestamps only describe when autoscaler starts providing the scaling signal. The VMs need additional time to become serving. *)
     time_zone : string option;
-        [@ocaml.doc
-          "The time zone to use when interpreting the schedule. The value of \
-           this field must be a time zone name from the tz database: \
-           https://en.wikipedia.org/wiki/Tz_database. This field is assigned a \
-           default value of \"UTC\" if left empty."]
+        (** The time zone to use when interpreting the schedule. The value of this field must be a time zone name from the tz database: https://en.wikipedia.org/wiki/Tz_database. This field is assigned a default value of "UTC" if left empty. *)
   }
 
   val jsont : t Jsont.t
@@ -321,16 +318,14 @@ Initialization periods might vary because of numerous factors. We recommend that
     min_num_replicas : int option;
         (** The minimum number of replicas that the autoscaler can scale in to. This cannot be less than 0. If not provided, autoscaler chooses a default value depending on maximum number of instances allowed. *)
     mode : Autoscaling_policy_mode.t option;
-        [@ocaml.doc
-          "Defines the operating mode for this policy. The following modes are \
-           available:\n\n\
-           {ul\n\
-           {- OFF: Disables the autoscaler but maintains its configuration.}\n\
-           {- ONLY_SCALE_OUT: Restricts the autoscaler to add VM instances \
-           only.}\n\
-           {- ON: Enables all autoscaler activities according to its policy.}}\n\n\
-           For more information, see \"Turning off or restricting an \
-           autoscaler\""]
+        (** Defines the operating mode for this policy. The following modes are available:
+
+{ul
+{- OFF: Disables the autoscaler but maintains its configuration.}
+{- ONLY_SCALE_OUT: Restricts the autoscaler to add VM instances only.}
+{- ON: Enables all autoscaler activities according to its policy.}}
+
+For more information, see "Turning off or restricting an autoscaler" *)
     scale_in_control : Autoscaling_policy_scale_in_control.t option;
         (** Configuration that allows for slower scale in so that even if Autoscaler recommends an abrupt scale in of a MIG, it will be throttled as specified by the parameters below. *)
     scaling_schedules :
@@ -468,6 +463,29 @@ module Autoscaler_status : sig
   (** JSON codec. *)
 end
 
+(** The type of error, warning, or notice returned. Current set of possible values:
+
+{ul
+{- ALL_INSTANCES_UNHEALTHY (WARNING): All instances in the instance group are unhealthy (not in RUNNING state).}
+{- BACKEND_SERVICE_DOES_NOT_EXIST (ERROR): There is no backend service attached to the instance group.}
+{- CAPPED_AT_MAX_NUM_REPLICAS (WARNING): Autoscaler recommends a size greater than maxNumReplicas.}
+{- CUSTOM_METRIC_DATA_POINTS_TOO_SPARSE (WARNING): The custom metric samples are not exported often enough to be a credible base for autoscaling.}
+{- CUSTOM_METRIC_INVALID (ERROR): The custom metric that was specified does not exist or does not have the necessary labels.}
+{- MIN_EQUALS_MAX (WARNING): The minNumReplicas is equal to maxNumReplicas. This means the autoscaler cannot add or remove instances from the instance group.}
+{- MISSING_CUSTOM_METRIC_DATA_POINTS (WARNING): The autoscaler did not receive any data from the custom metric configured for autoscaling.}
+{- MISSING_LOAD_BALANCING_DATA_POINTS (WARNING): The autoscaler is configured to scale based on a load balancing signal but the instance group has not received any requests from the load balancer.}
+{- MODE_OFF (WARNING): Autoscaling is turned off. The number of instances in the group won't change automatically. The autoscaling configuration is preserved.}
+{- MODE_ONLY_UP (WARNING): Autoscaling is in the "Autoscale only out" mode. The autoscaler can add instances but not remove any.}
+{- MORE_THAN_ONE_BACKEND_SERVICE (ERROR): The instance group cannot be autoscaled because it has more than one backend service attached to it.}
+{- NOT_ENOUGH_QUOTA_AVAILABLE (ERROR): There is insufficient quota for the necessary resources, such as CPU or number of instances.}
+{- REGION_RESOURCE_STOCKOUT (ERROR): Shown only for regional autoscalers: there is a resource stockout in the chosen region.}
+{- SCALING_TARGET_DOES_NOT_EXIST (ERROR): The target to be scaled does not exist.}
+{- UNSUPPORTED_MAX_RATE_LOAD_BALANCING_CONFIGURATION (ERROR): Autoscaling does not work with an HTTP/S load balancer that has been configured for maxRate.}
+{- ZONE_RESOURCE_STOCKOUT (ERROR): For zonal autoscalers: there is a resource stockout in the chosen zone. For regional autoscalers: in at least one of the zones you're using there is a resource stockout.}}
+
+New values might be added in the future. Some of the values might not be available in all API versions.
+
+@canonical Gcloud_compute_v1.Autoscaler_status_details_type *)
 module Autoscaler_status_details_type : sig
   type t =
     | ALL_INSTANCES_UNHEALTHY
@@ -489,13 +507,9 @@ module Autoscaler_status_details_type : sig
     | MODE_OFF
         (** Autoscaling is turned off. The number of instances in the group won't change automatically. The autoscaling configuration is preserved. *)
     | MODE_ONLY_SCALE_OUT
-        [@ocaml.doc
-          "Autoscaling is in the \"Autoscale only scale out\" mode. Instances \
-           in the group will be only added."]
+        (** Autoscaling is in the "Autoscale only scale out" mode. Instances in the group will be only added. *)
     | MODE_ONLY_UP
-        [@ocaml.doc
-          "Autoscaling is in the \"Autoscale only out\" mode. Instances in the \
-           group will be only added."]
+        (** Autoscaling is in the "Autoscale only out" mode. Instances in the group will be only added. *)
     | MORE_THAN_ONE_BACKEND_SERVICE
         (** The instance group cannot be autoscaled because it has more than one backend service attached to it. *)
     | NOT_ENOUGH_QUOTA_AVAILABLE
@@ -524,51 +538,6 @@ module Autoscaler_status_details_type : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "The type of error, warning, or notice returned. Current set of possible \
-   values:\n\n\
-   {ul\n\
-   {- ALL_INSTANCES_UNHEALTHY (WARNING): All instances in the instance group \
-   are unhealthy (not in RUNNING state).}\n\
-   {- BACKEND_SERVICE_DOES_NOT_EXIST (ERROR): There is no backend service \
-   attached to the instance group.}\n\
-   {- CAPPED_AT_MAX_NUM_REPLICAS (WARNING): Autoscaler recommends a size \
-   greater than maxNumReplicas.}\n\
-   {- CUSTOM_METRIC_DATA_POINTS_TOO_SPARSE (WARNING): The custom metric \
-   samples are not exported often enough to be a credible base for \
-   autoscaling.}\n\
-   {- CUSTOM_METRIC_INVALID (ERROR): The custom metric that was specified does \
-   not exist or does not have the necessary labels.}\n\
-   {- MIN_EQUALS_MAX (WARNING): The minNumReplicas is equal to maxNumReplicas. \
-   This means the autoscaler cannot add or remove instances from the instance \
-   group.}\n\
-   {- MISSING_CUSTOM_METRIC_DATA_POINTS (WARNING): The autoscaler did not \
-   receive any data from the custom metric configured for autoscaling.}\n\
-   {- MISSING_LOAD_BALANCING_DATA_POINTS (WARNING): The autoscaler is \
-   configured to scale based on a load balancing signal but the instance group \
-   has not received any requests from the load balancer.}\n\
-   {- MODE_OFF (WARNING): Autoscaling is turned off. The number of instances \
-   in the group won't change automatically. The autoscaling configuration is \
-   preserved.}\n\
-   {- MODE_ONLY_UP (WARNING): Autoscaling is in the \"Autoscale only out\" \
-   mode. The autoscaler can add instances but not remove any.}\n\
-   {- MORE_THAN_ONE_BACKEND_SERVICE (ERROR): The instance group cannot be \
-   autoscaled because it has more than one backend service attached to it.}\n\
-   {- NOT_ENOUGH_QUOTA_AVAILABLE (ERROR): There is insufficient quota for the \
-   necessary resources, such as CPU or number of instances.}\n\
-   {- REGION_RESOURCE_STOCKOUT (ERROR): Shown only for regional autoscalers: \
-   there is a resource stockout in the chosen region.}\n\
-   {- SCALING_TARGET_DOES_NOT_EXIST (ERROR): The target to be scaled does not \
-   exist.}\n\
-   {- UNSUPPORTED_MAX_RATE_LOAD_BALANCING_CONFIGURATION (ERROR): Autoscaling \
-   does not work with an HTTP/S load balancer that has been configured for \
-   maxRate.}\n\
-   {- ZONE_RESOURCE_STOCKOUT (ERROR): For zonal autoscalers: there is a \
-   resource stockout in the chosen zone. For regional autoscalers: in at least \
-   one of the zones you're using there is a resource stockout.}}\n\n\
-   New values might be added in the future. Some of the values might not be \
-   available in all API versions.\n\n\
-   @canonical Gcloud_compute_v1.Autoscaler_status_details_type"]
 
 (** Type of the [statusDetails] member of {!Gcloud_compute_v1.Autoscaler.t}.
 
@@ -577,54 +546,27 @@ module Autoscaler_status_details : sig
   type t = {
     message : string option;  (** The status message. *)
     type_ : Autoscaler_status_details_type.t option;
-        [@ocaml.doc
-          "The type of error, warning, or notice returned. Current set of \
-           possible values:\n\n\
-           {ul\n\
-           {- ALL_INSTANCES_UNHEALTHY (WARNING): All instances in the instance \
-           group are unhealthy (not in RUNNING state).}\n\
-           {- BACKEND_SERVICE_DOES_NOT_EXIST (ERROR): There is no backend \
-           service attached to the instance group.}\n\
-           {- CAPPED_AT_MAX_NUM_REPLICAS (WARNING): Autoscaler recommends a \
-           size greater than maxNumReplicas.}\n\
-           {- CUSTOM_METRIC_DATA_POINTS_TOO_SPARSE (WARNING): The custom \
-           metric samples are not exported often enough to be a credible base \
-           for autoscaling.}\n\
-           {- CUSTOM_METRIC_INVALID (ERROR): The custom metric that was \
-           specified does not exist or does not have the necessary labels.}\n\
-           {- MIN_EQUALS_MAX (WARNING): The minNumReplicas is equal to \
-           maxNumReplicas. This means the autoscaler cannot add or remove \
-           instances from the instance group.}\n\
-           {- MISSING_CUSTOM_METRIC_DATA_POINTS (WARNING): The autoscaler did \
-           not receive any data from the custom metric configured for \
-           autoscaling.}\n\
-           {- MISSING_LOAD_BALANCING_DATA_POINTS (WARNING): The autoscaler is \
-           configured to scale based on a load balancing signal but the \
-           instance group has not received any requests from the load \
-           balancer.}\n\
-           {- MODE_OFF (WARNING): Autoscaling is turned off. The number of \
-           instances in the group won't change automatically. The autoscaling \
-           configuration is preserved.}\n\
-           {- MODE_ONLY_UP (WARNING): Autoscaling is in the \"Autoscale only \
-           out\" mode. The autoscaler can add instances but not remove any.}\n\
-           {- MORE_THAN_ONE_BACKEND_SERVICE (ERROR): The instance group cannot \
-           be autoscaled because it has more than one backend service attached \
-           to it.}\n\
-           {- NOT_ENOUGH_QUOTA_AVAILABLE (ERROR): There is insufficient quota \
-           for the necessary resources, such as CPU or number of instances.}\n\
-           {- REGION_RESOURCE_STOCKOUT (ERROR): Shown only for regional \
-           autoscalers: there is a resource stockout in the chosen region.}\n\
-           {- SCALING_TARGET_DOES_NOT_EXIST (ERROR): The target to be scaled \
-           does not exist.}\n\
-           {- UNSUPPORTED_MAX_RATE_LOAD_BALANCING_CONFIGURATION (ERROR): \
-           Autoscaling does not work with an HTTP/S load balancer that has \
-           been configured for maxRate.}\n\
-           {- ZONE_RESOURCE_STOCKOUT (ERROR): For zonal autoscalers: there is \
-           a resource stockout in the chosen zone. For regional autoscalers: \
-           in at least one of the zones you're using there is a resource \
-           stockout.}}\n\n\
-           New values might be added in the future. Some of the values might \
-           not be available in all API versions."]
+        (** The type of error, warning, or notice returned. Current set of possible values:
+
+{ul
+{- ALL_INSTANCES_UNHEALTHY (WARNING): All instances in the instance group are unhealthy (not in RUNNING state).}
+{- BACKEND_SERVICE_DOES_NOT_EXIST (ERROR): There is no backend service attached to the instance group.}
+{- CAPPED_AT_MAX_NUM_REPLICAS (WARNING): Autoscaler recommends a size greater than maxNumReplicas.}
+{- CUSTOM_METRIC_DATA_POINTS_TOO_SPARSE (WARNING): The custom metric samples are not exported often enough to be a credible base for autoscaling.}
+{- CUSTOM_METRIC_INVALID (ERROR): The custom metric that was specified does not exist or does not have the necessary labels.}
+{- MIN_EQUALS_MAX (WARNING): The minNumReplicas is equal to maxNumReplicas. This means the autoscaler cannot add or remove instances from the instance group.}
+{- MISSING_CUSTOM_METRIC_DATA_POINTS (WARNING): The autoscaler did not receive any data from the custom metric configured for autoscaling.}
+{- MISSING_LOAD_BALANCING_DATA_POINTS (WARNING): The autoscaler is configured to scale based on a load balancing signal but the instance group has not received any requests from the load balancer.}
+{- MODE_OFF (WARNING): Autoscaling is turned off. The number of instances in the group won't change automatically. The autoscaling configuration is preserved.}
+{- MODE_ONLY_UP (WARNING): Autoscaling is in the "Autoscale only out" mode. The autoscaler can add instances but not remove any.}
+{- MORE_THAN_ONE_BACKEND_SERVICE (ERROR): The instance group cannot be autoscaled because it has more than one backend service attached to it.}
+{- NOT_ENOUGH_QUOTA_AVAILABLE (ERROR): There is insufficient quota for the necessary resources, such as CPU or number of instances.}
+{- REGION_RESOURCE_STOCKOUT (ERROR): Shown only for regional autoscalers: there is a resource stockout in the chosen region.}
+{- SCALING_TARGET_DOES_NOT_EXIST (ERROR): The target to be scaled does not exist.}
+{- UNSUPPORTED_MAX_RATE_LOAD_BALANCING_CONFIGURATION (ERROR): Autoscaling does not work with an HTTP/S load balancer that has been configured for maxRate.}
+{- ZONE_RESOURCE_STOCKOUT (ERROR): For zonal autoscalers: there is a resource stockout in the chosen zone. For regional autoscalers: in at least one of the zones you're using there is a resource stockout.}}
+
+New values might be added in the future. Some of the values might not be available in all API versions. *)
   }
 
   val jsont : t Jsont.t

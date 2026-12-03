@@ -44,38 +44,25 @@ val list :
     Schemas_a25343a3.Operation.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists operations that match the specified filter in the request. If the \
-   server doesn't support this method, it returns [UNIMPLEMENTED].\n\n\
-   {b Request:} [GET /v2/{name}/operations]\n\n\
-   {b Method:} [run.projects.locations.operations.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/run], \
-   [https://www.googleapis.com/auth/run.readonly].\n\n\
-   {b Pages:} the items are in [operations]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param name Required. To query for all of the operations for a project. \
-   Pattern: [^projects/[^/]+/locations/[^/]+$].\n\n\
-   @param filter Optional. A filter for matching the completed or in-progress \
-   operations. The supported formats of {e filter} are: To query for only \
-   completed operations: done:true To query for only ongoing operations: \
-   done:false Must be empty to query for all of the latest operations for the \
-   given parent project.\n\n\
-   @param page_size The maximum number of records that should be returned. \
-   Requested page size cannot exceed 100. If not set or set to less than or \
-   equal to 0, the default page size is 100. .\n\n\
-   @param page_token Token identifying which result to start with, which is \
-   returned by a previous list call.\n\n\
-   @param return_partial_success When set to [true], operations that are \
-   reachable are returned as normal, and those that are unreachable are \
-   returned in the ListOperationsResponse.unreachable field. This can only be \
-   [true] when reading across collections. For example, when [parent] is set \
-   to [\"projects/example/locations/-\"]. This field is not supported by \
-   default and will result in an [UNIMPLEMENTED] error if set unless \
-   explicitly documented otherwise in service or product specific \
-   documentation."]
+(** Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns [UNIMPLEMENTED].
+
+{b Request:} [GET /v2/{name}/operations]
+
+{b Method:} [run.projects.locations.operations.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run], [https://www.googleapis.com/auth/run.readonly].
+
+{b Pages:} the items are in [operations]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name Required. To query for all of the operations for a project. Pattern: [^projects/[^/]+/locations/[^/]+$].
+
+@param filter Optional. A filter for matching the completed or in-progress operations. The supported formats of {e filter} are: To query for only completed operations: done:true To query for only ongoing operations: done:false Must be empty to query for all of the latest operations for the given parent project.
+
+@param page_size The maximum number of records that should be returned. Requested page size cannot exceed 100. If not set or set to less than or equal to 0, the default page size is 100. .
+
+@param page_token Token identifying which result to start with, which is returned by a previous list call.
+
+@param return_partial_success When set to [true], operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be [true] when reading across collections. For example, when [parent] is set to ["projects/example/locations/-"]. This field is not supported by default and will result in an [UNIMPLEMENTED] error if set unless explicitly documented otherwise in service or product specific documentation. *)
 
 val wait :
   name:string ->

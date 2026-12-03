@@ -80,22 +80,19 @@ end
 module Global_vm_extension_policy_rollout_operation_rollout_input : sig
   type t = {
     conflict_behavior : string option;
-        [@ocaml.doc
-          "Optional. Specifies the behavior of the rollout if a conflict is \
-           detected in a project during a rollout. This only applies to \
-           [insert] and [update] methods.\n\n\
-           A conflict occurs in the following cases:\n\n\
-           {ul\n\
-           {- [insert] method: If the zonal policy already exists when the \
-           insert happens.}\n\
-           {- [update] method: If the zonal policy was modified by a zonal API \
-           call outside of this rollout.}}\n\n\
-           Possible values are the following:\n\n\
-           {ul\n\
-           {- [\"\"] (empty string): If a conflict occurs, the local value is \
-           not overwritten. This is the default behavior.}\n\
-           {- [\"overwrite\"]: If a conflict occurs, the local value is \
-           overwritten with the rollout value.}}"]
+        (** Optional. Specifies the behavior of the rollout if a conflict is detected in a project during a rollout. This only applies to [insert] and [update] methods.
+
+A conflict occurs in the following cases:
+
+{ul
+{- [insert] method: If the zonal policy already exists when the insert happens.}
+{- [update] method: If the zonal policy was modified by a zonal API call outside of this rollout.}}
+
+Possible values are the following:
+
+{ul
+{- [""] (empty string): If a conflict occurs, the local value is not overwritten. This is the default behavior.}
+{- ["overwrite"]: If a conflict occurs, the local value is overwritten with the rollout value.}} *)
     name : string option;
         (** Optional. The name of the rollout plan. Ex. projects//locations/global/rolloutPlans/. *)
     predefined_rollout_plan :
@@ -374,16 +371,12 @@ module Global_vm_extension_policy : sig
     extension_policies :
       Global_vm_extension_policy_extension_policy.t Gcloud_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Required. Map from extension (eg: \"cloudops\") to its policy \
-           configuration. The key is the name of the extension."]
+        (** Required. Map from extension (eg: "cloudops") to its policy configuration. The key is the name of the extension. *)
     id : int64 option;
         (** Output only. \[Output Only\] The unique identifier for the resource. This identifier is defined by the server. *)
     instance_selectors :
       Global_vm_extension_policy_instance_selector.t list option;
-        [@ocaml.doc
-          "Optional. Selector to target VMs for a policy. There is a logical \
-           \"AND\" between instance_selectors."]
+        (** Optional. Selector to target VMs for a policy. There is a logical "AND" between instance_selectors. *)
     kind : string option;
         (** Output only. \[Output Only\] Type of the resource. Alwayscompute#globalVmExtensionPolicy for globalVmExtensionPolicies. Default: [compute#globalVmExtensionPolicy]. *)
     name : string option;
@@ -553,11 +546,9 @@ module Global_vm_extension_policy_list_warning : sig
     code : Global_vm_extension_policy_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Global_vm_extension_policy_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -714,11 +705,9 @@ module Vm_extension_policies_scoped_list_warning : sig
     code : Vm_extension_policies_scoped_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Vm_extension_policies_scoped_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -860,11 +849,9 @@ module Vm_extension_policy_aggregated_list_response_warning : sig
     data :
       Vm_extension_policy_aggregated_list_response_warning_data_item.t list
       option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

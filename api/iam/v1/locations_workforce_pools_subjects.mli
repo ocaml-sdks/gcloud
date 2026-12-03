@@ -10,33 +10,17 @@
 
 val delete :
   name:string -> unit -> Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Deletes a WorkforcePoolSubject. Subject must not already be in a deleted \
-   state. A WorkforcePoolSubject is automatically created the first time an \
-   external credential is exchanged for a Google Cloud credential using a \
-   mapped [google.subject] attribute. There is no endpoint to manually create \
-   a WorkforcePoolSubject. For 30 days after a WorkforcePoolSubject is \
-   deleted, using the same [google.subject] attribute in token exchanges with \
-   Google Cloud STS fails. Call UndeleteWorkforcePoolSubject to undelete a \
-   WorkforcePoolSubject that has been deleted, within within 30 days of \
-   deleting it. After 30 days, the WorkforcePoolSubject is permanently \
-   deleted. At this point, a token exchange with Google Cloud STS that uses \
-   the same mapped [google.subject] attribute automatically creates a new \
-   WorkforcePoolSubject that is unrelated to the previously deleted \
-   WorkforcePoolSubject but has the same [google.subject] value.\n\n\
-   {b Request:} [DELETE /v1/{name}]\n\n\
-   {b Method:} [iam.locations.workforcePools.subjects.delete].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   {b Long-running operation:} its result is JSON (no annotation gives its \
-   type; see [Gcloud_runtime.Operation.with_result]): wait for it with a \
-   runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param name Required. The resource name of the WorkforcePoolSubject. \
-   Special characters, like [/] and [:], must be escaped, because all URLs \
-   need to conform to the \"When to Escape and Unescape\" section of \
-   {{:https://www.ietf.org/rfc/rfc2396.txt} RFC3986}. Format: \
-   [locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}] \
-   Pattern: [^locations/[^/]+/workforcePools/[^/]+/subjects/[^/]+$]."]
+(** Deletes a WorkforcePoolSubject. Subject must not already be in a deleted state. A WorkforcePoolSubject is automatically created the first time an external credential is exchanged for a Google Cloud credential using a mapped [google.subject] attribute. There is no endpoint to manually create a WorkforcePoolSubject. For 30 days after a WorkforcePoolSubject is deleted, using the same [google.subject] attribute in token exchanges with Google Cloud STS fails. Call UndeleteWorkforcePoolSubject to undelete a WorkforcePoolSubject that has been deleted, within within 30 days of deleting it. After 30 days, the WorkforcePoolSubject is permanently deleted. At this point, a token exchange with Google Cloud STS that uses the same mapped [google.subject] attribute automatically creates a new WorkforcePoolSubject that is unrelated to the previously deleted WorkforcePoolSubject but has the same [google.subject] value.
+
+{b Request:} [DELETE /v1/{name}]
+
+{b Method:} [iam.locations.workforcePools.subjects.delete].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name Required. The resource name of the WorkforcePoolSubject. Special characters, like [/] and [:], must be escaped, because all URLs need to conform to the "When to Escape and Unescape" section of {{:https://www.ietf.org/rfc/rfc2396.txt} RFC3986}. Format: [locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}] Pattern: [^locations/[^/]+/workforcePools/[^/]+/subjects/[^/]+$]. *)
 
 val revoke_sessions :
   name:string ->
@@ -46,24 +30,17 @@ val revoke_sessions :
     .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Revokes all sessions for the specified WorkforcePoolSubject. Revoking \
-   sessions invalidates all active sessions and previously issued credentials \
-   for the subject, requiring the user to re-authenticate with the identity \
-   provider.\n\n\
-   {b Request:} [POST /v1/{name}:revokeSessions]\n\n\
-   {b Method:} [iam.locations.workforcePools.subjects.revokeSessions].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   {b Long-running operation:} its result is JSON (no annotation gives its \
-   type; see [Gcloud_runtime.Operation.with_result]): wait for it with a \
-   runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param name Required. The resource name of the WorkforcePoolSubject. \
-   Special characters, such as [/] and [:], must be escaped, because all URLs \
-   must conform to the \"When to Escape and Unescape\" section of \
-   {{:https://www.rfc-editor.org/info/rfc3986/} RFC 3986}. Format: \
-   [locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}] \
-   Pattern: [^locations/[^/]+/workforcePools/[^/]+/subjects/[^/]+$]."]
+(** Revokes all sessions for the specified WorkforcePoolSubject. Revoking sessions invalidates all active sessions and previously issued credentials for the subject, requiring the user to re-authenticate with the identity provider.
+
+{b Request:} [POST /v1/{name}:revokeSessions]
+
+{b Method:} [iam.locations.workforcePools.subjects.revokeSessions].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name Required. The resource name of the WorkforcePoolSubject. Special characters, such as [/] and [:], must be escaped, because all URLs must conform to the "When to Escape and Unescape" section of {{:https://www.rfc-editor.org/info/rfc3986/} RFC 3986}. Format: [locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}] Pattern: [^locations/[^/]+/workforcePools/[^/]+/subjects/[^/]+$]. *)
 
 val undelete :
   name:string ->
@@ -73,22 +50,17 @@ val undelete :
     .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Undeletes a WorkforcePoolSubject, as long as it was deleted fewer than 30 \
-   days ago.\n\n\
-   {b Request:} [POST /v1/{name}:undelete]\n\n\
-   {b Method:} [iam.locations.workforcePools.subjects.undelete].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   {b Long-running operation:} its result is JSON (no annotation gives its \
-   type; see [Gcloud_runtime.Operation.with_result]): wait for it with a \
-   runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param name Required. The resource name of the WorkforcePoolSubject. \
-   Special characters, like [/] and [:], must be escaped, because all URLs \
-   need to conform to the \"When to Escape and Unescape\" section of \
-   {{:https://www.ietf.org/rfc/rfc2396.txt} RFC3986}. Format: \
-   [locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}] \
-   Pattern: [^locations/[^/]+/workforcePools/[^/]+/subjects/[^/]+$]."]
+(** Undeletes a WorkforcePoolSubject, as long as it was deleted fewer than 30 days ago.
+
+{b Request:} [POST /v1/{name}:undelete]
+
+{b Method:} [iam.locations.workforcePools.subjects.undelete].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name Required. The resource name of the WorkforcePoolSubject. Special characters, like [/] and [:], must be escaped, because all URLs need to conform to the "When to Escape and Unescape" section of {{:https://www.ietf.org/rfc/rfc2396.txt} RFC3986}. Format: [locations/{location}/workforcePools/{workforce_pool_id}/subjects/{subject_id}] Pattern: [^locations/[^/]+/workforcePools/[^/]+/subjects/[^/]+$]. *)
 
 (** {1 Subresources} *)
 

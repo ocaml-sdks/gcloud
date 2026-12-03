@@ -36,14 +36,7 @@ module Job_statistics2 : sig
     bi_engine_statistics : Schemas_jobs.Bi_engine_statistics.t option;
         (** Output only. BI Engine specific Statistics. *)
     billing_tier : int option;
-        [@ocaml.doc
-          "Output only. Billing tier for the job. This is a BigQuery-specific \
-           concept which is not related to the Google Cloud notion of \"free \
-           tier\". The value here is a measure of the query's resource \
-           consumption relative to the amount of data scanned. For on-demand \
-           queries, the limit is 100, and all queries within this limit are \
-           billed at the standard on-demand rates. On-demand queries that \
-           exceed this limit will fail with a billingTierLimitExceeded error."]
+        (** Output only. Billing tier for the job. This is a BigQuery-specific concept which is not related to the Google Cloud notion of "free tier". The value here is a measure of the query's resource consumption relative to the amount of data scanned. For on-demand queries, the limit is 100, and all queries within this limit are billed at the standard on-demand rates. On-demand queries that exceed this limit will fail with a billingTierLimitExceeded error. *)
     cache_hit : bool option;
         (** Output only. Whether the query result was fetched from the query cache. *)
     dcl_target_dataset : Schemas_772cd1af.Dataset_reference.t option;
@@ -137,12 +130,7 @@ module Job_statistics2 : sig
     total_partitions_processed : int64 option;
         (** Output only. Total number of partitions processed from all partitioned tables referenced in the job. *)
     total_services_sku_slot_ms : int64 option;
-        [@ocaml.doc
-          "Output only. Total slot milliseconds for the job that ran on \
-           external services and billed on the services SKU. This field is \
-           only populated for jobs that have external service costs, and is \
-           the total of the usage for costs whose billing method is \
-           [\"SERVICES_SKU\"]."]
+        (** Output only. Total slot milliseconds for the job that ran on external services and billed on the services SKU. This field is only populated for jobs that have external service costs, and is the total of the usage for costs whose billing method is ["SERVICES_SKU"]. *)
     total_slot_ms : int64 option;
         (** Output only. Slot-milliseconds for the job. *)
     transferred_bytes : int64 option;
@@ -224,9 +212,7 @@ end
 module Job_statistics_reservation_usage_item : sig
   type t = {
     name : string option;
-        [@ocaml.doc
-          "Reservation name or \"unreserved\" for on-demand resource usage and \
-           multi-statement queries."]
+        (** Reservation name or "unreserved" for on-demand resource usage and multi-statement queries. *)
     slot_ms : int64 option;
         (** Total slot milliseconds used by the reservation for a particular job. *)
   }
@@ -275,6 +261,9 @@ module Script_statistics_evaluation_kind : sig
   (** JSON codec. *)
 end
 
+(** Represents the location of the statement/expression being evaluated. Line and column numbers are defined as follows: - Line and column numbers start with one. That is, line 1 column 1 denotes the start of the script. - When inside a stored procedure, all line/column numbers are relative to the procedure body, not the script in which the procedure was defined. - Start/end positions exclude leading/trailing comments and whitespace. The end position always ends with a ";", when present. - Multi-byte Unicode characters are treated as just one column. - If the original script (or procedure definition) contains TAB characters, a tab "snaps" the indentation forward to the nearest multiple of 8 characters, plus 1. For example, a TAB on column 1, 2, 3, 4, 5, 6 , or 8 will advance the next character to column 9. A TAB on column 9, 10, 11, 12, 13, 14, 15, or 16 will advance the next character to column 17.
+
+@canonical Gcloud_bigquery_v2.Script_stack_frame *)
 module Script_stack_frame : sig
   type t = {
     end_column : int option;  (** Output only. One-based end column. *)
@@ -301,21 +290,6 @@ module Script_stack_frame : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Represents the location of the statement/expression being evaluated. Line \
-   and column numbers are defined as follows: - Line and column numbers start \
-   with one. That is, line 1 column 1 denotes the start of the script. - When \
-   inside a stored procedure, all line/column numbers are relative to the \
-   procedure body, not the script in which the procedure was defined. - \
-   Start/end positions exclude leading/trailing comments and whitespace. The \
-   end position always ends with a \";\", when present. - Multi-byte Unicode \
-   characters are treated as just one column. - If the original script (or \
-   procedure definition) contains TAB characters, a tab \"snaps\" the \
-   indentation forward to the nearest multiple of 8 characters, plus 1. For \
-   example, a TAB on column 1, 2, 3, 4, 5, 6 , or 8 will advance the next \
-   character to column 9. A TAB on column 9, 10, 11, 12, 13, 14, 15, or 16 \
-   will advance the next character to column 17.\n\n\
-   @canonical Gcloud_bigquery_v2.Script_stack_frame"]
 
 (** Job statistics specific to the child job of a script.
 
@@ -609,11 +583,7 @@ module Job_list : sig
     next_page_token : string option;
         (** A token to request the next page of results. *)
     unreachable : string list option;
-        [@ocaml.doc
-          "A list of skipped locations that were unreachable. For more \
-           information about BigQuery locations, see: \
-           https://cloud.google.com/bigquery/docs/locations. Example: \
-           \"europe-west5\""]
+        (** A list of skipped locations that were unreachable. For more information about BigQuery locations, see: https://cloud.google.com/bigquery/docs/locations. Example: "europe-west5" *)
   }
 
   val jsont : t Jsont.t
@@ -721,10 +691,7 @@ module Query_request : sig
 
 {b Deprecated.} *)
     query : string option;
-        [@ocaml.doc
-          "Required. A query string to execute, using Google Standard SQL or \
-           legacy SQL syntax. Example: \"SELECT COUNT(f1) FROM \
-           myProjectId.myDatasetId.myTableId\"."]
+        (** Required. A query string to execute, using Google Standard SQL or legacy SQL syntax. Example: "SELECT COUNT(f1) FROM myProjectId.myDatasetId.myTableId". *)
     query_parameters : Schemas_jobs.Query_parameter.t list option;
         (** Query parameters for GoogleSQL queries. *)
     query_results_format : Query_request_query_results_format.t option;

@@ -28,20 +28,11 @@ end
 module Query_grantable_roles_request : sig
   type t = {
     full_resource_name : string;
-        [@ocaml.doc
-          "Required. Required. The full resource name to query from the list \
-           of grantable roles. The name follows the Google Cloud Platform \
-           resource format. For example, a Cloud Platform project with id \
-           [my-project] will be named \
-           [//cloudresourcemanager.googleapis.com/projects/my-project]. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Required. Required. The full resource name to query from the list of grantable roles. The name follows the Google Cloud Platform resource format. For example, a Cloud Platform project with id [my-project] will be named [//cloudresourcemanager.googleapis.com/projects/my-project]. Absent or null in a response: [""], as an empty value. *)
     page_size : int;
         (** Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 3,000. *)
     page_token : string;
-        [@ocaml.doc
-          "Optional pagination token returned in an earlier \
-           QueryGrantableRolesResponse. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Optional pagination token returned in an earlier QueryGrantableRolesResponse. Absent or null in a response: [""], as an empty value. *)
     view : Query_grantable_roles_request_view.t;
   }
 
@@ -64,10 +55,7 @@ end
 module Query_grantable_roles_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "To retrieve the next page of results, set \
-           [QueryGrantableRolesRequest.page_token] to this value. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** To retrieve the next page of results, set [QueryGrantableRolesRequest.page_token] to this value. Absent or null in a response: [""], as an empty value. *)
     roles : Schemas_2d7dc339.Role.t list;  (** The list of matching roles. *)
   }
 

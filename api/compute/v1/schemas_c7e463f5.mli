@@ -454,11 +454,7 @@ module Reservation : sig
     specific_reservation : Allocation_specific_sku_reservation.t option;
         (** Reservation for instances with specific machine shapes. *)
     specific_reservation_required : bool option;
-        [@ocaml.doc
-          "Indicates whether the reservation can be consumed by VMs with \
-           affinity for \"any\" reservation. If the field is set, then only \
-           VMs that target the reservation by name can consume from this \
-           reservation."]
+        (** Indicates whether the reservation can be consumed by VMs with affinity for "any" reservation. If the field is set, then only VMs that target the reservation by name can consume from this reservation. *)
     status : Reservation_status.t option;
         (** Output only. \[Output Only\] The status of the reservation.
 

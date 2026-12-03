@@ -8,12 +8,9 @@
 module Time_zone : sig
   type t = {
     id : string option;
-        [@ocaml.doc
-          "IANA Time Zone Database time zone. For example \"America/New_York\"."]
+        (** IANA Time Zone Database time zone. For example "America/New_York". *)
     version : string option;
-        [@ocaml.doc
-          "Optional. IANA Time Zone Database version number. For example \
-           \"2019a\"."]
+        (** Optional. IANA Time Zone Database version number. For example "2019a". *)
   }
 
   val jsont : t Jsont.t
@@ -46,10 +43,7 @@ module Date_time : sig
     day : int option;
         (** Optional. Day of month. Must be from 1 to 31 and valid for the year and month, or 0 if specifying a datetime without a day. *)
     hours : int option;
-        [@ocaml.doc
-          "Optional. Hours of day in 24 hour format. Should be from 0 to 23, \
-           defaults to 0 (midnight). An API may choose to allow the value \
-           \"24:00:00\" for scenarios like business closing time."]
+        (** Optional. Hours of day in 24 hour format. Should be from 0 to 23, defaults to 0 (midnight). An API may choose to allow the value "24:00:00" for scenarios like business closing time. *)
     minutes : int option;
         (** Optional. Minutes of hour of day. Must be from 0 to 59, defaults to 0. *)
     month : int option;
@@ -137,9 +131,7 @@ module Periodic_partial_maintenance_schedule : sig
     sub_type : Periodic_partial_maintenance_schedule_sub_type.t option;
         (** The maintenance type in which the zone is during the given window. *)
     target_resource : string option;
-        [@ocaml.doc
-          "The target resource that the maintenance window is for. For \
-           example, \"projects/my-project/zones/us-central1-a\"."]
+        (** The target resource that the maintenance window is for. For example, "projects/my-project/zones/us-central1-a". *)
     type_ : Periodic_partial_maintenance_schedule_type.t option;
     window_end_time : Date_time.t option;
         (** The end civil timestamp of the window (not inclusive). This contains a time zone. *)
@@ -352,11 +344,9 @@ module Zone_list_warning : sig
     code : Zone_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Zone_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

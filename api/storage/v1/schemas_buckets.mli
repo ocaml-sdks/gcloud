@@ -12,13 +12,9 @@ module Bucket_autoclass : sig
     terminal_storage_class : string option;
         (** The storage class that objects in the bucket eventually transition to if they are not read for a certain length of time. Valid values are NEARLINE and ARCHIVE. *)
     terminal_storage_class_update_time : Ptime.t option;
-        [@ocaml.doc
-          "A date and time in RFC 3339 format representing the time of the \
-           most recent update to \"terminalStorageClass\"."]
+        (** A date and time in RFC 3339 format representing the time of the most recent update to "terminalStorageClass". *)
     toggle_time : Ptime.t option;
-        [@ocaml.doc
-          "A date and time in RFC 3339 format representing the instant at \
-           which \"enabled\" was last toggled."]
+        (** A date and time in RFC 3339 format representing the instant at which "enabled" was last toggled. *)
   }
 
   val jsont : t Jsont.t
@@ -88,15 +84,9 @@ module Bucket_cors_item : sig
     max_age_seconds : int option;
         (** The value, in seconds, to return in the  Access-Control-Max-Age header used in preflight responses. *)
     method_ : string list option;
-        [@ocaml.doc
-          "The list of HTTP methods on which to include CORS response headers, \
-           (GET, OPTIONS, POST, etc) Note: \"*\" is permitted in the list of \
-           methods, and means \"any method\"."]
+        (** The list of HTTP methods on which to include CORS response headers, (GET, OPTIONS, POST, etc) Note: "*" is permitted in the list of methods, and means "any method". *)
     origin : string list option;
-        [@ocaml.doc
-          "The list of Origins eligible to receive CORS response headers. \
-           Note: \"*\" is permitted in the list of origins, and means \"any \
-           Origin\"."]
+        (** The list of Origins eligible to receive CORS response headers. Note: "*" is permitted in the list of origins, and means "any Origin". *)
     response_header : string list option;
         (** The list of HTTP headers other than the simple response headers to give permission for the user-agent to share across domains. *)
   }
@@ -662,15 +652,9 @@ module Bucket_lifecycle_rule_item_condition : sig
     age : int option;
         (** Age of an object (in days). This condition is satisfied when an object reaches the specified age. *)
     created_before : Ptime.date option;
-        [@ocaml.doc
-          "A date in RFC 3339 format with only the date part (for instance, \
-           \"2013-01-15\"). This condition is satisfied when an object is \
-           created before midnight of the specified date in UTC."]
+        (** A date in RFC 3339 format with only the date part (for instance, "2013-01-15"). This condition is satisfied when an object is created before midnight of the specified date in UTC. *)
     custom_time_before : Ptime.date option;
-        [@ocaml.doc
-          "A date in RFC 3339 format with only the date part (for instance, \
-           \"2013-01-15\"). This condition is satisfied when the custom time \
-           on an object is before this date in UTC."]
+        (** A date in RFC 3339 format with only the date part (for instance, "2013-01-15"). This condition is satisfied when the custom time on an object is before this date in UTC. *)
     days_since_custom_time : int option;
         (** Number of days elapsed since the user-specified timestamp set on an object. The condition is satisfied if the days elapsed is at least this number. If no custom timestamp is specified on an object, the condition does not apply. *)
     days_since_noncurrent_time : int option;
@@ -678,13 +662,7 @@ module Bucket_lifecycle_rule_item_condition : sig
     is_live : bool option;
         (** Relevant only for versioned objects. If the value is true, this condition matches live objects; if the value is false, it matches archived objects. *)
     matches_pattern : string option;
-        [@ocaml.doc
-          "A regular expression that satisfies the RE2 syntax. This condition \
-           is satisfied when the name of the object matches the RE2 pattern. \
-           Note: This feature is currently in the \"Early Access\" launch \
-           stage and is only available to a whitelisted set of users; that \
-           means that this feature may be changed in backward-incompatible \
-           ways and that it is not guaranteed to be released."]
+        (** A regular expression that satisfies the RE2 syntax. This condition is satisfied when the name of the object matches the RE2 pattern. Note: This feature is currently in the "Early Access" launch stage and is only available to a whitelisted set of users; that means that this feature may be changed in backward-incompatible ways and that it is not guaranteed to be released. *)
     matches_prefix : string list option;
         (** List of object name prefixes. This condition will be satisfied when at least one of the prefixes exactly matches the beginning of the object name. *)
     matches_storage_class : string list option;
@@ -692,11 +670,7 @@ module Bucket_lifecycle_rule_item_condition : sig
     matches_suffix : string list option;
         (** List of object name suffixes. This condition will be satisfied when at least one of the suffixes exactly matches the end of the object name. *)
     noncurrent_time_before : Ptime.date option;
-        [@ocaml.doc
-          "A date in RFC 3339 format with only the date part (for instance, \
-           \"2013-01-15\"). This condition is satisfied when the noncurrent \
-           time on an object is before this date in UTC. This condition is \
-           relevant only for versioned objects."]
+        (** A date in RFC 3339 format with only the date part (for instance, "2013-01-15"). This condition is satisfied when the noncurrent time on an object is before this date in UTC. This condition is relevant only for versioned objects. *)
     num_newer_versions : int option;
         (** Relevant only for versioned objects. If the value is N, this condition is satisfied when there are at least N versions (including the live version) newer than this version of the object. *)
     size_above_bytes : int64 option;

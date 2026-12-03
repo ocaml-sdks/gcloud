@@ -10,33 +10,15 @@ module Effective_tag : sig
     inherited : bool;
         (** Indicates the inheritance status of a tag value attached to the given resource. If the tag value is inherited from one of the resource's ancestors, inherited will be true. If false, then the tag value is directly attached to the resource, inherited will be false. *)
     namespaced_tag_key : string;
-        [@ocaml.doc
-          "The namespaced name of the TagKey. Can be in the form \
-           [{organization_id}/{tag_key_short_name}] or \
-           [{project_id}/{tag_key_short_name}] or \
-           [{project_number}/{tag_key_short_name}]. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The namespaced name of the TagKey. Can be in the form [{organization_id}/{tag_key_short_name}] or [{project_id}/{tag_key_short_name}] or [{project_number}/{tag_key_short_name}]. Absent or null in a response: [""], as an empty value. *)
     namespaced_tag_value : string;
-        [@ocaml.doc
-          "The namespaced name of the TagValue. Can be in the form \
-           [{organization_id}/{tag_key_short_name}/{tag_value_short_name}] or \
-           [{project_id}/{tag_key_short_name}/{tag_value_short_name}] or \
-           [{project_number}/{tag_key_short_name}/{tag_value_short_name}]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The namespaced name of the TagValue. Can be in the form [{organization_id}/{tag_key_short_name}/{tag_value_short_name}] or [{project_id}/{tag_key_short_name}/{tag_value_short_name}] or [{project_number}/{tag_key_short_name}/{tag_value_short_name}]. Absent or null in a response: [""], as an empty value. *)
     tag_key : string;
-        [@ocaml.doc
-          "The name of the TagKey, in the format [tagKeys/{id}], such as \
-           [tagKeys/123]. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The name of the TagKey, in the format [tagKeys/{id}], such as [tagKeys/123]. Absent or null in a response: [""], as an empty value. *)
     tag_key_parent_name : string;
-        [@ocaml.doc
-          "The parent name of the tag key. Must be in the format \
-           [organizations/{organization_id}] or [projects/{project_number}] \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The parent name of the tag key. Must be in the format [organizations/{organization_id}] or [projects/{project_number}] Absent or null in a response: [""], as an empty value. *)
     tag_value : string;
-        [@ocaml.doc
-          "Resource name for TagValue in the format [tagValues/456]. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Resource name for TagValue in the format [tagValues/456]. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -62,15 +44,7 @@ module List_effective_tags_response : sig
     effective_tags : Effective_tag.t list;
         (** A possibly paginated list of effective tags for the specified resource. *)
     next_page_token : string;
-        [@ocaml.doc
-          "Pagination token. If the result set is too large to fit in a single \
-           response, this token is returned. It encodes the position of the \
-           current result cursor. Feeding this value into a new list request \
-           with the [page_token] parameter gives the next page of the results. \
-           When [next_page_token] is not filled in, there is no next page and \
-           the list returned is the last page in the result set. Pagination \
-           tokens have a limited lifetime. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Pagination token. If the result set is too large to fit in a single response, this token is returned. It encodes the position of the current result cursor. Feeding this value into a new list request with the [page_token] parameter gives the next page of the results. When [next_page_token] is not filled in, there is no next page and the list returned is the last page in the result set. Pagination tokens have a limited lifetime. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

@@ -98,27 +98,23 @@ val list :
     Schemas_projects_locations_worker_pools.Worker_pool.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists WorkerPools. Results are sorted by creation time, descending.\n\n\
-   {b Request:} [GET /v2/{parent}/workerPools]\n\n\
-   {b Method:} [run.projects.locations.workerPools.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/run], \
-   [https://www.googleapis.com/auth/run.readonly].\n\n\
-   {b Pages:} the items are in [workerPools]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The location and project to list resources on. \
-   Location must be a valid Google Cloud region, and cannot be the \"-\" \
-   wildcard. Format: [projects/{project}/locations/{location}], where \
-   [{project}] can be project id or number. Pattern: \
-   [^projects/[^/]+/locations/[^/]+$].\n\n\
-   @param page_size Maximum number of WorkerPools to return in this call.\n\n\
-   @param page_token A page token received from a previous call to \
-   ListWorkerPools. All other parameters must match.\n\n\
-   @param show_deleted If true, returns deleted (but unexpired) resources \
-   along with active ones."]
+(** Lists WorkerPools. Results are sorted by creation time, descending.
+
+{b Request:} [GET /v2/{parent}/workerPools]
+
+{b Method:} [run.projects.locations.workerPools.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run], [https://www.googleapis.com/auth/run.readonly].
+
+{b Pages:} the items are in [workerPools]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The location and project to list resources on. Location must be a valid Google Cloud region, and cannot be the "-" wildcard. Format: [projects/{project}/locations/{location}], where [{project}] can be project id or number. Pattern: [^projects/[^/]+/locations/[^/]+$].
+
+@param page_size Maximum number of WorkerPools to return in this call.
+
+@param page_token A page token received from a previous call to ListWorkerPools. All other parameters must match.
+
+@param show_deleted If true, returns deleted (but unexpired) resources along with active ones. *)
 
 val patch :
   name:string ->

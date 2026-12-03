@@ -38,9 +38,7 @@ module Disk_type : sig
     self_link : string option;
         (** \[Output Only\] Server-defined URL for the resource. *)
     valid_disk_size : string option;
-        [@ocaml.doc
-          "\\[Output Only\\] An optional textual description of the valid disk \
-           size, such as \"10GB-10TB\"."]
+        (** \[Output Only\] An optional textual description of the valid disk size, such as "10GB-10TB". *)
     zone : string option;
         (** \[Output Only\] URL of the zone where the disk type resides. You must specify this field as part of the HTTP request URL. It is not settable as a field in the request body. *)
   }

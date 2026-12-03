@@ -9,10 +9,7 @@ module List_indexes_response : sig
   type t = {
     indexes : Schemas_2356b5f0.Index.t list;  (** The requested indexes. *)
     next_page_token : string;
-        [@ocaml.doc
-          "A page token that may be used to request another page of results. \
-           If blank, this is the last page. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** A page token that may be used to request another page of results. If blank, this is the last page. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

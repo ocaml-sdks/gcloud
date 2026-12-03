@@ -56,16 +56,17 @@ module Backend_bucket_cdn_policy_cache_key_policy : sig
   (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
 end
 
+(** Specifies the cache setting for all responses from this backend. The possible values are: USE_ORIGIN_HEADERS Requires the origin to set valid caching headers to cache content. Responses without these headers will not be cached at Google's edge, and will require a full trip to the origin on every request, potentially impacting performance and increasing load on the origin server. FORCE_CACHE_ALL Cache all content, ignoring any "private", "no-store" or "no-cache" directives in Cache-Control response headers. Warning: this may result in Cloud CDN caching private, per-user (user identifiable) content. CACHE_ALL_STATIC Automatically cache static content, including common image formats, media (video and audio), and web assets (JavaScript and CSS). Requests and responses that are marked as uncacheable, as well as dynamic content (including HTML), will not be cached.
+
+If no value is provided for cdnPolicy.cacheMode, it defaults to CACHE_ALL_STATIC.
+
+@canonical Gcloud_compute_v1.Backend_bucket_cdn_policy_cache_mode *)
 module Backend_bucket_cdn_policy_cache_mode : sig
   type t =
     | CACHE_ALL_STATIC
         (** Automatically cache static content, including common image formats, media (video and audio), and web assets (JavaScript and CSS). Requests and responses that are marked as uncacheable, as well as dynamic content (including HTML), will not be cached. *)
     | FORCE_CACHE_ALL
-        [@ocaml.doc
-          "Cache all content, ignoring any \"private\", \"no-store\" or \
-           \"no-cache\" directives in Cache-Control response headers. Warning: \
-           this may result in Cloud CDN caching private, per-user (user \
-           identifiable) content."]
+        (** Cache all content, ignoring any "private", "no-store" or "no-cache" directives in Cache-Control response headers. Warning: this may result in Cloud CDN caching private, per-user (user identifiable) content. *)
     | INVALID_CACHE_MODE
     | USE_ORIGIN_HEADERS
         (** Requires the origin to set valid caching headers to cache content. Responses without these headers will not be cached at Google's edge, and will require a full trip to the origin on every request, potentially impacting performance and increasing load on the origin server. *)
@@ -80,23 +81,6 @@ module Backend_bucket_cdn_policy_cache_mode : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Specifies the cache setting for all responses from this backend. The \
-   possible values are: USE_ORIGIN_HEADERS Requires the origin to set valid \
-   caching headers to cache content. Responses without these headers will not \
-   be cached at Google's edge, and will require a full trip to the origin on \
-   every request, potentially impacting performance and increasing load on the \
-   origin server. FORCE_CACHE_ALL Cache all content, ignoring any \"private\", \
-   \"no-store\" or \"no-cache\" directives in Cache-Control response headers. \
-   Warning: this may result in Cloud CDN caching private, per-user (user \
-   identifiable) content. CACHE_ALL_STATIC Automatically cache static content, \
-   including common image formats, media (video and audio), and web assets \
-   (JavaScript and CSS). Requests and responses that are marked as \
-   uncacheable, as well as dynamic content (including HTML), will not be \
-   cached.\n\n\
-   If no value is provided for cdnPolicy.cacheMode, it defaults to \
-   CACHE_ALL_STATIC.\n\n\
-   @canonical Gcloud_compute_v1.Backend_bucket_cdn_policy_cache_mode"]
 
 (** Specify CDN TTLs for response error codes.
 
@@ -127,58 +111,15 @@ module Backend_bucket_cdn_policy : sig
     cache_key_policy : Backend_bucket_cdn_policy_cache_key_policy.t option;
         (** The CacheKeyPolicy for this CdnPolicy. *)
     cache_mode : Backend_bucket_cdn_policy_cache_mode.t option;
-        [@ocaml.doc
-          "Specifies the cache setting for all responses from this backend. \
-           The possible values are: USE_ORIGIN_HEADERS Requires the origin to \
-           set valid caching headers to cache content. Responses without these \
-           headers will not be cached at Google's edge, and will require a \
-           full trip to the origin on every request, potentially impacting \
-           performance and increasing load on the origin server. \
-           FORCE_CACHE_ALL Cache all content, ignoring any \"private\", \
-           \"no-store\" or \"no-cache\" directives in Cache-Control response \
-           headers. Warning: this may result in Cloud CDN caching private, \
-           per-user (user identifiable) content. CACHE_ALL_STATIC \
-           Automatically cache static content, including common image formats, \
-           media (video and audio), and web assets (JavaScript and CSS). \
-           Requests and responses that are marked as uncacheable, as well as \
-           dynamic content (including HTML), will not be cached.\n\n\
-           If no value is provided for cdnPolicy.cacheMode, it defaults to \
-           CACHE_ALL_STATIC."]
+        (** Specifies the cache setting for all responses from this backend. The possible values are: USE_ORIGIN_HEADERS Requires the origin to set valid caching headers to cache content. Responses without these headers will not be cached at Google's edge, and will require a full trip to the origin on every request, potentially impacting performance and increasing load on the origin server. FORCE_CACHE_ALL Cache all content, ignoring any "private", "no-store" or "no-cache" directives in Cache-Control response headers. Warning: this may result in Cloud CDN caching private, per-user (user identifiable) content. CACHE_ALL_STATIC Automatically cache static content, including common image formats, media (video and audio), and web assets (JavaScript and CSS). Requests and responses that are marked as uncacheable, as well as dynamic content (including HTML), will not be cached.
+
+If no value is provided for cdnPolicy.cacheMode, it defaults to CACHE_ALL_STATIC. *)
     client_ttl : int option;
-        [@ocaml.doc
-          "Specifies a separate client (e.g. browser client) maximum TTL. This \
-           is used to clamp the max-age (or Expires) value sent to the \
-           client.  With FORCE_CACHE_ALL, the lesser of client_ttl and \
-           default_ttl is used for the response max-age directive, along with \
-           a \"public\" directive.  For cacheable content in CACHE_ALL_STATIC \
-           mode, client_ttl clamps the max-age from the origin (if specified), \
-           or else sets the response max-age directive to the lesser of the \
-           client_ttl and default_ttl, and also ensures a \"public\" \
-           cache-control directive is present. If a client TTL is not \
-           specified, a default value (1 hour) will be used. The maximum \
-           allowed value is 31,622,400s (1 year)."]
+        (** Specifies a separate client (e.g. browser client) maximum TTL. This is used to clamp the max-age (or Expires) value sent to the client.  With FORCE_CACHE_ALL, the lesser of client_ttl and default_ttl is used for the response max-age directive, along with a "public" directive.  For cacheable content in CACHE_ALL_STATIC mode, client_ttl clamps the max-age from the origin (if specified), or else sets the response max-age directive to the lesser of the client_ttl and default_ttl, and also ensures a "public" cache-control directive is present. If a client TTL is not specified, a default value (1 hour) will be used. The maximum allowed value is 31,622,400s (1 year). *)
     default_ttl : int option;
-        [@ocaml.doc
-          "Specifies the default TTL for cached content served by this origin \
-           for responses that do not have an existing valid TTL (max-age or \
-           s-maxage). Setting a TTL of \"0\" means \"always revalidate\". The \
-           value of defaultTTL cannot be set to a value greater than that of \
-           maxTTL, but can be equal. When the cacheMode is set to \
-           FORCE_CACHE_ALL, the defaultTTL will overwrite the TTL set in all \
-           responses. The maximum allowed value is 31,622,400s (1 year), \
-           noting that infrequently accessed objects may be evicted from the \
-           cache before the defined TTL."]
+        (** Specifies the default TTL for cached content served by this origin for responses that do not have an existing valid TTL (max-age or s-maxage). Setting a TTL of "0" means "always revalidate". The value of defaultTTL cannot be set to a value greater than that of maxTTL, but can be equal. When the cacheMode is set to FORCE_CACHE_ALL, the defaultTTL will overwrite the TTL set in all responses. The maximum allowed value is 31,622,400s (1 year), noting that infrequently accessed objects may be evicted from the cache before the defined TTL. *)
     max_ttl : int option;
-        [@ocaml.doc
-          "Specifies the maximum allowed TTL for cached content served by this \
-           origin. Cache directives that attempt to set a max-age or s-maxage \
-           higher than this, or an Expires header more than maxTTL seconds in \
-           the future will be capped at the value of maxTTL, as if it were the \
-           value of an s-maxage Cache-Control directive. Headers sent to the \
-           client will not be modified. Setting a TTL of \"0\" means \"always \
-           revalidate\". The maximum allowed value is 31,622,400s (1 year), \
-           noting that infrequently accessed objects may be evicted from the \
-           cache before the defined TTL."]
+        (** Specifies the maximum allowed TTL for cached content served by this origin. Cache directives that attempt to set a max-age or s-maxage higher than this, or an Expires header more than maxTTL seconds in the future will be capped at the value of maxTTL, as if it were the value of an s-maxage Cache-Control directive. Headers sent to the client will not be modified. Setting a TTL of "0" means "always revalidate". The maximum allowed value is 31,622,400s (1 year), noting that infrequently accessed objects may be evicted from the cache before the defined TTL. *)
     negative_caching : bool option;
         (** Negative caching allows per-status code TTLs to be set, in order to apply fine-grained caching for common errors or redirects. This can reduce the load on your origin and improve end-user experience by reducing response latency. When the cache mode is set to CACHE_ALL_STATIC or USE_ORIGIN_HEADERS, negative caching applies to responses with the specified response code that lack any Cache-Control, Expires, or Pragma: no-cache directives. When the cache mode is set to FORCE_CACHE_ALL, negative caching applies to all responses with the specified response code, and override any caching headers. By default, Cloud CDN will apply the following default TTLs to these status codes: HTTP 300 (Multiple Choice), 301, 308 (Permanent Redirects): 10m HTTP 404 (Not Found), 410 (Gone), 451 (Unavailable For Legal Reasons): 120s HTTP 405 (Method Not Found), 501 (Not Implemented): 60s. These defaults can be overridden in negative_caching_policy. *)
     negative_caching_policy :
@@ -187,27 +128,9 @@ module Backend_bucket_cdn_policy : sig
     request_coalescing : bool option;
         (** If true then Cloud CDN will combine multiple concurrent cache fill requests into a small number of requests to the origin. *)
     serve_while_stale : int option;
-        [@ocaml.doc
-          "Serve existing content from the cache (if available) when \
-           revalidating content with the origin, or when an error is \
-           encountered when refreshing the cache. This setting defines the \
-           default \"max-stale\" duration for any cached responses that do not \
-           specify a max-stale directive. Stale responses that exceed the TTL \
-           configured here will not be served. The default limit (max-stale) \
-           is 86400s (1 day), which will allow stale content to be served up \
-           to this limit beyond the max-age (or s-maxage) of a cached \
-           response. The maximum allowed value is 604800 (1 week). Set this to \
-           zero (0) to disable serve-while-stale."]
+        (** Serve existing content from the cache (if available) when revalidating content with the origin, or when an error is encountered when refreshing the cache. This setting defines the default "max-stale" duration for any cached responses that do not specify a max-stale directive. Stale responses that exceed the TTL configured here will not be served. The default limit (max-stale) is 86400s (1 day), which will allow stale content to be served up to this limit beyond the max-age (or s-maxage) of a cached response. The maximum allowed value is 604800 (1 week). Set this to zero (0) to disable serve-while-stale. *)
     signed_url_cache_max_age_sec : int64 option;
-        [@ocaml.doc
-          "Maximum number of seconds the response to a signed URL request will \
-           be considered fresh. After this time period, the response will be \
-           revalidated before being served. Defaults to 1hr (3600s).  When \
-           serving responses to signed URL requests, Cloud CDN will internally \
-           behave as though all responses from this backend had a \
-           \"Cache-Control: public, max-age=\\[TTL\\]\" header, regardless of \
-           any existing Cache-Control header. The actual headers served in \
-           responses will not be altered."]
+        (** Maximum number of seconds the response to a signed URL request will be considered fresh. After this time period, the response will be revalidated before being served. Defaults to 1hr (3600s).  When serving responses to signed URL requests, Cloud CDN will internally behave as though all responses from this backend had a "Cache-Control: public, max-age=\[TTL\]" header, regardless of any existing Cache-Control header. The actual headers served in responses will not be altered. *)
     signed_url_key_names : string list option;
         (** \[Output Only\] Names of the keys for signing request URLs. *)
   }
@@ -313,20 +236,12 @@ end
 module Backend_bucket_params : sig
   type t = {
     resource_manager_tags : string Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Tag keys/values directly bound to this resource. Tag keys and \
-           values have the same definition as resource manager tags. The field \
-           is allowed for INSERT only. The keys/values to set on the resource \
-           should be specified in either ID \\{ : \\} or Namespaced format \\{ \
-           : \\}. For example the following are valid inputs:\n\n\
-           {ul\n\
-           {- \\{\"tagKeys/333\" : \"tagValues/444\", \"tagKeys/123\" : \
-           \"tagValues/456\"\\}}\n\
-           {- \\{\"123/environment\" : \"production\", \"345/abc\" : \
-           \"xyz\"\\} Note:}\n\
-           {- Invalid combinations of ID & namespaced format is not supported. \
-           For instance: \\{\"123/environment\" : \"tagValues/444\"\\} is \
-           invalid.}}"]
+        (** Tag keys/values directly bound to this resource. Tag keys and values have the same definition as resource manager tags. The field is allowed for INSERT only. The keys/values to set on the resource should be specified in either ID \{ : \} or Namespaced format \{ : \}. For example the following are valid inputs:
+
+{ul
+{- \{"tagKeys/333" : "tagValues/444", "tagKeys/123" : "tagValues/456"\}}
+{- \{"123/environment" : "production", "345/abc" : "xyz"\} Note:}
+{- Invalid combinations of ID & namespaced format is not supported. For instance: \{"123/environment" : "tagValues/444"\} is invalid.}} *)
   }
 
   val jsont : t Jsont.t
@@ -563,11 +478,9 @@ module Backend_bucket_list_warning : sig
     code : Backend_bucket_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Backend_bucket_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -719,11 +632,9 @@ module Backend_bucket_list_usable_warning : sig
     code : Backend_bucket_list_usable_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Backend_bucket_list_usable_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

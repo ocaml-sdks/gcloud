@@ -33,31 +33,9 @@ module Index_density : sig
     | DENSITY_UNSPECIFIED
         (** Unspecified. It will use database default setting. This value is input only. *)
     | SPARSE_ALL
-        [@ocaml.doc
-          "An index entry will only exist if ALL fields are present in the \
-           document. This is both the default and only allowed value for \
-           Standard edition databases (for both Cloud Firestore [ANY_API] and \
-           Cloud Datastore [DATASTORE_MODE_API]). Take for example the \
-           following document: [{ \"__name__\": \"...\", \"a\": 1, \"b\": 2, \
-           \"c\": 3 }] an index on [(a ASC, b ASC, c ASC, __name__ ASC)] will \
-           generate an index entry for this document since [a], 'b', [c], and \
-           [__name__] are all present but an index of [(a ASC, d ASC, __name__ \
-           ASC)] will not generate an index entry for this document since [d] \
-           is missing. This means that such indexes can only be used to serve \
-           a query when the query has either implicit or explicit requirements \
-           that all fields from the index are present."]
+        (** An index entry will only exist if ALL fields are present in the document. This is both the default and only allowed value for Standard edition databases (for both Cloud Firestore [ANY_API] and Cloud Datastore [DATASTORE_MODE_API]). Take for example the following document: [{ "__name__": "...", "a": 1, "b": 2, "c": 3 }] an index on [(a ASC, b ASC, c ASC, __name__ ASC)] will generate an index entry for this document since [a], 'b', [c], and [__name__] are all present but an index of [(a ASC, d ASC, __name__ ASC)] will not generate an index entry for this document since [d] is missing. This means that such indexes can only be used to serve a query when the query has either implicit or explicit requirements that all fields from the index are present. *)
     | SPARSE_ANY
-        [@ocaml.doc
-          "An index entry will exist if ANY field are present in the document. \
-           This is used as the definition of a sparse index for Enterprise \
-           edition databases. Take for example the following document: [{ \
-           \"__name__\": \"...\", \"a\": 1, \"b\": 2, \"c\": 3 }] an index on \
-           [(a ASC, d ASC)] will generate an index entry for this document \
-           since [a] is present, and will fill in an [unset] value for [d]. An \
-           index on [(d ASC, e ASC)] will not generate any index entry as \
-           neither [d] nor [e] are present. An index that contains [__name__] \
-           will generate an index entry for all documents since Firestore \
-           guarantees that all documents have a [__name__] field."]
+        (** An index entry will exist if ANY field are present in the document. This is used as the definition of a sparse index for Enterprise edition databases. Take for example the following document: [{ "__name__": "...", "a": 1, "b": 2, "c": 3 }] an index on [(a ASC, d ASC)] will generate an index entry for this document since [a] is present, and will fill in an [unset] value for [d]. An index on [(d ASC, e ASC)] will not generate any index entry as neither [d] nor [e] are present. An index that contains [__name__] will generate an index entry for all documents since Firestore guarantees that all documents have a [__name__] field. *)
     | DENSE
         (** An index entry will exist regardless of if the fields are present or not. This is the default density for an Enterprise edition database. The index will store [unset] values for fields that are not present in the document. *)
     | Other of string
@@ -264,10 +242,7 @@ module Index_field : sig
     array_config : Index_field_array_config.t option;
         (** Indicates that this field supports operations on [array_value]s. *)
     field_path : string;
-        [@ocaml.doc
-          "Can be {b name}. For single field indexes, this must match the name \
-           of the field or may be omitted. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Can be {b name}. For single field indexes, this must match the name of the field or may be omitted. Absent or null in a response: [""], as an empty value. *)
     order : Index_field_order.t option;
         (** Indicates that this field supports ordering by the specified order or comparing using =, !=, <, <=, >, >=. *)
     search_config : Search_config.t option;
@@ -321,23 +296,9 @@ end
 module Search_index_options : sig
   type t = {
     text_language : string;
-        [@ocaml.doc
-          "Optional. The language to use for text search indexes. Used as the \
-           default language if not overridden at the document level by \
-           specifying the [text_language_override_field]. The language is \
-           specified as a BCP 47 language code. For indexes with \
-           MONGODB_COMPATIBLE_API ApiScope: If unspecified, the default \
-           language is English. For indexes with [ANY_API] ApiScope: If \
-           unspecified, the default behavior is autodetect. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Optional. The language to use for text search indexes. Used as the default language if not overridden at the document level by specifying the [text_language_override_field]. The language is specified as a BCP 47 language code. For indexes with MONGODB_COMPATIBLE_API ApiScope: If unspecified, the default language is English. For indexes with [ANY_API] ApiScope: If unspecified, the default behavior is autodetect. Absent or null in a response: [""], as an empty value. *)
     text_language_override_field_path : string;
-        [@ocaml.doc
-          "Optional. The field in the document that specifies which language \
-           to use for that specific document. For indexes with \
-           MONGODB_COMPATIBLE_API ApiScope: if unspecified, the language is \
-           taken from the \"language\" field if it exists or from \
-           [text_language] if it does not. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Optional. The field in the document that specifies which language to use for that specific document. For indexes with MONGODB_COMPATIBLE_API ApiScope: if unspecified, the language is taken from the "language" field if it exists or from [text_language] if it does not. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -389,65 +350,13 @@ module Index : sig
     multikey : bool;
         (** Optional. Whether the index is multikey. By default, the index is not multikey. For non-multikey indexes, none of the paths in the index definition reach or traverse an array, except via an explicit array index. For multikey indexes, at most one of the paths in the index definition reach or traverse an array, except via an explicit array index. Violations will result in errors. Note this field only applies to index with MONGODB_COMPATIBLE_API ApiScope. *)
     name : string;
-        [@ocaml.doc
-          "A server-defined name for this index. Output only. When used in the \
-           google.firestore.admin.v1.Index resource, the value is of the form: \
-           [projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{index_id}] \
-           When used in the google.firestore.admin.v1.Field resource, the \
-           value is empty. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** A server-defined name for this index. Output only. When used in the google.firestore.admin.v1.Index resource, the value is of the form: [projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{index_id}] When used in the google.firestore.admin.v1.Field resource, the value is empty. Absent or null in a response: [""], as an empty value. *)
     query_scope : Index_query_scope.t;
         (** Indexes with a collection query scope specified allow queries against a collection that is the child of a specific document, specified at query time, and that has the same collection ID. Indexes with a collection group query scope specified allow queries against all collections descended from a specific document, specified at query time, and that have the same collection ID as this index. *)
     search_index_options : Search_index_options.t option;
         (** Optional. Options for search indexes that are at the index definition level. This field is only currently supported for indexes with MONGODB_COMPATIBLE_API ApiScope. *)
     shard_count : int;
-        [@ocaml.doc
-          "Optional. The number of physical shards for the index. In Cloud \
-           Firestore, data and index entries are stored in contiguous, ordered \
-           key ranges called splits. While document keys within a collection \
-           are hashed to distribute write traffic across splits, secondary \
-           index entries are ordered lexicographically by their indexed field \
-           values. When an index contains fields with sequential or \
-           monotonically increasing or decreasing values (such as timestamps \
-           or auto-incrementing IDs), every incoming index write targets the \
-           boundary of the index keyspace on a single split. Because \
-           sequential writes continuously advance to the newest split at the \
-           edge of the range, automatic load-based splitting cannot divide the \
-           write traffic across storage servers. Under high write rates, this \
-           concentration creates an append hotspot on that single split, \
-           resulting in elevated write latency, contention errors, and \
-           transaction aborts. Sharded indexes solve this write bottleneck by \
-           hash partitioning the secondary index keyspace. When [shard_count] \
-           is configured to N, Firestore automatically prepends a virtual \
-           computed shard field (with values from 0 to N-1) as the leading \
-           field of the index. This splits a single sequential key range into \
-           N independent key ranges, uniformly scattering adjacent writes \
-           across distinct splits and storage servers to enable linear write \
-           scaling. Query trade-offs: Hash partitioning trades query \
-           performance for write throughput. Because matching index entries \
-           are scattered across all shards, queries executing against a \
-           sharded index cannot read from a single contiguous range. The query \
-           engine must fan out parallel seeks across all N shards and merge \
-           the ordered results. Even index point lookups and queries with \
-           [LIMIT 1] must seek across all N shards. Sizing and best practices: \
-           - Indexes cannot be updated in-place. [shard_count] is immutable \
-           once an index is created; to \"reshard\" an index, create a new \
-           index with the desired [shard_count] and delete the original index. \
-           - Use sharded indexes only for indexes experiencing write \
-           bottlenecks (typically exceeding 500-1,000 writes/sec) on \
-           sequential or timestamp fields. - Do not shard indexes on uniformly \
-           distributed fields (such as UUIDs or hash tokens), where writes \
-           naturally spread across splits without sharding. Sharding uniform \
-           indexes adds query overhead without improving write throughput. - \
-           Do not shard read-heavy or low-write collections. - Size \
-           [shard_count] based on expected peak write throughput. Because a \
-           single split sustains roughly 500-1,000 writes/sec on sequential \
-           keys, estimate [shard_count \226\137\136 ceil(peak_write_qps / \
-           500)]. - e.g., 4 for up to ~2,000-4,000 writes/sec, 16 for up to \
-           ~10,000+ writes/sec. - Setting an excessively high shard count \
-           produces diminishing write returns while needlessly increasing read \
-           latency and seek costs. If <= 1, the index is unsharded (1 physical \
-           shard)."]
+        (** Optional. The number of physical shards for the index. In Cloud Firestore, data and index entries are stored in contiguous, ordered key ranges called splits. While document keys within a collection are hashed to distribute write traffic across splits, secondary index entries are ordered lexicographically by their indexed field values. When an index contains fields with sequential or monotonically increasing or decreasing values (such as timestamps or auto-incrementing IDs), every incoming index write targets the boundary of the index keyspace on a single split. Because sequential writes continuously advance to the newest split at the edge of the range, automatic load-based splitting cannot divide the write traffic across storage servers. Under high write rates, this concentration creates an append hotspot on that single split, resulting in elevated write latency, contention errors, and transaction aborts. Sharded indexes solve this write bottleneck by hash partitioning the secondary index keyspace. When [shard_count] is configured to N, Firestore automatically prepends a virtual computed shard field (with values from 0 to N-1) as the leading field of the index. This splits a single sequential key range into N independent key ranges, uniformly scattering adjacent writes across distinct splits and storage servers to enable linear write scaling. Query trade-offs: Hash partitioning trades query performance for write throughput. Because matching index entries are scattered across all shards, queries executing against a sharded index cannot read from a single contiguous range. The query engine must fan out parallel seeks across all N shards and merge the ordered results. Even index point lookups and queries with [LIMIT 1] must seek across all N shards. Sizing and best practices: - Indexes cannot be updated in-place. [shard_count] is immutable once an index is created; to "reshard" an index, create a new index with the desired [shard_count] and delete the original index. - Use sharded indexes only for indexes experiencing write bottlenecks (typically exceeding 500-1,000 writes/sec) on sequential or timestamp fields. - Do not shard indexes on uniformly distributed fields (such as UUIDs or hash tokens), where writes naturally spread across splits without sharding. Sharding uniform indexes adds query overhead without improving write throughput. - Do not shard read-heavy or low-write collections. - Size [shard_count] based on expected peak write throughput. Because a single split sustains roughly 500-1,000 writes/sec on sequential keys, estimate [shard_count ≈ ceil(peak_write_qps / 500)]. - e.g., 4 for up to ~2,000-4,000 writes/sec, 16 for up to ~10,000+ writes/sec. - Setting an excessively high shard count produces diminishing write returns while needlessly increasing read latency and seek costs. If <= 1, the index is unsharded (1 physical shard). *)
     state : Index_state.t;  (** Output only. The serving state of the index. *)
     unique : bool;
         (** Optional. Whether it is an unique index. Unique index ensures all values for the indexed field(s) are unique across documents. *)

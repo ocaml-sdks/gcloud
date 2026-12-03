@@ -277,6 +277,9 @@ module Saved_attached_disk : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** KeyRevocationActionType of the instance. Supported options are "STOP" and "NONE". The default value is "NONE" if it is not specified.
+
+@canonical Gcloud_compute_v1.Source_instance_properties_key_revocation_action_type *)
 module Source_instance_properties_key_revocation_action_type : sig
   type t =
     | KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED
@@ -295,11 +298,6 @@ module Source_instance_properties_key_revocation_action_type : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "KeyRevocationActionType of the instance. Supported options are \"STOP\" and \
-   \"NONE\". The default value is \"NONE\" if it is not specified.\n\n\
-   @canonical \
-   Gcloud_compute_v1.Source_instance_properties_key_revocation_action_type"]
 
 (** PostKeyRevocationActionType of the instance.
 
@@ -340,10 +338,7 @@ module Source_instance_properties : sig
         (** A list of guest accelerator cards' type and count to use for instances created from this machine image. *)
     key_revocation_action_type :
       Source_instance_properties_key_revocation_action_type.t option;
-        [@ocaml.doc
-          "KeyRevocationActionType of the instance. Supported options are \
-           \"STOP\" and \"NONE\". The default value is \"NONE\" if it is not \
-           specified."]
+        (** KeyRevocationActionType of the instance. Supported options are "STOP" and "NONE". The default value is "NONE" if it is not specified. *)
     labels : string Gcloud_runtime.String_map.t option;
         (** Labels to apply to instances that are created from this machine image. *)
     machine_type : string option;
@@ -351,13 +346,7 @@ module Source_instance_properties : sig
     metadata : Schemas_32f3223e.Metadata.t option;
         (** The metadata key/value pairs to assign to instances that are created from this machine image. These pairs can consist of custom metadata or predefined keys. SeeProject and instance metadata for more information. *)
     min_cpu_platform : string option;
-        [@ocaml.doc
-          "Minimum cpu/platform to be used by instances created from this \
-           machine image. The instance may be scheduled on the specified or \
-           newer cpu/platform. Applicable values are the friendly names of CPU \
-           platforms, such as minCpuPlatform: \"Intel Haswell\" \
-           orminCpuPlatform: \"Intel Sandy Bridge\". For more information, \
-           read Specifying a Minimum CPU Platform."]
+        (** Minimum cpu/platform to be used by instances created from this machine image. The instance may be scheduled on the specified or newer cpu/platform. Applicable values are the friendly names of CPU platforms, such as minCpuPlatform: "Intel Haswell" orminCpuPlatform: "Intel Sandy Bridge". For more information, read Specifying a Minimum CPU Platform. *)
     network_interfaces : Schemas_29b1e9eb.Network_interface.t list option;
         (** An array of network access configurations for this interface. *)
     post_key_revocation_action_type :
@@ -616,11 +605,9 @@ module Machine_image_list_warning : sig
     code : Machine_image_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Machine_image_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

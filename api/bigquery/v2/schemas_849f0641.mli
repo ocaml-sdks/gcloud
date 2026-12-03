@@ -8,11 +8,7 @@
 module Avro_options : sig
   type t = {
     use_avro_logical_types : bool option;
-        [@ocaml.doc
-          "Optional. If sourceFormat is set to \"AVRO\", indicates whether to \
-           interpret logical types as the corresponding BigQuery data type \
-           (for example, TIMESTAMP), instead of using the raw type (for \
-           example, INTEGER)."]
+        (** Optional. If sourceFormat is set to "AVRO", indicates whether to interpret logical types as the corresponding BigQuery data type (for example, TIMESTAMP), instead of using the raw type (for example, INTEGER). *)
   }
 
   val jsont : t Jsont.t
@@ -40,9 +36,7 @@ end
 module Bigtable_proto_config : sig
   type t = {
     proto_message_name : string option;
-        [@ocaml.doc
-          "Optional. The fully qualified proto message name of the protobuf. \
-           In the format of \"foo.bar.Message\"."]
+        (** Optional. The fully qualified proto message name of the protobuf. In the format of "foo.bar.Message". *)
     schema_bundle_id : string option;
         (** Optional. The ID of the Bigtable SchemaBundle resource associated with this protobuf. The ID should be referred to within the parent table, e.g., [foo] rather than [projects/{project}/instances/{instance}/tables/{table}/schemaBundles/foo]. See {{:https://docs.cloud.google.com/bigtable/docs/create-manage-protobuf-schemas} more details on Bigtable SchemaBundles}. *)
   }
@@ -209,26 +203,9 @@ module Csv_options : sig
     encoding : string option;
         (** Optional. The character encoding of the data. The supported values are UTF-8, ISO-8859-1, UTF-16BE, UTF-16LE, UTF-32BE, and UTF-32LE. The default value is UTF-8. BigQuery decodes the data after the raw, binary data has been split using the values of the quote and fieldDelimiter properties. *)
     field_delimiter : string option;
-        [@ocaml.doc
-          "Optional. The separator character for fields in a CSV file. The \
-           separator is interpreted as a single byte. For files encoded in \
-           ISO-8859-1, any single character can be used as a separator. For \
-           files encoded in UTF-8, characters represented in decimal range \
-           1-127 (U+0001-U+007F) can be used without any modification. UTF-8 \
-           characters encoded with multiple bytes (i.e. U+0080 and above) will \
-           have only the first byte used for separating fields. The remaining \
-           bytes will be treated as a part of the field. BigQuery also \
-           supports the escape sequence \"\\\\t\" (U+0009) to specify a tab \
-           separator. The default value is comma (\",\", U+002C)."]
+        (** Optional. The separator character for fields in a CSV file. The separator is interpreted as a single byte. For files encoded in ISO-8859-1, any single character can be used as a separator. For files encoded in UTF-8, characters represented in decimal range 1-127 (U+0001-U+007F) can be used without any modification. UTF-8 characters encoded with multiple bytes (i.e. U+0080 and above) will have only the first byte used for separating fields. The remaining bytes will be treated as a part of the field. BigQuery also supports the escape sequence "\\t" (U+0009) to specify a tab separator. The default value is comma (",", U+002C). *)
     null_marker : string option;
-        [@ocaml.doc
-          "Optional. Specifies a string that represents a null value in a CSV \
-           file. For example, if you specify \"\\\\N\", BigQuery interprets \
-           \"\\\\N\" as a null value when querying a CSV file. The default \
-           value is the empty string. If you set this property to a custom \
-           value, BigQuery throws an error if an empty string is present for \
-           all data types except for STRING and BYTE. For STRING and BYTE \
-           columns, BigQuery interprets the empty string as an empty value."]
+        (** Optional. Specifies a string that represents a null value in a CSV file. For example, if you specify "\\N", BigQuery interprets "\\N" as a null value when querying a CSV file. The default value is the empty string. If you set this property to a custom value, BigQuery throws an error if an empty string is present for all data types except for STRING and BYTE. For STRING and BYTE columns, BigQuery interprets the empty string as an empty value. *)
     null_markers : string list option;
         (** Optional. A list of strings represented as SQL NULL value in a CSV file. null_marker and null_markers can't be set at the same time. If null_marker is set, null_markers has to be not set. If null_markers is set, null_marker has to be not set. If both null_marker and null_markers are set at the same time, a user error would be thrown. Any strings listed in null_markers, including empty string would be interpreted as SQL NULL. This applies to all column types. *)
     preserve_ascii_control_characters : bool option;
@@ -618,17 +595,7 @@ end
 module Table_field_schema_data_governance_tags_info : sig
   type t = {
     data_governance_tags : string Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Optional. The data governance tags added to this field are used for \
-           field-level access control. Only one data governance tag is \
-           currently supported on a field. Tag keys are globally unique. Tag \
-           key is expected to be in the namespaced format, for example \
-           \"parent-id/pii\" where parent-id is the ID of the parent \
-           organization or project resource for this tag key. Tag value is \
-           expected to be the short name, for example \"sensitive\". See \
-           {{:https://cloud.google.com/iam/docs/tags-access-control#definitions} \
-           Tag definitions} for more details. For example: \"parent-id/pii\": \
-           \"sensitive\", \"myProject/cost_center\": \"sales\""]
+        (** Optional. The data governance tags added to this field are used for field-level access control. Only one data governance tag is currently supported on a field. Tag keys are globally unique. Tag key is expected to be in the namespaced format, for example "parent-id/pii" where parent-id is the ID of the parent organization or project resource for this tag key. Tag value is expected to be the short name, for example "sensitive". See {{:https://cloud.google.com/iam/docs/tags-access-control#definitions} Tag definitions} for more details. For example: "parent-id/pii": "sensitive", "myProject/cost_center": "sales" *)
   }
 
   val jsont : t Jsont.t
@@ -715,10 +682,7 @@ end
 module Table_field_schema_policy_tags : sig
   type t = {
     names : string list option;
-        [@ocaml.doc
-          "A list of policy tag resource names. For example, \
-           \"projects/1/locations/eu/taxonomies/2/policyTags/3\". At most 1 \
-           policy tag is currently allowed."]
+        (** A list of policy tag resource names. For example, "projects/1/locations/eu/taxonomies/2/policyTags/3". At most 1 policy tag is currently allowed. *)
   }
 
   val jsont : t Jsont.t
@@ -793,14 +757,7 @@ module Table_field_schema : sig
     generated_column : Generated_column.t option;
         (** Optional. Definition of how values are generated for the field. Only valid for top-level schema fields (not nested fields). *)
     max_length : int64 option;
-        [@ocaml.doc
-          "Optional. Maximum length of values of this field for STRINGS or \
-           BYTES. If max_length is not specified, no maximum length constraint \
-           is imposed on this field. If type = \"STRING\", then max_length \
-           represents the maximum UTF-8 length of strings in this field. If \
-           type = \"BYTES\", then max_length represents the maximum number of \
-           bytes in this field. It is invalid to set this field if type \
-           \226\137\160 \"STRING\" and \226\137\160 \"BYTES\"."]
+        (** Optional. Maximum length of values of this field for STRINGS or BYTES. If max_length is not specified, no maximum length constraint is imposed on this field. If type = "STRING", then max_length represents the maximum UTF-8 length of strings in this field. If type = "BYTES", then max_length represents the maximum number of bytes in this field. It is invalid to set this field if type ≠ "STRING" and ≠ "BYTES". *)
     mode : string option;
         (** Optional. The field mode. Possible values include NULLABLE, REQUIRED and REPEATED. The default value is NULLABLE. *)
     name : string option;
@@ -808,28 +765,7 @@ module Table_field_schema : sig
     policy_tags : Table_field_schema_policy_tags.t option;
         (** Optional. The policy tags attached to this field, used for field-level access control. If not set, defaults to empty policy_tags. *)
     precision : int64 option;
-        [@ocaml.doc
-          "Optional. Precision (maximum number of total digits in base 10) and \
-           scale (maximum number of digits in the fractional part in base 10) \
-           constraints for values of this field for NUMERIC or BIGNUMERIC. It \
-           is invalid to set precision or scale if type \226\137\160 \
-           \"NUMERIC\" and \226\137\160 \"BIGNUMERIC\". If precision and scale \
-           are not specified, no value range constraint is imposed on this \
-           field insofar as values are permitted by the type. Values of this \
-           NUMERIC or BIGNUMERIC field must be in this range when: * Precision \
-           (P) and scale (S) are specified: \\[-10P-S + 10-S, 10P-S - 10-S\\] \
-           * Precision (P) is specified but not scale (and thus scale is \
-           interpreted to be equal to zero): \\[-10P + 1, 10P - 1\\]. \
-           Acceptable values for precision and scale if both are specified: * \
-           If type = \"NUMERIC\": 1 \226\137\164 precision - scale \
-           \226\137\164 29 and 0 \226\137\164 scale \226\137\164 9. * If type \
-           = \"BIGNUMERIC\": 1 \226\137\164 precision - scale \226\137\164 38 \
-           and 0 \226\137\164 scale \226\137\164 38. Acceptable values for \
-           precision if only precision is specified but not scale (and thus \
-           scale is interpreted to be equal to zero): * If type = \"NUMERIC\": \
-           1 \226\137\164 precision \226\137\164 29. * If type = \
-           \"BIGNUMERIC\": 1 \226\137\164 precision \226\137\164 38. If scale \
-           is specified but not precision, then it is invalid."]
+        (** Optional. Precision (maximum number of total digits in base 10) and scale (maximum number of digits in the fractional part in base 10) constraints for values of this field for NUMERIC or BIGNUMERIC. It is invalid to set precision or scale if type ≠ "NUMERIC" and ≠ "BIGNUMERIC". If precision and scale are not specified, no value range constraint is imposed on this field insofar as values are permitted by the type. Values of this NUMERIC or BIGNUMERIC field must be in this range when: * Precision (P) and scale (S) are specified: \[-10P-S + 10-S, 10P-S - 10-S\] * Precision (P) is specified but not scale (and thus scale is interpreted to be equal to zero): \[-10P + 1, 10P - 1\]. Acceptable values for precision and scale if both are specified: * If type = "NUMERIC": 1 ≤ precision - scale ≤ 29 and 0 ≤ scale ≤ 9. * If type = "BIGNUMERIC": 1 ≤ precision - scale ≤ 38 and 0 ≤ scale ≤ 38. Acceptable values for precision if only precision is specified but not scale (and thus scale is interpreted to be equal to zero): * If type = "NUMERIC": 1 ≤ precision ≤ 29. * If type = "BIGNUMERIC": 1 ≤ precision ≤ 38. If scale is specified but not precision, then it is invalid. *)
     range_element_type : Table_field_schema_range_element_type.t option;
         (** Represents the type of a field element. *)
     rounding_mode : Table_field_schema_rounding_mode.t option;
@@ -979,28 +915,7 @@ module External_data_configuration : sig
         (** Optional. Format used to parse DATETIME values. Supports C-style and SQL-style values. *)
     decimal_target_types :
       External_data_configuration_decimal_target_types_item.t list option;
-        [@ocaml.doc
-          "Defines the list of possible SQL data types to which the source \
-           decimal values are converted. This list and the precision and the \
-           scale parameters of the decimal field determine the target type. In \
-           the order of NUMERIC, BIGNUMERIC, and STRING, a type is picked if \
-           it is in the specified list and if it supports the precision and \
-           the scale. STRING supports all precision and scale values. If none \
-           of the listed types supports the precision and the scale, the type \
-           supporting the widest range in the specified list is picked, and if \
-           a value exceeds the supported range when reading the data, an error \
-           will be thrown. Example: Suppose the value of this field is \
-           \\[\"NUMERIC\", \"BIGNUMERIC\"\\]. If (precision,scale) is: * \
-           (38,9) -> NUMERIC; * (39,9) -> BIGNUMERIC (NUMERIC cannot hold 30 \
-           integer digits); * (38,10) -> BIGNUMERIC (NUMERIC cannot hold 10 \
-           fractional digits); * (76,38) -> BIGNUMERIC; * (77,38) -> \
-           BIGNUMERIC (error if value exceeds supported range). This field \
-           cannot contain duplicate types. The order of the types in this \
-           field is ignored. For example, \\[\"BIGNUMERIC\", \"NUMERIC\"\\] is \
-           the same as \\[\"NUMERIC\", \"BIGNUMERIC\"\\] and NUMERIC always \
-           takes precedence over BIGNUMERIC. Defaults to \\[\"NUMERIC\", \
-           \"STRING\"\\] for ORC and \\[\"NUMERIC\"\\] for the other file \
-           formats."]
+        (** Defines the list of possible SQL data types to which the source decimal values are converted. This list and the precision and the scale parameters of the decimal field determine the target type. In the order of NUMERIC, BIGNUMERIC, and STRING, a type is picked if it is in the specified list and if it supports the precision and the scale. STRING supports all precision and scale values. If none of the listed types supports the precision and the scale, the type supporting the widest range in the specified list is picked, and if a value exceeds the supported range when reading the data, an error will be thrown. Example: Suppose the value of this field is \["NUMERIC", "BIGNUMERIC"\]. If (precision,scale) is: * (38,9) -> NUMERIC; * (39,9) -> BIGNUMERIC (NUMERIC cannot hold 30 integer digits); * (38,10) -> BIGNUMERIC (NUMERIC cannot hold 10 fractional digits); * (76,38) -> BIGNUMERIC; * (77,38) -> BIGNUMERIC (error if value exceeds supported range). This field cannot contain duplicate types. The order of the types in this field is ignored. For example, \["BIGNUMERIC", "NUMERIC"\] is the same as \["NUMERIC", "BIGNUMERIC"\] and NUMERIC always takes precedence over BIGNUMERIC. Defaults to \["NUMERIC", "STRING"\] for ORC and \["NUMERIC"\] for the other file formats. *)
     file_set_spec_type :
       External_data_configuration_file_set_spec_type.t option;
         (** Optional. Specifies how source URIs are interpreted for constructing the file set to load. By default source URIs are expanded against the underlying storage. Other options include specifying manifest files. Only applicable to object storage systems. *)
@@ -1028,15 +943,7 @@ module External_data_configuration : sig
     schema : Table_schema.t option;
         (** Optional. The schema for the data. Schema is required for CSV and JSON formats if autodetect is not on. Schema is disallowed for Google Cloud Bigtable, Cloud Datastore backups, Avro, ORC and Parquet formats. *)
     source_format : string option;
-        [@ocaml.doc
-          "\\[Required\\] The data format. For CSV files, specify \"CSV\". For \
-           Google sheets, specify \"GOOGLE_SHEETS\". For newline-delimited \
-           JSON, specify \"NEWLINE_DELIMITED_JSON\". For Avro files, specify \
-           \"AVRO\". For Google Cloud Datastore backups, specify \
-           \"DATASTORE_BACKUP\". For Apache Iceberg tables, specify \
-           \"ICEBERG\". For ORC files, specify \"ORC\". For Parquet files, \
-           specify \"PARQUET\". \\[Beta\\] For Google Cloud Bigtable, specify \
-           \"BIGTABLE\"."]
+        (** \[Required\] The data format. For CSV files, specify "CSV". For Google sheets, specify "GOOGLE_SHEETS". For newline-delimited JSON, specify "NEWLINE_DELIMITED_JSON". For Avro files, specify "AVRO". For Google Cloud Datastore backups, specify "DATASTORE_BACKUP". For Apache Iceberg tables, specify "ICEBERG". For ORC files, specify "ORC". For Parquet files, specify "PARQUET". \[Beta\] For Google Cloud Bigtable, specify "BIGTABLE". *)
     source_uris : string list option;
         (** \[Required\] The fully-qualified URIs that point to your data in Google Cloud. For Google Cloud Storage URIs: Each URI can contain one '{e ' wildcard character and it must come after the 'bucket' name. Size limits related to load jobs apply to external data sources. For Google Cloud Bigtable URIs: Exactly one URI can be specified and it has be a fully specified and valid HTTPS URL for a Google Cloud Bigtable table. For Google Cloud Datastore backups, exactly one URI can be specified. Also, the '}' wildcard character is not allowed. *)
     time_format : string option;

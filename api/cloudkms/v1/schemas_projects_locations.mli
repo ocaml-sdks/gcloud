@@ -8,15 +8,9 @@
 module Ekm_config : sig
   type t = {
     default_ekm_connection : string;
-        [@ocaml.doc
-          "Optional. Resource name of the default EkmConnection. Setting this \
-           field to the empty string removes the default. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. Resource name of the default EkmConnection. Setting this field to the empty string removes the default. Absent or null in a response: [""], as an empty value. *)
     name : string;
-        [@ocaml.doc
-          "Output only. The resource name for the EkmConfig in the format \
-           [projects/*/locations/*/ekmConfig]. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Output only. The resource name for the EkmConfig in the format [projects/*/locations/*/ekmConfig]. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -80,9 +74,7 @@ end
 module Generate_random_bytes_response : sig
   type t = {
     data : string;
-        [@ocaml.doc
-          "The generated data. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The generated data. Absent or null in a response: [""], as an empty value. *)
     data_crc32c : int64 option;
         (** Integrity verification field. A CRC32C checksum of the returned GenerateRandomBytesResponse.data. An integrity check of GenerateRandomBytesResponse.data can be performed by computing the CRC32C checksum of GenerateRandomBytesResponse.data and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
   }
@@ -100,26 +92,15 @@ end
 module Location : sig
   type t = {
     display_name : string;
-        [@ocaml.doc
-          "The friendly name for this location, typically a nearby city name. \
-           For example, \"Tokyo\". Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The friendly name for this location, typically a nearby city name. For example, "Tokyo". Absent or null in a response: [""], as an empty value. *)
     labels : string Gcloud_runtime.String_map.t;
-        [@ocaml.doc
-          "Cross-service attributes for the location. For example \
-           \\{\"cloud.googleapis.com/region\": \"us-east1\"\\}"]
+        (** Cross-service attributes for the location. For example \{"cloud.googleapis.com/region": "us-east1"\} *)
     location_id : string;
-        [@ocaml.doc
-          "The canonical id for this location. For example: [\"us-east1\"]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The canonical id for this location. For example: ["us-east1"]. Absent or null in a response: [""], as an empty value. *)
     metadata : Jsont.json Gcloud_runtime.String_map.t option;
         (** Service-specific metadata. For example the available capacity at the given location. *)
     name : string;
-        [@ocaml.doc
-          "Resource name for the location, which may vary between \
-           implementations. For example: \
-           [\"projects/example-project/locations/us-east1\"] Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Resource name for the location, which may vary between implementations. For example: ["projects/example-project/locations/us-east1"] Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -144,9 +125,7 @@ module List_locations_response : sig
     locations : Location.t list;
         (** A list of locations that matches the specified filter in the request. *)
     next_page_token : string;
-        [@ocaml.doc
-          "The standard List next-page token. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The standard List next-page token. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

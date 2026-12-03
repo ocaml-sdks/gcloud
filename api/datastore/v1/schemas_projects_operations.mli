@@ -19,9 +19,7 @@ end
 module List_operations_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "The standard List next-page token. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The standard List next-page token. Absent or null in a response: [""], as an empty value. *)
     operations : Schemas_14c3c465.Operation.t list;
         (** A list of operations that matches the specified filter in the request. *)
     unreachable : string list;

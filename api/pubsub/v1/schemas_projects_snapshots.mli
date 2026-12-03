@@ -10,24 +10,9 @@ module Create_snapshot_request : sig
     labels : string Gcloud_runtime.String_map.t;
         (** Optional. See {{:https://cloud.google.com/pubsub/docs/labels} Creating and managing labels}. *)
     subscription : string;
-        [@ocaml.doc
-          "Required. The subscription whose backlog the snapshot retains. \
-           Specifically, the created snapshot is guaranteed to retain: (a) The \
-           existing backlog on the subscription. More precisely, this is \
-           defined as the messages in the subscription's backlog that are \
-           unacknowledged upon the successful completion of the \
-           [CreateSnapshot] request; as well as: (b) Any messages published to \
-           the subscription's topic following the successful completion of the \
-           CreateSnapshot request. Format is \
-           [projects/{project}/subscriptions/{sub}]. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Required. The subscription whose backlog the snapshot retains. Specifically, the created snapshot is guaranteed to retain: (a) The existing backlog on the subscription. More precisely, this is defined as the messages in the subscription's backlog that are unacknowledged upon the successful completion of the [CreateSnapshot] request; as well as: (b) Any messages published to the subscription's topic following the successful completion of the CreateSnapshot request. Format is [projects/{project}/subscriptions/{sub}]. Absent or null in a response: [""], as an empty value. *)
     tags : string Gcloud_runtime.String_map.t;
-        [@ocaml.doc
-          "Optional. Input only. Immutable. Tag keys/values directly bound to \
-           this resource. For example: \"123/environment\": \"production\", \
-           \"123/costCenter\": \"marketing\" See \
-           https://\\{$universe.dns_names.final_documentation_domain\\}/pubsub/docs/tags \
-           for more information on using tags with Pub/Sub resources."]
+        (** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" See https://\{$universe.dns_names.final_documentation_domain\}/pubsub/docs/tags for more information on using tags with Pub/Sub resources. *)
   }
 
   val jsont : t Jsont.t
@@ -52,14 +37,9 @@ module Snapshot : sig
     labels : string Gcloud_runtime.String_map.t;
         (** Optional. See {{:https://cloud.google.com/pubsub/docs/labels} Creating and managing labels}. *)
     name : string;
-        [@ocaml.doc
-          "Optional. The name of the snapshot. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Optional. The name of the snapshot. Absent or null in a response: [""], as an empty value. *)
     topic : string;
-        [@ocaml.doc
-          "Optional. The name of the topic from which this snapshot is \
-           retaining messages. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Optional. The name of the topic from which this snapshot is retaining messages. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -81,11 +61,7 @@ end
 module List_snapshots_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "Optional. If not empty, indicates that there may be more snapshot \
-           that match the request; this value should be passed in a new \
-           [ListSnapshotsRequest]. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Optional. If not empty, indicates that there may be more snapshot that match the request; this value should be passed in a new [ListSnapshotsRequest]. Absent or null in a response: [""], as an empty value. *)
     snapshots : Snapshot.t list;  (** Optional. The resulting snapshots. *)
   }
 

@@ -52,9 +52,7 @@ module Indexed_property : sig
     direction : Indexed_property_direction.t;
         (** Required. The indexed property's direction. Must not be DIRECTION_UNSPECIFIED. *)
     name : string;
-        [@ocaml.doc
-          "Required. The property name to index. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Required. The property name to index. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -99,17 +97,11 @@ module Index : sig
     ancestor : Index_ancestor.t;
         (** Required. The index's ancestor mode. Must not be ANCESTOR_MODE_UNSPECIFIED. *)
     index_id : string;
-        [@ocaml.doc
-          "Output only. The resource ID of the index. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. The resource ID of the index. Absent or null in a response: [""], as an empty value. *)
     kind : string;
-        [@ocaml.doc
-          "Required. The entity kind to which this index applies. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Required. The entity kind to which this index applies. Absent or null in a response: [""], as an empty value. *)
     project_id : string;
-        [@ocaml.doc
-          "Output only. Project ID. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Output only. Project ID. Absent or null in a response: [""], as an empty value. *)
     properties : Indexed_property.t list;
         (** Required. An ordered sequence of property names and their index attributes. Requires: * A maximum of 100 properties. *)
     state : Index_state.t;  (** Output only. The state of the index. *)
@@ -137,9 +129,7 @@ module List_indexes_response : sig
   type t = {
     indexes : Index.t list;  (** The indexes. *)
     next_page_token : string;
-        [@ocaml.doc
-          "The standard List next-page token. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The standard List next-page token. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

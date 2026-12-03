@@ -10,17 +10,15 @@
 
 val get :
   name:string -> unit -> Schemas_organizations.Organization.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Fetches an organization resource identified by the specified resource name.\n\n\
-   {b Request:} [GET /v3/{name}]\n\n\
-   {b Method:} [cloudresourcemanager.organizations.get].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   @param name Required. The resource name of the Organization to fetch. This \
-   is the organization's relative path in the API, formatted as \
-   \"organizations/\\[organizationId\\]\". For example, \
-   \"organizations/1234\". Pattern: [^organizations/[^/]+$]."]
+(** Fetches an organization resource identified by the specified resource name.
+
+{b Request:} [GET /v3/{name}]
+
+{b Method:} [cloudresourcemanager.organizations.get].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+@param name Required. The resource name of the Organization to fetch. This is the organization's relative path in the API, formatted as "organizations/\[organizationId\]". For example, "organizations/1234". Pattern: [^organizations/[^/]+$]. *)
 
 val get_boundary_config :
   name:string -> unit -> Schemas_1ac54506.Boundary_config.t Gcloud_runtime.op
@@ -39,22 +37,15 @@ val get_iam_policy :
   body:Schemas_5e4df6d6.Get_iam_policy_request.t ->
   unit ->
   Schemas_5e4df6d6.Policy.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Gets the access control policy for an organization resource. The policy may \
-   be empty if no such policy or resource exists. The [resource] field should \
-   be the organization's resource name, for example: \"organizations/123\". \
-   Authorization requires the IAM permission \
-   [resourcemanager.organizations.getIamPolicy] on the specified \
-   organization.\n\n\
-   {b Request:} [POST /v3/{resource}:getIamPolicy]\n\n\
-   {b Method:} [cloudresourcemanager.organizations.getIamPolicy].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   @param resource REQUIRED: The resource for which the policy is being \
-   requested. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^organizations/[^/]+$]."]
+(** Gets the access control policy for an organization resource. The policy may be empty if no such policy or resource exists. The [resource] field should be the organization's resource name, for example: "organizations/123". Authorization requires the IAM permission [resourcemanager.organizations.getIamPolicy] on the specified organization.
+
+{b Request:} [POST /v3/{resource}:getIamPolicy]
+
+{b Method:} [cloudresourcemanager.organizations.getIamPolicy].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+@param resource REQUIRED: The resource for which the policy is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^organizations/[^/]+$]. *)
 
 val search :
   ?page_size:int ->
@@ -86,40 +77,30 @@ val set_iam_policy :
   body:Schemas_5e4df6d6.Set_iam_policy_request.t ->
   unit ->
   Schemas_5e4df6d6.Policy.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Sets the access control policy on an organization resource. Replaces any \
-   existing policy. The [resource] field should be the organization's resource \
-   name, for example: \"organizations/123\". Authorization requires the IAM \
-   permission [resourcemanager.organizations.setIamPolicy] on the specified \
-   organization.\n\n\
-   {b Request:} [POST /v3/{resource}:setIamPolicy]\n\n\
-   {b Method:} [cloudresourcemanager.organizations.setIamPolicy].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   @param resource REQUIRED: The resource for which the policy is being \
-   specified. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^organizations/[^/]+$]."]
+(** Sets the access control policy on an organization resource. Replaces any existing policy. The [resource] field should be the organization's resource name, for example: "organizations/123". Authorization requires the IAM permission [resourcemanager.organizations.setIamPolicy] on the specified organization.
+
+{b Request:} [POST /v3/{resource}:setIamPolicy]
+
+{b Method:} [cloudresourcemanager.organizations.setIamPolicy].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+@param resource REQUIRED: The resource for which the policy is being specified. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^organizations/[^/]+$]. *)
 
 val test_iam_permissions :
   resource:string ->
   body:Schemas_5e4df6d6.Test_iam_permissions_request.t ->
   unit ->
   Schemas_5e4df6d6.Test_iam_permissions_response.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Returns the permissions that a caller has on the specified organization. \
-   The [resource] field should be the organization's resource name, for \
-   example: \"organizations/123\". There are no permissions required for \
-   making this API call.\n\n\
-   {b Request:} [POST /v3/{resource}:testIamPermissions]\n\n\
-   {b Method:} [cloudresourcemanager.organizations.testIamPermissions].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   @param resource REQUIRED: The resource for which the policy detail is being \
-   requested. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^organizations/[^/]+$]."]
+(** Returns the permissions that a caller has on the specified organization. The [resource] field should be the organization's resource name, for example: "organizations/123". There are no permissions required for making this API call.
+
+{b Request:} [POST /v3/{resource}:testIamPermissions]
+
+{b Method:} [cloudresourcemanager.organizations.testIamPermissions].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+@param resource REQUIRED: The resource for which the policy detail is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^organizations/[^/]+$]. *)
 
 val update_boundary_config :
   name:string ->

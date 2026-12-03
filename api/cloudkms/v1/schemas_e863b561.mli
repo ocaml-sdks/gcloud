@@ -112,24 +112,11 @@ end
 module External_protection_level_options : sig
   type t = {
     ekm_connection_backend_override : string;
-        [@ocaml.doc
-          "Optional. The resource name of the backend environment where the \
-           key material of CryptoKeyVersions is associated with. Setting this \
-           field overrides the crypto_key_backend. This field may be set when \
-           CryptoKeyVersions is set to EXTERNAL_VPC. Format: \
-           [projects/*/locations/*/ekmConnections/*]. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. The resource name of the backend environment where the key material of CryptoKeyVersions is associated with. Setting this field overrides the crypto_key_backend. This field may be set when CryptoKeyVersions is set to EXTERNAL_VPC. Format: [projects/*/locations/*/ekmConnections/*]. Absent or null in a response: [""], as an empty value. *)
     ekm_connection_key_path : string;
-        [@ocaml.doc
-          "Optional. The path to the external key material on the EKM when \
-           using EkmConnection e.g., \"v0/my/key\". Set this field instead of \
-           external_key_uri when using an EkmConnection. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. The path to the external key material on the EKM when using EkmConnection e.g., "v0/my/key". Set this field instead of external_key_uri when using an EkmConnection. Absent or null in a response: [""], as an empty value. *)
     external_key_uri : string;
-        [@ocaml.doc
-          "Optional. The URI for an external resource that this \
-           CryptoKeyVersion represents. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Optional. The URI for an external resource that this CryptoKeyVersion represents. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -223,41 +210,24 @@ module Crypto_key_version : sig
     destroy_time : Ptime.t option;
         (** Output only. The time this CryptoKeyVersion's key material is scheduled for destruction. Only present if state is DESTROY_SCHEDULED. *)
     external_destruction_failure_reason : string;
-        [@ocaml.doc
-          "Output only. The root cause of the most recent external destruction \
-           failure. Only present if state is EXTERNAL_DESTRUCTION_FAILED. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. The root cause of the most recent external destruction failure. Only present if state is EXTERNAL_DESTRUCTION_FAILED. Absent or null in a response: [""], as an empty value. *)
     external_protection_level_options :
       External_protection_level_options.t option;
         (** ExternalProtectionLevelOptions stores a group of additional fields for configuring a CryptoKeyVersion that are specific to the EXTERNAL protection level and EXTERNAL_VPC protection levels. *)
     generate_time : Ptime.t option;
         (** Output only. The time this CryptoKeyVersion's key material was generated. *)
     generation_failure_reason : string;
-        [@ocaml.doc
-          "Output only. The root cause of the most recent generation failure. \
-           Only present if state is GENERATION_FAILED. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. The root cause of the most recent generation failure. Only present if state is GENERATION_FAILED. Absent or null in a response: [""], as an empty value. *)
     hsm_trusted : bool;
         (** Output only. Field indicating that the key wrapping key is trusted. This field is only valid for key purpose AES_256_WRAPPING, and protection level HSM_SINGLE_TENANT. *)
     import_failure_reason : string;
-        [@ocaml.doc
-          "Output only. The root cause of the most recent import failure. Only \
-           present if state is IMPORT_FAILED. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Output only. The root cause of the most recent import failure. Only present if state is IMPORT_FAILED. Absent or null in a response: [""], as an empty value. *)
     import_job : string;
-        [@ocaml.doc
-          "Output only. The name of the ImportJob used in the most recent \
-           import of this CryptoKeyVersion. Only present if the underlying key \
-           material was imported. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Output only. The name of the ImportJob used in the most recent import of this CryptoKeyVersion. Only present if the underlying key material was imported. Absent or null in a response: [""], as an empty value. *)
     import_time : Ptime.t option;
         (** Output only. The time at which this CryptoKeyVersion's key material was most recently imported. *)
     name : string;
-        [@ocaml.doc
-          "Output only. The resource name for this CryptoKeyVersion in the \
-           format \
-           [projects/*/locations/*/keyRings/*/cryptoKeys/*/cryptoKeyVersions/*]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. The resource name for this CryptoKeyVersion in the format [projects/*/locations/*/keyRings/*/cryptoKeys/*/cryptoKeyVersions/*]. Absent or null in a response: [""], as an empty value. *)
     protection_level : Crypto_key_version_protection_level.t;
         (** Output only. The ProtectionLevel describing how crypto operations are performed with this CryptoKeyVersion. *)
     reimport_eligible : bool;

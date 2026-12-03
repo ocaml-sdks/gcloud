@@ -78,23 +78,11 @@ module
     explanation : string option;
         (** Output only. \[Output Only\] A human-readable explanation of this requirement and why it's not met. This is set for every type of requirement. *)
     metros : string list option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] Metros used to explain this blocker \
-           in more detail. These are three-letter lowercase strings like \
-           \"iad\". This will be set for some blockers (like \
-           NO_ATTACHMENTS_IN_METRO_AND_ZONE) but does not apply to others."]
+        (** Output only. \[Output Only\] Metros used to explain this blocker in more detail. These are three-letter lowercase strings like "iad". This will be set for some blockers (like NO_ATTACHMENTS_IN_METRO_AND_ZONE) but does not apply to others. *)
     regions : string list option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] Regions used to explain this blocker \
-           in more detail. These are region names formatted like \
-           \"us-central1\". This will be set for some blockers (like \
-           INCOMPATIBLE_REGIONS) but does not apply to others."]
+        (** Output only. \[Output Only\] Regions used to explain this blocker in more detail. These are region names formatted like "us-central1". This will be set for some blockers (like INCOMPATIBLE_REGIONS) but does not apply to others. *)
     zones : string list option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] Zones used to explain this blocker \
-           in more detail. Format is \"zone1\" and/or \"zone2\". This will be \
-           set for some blockers (like  MISSING_ZONE) but does not apply to \
-           others."]
+        (** Output only. \[Output Only\] Zones used to explain this blocker in more detail. Format is "zone1" and/or "zone2". This will be set for some blockers (like  MISSING_ZONE) but does not apply to others. *)
   }
 
   val jsont : t Jsont.t
@@ -215,9 +203,7 @@ module
     attachments : string list option;
         (** Output only. \[Output Only\] URLs of Attachments in the given zone, to the given region, on Interconnects in the given facility and metro. Every Attachment in the AG has such an entry. *)
     zone : string option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] The name of a zone, either \"zone1\" \
-           or \"zone2\"."]
+        (** Output only. \[Output Only\] The name of a zone, either "zone1" or "zone2". *)
   }
 
   val jsont : t Jsont.t
@@ -233,9 +219,7 @@ end
 module Interconnect_attachment_group_logical_structure_region_metro_facility : sig
   type t = {
     facility : string option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] The name of a facility, like \
-           \"iad-1234\"."]
+        (** Output only. \[Output Only\] The name of a facility, like "iad-1234". *)
     zones :
       Interconnect_attachment_group_logical_structure_region_metro_facility_zone
       .t
@@ -267,10 +251,7 @@ module Interconnect_attachment_group_logical_structure_region_metro : sig
       list
       option;
     metro : string option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] The name of the metro, as a \
-           three-letter lowercase string like \"iad\". This is the first \
-           component of the location of an Interconnect."]
+        (** Output only. \[Output Only\] The name of the metro, as a three-letter lowercase string like "iad". This is the first component of the location of an Interconnect. *)
   }
 
   val jsont : t Jsont.t
@@ -294,9 +275,7 @@ module Interconnect_attachment_group_logical_structure_region : sig
     metros :
       Interconnect_attachment_group_logical_structure_region_metro.t list option;
     region : string option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] The name of a region, like \
-           \"us-central1\"."]
+        (** Output only. \[Output Only\] The name of a region, like "us-central1". *)
   }
 
   val jsont : t Jsont.t
@@ -337,12 +316,7 @@ module Interconnect_attachment_group : sig
     attachments :
       Interconnect_attachment_group_attachment.t Gcloud_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Attachments in the AttachmentGroup. Keys are arbitrary \
-           user-specified strings. Users are encouraged, but not required, to \
-           use their preferred format for resource links as keys. Note that \
-           there are add-members and remove-members methods in gcloud. The \
-           size of this map is limited by an \"Attachments per group\" quota."]
+        (** Attachments in the AttachmentGroup. Keys are arbitrary user-specified strings. Users are encouraged, but not required, to use their preferred format for resource links as keys. Note that there are add-members and remove-members methods in gcloud. The size of this map is limited by an "Attachments per group" quota. *)
     configured : Interconnect_attachment_group_configured.t option;
         (** \[Output Only\] The redundancy this group is configured to support. The way a user queries what SLA their Attachment gets is by looking at this field of the Attachment's AttachmentGroup. *)
     creation_timestamp : string option;
@@ -661,11 +635,9 @@ module Interconnect_attachment_groups_list_response_warning : sig
     data :
       Interconnect_attachment_groups_list_response_warning_data_item.t list
       option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

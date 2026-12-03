@@ -8,14 +8,7 @@
 module Big_query_dataset : sig
   type t = {
     dataset_id : string;
-        [@ocaml.doc
-          "Output only. The full resource name of the BigQuery dataset. The \
-           DATASET_ID will match the ID of the link, so the link must match \
-           the naming restrictions of BigQuery datasets (alphanumeric \
-           characters and underscores only).The dataset will have a resource \
-           path of \
-           \"bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID\" \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. The full resource name of the BigQuery dataset. The DATASET_ID will match the ID of the link, so the link must match the naming restrictions of BigQuery datasets (alphanumeric characters and underscores only).The dataset will have a resource path of "bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID" Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -62,24 +55,11 @@ module Link : sig
     create_time : Ptime.t option;
         (** Output only. The creation timestamp of the link. *)
     description : string;
-        [@ocaml.doc
-          "Optional. Describes this link.The maximum length of the description \
-           is 8000 characters. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Optional. Describes this link.The maximum length of the description is 8000 characters. Absent or null in a response: [""], as an empty value. *)
     lifecycle_state : Link_lifecycle_state.t;
         (** Output only. The resource lifecycle state. *)
     name : string;
-        [@ocaml.doc
-          "Output only. The resource name of the link. The name can have up to \
-           100 characters. A valid link id (at the end of the link name) must \
-           only have alphanumeric characters and underscores within it. \
-           \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
-           \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
-           \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
-           \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
-           For \
-           example:[projects/my-project/locations/global/buckets/my-bucket/links/my_link \
-           Absent or null in a response: ]\"\"`, as an empty value."]
+        (** Output only. The resource name of the link. The name can have up to 100 characters. A valid link id (at the end of the link name) must only have alphanumeric characters and underscores within it. "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/links/\[LINK_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/links/\[LINK_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/links/\[LINK_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/links/\[LINK_ID\]" For example:[projects/my-project/locations/global/buckets/my-bucket/links/my_link Absent or null in a response: ]""`, as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -103,12 +83,7 @@ module List_links_response : sig
   type t = {
     links : Link.t list;  (** A list of links. *)
     next_page_token : string;
-        [@ocaml.doc
-          "If there might be more results than those appearing in this \
-           response, then nextPageToken is included. To get the next set of \
-           results, call the same method again using the value of \
-           nextPageToken as pageToken. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** If there might be more results than those appearing in this response, then nextPageToken is included. To get the next set of results, call the same method again using the value of nextPageToken as pageToken. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

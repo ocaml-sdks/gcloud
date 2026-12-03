@@ -9,24 +9,10 @@
     Each function describes a request; run it with a transport. *)
 
 val get_jwks : name:string -> unit -> Schemas_3fadb492.Jwks.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Fetches the signing keys for an agentic or managed workload identity pool \
-   and returns them in JWK Set format, defined in \
-   {{:https://tools.ietf.org/html/rfc7517} RFC 7517}. For now, only agentic \
-   system pools are supported. {b Preview} This feature is subject to the \
-   \"Pre-GA Offerings Terms\" in the General Service Terms section of the \
-   {{:https://cloud.google.com/terms/service-terms#1} Service Specific Terms}. \
-   Pre-GA features are available \"as is\" and might have limited support. For \
-   more information, see the \
-   {{:https://cloud.google.com/products#product-launch-stages} launch stage \
-   descriptions}.\n\n\
-   {b Request:} [GET /v1/{name}/openid/jwks]\n\n\
-   {b Method:} [sts.projects.locations.workloadIdentityPools.openid.getJwks].\n\n\
-   @param name Required. The name of the pool whose JWKs need to be retrieved. \
-   Format: \
-   'organizations/\\{ORGANIZATION_NUMBER\\}/locations/global/workloadIdentityPools/\\{POOL_ID\\}' \
-   'projects/\\{PROJECT_NUMBER\\}/locations/global/workloadIdentityPools/\\{POOL_ID\\}' \
-   Example(s): \
-   'organizations/1234/locations/global/workloadIdentityPools/agents.global.org-1234.system.id.goog' \
-   'projects/12345678/locations/global/workloadIdentityPools/agents.global.proj-12345678.system.id.goog' \
-   Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$]."]
+(** Fetches the signing keys for an agentic or managed workload identity pool and returns them in JWK Set format, defined in {{:https://tools.ietf.org/html/rfc7517} RFC 7517}. For now, only agentic system pools are supported. {b Preview} This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the {{:https://cloud.google.com/terms/service-terms#1} Service Specific Terms}. Pre-GA features are available "as is" and might have limited support. For more information, see the {{:https://cloud.google.com/products#product-launch-stages} launch stage descriptions}.
+
+{b Request:} [GET /v1/{name}/openid/jwks]
+
+{b Method:} [sts.projects.locations.workloadIdentityPools.openid.getJwks].
+
+@param name Required. The name of the pool whose JWKs need to be retrieved. Format: 'organizations/\{ORGANIZATION_NUMBER\}/locations/global/workloadIdentityPools/\{POOL_ID\}' 'projects/\{PROJECT_NUMBER\}/locations/global/workloadIdentityPools/\{POOL_ID\}' Example(s): 'organizations/1234/locations/global/workloadIdentityPools/agents.global.org-1234.system.id.goog' 'projects/12345678/locations/global/workloadIdentityPools/agents.global.proj-12345678.system.id.goog' Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$]. *)

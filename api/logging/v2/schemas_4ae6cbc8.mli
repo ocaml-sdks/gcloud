@@ -35,17 +35,7 @@ module Function_application : sig
     parameters : Jsont.json list option;
         (** Optional. Parameters to be applied to the aggregation. Aggregations that support or require parameters are listed above. *)
     type_ : string option;
-        [@ocaml.doc
-          "Required. Specifies the aggregation function. Use one of the \
-           following string identifiers: \"average\": Computes the average \
-           (AVG). Applies only to numeric values. \"count\": Counts the number \
-           of values (COUNT). \"count-distinct\": Counts the number of \
-           distinct values (COUNT DISTINCT). \"count-distinct-approx\": \
-           Approximates the count of distinct values (APPROX_COUNT_DISTINCT). \
-           \"max\": Finds the maximum value (MAX). Applies only to numeric \
-           values. \"min\": Finds the minimum value (MIN). Applies only to \
-           numeric values. \"sum\": Computes the sum (SUM). Applies only to \
-           numeric values."]
+        (** Required. Specifies the aggregation function. Use one of the following string identifiers: "average": Computes the average (AVG). Applies only to numeric values. "count": Counts the number of values (COUNT). "count-distinct": Counts the number of distinct values (COUNT DISTINCT). "count-distinct-approx": Approximates the count of distinct values (APPROX_COUNT_DISTINCT). "max": Finds the maximum value (MAX). Applies only to numeric values. "min": Finds the minimum value (MIN). Applies only to numeric values. "sum": Computes the sum (SUM). Applies only to numeric values. *)
   }
 
   val jsont : t Jsont.t
@@ -103,12 +93,7 @@ end
 and Projected_field : sig
   type t = {
     alias : string option;
-        [@ocaml.doc
-          "The alias name for the field. Valid alias examples are: - single \
-           word alias: TestAlias - numbers in an alias: Alias123 - multi word \
-           alias should be enclosed in quotes: \"Test Alias\" Invalid alias \
-           examples are: - alias containing keywords: WHERE, SELECT, FROM, \
-           etc. - alias starting with a number: 1stAlias"]
+        (** The alias name for the field. Valid alias examples are: - single word alias: TestAlias - numbers in an alias: Alias123 - multi word alias should be enclosed in quotes: "Test Alias" Invalid alias examples are: - alias containing keywords: WHERE, SELECT, FROM, etc. - alias starting with a number: 1stAlias *)
     cast : string option;
         (** The cast for the field. This can any SQL cast type. Examples: - STRING - CHAR - DATE - TIMESTAMP - DATETIME - INT - FLOAT *)
     field : string option;
@@ -151,6 +136,9 @@ and Projected_field : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** A source that can be used to represent a "field of data" within various parts of a structured query, such as in SELECT, WHERE, or ORDER BY clauses. The term "field of data" is used here because it is not limited to literal fields in the underlying data schema.
+
+@canonical Gcloud_logging_v2.Field_source *)
 and Field_source : sig
   type t = {
     alias_ref : string option;
@@ -181,12 +169,6 @@ and Field_source : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "A source that can be used to represent a \"field of data\" within various \
-   parts of a structured query, such as in SELECT, WHERE, or ORDER BY clauses. \
-   The term \"field of data\" is used here because it is not limited to \
-   literal fields in the underlying data schema.\n\n\
-   @canonical Gcloud_logging_v2.Field_source"]
 
 (** The comparison type to use for the filter.
 
@@ -397,12 +379,7 @@ module Query_builder_config : sig
     order_bys : Sort_order_parameter.t list option;
         (** The sort orders to use for the query. This equates to the ORDER BY clause in SQL. *)
     resource_names : string list option;
-        [@ocaml.doc
-          "Required. The view/resource to query. For now only a single \
-           view/resource will be sent, but there are plans to allow multiple \
-           views in the future. Marking as repeated for that purpose. Example: \
-           - \"projects/123/locations/global/buckets/456/views/_Default\" - \
-           \"projects/123/locations/global/metricBuckets/456/views/_Default\""]
+        (** Required. The view/resource to query. For now only a single view/resource will be sent, but there are plans to allow multiple views in the future. Marking as repeated for that purpose. Example: - "projects/123/locations/global/buckets/456/views/_Default" - "projects/123/locations/global/metricBuckets/456/views/_Default" *)
     search_term : string option;
         (** The plain text search to use for the query. There is no support for multiple search terms. This uses the SEARCH functionality in BigQuery. For example, a search_term = 'ERROR' would result in the following SQL:SELECT * FROM resource WHERE SEARCH(resource, 'ERROR') LIMIT 100 *)
   }

@@ -8,57 +8,25 @@
 module Service_account : sig
   type t = {
     description : string;
-        [@ocaml.doc
-          "Optional. A user-specified, human-readable description of the \
-           service account. The maximum length is 256 UTF-8 bytes. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Optional. A user-specified, human-readable description of the service account. The maximum length is 256 UTF-8 bytes. Absent or null in a response: [""], as an empty value. *)
     disabled : bool;
         (** Output only. Whether the service account is disabled. *)
     display_name : string;
-        [@ocaml.doc
-          "Optional. A user-specified, human-readable name for the service \
-           account. The maximum length is 100 UTF-8 bytes. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. A user-specified, human-readable name for the service account. The maximum length is 100 UTF-8 bytes. Absent or null in a response: [""], as an empty value. *)
     email : string;
-        [@ocaml.doc
-          "Output only. The email address of the service account. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Output only. The email address of the service account. Absent or null in a response: [""], as an empty value. *)
     etag : string;
-        [@ocaml.doc
-          "Deprecated. Do not use. Absent or null in a response: [\"\"], as an \
-           empty value.\n\n\
-           {b Deprecated.}"]
+        (** Deprecated. Do not use. Absent or null in a response: [""], as an empty value.
+
+{b Deprecated.} *)
     name : string;
-        [@ocaml.doc
-          "The resource name of the service account. Use one of the following \
-           formats: * [projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}] \
-           * [projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}] As an \
-           alternative, you can use the [-] wildcard character instead of the \
-           project ID: * [projects/-/serviceAccounts/{EMAIL_ADDRESS}] * \
-           [projects/-/serviceAccounts/{UNIQUE_ID}] When possible, avoid using \
-           the [-] wildcard character, because it can cause response messages \
-           to contain misleading error codes. For example, if you try to \
-           access the service account \
-           [projects/-/serviceAccounts/fake@example.com], which does not \
-           exist, the response contains an HTTP [403 Forbidden] error instead \
-           of a [404 Not Found] error. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** The resource name of the service account. Use one of the following formats: * [projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}] * [projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}] As an alternative, you can use the [-] wildcard character instead of the project ID: * [projects/-/serviceAccounts/{EMAIL_ADDRESS}] * [projects/-/serviceAccounts/{UNIQUE_ID}] When possible, avoid using the [-] wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account [projects/-/serviceAccounts/fake@example.com], which does not exist, the response contains an HTTP [403 Forbidden] error instead of a [404 Not Found] error. Absent or null in a response: [""], as an empty value. *)
     oauth2_client_id : string;
-        [@ocaml.doc
-          "Output only. The OAuth 2.0 client ID for the service account. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. The OAuth 2.0 client ID for the service account. Absent or null in a response: [""], as an empty value. *)
     project_id : string;
-        [@ocaml.doc
-          "Output only. The ID of the project that owns the service account. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. The ID of the project that owns the service account. Absent or null in a response: [""], as an empty value. *)
     unique_id : string;
-        [@ocaml.doc
-          "Output only. The unique, stable numeric ID for the service account. \
-           Each service account retains its unique ID even if you delete the \
-           service account. For example, if you delete a service account, then \
-           create a new service account with the same name, the new service \
-           account has a different unique ID than the deleted service account. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. The unique, stable numeric ID for the service account. Each service account retains its unique ID even if you delete the service account. For example, if you delete a service account, then create a new service account with the same name, the new service account has a different unique ID than the deleted service account. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -85,12 +53,7 @@ end
 module Create_service_account_request : sig
   type t = {
     account_id : string;
-        [@ocaml.doc
-          "Required. The account id that is used to generate the service \
-           account email address and a stable unique id. It is unique within a \
-           project, must be 6-30 characters long, and match the regular \
-           expression [[a-z]([-a-z0-9]*[a-z0-9])] to comply with RFC1035. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The account id that is used to generate the service account email address and a stable unique id. It is unique within a project, must be 6-30 characters long, and match the regular expression [[a-z]([-a-z0-9]*[a-z0-9])] to comply with RFC1035. Absent or null in a response: [""], as an empty value. *)
     service_account : Service_account.t option;
         (** The ServiceAccount resource to create. Currently, only the following values are user assignable: [display_name] and [description]. *)
   }
@@ -133,10 +96,7 @@ module List_service_accounts_response : sig
     accounts : Service_account.t list;
         (** The list of matching service accounts. *)
     next_page_token : string;
-        [@ocaml.doc
-          "To retrieve the next page of results, set \
-           ListServiceAccountsRequest.page_token to this value. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** To retrieve the next page of results, set ListServiceAccountsRequest.page_token to this value. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -171,12 +131,9 @@ end
 module Sign_blob_request : sig
   type t = {
     bytes_to_sign : string;
-        [@ocaml.doc
-          "Required. Deprecated. \
-           {{:https://cloud.google.com/iam/help/credentials/migrate-api} \
-           Migrate to Service Account Credentials API}. The bytes to sign. \
-           Absent or null in a response: [\"\"], as an empty value.\n\n\
-           {b Deprecated.}"]
+        (** Required. Deprecated. {{:https://cloud.google.com/iam/help/credentials/migrate-api} Migrate to Service Account Credentials API}. The bytes to sign. Absent or null in a response: [""], as an empty value.
+
+{b Deprecated.} *)
   }
 
   val jsont : t Jsont.t
@@ -192,20 +149,13 @@ end
 module Sign_blob_response : sig
   type t = {
     key_id : string;
-        [@ocaml.doc
-          "Deprecated. \
-           {{:https://cloud.google.com/iam/help/credentials/migrate-api} \
-           Migrate to Service Account Credentials API}. The id of the key used \
-           to sign the blob. Absent or null in a response: [\"\"], as an empty \
-           value.\n\n\
-           {b Deprecated.}"]
+        (** Deprecated. {{:https://cloud.google.com/iam/help/credentials/migrate-api} Migrate to Service Account Credentials API}. The id of the key used to sign the blob. Absent or null in a response: [""], as an empty value.
+
+{b Deprecated.} *)
     signature : string;
-        [@ocaml.doc
-          "Deprecated. \
-           {{:https://cloud.google.com/iam/help/credentials/migrate-api} \
-           Migrate to Service Account Credentials API}. The signed blob. \
-           Absent or null in a response: [\"\"], as an empty value.\n\n\
-           {b Deprecated.}"]
+        (** Deprecated. {{:https://cloud.google.com/iam/help/credentials/migrate-api} Migrate to Service Account Credentials API}. The signed blob. Absent or null in a response: [""], as an empty value.
+
+{b Deprecated.} *)
   }
 
   val jsont : t Jsont.t
@@ -221,19 +171,9 @@ end
 module Sign_jwt_request : sig
   type t = {
     payload : string;
-        [@ocaml.doc
-          "Required. Deprecated. \
-           {{:https://cloud.google.com/iam/help/credentials/migrate-api} \
-           Migrate to Service Account Credentials API}. The JWT payload to \
-           sign. Must be a serialized JSON object that contains a JWT Claims \
-           Set. For example: [{\"sub\": \"user@example.com\", \"iat\": \
-           313435}] If the JWT Claims Set contains an expiration time ([exp]) \
-           claim, it must be an integer timestamp that is not in the past and \
-           no more than 12 hours in the future. If the JWT Claims Set does not \
-           contain an expiration time ([exp]) claim, this claim is added \
-           automatically, with a timestamp that is 1 hour in the future. \
-           Absent or null in a response: [\"\"], as an empty value.\n\n\
-           {b Deprecated.}"]
+        (** Required. Deprecated. {{:https://cloud.google.com/iam/help/credentials/migrate-api} Migrate to Service Account Credentials API}. The JWT payload to sign. Must be a serialized JSON object that contains a JWT Claims Set. For example: [{"sub": "user@example.com", "iat": 313435}] If the JWT Claims Set contains an expiration time ([exp]) claim, it must be an integer timestamp that is not in the past and no more than 12 hours in the future. If the JWT Claims Set does not contain an expiration time ([exp]) claim, this claim is added automatically, with a timestamp that is 1 hour in the future. Absent or null in a response: [""], as an empty value.
+
+{b Deprecated.} *)
   }
 
   val jsont : t Jsont.t
@@ -249,20 +189,13 @@ end
 module Sign_jwt_response : sig
   type t = {
     key_id : string;
-        [@ocaml.doc
-          "Deprecated. \
-           {{:https://cloud.google.com/iam/help/credentials/migrate-api} \
-           Migrate to Service Account Credentials API}. The id of the key used \
-           to sign the JWT. Absent or null in a response: [\"\"], as an empty \
-           value.\n\n\
-           {b Deprecated.}"]
+        (** Deprecated. {{:https://cloud.google.com/iam/help/credentials/migrate-api} Migrate to Service Account Credentials API}. The id of the key used to sign the JWT. Absent or null in a response: [""], as an empty value.
+
+{b Deprecated.} *)
     signed_jwt : string;
-        [@ocaml.doc
-          "Deprecated. \
-           {{:https://cloud.google.com/iam/help/credentials/migrate-api} \
-           Migrate to Service Account Credentials API}. The signed JWT. Absent \
-           or null in a response: [\"\"], as an empty value.\n\n\
-           {b Deprecated.}"]
+        (** Deprecated. {{:https://cloud.google.com/iam/help/credentials/migrate-api} Migrate to Service Account Credentials API}. The signed JWT. Absent or null in a response: [""], as an empty value.
+
+{b Deprecated.} *)
   }
 
   val jsont : t Jsont.t

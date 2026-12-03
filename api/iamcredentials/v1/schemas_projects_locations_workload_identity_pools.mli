@@ -10,9 +10,7 @@ module Workload_identity_pool_allowed_locations : sig
     encoded_locations : string option;
         (** Output only. The hex encoded bitmap of the trust boundary locations *)
     locations : string list option;
-        [@ocaml.doc
-          "Output only. The human readable trust boundary locations. For \
-           example, \\[\"us-central1\", \"europe-west1\"\\]"]
+        (** Output only. The human readable trust boundary locations. For example, \["us-central1", "europe-west1"\] *)
   }
 
   val jsont : t Jsont.t

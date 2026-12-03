@@ -134,12 +134,7 @@ module Distribution : sig
     range : Range.t option;
         (** If specified, contains the range of the population values. The field must not be present if the count is zero. This field is presently ignored by the Cloud Monitoring API v3. *)
     sum_of_squared_deviation : float;
-        [@ocaml.doc
-          "The sum of squared deviations from the mean of the values in the \
-           population. For values x_i this is: Sum\\[i=1..n\\]((x_i - mean)^2) \
-           Knuth, \"The Art of Computer Programming\", Vol. 2, page 232, 3rd \
-           edition describes Welford's method for accumulating this sum in one \
-           pass.If count is zero then this field must be zero."]
+        (** The sum of squared deviations from the mean of the values in the population. For values x_i this is: Sum\[i=1..n\]((x_i - mean)^2) Knuth, "The Art of Computer Programming", Vol. 2, page 232, 3rd edition describes Welford's method for accumulating this sum in one pass.If count is zero then this field must be zero. *)
   }
 
   val jsont : t Jsont.t

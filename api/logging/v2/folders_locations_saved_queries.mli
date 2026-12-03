@@ -14,65 +14,40 @@ val create :
   body:Schemas_6a8b1694.Saved_query.t ->
   unit ->
   Schemas_6a8b1694.Saved_query.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Creates a new SavedQuery for the user making the request.\n\n\
-   {b Request:} [POST /v2/{parent}/savedQueries]\n\n\
-   {b Method:} [logging.folders.locations.savedQueries.create].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param parent Required. The parent resource in which to create the saved \
-   query: \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]\" For example: \
-   \"projects/my-project/locations/global\" \
-   \"organizations/123456789/locations/us-central1\" Pattern: \
-   [^folders/[^/]+/locations/[^/]+$].\n\n\
-   @param saved_query_id Optional. The ID to use for the saved query, which \
-   will become the final component of the saved query's resource name.If the \
-   saved_query_id is not provided, the system will generate an alphanumeric \
-   ID.The saved_query_id is limited to 100 characters and can include only the \
-   following characters: upper and lower-case alphanumeric characters, \
-   underscores, hyphens, periods.First character has to be alphanumeric."]
+(** Creates a new SavedQuery for the user making the request.
+
+{b Request:} [POST /v2/{parent}/savedQueries]
+
+{b Method:} [logging.folders.locations.savedQueries.create].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param parent Required. The parent resource in which to create the saved query: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]" For example: "projects/my-project/locations/global" "organizations/123456789/locations/us-central1" Pattern: [^folders/[^/]+/locations/[^/]+$].
+
+@param saved_query_id Optional. The ID to use for the saved query, which will become the final component of the saved query's resource name.If the saved_query_id is not provided, the system will generate an alphanumeric ID.The saved_query_id is limited to 100 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, periods.First character has to be alphanumeric. *)
 
 val delete : name:string -> unit -> unit Gcloud_runtime.op
-[@@ocaml.doc
-  "Deletes an existing SavedQuery that was created by the user making the \
-   request.\n\n\
-   {b Request:} [DELETE /v2/{name}]\n\n\
-   {b Method:} [logging.folders.locations.savedQueries.delete].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param name Required. The full resource name of the saved query to delete. \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/savedQueries/\\[QUERY_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/savedQueries/\\[QUERY_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]/savedQueries/\\[QUERY_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/savedQueries/\\[QUERY_ID\\]\" \
-   For example: \
-   \"projects/my-project/locations/global/savedQueries/my-saved-query\" \
-   Pattern: [^folders/[^/]+/locations/[^/]+/savedQueries/[^/]+$]."]
+(** Deletes an existing SavedQuery that was created by the user making the request.
+
+{b Request:} [DELETE /v2/{name}]
+
+{b Method:} [logging.folders.locations.savedQueries.delete].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param name Required. The full resource name of the saved query to delete. "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/savedQueries/\[QUERY_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]/savedQueries/\[QUERY_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]/savedQueries/\[QUERY_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]/savedQueries/\[QUERY_ID\]" For example: "projects/my-project/locations/global/savedQueries/my-saved-query" Pattern: [^folders/[^/]+/locations/[^/]+/savedQueries/[^/]+$]. *)
 
 val get :
   name:string -> unit -> Schemas_6a8b1694.Saved_query.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Returns all data associated with the requested query.\n\n\
-   {b Request:} [GET /v2/{name}]\n\n\
-   {b Method:} [logging.folders.locations.savedQueries.get].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   @param name Required. The resource name of the saved query. \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/savedQueries/\\[QUERY_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/savedQueries/\\[QUERY_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]/savedQueries/\\[QUERY_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/savedQueries/\\[QUERY_ID\\]\" \
-   For example: \
-   \"projects/my-project/locations/global/savedQueries/my-saved-query\" \
-   Pattern: [^folders/[^/]+/locations/[^/]+/savedQueries/[^/]+$]."]
+(** Returns all data associated with the requested query.
+
+{b Request:} [GET /v2/{name}]
+
+{b Method:} [logging.folders.locations.savedQueries.get].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+@param name Required. The resource name of the saved query. "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/savedQueries/\[QUERY_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]/savedQueries/\[QUERY_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]/savedQueries/\[QUERY_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]/savedQueries/\[QUERY_ID\]" For example: "projects/my-project/locations/global/savedQueries/my-saved-query" Pattern: [^folders/[^/]+/locations/[^/]+/savedQueries/[^/]+$]. *)
 
 val list :
   parent:string ->
@@ -84,45 +59,23 @@ val list :
     Schemas_6a8b1694.Saved_query.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists the SavedQueries that were created by the user making the request.\n\n\
-   {b Request:} [GET /v2/{parent}/savedQueries]\n\n\
-   {b Method:} [logging.folders.locations.savedQueries.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   {b Pages:} the items are in [savedQueries]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The resource to which the listed queries belong. \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]\" For example: \
-   \"projects/my-project/locations/us-central1\" Note: The locations portion \
-   of the resource must be specified. To get a list of all saved queries, a \
-   wildcard character - can be used for LOCATION_ID, for example: \
-   \"projects/my-project/locations/-\" Pattern: \
-   [^folders/[^/]+/locations/[^/]+$].\n\n\
-   @param filter Optional. Specifies the type (\"Logging\" or \
-   \"OpsAnalytics\") and the visibility (PRIVATE or SHARED) of the saved \
-   queries to list. If provided, the filter must contain either the type \
-   function or a visibility token, or both. If both are chosen, they can be \
-   placed in any order, but they must be joined by the AND operator or the \
-   empty character.The two supported type function calls are: \
-   type(\"Logging\") type(\"OpsAnalytics\")The two supported visibility tokens \
-   are: visibility = PRIVATE visibility = SHAREDFor example:type(\"Logging\") \
-   AND visibility = PRIVATE visibility=SHARED type(\"OpsAnalytics\") \
-   type(\"OpsAnalytics)\" visibility = PRIVATE visibility = SHARED\n\n\
-   @param page_size Optional. The maximum number of results to return from \
-   this request.Non-positive values are ignored. The presence of nextPageToken \
-   in the response indicates that more results might be available.\n\n\
-   @param page_token Optional. If present, then retrieve the next batch of \
-   results from the preceding call to this method. pageToken must be the value \
-   of nextPageToken from the previous response. The values of other method \
-   parameters should be identical to those in the previous call."]
+(** Lists the SavedQueries that were created by the user making the request.
+
+{b Request:} [GET /v2/{parent}/savedQueries]
+
+{b Method:} [logging.folders.locations.savedQueries.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+{b Pages:} the items are in [savedQueries]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The resource to which the listed queries belong. "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]" For example: "projects/my-project/locations/us-central1" Note: The locations portion of the resource must be specified. To get a list of all saved queries, a wildcard character - can be used for LOCATION_ID, for example: "projects/my-project/locations/-" Pattern: [^folders/[^/]+/locations/[^/]+$].
+
+@param filter Optional. Specifies the type ("Logging" or "OpsAnalytics") and the visibility (PRIVATE or SHARED) of the saved queries to list. If provided, the filter must contain either the type function or a visibility token, or both. If both are chosen, they can be placed in any order, but they must be joined by the AND operator or the empty character.The two supported type function calls are: type("Logging") type("OpsAnalytics")The two supported visibility tokens are: visibility = PRIVATE visibility = SHAREDFor example:type("Logging") AND visibility = PRIVATE visibility=SHARED type("OpsAnalytics") type("OpsAnalytics)" visibility = PRIVATE visibility = SHARED
+
+@param page_size Optional. The maximum number of results to return from this request.Non-positive values are ignored. The presence of nextPageToken in the response indicates that more results might be available.
+
+@param page_token Optional. If present, then retrieve the next batch of results from the preceding call to this method. pageToken must be the value of nextPageToken from the previous response. The values of other method parameters should be identical to those in the previous call. *)
 
 val patch :
   name:string ->
@@ -130,25 +83,14 @@ val patch :
   body:Schemas_6a8b1694.Saved_query.t ->
   unit ->
   Schemas_6a8b1694.Saved_query.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Updates an existing SavedQuery.\n\n\
-   {b Request:} [PATCH /v2/{name}]\n\n\
-   {b Method:} [logging.folders.locations.savedQueries.patch].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param name Output only. Resource name of the saved query.In the format: \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/savedQueries/\\[QUERY_ID\\]\" \
-   For a list of supported locations, see Supported Regions \
-   (https://docs.cloud.google.com/logging/docs/region-support#bucket-regions)After \
-   the saved query is created, the location cannot be changed.If the user \
-   doesn't provide a QUERY_ID, the system will generate an alphanumeric ID. \
-   Pattern: [^folders/[^/]+/locations/[^/]+/savedQueries/[^/]+$].\n\n\
-   @param update_mask Required. A non-empty list of fields to change in the \
-   existing saved query. Fields are relative to the saved_query and new values \
-   for the fields are taken from the corresponding fields in the SavedQuery \
-   included in this request. Fields not mentioned in update_mask are not \
-   changed and are ignored in the request.To update all mutable fields, \
-   specify an update_mask of *.For example, to change the description and \
-   query filter text of a saved query, specify an update_mask of \
-   \"description, query.filter\"."]
+(** Updates an existing SavedQuery.
+
+{b Request:} [PATCH /v2/{name}]
+
+{b Method:} [logging.folders.locations.savedQueries.patch].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param name Output only. Resource name of the saved query.In the format: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/savedQueries/\[QUERY_ID\]" For a list of supported locations, see Supported Regions (https://docs.cloud.google.com/logging/docs/region-support#bucket-regions)After the saved query is created, the location cannot be changed.If the user doesn't provide a QUERY_ID, the system will generate an alphanumeric ID. Pattern: [^folders/[^/]+/locations/[^/]+/savedQueries/[^/]+$].
+
+@param update_mask Required. A non-empty list of fields to change in the existing saved query. Fields are relative to the saved_query and new values for the fields are taken from the corresponding fields in the SavedQuery included in this request. Fields not mentioned in update_mask are not changed and are ignored in the request.To update all mutable fields, specify an update_mask of *.For example, to change the description and query filter text of a saved query, specify an update_mask of "description, query.filter". *)

@@ -80,11 +80,7 @@ module Cache_policy_cache_mode : sig
     | CACHE_ALL_STATIC
         (** Automatically cache static content, including common image formats, media (video and audio), and web assets (JavaScript and CSS). Requests and responses that are marked as uncacheable, as well as dynamic content (including HTML), will not be cached. *)
     | FORCE_CACHE_ALL
-        [@ocaml.doc
-          "Cache all content, ignoring any \"private\", \"no-store\" or \
-           \"no-cache\" directives in Cache-Control response headers. Warning: \
-           this may result in Cloud CDN caching private, per-user (user \
-           identifiable) content."]
+        (** Cache all content, ignoring any "private", "no-store" or "no-cache" directives in Cache-Control response headers. Warning: this may result in Cloud CDN caching private, per-user (user identifiable) content. *)
     | USE_ORIGIN_HEADERS
         (** Requires the origin to set valid caching headers to cache content. Responses without these headers will not be cached at the edge, and will require a full trip to the origin on every request, potentially impacting performance and increasing load on the origin server. *)
     | Other of string
@@ -129,46 +125,11 @@ module Cache_policy : sig
     cache_mode : Cache_policy_cache_mode.t option;
         (** Specifies the cache setting for all responses from this route. If not specified, Cloud CDN uses [CACHE_ALL_STATIC] mode. *)
     client_ttl : Schemas_8d29f933.Duration.t option;
-        [@ocaml.doc
-          "Specifies a separate client (e.g. browser client) maximum TTL for \
-           cached content. This is used to clamp the max-age (or Expires) \
-           value sent to the client. With [FORCE_CACHE_ALL], the lesser of \
-           [clientTtl] and [defaultTtl] is used for the response max-age \
-           directive, along with a \"public\" directive. For cacheable content \
-           in [CACHE_ALL_STATIC] mode, [clientTtl] clamps the max-age from the \
-           origin (if specified), or else sets the response max-age directive \
-           to the lesser of the [clientTtl] and [defaultTtl], and also ensures \
-           a \"public\" cache-control directive is present. The maximum \
-           allowed value is 31,622,400s (1 year). If not specified, Cloud CDN \
-           uses 3600s (1 hour) for [CACHE_ALL_STATIC] mode. Cannot exceed \
-           [maxTtl]. Cannot be specified when [cacheMode] is \
-           [USE_ORIGIN_HEADERS]."]
+        (** Specifies a separate client (e.g. browser client) maximum TTL for cached content. This is used to clamp the max-age (or Expires) value sent to the client. With [FORCE_CACHE_ALL], the lesser of [clientTtl] and [defaultTtl] is used for the response max-age directive, along with a "public" directive. For cacheable content in [CACHE_ALL_STATIC] mode, [clientTtl] clamps the max-age from the origin (if specified), or else sets the response max-age directive to the lesser of the [clientTtl] and [defaultTtl], and also ensures a "public" cache-control directive is present. The maximum allowed value is 31,622,400s (1 year). If not specified, Cloud CDN uses 3600s (1 hour) for [CACHE_ALL_STATIC] mode. Cannot exceed [maxTtl]. Cannot be specified when [cacheMode] is [USE_ORIGIN_HEADERS]. *)
     default_ttl : Schemas_8d29f933.Duration.t option;
-        [@ocaml.doc
-          "Specifies the default TTL for cached content for responses that do \
-           not have an existing valid TTL (max-age or s-maxage). Setting a TTL \
-           of \"0\" means \"always revalidate\". The value of [defaultTtl] \
-           cannot be set to a value greater than that of [maxTtl]. When the \
-           [cacheMode] is set to [FORCE_CACHE_ALL], the [defaultTtl] will \
-           overwrite the TTL set in all responses. The maximum allowed value \
-           is 31,622,400s (1 year). Infrequently accessed objects may be \
-           evicted from the cache before the defined TTL. If not specified, \
-           Cloud CDN uses 3600s (1 hour) for [CACHE_ALL_STATIC] and \
-           [FORCE_CACHE_ALL] modes. Cannot be specified when [cacheMode] is \
-           [USE_ORIGIN_HEADERS]."]
+        (** Specifies the default TTL for cached content for responses that do not have an existing valid TTL (max-age or s-maxage). Setting a TTL of "0" means "always revalidate". The value of [defaultTtl] cannot be set to a value greater than that of [maxTtl]. When the [cacheMode] is set to [FORCE_CACHE_ALL], the [defaultTtl] will overwrite the TTL set in all responses. The maximum allowed value is 31,622,400s (1 year). Infrequently accessed objects may be evicted from the cache before the defined TTL. If not specified, Cloud CDN uses 3600s (1 hour) for [CACHE_ALL_STATIC] and [FORCE_CACHE_ALL] modes. Cannot be specified when [cacheMode] is [USE_ORIGIN_HEADERS]. *)
     max_ttl : Schemas_8d29f933.Duration.t option;
-        [@ocaml.doc
-          "Specifies the maximum allowed TTL for cached content. Cache \
-           directives that attempt to set a max-age or s-maxage higher than \
-           this, or an Expires header more than [maxTtl] seconds in the future \
-           will be capped at the value of [maxTtl], as if it were the value of \
-           an s-maxage Cache-Control directive. Headers sent to the client \
-           will not be modified. Setting a TTL of \"0\" means \"always \
-           revalidate\". The maximum allowed value is 31,622,400s (1 year). \
-           Infrequently accessed objects may be evicted from the cache before \
-           the defined TTL. If not specified, Cloud CDN uses 86400s (1 day) \
-           for [CACHE_ALL_STATIC] mode. Can be specified only for \
-           [CACHE_ALL_STATIC] cache mode."]
+        (** Specifies the maximum allowed TTL for cached content. Cache directives that attempt to set a max-age or s-maxage higher than this, or an Expires header more than [maxTtl] seconds in the future will be capped at the value of [maxTtl], as if it were the value of an s-maxage Cache-Control directive. Headers sent to the client will not be modified. Setting a TTL of "0" means "always revalidate". The maximum allowed value is 31,622,400s (1 year). Infrequently accessed objects may be evicted from the cache before the defined TTL. If not specified, Cloud CDN uses 86400s (1 day) for [CACHE_ALL_STATIC] mode. Can be specified only for [CACHE_ALL_STATIC] cache mode. *)
     negative_caching : bool option;
         (** Negative caching allows per-status code TTLs to be set, in order to apply fine-grained caching for common errors or redirects. This can reduce the load on your origin and improve end-user experience by reducing response latency. When the [cacheMode] is set to [CACHE_ALL_STATIC] or [USE_ORIGIN_HEADERS], negative caching applies to responses with the specified response code that lack any Cache-Control, Expires, or Pragma: no-cache directives. When the [cacheMode] is set to [FORCE_CACHE_ALL], negative caching applies to all responses with the specified response code, and overrides any caching headers. By default, Cloud CDN applies the following TTLs to these HTTP status codes:
 
@@ -184,17 +145,7 @@ These defaults can be overridden in [negativeCachingPolicy]. If not specified, C
     request_coalescing : bool option;
         (** If true then Cloud CDN will combine multiple concurrent cache fill requests into a small number of requests to the origin. If not specified, Cloud CDN applies request coalescing by default. *)
     serve_while_stale : Schemas_8d29f933.Duration.t option;
-        [@ocaml.doc
-          "Serve existing content from the cache (if available) when \
-           revalidating content with the origin, or when an error is \
-           encountered when refreshing the cache. This setting defines the \
-           default \"max-stale\" duration for any cached responses that do not \
-           specify a max-stale directive. Stale responses that exceed the TTL \
-           configured here will not be served. The default limit (max-stale) \
-           is 86400s (1 day), which will allow stale content to be served up \
-           to this limit beyond the max-age (or s-maxage) of a cached \
-           response. The maximum allowed value is 604800 (1 week). Set this to \
-           zero (0) to disable serve-while-stale."]
+        (** Serve existing content from the cache (if available) when revalidating content with the origin, or when an error is encountered when refreshing the cache. This setting defines the default "max-stale" duration for any cached responses that do not specify a max-stale directive. Stale responses that exceed the TTL configured here will not be served. The default limit (max-stale) is 86400s (1 day), which will allow stale content to be served up to this limit beyond the max-age (or s-maxage) of a cached response. The maximum allowed value is 604800 (1 week). Set this to zero (0) to disable serve-while-stale. *)
   }
 
   val jsont : t Jsont.t
@@ -704,20 +655,13 @@ module Http_header_match : sig
 
 Only one of exactMatch, prefixMatch,suffixMatch, regexMatch,presentMatch or rangeMatch must be set. *)
     header_name : string option;
-        [@ocaml.doc
-          "The name of the HTTP header to match.\n\n\
-           For matching against the HTTP request's authority, use a \
-           headerMatch with the header name \":authority\".\n\n\
-           For matching a request's method, use the headerName \":method\".\n\n\
-           When the URL map is bound to a target gRPC proxy that has the \
-           validateForProxyless field set to true, only non-binary \
-           user-specified custom metadata and the [content-type] header are \
-           supported. The following transport-level headers cannot be used in \
-           header matching rules: [:authority], [:method], [:path], [:scheme], \
-           [user-agent], [accept-encoding], [content-encoding], \
-           [grpc-accept-encoding], [grpc-encoding], \
-           [grpc-previous-rpc-attempts], [grpc-tags-bin], [grpc-timeout] and \
-           [grpc-trace-bin]."]
+        (** The name of the HTTP header to match.
+
+For matching against the HTTP request's authority, use a headerMatch with the header name ":authority".
+
+For matching a request's method, use the headerName ":method".
+
+When the URL map is bound to a target gRPC proxy that has the validateForProxyless field set to true, only non-binary user-specified custom metadata and the [content-type] header are supported. The following transport-level headers cannot be used in header matching rules: [:authority], [:method], [:path], [:scheme], [user-agent], [accept-encoding], [content-encoding], [grpc-accept-encoding], [grpc-encoding], [grpc-previous-rpc-attempts], [grpc-tags-bin], [grpc-timeout] and [grpc-trace-bin]. *)
     invert_match : bool option;
         (** If set to false, the headerMatch is considered a match if the preceding match criteria are met. If set to true, the headerMatch is considered a match if the preceding match criteria are NOT met.
 
@@ -1378,22 +1322,18 @@ metadataFilters only applies to load balancers that haveloadBalancingScheme set 
 
 Not supported when the URL map is bound to a target gRPC proxy that has validateForProxyless field set to true. *)
     path_template_match : string option;
-        [@ocaml.doc
-          "If specified, this field defines a path template pattern that must \
-           match the :path header after the query string is removed.\n\n\
-           A path template pattern can include variables and wildcards. \
-           Variables are enclosed in curly braces, for \
-           example\\{variable_name\\}. Wildcards include * that matches a \
-           single path segment, and ** that matches zero or more path \
-           segments. The pattern must follow these rules:\n\n\
-           {[\n\
-          \  - The value must be between 1 and 1024 characters.\n\
-          \  - The pattern must start with a leading slash (\"/\").\n\
-          \  - No more than 5 operators (variables or wildcards) may appear in\n\
-          \  the pattern.\n\
-           ]}\n\n\
-           Precisely one ofprefixMatch, fullPathMatch,regexMatch, or \
-           pathTemplateMatch must be set."]
+        (** If specified, this field defines a path template pattern that must match the :path header after the query string is removed.
+
+A path template pattern can include variables and wildcards. Variables are enclosed in curly braces, for example\{variable_name\}. Wildcards include * that matches a single path segment, and ** that matches zero or more path segments. The pattern must follow these rules:
+
+{[
+  - The value must be between 1 and 1024 characters.
+  - The pattern must start with a leading slash ("/").
+  - No more than 5 operators (variables or wildcards) may appear in
+  the pattern.
+]}
+
+Precisely one ofprefixMatch, fullPathMatch,regexMatch, or pathTemplateMatch must be set. *)
     prefix_match : string option;
         (** For satisfying the matchRule condition, the request's path must begin with the specified prefixMatch.prefixMatch must begin with a /.
 
@@ -2066,11 +2006,9 @@ module Url_map_list_warning : sig
     code : Url_map_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Url_map_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

@@ -28,17 +28,7 @@ module Target_grpc_proxy : sig
     url_map : string option;
         (** URL to the UrlMap resource that defines the mapping from URL to the BackendService. The protocol field in the BackendService must be set to GRPC. *)
     validate_for_proxyless : bool option;
-        [@ocaml.doc
-          "If true, indicates that the BackendServices referenced by the \
-           urlMap may be accessed by gRPC applications without using a sidecar \
-           proxy. This will enable configuration checks on urlMap and its \
-           referenced BackendServices to not allow unsupported features. A \
-           gRPC application must use \"xds:///\" scheme in the target URI of \
-           the service it is connecting to. If false, indicates that the \
-           BackendServices referenced by the urlMap will be accessed by gRPC \
-           applications via a sidecar proxy. In this case, a gRPC application \
-           must not use \"xds:///\" scheme in the target URI of the service it \
-           is connecting to"]
+        (** If true, indicates that the BackendServices referenced by the urlMap may be accessed by gRPC applications without using a sidecar proxy. This will enable configuration checks on urlMap and its referenced BackendServices to not allow unsupported features. A gRPC application must use "xds:///" scheme in the target URI of the service it is connecting to. If false, indicates that the BackendServices referenced by the urlMap will be accessed by gRPC applications via a sidecar proxy. In this case, a gRPC application must not use "xds:///" scheme in the target URI of the service it is connecting to *)
   }
 
   val jsont : t Jsont.t
@@ -180,11 +170,9 @@ module Target_grpc_proxy_list_warning : sig
     code : Target_grpc_proxy_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Target_grpc_proxy_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

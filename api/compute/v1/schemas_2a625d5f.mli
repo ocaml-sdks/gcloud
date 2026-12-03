@@ -26,13 +26,10 @@ end
 module Waf_expression_set : sig
   type t = {
     aliases : string list option;
-        [@ocaml.doc
-          "A list of alternate IDs. The format should be:\n\n\
-           {ul\n\
-           {- E.g. XSS-stable Generic suffix like \"stable\" is particularly \
-           useful if a policy likes to avail newer set of expressions without \
-           having to change the policy. A given alias name can't be used for \
-           more than one entity set.}}"]
+        (** A list of alternate IDs. The format should be:
+
+{ul
+{- E.g. XSS-stable Generic suffix like "stable" is particularly useful if a policy likes to avail newer set of expressions without having to change the policy. A given alias name can't be used for more than one entity set.}} *)
     expressions : Waf_expression_set_expression.t list option;
         (** List of available expressions. *)
     id : string option;

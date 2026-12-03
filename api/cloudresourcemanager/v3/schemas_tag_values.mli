@@ -9,42 +9,17 @@ module Tag_value : sig
   type t = {
     create_time : Ptime.t option;  (** Output only. Creation time. *)
     description : string;
-        [@ocaml.doc
-          "Optional. User-assigned description of the TagValue. Must not \
-           exceed 256 characters. Read-write. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Optional. User-assigned description of the TagValue. Must not exceed 256 characters. Read-write. Absent or null in a response: [""], as an empty value. *)
     etag : string;
-        [@ocaml.doc
-          "Optional. Entity tag which users can pass to prevent race \
-           conditions. This field is always set in server responses. See \
-           UpdateTagValueRequest for details. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Optional. Entity tag which users can pass to prevent race conditions. This field is always set in server responses. See UpdateTagValueRequest for details. Absent or null in a response: [""], as an empty value. *)
     name : string;
-        [@ocaml.doc
-          "Immutable. Resource name for TagValue in the format \
-           [tagValues/456]. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Immutable. Resource name for TagValue in the format [tagValues/456]. Absent or null in a response: [""], as an empty value. *)
     namespaced_name : string;
-        [@ocaml.doc
-          "Output only. The namespaced name of the TagValue. Can be in the \
-           form \
-           [{organization_id}/{tag_key_short_name}/{tag_value_short_name}] or \
-           [{project_id}/{tag_key_short_name}/{tag_value_short_name}] or \
-           [{project_number}/{tag_key_short_name}/{tag_value_short_name}]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. The namespaced name of the TagValue. Can be in the form [{organization_id}/{tag_key_short_name}/{tag_value_short_name}] or [{project_id}/{tag_key_short_name}/{tag_value_short_name}] or [{project_number}/{tag_key_short_name}/{tag_value_short_name}]. Absent or null in a response: [""], as an empty value. *)
     parent : string;
-        [@ocaml.doc
-          "Immutable. The resource name of the new TagValue's parent TagKey. \
-           Must be of the form [tagKeys/{tag_key_id}]. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Immutable. The resource name of the new TagValue's parent TagKey. Must be of the form [tagKeys/{tag_key_id}]. Absent or null in a response: [""], as an empty value. *)
     short_name : string;
-        [@ocaml.doc
-          "Required. Immutable. User-assigned short name for TagValue. The \
-           short name should be unique for TagValues within the same parent \
-           TagKey. The short name must be 256 characters or less, beginning \
-           and ending with an alphanumeric character (\\[a-z0-9A-Z\\]) with \
-           dashes (-), underscores (_), dots (.), and alphanumerics between. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. Immutable. User-assigned short name for TagValue. The short name should be unique for TagValues within the same parent TagKey. The short name must be 256 characters or less, beginning and ending with an alphanumeric character (\[a-z0-9A-Z\]) with dashes (-), underscores (_), dots (.), and alphanumerics between. Absent or null in a response: [""], as an empty value. *)
     update_time : Ptime.t option;  (** Output only. Update time. *)
   }
 
@@ -71,10 +46,7 @@ end
 module List_tag_values_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "A pagination token returned from a previous call to [ListTagValues] \
-           that indicates from where listing should continue. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** A pagination token returned from a previous call to [ListTagValues] that indicates from where listing should continue. Absent or null in a response: [""], as an empty value. *)
     tag_values : Tag_value.t list;
         (** A possibly paginated list of TagValues that are direct descendants of the specified parent TagKey. *)
   }

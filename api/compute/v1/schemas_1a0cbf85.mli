@@ -31,6 +31,17 @@ module Target_https_proxy_quic_override : sig
   (** JSON codec. *)
 end
 
+(** Specifies whether TLS 1.3 0-RTT Data ("Early Data") should be accepted for this service. Early Data allows a TLS resumption handshake to include the initial application payload (a HTTP request) alongside the handshake, reducing the effective round trips to "zero". This applies to TLS 1.3 connections over TCP (HTTP/2) as well as over UDP (QUIC/h3).
+
+This can improve application performance, especially on networks where interruptions may be common, such as on mobile.
+
+Requests with Early Data will have the "Early-Data" HTTP header set on the request, with a value of "1", to allow the backend to determine whether Early Data was included.
+
+Note: TLS Early Data may allow requests to be replayed, as the data is sent to the backend before the handshake has fully completed. Applications that allow idempotent HTTP methods to make non-idempotent changes, such as a GET request updating a database, should not accept Early Data on those requests, and reject requests with the "Early-Data: 1" HTTP header by returning a HTTP 425 (Too Early) status code, in order to remain RFC compliant.
+
+The default value is DISABLED.
+
+@canonical Gcloud_compute_v1.Target_https_proxy_tls_early_data *)
 module Target_https_proxy_tls_early_data : sig
   type t =
     | DISABLED
@@ -52,26 +63,6 @@ module Target_https_proxy_tls_early_data : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Specifies whether TLS 1.3 0-RTT Data (\"Early Data\") should be accepted \
-   for this service. Early Data allows a TLS resumption handshake to include \
-   the initial application payload (a HTTP request) alongside the handshake, \
-   reducing the effective round trips to \"zero\". This applies to TLS 1.3 \
-   connections over TCP (HTTP/2) as well as over UDP (QUIC/h3).\n\n\
-   This can improve application performance, especially on networks where \
-   interruptions may be common, such as on mobile.\n\n\
-   Requests with Early Data will have the \"Early-Data\" HTTP header set on \
-   the request, with a value of \"1\", to allow the backend to determine \
-   whether Early Data was included.\n\n\
-   Note: TLS Early Data may allow requests to be replayed, as the data is sent \
-   to the backend before the handshake has fully completed. Applications that \
-   allow idempotent HTTP methods to make non-idempotent changes, such as a GET \
-   request updating a database, should not accept Early Data on those \
-   requests, and reject requests with the \"Early-Data: 1\" HTTP header by \
-   returning a HTTP 425 (Too Early) status code, in order to remain RFC \
-   compliant.\n\n\
-   The default value is DISABLED.\n\n\
-   @canonical Gcloud_compute_v1.Target_https_proxy_tls_early_data"]
 
 (** Represents a Target HTTPS Proxy resource.
 
@@ -163,26 +154,15 @@ Certificate Manager Certificates accepted formats are:
     ssl_policy : string option;
         (** URL of SslPolicy resource that will be associated with the TargetHttpsProxy resource. If not set, the TargetHttpsProxy resource has no SSL policy configured. *)
     tls_early_data : Target_https_proxy_tls_early_data.t option;
-        [@ocaml.doc
-          "Specifies whether TLS 1.3 0-RTT Data (\"Early Data\") should be \
-           accepted for this service. Early Data allows a TLS resumption \
-           handshake to include the initial application payload (a HTTP \
-           request) alongside the handshake, reducing the effective round \
-           trips to \"zero\". This applies to TLS 1.3 connections over TCP \
-           (HTTP/2) as well as over UDP (QUIC/h3).\n\n\
-           This can improve application performance, especially on networks \
-           where interruptions may be common, such as on mobile.\n\n\
-           Requests with Early Data will have the \"Early-Data\" HTTP header \
-           set on the request, with a value of \"1\", to allow the backend to \
-           determine whether Early Data was included.\n\n\
-           Note: TLS Early Data may allow requests to be replayed, as the data \
-           is sent to the backend before the handshake has fully completed. \
-           Applications that allow idempotent HTTP methods to make \
-           non-idempotent changes, such as a GET request updating a database, \
-           should not accept Early Data on those requests, and reject requests \
-           with the \"Early-Data: 1\" HTTP header by returning a HTTP 425 (Too \
-           Early) status code, in order to remain RFC compliant.\n\n\
-           The default value is DISABLED."]
+        (** Specifies whether TLS 1.3 0-RTT Data ("Early Data") should be accepted for this service. Early Data allows a TLS resumption handshake to include the initial application payload (a HTTP request) alongside the handshake, reducing the effective round trips to "zero". This applies to TLS 1.3 connections over TCP (HTTP/2) as well as over UDP (QUIC/h3).
+
+This can improve application performance, especially on networks where interruptions may be common, such as on mobile.
+
+Requests with Early Data will have the "Early-Data" HTTP header set on the request, with a value of "1", to allow the backend to determine whether Early Data was included.
+
+Note: TLS Early Data may allow requests to be replayed, as the data is sent to the backend before the handshake has fully completed. Applications that allow idempotent HTTP methods to make non-idempotent changes, such as a GET request updating a database, should not accept Early Data on those requests, and reject requests with the "Early-Data: 1" HTTP header by returning a HTTP 425 (Too Early) status code, in order to remain RFC compliant.
+
+The default value is DISABLED. *)
     url_map : string option;
         (** A fully-qualified or valid partial URL to the UrlMap resource that defines the mapping from URL to the BackendService. For example, the following are all valid URLs for specifying a URL map:
 
@@ -349,11 +329,9 @@ module Target_https_proxy_list_warning : sig
     code : Target_https_proxy_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Target_https_proxy_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

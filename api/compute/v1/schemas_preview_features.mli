@@ -234,10 +234,7 @@ module Preview_feature : sig
     id : int64 option;
         (** Output only. \[Output Only\] The unique identifier for the resource. This identifier is defined by the server. *)
     kind : string option;
-        [@ocaml.doc
-          "Output only. \\[Output only\\] The type of the feature. Always \
-           \"compute#previewFeature\" for preview features. Default: \
-           [compute#previewFeature]."]
+        (** Output only. \[Output only\] The type of the feature. Always "compute#previewFeature" for preview features. Default: [compute#previewFeature]. *)
     name : string option;  (** Name of the feature. *)
     rollout_operation : Preview_feature_rollout_operation.t option;
         (** Rollout operation of the feature. *)
@@ -383,11 +380,9 @@ module Preview_feature_list_warning : sig
     code : Preview_feature_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Preview_feature_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

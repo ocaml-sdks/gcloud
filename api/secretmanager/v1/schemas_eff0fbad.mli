@@ -8,11 +8,7 @@
 module Access_secret_version_response : sig
   type t = {
     name : string;
-        [@ocaml.doc
-          "The resource name of the SecretVersion in the format \
-           [projects/*/secrets/*/versions/*] or \
-           [projects/*/locations/*/secrets/*/versions/*]. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The resource name of the SecretVersion in the format [projects/*/secrets/*/versions/*] or [projects/*/locations/*/secrets/*/versions/*]. Absent or null in a response: [""], as an empty value. *)
     payload : Schemas_f04a4414.Secret_payload.t option;  (** Secret payload *)
   }
 
@@ -30,11 +26,7 @@ end
 module Destroy_secret_version_request : sig
   type t = {
     etag : string;
-        [@ocaml.doc
-          "Optional. Etag of the SecretVersion. The request succeeds if it \
-           matches the etag of the currently stored secret version object. If \
-           the etag is omitted, the request succeeds. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. Etag of the SecretVersion. The request succeeds if it matches the etag of the currently stored secret version object. If the etag is omitted, the request succeeds. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -50,11 +42,7 @@ end
 module Disable_secret_version_request : sig
   type t = {
     etag : string;
-        [@ocaml.doc
-          "Optional. Etag of the SecretVersion. The request succeeds if it \
-           matches the etag of the currently stored secret version object. If \
-           the etag is omitted, the request succeeds. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. Etag of the SecretVersion. The request succeeds if it matches the etag of the currently stored secret version object. If the etag is omitted, the request succeeds. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -70,11 +58,7 @@ end
 module Enable_secret_version_request : sig
   type t = {
     etag : string;
-        [@ocaml.doc
-          "Optional. Etag of the SecretVersion. The request succeeds if it \
-           matches the etag of the currently stored secret version object. If \
-           the etag is omitted, the request succeeds. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. Etag of the SecretVersion. The request succeeds if it matches the etag of the currently stored secret version object. If the etag is omitted, the request succeeds. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -90,10 +74,7 @@ end
 module List_secret_versions_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "A token to retrieve the next page of results. Pass this value in \
-           ListSecretVersionsRequest.page_token to retrieve the next page. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** A token to retrieve the next page of results. Pass this value in ListSecretVersionsRequest.page_token to retrieve the next page. Absent or null in a response: [""], as an empty value. *)
     total_size : int;
         (** The total number of SecretVersions but 0 when the ListSecretsRequest.filter field is set. *)
     versions : Schemas_f04a4414.Secret_version.t list;

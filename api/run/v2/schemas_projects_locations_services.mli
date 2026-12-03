@@ -8,49 +8,23 @@
 module Build_config : sig
   type t = {
     base_image : string;
-        [@ocaml.doc
-          "Optional. The base image used to build the function. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Optional. The base image used to build the function. Absent or null in a response: [""], as an empty value. *)
     enable_automatic_updates : bool;
         (** Optional. Sets whether the function will receive automatic base image updates. *)
     environment_variables : string Gcloud_runtime.String_map.t;
         (** Optional. User-provided build-time environment variables for the function *)
     function_target : string;
-        [@ocaml.doc
-          "Optional. The name of the function (as defined in source code) that \
-           will be executed. Defaults to the resource name suffix, if not \
-           specified. For backward compatibility, if function with given name \
-           is not found, then the system will try to use function named \
-           \"function\". Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Optional. The name of the function (as defined in source code) that will be executed. Defaults to the resource name suffix, if not specified. For backward compatibility, if function with given name is not found, then the system will try to use function named "function". Absent or null in a response: [""], as an empty value. *)
     image_uri : string;
-        [@ocaml.doc
-          "Optional. Artifact Registry URI to store the built image. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Optional. Artifact Registry URI to store the built image. Absent or null in a response: [""], as an empty value. *)
     name : string;
-        [@ocaml.doc
-          "Output only. The Cloud Build name of the latest successful \
-           deployment of the function. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Output only. The Cloud Build name of the latest successful deployment of the function. Absent or null in a response: [""], as an empty value. *)
     service_account : string;
-        [@ocaml.doc
-          "Optional. Service account to be used for building the container. \
-           The format of this field is \
-           [projects/{projectId}/serviceAccounts/{serviceAccountEmail}]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. Service account to be used for building the container. The format of this field is [projects/{projectId}/serviceAccounts/{serviceAccountEmail}]. Absent or null in a response: [""], as an empty value. *)
     source_location : string;
-        [@ocaml.doc
-          "The Cloud Storage bucket URI where the function source code is \
-           located. Absent or null in a response: [\"\"], as an empty value."]
+        (** The Cloud Storage bucket URI where the function source code is located. Absent or null in a response: [""], as an empty value. *)
     worker_pool : string;
-        [@ocaml.doc
-          "Optional. Name of the Cloud Build private pool that should be used \
-           to build the Cloud Run function. The format of this field is \
-           [projects/{project}/locations/{region}/workerPools/{workerPool}] \
-           where [{project}] and [{region}] are the project id and region \
-           respectively where the worker pool is defined and [{workerPool}] is \
-           the short name of the worker pool. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Optional. Name of the Cloud Build private pool that should be used to build the Cloud Run function. The format of this field is [projects/{project}/locations/{region}/workerPools/{workerPool}] where [{project}] and [{region}] are the project id and region respectively where the worker pool is defined and [{workerPool}] is the short name of the worker pool. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -135,12 +109,7 @@ module Service_launch_stage : sig
     | GA
         (** GA features are open to all developers and are considered stable and fully qualified for production use. *)
     | DEPRECATED
-        [@ocaml.doc
-          "Deprecated features are scheduled to be shut down and removed. For \
-           more information, see the \"Deprecation Policy\" section of our \
-           {{:https://cloud.google.com/terms/} Terms of Service} and the \
-           {{:https://cloud.google.com/terms/deprecation} Google Cloud \
-           Platform Subject to the Deprecation Policy} documentation."]
+        (** Deprecated features are scheduled to be shut down and removed. For more information, see the "Deprecation Policy" section of our {{:https://cloud.google.com/terms/} Terms of Service} and the {{:https://cloud.google.com/terms/deprecation} Google Cloud Platform Subject to the Deprecation Policy} documentation. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -159,9 +128,7 @@ end
 module Multi_region_settings : sig
   type t = {
     multi_region_id : string;
-        [@ocaml.doc
-          "Optional. System-generated unique id for the multi-region Service. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. System-generated unique id for the multi-region Service. Absent or null in a response: [""], as an empty value. *)
     regions : string list;
         (** Required. List of regions to deploy to, including primary region. *)
   }
@@ -272,21 +239,13 @@ module Revision_template : sig
     annotations : string Gcloud_runtime.String_map.t;
         (** Optional. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects. Cloud Run API v2 does not support annotations with [run.googleapis.com], [cloud.googleapis.com], [serving.knative.dev], or [autoscaling.knative.dev] namespaces, and they will be rejected. All system annotations in v1 now have a corresponding field in v2 RevisionTemplate. This field follows Kubernetes annotations' namespacing, limits, and rules. *)
     client : string;
-        [@ocaml.doc
-          "Optional. Arbitrary identifier for the API client. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Optional. Arbitrary identifier for the API client. Absent or null in a response: [""], as an empty value. *)
     client_version : string;
-        [@ocaml.doc
-          "Optional. Arbitrary version identifier for the API client. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Optional. Arbitrary version identifier for the API client. Absent or null in a response: [""], as an empty value. *)
     containers : Schemas_21b6faff.Container.t list;
         (** Holds the list which define the units of execution for this Revision. *)
     encryption_key : string;
-        [@ocaml.doc
-          "A reference to a customer managed encryption key (CMEK) to use to \
-           encrypt this container image. For more information, go to \
-           https://cloud.google.com/run/docs/securing/using-cmek Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** A reference to a customer managed encryption key (CMEK) to use to encrypt this container image. For more information, go to https://cloud.google.com/run/docs/securing/using-cmek Absent or null in a response: [""], as an empty value. *)
     encryption_key_revocation_action :
       Revision_template_encryption_key_revocation_action.t;
         (** Optional. The action to take if the encryption key is revoked. *)
@@ -305,22 +264,13 @@ module Revision_template : sig
     node_selector : Schemas_21b6faff.Node_selector.t option;
         (** Optional. The node selector for the revision template. *)
     revision : string;
-        [@ocaml.doc
-          "Optional. The unique name for the revision. If this field is \
-           omitted, it will be automatically generated based on the Service \
-           name. Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. The unique name for the revision. If this field is omitted, it will be automatically generated based on the Service name. Absent or null in a response: [""], as an empty value. *)
     sandboxes : Schemas_21b6faff.Sandbox_configuration.t option;
         (** Optional. Configuration for sandboxes. *)
     scaling : Schemas_420875e0.Revision_scaling.t option;
         (** Optional. Scaling settings for this Revision. *)
     service_account : string;
-        [@ocaml.doc
-          "Optional. Email address of the IAM service account associated with \
-           the revision of the service. The service account represents the \
-           identity of the running revision, and determines what permissions \
-           the revision has. If not provided, the revision will use the \
-           project's default service account. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Optional. Email address of the IAM service account associated with the revision of the service. The service account represents the identity of the running revision, and determines what permissions the revision has. If not provided, the revision will use the project's default service account. Absent or null in a response: [""], as an empty value. *)
     service_mesh : Schemas_1b456f2a.Service_mesh.t option;
         (** Optional. Enables service mesh connectivity. *)
     session_affinity : bool;  (** Optional. Enable session affinity. *)
@@ -400,15 +350,9 @@ module Traffic_target : sig
     percent : int;
         (** Specifies percent of the traffic to this Revision. This defaults to zero if unspecified. *)
     revision : string;
-        [@ocaml.doc
-          "Revision to which to send this portion of traffic, if traffic \
-           allocation is by revision. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Revision to which to send this portion of traffic, if traffic allocation is by revision. Absent or null in a response: [""], as an empty value. *)
     tag : string;
-        [@ocaml.doc
-          "Indicates a string to be part of the URI to exclusively reference \
-           this target. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Indicates a string to be part of the URI to exclusively reference this target. Absent or null in a response: [""], as an empty value. *)
     type_ : Traffic_target_type.t;
         (** The allocation type for this traffic target. *)
   }
@@ -456,19 +400,13 @@ module Traffic_target_status : sig
   type t = {
     percent : int;  (** Specifies percent of the traffic to this Revision. *)
     revision : string;
-        [@ocaml.doc
-          "Revision to which this traffic is sent. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Revision to which this traffic is sent. Absent or null in a response: [""], as an empty value. *)
     tag : string;
-        [@ocaml.doc
-          "Indicates the string used in the URI to exclusively reference this \
-           target. Absent or null in a response: [\"\"], as an empty value."]
+        (** Indicates the string used in the URI to exclusively reference this target. Absent or null in a response: [""], as an empty value. *)
     type_ : Traffic_target_status_type.t;
         (** The allocation type for this traffic target. *)
     uri : string;
-        [@ocaml.doc
-          "Displays the target URI. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Displays the target URI. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -497,20 +435,14 @@ module Service : sig
     build_config : Build_config.t option;
         (** Optional. Configuration for building a Cloud Run function. *)
     client : string;
-        [@ocaml.doc
-          "Arbitrary identifier for the API client. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Arbitrary identifier for the API client. Absent or null in a response: [""], as an empty value. *)
     client_version : string;
-        [@ocaml.doc
-          "Arbitrary version identifier for the API client. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Arbitrary version identifier for the API client. Absent or null in a response: [""], as an empty value. *)
     conditions : Schemas_21b6faff.Condition.t list;
         (** Output only. The Conditions of all other associated sub-resources. They contain additional diagnostics information in case the Service does not reach its Serving state. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
     create_time : Ptime.t option;  (** Output only. The creation time. *)
     creator : string;
-        [@ocaml.doc
-          "Output only. Email address of the authenticated creator. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Output only. Email address of the authenticated creator. Absent or null in a response: [""], as an empty value. *)
     custom_audiences : string list;
         (** One or more custom audiences that you want this service to support. Specify each custom audience as the full URL in a string. The custom audiences are encoded in the token and used to authenticate requests. For more information, see https://cloud.google.com/run/docs/configuring/custom-audiences. *)
     default_uri_disabled : bool;
@@ -518,15 +450,9 @@ module Service : sig
     delete_time : Ptime.t option;
         (** Output only. The deletion time. It is only populated as a response to a Delete request. *)
     description : string;
-        [@ocaml.doc
-          "User-provided description of the Service. This field currently has \
-           a 512-character limit. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** User-provided description of the Service. This field currently has a 512-character limit. Absent or null in a response: [""], as an empty value. *)
     etag : string;
-        [@ocaml.doc
-          "Optional. A system-generated fingerprint for this version of the \
-           resource. May be used to detect modification conflict during \
-           updates. Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. Absent or null in a response: [""], as an empty value. *)
     expire_time : Ptime.t option;
         (** Output only. For a deleted resource, the time after which it will be permanently deleted. *)
     functional_type : Service_functional_type.t;
@@ -541,33 +467,17 @@ module Service : sig
     labels : string Gcloud_runtime.String_map.t;
         (** Optional. Unstructured key value map that can be used to organize and categorize objects. User-provided labels are shared with Google's billing system, so they can be used to filter, or break down billing charges by team, component, environment, state, etc. For more information, visit https://cloud.google.com/resource-manager/docs/creating-managing-labels or https://cloud.google.com/run/docs/configuring/labels. Cloud Run API v2 does not support labels with [run.googleapis.com], [cloud.googleapis.com], [serving.knative.dev], or [autoscaling.knative.dev] namespaces, and they will be rejected. All system labels in v1 now have a corresponding field in v2 Service. *)
     last_modifier : string;
-        [@ocaml.doc
-          "Output only. Email address of the last authenticated modifier. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. Email address of the last authenticated modifier. Absent or null in a response: [""], as an empty value. *)
     latest_created_revision : string;
-        [@ocaml.doc
-          "Output only. Name of the last created revision. See comments in \
-           [reconciling] for additional information on reconciliation process \
-           in Cloud Run. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Output only. Name of the last created revision. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. Absent or null in a response: [""], as an empty value. *)
     latest_ready_revision : string;
-        [@ocaml.doc
-          "Output only. Name of the latest revision that is serving traffic. \
-           See comments in [reconciling] for additional information on \
-           reconciliation process in Cloud Run. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Output only. Name of the latest revision that is serving traffic. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. Absent or null in a response: [""], as an empty value. *)
     launch_stage : Service_launch_stage.t;
         (** Optional. The launch stage as defined by {{:https://cloud.google.com/terms/launch-stages} Google Cloud Platform Launch Stages}. Cloud Run supports [ALPHA], [BETA], and [GA]. If no value is specified, GA is assumed. Set the launch stage to a preview stage on input to allow use of preview features in that stage. On read (or output), describes whether the resource uses preview features. For example, if ALPHA is provided as input, but only BETA and GA-level features are used, this field will be BETA on output. *)
     multi_region_settings : Multi_region_settings.t option;
         (** Optional. Settings for multi-region deployment. *)
     name : string;
-        [@ocaml.doc
-          "Identifier. The fully qualified name of this Service. In \
-           CreateServiceRequest, this field is ignored, and instead composed \
-           from CreateServiceRequest.parent and \
-           CreateServiceRequest.service_id. Format: \
-           projects/\\{project\\}/locations/\\{location\\}/services/\\{service_id\\} \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Identifier. The fully qualified name of this Service. In CreateServiceRequest, this field is ignored, and instead composed from CreateServiceRequest.parent and CreateServiceRequest.service_id. Format: projects/\{project\}/locations/\{location\}/services/\{service_id\} Absent or null in a response: [""], as an empty value. *)
     observed_generation : int64;
         (** Output only. The generation of this Service currently serving traffic. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. Please note that unlike v1, this is an int64 value. As with most Google APIs, its JSON representation will be a [string] instead of an [integer]. *)
     reconciling : bool;
@@ -588,16 +498,10 @@ module Service : sig
     traffic_statuses : Traffic_target_status.t list;
         (** Output only. Detailed status information for corresponding traffic targets. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
     uid : string;
-        [@ocaml.doc
-          "Output only. Server assigned unique identifier for the trigger. The \
-           value is a UUID4 string and guaranteed to remain unchanged until \
-           the resource is deleted. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Output only. Server assigned unique identifier for the trigger. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. Absent or null in a response: [""], as an empty value. *)
     update_time : Ptime.t option;  (** Output only. The last-modified time. *)
     uri : string;
-        [@ocaml.doc
-          "Output only. The main URI in which this Service is serving traffic. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. The main URI in which this Service is serving traffic. Absent or null in a response: [""], as an empty value. *)
     urls : string list;
         (** Output only. All URLs serving traffic for this Service. *)
   }
@@ -657,10 +561,7 @@ end
 module List_services_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "A token indicating there are more items than page_size. Use it in \
-           the next ListServices request to continue. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** A token indicating there are more items than page_size. Use it in the next ListServices request to continue. Absent or null in a response: [""], as an empty value. *)
     services : Service.t list;  (** The resulting list of Services. *)
     unreachable : string list;
         (** Output only. For global requests, returns the list of regions that could not be reached within the deadline. *)

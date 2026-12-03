@@ -8,14 +8,10 @@
 module Cloud_storage_source : sig
   type t = {
     bucket : string;
-        [@ocaml.doc
-          "Required. The Cloud Storage bucket name. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Required. The Cloud Storage bucket name. Absent or null in a response: [""], as an empty value. *)
     generation : int64;  (** Optional. The Cloud Storage object generation. *)
     object_ : string;
-        [@ocaml.doc
-          "Required. The Cloud Storage object name. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Required. The Cloud Storage object name. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

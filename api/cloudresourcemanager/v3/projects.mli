@@ -115,23 +115,19 @@ val patch :
   body:Schemas_projects.Project.t ->
   unit ->
   Schemas_projects.Project.t Gcloud_runtime.Operation.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Updates the [display_name] and labels of the project identified by the \
-   specified [name] (for example, [projects/415104041262]). Deleting all \
-   labels requires an update mask for labels field. The caller must have \
-   [resourcemanager.projects.update] permission for this project.\n\n\
-   {b Request:} [PATCH /v3/{name}]\n\n\
-   {b Method:} [cloudresourcemanager.projects.patch].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   {b Long-running operation:} its result is a \
-   {!Gcloud_cloudresourcemanager_v3.Project.t} (from [gen/annotations]): wait \
-   for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], \
-   [Gcloud_async]).\n\n\
-   @param name Output only. The unique resource name of the project. It is an \
-   int64 generated number prefixed by \"projects/\". Example: \
-   [projects/415104041262] Pattern: [^projects/[^/]+$].\n\n\
-   @param update_mask Optional. An update mask to selectively update fields."]
+(** Updates the [display_name] and labels of the project identified by the specified [name] (for example, [projects/415104041262]). Deleting all labels requires an update mask for labels field. The caller must have [resourcemanager.projects.update] permission for this project.
+
+{b Request:} [PATCH /v3/{name}]
+
+{b Method:} [cloudresourcemanager.projects.patch].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Project.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name Output only. The unique resource name of the project. It is an int64 generated number prefixed by "projects/". Example: [projects/415104041262] Pattern: [^projects/[^/]+$].
+
+@param update_mask Optional. An update mask to selectively update fields. *)
 
 val search :
   ?page_size:int ->

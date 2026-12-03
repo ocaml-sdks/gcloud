@@ -20,33 +20,24 @@ val list :
     Schemas_6073d4c7.Monitored_resource.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists the monitored resources that are members of a group.\n\n\
-   {b Request:} [GET /v3/{name}/members]\n\n\
-   {b Method:} [monitoring.projects.groups.members.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/monitoring], \
-   [https://www.googleapis.com/auth/monitoring.read].\n\n\
-   {b Pages:} the items are in [members]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see the runners' [all] and [items] \
-   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param name Required. The group whose members are listed. The format is: \
-   projects/\\[PROJECT_ID_OR_NUMBER\\]/groups/\\[GROUP_ID\\] Pattern: \
-   [^projects/[^/]+/groups/[^/]+$].\n\n\
-   @param filter An optional list filter \
-   (https://cloud.google.com/monitoring/api/learn_more#filtering) describing \
-   the members to be returned. The filter may reference the type, labels, and \
-   metadata of monitored resources that comprise the group. For example, to \
-   return only resources representing Compute Engine VM instances, use this \
-   filter: [resource.type = \"gce_instance\"]\n\n\
-   @param interval_end_time Required. The end of the time interval.\n\n\
-   @param interval_start_time Optional. The beginning of the time interval. \
-   The default value for the start time is the end time. The start time must \
-   not be later than the end time.\n\n\
-   @param page_size A positive number that is the maximum number of results to \
-   return.\n\n\
-   @param page_token If this field is not empty then it must contain the \
-   next_page_token value returned by a previous call to this method. Using \
-   this field causes the method to return additional results from the previous \
-   method call."]
+(** Lists the monitored resources that are members of a group.
+
+{b Request:} [GET /v3/{name}/members]
+
+{b Method:} [monitoring.projects.groups.members.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/monitoring], [https://www.googleapis.com/auth/monitoring.read].
+
+{b Pages:} the items are in [members]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name Required. The group whose members are listed. The format is: projects/\[PROJECT_ID_OR_NUMBER\]/groups/\[GROUP_ID\] Pattern: [^projects/[^/]+/groups/[^/]+$].
+
+@param filter An optional list filter (https://cloud.google.com/monitoring/api/learn_more#filtering) describing the members to be returned. The filter may reference the type, labels, and metadata of monitored resources that comprise the group. For example, to return only resources representing Compute Engine VM instances, use this filter: [resource.type = "gce_instance"]
+
+@param interval_end_time Required. The end of the time interval.
+
+@param interval_start_time Optional. The beginning of the time interval. The default value for the start time is the end time. The start time must not be later than the end time.
+
+@param page_size A positive number that is the maximum number of results to return.
+
+@param page_token If this field is not empty then it must contain the next_page_token value returned by a previous call to this method. Using this field causes the method to return additional results from the previous method call. *)

@@ -9,9 +9,7 @@ module Mutation_record : sig
   type t = {
     mutate_time : Ptime.t option;  (** When the change occurred. *)
     mutated_by : string;
-        [@ocaml.doc
-          "The email address of the user making the change. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** The email address of the user making the change. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

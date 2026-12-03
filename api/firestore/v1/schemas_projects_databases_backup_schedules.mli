@@ -64,12 +64,7 @@ module Backup_schedule : sig
     daily_recurrence : Daily_recurrence.t option;
         (** For a schedule that runs daily. *)
     name : string;
-        [@ocaml.doc
-          "Output only. The unique backup schedule identifier across all \
-           locations and databases for the given project. This will be \
-           auto-assigned. Format is \
-           [projects/{project}/databases/{database}/backupSchedules/{backup_schedule}] \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. The unique backup schedule identifier across all locations and databases for the given project. This will be auto-assigned. Format is [projects/{project}/databases/{database}/backupSchedules/{backup_schedule}] Absent or null in a response: [""], as an empty value. *)
     retention : Ptime.Span.t option;
         (** At what relative time in the future, compared to its creation time, the backup should be deleted, e.g. keep backups for 7 days. The maximum supported retention period is 14 weeks. *)
     update_time : Ptime.t option;

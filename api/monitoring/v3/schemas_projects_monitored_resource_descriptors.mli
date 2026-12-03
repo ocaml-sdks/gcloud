@@ -21,12 +21,7 @@ module Monitored_resource_descriptor_launch_stage : sig
     | GA
         (** GA features are open to all developers and are considered stable and fully qualified for production use. *)
     | DEPRECATED
-        [@ocaml.doc
-          "Deprecated features are scheduled to be shut down and removed. For \
-           more information, see the \"Deprecation Policy\" section of our \
-           Terms of Service (https://cloud.google.com/terms/) and the Google \
-           Cloud Platform Subject to the Deprecation Policy \
-           (https://cloud.google.com/terms/deprecation) documentation."]
+        (** Deprecated features are scheduled to be shut down and removed. For more information, see the "Deprecation Policy" section of our Terms of Service (https://cloud.google.com/terms/) and the Google Cloud Platform Subject to the Deprecation Policy (https://cloud.google.com/terms/deprecation) documentation. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -39,47 +34,23 @@ module Monitored_resource_descriptor_launch_stage : sig
   (** JSON codec. *)
 end
 
+(** An object that describes the schema of a MonitoredResource object using a type name and a set of labels. For example, the monitored resource descriptor for Google Compute Engine VM instances has a type of "gce_instance" and specifies the use of the labels "instance_id" and "zone" to identify particular VM instances.Different APIs can support different monitored resource types. APIs generally provide a list method that returns the monitored resource descriptors used by the API.
+
+@canonical Gcloud_monitoring_v3.Monitored_resource_descriptor *)
 module Monitored_resource_descriptor : sig
   type t = {
     description : string;
-        [@ocaml.doc
-          "Optional. A detailed description of the monitored resource type \
-           that might be used in documentation. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Optional. A detailed description of the monitored resource type that might be used in documentation. Absent or null in a response: [""], as an empty value. *)
     display_name : string;
-        [@ocaml.doc
-          "Optional. A concise name for the monitored resource type that might \
-           be displayed in user interfaces. It should be a Title Cased Noun \
-           Phrase, without any article or other determiners. For example, \
-           \"Google Cloud SQL Database\". Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Optional. A concise name for the monitored resource type that might be displayed in user interfaces. It should be a Title Cased Noun Phrase, without any article or other determiners. For example, "Google Cloud SQL Database". Absent or null in a response: [""], as an empty value. *)
     labels : Schemas_8372e663.Label_descriptor.t list;
-        [@ocaml.doc
-          "Required. A set of labels used to describe instances of this \
-           monitored resource type. For example, an individual Google Cloud \
-           SQL database is identified by values for the labels \"database_id\" \
-           and \"zone\"."]
+        (** Required. A set of labels used to describe instances of this monitored resource type. For example, an individual Google Cloud SQL database is identified by values for the labels "database_id" and "zone". *)
     launch_stage : Monitored_resource_descriptor_launch_stage.t;
         (** Optional. The launch stage of the monitored resource definition. *)
     name : string;
-        [@ocaml.doc
-          "Optional. The resource name of the monitored resource descriptor: \
-           \"projects/\\{project_id\\}/monitoredResourceDescriptors/\\{type\\}\" \
-           where \\{type\\} is the value of the type field in this object and \
-           \\{project_id\\} is a project ID that provides API-specific context \
-           for accessing the type. APIs that do not use project information \
-           can use the resource name format \
-           \"monitoredResourceDescriptors/\\{type\\}\". Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. The resource name of the monitored resource descriptor: "projects/\{project_id\}/monitoredResourceDescriptors/\{type\}" where \{type\} is the value of the type field in this object and \{project_id\} is a project ID that provides API-specific context for accessing the type. APIs that do not use project information can use the resource name format "monitoredResourceDescriptors/\{type\}". Absent or null in a response: [""], as an empty value. *)
     type_ : string;
-        [@ocaml.doc
-          "Required. The monitored resource type. For example, the type \
-           \"cloudsql_database\" represents databases in Google Cloud SQL. For \
-           a list of types, see Monitored resource types \
-           (https://cloud.google.com/monitoring/api/resources) and Logging \
-           resource types \
-           (https://cloud.google.com/logging/docs/api/v2/resource-list). \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The monitored resource type. For example, the type "cloudsql_database" represents databases in Google Cloud SQL. For a list of types, see Monitored resource types (https://cloud.google.com/monitoring/api/resources) and Logging resource types (https://cloud.google.com/logging/docs/api/v2/resource-list). Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -96,15 +67,6 @@ module Monitored_resource_descriptor : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "An object that describes the schema of a MonitoredResource object using a \
-   type name and a set of labels. For example, the monitored resource \
-   descriptor for Google Compute Engine VM instances has a type of \
-   \"gce_instance\" and specifies the use of the labels \"instance_id\" and \
-   \"zone\" to identify particular VM instances.Different APIs can support \
-   different monitored resource types. APIs generally provide a list method \
-   that returns the monitored resource descriptors used by the API.\n\n\
-   @canonical Gcloud_monitoring_v3.Monitored_resource_descriptor"]
 
 (** The ListMonitoredResourceDescriptors response.
 
@@ -112,11 +74,7 @@ end
 module List_monitored_resource_descriptors_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "If there are more results than have been returned, then this field \
-           is set to a non-empty value. To see the additional results, use \
-           that value as page_token in the next call to this method. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** If there are more results than have been returned, then this field is set to a non-empty value. To see the additional results, use that value as page_token in the next call to this method. Absent or null in a response: [""], as an empty value. *)
     resource_descriptors : Monitored_resource_descriptor.t list;
         (** The monitored resource descriptors that are available to this project and that match filter, if present. *)
   }

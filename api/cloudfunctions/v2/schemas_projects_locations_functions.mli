@@ -34,6 +34,9 @@ module Audit_log_config_log_type : sig
   (** JSON codec. *)
 end
 
+(** Provides the configuration for logging a type of permissions. Example: \{ "audit_log_configs": \[ \{ "log_type": "DATA_READ", "exempted_members": \[ "user:jose\@example.com" \] \}, \{ "log_type": "DATA_WRITE" \} \] \} This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose\@example.com from DATA_READ logging.
+
+@canonical Gcloud_cloudfunctions_v2.Audit_log_config *)
 module Audit_log_config : sig
   type t = {
     exempted_members : string list;
@@ -52,25 +55,16 @@ module Audit_log_config : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Provides the configuration for logging a type of permissions. Example: \\{ \
-   \"audit_log_configs\": \\[ \\{ \"log_type\": \"DATA_READ\", \
-   \"exempted_members\": \\[ \"user:jose\\@example.com\" \\] \\}, \\{ \
-   \"log_type\": \"DATA_WRITE\" \\} \\] \\} This enables 'DATA_READ' and \
-   'DATA_WRITE' logging, while exempting jose\\@example.com from DATA_READ \
-   logging.\n\n\
-   @canonical Gcloud_cloudfunctions_v2.Audit_log_config"]
 
+(** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both [allServices] and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: \{ "audit_configs": \[ \{ "service": "allServices", "audit_log_configs": \[ \{ "log_type": "DATA_READ", "exempted_members": \[ "user:jose\@example.com" \] \}, \{ "log_type": "DATA_WRITE" \}, \{ "log_type": "ADMIN_READ" \} \] \}, \{ "service": "sampleservice.googleapis.com", "audit_log_configs": \[ \{ "log_type": "DATA_READ" \}, \{ "log_type": "DATA_WRITE", "exempted_members": \[ "user:aliya\@example.com" \] \} \] \} \] \} For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts [jose@example.com] from DATA_READ logging, and [aliya@example.com] from DATA_WRITE logging.
+
+@canonical Gcloud_cloudfunctions_v2.Audit_config *)
 module Audit_config : sig
   type t = {
     audit_log_configs : Audit_log_config.t list;
         (** The configuration for logging of each type of permission. *)
     service : string;
-        [@ocaml.doc
-          "Specifies a service that will be enabled for audit logging. For \
-           example, [storage.googleapis.com], [cloudsql.googleapis.com]. \
-           [allServices] is a special value that covers all services. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Specifies a service that will be enabled for audit logging. For example, [storage.googleapis.com], [cloudsql.googleapis.com]. [allServices] is a special value that covers all services. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -80,26 +74,6 @@ module Audit_config : sig
     ?audit_log_configs:Audit_log_config.t list -> ?service:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Specifies the audit configuration for a service. The configuration \
-   determines which permission types are logged, and what identities, if any, \
-   are exempted from logging. An AuditConfig must have one or more \
-   AuditLogConfigs. If there are AuditConfigs for both [allServices] and a \
-   specific service, the union of the two AuditConfigs is used for that \
-   service: the log_types specified in each AuditConfig are enabled, and the \
-   exempted_members in each AuditLogConfig are exempted. Example Policy with \
-   multiple AuditConfigs: \\{ \"audit_configs\": \\[ \\{ \"service\": \
-   \"allServices\", \"audit_log_configs\": \\[ \\{ \"log_type\": \
-   \"DATA_READ\", \"exempted_members\": \\[ \"user:jose\\@example.com\" \\] \
-   \\}, \\{ \"log_type\": \"DATA_WRITE\" \\}, \\{ \"log_type\": \"ADMIN_READ\" \
-   \\} \\] \\}, \\{ \"service\": \"sampleservice.googleapis.com\", \
-   \"audit_log_configs\": \\[ \\{ \"log_type\": \"DATA_READ\" \\}, \\{ \
-   \"log_type\": \"DATA_WRITE\", \"exempted_members\": \\[ \
-   \"user:aliya\\@example.com\" \\] \\} \\] \\} \\] \\} For sampleservice, \
-   this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also \
-   exempts [jose@example.com] from DATA_READ logging, and [aliya@example.com] \
-   from DATA_WRITE logging.\n\n\
-   @canonical Gcloud_cloudfunctions_v2.Audit_config"]
 
 (** Security patches are applied automatically to the runtime without requiring the function to be redeployed.
 
@@ -112,29 +86,19 @@ module Automatic_update_policy : sig
   (** JSON codec. *)
 end
 
+(** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information.
+
+@canonical Gcloud_cloudfunctions_v2.Expr *)
 module Expr : sig
   type t = {
     description : string;
-        [@ocaml.doc
-          "Optional. Description of the expression. This is a longer text \
-           which describes the expression, e.g. when hovered over it in a UI. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. Absent or null in a response: [""], as an empty value. *)
     expression : string;
-        [@ocaml.doc
-          "Textual representation of an expression in Common Expression \
-           Language syntax. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Textual representation of an expression in Common Expression Language syntax. Absent or null in a response: [""], as an empty value. *)
     location : string;
-        [@ocaml.doc
-          "Optional. String indicating the location of the expression for \
-           error reporting, e.g. a file name and a position in the file. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. Absent or null in a response: [""], as an empty value. *)
     title : string;
-        [@ocaml.doc
-          "Optional. Title for the expression, i.e. a short string describing \
-           its purpose. This can be used e.g. in UIs which allow to enter the \
-           expression. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -149,24 +113,6 @@ module Expr : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Represents a textual expression in the Common Expression Language (CEL) \
-   syntax. CEL is a C-like expression language. The syntax and semantics of \
-   CEL are documented at https://github.com/google/cel-spec. Example \
-   (Comparison): title: \"Summary size limit\" description: \"Determines if a \
-   summary is less than 100 chars\" expression: \"document.summary.size() < \
-   100\" Example (Equality): title: \"Requestor is owner\" description: \
-   \"Determines if requestor is the document owner\" expression: \
-   \"document.owner == request.auth.claims.email\" Example (Logic): title: \
-   \"Public documents\" description: \"Determine whether the document should \
-   be publicly visible\" expression: \"document.type != 'private' && \
-   document.type != 'internal'\" Example (Data Manipulation): title: \
-   \"Notification string\" description: \"Create a notification string with a \
-   timestamp.\" expression: \"'New message received at ' + \
-   string(document.create_time)\" The exact variables and functions that may \
-   be referenced within an expression are determined by the service that \
-   evaluates it. See the service documentation for additional information.\n\n\
-   @canonical Gcloud_cloudfunctions_v2.Expr"]
 
 (** Associates [members], or principals, with a [role].
 
@@ -178,14 +124,7 @@ module Binding : sig
     members : string list;
         (** Specifies the principals requesting access for a Google Cloud resource. [members] can have the following values: * [allUsers]: A special identifier that represents anyone who is on the internet; with or without a Google account. * [allAuthenticatedUsers]: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * [user:{emailid}]: An email address that represents a specific Google account. For example, [alice@example.com] . * [serviceAccount:{emailid}]: An email address that represents a Google service account. For example, [my-other-app@appspot.gserviceaccount.com]. * [serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]]: An identifier for a {{:https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts} Kubernetes service account}. For example, [my-project.svc.id.goog[my-namespace/my-kubernetes-sa]]. * [group:{emailid}]: An email address that represents a Google group. For example, [admins@example.com]. * [domain:{domain}]: The G Suite domain (primary) that represents all the users of that domain. For example, [google.com] or [example.com]. * [principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}]: A single identity in a workforce identity pool. * [principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}]: All workforce identities in a group. * [principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}]: All workforce identities with a specific attribute value. * [principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*]: All identities in a workforce identity pool. * [principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}]: A single identity in a workload identity pool. * [principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}]: A workload identity pool group. * [principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}]: All identities in a workload identity pool with a certain attribute. * [principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*]: All identities in a workload identity pool. * [deleted:user:{emailid}?uid={uniqueid}]: An email address (plus unique identifier) representing a user that has been recently deleted. For example, [alice@example.com?uid=123456789012345678901]. If the user is recovered, this value reverts to [user:{emailid}] and the recovered user retains the role in the binding. * [deleted:serviceAccount:{emailid}?uid={uniqueid}]: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, [my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901]. If the service account is undeleted, this value reverts to [serviceAccount:{emailid}] and the undeleted service account retains the role in the binding. * [deleted:group:{emailid}?uid={uniqueid}]: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, [admins@example.com?uid=123456789012345678901]. If the group is recovered, this value reverts to [group:{emailid}] and the recovered group retains the role in the binding. * [deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}]: Deleted single identity in a workforce identity pool. For example, [deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value]. *)
     role : string;
-        [@ocaml.doc
-          "Role that is assigned to the list of [members], or principals. For \
-           example, [roles/viewer], [roles/editor], or [roles/owner]. For an \
-           overview of the IAM roles and permissions, see the \
-           {{:https://cloud.google.com/iam/docs/roles-overview} IAM \
-           documentation}. For a list of the available pre-defined roles, see \
-           {{:https://cloud.google.com/iam/docs/understanding-roles} here}. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Role that is assigned to the list of [members], or principals. For example, [roles/viewer], [roles/editor], or [roles/owner]. For an overview of the IAM roles and permissions, see the {{:https://cloud.google.com/iam/docs/roles-overview} IAM documentation}. For a list of the available pre-defined roles, see {{:https://cloud.google.com/iam/docs/understanding-roles} here}. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -224,10 +163,7 @@ end
 module On_deploy_update_policy : sig
   type t = {
     runtime_version : string;
-        [@ocaml.doc
-          "Output only. contains the runtime version which was used during \
-           latest function deployment. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Output only. contains the runtime version which was used during latest function deployment. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -246,21 +182,11 @@ module Repo_source : sig
         (** Regex matching branches to build. The syntax of the regular expressions accepted is the syntax accepted by RE2 and described at https://github.com/google/re2/wiki/Syntax *)
     commit_sha : string option;  (** Explicit commit SHA to build. *)
     dir : string;
-        [@ocaml.doc
-          "Directory, relative to the source root, in which to run the build. \
-           This must be a relative path. If a step's [dir] is specified and is \
-           an absolute path, this value is ignored for that step's execution. \
-           eg. helloworld (no leading slash allowed) Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Directory, relative to the source root, in which to run the build. This must be a relative path. If a step's [dir] is specified and is an absolute path, this value is ignored for that step's execution. eg. helloworld (no leading slash allowed) Absent or null in a response: [""], as an empty value. *)
     project_id : string;
-        [@ocaml.doc
-          "ID of the project that owns the Cloud Source Repository. If \
-           omitted, the project ID requesting the build is assumed. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** ID of the project that owns the Cloud Source Repository. If omitted, the project ID requesting the build is assumed. Absent or null in a response: [""], as an empty value. *)
     repo_name : string;
-        [@ocaml.doc
-          "Name of the Cloud Source Repository. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Name of the Cloud Source Repository. Absent or null in a response: [""], as an empty value. *)
     tag_name : string option;
         (** Regex matching tags to build. The syntax of the regular expressions accepted is the syntax accepted by RE2 and described at https://github.com/google/re2/wiki/Syntax *)
   }
@@ -286,24 +212,13 @@ end
 module Storage_source : sig
   type t = {
     bucket : string;
-        [@ocaml.doc
-          "Google Cloud Storage bucket containing the source (see \
-           {{:https://cloud.google.com/storage/docs/bucket-naming#requirements} \
-           Bucket Name Requirements}). Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Google Cloud Storage bucket containing the source (see {{:https://cloud.google.com/storage/docs/bucket-naming#requirements} Bucket Name Requirements}). Absent or null in a response: [""], as an empty value. *)
     generation : int64;
         (** Google Cloud Storage generation for the object. If the generation is omitted, the latest generation will be used. *)
     object_ : string;
-        [@ocaml.doc
-          "Google Cloud Storage object containing the source. This object must \
-           be a gzipped archive file ([.tar.gz]) containing source to build. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Google Cloud Storage object containing the source. This object must be a gzipped archive file ([.tar.gz]) containing source to build. Absent or null in a response: [""], as an empty value. *)
     source_upload_url : string;
-        [@ocaml.doc
-          "When the specified storage bucket is a 1st gen function uploard url \
-           bucket, this field should be set as the generated upload url for \
-           1st gen deployment. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** When the specified storage bucket is a 1st gen function uploard url bucket, this field should be set as the generated upload url for 1st gen deployment. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -350,9 +265,7 @@ end
 module Source_provenance : sig
   type t = {
     git_uri : string;
-        [@ocaml.doc
-          "A copy of the build's [source.git_uri], if exists, with any commits \
-           resolved. Absent or null in a response: [\"\"], as an empty value."]
+        (** A copy of the build's [source.git_uri], if exists, with any commits resolved. Absent or null in a response: [""], as an empty value. *)
     resolved_repo_source : Repo_source.t option;
         (** A copy of the build's [source.repo_source], if exists, with any revisions resolved. *)
     resolved_storage_source : Storage_source.t option;
@@ -379,70 +292,30 @@ module Build_config : sig
     automatic_update_policy : Automatic_update_policy.t option;
         (** Security patches are applied automatically to the runtime without requiring the function to be redeployed. *)
     build : string;
-        [@ocaml.doc
-          "Output only. The Cloud Build name of the latest successful \
-           deployment of the function. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Output only. The Cloud Build name of the latest successful deployment of the function. Absent or null in a response: [""], as an empty value. *)
     docker_registry : Build_config_docker_registry.t;
         (** Docker Registry to use for this deployment. This configuration is only applicable to 1st Gen functions, 2nd Gen functions can only use Artifact Registry. Deprecated: as of March 2025, [CONTAINER_REGISTRY] option is no longer available in response to Container Registry's deprecation: https://cloud.google.com/artifact-registry/docs/transition/transition-from-gcr Please use Artifact Registry instead, which is the default choice. If unspecified, it defaults to [ARTIFACT_REGISTRY]. If [docker_repository] field is specified, this field should either be left unspecified or set to [ARTIFACT_REGISTRY].
 
 {b Deprecated.} *)
     docker_repository : string;
-        [@ocaml.doc
-          "Repository in Artifact Registry to which the function docker image \
-           will be pushed after it is built by Cloud Build. If specified by \
-           user, it is created and managed by user with a customer managed \
-           encryption key. Otherwise, GCF will create and use a repository \
-           named 'gcf-artifacts' for every deployed region. It must match the \
-           pattern \
-           [projects/{project}/locations/{location}/repositories/{repository}]. \
-           Repository format must be 'DOCKER'. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Repository in Artifact Registry to which the function docker image will be pushed after it is built by Cloud Build. If specified by user, it is created and managed by user with a customer managed encryption key. Otherwise, GCF will create and use a repository named 'gcf-artifacts' for every deployed region. It must match the pattern [projects/{project}/locations/{location}/repositories/{repository}]. Repository format must be 'DOCKER'. Absent or null in a response: [""], as an empty value. *)
     entry_point : string;
-        [@ocaml.doc
-          "The name of the function (as defined in source code) that will be \
-           executed. Defaults to the resource name suffix, if not specified. \
-           For backward compatibility, if function with given name is not \
-           found, then the system will try to use function named \"function\". \
-           For Node.js this is name of a function exported by the module \
-           specified in [source_location]. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The name of the function (as defined in source code) that will be executed. Defaults to the resource name suffix, if not specified. For backward compatibility, if function with given name is not found, then the system will try to use function named "function". For Node.js this is name of a function exported by the module specified in [source_location]. Absent or null in a response: [""], as an empty value. *)
     environment_variables : string Gcloud_runtime.String_map.t;
         (** User-provided build-time environment variables for the function *)
     on_deploy_update_policy : On_deploy_update_policy.t option;
         (** Security patches are only applied when a function is redeployed. *)
     runtime : string;
-        [@ocaml.doc
-          "The runtime in which to run the function. Required when deploying a \
-           new function, optional when updating an existing function. For a \
-           complete list of possible choices, see the \
-           {{:https://cloud.google.com/sdk/gcloud/reference/functions/deploy#--runtime} \
-           [gcloud] command reference}. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** The runtime in which to run the function. Required when deploying a new function, optional when updating an existing function. For a complete list of possible choices, see the {{:https://cloud.google.com/sdk/gcloud/reference/functions/deploy#--runtime} [gcloud] command reference}. Absent or null in a response: [""], as an empty value. *)
     service_account : string;
-        [@ocaml.doc
-          "Service account to be used for building the container. The format \
-           of this field is \
-           [projects/{projectId}/serviceAccounts/{serviceAccountEmail}]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Service account to be used for building the container. The format of this field is [projects/{projectId}/serviceAccounts/{serviceAccountEmail}]. Absent or null in a response: [""], as an empty value. *)
     source : Source.t option;  (** The location of the function source code. *)
     source_provenance : Source_provenance.t option;
         (** Output only. A permanent fixed identifier for source. *)
     source_token : string option;
         (** An identifier for Firebase function sources. Disclaimer: This field is only supported for Firebase function deployments. *)
     worker_pool : string;
-        [@ocaml.doc
-          "Name of the Cloud Build private pool that should be used to build \
-           the function. The format of this field is \
-           [projects/{project}/locations/{region}/workerPools/{workerPool}] \
-           where \\{project\\} and \\{region\\} are the project id and region \
-           respectively where the worker pool is defined and \\{workerPool\\} \
-           is the short name of the worker pool. If the project id is not the \
-           same as the function, then the Cloud Functions Service Agent \
-           (service-\\@gcf-admin-robot.iam.gserviceaccount.com) must be \
-           granted the role Cloud Build Custom Workers Builder \
-           (roles/cloudbuild.customworkers.builder) in the project. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Name of the Cloud Build private pool that should be used to build the function. The format of this field is [projects/{project}/locations/{region}/workerPools/{workerPool}] where \{project\} and \{region\} are the project id and region respectively where the worker pool is defined and \{workerPool\} is the short name of the worker pool. If the project id is not the same as the function, then the Cloud Functions Service Agent (service-\@gcf-admin-robot.iam.gserviceaccount.com) must be granted the role Cloud Build Custom Workers Builder (roles/cloudbuild.customworkers.builder) in the project. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -473,16 +346,7 @@ end
 module Build_config_overrides : sig
   type t = {
     runtime : string option;
-        [@ocaml.doc
-          "Optional. Specifies the desired runtime for the new Cloud Run \
-           function. (e.g., [\"nodejs20\"], [\"python312\"]). Constraints: 1. \
-           This field CANNOT be used to change the runtime language (e.g., \
-           from [NODEJS] to [PYTHON]). The backend will enforce this. 2. This \
-           field can ONLY be used to upgrade the runtime version (e.g., \
-           [nodejs18] to [nodejs20]). Downgrading the version is not \
-           permitted. The backend will validate the version change. If \
-           provided and valid, this overrides the runtime of the Gen1 \
-           function."]
+        (** Optional. Specifies the desired runtime for the new Cloud Run function. (e.g., ["nodejs20"], ["python312"]). Constraints: 1. This field CANNOT be used to change the runtime language (e.g., from [NODEJS] to [PYTHON]). The backend will enforce this. 2. This field can ONLY be used to upgrade the runtime version (e.g., [nodejs18] to [nodejs20]). Downgrading the version is not permitted. The backend will validate the version change. If provided and valid, this overrides the runtime of the Gen1 function. *)
   }
 
   val jsont : t Jsont.t
@@ -552,20 +416,11 @@ end
 module Event_filter : sig
   type t = {
     attribute : string;
-        [@ocaml.doc
-          "Required. The name of a CloudEvents attribute. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Required. The name of a CloudEvents attribute. Absent or null in a response: [""], as an empty value. *)
     operator : string;
-        [@ocaml.doc
-          "Optional. The operator used for matching the events with the value \
-           of the filter. If not specified, only events that have an exact \
-           key-value pair specified in the filter are matched. The only \
-           allowed value is [match-path-pattern]. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. The operator used for matching the events with the value of the filter. If not specified, only events that have an exact key-value pair specified in the filter are matched. The only allowed value is [match-path-pattern]. Absent or null in a response: [""], as an empty value. *)
     value : string;
-        [@ocaml.doc
-          "Required. The value for the attribute. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Required. The value for the attribute. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -602,58 +457,22 @@ end
 module Event_trigger : sig
   type t = {
     channel : string;
-        [@ocaml.doc
-          "Optional. The name of the channel associated with the trigger in \
-           [projects/{project}/locations/{location}/channels/{channel}] \
-           format. You must provide a channel to receive events from Eventarc \
-           SaaS partners. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Optional. The name of the channel associated with the trigger in [projects/{project}/locations/{location}/channels/{channel}] format. You must provide a channel to receive events from Eventarc SaaS partners. Absent or null in a response: [""], as an empty value. *)
     event_filters : Event_filter.t list;  (** Criteria used to filter events. *)
     event_type : string;
-        [@ocaml.doc
-          "Required. The type of event to observe. For example: \
-           [google.cloud.audit.log.v1.written] or \
-           [google.cloud.pubsub.topic.v1.messagePublished]. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Required. The type of event to observe. For example: [google.cloud.audit.log.v1.written] or [google.cloud.pubsub.topic.v1.messagePublished]. Absent or null in a response: [""], as an empty value. *)
     pubsub_topic : string;
-        [@ocaml.doc
-          "Optional. The name of a Pub/Sub topic in the same project that will \
-           be used as the transport topic for the event delivery. Format: \
-           [projects/{project}/topics/{topic}]. This is only valid for events \
-           of type [google.cloud.pubsub.topic.v1.messagePublished]. The topic \
-           provided here will not be deleted at function deletion. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Optional. The name of a Pub/Sub topic in the same project that will be used as the transport topic for the event delivery. Format: [projects/{project}/topics/{topic}]. This is only valid for events of type [google.cloud.pubsub.topic.v1.messagePublished]. The topic provided here will not be deleted at function deletion. Absent or null in a response: [""], as an empty value. *)
     retry_policy : Event_trigger_retry_policy.t;
         (** Optional. If unset, then defaults to ignoring failures (i.e. not retrying them). *)
     service : string;
-        [@ocaml.doc
-          "Optional. The hostname of the service that 1st Gen function should \
-           be observed. If no string is provided, the default service \
-           implementing the API will be used. For example, \
-           [storage.googleapis.com] is the default for all event types in the \
-           [google.storage] namespace. The field is only applicable to 1st Gen \
-           functions. Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. The hostname of the service that 1st Gen function should be observed. If no string is provided, the default service implementing the API will be used. For example, [storage.googleapis.com] is the default for all event types in the [google.storage] namespace. The field is only applicable to 1st Gen functions. Absent or null in a response: [""], as an empty value. *)
     service_account_email : string;
-        [@ocaml.doc
-          "Optional. The email of the trigger's service account. The service \
-           account must have permission to invoke Cloud Run services, the \
-           permission is [run.routes.invoke]. If empty, defaults to the \
-           Compute Engine default service account: \
-           [{project_number}-compute@developer.gserviceaccount.com]. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Optional. The email of the trigger's service account. The service account must have permission to invoke Cloud Run services, the permission is [run.routes.invoke]. If empty, defaults to the Compute Engine default service account: [{project_number}-compute@developer.gserviceaccount.com]. Absent or null in a response: [""], as an empty value. *)
     trigger : string;
-        [@ocaml.doc
-          "Output only. The resource name of the Eventarc trigger. The format \
-           of this field is \
-           [projects/{project}/locations/{region}/triggers/{trigger}]. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Output only. The resource name of the Eventarc trigger. The format of this field is [projects/{project}/locations/{region}/triggers/{trigger}]. Absent or null in a response: [""], as an empty value. *)
     trigger_region : string;
-        [@ocaml.doc
-          "The region that the trigger will be in. The trigger will only \
-           receive events originating in this region. It can be the same \
-           region as the function, a different region or multi-region, or the \
-           global region. If not provided, defaults to the same region as the \
-           function. Absent or null in a response: [\"\"], as an empty value."]
+        (** The region that the trigger will be in. The trigger will only receive events originating in this region. It can be the same region as the function, a different region or multi-region, or the global region. If not provided, defaults to the same region as the function. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -745,26 +564,13 @@ end
 module Secret_env_var : sig
   type t = {
     key : string;
-        [@ocaml.doc
-          "Name of the environment variable. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Name of the environment variable. Absent or null in a response: [""], as an empty value. *)
     project_id : string;
-        [@ocaml.doc
-          "Project identifier (preferably project number but can also be the \
-           project ID) of the project that contains the secret. If not set, it \
-           is assumed that the secret is in the same project as the function. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Project identifier (preferably project number but can also be the project ID) of the project that contains the secret. If not set, it is assumed that the secret is in the same project as the function. Absent or null in a response: [""], as an empty value. *)
     secret : string;
-        [@ocaml.doc
-          "Name of the secret in secret manager (not the full resource name). \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Name of the secret in secret manager (not the full resource name). Absent or null in a response: [""], as an empty value. *)
     version : string;
-        [@ocaml.doc
-          "Version of the secret (version number or the string 'latest'). It \
-           is recommended to use a numeric version for secret environment \
-           variables as any updates to the secret value is not reflected until \
-           new instances start. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Version of the secret (version number or the string 'latest'). It is recommended to use a numeric version for secret environment variables as any updates to the secret value is not reflected until new instances start. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -786,19 +592,9 @@ end
 module Secret_version : sig
   type t = {
     path : string;
-        [@ocaml.doc
-          "Relative path of the file under the mount path where the secret \
-           value for this version will be fetched and made available. For \
-           example, setting the mount_path as '/etc/secrets' and path as \
-           [secret_foo] would mount the secret value file at \
-           [/etc/secrets/secret_foo]. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Relative path of the file under the mount path where the secret value for this version will be fetched and made available. For example, setting the mount_path as '/etc/secrets' and path as [secret_foo] would mount the secret value file at [/etc/secrets/secret_foo]. Absent or null in a response: [""], as an empty value. *)
     version : string;
-        [@ocaml.doc
-          "Version of the secret (version number or the string 'latest'). It \
-           is preferable to use [latest] version with secret volumes as secret \
-           value changes are reflected immediately. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Version of the secret (version number or the string 'latest'). It is preferable to use [latest] version with secret volumes as secret value changes are reflected immediately. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -814,23 +610,11 @@ end
 module Secret_volume : sig
   type t = {
     mount_path : string;
-        [@ocaml.doc
-          "The path within the container to mount the secret volume. For \
-           example, setting the mount_path as [/etc/secrets] would mount the \
-           secret value files under the [/etc/secrets] directory. This \
-           directory will also be completely shadowed and unavailable to mount \
-           any other secrets. Recommended mount path: /etc/secrets Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** The path within the container to mount the secret volume. For example, setting the mount_path as [/etc/secrets] would mount the secret value files under the [/etc/secrets] directory. This directory will also be completely shadowed and unavailable to mount any other secrets. Recommended mount path: /etc/secrets Absent or null in a response: [""], as an empty value. *)
     project_id : string;
-        [@ocaml.doc
-          "Project identifier (preferably project number but can also be the \
-           project ID) of the project that contains the secret. If not set, it \
-           is assumed that the secret is in the same project as the function. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Project identifier (preferably project number but can also be the project ID) of the project that contains the secret. If not set, it is assumed that the secret is in the same project as the function. Absent or null in a response: [""], as an empty value. *)
     secret : string;
-        [@ocaml.doc
-          "Name of the secret in secret manager (not the full resource name). \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Name of the secret in secret manager (not the full resource name). Absent or null in a response: [""], as an empty value. *)
     versions : Secret_version.t list;
         (** List of secret versions to mount for this secret. If empty, the [latest] version of the secret will be made available in a file named after the secret under the mount point. *)
   }
@@ -900,26 +684,11 @@ module Service_config : sig
     all_traffic_on_latest_revision : bool;
         (** Whether 100% of traffic is routed to the latest revision. On CreateFunction and UpdateFunction, when set to true, the revision being deployed will serve 100% of traffic, ignoring any traffic split settings, if any. On GetFunction, true will be returned if the latest revision is serving 100% of traffic. *)
     available_cpu : string;
-        [@ocaml.doc
-          "The number of CPUs used in a single container instance. Default \
-           value is calculated from available memory. Supports the same values \
-           as Cloud Run, see \
-           https://cloud.google.com/run/docs/reference/rest/v1/Container#resourcerequirements \
-           Example: \"1\" indicates 1 vCPU Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The number of CPUs used in a single container instance. Default value is calculated from available memory. Supports the same values as Cloud Run, see https://cloud.google.com/run/docs/reference/rest/v1/Container#resourcerequirements Example: "1" indicates 1 vCPU Absent or null in a response: [""], as an empty value. *)
     available_memory : string;
-        [@ocaml.doc
-          "The amount of memory available for a function. Defaults to 256M. \
-           Supported units are k, M, G, Mi, Gi. If no unit is supplied the \
-           value is interpreted as bytes. See \
-           https://github.com/kubernetes/kubernetes/blob/master/staging/src/k8s.io/apimachinery/pkg/api/resource/quantity.go \
-           a full description. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The amount of memory available for a function. Defaults to 256M. Supported units are k, M, G, Mi, Gi. If no unit is supplied the value is interpreted as bytes. See https://github.com/kubernetes/kubernetes/blob/master/staging/src/k8s.io/apimachinery/pkg/api/resource/quantity.go a full description. Absent or null in a response: [""], as an empty value. *)
     binary_authorization_policy : string;
-        [@ocaml.doc
-          "Optional. The binary authorization policy to be checked when \
-           deploying the Cloud Run service. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Optional. The binary authorization policy to be checked when deploying the Cloud Run service. Absent or null in a response: [""], as an empty value. *)
     direct_vpc_egress : Service_config_direct_vpc_egress.t option;
         (** Optional. Egress settings for direct VPC. If not provided, it defaults to VPC_EGRESS_PRIVATE_RANGES_ONLY. *)
     direct_vpc_network_interface : Direct_vpc_network_interface.t list option;
@@ -935,37 +704,22 @@ module Service_config : sig
     min_instance_count : int;
         (** The limit on the minimum number of function instances that may coexist at a given time. Function instances are kept in idle state for a short period after they finished executing the request to reduce cold start time for subsequent requests. Setting a minimum instance count will ensure that the given number of instances are kept running in idle state always. This can help with cold start times when jump in incoming request count occurs after the idle instance would have been stopped in the default case. *)
     revision : string;
-        [@ocaml.doc
-          "Output only. The name of service revision. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. The name of service revision. Absent or null in a response: [""], as an empty value. *)
     secret_environment_variables : Secret_env_var.t list;
         (** Secret environment variables configuration. *)
     secret_volumes : Secret_volume.t list;  (** Secret volumes configuration. *)
     security_level : Service_config_security_level.t;
         (** Security level configure whether the function only accepts https. This configuration is only applicable to 1st Gen functions with Http trigger. By default https is optional for 1st Gen functions; 2nd Gen functions are https ONLY. *)
     service : string;
-        [@ocaml.doc
-          "Output only. Name of the service associated with a Function. The \
-           format of this field is \
-           [projects/{project}/locations/{region}/services/{service}] Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Output only. Name of the service associated with a Function. The format of this field is [projects/{project}/locations/{region}/services/{service}] Absent or null in a response: [""], as an empty value. *)
     service_account_email : string;
-        [@ocaml.doc
-          "The email of the service's service account. If empty, defaults to \
-           [{project_number}-compute@developer.gserviceaccount.com]. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** The email of the service's service account. If empty, defaults to [{project_number}-compute@developer.gserviceaccount.com]. Absent or null in a response: [""], as an empty value. *)
     timeout_seconds : int;
         (** The function execution timeout. Execution is considered failed and can be terminated if the function is not completed at the end of the timeout period. Defaults to 60 seconds. *)
     uri : string;
-        [@ocaml.doc
-          "Output only. URI of the Service deployed. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. URI of the Service deployed. Absent or null in a response: [""], as an empty value. *)
     vpc_connector : string;
-        [@ocaml.doc
-          "The Serverless VPC Access connector that this cloud function can \
-           connect to. The format of this field is \
-           [projects/*/locations/*/connectors/*]. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The Serverless VPC Access connector that this cloud function can connect to. The format of this field is [projects/*/locations/*/connectors/*]. Absent or null in a response: [""], as an empty value. *)
     vpc_connector_egress_settings :
       Service_config_vpc_connector_egress_settings.t;
         (** The egress settings for the connector, controlling what traffic is diverted through it. *)
@@ -1056,14 +810,10 @@ end
 module State_message : sig
   type t = {
     message : string;
-        [@ocaml.doc
-          "The message. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The message. Absent or null in a response: [""], as an empty value. *)
     severity : State_message_severity.t;  (** Severity of the state message. *)
     type_ : string;
-        [@ocaml.doc
-          "One-word CamelCase type of the state message. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** One-word CamelCase type of the state message. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -1163,26 +913,17 @@ module Function : sig
     create_time : Ptime.t option;
         (** Output only. The create timestamp of a Cloud Function. This is only applicable to 2nd Gen functions. *)
     description : string;
-        [@ocaml.doc
-          "User-provided description of a function. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** User-provided description of a function. Absent or null in a response: [""], as an empty value. *)
     environment : Function_environment.t;
         (** Describe whether the function is 1st Gen or 2nd Gen. *)
     event_trigger : Event_trigger.t option;
         (** An Eventarc trigger managed by Google Cloud Functions that fires events in response to a condition in another service. *)
     kms_key_name : string;
-        [@ocaml.doc
-          "Resource name of a KMS crypto key (managed by the user) used to \
-           encrypt/decrypt function resources. It must match the pattern \
-           [projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Resource name of a KMS crypto key (managed by the user) used to encrypt/decrypt function resources. It must match the pattern [projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}]. Absent or null in a response: [""], as an empty value. *)
     labels : string Gcloud_runtime.String_map.t;
         (** Labels associated with this Cloud Function. *)
     name : string;
-        [@ocaml.doc
-          "A user-defined name of the function. Function names must be unique \
-           globally and match pattern [projects/*/locations/*/functions/*] \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** A user-defined name of the function. Function names must be unique globally and match pattern [projects/*/locations/*/functions/*] Absent or null in a response: [""], as an empty value. *)
     satisfies_pzi : bool option;  (** Output only. Reserved for future use. *)
     satisfies_pzs : bool;  (** Output only. Reserved for future use. *)
     service_config : Service_config.t option;
@@ -1195,9 +936,7 @@ module Function : sig
     upgrade_info : Upgrade_info.t option;
         (** Output only. UpgradeInfo for this Cloud Function *)
     url : string;
-        [@ocaml.doc
-          "Output only. The deployed url for the function. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. The deployed url for the function. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -1242,10 +981,7 @@ end
 module Generate_download_url_response : sig
   type t = {
     download_url : string;
-        [@ocaml.doc
-          "The generated Google Cloud Storage signed URL that should be used \
-           for function source code download. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The generated Google Cloud Storage signed URL that should be used for function source code download. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -1283,21 +1019,7 @@ module Generate_upload_url_request : sig
     environment : Generate_upload_url_request_environment.t;
         (** The function environment the generated upload url will be used for. The upload url for 2nd Gen functions can also be used for 1st gen functions, but not vice versa. If not specified, 2nd generation-style upload URLs are generated. *)
     kms_key_name : string;
-        [@ocaml.doc
-          "Resource name of a KMS crypto key (managed by the user) used to \
-           encrypt/decrypt function source code objects in intermediate Cloud \
-           Storage buckets. When you generate an upload url and upload your \
-           source code, it gets copied to an intermediate Cloud Storage \
-           bucket. The source code is then copied to a versioned directory in \
-           the sources bucket in the consumer project during the function \
-           deployment. It must match the pattern \
-           [projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}]. \
-           The Google Cloud Functions service account \
-           (service-\\{project_number\\}\\@gcf-admin-robot.iam.gserviceaccount.com) \
-           must be granted the role 'Cloud KMS CryptoKey Encrypter/Decrypter \
-           (roles/cloudkms.cryptoKeyEncrypterDecrypter)' on the \
-           Key/KeyRing/Project/Organization (least access preferred). Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Resource name of a KMS crypto key (managed by the user) used to encrypt/decrypt function source code objects in intermediate Cloud Storage buckets. When you generate an upload url and upload your source code, it gets copied to an intermediate Cloud Storage bucket. The source code is then copied to a versioned directory in the sources bucket in the consumer project during the function deployment. It must match the pattern [projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}]. The Google Cloud Functions service account (service-\{project_number\}\@gcf-admin-robot.iam.gserviceaccount.com) must be granted the role 'Cloud KMS CryptoKey Encrypter/Decrypter (roles/cloudkms.cryptoKeyEncrypterDecrypter)' on the Key/KeyRing/Project/Organization (least access preferred). Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -1319,11 +1041,7 @@ module Generate_upload_url_response : sig
     storage_source : Storage_source.t option;
         (** The location of the source code in the upload bucket. Once the archive is uploaded using the [upload_url] use this field to set the [function.build_config.source.storage_source] during CreateFunction and UpdateFunction. Generation defaults to 0, as Cloud Storage provides a new generation only upon uploading a new object or version of an object. *)
     upload_url : string;
-        [@ocaml.doc
-          "The generated Google Cloud Storage signed URL that should be used \
-           for a function source code upload. The uploaded file should be a \
-           zip archive which contains a function. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The generated Google Cloud Storage signed URL that should be used for a function source code upload. The uploaded file should be a zip archive which contains a function. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -1340,10 +1058,7 @@ module List_functions_response : sig
   type t = {
     functions : Function.t list;  (** The functions that match the request. *)
     next_page_token : string;
-        [@ocaml.doc
-          "A token, which can be sent as [page_token] to retrieve the next \
-           page. If this field is omitted, there are no subsequent pages. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** A token, which can be sent as [page_token] to retrieve the next page. If this field is omitted, there are no subsequent pages. Absent or null in a response: [""], as an empty value. *)
     unreachable : string list;
         (** Locations that could not be reached. The response does not include any functions from these locations. *)
   }
@@ -1360,6 +1075,9 @@ module List_functions_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A [Policy] is a collection of [bindings]. A [binding] binds one or more [members], or principals, to a single [role]. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A [role] is a named list of permissions; each [role] can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a [binding] can also specify a [condition], which is a logical expression that allows access to a resource only if the expression evaluates to [true]. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the {{:https://cloud.google.com/iam/help/conditions/resource-policies} IAM documentation}. {b JSON example:} [{ "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 }] {b YAML example:} [bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3] For a description of IAM and its features, see the {{:https://cloud.google.com/iam/docs/} IAM documentation}.
+
+@canonical Gcloud_cloudfunctions_v2.Policy *)
 module Policy : sig
   type t = {
     audit_configs : Audit_config.t list;
@@ -1367,20 +1085,7 @@ module Policy : sig
     bindings : Binding.t list;
         (** Associates a list of [members], or principals, with a [role]. Optionally, may specify a [condition] that determines how and when the [bindings] are applied. Each of the [bindings] must contain at least one principal. The [bindings] in a [Policy] can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the [bindings] grant 50 different roles to [user:alice@example.com], and not to any other principal, then you can add another 1,450 principals to the [bindings] in the [Policy]. *)
     etag : string;
-        [@ocaml.doc
-          "[etag] is used for optimistic concurrency control as a way to help \
-           prevent simultaneous updates of a policy from overwriting each \
-           other. It is strongly suggested that systems make use of the [etag] \
-           in the read-modify-write cycle to perform policy updates in order \
-           to avoid race conditions: An [etag] is returned in the response to \
-           [getIamPolicy], and systems are expected to put that etag in the \
-           request to [setIamPolicy] to ensure that their change will be \
-           applied to the same version of the policy. {b Important:} If you \
-           use IAM Conditions, you must include the [etag] field whenever you \
-           call [setIamPolicy]. If you omit this field, then IAM allows you to \
-           overwrite a version [3] policy with a version [1] policy, and all \
-           of the conditions in the version [3] policy are lost. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** [etag] is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the [etag] in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An [etag] is returned in the response to [getIamPolicy], and systems are expected to put that etag in the request to [setIamPolicy] to ensure that their change will be applied to the same version of the policy. {b Important:} If you use IAM Conditions, you must include the [etag] field whenever you call [setIamPolicy]. If you omit this field, then IAM allows you to overwrite a version [3] policy with a version [1] policy, and all of the conditions in the version [3] policy are lost. Absent or null in a response: [""], as an empty value. *)
     version : int;
         (** Specifies the format of the policy. Valid values are [0], [1], and [3]. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version [3]. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions {b Important:} If you use IAM Conditions, you must include the [etag] field whenever you call [setIamPolicy]. If you omit this field, then IAM allows you to overwrite a version [3] policy with a version [1] policy, and all of the conditions in the version [3] policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the {{:https://cloud.google.com/iam/help/conditions/resource-policies} IAM documentation}. *)
   }
@@ -1397,39 +1102,6 @@ module Policy : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "An Identity and Access Management (IAM) policy, which specifies access \
-   controls for Google Cloud resources. A [Policy] is a collection of \
-   [bindings]. A [binding] binds one or more [members], or principals, to a \
-   single [role]. Principals can be user accounts, service accounts, Google \
-   groups, and domains (such as G Suite). A [role] is a named list of \
-   permissions; each [role] can be an IAM predefined role or a user-created \
-   custom role. For some types of Google Cloud resources, a [binding] can also \
-   specify a [condition], which is a logical expression that allows access to \
-   a resource only if the expression evaluates to [true]. A condition can add \
-   constraints based on attributes of the request, the resource, or both. To \
-   learn which resources support conditions in their IAM policies, see the \
-   {{:https://cloud.google.com/iam/help/conditions/resource-policies} IAM \
-   documentation}. {b JSON example:} [{ \"bindings\": [ { \"role\": \
-   \"roles/resourcemanager.organizationAdmin\", \"members\": [ \
-   \"user:mike@example.com\", \"group:admins@example.com\", \
-   \"domain:google.com\", \
-   \"serviceAccount:my-project-id@appspot.gserviceaccount.com\" ] }, { \
-   \"role\": \"roles/resourcemanager.organizationViewer\", \"members\": [ \
-   \"user:eve@example.com\" ], \"condition\": { \"title\": \"expirable \
-   access\", \"description\": \"Does not grant access after Sep 2020\", \
-   \"expression\": \"request.time < timestamp('2020-10-01T00:00:00.000Z')\", } \
-   } ], \"etag\": \"BwWWja0YfJA=\", \"version\": 3 }] {b YAML example:} \
-   [bindings: - members: - user:mike@example.com - group:admins@example.com - \
-   domain:google.com - \
-   serviceAccount:my-project-id@appspot.gserviceaccount.com role: \
-   roles/resourcemanager.organizationAdmin - members: - user:eve@example.com \
-   role: roles/resourcemanager.organizationViewer condition: title: expirable \
-   access description: Does not grant access after Sep 2020 expression: \
-   request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= \
-   version: 3] For a description of IAM and its features, see the \
-   {{:https://cloud.google.com/iam/docs/} IAM documentation}.\n\n\
-   @canonical Gcloud_cloudfunctions_v2.Policy"]
 
 (** Request for the [RedirectFunctionUpgradeTraffic] method.
 
@@ -1477,11 +1149,7 @@ module Set_iam_policy_request : sig
     policy : Policy.t option;
         (** REQUIRED: The complete policy to be applied to the [resource]. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. *)
     update_mask : string list option;
-        [@ocaml.doc
-          "OPTIONAL: A FieldMask specifying which fields of the policy to \
-           modify. Only the fields in the mask will be modified. If no mask is \
-           provided, the following default mask is used: [paths: \"bindings, \
-           etag\"]"]
+        (** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: [paths: "bindings, etag"] *)
   }
 
   val jsont : t Jsont.t

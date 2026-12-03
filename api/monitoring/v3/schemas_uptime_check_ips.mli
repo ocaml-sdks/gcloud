@@ -41,20 +41,9 @@ end
 module Uptime_check_ip : sig
   type t = {
     ip_address : string;
-        [@ocaml.doc
-          "The IP address from which the Uptime check originates. This is a \
-           fully specified IP address (not an IP address range). Most IP \
-           addresses, as of this publication, are in IPv4 format; however, one \
-           should not rely on the IP addresses being in IPv4 format \
-           indefinitely, and should support interpreting this field in either \
-           IPv4 or IPv6 format. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The IP address from which the Uptime check originates. This is a fully specified IP address (not an IP address range). Most IP addresses, as of this publication, are in IPv4 format; however, one should not rely on the IP addresses being in IPv4 format indefinitely, and should support interpreting this field in either IPv4 or IPv6 format. Absent or null in a response: [""], as an empty value. *)
     location : string;
-        [@ocaml.doc
-          "A more specific location within the region that typically encodes a \
-           particular city/town/metro (and its containing state/province or \
-           country) within the broader umbrella region category. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** A more specific location within the region that typically encodes a particular city/town/metro (and its containing state/province or country) within the broader umbrella region category. Absent or null in a response: [""], as an empty value. *)
     region : Uptime_check_ip_region.t;
         (** A broad region category in which the IP address is located. *)
   }
@@ -77,14 +66,7 @@ end
 module List_uptime_check_ips_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "This field represents the pagination token to retrieve the next \
-           page of results. If the value is empty, it means no further results \
-           for the request. To retrieve the next page of results, the value of \
-           the next_page_token is passed to the subsequent List method call \
-           (in the request message's page_token field). NOTE: this field is \
-           not yet implemented Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** This field represents the pagination token to retrieve the next page of results. If the value is empty, it means no further results for the request. To retrieve the next page of results, the value of the next_page_token is passed to the subsequent List method call (in the request message's page_token field). NOTE: this field is not yet implemented Absent or null in a response: [""], as an empty value. *)
     uptime_check_ips : Uptime_check_ip.t list;
         (** The returned list of IP addresses (including region and location) that the checkers run from. *)
   }

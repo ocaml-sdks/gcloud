@@ -26,16 +26,11 @@ end
 module Vm_extension_policy_label_selector : sig
   type t = {
     inclusion_labels : string Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Optional. A map of key-value pairs representing VM labels. VMs must \
-           have all of the labels specified in this map to be selected \
-           (logical AND).\n\n\
-           e.g. If the [inclusion_labels] are \\{(\"key1\", \"value1\"), \
-           (\"key2\", \"value2\")\\}, the VM labels must contain both \
-           (\"key1\", \"value1\") and (\"key2\", \"value2\") to be selected. \
-           If the VM labels are (\"key1\", \"value1\") and (\"something\", \
-           \"else\"), it will not be selected.\n\n\
-           If the map is empty, it's considered a match."]
+        (** Optional. A map of key-value pairs representing VM labels. VMs must have all of the labels specified in this map to be selected (logical AND).
+
+e.g. If the [inclusion_labels] are \{("key1", "value1"), ("key2", "value2")\}, the VM labels must contain both ("key1", "value1") and ("key2", "value2") to be selected. If the VM labels are ("key1", "value1") and ("something", "else"), it will not be selected.
+
+If the map is empty, it's considered a match. *)
   }
 
   val jsont : t Jsont.t
@@ -94,9 +89,7 @@ module Vm_extension_policy : sig
         (** An optional description of this resource. *)
     extension_policies :
       Vm_extension_policy_extension_policy.t Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Required. A map of extension names (for example, \"ops-agent\") to \
-           their corresponding policy configurations."]
+        (** Required. A map of extension names (for example, "ops-agent") to their corresponding policy configurations. *)
     global_resource_link : string option;
         (** Optional. Output only. \[Output Only\] Link to the global policy that manages this zone policy, if applicable. *)
     id : int64 option;

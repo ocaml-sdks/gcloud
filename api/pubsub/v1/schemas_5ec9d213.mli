@@ -24,22 +24,9 @@ end
 module Ai_inference : sig
   type t = {
     endpoint : string;
-        [@ocaml.doc
-          "Required. An endpoint to a Vertex AI model of the form \
-           [projects/{project}/locations/{location}/endpoints/{endpoint}] or \
-           [projects/{project}/locations/{location}/publishers/{publisher}/models/{model}]. \
-           Vertex AI API requests will be sent to this endpoint. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Required. An endpoint to a Vertex AI model of the form [projects/{project}/locations/{location}/endpoints/{endpoint}] or [projects/{project}/locations/{location}/publishers/{publisher}/models/{model}]. Vertex AI API requests will be sent to this endpoint. Absent or null in a response: [""], as an empty value. *)
     service_account_email : string;
-        [@ocaml.doc
-          "Optional. The service account to use to make prediction requests \
-           against endpoints. The resource creator or updater that specifies \
-           this field must have [iam.serviceAccounts.actAs] permission on the \
-           service account. If not specified, the Pub/Sub \
-           {{:https://cloud.google.com/iam/docs/service-agents} service \
-           agent}, \
-           service-\\{project_number\\}\\@gcp-sa-pubsub.iam.gserviceaccount.com, \
-           is used. Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. The service account to use to make prediction requests against endpoints. The resource creator or updater that specifies this field must have [iam.serviceAccounts.actAs] permission on the service account. If not specified, the Pub/Sub {{:https://cloud.google.com/iam/docs/service-agents} service agent}, service-\{project_number\}\@gcp-sa-pubsub.iam.gserviceaccount.com, is used. Absent or null in a response: [""], as an empty value. *)
     unstructured_inference : Unstructured_inference.t option;
         (** Optional. Requests and responses can be any arbitrary JSON object. *)
   }
@@ -124,25 +111,9 @@ end
 module Java_script_udf : sig
   type t = {
     code : string;
-        [@ocaml.doc
-          "Required. JavaScript code that contains a function [function_name] \
-           with the below signature: [/** * Transforms a Pub/Sub message. * \
-           @return {(Object)>|null)} - To * filter a message, return `null`. \
-           To transform a message return a map * with the following keys: * - \
-           (required) 'data' : {string} * - (optional) 'attributes' : {Object} \
-           * Returning empty `attributes` will remove all attributes from the \
-           * message. * * @param {(Object)>} Pub/Sub * message. Keys: * - \
-           (required) 'data' : {string} * - (required) 'attributes' : {Object} \
-           * * @param {Object} metadata - Pub/Sub message metadata. * Keys: * \
-           - (optional) 'message_id' : {string} * - (optional) 'publish_time': \
-           {string} YYYY-MM-DDTHH:MM:SSZ format * - (optional) 'ordering_key': \
-           {string} */ function (message, metadata) { }] Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Required. JavaScript code that contains a function [function_name] with the below signature: [/** * Transforms a Pub/Sub message. * @return {(Object)>|null)} - To * filter a message, return `null`. To transform a message return a map * with the following keys: * - (required) 'data' : {string} * - (optional) 'attributes' : {Object} * Returning empty `attributes` will remove all attributes from the * message. * * @param {(Object)>} Pub/Sub * message. Keys: * - (required) 'data' : {string} * - (required) 'attributes' : {Object} * * @param {Object} metadata - Pub/Sub message metadata. * Keys: * - (optional) 'message_id' : {string} * - (optional) 'publish_time': {string} YYYY-MM-DDTHH:MM:SSZ format * - (optional) 'ordering_key': {string} */ function (message, metadata) { }] Absent or null in a response: [""], as an empty value. *)
     function_name : string;
-        [@ocaml.doc
-          "Required. Name of the JavasScript function that should applied to \
-           Pub/Sub messages. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Required. Name of the JavasScript function that should applied to Pub/Sub messages. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -193,29 +164,11 @@ module Pubsub_message : sig
     attributes : string Gcloud_runtime.String_map.t;
         (** Optional. Attributes for this message. If this field is empty, the message must contain non-empty data. This can be used to filter messages on the subscription. *)
     data : string;
-        [@ocaml.doc
-          "Optional. The message data field. If this field is empty, the \
-           message must contain at least one attribute. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. The message data field. If this field is empty, the message must contain at least one attribute. Absent or null in a response: [""], as an empty value. *)
     message_id : string;
-        [@ocaml.doc
-          "ID of this message, assigned by the server when the message is \
-           published. Guaranteed to be unique within the topic. This value may \
-           be read by a subscriber that receives a [PubsubMessage] via a \
-           [Pull] call or a push delivery. It must not be populated by the \
-           publisher in a [Publish] call. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** ID of this message, assigned by the server when the message is published. Guaranteed to be unique within the topic. This value may be read by a subscriber that receives a [PubsubMessage] via a [Pull] call or a push delivery. It must not be populated by the publisher in a [Publish] call. Absent or null in a response: [""], as an empty value. *)
     ordering_key : string;
-        [@ocaml.doc
-          "Optional. If non-empty, identifies related messages for which \
-           publish order should be respected. If a [Subscription] has \
-           [enable_message_ordering] set to [true], messages published with \
-           the same non-empty [ordering_key] value will be delivered to \
-           subscribers in the order in which they are received by the Pub/Sub \
-           system. All [PubsubMessage]s published in a given [PublishRequest] \
-           must specify the same [ordering_key] value. For more information, \
-           see {{:https://cloud.google.com/pubsub/docs/ordering} ordering \
-           messages}. Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. If non-empty, identifies related messages for which publish order should be respected. If a [Subscription] has [enable_message_ordering] set to [true], messages published with the same non-empty [ordering_key] value will be delivered to subscribers in the order in which they are received by the Pub/Sub system. All [PubsubMessage]s published in a given [PublishRequest] must specify the same [ordering_key] value. For more information, see {{:https://cloud.google.com/pubsub/docs/ordering} ordering messages}. Absent or null in a response: [""], as an empty value. *)
     publish_time : Ptime.t option;
         (** The time at which the message was published, populated by the server when it receives the [Publish] call. It must not be populated by the publisher in a [Publish] call. *)
   }

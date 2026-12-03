@@ -8,12 +8,7 @@
 module App_engine : sig
   type t = {
     module_id : string;
-        [@ocaml.doc
-          "The ID of the App Engine module underlying this service. \
-           Corresponds to the module_id resource label in the gae_app \
-           monitored resource \
-           (https://cloud.google.com/monitoring/api/resources#tag_gae_app). \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The ID of the App Engine module underlying this service. Corresponds to the module_id resource label in the gae_app monitored resource (https://cloud.google.com/monitoring/api/resources#tag_gae_app). Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -31,11 +26,7 @@ module Basic_service : sig
     service_labels : string Gcloud_runtime.String_map.t;
         (** Labels that specify the resource that emits the monitoring data which is used for SLO reporting of this Service. Documentation and valid values for given service types here (https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring/api/api-structures#basic-svc-w-basic-sli). *)
     service_type : string;
-        [@ocaml.doc
-          "The type of service that this basic service defines, e.g. \
-           APP_ENGINE service type. Documentation and valid values here \
-           (https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring/api/api-structures#basic-svc-w-basic-sli). \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The type of service that this basic service defines, e.g. APP_ENGINE service type. Documentation and valid values here (https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring/api/api-structures#basic-svc-w-basic-sli). Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -55,12 +46,7 @@ end
 module Cloud_endpoints : sig
   type t = {
     service : string;
-        [@ocaml.doc
-          "The name of the Cloud Endpoints service underlying this service. \
-           Corresponds to the service resource label in the api monitored \
-           resource \
-           (https://cloud.google.com/monitoring/api/resources#tag_api). Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** The name of the Cloud Endpoints service underlying this service. Corresponds to the service resource label in the api monitored resource (https://cloud.google.com/monitoring/api/resources#tag_api). Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -76,17 +62,9 @@ end
 module Cloud_run : sig
   type t = {
     location : string;
-        [@ocaml.doc
-          "The location the service is run. Corresponds to the location \
-           resource label in the cloud_run_revision monitored resource \
-           (https://cloud.google.com/monitoring/api/resources#tag_cloud_run_revision). \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The location the service is run. Corresponds to the location resource label in the cloud_run_revision monitored resource (https://cloud.google.com/monitoring/api/resources#tag_cloud_run_revision). Absent or null in a response: [""], as an empty value. *)
     service_name : string;
-        [@ocaml.doc
-          "The name of the Cloud Run service. Corresponds to the service_name \
-           resource label in the cloud_run_revision monitored resource \
-           (https://cloud.google.com/monitoring/api/resources#tag_cloud_run_revision). \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The name of the Cloud Run service. Corresponds to the service_name resource label in the cloud_run_revision monitored resource (https://cloud.google.com/monitoring/api/resources#tag_cloud_run_revision). Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -102,28 +80,13 @@ end
 module Cluster_istio : sig
   type t = {
     cluster_name : string;
-        [@ocaml.doc
-          "The name of the Kubernetes cluster in which this Istio service is \
-           defined. Corresponds to the cluster_name resource label in \
-           k8s_cluster resources. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The name of the Kubernetes cluster in which this Istio service is defined. Corresponds to the cluster_name resource label in k8s_cluster resources. Absent or null in a response: [""], as an empty value. *)
     location : string;
-        [@ocaml.doc
-          "The location of the Kubernetes cluster in which this Istio service \
-           is defined. Corresponds to the location resource label in \
-           k8s_cluster resources. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The location of the Kubernetes cluster in which this Istio service is defined. Corresponds to the location resource label in k8s_cluster resources. Absent or null in a response: [""], as an empty value. *)
     service_name : string;
-        [@ocaml.doc
-          "The name of the Istio service underlying this service. Corresponds \
-           to the destination_service_name metric label in Istio metrics. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The name of the Istio service underlying this service. Corresponds to the destination_service_name metric label in Istio metrics. Absent or null in a response: [""], as an empty value. *)
     service_namespace : string;
-        [@ocaml.doc
-          "The namespace of the Istio service underlying this service. \
-           Corresponds to the destination_service_namespace metric label in \
-           Istio metrics. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The namespace of the Istio service underlying this service. Corresponds to the destination_service_namespace metric label in Istio metrics. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -156,23 +119,13 @@ end
 module Gke_namespace : sig
   type t = {
     cluster_name : string;
-        [@ocaml.doc
-          "The name of the parent cluster. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The name of the parent cluster. Absent or null in a response: [""], as an empty value. *)
     location : string;
-        [@ocaml.doc
-          "The location of the parent cluster. This may be a zone or region. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The location of the parent cluster. This may be a zone or region. Absent or null in a response: [""], as an empty value. *)
     namespace_name : string;
-        [@ocaml.doc
-          "The name of this namespace. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** The name of this namespace. Absent or null in a response: [""], as an empty value. *)
     project_id : string;
-        [@ocaml.doc
-          "Output only. The project this resource lives in. For legacy \
-           services migrated from the Custom type, this may be a distinct \
-           project from the one parenting the service itself. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Output only. The project this resource lives in. For legacy services migrated from the Custom type, this may be a distinct project from the one parenting the service itself. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -188,30 +141,21 @@ module Gke_namespace : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** GKE Service. The "service" here represents a Kubernetes service object (https://kubernetes.io/docs/concepts/services-networking/service). The field names correspond to the resource labels on k8s_service monitored resources (https://cloud.google.com/monitoring/api/resources#tag_k8s_service).
+
+@canonical Gcloud_monitoring_v3.Gke_service *)
 module Gke_service : sig
   type t = {
     cluster_name : string;
-        [@ocaml.doc
-          "The name of the parent cluster. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The name of the parent cluster. Absent or null in a response: [""], as an empty value. *)
     location : string;
-        [@ocaml.doc
-          "The location of the parent cluster. This may be a zone or region. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The location of the parent cluster. This may be a zone or region. Absent or null in a response: [""], as an empty value. *)
     namespace_name : string;
-        [@ocaml.doc
-          "The name of the parent namespace. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The name of the parent namespace. Absent or null in a response: [""], as an empty value. *)
     project_id : string;
-        [@ocaml.doc
-          "Output only. The project this resource lives in. For legacy \
-           services migrated from the Custom type, this may be a distinct \
-           project from the one parenting the service itself. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Output only. The project this resource lives in. For legacy services migrated from the Custom type, this may be a distinct project from the one parenting the service itself. Absent or null in a response: [""], as an empty value. *)
     service_name : string;
-        [@ocaml.doc
-          "The name of this service. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** The name of this service. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -227,13 +171,6 @@ module Gke_service : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "GKE Service. The \"service\" here represents a Kubernetes service object \
-   (https://kubernetes.io/docs/concepts/services-networking/service). The \
-   field names correspond to the resource labels on k8s_service monitored \
-   resources \
-   (https://cloud.google.com/monitoring/api/resources#tag_k8s_service).\n\n\
-   @canonical Gcloud_monitoring_v3.Gke_service"]
 
 (** A GKE Workload (Deployment, StatefulSet, etc). The field names correspond to the metadata labels on monitored resources that fall under a workload (for example, k8s_container or k8s_pod).
 
@@ -241,32 +178,17 @@ end
 module Gke_workload : sig
   type t = {
     cluster_name : string;
-        [@ocaml.doc
-          "The name of the parent cluster. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The name of the parent cluster. Absent or null in a response: [""], as an empty value. *)
     location : string;
-        [@ocaml.doc
-          "The location of the parent cluster. This may be a zone or region. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The location of the parent cluster. This may be a zone or region. Absent or null in a response: [""], as an empty value. *)
     namespace_name : string;
-        [@ocaml.doc
-          "The name of the parent namespace. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The name of the parent namespace. Absent or null in a response: [""], as an empty value. *)
     project_id : string;
-        [@ocaml.doc
-          "Output only. The project this resource lives in. For legacy \
-           services migrated from the Custom type, this may be a distinct \
-           project from the one parenting the service itself. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Output only. The project this resource lives in. For legacy services migrated from the Custom type, this may be a distinct project from the one parenting the service itself. Absent or null in a response: [""], as an empty value. *)
     top_level_controller_name : string;
-        [@ocaml.doc
-          "The name of this workload. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** The name of this workload. Absent or null in a response: [""], as an empty value. *)
     top_level_controller_type : string;
-        [@ocaml.doc
-          "The type of this workload (for example, \"Deployment\" or \
-           \"DaemonSet\") Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The type of this workload (for example, "Deployment" or "DaemonSet") Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -290,25 +212,11 @@ end
 module Istio_canonical_service : sig
   type t = {
     canonical_service : string;
-        [@ocaml.doc
-          "The name of the canonical service underlying this service. \
-           Corresponds to the destination_canonical_service_name metric label \
-           in label in Istio metrics \
-           (https://cloud.google.com/monitoring/api/metrics_istio). Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** The name of the canonical service underlying this service. Corresponds to the destination_canonical_service_name metric label in label in Istio metrics (https://cloud.google.com/monitoring/api/metrics_istio). Absent or null in a response: [""], as an empty value. *)
     canonical_service_namespace : string;
-        [@ocaml.doc
-          "The namespace of the canonical service underlying this service. \
-           Corresponds to the destination_canonical_service_namespace metric \
-           label in Istio metrics \
-           (https://cloud.google.com/monitoring/api/metrics_istio). Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** The namespace of the canonical service underlying this service. Corresponds to the destination_canonical_service_namespace metric label in Istio metrics (https://cloud.google.com/monitoring/api/metrics_istio). Absent or null in a response: [""], as an empty value. *)
     mesh_uid : string;
-        [@ocaml.doc
-          "Identifier for the Istio mesh in which this canonical service is \
-           defined. Corresponds to the mesh_uid metric label in Istio metrics \
-           (https://cloud.google.com/monitoring/api/metrics_istio). Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Identifier for the Istio mesh in which this canonical service is defined. Corresponds to the mesh_uid metric label in Istio metrics (https://cloud.google.com/monitoring/api/metrics_istio). Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -329,21 +237,11 @@ end
 module Mesh_istio : sig
   type t = {
     mesh_uid : string;
-        [@ocaml.doc
-          "Identifier for the mesh in which this Istio service is defined. \
-           Corresponds to the mesh_uid metric label in Istio metrics. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Identifier for the mesh in which this Istio service is defined. Corresponds to the mesh_uid metric label in Istio metrics. Absent or null in a response: [""], as an empty value. *)
     service_name : string;
-        [@ocaml.doc
-          "The name of the Istio service underlying this service. Corresponds \
-           to the destination_service_name metric label in Istio metrics. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The name of the Istio service underlying this service. Corresponds to the destination_service_name metric label in Istio metrics. Absent or null in a response: [""], as an empty value. *)
     service_namespace : string;
-        [@ocaml.doc
-          "The namespace of the Istio service underlying this service. \
-           Corresponds to the destination_service_namespace metric label in \
-           Istio metrics. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The namespace of the Istio service underlying this service. Corresponds to the destination_service_namespace metric label in Istio metrics. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -364,11 +262,7 @@ end
 module Telemetry : sig
   type t = {
     resource_name : string;
-        [@ocaml.doc
-          "The full name of the resource that defines this service. Formatted \
-           as described in \
-           https://cloud.google.com/apis/design/resource_names. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** The full name of the resource that defines this service. Formatted as described in https://cloud.google.com/apis/design/resource_names. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -393,9 +287,7 @@ module Service : sig
         (** Type used for Istio services that live in a Kubernetes cluster. *)
     custom : Custom.t option;  (** Custom service type. *)
     display_name : string;
-        [@ocaml.doc
-          "Name used for UI elements listing this Service. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Name used for UI elements listing this Service. Absent or null in a response: [""], as an empty value. *)
     gke_namespace : Gke_namespace.t option;
         (** Type used for GKE Namespaces. *)
     gke_service : Gke_service.t option;
@@ -406,10 +298,7 @@ module Service : sig
     mesh_istio : Mesh_istio.t option;
         (** Type used for Istio services scoped to an Istio mesh. *)
     name : string;
-        [@ocaml.doc
-          "Identifier. Resource name for this Service. The format is: \
-           projects/\\[PROJECT_ID_OR_NUMBER\\]/services/\\[SERVICE_ID\\] \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Identifier. Resource name for this Service. The format is: projects/\[PROJECT_ID_OR_NUMBER\]/services/\[SERVICE_ID\] Absent or null in a response: [""], as an empty value. *)
     telemetry : Telemetry.t option;
         (** Configuration for how to query telemetry on a Service. *)
     user_labels : string Gcloud_runtime.String_map.t;
@@ -446,11 +335,7 @@ end
 module List_services_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "If there are more results than have been returned, then this field \
-           is set to a non-empty value. To see the additional results, use \
-           that value as page_token in the next call to this method. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** If there are more results than have been returned, then this field is set to a non-empty value. To see the additional results, use that value as page_token in the next call to this method. Absent or null in a response: [""], as an empty value. *)
     services : Service.t list;
         (** The Services matching the specified filter. *)
   }

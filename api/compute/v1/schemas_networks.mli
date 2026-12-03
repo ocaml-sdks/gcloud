@@ -154,11 +154,9 @@ module Exchanged_peering_routes_list_warning : sig
     code : Exchanged_peering_routes_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Exchanged_peering_routes_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -232,20 +230,12 @@ end
 module Network_params : sig
   type t = {
     resource_manager_tags : string Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Tag keys/values directly bound to this resource. Tag keys and \
-           values have the same definition as resource manager tags. The field \
-           is allowed for INSERT only. The keys/values to set on the resource \
-           should be specified in either ID \\{ : \\} or Namespaced format \\{ \
-           : \\}. For example the following are valid inputs:\n\n\
-           {ul\n\
-           {- \\{\"tagKeys/333\" : \"tagValues/444\", \"tagKeys/123\" : \
-           \"tagValues/456\"\\}}\n\
-           {- \\{\"123/environment\" : \"production\", \"345/abc\" : \
-           \"xyz\"\\} Note:}\n\
-           {- Invalid combinations of ID & namespaced format is not supported. \
-           For instance: \\{\"123/environment\" : \"tagValues/444\"\\} is \
-           invalid.}}"]
+        (** Tag keys/values directly bound to this resource. Tag keys and values have the same definition as resource manager tags. The field is allowed for INSERT only. The keys/values to set on the resource should be specified in either ID \{ : \} or Namespaced format \{ : \}. For example the following are valid inputs:
+
+{ul
+{- \{"tagKeys/333" : "tagValues/444", "tagKeys/123" : "tagValues/456"\}}
+{- \{"123/environment" : "production", "345/abc" : "xyz"\} Note:}
+{- Invalid combinations of ID & namespaced format is not supported. For instance: \{"123/environment" : "tagValues/444"\} is invalid.}} *)
   }
 
   val jsont : t Jsont.t
@@ -960,11 +950,9 @@ module Network_list_warning : sig
     code : Network_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Network_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

@@ -315,6 +315,9 @@ module Confidential_instance_config : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** KeyRevocationActionType of the instance. Supported options are "STOP" and "NONE". The default value is "NONE" if it is not specified.
+
+@canonical Gcloud_compute_v1.Instance_properties_key_revocation_action_type *)
 module Instance_properties_key_revocation_action_type : sig
   type t =
     | KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED
@@ -333,10 +336,6 @@ module Instance_properties_key_revocation_action_type : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "KeyRevocationActionType of the instance. Supported options are \"STOP\" and \
-   \"NONE\". The default value is \"NONE\" if it is not specified.\n\n\
-   @canonical Gcloud_compute_v1.Instance_properties_key_revocation_action_type"]
 
 (** Specifies which method should be used for encrypting the Local SSDs attached to the VM.
 
@@ -679,12 +678,7 @@ module Reservation_affinity : sig
     key : string option;
         (** Corresponds to the label key of a reservation resource. To target aSPECIFIC_RESERVATION by name, specifygoogleapis.com/reservation-name as the key and specify the name of your reservation as its value. *)
     values : string list option;
-        [@ocaml.doc
-          "Corresponds to the label values of a reservation resource. This can \
-           be either a name to a reservation in the same project or \
-           \"projects/different-project/reservations/some-reservation-name\" \
-           to target a shared reservation in the same zone but in a different \
-           project."]
+        (** Corresponds to the label values of a reservation resource. This can be either a name to a reservation in the same project or "projects/different-project/reservations/some-reservation-name" to target a shared reservation in the same zone but in a different project. *)
   }
 
   val jsont : t Jsont.t
@@ -1084,10 +1078,7 @@ module Instance_properties : sig
         (** A list of guest accelerator cards' type and count to use for instances created from these properties. *)
     key_revocation_action_type :
       Instance_properties_key_revocation_action_type.t option;
-        [@ocaml.doc
-          "KeyRevocationActionType of the instance. Supported options are \
-           \"STOP\" and \"NONE\". The default value is \"NONE\" if it is not \
-           specified."]
+        (** KeyRevocationActionType of the instance. Supported options are "STOP" and "NONE". The default value is "NONE" if it is not specified. *)
     labels : string Gcloud_runtime.String_map.t option;
         (** Labels to apply to instances that are created from these properties. *)
     local_ssd_encryption_mode :
@@ -1098,12 +1089,7 @@ module Instance_properties : sig
     metadata : Schemas_32f3223e.Metadata.t option;
         (** The metadata key/value pairs to assign to instances that are created from these properties. These pairs can consist of custom metadata or predefined keys. SeeProject and instance metadata for more information. *)
     min_cpu_platform : string option;
-        [@ocaml.doc
-          "Minimum cpu/platform to be used by instances. The instance may be \
-           scheduled on the specified or newer cpu/platform. Applicable values \
-           are the friendly names of CPU platforms, such asminCpuPlatform: \
-           \"Intel Haswell\" orminCpuPlatform: \"Intel Sandy Bridge\". For \
-           more information, read Specifying a Minimum CPU Platform."]
+        (** Minimum cpu/platform to be used by instances. The instance may be scheduled on the specified or newer cpu/platform. Applicable values are the friendly names of CPU platforms, such asminCpuPlatform: "Intel Haswell" orminCpuPlatform: "Intel Sandy Bridge". For more information, read Specifying a Minimum CPU Platform. *)
     network_interfaces : Network_interface.t list option;
         (** An array of network access configurations for this interface. *)
     network_performance_config : Network_performance_config.t option;

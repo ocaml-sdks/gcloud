@@ -8,10 +8,7 @@
 module Add_quorum_member : sig
   type t = {
     two_factor_public_key_pem : string;
-        [@ocaml.doc
-          "Required. The public key associated with the 2FA key for the new \
-           quorum member to add. Public keys must be associated with RSA 2048 \
-           keys. Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The public key associated with the 2FA key for the new quorum member to add. Public keys must be associated with RSA 2048 keys. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -27,14 +24,9 @@ end
 module Challenge_reply : sig
   type t = {
     public_key_pem : string;
-        [@ocaml.doc
-          "Required. The public key associated with the 2FA key. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Required. The public key associated with the 2FA key. Absent or null in a response: [""], as an empty value. *)
     signed_challenge : string;
-        [@ocaml.doc
-          "Required. The signed challenge associated with the 2FA key. The \
-           signature must be RSASSA-PKCS1 v1.5 with a SHA256 digest. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Required. The signed challenge associated with the 2FA key. The signature must be RSASSA-PKCS1 v1.5 with a SHA256 digest. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -121,15 +113,9 @@ end
 module Challenge : sig
   type t = {
     challenge : string;
-        [@ocaml.doc
-          "Output only. The challenge to be signed by the 2FA key indicated by \
-           the public key. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Output only. The challenge to be signed by the 2FA key indicated by the public key. Absent or null in a response: [""], as an empty value. *)
     public_key_pem : string;
-        [@ocaml.doc
-          "Output only. The public key associated with the 2FA key that should \
-           sign the challenge. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Output only. The public key associated with the 2FA key that should sign the challenge. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -258,10 +244,7 @@ end
 module Remove_quorum_member : sig
   type t = {
     two_factor_public_key_pem : string;
-        [@ocaml.doc
-          "Required. The public key associated with the 2FA key for the quorum \
-           member to remove. Public keys must be associated with RSA 2048 \
-           keys. Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The public key associated with the 2FA key for the quorum member to remove. Public keys must be associated with RSA 2048 keys. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -332,14 +315,9 @@ end
 module Upgrade_key_trust : sig
   type t = {
     name : string;
-        [@ocaml.doc
-          "Required. The name of the CryptoKeyVersion to promote. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Required. The name of the CryptoKeyVersion to promote. Absent or null in a response: [""], as an empty value. *)
     two_factor_public_key_pem : string;
-        [@ocaml.doc
-          "Required. The public key associated with the 2FA key that will sign \
-           the login nonce for this operation. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Required. The public key associated with the 2FA key that will sign the login nonce for this operation. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -372,16 +350,9 @@ module Single_tenant_hsm_instance_proposal : sig
     expire_time : Ptime.t option;
         (** The time at which the SingleTenantHsmInstanceProposal will expire if not approved and executed. *)
     failure_reason : string;
-        [@ocaml.doc
-          "Output only. The root cause of the most recent failure. Only \
-           present if state is FAILED. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Output only. The root cause of the most recent failure. Only present if state is FAILED. Absent or null in a response: [""], as an empty value. *)
     name : string;
-        [@ocaml.doc
-          "Identifier. The resource name for this SingleTenantHsmInstance in \
-           the format \
-           [projects/*/locations/*/singleTenantHsmInstances/*/proposals/*]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Identifier. The resource name for this SingleTenantHsmInstance in the format [projects/*/locations/*/singleTenantHsmInstances/*/proposals/*]. Absent or null in a response: [""], as an empty value. *)
     purge_time : Ptime.t option;
         (** Output only. The time at which the soft-deleted SingleTenantHsmInstanceProposal will be permanently purged. This field is only populated when the state is DELETED and will be set a time after expiration of the proposal, i.e. >= expire_time or (create_time + ttl). *)
     quorum_parameters : Quorum_parameters.t option;
@@ -437,11 +408,7 @@ end
 module List_single_tenant_hsm_instance_proposals_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "A token to retrieve next page of results. Pass this value in \
-           ListSingleTenantHsmInstanceProposalsRequest.page_token to retrieve \
-           the next page of results. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** A token to retrieve next page of results. Pass this value in ListSingleTenantHsmInstanceProposalsRequest.page_token to retrieve the next page of results. Absent or null in a response: [""], as an empty value. *)
     single_tenant_hsm_instance_proposals :
       Single_tenant_hsm_instance_proposal.t list;
         (** The list of SingleTenantHsmInstanceProposals. *)

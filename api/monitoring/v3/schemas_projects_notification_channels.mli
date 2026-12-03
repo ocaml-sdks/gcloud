@@ -24,12 +24,7 @@ end
 module Get_notification_channel_verification_code_response : sig
   type t = {
     code : string;
-        [@ocaml.doc
-          "The verification code, which may be used to verify other channels \
-           that have an equivalent identity (i.e. other channels of the same \
-           type with the same fingerprint such as other email channels with \
-           the same email address or other sms channels with the same number). \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The verification code, which may be used to verify other channels that have an equivalent identity (i.e. other channels of the same type with the same fingerprint such as other email channels with the same email address or other sms channels with the same number). Absent or null in a response: [""], as an empty value. *)
     expire_time : Ptime.t option;
         (** The expiration time associated with the code that was returned. If an expiration was provided in the request, this is the minimum of the requested expiration in the request and the max permitted expiration. *)
   }
@@ -72,20 +67,9 @@ module Notification_channel : sig
     creation_record : Schemas_83425f3a.Mutation_record.t option;
         (** Record of the creation of this channel. *)
     description : string;
-        [@ocaml.doc
-          "An optional human-readable description of this notification \
-           channel. This description may provide additional details, beyond \
-           the display name, for the channel. This may not exceed 1024 Unicode \
-           characters. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** An optional human-readable description of this notification channel. This description may provide additional details, beyond the display name, for the channel. This may not exceed 1024 Unicode characters. Absent or null in a response: [""], as an empty value. *)
     display_name : string;
-        [@ocaml.doc
-          "An optional human-readable name for this notification channel. It \
-           is recommended that you specify a non-empty and unique name in \
-           order to make it easier to identify the channels in your project, \
-           though this is not enforced. The display name is limited to 512 \
-           Unicode characters. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** An optional human-readable name for this notification channel. It is recommended that you specify a non-empty and unique name in order to make it easier to identify the channels in your project, though this is not enforced. The display name is limited to 512 Unicode characters. Absent or null in a response: [""], as an empty value. *)
     enabled : bool option;
         (** Whether notifications are forwarded to the described channel. This makes it possible to disable delivery of notifications to a particular channel without removing the channel from all alerting policies that reference the channel. This is a more convenient approach when the change is temporary and you want to receive notifications from the same set of alerting policies on the channel at some point in the future. *)
     labels : string Gcloud_runtime.String_map.t;
@@ -93,17 +77,9 @@ module Notification_channel : sig
     mutation_records : Schemas_83425f3a.Mutation_record.t list;
         (** Records of the modification of this channel. *)
     name : string;
-        [@ocaml.doc
-          "Identifier. The full REST resource name for this channel. The \
-           format is: \
-           projects/\\[PROJECT_ID_OR_NUMBER\\]/notificationChannels/\\[CHANNEL_ID\\] \
-           The \\[CHANNEL_ID\\] is automatically assigned by the server on \
-           creation. Absent or null in a response: [\"\"], as an empty value."]
+        (** Identifier. The full REST resource name for this channel. The format is: projects/\[PROJECT_ID_OR_NUMBER\]/notificationChannels/\[CHANNEL_ID\] The \[CHANNEL_ID\] is automatically assigned by the server on creation. Absent or null in a response: [""], as an empty value. *)
     type_ : string;
-        [@ocaml.doc
-          "The type of the notification channel. This field matches the value \
-           of the NotificationChannelDescriptor.type field. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** The type of the notification channel. This field matches the value of the NotificationChannelDescriptor.type field. Absent or null in a response: [""], as an empty value. *)
     user_labels : string Gcloud_runtime.String_map.t;
         (** User-supplied key/value data that does not need to conform to the corresponding NotificationChannelDescriptor's schema, unlike the labels field. This field is intended to be used for organizing and identifying the NotificationChannel objects.The field can contain up to 64 entries. Each key and value is limited to 63 Unicode characters or 128 bytes, whichever is smaller. Labels and values can contain only lowercase letters, numerals, underscores, and dashes. Keys must begin with a letter. *)
     verification_status : Notification_channel_verification_status.t;
@@ -135,12 +111,7 @@ end
 module List_notification_channels_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "If not empty, indicates that there may be more results that match \
-           the request. Use the value in the page_token field in a subsequent \
-           request to fetch the next set of results. If empty, all results \
-           have been returned. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** If not empty, indicates that there may be more results that match the request. Use the value in the page_token field in a subsequent request to fetch the next set of results. If empty, all results have been returned. Absent or null in a response: [""], as an empty value. *)
     notification_channels : Notification_channel.t list;
         (** The notification channels defined for the specified project. *)
     total_size : int;
@@ -176,15 +147,7 @@ end
 module Verify_notification_channel_request : sig
   type t = {
     code : string;
-        [@ocaml.doc
-          "Required. The verification code that was delivered to the channel \
-           as a result of invoking the SendNotificationChannelVerificationCode \
-           API method or that was retrieved from a verified channel via \
-           GetNotificationChannelVerificationCode. For example, one might have \
-           \"G-123456\" or \"TKNZGhhd2EyN3I1MnRnMjRv\" (in general, one is \
-           only guaranteed that the code is valid UTF-8; one should not make \
-           any assumptions regarding the structure or format of the code). \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The verification code that was delivered to the channel as a result of invoking the SendNotificationChannelVerificationCode API method or that was retrieved from a verified channel via GetNotificationChannelVerificationCode. For example, one might have "G-123456" or "TKNZGhhd2EyN3I1MnRnMjRv" (in general, one is only guaranteed that the code is valid UTF-8; one should not make any assumptions regarding the structure or format of the code). Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

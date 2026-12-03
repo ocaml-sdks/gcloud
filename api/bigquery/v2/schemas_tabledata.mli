@@ -32,23 +32,12 @@ module Table_data_insert_all_request : sig
     ignore_unknown_values : bool option;
         (** Optional. Accept rows that contain values that do not match the schema. The unknown values are ignored. Default is false, which treats unknown values as errors. *)
     kind : string option;
-        [@ocaml.doc
-          "Optional. The resource type of the response. The value is not \
-           checked at the backend. Historically, it has been set to \
-           \"bigquery#tableDataInsertAllRequest\" but you are not required to \
-           set it. Default: [bigquery#tableDataInsertAllRequest]."]
+        (** Optional. The resource type of the response. The value is not checked at the backend. Historically, it has been set to "bigquery#tableDataInsertAllRequest" but you are not required to set it. Default: [bigquery#tableDataInsertAllRequest]. *)
     rows : Table_data_insert_all_request_rows_item.t list option;
     skip_invalid_rows : bool option;
         (** Optional. Insert all valid rows of a request, even if invalid rows exist. The default value is false, which causes the entire request to fail if any invalid rows exist. *)
     template_suffix : string option;
-        [@ocaml.doc
-          "Optional. If specified, treats the destination table as a base \
-           template, and inserts the rows into an instance table named \
-           \"\\{destination\\}\\{templateSuffix\\}\". BigQuery will manage \
-           creation of the instance table, using the schema of the base \
-           template table. See \
-           https://cloud.google.com/bigquery/streaming-data-into-bigquery#template-tables \
-           for considerations when working with templates tables."]
+        (** Optional. If specified, treats the destination table as a base template, and inserts the rows into an instance table named "\{destination\}\{templateSuffix\}". BigQuery will manage creation of the instance table, using the schema of the base template table. See https://cloud.google.com/bigquery/streaming-data-into-bigquery#template-tables for considerations when working with templates tables. *)
     trace_id : string option;
         (** Optional. Unique request trace id. Used for debugging purposes only. It is case-sensitive, limited to up to 36 ASCII characters. A UUID is recommended. *)
   }
@@ -99,9 +88,7 @@ module Table_data_insert_all_response : sig
       Table_data_insert_all_response_insert_errors_item.t list option;
         (** Describes specific errors encountered while processing the request. *)
     kind : string option;
-        [@ocaml.doc
-          "Returns \"bigquery#tableDataInsertAllResponse\". Default: \
-           [bigquery#tableDataInsertAllResponse]."]
+        (** Returns "bigquery#tableDataInsertAllResponse". Default: [bigquery#tableDataInsertAllResponse]. *)
   }
 
   val jsont : t Jsont.t

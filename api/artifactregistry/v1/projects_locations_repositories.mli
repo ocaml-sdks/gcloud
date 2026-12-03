@@ -122,35 +122,25 @@ val list :
     Schemas_projects_locations_repositories.Repository.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists repositories.\n\n\
-   {b Request:} [GET /v1/{parent}/repositories]\n\n\
-   {b Method:} [artifactregistry.projects.locations.repositories.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   {b Pages:} the items are in [repositories]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The name of the parent resource whose repositories \
-   will be listed. Pattern: [^projects/[^/]+/locations/[^/]+$].\n\n\
-   @param filter Optional. An expression for filtering the results of the \
-   request. Filter rules are case insensitive. The fields eligible for \
-   filtering are: * [name] Examples of using a filter: To filter the results \
-   of your request to repositories with the name [my-repo] in project \
-   [my-project] in the [us-central] region, append the following filter \
-   expression to your request: * \
-   [name=\"projects/my-project/locations/us-central1/repositories/my-repo\"] \
-   You can also use wildcards to match any number of characters before or \
-   after the value: * \
-   [name=\"projects/my-project/locations/us-central1/repositories/my-*\"] * \
-   [name=\"projects/my-project/locations/us-central1/repositories/*repo\"] * \
-   [name=\"projects/my-project/locations/us-central1/repositories/*repo*\"]\n\n\
-   @param order_by Optional. The field to order the results by.\n\n\
-   @param page_size The maximum number of repositories to return. Maximum page \
-   size is 1,000.\n\n\
-   @param page_token The next_page_token value returned from a previous list \
-   request, if any."]
+(** Lists repositories.
+
+{b Request:} [GET /v1/{parent}/repositories]
+
+{b Method:} [artifactregistry.projects.locations.repositories.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+{b Pages:} the items are in [repositories]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The name of the parent resource whose repositories will be listed. Pattern: [^projects/[^/]+/locations/[^/]+$].
+
+@param filter Optional. An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are: * [name] Examples of using a filter: To filter the results of your request to repositories with the name [my-repo] in project [my-project] in the [us-central] region, append the following filter expression to your request: * [name="projects/my-project/locations/us-central1/repositories/my-repo"] You can also use wildcards to match any number of characters before or after the value: * [name="projects/my-project/locations/us-central1/repositories/my-*"] * [name="projects/my-project/locations/us-central1/repositories/*repo"] * [name="projects/my-project/locations/us-central1/repositories/*repo*"]
+
+@param order_by Optional. The field to order the results by.
+
+@param page_size The maximum number of repositories to return. Maximum page size is 1,000.
+
+@param page_token The next_page_token value returned from a previous list request, if any. *)
 
 val patch :
   name:string ->

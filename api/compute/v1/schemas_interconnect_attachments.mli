@@ -110,13 +110,9 @@ module
     inner_appliance_ip_address : string option;
         (** Required in this object. A single IPv4 or IPv6 address used as the destination IP address for ingress packets that match on both VLAN tags. *)
     inner_vlan_tags : string list option;
-        [@ocaml.doc
-          "Required in this object. Used to match the inner VLAN tag on the \
-           packet. Each entry can be a single number or a range of numbers in \
-           the range of 1 to 4094, e.g., \\[\"1\", \"4001-4094\"\\] is valid. \
-           Non-empty and Non-overlapping VLAN tag ranges are enforced, and \
-           violating operations will be rejected.\n\n\
-           The inner VLAN tags must have an ethertype value of 0x8100."]
+        (** Required in this object. Used to match the inner VLAN tag on the packet. Each entry can be a single number or a range of numbers in the range of 1 to 4094, e.g., \["1", "4001-4094"\] is valid. Non-empty and Non-overlapping VLAN tag ranges are enforced, and violating operations will be rejected.
+
+The inner VLAN tags must have an ethertype value of 0x8100. *)
   }
 
   val jsont : t Jsont.t
@@ -203,16 +199,11 @@ module Interconnect_attachment_l2_forwarding : sig
       Interconnect_attachment_l2_forwarding_appliance_mapping.t
       Gcloud_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Optional. A map of VLAN tags to appliances and optional inner \
-           mapping rules. If VLANs are not explicitly mapped to any appliance, \
-           the defaultApplianceIpAddress is used.\n\n\
-           Each VLAN tag can be a single number or a range of numbers in the \
-           range of 1 to 4094, e.g., \"1\" or \"4001-4094\". Non-empty and \
-           non-overlapping VLAN tag ranges are enforced, and violating \
-           operations will be rejected.\n\n\
-           The VLAN tags in the Ethernet header must use an ethertype value of \
-           0x88A8 or 0x8100."]
+        (** Optional. A map of VLAN tags to appliances and optional inner mapping rules. If VLANs are not explicitly mapped to any appliance, the defaultApplianceIpAddress is used.
+
+Each VLAN tag can be a single number or a range of numbers in the range of 1 to 4094, e.g., "1" or "4001-4094". Non-empty and non-overlapping VLAN tag ranges are enforced, and violating operations will be rejected.
+
+The VLAN tags in the Ethernet header must use an ethertype value of 0x88A8 or 0x8100. *)
     default_appliance_ip_address : string option;
         (** Optional. A single IPv4 or IPv6 address used as the default destination IP when there is no VLAN mapping result found.
 
@@ -296,23 +287,13 @@ end
 module Interconnect_attachment_params : sig
   type t = {
     resource_manager_tags : string Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Tag keys/values directly bound to this resource. Tag keys and \
-           values have the same definition as resource manager tags. The field \
-           is allowed for INSERT only. The keys/values to set on the resource \
-           should be specified in either ID \\{ : \\} or Namespaced format \\{ \
-           : \\}. For example the following are valid inputs:\n\n\
-           {ul\n\
-           {- \\{\"tagKeys/333\" : \"tagValues/444\", \"tagKeys/123\" : \
-           \"tagValues/456\"\\}}\n\
-           {- \\{\"123/environment\" : \"production\", \"345/abc\" : \
-           \"xyz\"\\} Note:}\n\
-           {- Invalid combinations of ID & namespaced format is not supported. \
-           For instance: \\{\"123/environment\" : \"tagValues/444\"\\} is \
-           invalid.}\n\
-           {- Inconsistent format is not supported. For instance: \
-           \\{\"tagKeys/333\" : \"tagValues/444\", \"123/env\" : \"prod\"\\} \
-           is invalid.}}"]
+        (** Tag keys/values directly bound to this resource. Tag keys and values have the same definition as resource manager tags. The field is allowed for INSERT only. The keys/values to set on the resource should be specified in either ID \{ : \} or Namespaced format \{ : \}. For example the following are valid inputs:
+
+{ul
+{- \{"tagKeys/333" : "tagValues/444", "tagKeys/123" : "tagValues/456"\}}
+{- \{"123/environment" : "production", "345/abc" : "xyz"\} Note:}
+{- Invalid combinations of ID & namespaced format is not supported. For instance: \{"123/environment" : "tagValues/444"\} is invalid.}
+{- Inconsistent format is not supported. For instance: \{"tagKeys/333" : "tagValues/444", "123/env" : "prod"\} is invalid.}} *)
   }
 
   val jsont : t Jsont.t
@@ -344,10 +325,7 @@ end
 module Interconnect_attachment_partner_metadata : sig
   type t = {
     interconnect_name : string option;
-        [@ocaml.doc
-          "Plain text name of the Interconnect this attachment is connected \
-           to, as displayed in the Partner's portal. For instance \"Chicago \
-           1\". This value may be validated to match approved Partner values."]
+        (** Plain text name of the Interconnect this attachment is connected to, as displayed in the Partner's portal. For instance "Chicago 1". This value may be validated to match approved Partner values. *)
     partner_name : string option;
         (** Plain text name of the Partner providing this attachment. This value may be validated to match approved Partner values. *)
     portal_url : string option;
@@ -612,11 +590,7 @@ To see the latest fingerprint, make a get() request to retrieve an InterconnectA
 {- OS_ACTIVE: The attachment has been turned up and is ready to use.}
 {- OS_UNPROVISIONED: The attachment is not ready to use yet, because turnup is not complete.}} *)
     pairing_key : string option;
-        [@ocaml.doc
-          "\\[Output only for type PARTNER. Input only for PARTNER_PROVIDER. \
-           Not present for DEDICATED\\]. The opaque identifier of a PARTNER \
-           attachment used to initiate provisioning with a selected partner. \
-           Of the form \"XXXXX/region/domain\""]
+        (** \[Output only for type PARTNER. Input only for PARTNER_PROVIDER. Not present for DEDICATED\]. The opaque identifier of a PARTNER attachment used to initiate provisioning with a selected partner. Of the form "XXXXX/region/domain" *)
     params : Interconnect_attachment_params.t option;
         (** Input only. \[Input Only\] Additional params passed with the request, but not persisted as part of resource payload. *)
     partner_asn : int64 option;
@@ -628,14 +602,9 @@ To see the latest fingerprint, make a get() request to retrieve an InterconnectA
     region : string option;
         (** Output only. \[Output Only\] URL of the region where the regional interconnect attachment resides. You must specify this field as part of the HTTP request URL. It is not settable as a field in the request body. *)
     remote_service : string option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] If the attachment is on a \
-           Cross-Cloud Interconnect connection, this field contains the \
-           interconnect's remote location service provider. Example values: \
-           \"Amazon Web Services\" \"Microsoft Azure\".\n\n\
-           The field is set only for attachments on Cross-Cloud Interconnect \
-           connections. Its value is copied from the \
-           InterconnectRemoteLocation remoteService field."]
+        (** Output only. \[Output Only\] If the attachment is on a Cross-Cloud Interconnect connection, this field contains the interconnect's remote location service provider. Example values: "Amazon Web Services" "Microsoft Azure".
+
+The field is set only for attachments on Cross-Cloud Interconnect connections. Its value is copied from the InterconnectRemoteLocation remoteService field. *)
     router : string option;
         (** URL of the Cloud Router to be used for dynamic routing. This router must be in the same region as this InterconnectAttachment. The InterconnectAttachment will automatically connect the Interconnect to the network & region within which the Cloud Router is configured. *)
     satisfies_pzs : bool option;
@@ -881,11 +850,9 @@ module Interconnect_attachments_scoped_list_warning : sig
     code : Interconnect_attachments_scoped_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Interconnect_attachments_scoped_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -1026,11 +993,9 @@ module Interconnect_attachment_aggregated_list_warning : sig
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data :
       Interconnect_attachment_aggregated_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -1184,11 +1149,9 @@ module Interconnect_attachment_list_warning : sig
     code : Interconnect_attachment_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Interconnect_attachment_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

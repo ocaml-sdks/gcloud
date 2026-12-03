@@ -50,9 +50,7 @@ module Policy_snapshot : sig
   type t = {
     display_name : string option;  (** The display name of the alert policy. *)
     name : string option;
-        [@ocaml.doc
-          "The name of the alert policy resource. In the form of \
-           \"projects/PROJECT_ID_OR_NUMBER/alertPolicies/ALERT_POLICY_ID\"."]
+        (** The name of the alert policy resource. In the form of "projects/PROJECT_ID_OR_NUMBER/alertPolicies/ALERT_POLICY_ID". *)
     severity : Policy_snapshot_severity.t option;
         (** The severity of the alert policy. *)
     user_labels : string Gcloud_runtime.String_map.t option;

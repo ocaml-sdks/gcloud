@@ -76,21 +76,15 @@ val get_iam_policy :
 
 val get_namespaced :
   ?name:string -> unit -> Schemas_tag_values.Tag_value.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Retrieves a TagValue by its namespaced name. This method will return \
-   [PERMISSION_DENIED] if the value does not exist or the user does not have \
-   permission to view it.\n\n\
-   {b Request:} [GET /v3/tagValues/namespaced]\n\n\
-   {b Method:} [cloudresourcemanager.tagValues.getNamespaced].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   @param name Required. A namespaced tag value name in the following format: \
-   [{parentId}/{tagKeyShort}/{tagValueShort}] Examples: - [42/foo/abc] for a \
-   value with short name \"abc\" under the key with short name \"foo\" under \
-   the organization with ID 42 - [r2-d2/bar/xyz] for a value with short name \
-   \"xyz\" under the key with short name \"bar\" under the project with ID \
-   \"r2-d2\""]
+(** Retrieves a TagValue by its namespaced name. This method will return [PERMISSION_DENIED] if the value does not exist or the user does not have permission to view it.
+
+{b Request:} [GET /v3/tagValues/namespaced]
+
+{b Method:} [cloudresourcemanager.tagValues.getNamespaced].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+@param name Required. A namespaced tag value name in the following format: [{parentId}/{tagKeyShort}/{tagValueShort}] Examples: - [42/foo/abc] for a value with short name "abc" under the key with short name "foo" under the organization with ID 42 - [r2-d2/bar/xyz] for a value with short name "xyz" under the key with short name "bar" under the project with ID "r2-d2" *)
 
 val list :
   ?page_size:int ->

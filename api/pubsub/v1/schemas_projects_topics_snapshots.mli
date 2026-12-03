@@ -8,11 +8,7 @@
 module List_topic_snapshots_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "Optional. If not empty, indicates that there may be more snapshots \
-           that match the request; this value should be passed in a new \
-           [ListTopicSnapshotsRequest] to get more snapshots. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Optional. If not empty, indicates that there may be more snapshots that match the request; this value should be passed in a new [ListTopicSnapshotsRequest] to get more snapshots. Absent or null in a response: [""], as an empty value. *)
     snapshots : string list;
         (** Optional. The names of the snapshots that match the request. *)
   }

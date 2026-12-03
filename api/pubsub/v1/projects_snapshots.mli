@@ -125,18 +125,12 @@ val test_iam_permissions :
   body:Schemas_3bb5d264.Test_iam_permissions_request.t ->
   unit ->
   Schemas_3bb5d264.Test_iam_permissions_response.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Returns permissions that a caller has on the specified resource. If the \
-   resource does not exist, this will return an empty set of permissions, not \
-   a [NOT_FOUND] error. Note: This operation is designed to be used for \
-   building permission-aware UIs and command-line tools, not for authorization \
-   checking. This operation may \"fail open\" without warning.\n\n\
-   {b Request:} [POST /v1/{resource}:testIamPermissions]\n\n\
-   {b Method:} [pubsub.projects.snapshots.testIamPermissions].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/pubsub].\n\n\
-   @param resource REQUIRED: The resource for which the policy detail is being \
-   requested. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^projects/[^/]+/snapshots/[^/]+$]."]
+(** Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a [NOT_FOUND] error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
+
+{b Request:} [POST /v1/{resource}:testIamPermissions]
+
+{b Method:} [pubsub.projects.snapshots.testIamPermissions].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/pubsub].
+
+@param resource REQUIRED: The resource for which the policy detail is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^projects/[^/]+/snapshots/[^/]+$]. *)

@@ -8,11 +8,7 @@
 module Backup_source : sig
   type t = {
     backup : string;
-        [@ocaml.doc
-          "The resource name of the backup that was used to restore this \
-           database. Format: \
-           [projects/{project}/locations/{location}/backups/{backup}]. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** The resource name of the backup that was used to restore this database. Format: [projects/{project}/locations/{location}/backups/{backup}]. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -47,15 +43,9 @@ end
 module Pitr_snapshot : sig
   type t = {
     database : string;
-        [@ocaml.doc
-          "Required. The name of the database that this was a snapshot of. \
-           Format: [projects/{project}/databases/{database}]. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Required. The name of the database that this was a snapshot of. Format: [projects/{project}/databases/{database}]. Absent or null in a response: [""], as an empty value. *)
     database_uid : string;
-        [@ocaml.doc
-          "Output only. Public UUID of the database the snapshot was \
-           associated with. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Output only. Public UUID of the database the snapshot was associated with. Absent or null in a response: [""], as an empty value. *)
     snapshot_time : Ptime.t option;
         (** Required. Snapshot time of the database. *)
   }
@@ -78,15 +68,7 @@ end
 module Customer_managed_encryption_options : sig
   type t = {
     kms_key_name : string;
-        [@ocaml.doc
-          "Required. Only keys in the same location as the database are \
-           allowed to be used for encryption. For Firestore's nam5 \
-           multi-region, this corresponds to Cloud KMS multi-region us. For \
-           Firestore's eur3 multi-region, this corresponds to Cloud KMS \
-           multi-region europe. See \
-           https://cloud.google.com/kms/docs/locations. The expected format is \
-           [projects/{project_id}/locations/{kms_location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. Only keys in the same location as the database are allowed to be used for encryption. For Firestore's nam5 multi-region, this corresponds to Cloud KMS multi-region us. For Firestore's eur3 multi-region, this corresponds to Cloud KMS multi-region europe. See https://cloud.google.com/kms/docs/locations. The expected format is [projects/{project_id}/locations/{kms_location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}]. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -149,16 +131,7 @@ end
 module Clone_database_request : sig
   type t = {
     database_id : string;
-        [@ocaml.doc
-          "Required. The ID to use for the database, which will become the \
-           final component of the database's resource name. This database ID \
-           must not be associated with an existing database. This value should \
-           be 4-63 characters. Valid characters are /a-z-/ with first \
-           character a letter and the last a letter or a number. Must not be \
-           UUID-like \
-           /\\[0-9a-f\\]\\{8\\}(-\\[0-9a-f\\]\\{4\\})\\{3\\}-\\[0-9a-f\\]\\{12\\}/. \
-           \"(default)\" database ID is also valid if the database is Standard \
-           edition. Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The ID to use for the database, which will become the final component of the database's resource name. This database ID must not be associated with an existing database. This value should be 4-63 characters. Valid characters are /a-z-/ with first character a letter and the last a letter or a number. Must not be UUID-like /\[0-9a-f\]\{8\}(-\[0-9a-f\]\{4\})\{3\}-\[0-9a-f\]\{12\}/. "(default)" database ID is also valid if the database is Standard edition. Absent or null in a response: [""], as an empty value. *)
     encryption_config : Encryption_config.t option;
         (** Optional. Encryption configuration for the cloned database. If this field is not specified, the cloned database will use the same encryption configuration as the source database, namely use_source_encryption. *)
     pitr_snapshot : Pitr_snapshot.t option;
@@ -188,15 +161,7 @@ module Cmek_config : sig
     active_key_version : string list;
         (** Output only. Currently in-use {{:https://cloud.google.com/kms/docs/resource-hierarchy#key_versions} KMS key versions}. During {{:https://cloud.google.com/kms/docs/key-rotation} key rotation}, there can be multiple in-use key versions. The expected format is [projects/{project_id}/locations/{kms_location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}/cryptoKeyVersions/{key_version}]. *)
     kms_key_name : string;
-        [@ocaml.doc
-          "Required. Only keys in the same location as this database are \
-           allowed to be used for encryption. For Firestore's nam5 \
-           multi-region, this corresponds to Cloud KMS multi-region us. For \
-           Firestore's eur3 multi-region, this corresponds to Cloud KMS \
-           multi-region europe. See \
-           https://cloud.google.com/kms/docs/locations. The expected format is \
-           [projects/{project_id}/locations/{kms_location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. Only keys in the same location as this database are allowed to be used for encryption. For Firestore's nam5 multi-region, this corresponds to Cloud KMS multi-region us. For Firestore's eur3 multi-region, this corresponds to Cloud KMS multi-region europe. See https://cloud.google.com/kms/docs/locations. The expected format is [projects/{project_id}/locations/{kms_location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}]. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -392,11 +357,7 @@ module Source_info : sig
     backup : Backup_source.t option;
         (** If set, this database was restored from the specified backup (or a snapshot thereof). *)
     operation : string;
-        [@ocaml.doc
-          "The associated long-running operation. This field may not be set \
-           after the operation has completed. Format: \
-           [projects/{project}/databases/{database}/operations/{operation}]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The associated long-running operation. This field may not be set after the operation has completed. Format: [projects/{project}/databases/{database}/operations/{operation}]. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -448,60 +409,35 @@ module Database : sig
     earliest_version_time : Ptime.t option;
         (** Output only. The earliest timestamp at which older versions of the data can be read from the database. See \[version_retention_period\] above; this field is populated with [now - version_retention_period]. This value is continuously updated, and becomes stale the moment it is queried. If you are using this value to recover data, make sure to account for the time from the moment when the value is queried to the moment when you initiate the recovery. *)
     etag : string;
-        [@ocaml.doc
-          "This checksum is computed by the server based on the value of other \
-           fields, and may be sent on update and delete requests to ensure the \
-           client has an up-to-date value before proceeding. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Absent or null in a response: [""], as an empty value. *)
     firestore_data_access_mode : Database_firestore_data_access_mode.t;
         (** Optional. The Firestore API data access mode to use for this database. If not set on write: - the default value is DATA_ACCESS_MODE_DISABLED for Enterprise edition. - the default value is DATA_ACCESS_MODE_ENABLED for Standard edition. *)
     free_tier : bool option;
         (** Output only. Background: Free tier is the ability of a Firestore database to use a small amount of resources every day without being charged. Once usage exceeds the free tier limit further usage is charged. Whether this database can make use of the free tier. Only one database per project can be eligible for the free tier. The first (or next) database that is created in a project without a free tier database will be marked as eligible for the free tier. Databases that are created while there is a free tier database will not be eligible for the free tier. *)
     key_prefix : string;
-        [@ocaml.doc
-          "Output only. The key_prefix for this database. This key_prefix is \
-           used, in combination with the project ID (\"~\") to construct the \
-           application ID that is returned from the Cloud Datastore APIs in \
-           Google App Engine first generation runtimes. This value may be \
-           empty in which case the appid to use for URL-encoded keys is the \
-           project_id (eg: foo instead of v~foo). Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. The key_prefix for this database. This key_prefix is used, in combination with the project ID ("~") to construct the application ID that is returned from the Cloud Datastore APIs in Google App Engine first generation runtimes. This value may be empty in which case the appid to use for URL-encoded keys is the project_id (eg: foo instead of v~foo). Absent or null in a response: [""], as an empty value. *)
     location_id : string;
-        [@ocaml.doc
-          "Required. The location of the database. Available locations are \
-           listed at https://cloud.google.com/firestore/docs/locations. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Required. The location of the database. Available locations are listed at https://cloud.google.com/firestore/docs/locations. Absent or null in a response: [""], as an empty value. *)
     mongodb_compatible_data_access_mode :
       Database_mongodb_compatible_data_access_mode.t;
         (** Optional. The MongoDB compatible API data access mode to use for this database. If not set on write, the default value is DATA_ACCESS_MODE_ENABLED for Enterprise edition. The value is always DATA_ACCESS_MODE_DISABLED for Standard edition. *)
     name : string;
-        [@ocaml.doc
-          "The resource name of the Database. Format: \
-           [projects/{project}/databases/{database}] Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The resource name of the Database. Format: [projects/{project}/databases/{database}] Absent or null in a response: [""], as an empty value. *)
     point_in_time_recovery_enablement :
       Database_point_in_time_recovery_enablement.t;
         (** Whether to enable the PITR feature on this database. *)
     previous_id : string;
-        [@ocaml.doc
-          "Output only. The database resource's prior database ID. This field \
-           is only populated for deleted databases. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. The database resource's prior database ID. This field is only populated for deleted databases. Absent or null in a response: [""], as an empty value. *)
     realtime_updates_mode : Database_realtime_updates_mode.t;
         (** Immutable. The default Realtime Updates mode to use for this database. *)
     source_info : Source_info.t option;
         (** Output only. Information about the provenance of this database. *)
     tags : string Gcloud_runtime.String_map.t;
-        [@ocaml.doc
-          "Optional. Input only. Immutable. Tag keys/values directly bound to \
-           this resource. For example: \"123/environment\": \"production\", \
-           \"123/costCenter\": \"marketing\""]
+        (** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" *)
     type_ : Database_type.t;
         (** Required. The type of the database. See https://cloud.google.com/datastore/docs/firestore-or-datastore for information about how to choose. *)
     uid : string;
-        [@ocaml.doc
-          "Output only. The system-generated UUID4 for this Database. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Output only. The system-generated UUID4 for this Database. Absent or null in a response: [""], as an empty value. *)
     update_time : Ptime.t option;
         (** Output only. The timestamp at which this database was most recently updated. Note this only includes updates to the database resource and not data contained by the database. *)
     version_retention_period : Ptime.Span.t option;
@@ -553,17 +489,7 @@ module Export_documents_request : sig
     namespace_ids : string list;
         (** An empty list represents all namespaces. This is the preferred usage for databases that don't use namespaces. An empty string element represents the default namespace. This should be used if the database has data in non-default namespaces, but doesn't want to include them. Each namespace in this list must be unique. *)
     output_uri_prefix : string;
-        [@ocaml.doc
-          "The output URI. Currently only supports Google Cloud Storage URIs \
-           of the form: [gs://BUCKET_NAME[/NAMESPACE_PATH]], where \
-           [BUCKET_NAME] is the name of the Google Cloud Storage bucket and \
-           [NAMESPACE_PATH] is an optional Google Cloud Storage namespace \
-           path. When choosing a name, be sure to consider Google Cloud \
-           Storage naming guidelines: \
-           https://cloud.google.com/storage/docs/naming. If the URI is a \
-           bucket (without a namespace path), a prefix will be generated based \
-           on the start time. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The output URI. Currently only supports Google Cloud Storage URIs of the form: [gs://BUCKET_NAME[/NAMESPACE_PATH]], where [BUCKET_NAME] is the name of the Google Cloud Storage bucket and [NAMESPACE_PATH] is an optional Google Cloud Storage namespace path. When choosing a name, be sure to consider Google Cloud Storage naming guidelines: https://cloud.google.com/storage/docs/naming. If the URI is a bucket (without a namespace path), a prefix will be generated based on the start time. Absent or null in a response: [""], as an empty value. *)
     snapshot_time : Ptime.t option;
         (** The timestamp that corresponds to the version of the database to be exported. The timestamp must be in the past, rounded to the minute and not older than earliestVersionTime. If specified, then the exported documents will represent a consistent view of the database at the provided time. Otherwise, there are no guarantees about the consistency of the exported documents. *)
   }
@@ -587,11 +513,7 @@ end
 module Export_documents_response : sig
   type t = {
     output_uri_prefix : string;
-        [@ocaml.doc
-          "Location of the output files. This can be used to begin an import \
-           into Cloud Firestore (this project or another project) after the \
-           operation completes successfully. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Location of the output files. This can be used to begin an import into Cloud Firestore (this project or another project) after the operation completes successfully. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -609,12 +531,7 @@ module Import_documents_request : sig
     collection_ids : string list;
         (** IDs of the collection groups to import. Unspecified means all collection groups that were included in the export. Each collection group in this list must be unique. *)
     input_uri_prefix : string;
-        [@ocaml.doc
-          "Location of the exported files. This must match the \
-           output_uri_prefix of an ExportDocumentsResponse from an export that \
-           has completed successfully. See: \
-           google.firestore.admin.v1.ExportDocumentsResponse.output_uri_prefix. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Location of the exported files. This must match the output_uri_prefix of an ExportDocumentsResponse from an export that has completed successfully. See: google.firestore.admin.v1.ExportDocumentsResponse.output_uri_prefix. Absent or null in a response: [""], as an empty value. *)
     namespace_ids : string list;
         (** An empty list represents all namespaces. This is the preferred usage for databases that don't use namespaces. An empty string element represents the default namespace. This should be used if the database has data in non-default namespaces, but doesn't want to include them. Each namespace in this list must be unique. *)
   }
@@ -654,23 +571,9 @@ end
 module Restore_database_request : sig
   type t = {
     backup : string;
-        [@ocaml.doc
-          "Required. Backup to restore from. Must be from the same project as \
-           the parent. The restored database will be created in the same \
-           location as the source backup. Format is: \
-           [projects/{project_id}/locations/{location}/backups/{backup}] \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. Backup to restore from. Must be from the same project as the parent. The restored database will be created in the same location as the source backup. Format is: [projects/{project_id}/locations/{location}/backups/{backup}] Absent or null in a response: [""], as an empty value. *)
     database_id : string;
-        [@ocaml.doc
-          "Required. The ID to use for the database, which will become the \
-           final component of the database's resource name. This database ID \
-           must not be associated with an existing database. This value should \
-           be 4-63 characters. Valid characters are /a-z-/ with first \
-           character a letter and the last a letter or a number. Must not be \
-           UUID-like \
-           /\\[0-9a-f\\]\\{8\\}(-\\[0-9a-f\\]\\{4\\})\\{3\\}-\\[0-9a-f\\]\\{12\\}/. \
-           \"(default)\" database ID is also valid if the database is Standard \
-           edition. Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The ID to use for the database, which will become the final component of the database's resource name. This database ID must not be associated with an existing database. This value should be 4-63 characters. Valid characters are /a-z-/ with first character a letter and the last a letter or a number. Must not be UUID-like /\[0-9a-f\]\{8\}(-\[0-9a-f\]\{4\})\{3\}-\[0-9a-f\]\{12\}/. "(default)" database ID is also valid if the database is Standard edition. Absent or null in a response: [""], as an empty value. *)
     encryption_config : Encryption_config.t option;
         (** Optional. Encryption configuration for the restored database. If this field is not specified, the restored database will use the same encryption configuration as the backup, namely use_source_encryption. *)
     tags : string Gcloud_runtime.String_map.t;

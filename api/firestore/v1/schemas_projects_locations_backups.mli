@@ -55,26 +55,13 @@ end
 module Backup : sig
   type t = {
     database : string;
-        [@ocaml.doc
-          "Output only. Name of the Firestore database that the backup is \
-           from. Format is [projects/{project}/databases/{database}]. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Output only. Name of the Firestore database that the backup is from. Format is [projects/{project}/databases/{database}]. Absent or null in a response: [""], as an empty value. *)
     database_uid : string;
-        [@ocaml.doc
-          "Output only. The system-generated UUID4 for the Firestore database \
-           that the backup is from. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Output only. The system-generated UUID4 for the Firestore database that the backup is from. Absent or null in a response: [""], as an empty value. *)
     expire_time : Ptime.t option;
         (** Output only. The timestamp at which this backup expires. *)
     name : string;
-        [@ocaml.doc
-          "Output only. The unique resource name of the Backup. Format is \
-           [projects/{project}/locations/{location}/backups/{backup}]. The \
-           location in the name will be the Standard Managed Multi-Region \
-           (SMMR) location (e.g. [us]) if the backup was created with an SMMR \
-           location, or the Google Managed Multi-Region (GMMR) location (e.g. \
-           [nam5]) if the backup was created with a GMMR location. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Output only. The unique resource name of the Backup. Format is [projects/{project}/locations/{location}/backups/{backup}]. The location in the name will be the Standard Managed Multi-Region (SMMR) location (e.g. [us]) if the backup was created with an SMMR location, or the Google Managed Multi-Region (GMMR) location (e.g. [nam5]) if the backup was created with a GMMR location. Absent or null in a response: [""], as an empty value. *)
     snapshot_time : Ptime.t option;
         (** Output only. The backup contains an externally consistent copy of the database at this time. *)
     state : Backup_state.t;

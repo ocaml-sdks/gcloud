@@ -58,41 +58,16 @@ val patch :
   Schemas_projects_databases_collection_groups_fields.Field.t
   Gcloud_runtime.Operation.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Updates a field configuration. Currently, field updates apply only to \
-   single field index configuration. However, calls to \
-   FirestoreAdmin.UpdateField should provide a field mask to avoid changing \
-   any configuration that the caller isn't aware of. The field mask should be \
-   specified as: [{ paths: \"index_config\" }]. This call returns a \
-   google.longrunning.Operation which may be used to track the status of the \
-   field update. The metadata for the operation will be the type \
-   FieldOperationMetadata. To configure the default field settings for the \
-   database, use the special [Field] with resource name: \
-   [projects/{project_id}/databases/{database_id}/collectionGroups/__default__/fields/*].\n\n\
-   {b Request:} [PATCH /v1/{name}]\n\n\
-   {b Method:} [firestore.projects.databases.collectionGroups.fields.patch].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/datastore].\n\n\
-   {b Long-running operation:} its result is a {!Gcloud_firestore_v1.Field.t} \
-   (from [gen/annotations]): wait for it with a runner's [Operation.wait] \
-   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param name Required. A field name of the form: \
-   [projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/fields/{field_path}] \
-   A field path can be a simple field name, e.g. [address] or a path to fields \
-   within [map_value] , e.g. [address.city], or a special field path. The only \
-   valid special field is [*], which represents any field. Field paths can be \
-   quoted using [`] (backtick). The only character that must be escaped within \
-   a quoted field path is the backtick character itself, escaped using a \
-   backslash. Special characters in field paths that must be quoted include: \
-   [*], [.], [`] (backtick), [\\[], [\\]], as well as any ascii symbolic \
-   characters. Examples: [`address.city`] represents a field named \
-   [address.city], not the map key [city] in the field [address]. [`*`] \
-   represents a field named [*], not any field. A special [Field] contains the \
-   default indexing settings for all fields. This field's resource name is: \
-   [projects/{project_id}/databases/{database_id}/collectionGroups/__default__/fields/*] \
-   Indexes defined on this [Field] will be applied to all fields which do not \
-   have their own [Field] index configuration. Pattern: \
-   [^projects/[^/]+/databases/[^/]+/collectionGroups/[^/]+/fields/[^/]+$].\n\n\
-   @param update_mask A mask, relative to the field. If specified, only \
-   configuration specified by this field_mask will be updated in the field."]
+(** Updates a field configuration. Currently, field updates apply only to single field index configuration. However, calls to FirestoreAdmin.UpdateField should provide a field mask to avoid changing any configuration that the caller isn't aware of. The field mask should be specified as: [{ paths: "index_config" }]. This call returns a google.longrunning.Operation which may be used to track the status of the field update. The metadata for the operation will be the type FieldOperationMetadata. To configure the default field settings for the database, use the special [Field] with resource name: [projects/{project_id}/databases/{database_id}/collectionGroups/__default__/fields/*].
+
+{b Request:} [PATCH /v1/{name}]
+
+{b Method:} [firestore.projects.databases.collectionGroups.fields.patch].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/datastore].
+
+{b Long-running operation:} its result is a {!Gcloud_firestore_v1.Field.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name Required. A field name of the form: [projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/fields/{field_path}] A field path can be a simple field name, e.g. [address] or a path to fields within [map_value] , e.g. [address.city], or a special field path. The only valid special field is [*], which represents any field. Field paths can be quoted using [`] (backtick). The only character that must be escaped within a quoted field path is the backtick character itself, escaped using a backslash. Special characters in field paths that must be quoted include: [*], [.], [`] (backtick), [\[], [\]], as well as any ascii symbolic characters. Examples: [`address.city`] represents a field named [address.city], not the map key [city] in the field [address]. [`*`] represents a field named [*], not any field. A special [Field] contains the default indexing settings for all fields. This field's resource name is: [projects/{project_id}/databases/{database_id}/collectionGroups/__default__/fields/*] Indexes defined on this [Field] will be applied to all fields which do not have their own [Field] index configuration. Pattern: [^projects/[^/]+/databases/[^/]+/collectionGroups/[^/]+/fields/[^/]+$].
+
+@param update_mask A mask, relative to the field. If specified, only configuration specified by this field_mask will be updated in the field. *)

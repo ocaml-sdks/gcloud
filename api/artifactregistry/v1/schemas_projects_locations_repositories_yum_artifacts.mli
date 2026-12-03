@@ -83,17 +83,11 @@ end
 module Yum_artifact : sig
   type t = {
     architecture : string;
-        [@ocaml.doc
-          "Output only. Operating system architecture of the artifact. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Output only. Operating system architecture of the artifact. Absent or null in a response: [""], as an empty value. *)
     name : string;
-        [@ocaml.doc
-          "Output only. The Artifact Registry resource name of the artifact. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. The Artifact Registry resource name of the artifact. Absent or null in a response: [""], as an empty value. *)
     package_name : string;
-        [@ocaml.doc
-          "Output only. The yum package name of the artifact. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Output only. The yum package name of the artifact. Absent or null in a response: [""], as an empty value. *)
     package_type : Yum_artifact_package_type.t;
         (** Output only. An artifact is a binary or source package. *)
   }

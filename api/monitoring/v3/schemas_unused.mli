@@ -81,11 +81,7 @@ end
 module Option : sig
   type t = {
     name : string option;
-        [@ocaml.doc
-          "The option's name. For protobuf built-in options (options defined \
-           in descriptor.proto), this is the short name. For example, \
-           \"map_entry\". For custom options, it should be the fully-qualified \
-           name. For example, \"google.api.http\"."]
+        (** The option's name. For protobuf built-in options (options defined in descriptor.proto), this is the short name. For example, "map_entry". For custom options, it should be the fully-qualified name. For example, "google.api.http". *)
     value : Jsont.json Gcloud_runtime.String_map.t option;
         (** The option's value packed in an Any message. If the value is a primitive, the corresponding wrapper type defined in google/protobuf/wrappers.proto should be used. If the value is an enum, it should be stored as an int32 value using the google.protobuf.Int32Value type. *)
   }
@@ -116,9 +112,7 @@ module Field : sig
     packed : bool option;
         (** Whether to use alternative packed wire representation. *)
     type_url : string option;
-        [@ocaml.doc
-          "The field type URL, without the scheme, for message or enumeration \
-           types. Example: \"type.googleapis.com/google.protobuf.Timestamp\"."]
+        (** The field type URL, without the scheme, for message or enumeration types. Example: "type.googleapis.com/google.protobuf.Timestamp". *)
   }
 
   val jsont : t Jsont.t
@@ -193,10 +187,7 @@ end
 module Source_context : sig
   type t = {
     file_name : string option;
-        [@ocaml.doc
-          "The path-qualified name of the .proto file that contained the \
-           associated protobuf element. For example: \
-           \"google/protobuf/source_context.proto\"."]
+        (** The path-qualified name of the .proto file that contained the associated protobuf element. For example: "google/protobuf/source_context.proto". *)
   }
 
   val jsont : t Jsont.t
@@ -212,14 +203,7 @@ end
 module Span_context : sig
   type t = {
     span_name : string;
-        [@ocaml.doc
-          "The resource name of the span. The format is: \
-           projects/\\[PROJECT_ID_OR_NUMBER\\]/traces/\\[TRACE_ID\\]/spans/\\[SPAN_ID\\] \
-           \\[TRACE_ID\\] is a unique identifier for a trace within a project; \
-           it is a 32-character hexadecimal encoding of a 16-byte \
-           array.\\[SPAN_ID\\] is a unique identifier for a span within a \
-           trace; it is a 16-character hexadecimal encoding of an 8-byte \
-           array. Absent or null in a response: [\"\"], as an empty value."]
+        (** The resource name of the span. The format is: projects/\[PROJECT_ID_OR_NUMBER\]/traces/\[TRACE_ID\]/spans/\[SPAN_ID\] \[TRACE_ID\] is a unique identifier for a trace within a project; it is a 32-character hexadecimal encoding of a 16-byte array.\[SPAN_ID\] is a unique identifier for a span within a trace; it is a 16-character hexadecimal encoding of an 8-byte array. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

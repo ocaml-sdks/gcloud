@@ -119,11 +119,9 @@ module Region_instance_group_manager_list_warning : sig
     code : Region_instance_group_manager_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Region_instance_group_manager_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -301,10 +299,7 @@ end
 module Region_instance_group_managers_apply_updates_request : sig
   type t = {
     all_instances : bool option;
-        [@ocaml.doc
-          "Flag to update all instances instead of specified list of \
-           \"instances\". If the flag is set to true then the instances may \
-           not be specified in the request."]
+        (** Flag to update all instances instead of specified list of "instances". If the flag is set to true then the instances may not be specified in the request. *)
     instances : string list option;
         (** The list of URLs of one or more instances for which you want to apply updates. Each URL can be a full URL or a partial URL, such aszones/\[ZONE\]/instances/\[INSTANCE_NAME\]. *)
     minimal_action :
@@ -522,11 +517,9 @@ module Region_instance_group_managers_list_instance_configs_resp_warning : sig
       .t
       list
       option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

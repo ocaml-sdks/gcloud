@@ -21,12 +21,7 @@ module Notification_channel_descriptor_launch_stage : sig
     | GA
         (** GA features are open to all developers and are considered stable and fully qualified for production use. *)
     | DEPRECATED
-        [@ocaml.doc
-          "Deprecated features are scheduled to be shut down and removed. For \
-           more information, see the \"Deprecation Policy\" section of our \
-           Terms of Service (https://cloud.google.com/terms/) and the Google \
-           Cloud Platform Subject to the Deprecation Policy \
-           (https://cloud.google.com/terms/deprecation) documentation."]
+        (** Deprecated features are scheduled to be shut down and removed. For more information, see the "Deprecation Policy" section of our Terms of Service (https://cloud.google.com/terms/) and the Google Cloud Platform Subject to the Deprecation Policy (https://cloud.google.com/terms/deprecation) documentation. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -68,38 +63,22 @@ end
 module Notification_channel_descriptor : sig
   type t = {
     description : string;
-        [@ocaml.doc
-          "A human-readable description of the notification channel type. The \
-           description may include a description of the properties of the \
-           channel and pointers to external documentation. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** A human-readable description of the notification channel type. The description may include a description of the properties of the channel and pointers to external documentation. Absent or null in a response: [""], as an empty value. *)
     display_name : string;
-        [@ocaml.doc
-          "A human-readable name for the notification channel type. This form \
-           of the name is suitable for a user interface. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** A human-readable name for the notification channel type. This form of the name is suitable for a user interface. Absent or null in a response: [""], as an empty value. *)
     labels : Schemas_8372e663.Label_descriptor.t list;
         (** The set of labels that must be defined to identify a particular channel of the corresponding type. Each label includes a description for how that field should be populated. *)
     launch_stage : Notification_channel_descriptor_launch_stage.t;
         (** The product launch stage for channels of this type. *)
     name : string;
-        [@ocaml.doc
-          "The full REST resource name for this descriptor. The format is: \
-           projects/\\[PROJECT_ID_OR_NUMBER\\]/notificationChannelDescriptors/\\[TYPE\\] \
-           In the above, \\[TYPE\\] is the value of the type field. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** The full REST resource name for this descriptor. The format is: projects/\[PROJECT_ID_OR_NUMBER\]/notificationChannelDescriptors/\[TYPE\] In the above, \[TYPE\] is the value of the type field. Absent or null in a response: [""], as an empty value. *)
     supported_tiers :
       Notification_channel_descriptor_supported_tiers_item.t list;
         (** The tiers that support this notification channel; the project service tier must be one of the supported_tiers.
 
 {b Deprecated.} *)
     type_ : string;
-        [@ocaml.doc
-          "The type of notification channel, such as \"email\" and \"sms\". To \
-           view the full list of channels, see Channel descriptors \
-           (https://cloud.google.com/monitoring/alerts/using-channels-api#ncd). \
-           Notification channel types are globally unique. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The type of notification channel, such as "email" and "sms". To view the full list of channels, see Channel descriptors (https://cloud.google.com/monitoring/alerts/using-channels-api#ncd). Notification channel types are globally unique. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -126,12 +105,7 @@ module List_notification_channel_descriptors_response : sig
     channel_descriptors : Notification_channel_descriptor.t list;
         (** The monitored resource descriptors supported for the specified project, optionally filtered. *)
     next_page_token : string;
-        [@ocaml.doc
-          "If not empty, indicates that there may be more results that match \
-           the request. Use the value in the page_token field in a subsequent \
-           request to fetch the next set of results. If empty, all results \
-           have been returned. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** If not empty, indicates that there may be more results that match the request. Use the value in the page_token field in a subsequent request to fetch the next set of results. If empty, all results have been returned. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

@@ -30,9 +30,7 @@ module Https_health_check2 : sig
     port : int option;
         (** The TCP port number for the HTTPS health check request. The default value is 443. *)
     request_path : string option;
-        [@ocaml.doc
-          "The request path of the HTTPS health check request. The default \
-           value is \"/\". Must comply withRFC3986."]
+        (** The request path of the HTTPS health check request. The default value is "/". Must comply withRFC3986. *)
     self_link : string option;
         (** \[Output Only\] Server-defined URL for the resource. *)
     timeout_sec : int option;
@@ -190,11 +188,9 @@ module Https_health_check_list_warning : sig
     code : Https_health_check_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Https_health_check_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

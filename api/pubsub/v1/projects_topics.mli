@@ -13,22 +13,15 @@ val create :
   body:Schemas_projects_topics.Topic.t ->
   unit ->
   Schemas_projects_topics.Topic.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Creates the given topic with the given name. See the \
-   {{:https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names} \
-   resource name rules}.\n\n\
-   {b Request:} [PUT /v1/{name}]\n\n\
-   {b Method:} [pubsub.projects.topics.create].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/pubsub].\n\n\
-   @param name Required. Identifier. The name of the topic. It must have the \
-   format [\"projects/{project}/topics/{topic}\"]. [{topic}] must start with a \
-   letter, and contain only letters ([[A-Za-z]]), numbers ([[0-9]]), dashes \
-   ([-]), underscores ([_]), periods ([.]), tildes ([~]), plus ([+]) or \
-   percent signs ([%]). It must be between 3 and 255 characters in length, and \
-   it must not start with [\"goog\"]. Pattern: \
-   [^projects/[^/]+/topics/[^/]+$]."]
+(** Creates the given topic with the given name. See the {{:https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names} resource name rules}.
+
+{b Request:} [PUT /v1/{name}]
+
+{b Method:} [pubsub.projects.topics.create].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/pubsub].
+
+@param name Required. Identifier. The name of the topic. It must have the format ["projects/{project}/topics/{topic}"]. [{topic}] must start with a letter, and contain only letters ([[A-Za-z]]), numbers ([[0-9]]), dashes ([-]), underscores ([_]), periods ([.]), tildes ([~]), plus ([+]) or percent signs ([%]). It must be between 3 and 255 characters in length, and it must not start with ["goog"]. Pattern: [^projects/[^/]+/topics/[^/]+$]. *)
 
 val delete : topic:string -> unit -> unit Gcloud_runtime.op
 (** Deletes the topic with the given name. Returns [NOT_FOUND] if the topic does not exist. After a topic is deleted, a new topic may be created with the same name; this is an entirely new topic with none of the old configuration or subscriptions. Existing subscriptions to this topic are not deleted, but their [topic] field is set to [_deleted-topic_].
@@ -100,21 +93,15 @@ val patch :
   body:Schemas_projects_topics.Update_topic_request.t ->
   unit ->
   Schemas_projects_topics.Topic.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Updates an existing topic by updating the fields specified in the update \
-   mask. Note that certain properties of a topic are not modifiable.\n\n\
-   {b Request:} [PATCH /v1/{name}]\n\n\
-   {b Method:} [pubsub.projects.topics.patch].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/pubsub].\n\n\
-   @param name Required. Identifier. The name of the topic. It must have the \
-   format [\"projects/{project}/topics/{topic}\"]. [{topic}] must start with a \
-   letter, and contain only letters ([[A-Za-z]]), numbers ([[0-9]]), dashes \
-   ([-]), underscores ([_]), periods ([.]), tildes ([~]), plus ([+]) or \
-   percent signs ([%]). It must be between 3 and 255 characters in length, and \
-   it must not start with [\"goog\"]. Pattern: \
-   [^projects/[^/]+/topics/[^/]+$]."]
+(** Updates an existing topic by updating the fields specified in the update mask. Note that certain properties of a topic are not modifiable.
+
+{b Request:} [PATCH /v1/{name}]
+
+{b Method:} [pubsub.projects.topics.patch].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/pubsub].
+
+@param name Required. Identifier. The name of the topic. It must have the format ["projects/{project}/topics/{topic}"]. [{topic}] must start with a letter, and contain only letters ([[A-Za-z]]), numbers ([[0-9]]), dashes ([-]), underscores ([_]), periods ([.]), tildes ([~]), plus ([+]) or percent signs ([%]). It must be between 3 and 255 characters in length, and it must not start with ["goog"]. Pattern: [^projects/[^/]+/topics/[^/]+$]. *)
 
 val publish :
   topic:string ->
@@ -151,21 +138,15 @@ val test_iam_permissions :
   body:Schemas_3bb5d264.Test_iam_permissions_request.t ->
   unit ->
   Schemas_3bb5d264.Test_iam_permissions_response.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Returns permissions that a caller has on the specified resource. If the \
-   resource does not exist, this will return an empty set of permissions, not \
-   a [NOT_FOUND] error. Note: This operation is designed to be used for \
-   building permission-aware UIs and command-line tools, not for authorization \
-   checking. This operation may \"fail open\" without warning.\n\n\
-   {b Request:} [POST /v1/{resource}:testIamPermissions]\n\n\
-   {b Method:} [pubsub.projects.topics.testIamPermissions].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/pubsub].\n\n\
-   @param resource REQUIRED: The resource for which the policy detail is being \
-   requested. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^projects/[^/]+/topics/[^/]+$]."]
+(** Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a [NOT_FOUND] error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
+
+{b Request:} [POST /v1/{resource}:testIamPermissions]
+
+{b Method:} [pubsub.projects.topics.testIamPermissions].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/pubsub].
+
+@param resource REQUIRED: The resource for which the policy detail is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^projects/[^/]+/topics/[^/]+$]. *)
 
 (** {1 Subresources} *)
 

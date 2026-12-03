@@ -43,40 +43,19 @@ Target pools are used with external passthrough Network Load Balancers. A target
 module Target_pool : sig
   type t = {
     backup_pool : string option;
-        [@ocaml.doc
-          "The server-defined URL for the resource. This field is applicable \
-           only when the containing target pool is serving a forwarding rule \
-           as the primary pool, and its failoverRatio field is properly set to \
-           a value between \\[0, 1\\]. backupPool and failoverRatio together \
-           define the fallback behavior of the primary target pool: if the \
-           ratio of the healthy instances in the primary pool is at or \
-           belowfailoverRatio, traffic arriving at the load-balanced IP will \
-           be directed to the backup pool.\n\n\
-           In case where failoverRatio and backupPool are not set, or all the \
-           instances in the backup pool are unhealthy, the traffic will be \
-           directed back to the primary pool in the \"force\" mode, where \
-           traffic will be spread to the healthy instances with the best \
-           effort, or to all instances when no instance is healthy."]
+        (** The server-defined URL for the resource. This field is applicable only when the containing target pool is serving a forwarding rule as the primary pool, and its failoverRatio field is properly set to a value between \[0, 1\]. backupPool and failoverRatio together define the fallback behavior of the primary target pool: if the ratio of the healthy instances in the primary pool is at or belowfailoverRatio, traffic arriving at the load-balanced IP will be directed to the backup pool.
+
+In case where failoverRatio and backupPool are not set, or all the instances in the backup pool are unhealthy, the traffic will be directed back to the primary pool in the "force" mode, where traffic will be spread to the healthy instances with the best effort, or to all instances when no instance is healthy. *)
     creation_timestamp : string option;
         (** Output only. \[Output Only\] Creation timestamp inRFC3339 text format. *)
     description : string option;
         (** An optional description of this resource. Provide this property when you create the resource. *)
     failover_ratio : float option;
-        [@ocaml.doc
-          "This field is applicable only when the containing target pool is \
-           serving a forwarding rule as the primary pool (i.e., not as a \
-           backup pool to some other target pool). The value of the field must \
-           be in \\[0, 1\\].\n\n\
-           If set, backupPool must also be set. They together define the \
-           fallback behavior of the primary target pool: if the ratio of the \
-           healthy instances in the primary pool is at or below this number, \
-           traffic arriving at the load-balanced IP will be directed to the \
-           backup pool.\n\n\
-           In case where failoverRatio is not set or all the instances in the \
-           backup pool are unhealthy, the traffic will be directed back to the \
-           primary pool in the \"force\" mode, where traffic will be spread to \
-           the healthy instances with the best effort, or to all instances \
-           when no instance is healthy."]
+        (** This field is applicable only when the containing target pool is serving a forwarding rule as the primary pool (i.e., not as a backup pool to some other target pool). The value of the field must be in \[0, 1\].
+
+If set, backupPool must also be set. They together define the fallback behavior of the primary target pool: if the ratio of the healthy instances in the primary pool is at or below this number, traffic arriving at the load-balanced IP will be directed to the backup pool.
+
+In case where failoverRatio is not set or all the instances in the backup pool are unhealthy, the traffic will be directed back to the primary pool in the "force" mode, where traffic will be spread to the healthy instances with the best effort, or to all instances when no instance is healthy. *)
     health_checks : string list option;
         (** The URL of the HttpHealthCheck resource. A member instance in this pool is considered healthy if and only if the health checks pass. Only legacy HttpHealthChecks are supported. Only one health check may be specified. *)
     id : int64 option;
@@ -220,11 +199,9 @@ module Target_pools_scoped_list_warning : sig
     code : Target_pools_scoped_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Target_pools_scoped_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -364,11 +341,9 @@ module Target_pool_aggregated_list_warning : sig
     code : Target_pool_aggregated_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Target_pool_aggregated_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -540,11 +515,9 @@ module Target_pool_list_warning : sig
     code : Target_pool_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Target_pool_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

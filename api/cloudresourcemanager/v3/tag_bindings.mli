@@ -49,25 +49,18 @@ val list :
     Schemas_tag_bindings.Tag_binding.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists the TagBindings for the given Google Cloud resource, as specified \
-   with [parent]. NOTE: The [parent] field is expected to be a full resource \
-   name: \
-   https://cloud.google.com/apis/design/resource_names#full_resource_name\n\n\
-   {b Request:} [GET /v3/tagBindings]\n\n\
-   {b Method:} [cloudresourcemanager.tagBindings.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   {b Pages:} the items are in [tagBindings]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param page_size Optional. The maximum number of TagBindings to return in \
-   the response. The server allows a maximum of 300 TagBindings to return. If \
-   unspecified, the server will use 100 as the default.\n\n\
-   @param page_token Optional. A pagination token returned from a previous \
-   call to [ListTagBindings] that indicates where this listing should continue \
-   from.\n\n\
-   @param parent Required. The full resource name of a resource for which you \
-   want to list existing TagBindings. E.g. \
-   \"//cloudresourcemanager.googleapis.com/projects/123\""]
+(** Lists the TagBindings for the given Google Cloud resource, as specified with [parent]. NOTE: The [parent] field is expected to be a full resource name: https://cloud.google.com/apis/design/resource_names#full_resource_name
+
+{b Request:} [GET /v3/tagBindings]
+
+{b Method:} [cloudresourcemanager.tagBindings.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+{b Pages:} the items are in [tagBindings]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param page_size Optional. The maximum number of TagBindings to return in the response. The server allows a maximum of 300 TagBindings to return. If unspecified, the server will use 100 as the default.
+
+@param page_token Optional. A pagination token returned from a previous call to [ListTagBindings] that indicates where this listing should continue from.
+
+@param parent Required. The full resource name of a resource for which you want to list existing TagBindings. E.g. "//cloudresourcemanager.googleapis.com/projects/123" *)

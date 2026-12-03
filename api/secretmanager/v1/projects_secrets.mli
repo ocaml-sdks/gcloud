@@ -178,20 +178,15 @@ val test_iam_permissions :
   body:Schemas_65dc254b.Test_iam_permissions_request.t ->
   unit ->
   Schemas_65dc254b.Test_iam_permissions_response.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Returns permissions that a caller has for the specified secret. If the \
-   secret does not exist, this call returns an empty set of permissions, not a \
-   NOT_FOUND error. Note: This operation is designed to be used for building \
-   permission-aware UIs and command-line tools, not for authorization \
-   checking. This operation may \"fail open\" without warning.\n\n\
-   {b Request:} [POST /v1/{resource}:testIamPermissions]\n\n\
-   {b Method:} [secretmanager.projects.secrets.testIamPermissions].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   @param resource REQUIRED: The resource for which the policy detail is being \
-   requested. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^projects/[^/]+/secrets/[^/]+$]."]
+(** Returns permissions that a caller has for the specified secret. If the secret does not exist, this call returns an empty set of permissions, not a NOT_FOUND error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
+
+{b Request:} [POST /v1/{resource}:testIamPermissions]
+
+{b Method:} [secretmanager.projects.secrets.testIamPermissions].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+@param resource REQUIRED: The resource for which the policy detail is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^projects/[^/]+/secrets/[^/]+$]. *)
 
 (** {1 Subresources} *)
 

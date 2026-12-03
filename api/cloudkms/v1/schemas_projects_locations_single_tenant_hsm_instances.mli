@@ -71,10 +71,7 @@ module Single_tenant_hsm_instance : sig
     key_portability_enabled : bool;
         (** Optional. Immutable. Indicates whether key portability is enabled for the SingleTenantHsmInstance. This can only be set at creation time. Key portability features are disabled by default. *)
     name : string;
-        [@ocaml.doc
-          "Identifier. The resource name for this SingleTenantHsmInstance in \
-           the format [projects/*/locations/*/singleTenantHsmInstances/*]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Identifier. The resource name for this SingleTenantHsmInstance in the format [projects/*/locations/*/singleTenantHsmInstances/*]. Absent or null in a response: [""], as an empty value. *)
     quorum_auth : Quorum_auth.t option;
         (** Required. The quorum auth configuration for the SingleTenantHsmInstance. *)
     state : Single_tenant_hsm_instance_state.t;
@@ -106,11 +103,7 @@ end
 module List_single_tenant_hsm_instances_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "A token to retrieve next page of results. Pass this value in \
-           ListSingleTenantHsmInstancesRequest.page_token to retrieve the next \
-           page of results. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** A token to retrieve next page of results. Pass this value in ListSingleTenantHsmInstancesRequest.page_token to retrieve the next page of results. Absent or null in a response: [""], as an empty value. *)
     single_tenant_hsm_instances : Single_tenant_hsm_instance.t list;
         (** The list of SingleTenantHsmInstances. *)
     total_size : int;

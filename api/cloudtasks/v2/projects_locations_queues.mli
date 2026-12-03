@@ -73,35 +73,23 @@ val list :
     Schemas_projects_locations_queues.Queue.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists queues. Queues are returned in lexicographical order.\n\n\
-   {b Request:} [GET /v2/{parent}/queues]\n\n\
-   {b Method:} [cloudtasks.projects.locations.queues.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   {b Pages:} the items are in [queues]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see the runners' [all] and [items] \
-   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The location name. For example: \
-   [projects/PROJECT_ID/locations/LOCATION_ID] Pattern: \
-   [^projects/[^/]+/locations/[^/]+$].\n\n\
-   @param filter [filter] can be used to specify a subset of queues. Any Queue \
-   field can be used as a filter and several operators as supported. For \
-   example: [<=, <, >=, >, !=, =, :]. The filter syntax is the same as \
-   described in \
-   {{:https://cloud.google.com/logging/docs/view/advanced_filters} \
-   Stackdriver's Advanced Logs Filters}. Sample filter \"state: PAUSED\". Note \
-   that using filters might cause fewer queues than the requested page_size to \
-   be returned.\n\n\
-   @param page_size Requested page size. The maximum page size is 9800. If \
-   unspecified, the page size will be the maximum. Fewer queues than requested \
-   might be returned, even if more queues exist; use the next_page_token in \
-   the response to determine if more queues exist.\n\n\
-   @param page_token A token identifying the page of results to return. To \
-   request the first page results, page_token must be empty. To request the \
-   next page of results, page_token must be the value of next_page_token \
-   returned from the previous call to ListQueues method. It is an error to \
-   switch the value of the filter while iterating through pages."]
+(** Lists queues. Queues are returned in lexicographical order.
+
+{b Request:} [GET /v2/{parent}/queues]
+
+{b Method:} [cloudtasks.projects.locations.queues.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Pages:} the items are in [queues]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The location name. For example: [projects/PROJECT_ID/locations/LOCATION_ID] Pattern: [^projects/[^/]+/locations/[^/]+$].
+
+@param filter [filter] can be used to specify a subset of queues. Any Queue field can be used as a filter and several operators as supported. For example: [<=, <, >=, >, !=, =, :]. The filter syntax is the same as described in {{:https://cloud.google.com/logging/docs/view/advanced_filters} Stackdriver's Advanced Logs Filters}. Sample filter "state: PAUSED". Note that using filters might cause fewer queues than the requested page_size to be returned.
+
+@param page_size Requested page size. The maximum page size is 9800. If unspecified, the page size will be the maximum. Fewer queues than requested might be returned, even if more queues exist; use the next_page_token in the response to determine if more queues exist.
+
+@param page_token A token identifying the page of results to return. To request the first page results, page_token must be empty. To request the next page of results, page_token must be the value of next_page_token returned from the previous call to ListQueues method. It is an error to switch the value of the filter while iterating through pages. *)
 
 val patch :
   name:string ->
@@ -187,20 +175,15 @@ val test_iam_permissions :
   unit ->
   Schemas_projects_locations_queues.Test_iam_permissions_response.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Returns permissions that a caller has on a Queue. If the resource does not \
-   exist, this will return an empty set of permissions, not a NOT_FOUND error. \
-   Note: This operation is designed to be used for building permission-aware \
-   UIs and command-line tools, not for authorization checking. This operation \
-   may \"fail open\" without warning.\n\n\
-   {b Request:} [POST /v2/{resource}:testIamPermissions]\n\n\
-   {b Method:} [cloudtasks.projects.locations.queues.testIamPermissions].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   @param resource REQUIRED: The resource for which the policy detail is being \
-   requested. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^projects/[^/]+/locations/[^/]+/queues/[^/]+$]."]
+(** Returns permissions that a caller has on a Queue. If the resource does not exist, this will return an empty set of permissions, not a NOT_FOUND error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
+
+{b Request:} [POST /v2/{resource}:testIamPermissions]
+
+{b Method:} [cloudtasks.projects.locations.queues.testIamPermissions].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+@param resource REQUIRED: The resource for which the policy detail is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^projects/[^/]+/locations/[^/]+/queues/[^/]+$]. *)
 
 (** {1 Subresources} *)
 

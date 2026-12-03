@@ -32,25 +32,20 @@ val list :
     Schemas_projects_locations_jobs_executions_tasks.Task.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists Tasks from an Execution of a Job.\n\n\
-   {b Request:} [GET /v2/{parent}/tasks]\n\n\
-   {b Method:} [run.projects.locations.jobs.executions.tasks.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/run], \
-   [https://www.googleapis.com/auth/run.readonly].\n\n\
-   {b Pages:} the items are in [tasks]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see the runners' [all] and [items] \
-   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The Execution from which the Tasks should be \
-   listed. To list all Tasks across Executions of a Job, use \"-\" instead of \
-   Execution name. To list all Tasks across Jobs, use \"-\" instead of Job \
-   name. Format: \
-   projects/\\{project\\}/locations/\\{location\\}/jobs/\\{job\\}/executions/\\{execution\\} \
-   Pattern: [^projects/[^/]+/locations/[^/]+/jobs/[^/]+/executions/[^/]+$].\n\n\
-   @param page_size Maximum number of Tasks to return in this call.\n\n\
-   @param page_token A page token received from a previous call to ListTasks. \
-   All other parameters must match.\n\n\
-   @param show_deleted If true, returns deleted (but unexpired) resources \
-   along with active ones."]
+(** Lists Tasks from an Execution of a Job.
+
+{b Request:} [GET /v2/{parent}/tasks]
+
+{b Method:} [run.projects.locations.jobs.executions.tasks.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run], [https://www.googleapis.com/auth/run.readonly].
+
+{b Pages:} the items are in [tasks]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The Execution from which the Tasks should be listed. To list all Tasks across Executions of a Job, use "-" instead of Execution name. To list all Tasks across Jobs, use "-" instead of Job name. Format: projects/\{project\}/locations/\{location\}/jobs/\{job\}/executions/\{execution\} Pattern: [^projects/[^/]+/locations/[^/]+/jobs/[^/]+/executions/[^/]+$].
+
+@param page_size Maximum number of Tasks to return in this call.
+
+@param page_token A page token received from a previous call to ListTasks. All other parameters must match.
+
+@param show_deleted If true, returns deleted (but unexpired) resources along with active ones. *)

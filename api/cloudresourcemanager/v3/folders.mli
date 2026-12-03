@@ -66,21 +66,15 @@ val get_iam_policy :
   body:Schemas_5e4df6d6.Get_iam_policy_request.t ->
   unit ->
   Schemas_5e4df6d6.Policy.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Gets the access control policy for a folder. The returned policy may be \
-   empty if no such policy or resource exists. The [resource] field should be \
-   the folder's resource name, for example: \"folders/1234\". The caller must \
-   have [resourcemanager.folders.getIamPolicy] permission on the identified \
-   folder.\n\n\
-   {b Request:} [POST /v3/{resource}:getIamPolicy]\n\n\
-   {b Method:} [cloudresourcemanager.folders.getIamPolicy].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   @param resource REQUIRED: The resource for which the policy is being \
-   requested. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^folders/[^/]+$]."]
+(** Gets the access control policy for a folder. The returned policy may be empty if no such policy or resource exists. The [resource] field should be the folder's resource name, for example: "folders/1234". The caller must have [resourcemanager.folders.getIamPolicy] permission on the identified folder.
+
+{b Request:} [POST /v3/{resource}:getIamPolicy]
+
+{b Method:} [cloudresourcemanager.folders.getIamPolicy].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+@param resource REQUIRED: The resource for which the policy is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^folders/[^/]+$]. *)
 
 val list :
   ?page_size:int ->
@@ -133,31 +127,19 @@ val patch :
   body:Schemas_folders.Folder.t ->
   unit ->
   Schemas_folders.Folder.t Gcloud_runtime.Operation.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Updates a folder, changing its [display_name]. Changes to the folder \
-   [display_name] will be rejected if they violate either the [display_name] \
-   formatting rules or the naming constraints described in the CreateFolder \
-   documentation. The folder's [display_name] must start and end with a letter \
-   or digit, may contain letters, digits, spaces, hyphens and underscores and \
-   can be between 3 and 30 characters. This is captured by the regular \
-   expression: [\\\\p{L}\\\\p{N}{1,28}[\\\\p{L}\\\\p{N}]]. The caller must \
-   have [resourcemanager.folders.update] permission on the identified folder. \
-   If the update fails due to the unique name constraint then a \
-   [PreconditionFailure] explaining this violation will be returned in the \
-   Status.details field.\n\n\
-   {b Request:} [PATCH /v3/{name}]\n\n\
-   {b Method:} [cloudresourcemanager.folders.patch].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   {b Long-running operation:} its result is a \
-   {!Gcloud_cloudresourcemanager_v3.Folder.t} (from [gen/annotations]): wait \
-   for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], \
-   [Gcloud_async]).\n\n\
-   @param name Identifier. The resource name of the folder. Its format is \
-   [folders/{folder_id}], for example: \"folders/1234\". Pattern: \
-   [^folders/[^/]+$].\n\n\
-   @param update_mask Required. Fields to be updated. Only the [display_name] \
-   can be updated."]
+(** Updates a folder, changing its [display_name]. Changes to the folder [display_name] will be rejected if they violate either the [display_name] formatting rules or the naming constraints described in the CreateFolder documentation. The folder's [display_name] must start and end with a letter or digit, may contain letters, digits, spaces, hyphens and underscores and can be between 3 and 30 characters. This is captured by the regular expression: [\\p{L}\\p{N}{1,28}[\\p{L}\\p{N}]]. The caller must have [resourcemanager.folders.update] permission on the identified folder. If the update fails due to the unique name constraint then a [PreconditionFailure] explaining this violation will be returned in the Status.details field.
+
+{b Request:} [PATCH /v3/{name}]
+
+{b Method:} [cloudresourcemanager.folders.patch].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is a {!Gcloud_cloudresourcemanager_v3.Folder.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name Identifier. The resource name of the folder. Its format is [folders/{folder_id}], for example: "folders/1234". Pattern: [^folders/[^/]+$].
+
+@param update_mask Required. Fields to be updated. Only the [display_name] can be updated. *)
 
 val search :
   ?page_size:int ->
@@ -168,82 +150,51 @@ val search :
     Schemas_folders.Folder.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Searches for folders that match specific filter criteria. [search()] \
-   provides an eventually consistent view of the folders a user has access to \
-   which meet the specified filter criteria. This will only return folders on \
-   which the caller has the permission [resourcemanager.folders.get].\n\n\
-   {b Request:} [GET /v3/folders:search]\n\n\
-   {b Method:} [cloudresourcemanager.folders.search].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   {b Pages:} the items are in [folders]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see the runners' [all] and [items] \
-   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param page_size Optional. The maximum number of folders to return in the \
-   response. The server can return fewer folders than requested. If \
-   unspecified, server picks an appropriate default.\n\n\
-   @param page_token Optional. A pagination token returned from a previous \
-   call to [SearchFolders] that indicates from where search should continue.\n\n\
-   @param query Optional. Search criteria used to select the folders to \
-   return. If no search criteria is specified then all accessible folders will \
-   be returned. Query expressions can be used to restrict results based upon \
-   displayName, state and parent, where the operators [=] ([:]) [NOT], [AND] \
-   and [OR] can be used along with the suffix wildcard symbol [*]. The \
-   [displayName] field in a query expression should use escaped quotes for \
-   values that include whitespace to prevent unexpected behavior. [| Field | \
-   Description | \
-   |-------------------------|----------------------------------------| | \
-   displayName | Filters by displayName. | | parent | Filters by parent (for \
-   example: folders/123). | | state, lifecycleState | Filters by state. |] \
-   Some example queries are: * Query [displayName=Test*] returns Folder \
-   resources whose display name starts with \"Test\". * Query [state=ACTIVE] \
-   returns Folder resources with [state] set to [ACTIVE]. * Query \
-   [parent=folders/123] returns Folder resources that have [folders/123] as a \
-   parent resource. * Query [parent=folders/123 AND state=ACTIVE] returns \
-   active Folder resources that have [folders/123] as a parent resource. * \
-   Query [displayName=\\\\\\\\\"Test String\\\\\\\\\"] returns Folder \
-   resources with display names that include both \"Test\" and \"String\"."]
+(** Searches for folders that match specific filter criteria. [search()] provides an eventually consistent view of the folders a user has access to which meet the specified filter criteria. This will only return folders on which the caller has the permission [resourcemanager.folders.get].
+
+{b Request:} [GET /v3/folders:search]
+
+{b Method:} [cloudresourcemanager.folders.search].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+{b Pages:} the items are in [folders]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param page_size Optional. The maximum number of folders to return in the response. The server can return fewer folders than requested. If unspecified, server picks an appropriate default.
+
+@param page_token Optional. A pagination token returned from a previous call to [SearchFolders] that indicates from where search should continue.
+
+@param query Optional. Search criteria used to select the folders to return. If no search criteria is specified then all accessible folders will be returned. Query expressions can be used to restrict results based upon displayName, state and parent, where the operators [=] ([:]) [NOT], [AND] and [OR] can be used along with the suffix wildcard symbol [*]. The [displayName] field in a query expression should use escaped quotes for values that include whitespace to prevent unexpected behavior. [| Field | Description | |-------------------------|----------------------------------------| | displayName | Filters by displayName. | | parent | Filters by parent (for example: folders/123). | | state, lifecycleState | Filters by state. |] Some example queries are: * Query [displayName=Test*] returns Folder resources whose display name starts with "Test". * Query [state=ACTIVE] returns Folder resources with [state] set to [ACTIVE]. * Query [parent=folders/123] returns Folder resources that have [folders/123] as a parent resource. * Query [parent=folders/123 AND state=ACTIVE] returns active Folder resources that have [folders/123] as a parent resource. * Query [displayName=\\\\"Test String\\\\"] returns Folder resources with display names that include both "Test" and "String". *)
 
 val set_iam_policy :
   resource:string ->
   body:Schemas_5e4df6d6.Set_iam_policy_request.t ->
   unit ->
   Schemas_5e4df6d6.Policy.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Sets the access control policy on a folder, replacing any existing policy. \
-   The [resource] field should be the folder's resource name, for example: \
-   \"folders/1234\". The caller must have \
-   [resourcemanager.folders.setIamPolicy] permission on the identified \
-   folder.\n\n\
-   {b Request:} [POST /v3/{resource}:setIamPolicy]\n\n\
-   {b Method:} [cloudresourcemanager.folders.setIamPolicy].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   @param resource REQUIRED: The resource for which the policy is being \
-   specified. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^folders/[^/]+$]."]
+(** Sets the access control policy on a folder, replacing any existing policy. The [resource] field should be the folder's resource name, for example: "folders/1234". The caller must have [resourcemanager.folders.setIamPolicy] permission on the identified folder.
+
+{b Request:} [POST /v3/{resource}:setIamPolicy]
+
+{b Method:} [cloudresourcemanager.folders.setIamPolicy].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+@param resource REQUIRED: The resource for which the policy is being specified. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^folders/[^/]+$]. *)
 
 val test_iam_permissions :
   resource:string ->
   body:Schemas_5e4df6d6.Test_iam_permissions_request.t ->
   unit ->
   Schemas_5e4df6d6.Test_iam_permissions_response.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Returns permissions that a caller has on the specified folder. The \
-   [resource] field should be the folder's resource name, for example: \
-   \"folders/1234\". There are no permissions required for making this API \
-   call.\n\n\
-   {b Request:} [POST /v3/{resource}:testIamPermissions]\n\n\
-   {b Method:} [cloudresourcemanager.folders.testIamPermissions].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   @param resource REQUIRED: The resource for which the policy detail is being \
-   requested. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^folders/[^/]+$]."]
+(** Returns permissions that a caller has on the specified folder. The [resource] field should be the folder's resource name, for example: "folders/1234". There are no permissions required for making this API call.
+
+{b Request:} [POST /v3/{resource}:testIamPermissions]
+
+{b Method:} [cloudresourcemanager.folders.testIamPermissions].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+@param resource REQUIRED: The resource for which the policy detail is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^folders/[^/]+$]. *)
 
 val undelete :
   name:string ->

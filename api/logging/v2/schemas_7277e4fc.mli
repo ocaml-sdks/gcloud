@@ -12,12 +12,7 @@ module Recent_query : sig
     logging_query : Schemas_4ae6cbc8.Logging_query.t option;
         (** Logging query that can be executed in Logs Explorer or via Logging API. *)
     name : string option;
-        [@ocaml.doc
-          "Output only. Resource name of the recent query.In the format: \
-           \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/recentQueries/\\[QUERY_ID\\]\" \
-           For a list of supported locations, see Supported Regions \
-           (https://docs.cloud.google.com/logging/docs/region-support)The \
-           QUERY_ID is a system generated alphanumeric ID."]
+        (** Output only. Resource name of the recent query.In the format: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/recentQueries/\[QUERY_ID\]" For a list of supported locations, see Supported Regions (https://docs.cloud.google.com/logging/docs/region-support)The QUERY_ID is a system generated alphanumeric ID. *)
     ops_analytics_query : Schemas_4ae6cbc8.Ops_analytics_query.t option;
         (** Analytics query that can be executed in Log Analytics. *)
   }
@@ -45,17 +40,7 @@ module List_recent_queries_response : sig
     recent_queries : Recent_query.t list option;
         (** A list of recent queries. *)
     unreachable : string list option;
-        [@ocaml.doc
-          "The unreachable resources. Each resource can be either 1) a saved \
-           query if a specific query is unreachable or 2) a location if a \
-           specific location is unreachable. \
-           \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/recentQueries/\\[QUERY_ID\\]\" \
-           \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" For \
-           example:\"projects/my-project/locations/global/recentQueries/12345678\" \
-           \"projects/my-project/locations/global\"If there are unreachable \
-           resources, the response will first return pages that contain recent \
-           queries, and then return pages that contain the unreachable \
-           resources."]
+        (** The unreachable resources. Each resource can be either 1) a saved query if a specific query is unreachable or 2) a location if a specific location is unreachable. "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/recentQueries/\[QUERY_ID\]" "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]" For example:"projects/my-project/locations/global/recentQueries/12345678" "projects/my-project/locations/global"If there are unreachable resources, the response will first return pages that contain recent queries, and then return pages that contain the unreachable resources. *)
   }
 
   val jsont : t Jsont.t

@@ -120,9 +120,7 @@ end
 module Clone_database_metadata : sig
   type t = {
     database : string;
-        [@ocaml.doc
-          "The name of the database being cloned to. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The name of the database being cloned to. Absent or null in a response: [""], as an empty value. *)
     end_time : Ptime.t option;
         (** The time the clone finished, unset for ongoing clones. *)
     operation_state : Clone_database_metadata_operation_state.t;
@@ -213,9 +211,7 @@ module Export_documents_metadata : sig
     operation_state : Export_documents_metadata_operation_state.t;
         (** The state of the export operation. *)
     output_uri_prefix : string;
-        [@ocaml.doc
-          "Where the documents are being exported to. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Where the documents are being exported to. Absent or null in a response: [""], as an empty value. *)
     progress_bytes : Progress.t option;
         (** The progress, in bytes, of this operation. *)
     progress_documents : Progress.t option;
@@ -365,10 +361,7 @@ module Field_operation_metadata : sig
     end_time : Ptime.t option;
         (** The time this operation completed. Will be unset if operation still in progress. *)
     field : string;
-        [@ocaml.doc
-          "The field resource that this operation is acting on. For example: \
-           [projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/fields/{field_path}] \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The field resource that this operation is acting on. For example: [projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/fields/{field_path}] Absent or null in a response: [""], as an empty value. *)
     index_config_deltas : Index_config_delta.t list;
         (** A list of IndexConfigDelta, which describe the intent of this operation. *)
     progress_bytes : Progress.t option;
@@ -438,9 +431,7 @@ module Import_documents_metadata : sig
     end_time : Ptime.t option;
         (** The time this operation completed. Will be unset if operation still in progress. *)
     input_uri_prefix : string;
-        [@ocaml.doc
-          "The location of the documents being imported. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The location of the documents being imported. Absent or null in a response: [""], as an empty value. *)
     namespace_ids : string list;  (** Which namespace IDs are being imported. *)
     operation_state : Import_documents_metadata_operation_state.t;
         (** The state of the import operation. *)
@@ -505,10 +496,7 @@ module Index_operation_metadata : sig
     end_time : Ptime.t option;
         (** The time this operation completed. Will be unset if operation still in progress. *)
     index : string;
-        [@ocaml.doc
-          "The index resource that this operation is acting on. For example: \
-           [projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{index_id}] \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The index resource that this operation is acting on. For example: [projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{index_id}] Absent or null in a response: [""], as an empty value. *)
     progress_bytes : Progress.t option;
         (** The progress, in bytes, of this operation. *)
     progress_documents : Progress.t option;
@@ -578,13 +566,9 @@ end
 module Restore_database_metadata : sig
   type t = {
     backup : string;
-        [@ocaml.doc
-          "The name of the backup restoring from. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The name of the backup restoring from. Absent or null in a response: [""], as an empty value. *)
     database : string;
-        [@ocaml.doc
-          "The name of the database being restored to. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The name of the database being restored to. Absent or null in a response: [""], as an empty value. *)
     end_time : Ptime.t option;
         (** The time the restore finished, unset for ongoing restores. *)
     operation_state : Restore_database_metadata_operation_state.t;

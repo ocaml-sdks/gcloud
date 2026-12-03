@@ -78,11 +78,7 @@ end
 module Time_series : sig
   type t = {
     description : string;
-        [@ocaml.doc
-          "Input only. A detailed description of the time series that will be \
-           associated with the google.api.MetricDescriptor for the metric. \
-           Once set, this field cannot be changed through CreateTimeSeries. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Input only. A detailed description of the time series that will be associated with the google.api.MetricDescriptor for the metric. Once set, this field cannot be changed through CreateTimeSeries. Absent or null in a response: [""], as an empty value. *)
     metadata : Schemas_3d2a4be0.Monitored_resource_metadata.t option;
         (** Output only. The associated monitored resource metadata. When reading a time series, this field will include metadata labels that are explicitly named in the reduction. When creating a time series, this field is ignored. *)
     metric : Schemas_3d2a4be0.Metric.t option;
@@ -94,12 +90,7 @@ module Time_series : sig
     resource : Schemas_6073d4c7.Monitored_resource.t option;
         (** The associated monitored resource. Custom metrics can use only certain monitored resource types in their time series data. For more information, see Monitored resources for custom metrics (https://cloud.google.com/monitoring/custom-metrics/creating-metrics#custom-metric-resources). *)
     unit : string;
-        [@ocaml.doc
-          "The units in which the metric value is reported. It is only \
-           applicable if the value_type is INT64, DOUBLE, or DISTRIBUTION. The \
-           unit defines the representation of the stored metric values. This \
-           field can only be changed through CreateTimeSeries when it is \
-           empty. Absent or null in a response: [\"\"], as an empty value."]
+        (** The units in which the metric value is reported. It is only applicable if the value_type is INT64, DOUBLE, or DISTRIBUTION. The unit defines the representation of the stored metric values. This field can only be changed through CreateTimeSeries when it is empty. Absent or null in a response: [""], as an empty value. *)
     value_type : Time_series_value_type.t;
         (** The value type of the time series. When listing time series, this value type might be different from the value type of the associated metric if this time series is an alignment or reduction of other time series.When creating a time series, this field is optional. If present, it must be the same as the type of the data in the points field. *)
   }
@@ -129,22 +120,11 @@ module List_time_series_response : sig
     execution_errors : Schemas_98761c55.Status.t list;
         (** Query execution errors that may have caused the time series data returned to be incomplete. *)
     next_page_token : string;
-        [@ocaml.doc
-          "If there are more results than have been returned, then this field \
-           is set to a non-empty value. To see the additional results, use \
-           that value as page_token in the next call to this method. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** If there are more results than have been returned, then this field is set to a non-empty value. To see the additional results, use that value as page_token in the next call to this method. Absent or null in a response: [""], as an empty value. *)
     time_series : Time_series.t list;
         (** One or more time series that match the filter included in the request. *)
     unit : string;
-        [@ocaml.doc
-          "The unit in which all time_series point values are reported. unit \
-           follows the UCUM format for units as seen in \
-           https://unitsofmeasure.org/ucum.html. If different time_series have \
-           different units (for example, because they come from different \
-           metric types, or a unit is absent), then unit will be \
-           \"\\{not_a_unit\\}\". Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The unit in which all time_series point values are reported. unit follows the UCUM format for units as seen in https://unitsofmeasure.org/ucum.html. If different time_series have different units (for example, because they come from different metric types, or a unit is absent), then unit will be "\{not_a_unit\}". Absent or null in a response: [""], as an empty value. *)
     unreachable : string list option;
         (** Cloud regions that were unreachable which may have caused incomplete data to be returned. *)
   }

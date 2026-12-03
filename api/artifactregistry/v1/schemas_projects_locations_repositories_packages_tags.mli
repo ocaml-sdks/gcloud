@@ -8,10 +8,7 @@
 module List_tags_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "The token to retrieve the next page of tags, or empty if there are \
-           no more tags to return. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The token to retrieve the next page of tags, or empty if there are no more tags to return. Absent or null in a response: [""], as an empty value. *)
     tags : Schemas_469b9582.Tag.t list;  (** The tags returned. *)
   }
 

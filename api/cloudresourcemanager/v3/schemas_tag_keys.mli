@@ -33,47 +33,21 @@ module Tag_key : sig
         (** Optional. Regular expression constraint for freeform tag values. If present, it implicitly allows freeform values (constrained by the regex). *)
     create_time : Ptime.t option;  (** Output only. Creation time. *)
     description : string;
-        [@ocaml.doc
-          "Optional. User-assigned description of the TagKey. Must not exceed \
-           256 characters. Read-write. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Optional. User-assigned description of the TagKey. Must not exceed 256 characters. Read-write. Absent or null in a response: [""], as an empty value. *)
     etag : string;
-        [@ocaml.doc
-          "Optional. Entity tag which users can pass to prevent race \
-           conditions. This field is always set in server responses. See \
-           UpdateTagKeyRequest for details. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Optional. Entity tag which users can pass to prevent race conditions. This field is always set in server responses. See UpdateTagKeyRequest for details. Absent or null in a response: [""], as an empty value. *)
     name : string;
-        [@ocaml.doc
-          "Immutable. The resource name for a TagKey. Must be in the format \
-           [tagKeys/{tag_key_id}], where [tag_key_id] is the generated numeric \
-           id for the TagKey. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Immutable. The resource name for a TagKey. Must be in the format [tagKeys/{tag_key_id}], where [tag_key_id] is the generated numeric id for the TagKey. Absent or null in a response: [""], as an empty value. *)
     namespaced_name : string;
-        [@ocaml.doc
-          "Output only. Immutable. Namespaced name of the TagKey. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Output only. Immutable. Namespaced name of the TagKey. Absent or null in a response: [""], as an empty value. *)
     parent : string;
-        [@ocaml.doc
-          "Immutable. The resource name of the TagKey's parent. A TagKey can \
-           be parented by an Organization or a Project. For a TagKey parented \
-           by an Organization, its parent must be in the form \
-           [organizations/{org_id}]. For a TagKey parented by a Project, its \
-           parent can be in the form [projects/{project_id}] or \
-           [projects/{project_number}]. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Immutable. The resource name of the TagKey's parent. A TagKey can be parented by an Organization or a Project. For a TagKey parented by an Organization, its parent must be in the form [organizations/{org_id}]. For a TagKey parented by a Project, its parent can be in the form [projects/{project_id}] or [projects/{project_number}]. Absent or null in a response: [""], as an empty value. *)
     purpose : Tag_key_purpose.t;
         (** Optional. A purpose denotes that this Tag is intended for use in policies of a specific policy engine, and will involve that policy engine in management operations involving this Tag. A purpose does not grant a policy engine exclusive rights to the Tag, and it may be referenced by other policy engines. A purpose cannot be changed once set. *)
     purpose_data : string Gcloud_runtime.String_map.t;
         (** Optional. Purpose data corresponds to the policy system that the tag is intended for. See documentation for [Purpose] for formatting of this field. Purpose data cannot be changed once set. *)
     short_name : string;
-        [@ocaml.doc
-          "Required. Immutable. The user friendly name for a TagKey. The short \
-           name should be unique for TagKeys within the same tag namespace. \
-           The short name must be 1-256 characters, beginning and ending with \
-           an alphanumeric character (\\[a-z0-9A-Z\\]) with dashes (-), \
-           underscores (_), dots (.), and alphanumerics between. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Required. Immutable. The user friendly name for a TagKey. The short name should be unique for TagKeys within the same tag namespace. The short name must be 1-256 characters, beginning and ending with an alphanumeric character (\[a-z0-9A-Z\]) with dashes (-), underscores (_), dots (.), and alphanumerics between. Absent or null in a response: [""], as an empty value. *)
     update_time : Ptime.t option;  (** Output only. Update time. *)
   }
 
@@ -103,10 +77,7 @@ end
 module List_tag_keys_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "A pagination token returned from a previous call to [ListTagKeys] \
-           that indicates from where listing should continue. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** A pagination token returned from a previous call to [ListTagKeys] that indicates from where listing should continue. Absent or null in a response: [""], as an empty value. *)
     tag_keys : Tag_key.t list;
         (** List of TagKeys that live under the specified parent in the request. *)
   }

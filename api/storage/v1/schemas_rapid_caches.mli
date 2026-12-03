@@ -12,9 +12,7 @@ module Rapid_cache : sig
     bucket : string option;
         (** The name of the bucket containing this cache instance. *)
     cache_type : string option;
-        [@ocaml.doc
-          "The type of Rapid Cache this represents. Valid values include: \
-           \"rapid-cache\" and \"rapid-cache-ultra\"."]
+        (** The type of Rapid Cache this represents. Valid values include: "rapid-cache" and "rapid-cache-ultra". *)
     create_time : Ptime.t option;
         (** The creation time of the cache instance in RFC 3339 format. *)
     id : string option;
@@ -29,8 +27,7 @@ module Rapid_cache : sig
     self_link : string option;  (** The link to this cache instance. *)
     state : string option;  (** The current state of the cache instance. *)
     ttl : Ptime.Span.t option;
-        [@ocaml.doc
-          "The TTL of all cache entries in whole seconds. e.g., \"7200s\"."]
+        (** The TTL of all cache entries in whole seconds. e.g., "7200s". *)
     update_time : Ptime.t option;
         (** The modification time of the cache instance metadata in RFC 3339 format. *)
     zone : string option;

@@ -281,11 +281,7 @@ end
 module Future_reservation_time_window : sig
   type t = {
     duration : Schemas_8d29f933.Duration.t option;
-        [@ocaml.doc
-          "A Duration represents a fixed-length span of time represented as a \
-           count of seconds and fractions of seconds at nanosecond resolution. \
-           It is independent of any calendar and concepts like \"day\" or \
-           \"month\". Range is approximately 10,000 years."]
+        (** A Duration represents a fixed-length span of time represented as a count of seconds and fractions of seconds at nanosecond resolution. It is independent of any calendar and concepts like "day" or "month". Range is approximately 10,000 years. *)
     end_time : string option;
     start_time : string option;
         (** Start time of the Future Reservation. The start_time is an RFC3339 string. *)
@@ -500,10 +496,7 @@ module Future_reservation_status : sig
       Future_reservation_status_existing_matching_usage_info.t option;
         (** Output only. \[Output Only\] Represents the existing matching usage for the future reservation. *)
     fulfilled_count : int64 option;
-        [@ocaml.doc
-          "Output only. This count indicates the fulfilled capacity so far. \
-           This is set during \"PROVISIONING\" state. This count also includes \
-           capacity delivered as part of existing matching reservations."]
+        (** Output only. This count indicates the fulfilled capacity so far. This is set during "PROVISIONING" state. This count also includes capacity delivered as part of existing matching reservations. *)
     last_known_good_state :
       Future_reservation_status_last_known_good_state.t option;
         (** Output only. \[Output Only\] This field represents the future reservation before an amendment was requested. If the amendment is declined, the Future Reservation will be reverted to the last known good state. The last known good state is not set when updating a future reservation whose Procurement Status is DRAFTING. *)
@@ -578,10 +571,7 @@ module Future_reservation : sig
       Schemas_85c6683a.Allocation_aggregate_reservation.t option;
         (** Aggregate reservation details for the future reservation. *)
     auto_created_reservations_delete_time : string option;
-        [@ocaml.doc
-          "Future timestamp when the FR auto-created reservations will be \
-           deleted by Compute Engine. Format of this field must be a valid \
-           href=\"https://www.ietf.org/rfc/rfc3339.txt\">RFC3339 value."]
+        (** Future timestamp when the FR auto-created reservations will be deleted by Compute Engine. Format of this field must be a valid href="https://www.ietf.org/rfc/rfc3339.txt">RFC3339 value. *)
     auto_created_reservations_duration : Schemas_8d29f933.Duration.t option;
         (** Specifies the duration of auto-created reservations. It represents relative time to future reservation start_time when auto-created reservations will be automatically deleted by Compute Engine. Duration time unit is represented as a count of seconds and fractions of seconds at nanosecond resolution. *)
     auto_delete_auto_created_reservations : bool option;
@@ -629,11 +619,7 @@ module Future_reservation : sig
     share_settings : Schemas_7b68a5fa.Share_settings.t option;
         (** List of Projects/Folders to share with. *)
     specific_reservation_required : bool option;
-        [@ocaml.doc
-          "Indicates whether the auto-created reservation can be consumed by \
-           VMs with affinity for \"any\" reservation. If the field is set, \
-           then only VMs that target the reservation by name can consume from \
-           the delivered reservation."]
+        (** Indicates whether the auto-created reservation can be consumed by VMs with affinity for "any" reservation. If the field is set, then only VMs that target the reservation by name can consume from the delivered reservation. *)
     specific_sku_properties :
       Future_reservation_specific_sku_properties.t option;
         (** Future Reservation configuration to indicate instance properties and total count. *)
@@ -789,11 +775,9 @@ module Future_reservations_scoped_list_warning : sig
     code : Future_reservations_scoped_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Future_reservations_scoped_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -935,11 +919,9 @@ module Future_reservations_aggregated_list_response_warning : sig
     data :
       Future_reservations_aggregated_list_response_warning_data_item.t list
       option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -1097,11 +1079,9 @@ module Future_reservations_list_response_warning : sig
     code : Future_reservations_list_response_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Future_reservations_list_response_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

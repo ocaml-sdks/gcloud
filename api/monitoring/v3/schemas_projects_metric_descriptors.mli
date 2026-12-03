@@ -21,12 +21,7 @@ module Metric_descriptor_launch_stage : sig
     | GA
         (** GA features are open to all developers and are considered stable and fully qualified for production use. *)
     | DEPRECATED
-        [@ocaml.doc
-          "Deprecated features are scheduled to be shut down and removed. For \
-           more information, see the \"Deprecation Policy\" section of our \
-           Terms of Service (https://cloud.google.com/terms/) and the Google \
-           Cloud Platform Subject to the Deprecation Policy \
-           (https://cloud.google.com/terms/deprecation) documentation."]
+        (** Deprecated features are scheduled to be shut down and removed. For more information, see the "Deprecation Policy" section of our Terms of Service (https://cloud.google.com/terms/) and the Google Cloud Platform Subject to the Deprecation Policy (https://cloud.google.com/terms/deprecation) documentation. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -58,12 +53,7 @@ module Metric_descriptor_metadata_launch_stage : sig
     | GA
         (** GA features are open to all developers and are considered stable and fully qualified for production use. *)
     | DEPRECATED
-        [@ocaml.doc
-          "Deprecated features are scheduled to be shut down and removed. For \
-           more information, see the \"Deprecation Policy\" section of our \
-           Terms of Service (https://cloud.google.com/terms/) and the Google \
-           Cloud Platform Subject to the Deprecation Policy \
-           (https://cloud.google.com/terms/deprecation) documentation."]
+        (** Deprecated features are scheduled to be shut down and removed. For more information, see the "Deprecation Policy" section of our Terms of Service (https://cloud.google.com/terms/) and the Google Cloud Platform Subject to the Deprecation Policy (https://cloud.google.com/terms/deprecation) documentation. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -186,17 +176,9 @@ end
 module Metric_descriptor : sig
   type t = {
     description : string;
-        [@ocaml.doc
-          "A detailed description of the metric, which can be used in \
-           documentation. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** A detailed description of the metric, which can be used in documentation. Absent or null in a response: [""], as an empty value. *)
     display_name : string;
-        [@ocaml.doc
-          "A concise name for the metric, which can be displayed in user \
-           interfaces. Use sentence case without an ending period, for example \
-           \"Request count\". This field is optional but it is recommended to \
-           be set for any metrics associated with user-visible concepts, such \
-           as Quota. Absent or null in a response: [\"\"], as an empty value."]
+        (** A concise name for the metric, which can be displayed in user interfaces. Use sentence case without an ending period, for example "Request count". This field is optional but it is recommended to be set for any metrics associated with user-visible concepts, such as Quota. Absent or null in a response: [""], as an empty value. *)
     labels : Schemas_8372e663.Label_descriptor.t list;
         (** The set of labels that can be used to describe a specific instance of this metric type. For example, the appengine.googleapis.com/http/server/response_latencies metric type has a label for the HTTP response code, response_code, so you can look at latencies for successful responses or just for responses that failed. *)
     launch_stage : Metric_descriptor_launch_stage.t;
@@ -208,19 +190,9 @@ module Metric_descriptor : sig
     monitored_resource_types : string list;
         (** Read-only. If present, then a time series, which is identified partially by a metric type and a MonitoredResourceDescriptor, that is associated with this metric type can only be associated with one of the monitored resource types listed here. *)
     name : string;
-        [@ocaml.doc
-          "The resource name of the metric descriptor. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The resource name of the metric descriptor. Absent or null in a response: [""], as an empty value. *)
     type_ : string;
-        [@ocaml.doc
-          "The metric type, including its DNS name prefix. The type is not \
-           URL-encoded. All user-defined metric types have the DNS name \
-           custom.googleapis.com or external.googleapis.com. Metric types \
-           should use a natural hierarchical grouping. For example: \
-           \"custom.googleapis.com/invoice/paid/amount\" \
-           \"external.googleapis.com/prometheus/up\" \
-           \"appengine.googleapis.com/http/server/response_latencies\" Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** The metric type, including its DNS name prefix. The type is not URL-encoded. All user-defined metric types have the DNS name custom.googleapis.com or external.googleapis.com. Metric types should use a natural hierarchical grouping. For example: "custom.googleapis.com/invoice/paid/amount" "external.googleapis.com/prometheus/up" "appengine.googleapis.com/http/server/response_latencies" Absent or null in a response: [""], as an empty value. *)
     unit : string;
         [@ocaml.doc
           "The units in which the metric value is reported. It is only \
@@ -308,11 +280,7 @@ module List_metric_descriptors_response : sig
     metric_descriptors : Metric_descriptor.t list;
         (** The metric descriptors that are available to the project and that match the value of filter, if present. *)
     next_page_token : string;
-        [@ocaml.doc
-          "If there are more results than have been returned, then this field \
-           is set to a non-empty value. To see the additional results, use \
-           that value as page_token in the next call to this method. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** If there are more results than have been returned, then this field is set to a non-empty value. To see the additional results, use that value as page_token in the next call to this method. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

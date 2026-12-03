@@ -53,26 +53,20 @@ val list :
     Schemas_projects_locations_key_handles.Key_handle.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists KeyHandles.\n\n\
-   {b Request:} [GET /v1/{parent}/keyHandles]\n\n\
-   {b Method:} [cloudkms.projects.locations.keyHandles.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloudkms].\n\n\
-   {b Pages:} the items are in [keyHandles]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. Name of the resource project and location from \
-   which to list KeyHandles, e.g. \
-   [projects/{PROJECT_ID}/locations/{LOCATION}]. Pattern: \
-   [^projects/[^/]+/locations/[^/]+$].\n\n\
-   @param filter Optional. Filter to apply when listing KeyHandles, e.g. \
-   [resource_type_selector=\"{SERVICE}.googleapis.com/{TYPE}\"].\n\n\
-   @param page_size Optional. Optional limit on the number of KeyHandles to \
-   include in the response. The service may return fewer than this value. \
-   Further KeyHandles can subsequently be obtained by including the \
-   ListKeyHandlesResponse.next_page_token in a subsequent request. If \
-   unspecified, at most 100 KeyHandles will be returned.\n\n\
-   @param page_token Optional. Optional pagination token, returned earlier via \
-   ListKeyHandlesResponse.next_page_token."]
+(** Lists KeyHandles.
+
+{b Request:} [GET /v1/{parent}/keyHandles]
+
+{b Method:} [cloudkms.projects.locations.keyHandles.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloudkms].
+
+{b Pages:} the items are in [keyHandles]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. Name of the resource project and location from which to list KeyHandles, e.g. [projects/{PROJECT_ID}/locations/{LOCATION}]. Pattern: [^projects/[^/]+/locations/[^/]+$].
+
+@param filter Optional. Filter to apply when listing KeyHandles, e.g. [resource_type_selector="{SERVICE}.googleapis.com/{TYPE}"].
+
+@param page_size Optional. Optional limit on the number of KeyHandles to include in the response. The service may return fewer than this value. Further KeyHandles can subsequently be obtained by including the ListKeyHandlesResponse.next_page_token in a subsequent request. If unspecified, at most 100 KeyHandles will be returned.
+
+@param page_token Optional. Optional pagination token, returned earlier via ListKeyHandlesResponse.next_page_token. *)

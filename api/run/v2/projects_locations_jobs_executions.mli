@@ -85,28 +85,23 @@ val list :
     Schemas_83922caf.Execution.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists Executions from a Job. Results are sorted by creation time, \
-   descending.\n\n\
-   {b Request:} [GET /v2/{parent}/executions]\n\n\
-   {b Method:} [run.projects.locations.jobs.executions.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/run], \
-   [https://www.googleapis.com/auth/run.readonly].\n\n\
-   {b Pages:} the items are in [executions]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The Execution from which the Executions should be \
-   listed. To list all Executions across Jobs, use \"-\" instead of Job name. \
-   Format: [projects/{project}/locations/{location}/jobs/{job}], where \
-   [{project}] can be project id or number. Pattern: \
-   [^projects/[^/]+/locations/[^/]+/jobs/[^/]+$].\n\n\
-   @param page_size Maximum number of Executions to return in this call.\n\n\
-   @param page_token A page token received from a previous call to \
-   ListExecutions. All other parameters must match.\n\n\
-   @param show_deleted If true, returns deleted (but unexpired) resources \
-   along with active ones."]
+(** Lists Executions from a Job. Results are sorted by creation time, descending.
+
+{b Request:} [GET /v2/{parent}/executions]
+
+{b Method:} [run.projects.locations.jobs.executions.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run], [https://www.googleapis.com/auth/run.readonly].
+
+{b Pages:} the items are in [executions]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The Execution from which the Executions should be listed. To list all Executions across Jobs, use "-" instead of Job name. Format: [projects/{project}/locations/{location}/jobs/{job}], where [{project}] can be project id or number. Pattern: [^projects/[^/]+/locations/[^/]+/jobs/[^/]+$].
+
+@param page_size Maximum number of Executions to return in this call.
+
+@param page_token A page token received from a previous call to ListExecutions. All other parameters must match.
+
+@param show_deleted If true, returns deleted (but unexpired) resources along with active ones. *)
 
 (** {1 Subresources} *)
 

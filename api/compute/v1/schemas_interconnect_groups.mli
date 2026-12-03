@@ -41,23 +41,13 @@ module
     explanation : string option;
         (** Output only. \[Output Only\] A human-readable explanation of this requirement and why it's not met. This is set for every type of requirement. *)
     facilities : string list option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] Facilities used to explain this \
-           blocker in more detail. Like \
-           physicalStructure.metros.facilities.facility, this is a numeric \
-           string like \"5467\"."]
+        (** Output only. \[Output Only\] Facilities used to explain this blocker in more detail. Like physicalStructure.metros.facilities.facility, this is a numeric string like "5467". *)
     interconnects : string list option;
         (** Output only. \[Output Only\] Interconnects used to explain this blocker in more detail. *)
     metros : string list option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] Metros used to explain this blocker \
-           in more detail. These are three-letter lowercase strings like \
-           \"iad\". A blocker like INCOMPATIBLE_METROS will specify the \
-           problematic metros in this field."]
+        (** Output only. \[Output Only\] Metros used to explain this blocker in more detail. These are three-letter lowercase strings like "iad". A blocker like INCOMPATIBLE_METROS will specify the problematic metros in this field. *)
     zones : string list option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] Zones used to explain this blocker \
-           in more detail. Zone names are \"zone1\" and/or \"zone2\"."]
+        (** Output only. \[Output Only\] Zones used to explain this blocker in more detail. Zone names are "zone1" and/or "zone2". *)
   }
 
   val jsont : t Jsont.t
@@ -211,10 +201,7 @@ module Interconnect_group_physical_structure_metros_facilities_zones : sig
     interconnects : string list option;
         (** Output only. \[Output Only\] URLs of Interconnects in this redundancy group in the given metro, facility, and zone. *)
     zone : string option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] The name of the zone, either \
-           \"zone1\" or \"zone2\". This is the second component of the \
-           location of Interconnects in this facility."]
+        (** Output only. \[Output Only\] The name of the zone, either "zone1" or "zone2". This is the second component of the location of Interconnects in this facility. *)
   }
 
   val jsont : t Jsont.t
@@ -230,10 +217,7 @@ end
 module Interconnect_group_physical_structure_metros_facilities : sig
   type t = {
     facility : string option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] The ID of this facility, as a \
-           numeric string like \"5467\". This is the third component of the \
-           location of Interconnects in this facility."]
+        (** Output only. \[Output Only\] The ID of this facility, as a numeric string like "5467". This is the third component of the location of Interconnects in this facility. *)
     zones :
       Interconnect_group_physical_structure_metros_facilities_zones.t list
       option;
@@ -258,10 +242,7 @@ module Interconnect_group_physical_structure_metros : sig
     facilities :
       Interconnect_group_physical_structure_metros_facilities.t list option;
     metro : string option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] The name of the metro, as a \
-           three-letter lowercase string like \"iad\". This is the first \
-           component of the location of Interconnects underneath this."]
+        (** Output only. \[Output Only\] The name of the metro, as a three-letter lowercase string like "iad". This is the first component of the location of Interconnects underneath this. *)
   }
 
   val jsont : t Jsont.t
@@ -310,13 +291,7 @@ module Interconnect_group : sig
         (** The user's intent for this group. This is the only required field besides the name that must be specified on group creation. *)
     interconnects :
       Interconnect_group_interconnect.t Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Interconnects in the InterconnectGroup. Keys are arbitrary \
-           user-specified strings. Users are encouraged, but not required, to \
-           use their preferred format for resource links as keys. Note that \
-           there are add-members and remove-members methods in gcloud. The \
-           size of this map is limited by an \"Interconnects per group\" \
-           quota."]
+        (** Interconnects in the InterconnectGroup. Keys are arbitrary user-specified strings. Users are encouraged, but not required, to use their preferred format for resource links as keys. Note that there are add-members and remove-members methods in gcloud. The size of this map is limited by an "Interconnects per group" quota. *)
     kind : string option;
         (** Output only. \[Output Only\] Type of the resource. Always compute#InterconnectGroup Default: [compute#InterconnectGroup]. *)
     name : string option;
@@ -456,9 +431,7 @@ module Interconnect_groups_create_members_interconnect_input : sig
     description : string option;
         (** An optional description of this resource. Provide this property when you create the resource. *)
     facility : string option;
-        [@ocaml.doc
-          "A zone-free location to use for all Interconnects created in this \
-           call, like \"iad-1234\"."]
+        (** A zone-free location to use for all Interconnects created in this call, like "iad-1234". *)
     interconnect_type :
       Interconnect_groups_create_members_interconnect_input_interconnect_type.t
       option;
@@ -789,11 +762,9 @@ module Interconnect_groups_list_response_warning : sig
     code : Interconnect_groups_list_response_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Interconnect_groups_list_response_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

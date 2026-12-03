@@ -9,26 +9,15 @@
     Each function describes a request; run it with a transport. *)
 
 val delete : log_name:string -> unit -> unit Gcloud_runtime.op
-[@@ocaml.doc
-  "Deletes all the log entries in a log for the global _Default Log Bucket. \
-   The log reappears if it receives new entries. Log entries written shortly \
-   before the delete operation might not be deleted. Entries received after \
-   the delete operation with a timestamp before the operation will be \
-   deleted.\n\n\
-   {b Request:} [DELETE /v2/{logName}]\n\n\
-   {b Method:} [logging.logs.delete].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param log_name Required. The resource name of the log to delete: \
-   projects/\\[PROJECT_ID\\]/logs/\\[LOG_ID\\] \
-   organizations/\\[ORGANIZATION_ID\\]/logs/\\[LOG_ID\\] \
-   billingAccounts/\\[BILLING_ACCOUNT_ID\\]/logs/\\[LOG_ID\\] \
-   folders/\\[FOLDER_ID\\]/logs/\\[LOG_ID\\]\\[LOG_ID\\] must be URL-encoded. \
-   For example, \"projects/my-project-id/logs/syslog\", \
-   \"organizations/123/logs/cloudaudit.googleapis.com%2Factivity\".For more \
-   information about log names, see LogEntry. Pattern: \
-   [^[^/]+/[^/]+/logs/[^/]+$]."]
+(** Deletes all the log entries in a log for the global _Default Log Bucket. The log reappears if it receives new entries. Log entries written shortly before the delete operation might not be deleted. Entries received after the delete operation with a timestamp before the operation will be deleted.
+
+{b Request:} [DELETE /v2/{logName}]
+
+{b Method:} [logging.logs.delete].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param log_name Required. The resource name of the log to delete: projects/\[PROJECT_ID\]/logs/\[LOG_ID\] organizations/\[ORGANIZATION_ID\]/logs/\[LOG_ID\] billingAccounts/\[BILLING_ACCOUNT_ID\]/logs/\[LOG_ID\] folders/\[FOLDER_ID\]/logs/\[LOG_ID\]\[LOG_ID\] must be URL-encoded. For example, "projects/my-project-id/logs/syslog", "organizations/123/logs/cloudaudit.googleapis.com%2Factivity".For more information about log names, see LogEntry. Pattern: [^[^/]+/[^/]+/logs/[^/]+$]. *)
 
 val list :
   parent:string ->

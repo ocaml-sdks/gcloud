@@ -45,34 +45,23 @@ val list :
     Schemas_projects_snoozes.Snooze.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists the Snoozes associated with a project. Can optionally pass in filter, \
-   which specifies predicates to match Snoozes.\n\n\
-   {b Request:} [GET /v3/{parent}/snoozes]\n\n\
-   {b Method:} [monitoring.projects.snoozes.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/monitoring], \
-   [https://www.googleapis.com/auth/monitoring.read].\n\n\
-   {b Pages:} the items are in [snoozes]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see the runners' [all] and [items] \
-   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The project \
-   (https://cloud.google.com/monitoring/api/v3#project_name) whose Snoozes \
-   should be listed. The format is: projects/\\[PROJECT_ID_OR_NUMBER\\] \
-   Pattern: [^projects/[^/]+$].\n\n\
-   @param filter Optional. Optional filter to restrict results to the given \
-   criteria. The following fields are supported. interval.start_time \
-   interval.end_timeFor example: interval.start_time > \
-   \"2022-03-11T00:00:00-08:00\" AND interval.end_time < \
-   \"2022-03-12T00:00:00-08:00\"\n\n\
-   @param page_size Optional. The maximum number of results to return for a \
-   single query. The server may further constrain the maximum number of \
-   results returned in a single page. The value should be in the range 1, \
-   1000. If the value given is outside this range, the server will decide the \
-   number of results to be returned.\n\n\
-   @param page_token Optional. The next_page_token from a previous call to \
-   ListSnoozesRequest to get the next page of results."]
+(** Lists the Snoozes associated with a project. Can optionally pass in filter, which specifies predicates to match Snoozes.
+
+{b Request:} [GET /v3/{parent}/snoozes]
+
+{b Method:} [monitoring.projects.snoozes.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/monitoring], [https://www.googleapis.com/auth/monitoring.read].
+
+{b Pages:} the items are in [snoozes]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The project (https://cloud.google.com/monitoring/api/v3#project_name) whose Snoozes should be listed. The format is: projects/\[PROJECT_ID_OR_NUMBER\] Pattern: [^projects/[^/]+$].
+
+@param filter Optional. Optional filter to restrict results to the given criteria. The following fields are supported. interval.start_time interval.end_timeFor example: interval.start_time > "2022-03-11T00:00:00-08:00" AND interval.end_time < "2022-03-12T00:00:00-08:00"
+
+@param page_size Optional. The maximum number of results to return for a single query. The server may further constrain the maximum number of results returned in a single page. The value should be in the range 1, 1000. If the value given is outside this range, the server will decide the number of results to be returned.
+
+@param page_token Optional. The next_page_token from a previous call to ListSnoozesRequest to get the next page of results. *)
 
 val patch :
   name:string ->

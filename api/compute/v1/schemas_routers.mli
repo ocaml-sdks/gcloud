@@ -726,12 +726,9 @@ module Router_bgp : sig
     asn : Gcloud_runtime.Uint32.t option;
         (** Local BGP Autonomous System Number (ASN). Must be anRFC6996 private ASN, either 16-bit or 32-bit. The value will be fixed for this router resource. All VPN tunnels that link to this router will have the same local ASN. *)
     identifier_range : string option;
-        [@ocaml.doc
-          "Explicitly specifies a range of valid BGP Identifiers for this \
-           Router. It is provided as a link-local IPv4 range (from \
-           169.254.0.0/16), of size at least /30, even if the BGP sessions are \
-           over IPv6. It must not overlap with any IPv4 BGP session ranges.\n\n\
-           Other vendors commonly call this \"router ID\"."]
+        (** Explicitly specifies a range of valid BGP Identifiers for this Router. It is provided as a link-local IPv4 range (from 169.254.0.0/16), of size at least /30, even if the BGP sessions are over IPv6. It must not overlap with any IPv4 BGP session ranges.
+
+Other vendors commonly call this "router ID". *)
     keepalive_interval : Gcloud_runtime.Uint32.t option;
         (** The interval in seconds between BGP keepalive messages that are sent to the peer.
 
@@ -932,26 +929,14 @@ module Router_bgp_peer : sig
     advertise_mode : Router_bgp_peer_advertise_mode.t option;
         (** User-specified flag to indicate which mode to use for advertisement. *)
     advertised_groups : string list option;
-        [@ocaml.doc
-          "User-specified list of prefix groups to advertise in custom mode, \
-           which currently supports the following option:\n\n\
-           {ul\n\
-           {- ALL_SUBNETS: Advertises all of the router's own VPC subnets. \
-           This excludes any routes learned for subnets that use VPC Network \
-           Peering.}}\n\n\
-           Note that this field can only be populated if advertise_mode is \
-           CUSTOM and overrides the list defined for the router (in the \
-           \"bgp\" message). These groups are advertised in addition to any \
-           specified prefixes. Leave this field blank to advertise no custom \
-           groups."]
+        (** User-specified list of prefix groups to advertise in custom mode, which currently supports the following option:
+
+{ul
+{- ALL_SUBNETS: Advertises all of the router's own VPC subnets. This excludes any routes learned for subnets that use VPC Network Peering.}}
+
+Note that this field can only be populated if advertise_mode is CUSTOM and overrides the list defined for the router (in the "bgp" message). These groups are advertised in addition to any specified prefixes. Leave this field blank to advertise no custom groups. *)
     advertised_ip_ranges : Router_advertised_ip_range.t list option;
-        [@ocaml.doc
-          "User-specified list of individual IP ranges to advertise in custom \
-           mode. This field can only be populated if advertise_mode is CUSTOM \
-           and overrides the list defined for the router (in the \"bgp\" \
-           message). These IP ranges are advertised in addition to any \
-           specified groups. Leave this field blank to advertise no custom IP \
-           ranges."]
+        (** User-specified list of individual IP ranges to advertise in custom mode. This field can only be populated if advertise_mode is CUSTOM and overrides the list defined for the router (in the "bgp" message). These IP ranges are advertised in addition to any specified groups. Leave this field blank to advertise no custom IP ranges. *)
     advertised_route_priority : Gcloud_runtime.Uint32.t option;
         (** The priority of routes advertised to this BGP peer. Where there is more than one matching route of maximum length, the routes with the lowest priority value win. *)
     bfd : Router_bgp_peer_bfd.t option;
@@ -1443,19 +1428,10 @@ module Router_nat_subnetwork_to_nat : sig
     name : string option;
         (** URL for the subnetwork resource that will use NAT. *)
     secondary_ip_range_names : string list option;
-        [@ocaml.doc
-          "A list of the secondary ranges of the Subnetwork that are allowed \
-           to use NAT. This can be populated only if \
-           \"LIST_OF_SECONDARY_IP_RANGES\" is one of the values in \
-           source_ip_ranges_to_nat."]
+        (** A list of the secondary ranges of the Subnetwork that are allowed to use NAT. This can be populated only if "LIST_OF_SECONDARY_IP_RANGES" is one of the values in source_ip_ranges_to_nat. *)
     source_ip_ranges_to_nat :
       Router_nat_subnetwork_to_nat_source_ip_ranges_to_nat_item.t list option;
-        [@ocaml.doc
-          "Specify the options for NAT ranges in the Subnetwork. All options \
-           of a single value are valid except NAT_IP_RANGE_OPTION_UNSPECIFIED. \
-           The only valid option with multiple values is: \
-           \\[\"PRIMARY_IP_RANGE\", \"LIST_OF_SECONDARY_IP_RANGES\"\\] \
-           Default: \\[ALL_IP_RANGES\\]"]
+        (** Specify the options for NAT ranges in the Subnetwork. All options of a single value are valid except NAT_IP_RANGE_OPTION_UNSPECIFIED. The only valid option with multiple values is: \["PRIMARY_IP_RANGE", "LIST_OF_SECONDARY_IP_RANGES"\] Default: \[ALL_IP_RANGES\] *)
   }
 
   val jsont : t Jsont.t
@@ -1616,22 +1592,13 @@ end
 module Router_params : sig
   type t = {
     resource_manager_tags : string Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Tag keys/values directly bound to this resource. The field is \
-           allowed for INSERT only. The keys/values to set on the resource \
-           should be specified in either ID \\{ : \\} or Namespaced format \\{ \
-           : \\}. For example the following are valid inputs:\n\n\
-           {ul\n\
-           {- \\{\"tagKeys/333\" : \"tagValues/444\", \"tagKeys/123\" : \
-           \"tagValues/456\"\\}}\n\
-           {- \\{\"123/environment\" : \"production\", \"345/abc\" : \
-           \"xyz\"\\} Note:}\n\
-           {- Invalid combinations of ID & namespaced format is not supported. \
-           For instance: \\{\"123/environment\" : \"tagValues/444\"\\} is \
-           invalid.}\n\
-           {- Inconsistent format is not supported. For instance: \
-           \\{\"tagKeys/333\" : \"tagValues/444\", \"123/env\" : \"prod\"\\} \
-           is invalid.}}"]
+        (** Tag keys/values directly bound to this resource. The field is allowed for INSERT only. The keys/values to set on the resource should be specified in either ID \{ : \} or Namespaced format \{ : \}. For example the following are valid inputs:
+
+{ul
+{- \{"tagKeys/333" : "tagValues/444", "tagKeys/123" : "tagValues/456"\}}
+{- \{"123/environment" : "production", "345/abc" : "xyz"\} Note:}
+{- Invalid combinations of ID & namespaced format is not supported. For instance: \{"123/environment" : "tagValues/444"\} is invalid.}
+{- Inconsistent format is not supported. For instance: \{"tagKeys/333" : "tagValues/444", "123/env" : "prod"\} is invalid.}} *)
   }
 
   val jsont : t Jsont.t
@@ -1858,11 +1825,9 @@ module Routers_scoped_list_warning : sig
     code : Routers_scoped_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Routers_scoped_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -2002,11 +1967,9 @@ module Router_aggregated_list_warning : sig
     code : Router_aggregated_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Router_aggregated_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -2161,11 +2124,9 @@ module Router_list_warning : sig
     code : Router_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Router_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -2343,13 +2304,9 @@ end
 module Router_status_nat_status_nat_rule_status : sig
   type t = {
     active_nat_ips : string list option;
-        [@ocaml.doc
-          "Output only. A list of active IPs for NAT. Example: \\[\"1.1.1.1\", \
-           \"179.12.26.133\"\\]."]
+        (** Output only. A list of active IPs for NAT. Example: \["1.1.1.1", "179.12.26.133"\]. *)
     drain_nat_ips : string list option;
-        [@ocaml.doc
-          "Output only. A list of IPs for NAT that are in drain mode. Example: \
-           \\[\"1.1.1.1\", \"179.12.26.133\"\\]."]
+        (** Output only. A list of IPs for NAT that are in drain mode. Example: \["1.1.1.1", "179.12.26.133"\]. *)
     min_extra_ips_needed : int option;
         (** Output only. The number of extra IPs to allocate. This will be greater than 0 only if the existing IPs in this NAT Rule are NOT enough to allow all configured VMs to use NAT. *)
     num_vm_endpoints_with_nat_mappings : int option;
@@ -2377,17 +2334,11 @@ end
 module Router_status_nat_status : sig
   type t = {
     auto_allocated_nat_ips : string list option;
-        [@ocaml.doc
-          "Output only. A list of IPs auto-allocated for NAT. Example: \
-           \\[\"1.1.1.1\", \"129.2.16.89\"\\]"]
+        (** Output only. A list of IPs auto-allocated for NAT. Example: \["1.1.1.1", "129.2.16.89"\] *)
     drain_auto_allocated_nat_ips : string list option;
-        [@ocaml.doc
-          "Output only. A list of IPs auto-allocated for NAT that are in drain \
-           mode. Example: \\[\"1.1.1.1\", \"179.12.26.133\"\\]."]
+        (** Output only. A list of IPs auto-allocated for NAT that are in drain mode. Example: \["1.1.1.1", "179.12.26.133"\]. *)
     drain_user_allocated_nat_ips : string list option;
-        [@ocaml.doc
-          "Output only. A list of IPs user-allocated for NAT that are in drain \
-           mode. Example: \\[\"1.1.1.1\", \"179.12.26.133\"\\]."]
+        (** Output only. A list of IPs user-allocated for NAT that are in drain mode. Example: \["1.1.1.1", "179.12.26.133"\]. *)
     min_extra_nat_ips_needed : int option;
         (** Output only. The number of extra IPs to allocate. This will be greater than 0 only if user-specified IPs are NOT enough to allow all configured VMs to use NAT. This value is meaningful only when auto-allocation of NAT IPs is {e not} used. *)
     name : string option;  (** Output only. Unique name of this NAT. *)
@@ -2398,9 +2349,7 @@ module Router_status_nat_status : sig
     user_allocated_nat_ip_resources : string list option;
         (** Output only. A list of fully qualified URLs of reserved IP address resources. *)
     user_allocated_nat_ips : string list option;
-        [@ocaml.doc
-          "Output only. A list of IPs user-allocated for NAT. They will be raw \
-           IP strings like \"179.12.26.133\"."]
+        (** Output only. A list of IPs user-allocated for NAT. They will be raw IP strings like "179.12.26.133". *)
   }
 
   val jsont : t Jsont.t
@@ -2600,11 +2549,9 @@ module Routers_list_bgp_routes_warning : sig
     code : Routers_list_bgp_routes_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Routers_list_bgp_routes_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -2759,11 +2706,9 @@ module Routers_list_named_sets_warning : sig
     code : Routers_list_named_sets_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Routers_list_named_sets_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -2918,11 +2863,9 @@ module Routers_list_route_policies_warning : sig
     code : Routers_list_route_policies_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Routers_list_route_policies_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -2993,17 +2936,9 @@ end
 module Vm_endpoint_nat_mappings_interface_nat_mappings_nat_rule_mappings : sig
   type t = {
     drain_nat_ip_port_ranges : string list option;
-        [@ocaml.doc
-          "Output only. List of all drain IP:port-range mappings assigned to \
-           this interface by this rule. These ranges are inclusive, that is, \
-           both the first and the last ports can be used for NAT. Example: \
-           \\[\"2.2.2.2:12345-12355\", \"1.1.1.1:2234-2234\"\\]."]
+        (** Output only. List of all drain IP:port-range mappings assigned to this interface by this rule. These ranges are inclusive, that is, both the first and the last ports can be used for NAT. Example: \["2.2.2.2:12345-12355", "1.1.1.1:2234-2234"\]. *)
     nat_ip_port_ranges : string list option;
-        [@ocaml.doc
-          "Output only. A list of all IP:port-range mappings assigned to this \
-           interface by this rule. These ranges are inclusive, that is, both \
-           the first and the last ports can be used for NAT. Example: \
-           \\[\"2.2.2.2:12345-12355\", \"1.1.1.1:2234-2234\"\\]."]
+        (** Output only. A list of all IP:port-range mappings assigned to this interface by this rule. These ranges are inclusive, that is, both the first and the last ports can be used for NAT. Example: \["2.2.2.2:12345-12355", "1.1.1.1:2234-2234"\]. *)
     num_total_drain_nat_ports : int option;
         (** Output only. Total number of drain ports across all NAT IPs allocated to this interface by this rule. It equals the aggregated port number in the field drain_nat_ip_port_ranges. *)
     num_total_nat_ports : int option;
@@ -3031,17 +2966,9 @@ end
 module Vm_endpoint_nat_mappings_interface_nat_mappings : sig
   type t = {
     drain_nat_ip_port_ranges : string list option;
-        [@ocaml.doc
-          "Output only. List of all drain IP:port-range mappings assigned to \
-           this interface. These ranges are inclusive, that is, both the first \
-           and the last ports can be used for NAT. Example: \
-           \\[\"2.2.2.2:12345-12355\", \"1.1.1.1:2234-2234\"\\]."]
+        (** Output only. List of all drain IP:port-range mappings assigned to this interface. These ranges are inclusive, that is, both the first and the last ports can be used for NAT. Example: \["2.2.2.2:12345-12355", "1.1.1.1:2234-2234"\]. *)
     nat_ip_port_ranges : string list option;
-        [@ocaml.doc
-          "Output only. A list of all IP:port-range mappings assigned to this \
-           interface. These ranges are inclusive, that is, both the first and \
-           the last ports can be used for NAT. Example: \
-           \\[\"2.2.2.2:12345-12355\", \"1.1.1.1:2234-2234\"\\]."]
+        (** Output only. A list of all IP:port-range mappings assigned to this interface. These ranges are inclusive, that is, both the first and the last ports can be used for NAT. Example: \["2.2.2.2:12345-12355", "1.1.1.1:2234-2234"\]. *)
     num_total_drain_nat_ports : int option;
         (** Output only. Total number of drain ports across all NAT IPs allocated to this interface. It equals to the aggregated port number in the field drain_nat_ip_port_ranges. *)
     num_total_nat_ports : int option;
@@ -3051,10 +2978,7 @@ module Vm_endpoint_nat_mappings_interface_nat_mappings : sig
       option;
         (** Output only. Information about mappings provided by rules in this NAT. *)
     source_alias_ip_range : string option;
-        [@ocaml.doc
-          "Output only. Alias IP range for this interface endpoint. It will be \
-           a private (RFC 1918) IP range. Examples: \"10.33.4.55/32\", or \
-           \"192.168.5.0/24\"."]
+        (** Output only. Alias IP range for this interface endpoint. It will be a private (RFC 1918) IP range. Examples: "10.33.4.55/32", or "192.168.5.0/24". *)
     source_virtual_ip : string option;
         (** Output only. Primary IP of the VM for this NIC. *)
   }
@@ -3200,11 +3124,9 @@ module Vm_endpoint_nat_mappings_list_warning : sig
     code : Vm_endpoint_nat_mappings_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Vm_endpoint_nat_mappings_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

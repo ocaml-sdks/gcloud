@@ -19,16 +19,12 @@ module Npm_package : sig
            repository_name and npm_test:1.0.0\" is the npm package. Absent or \
            null in a response: [\"\"], as an empty value."]
     package_name : string;
-        [@ocaml.doc
-          "Package for the artifact. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Package for the artifact. Absent or null in a response: [""], as an empty value. *)
     tags : string list;  (** Tags attached to this package. *)
     update_time : Ptime.t option;
         (** Output only. Time the package was updated. *)
     version : string;
-        [@ocaml.doc
-          "Version of this package. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Version of this package. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -52,10 +48,7 @@ end
 module List_npm_packages_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "The token to retrieve the next page of artifacts, or empty if there \
-           are no more artifacts to return. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The token to retrieve the next page of artifacts, or empty if there are no more artifacts to return. Absent or null in a response: [""], as an empty value. *)
     npm_packages : Npm_package.t list;  (** The npm packages returned. *)
   }
 

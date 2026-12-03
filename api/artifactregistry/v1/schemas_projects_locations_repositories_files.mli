@@ -27,15 +27,9 @@ module File : sig
     hashes : Schemas_ae1ebce1.Hash.t list;
         (** The hashes of the file content. *)
     name : string;
-        [@ocaml.doc
-          "The name of the file, for example: \
-           [projects/p1/locations/us-central1/repositories/repo1/files/a%2Fb%2Fc.txt]. \
-           If the file ID part contains slashes, they are escaped. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** The name of the file, for example: [projects/p1/locations/us-central1/repositories/repo1/files/a%2Fb%2Fc.txt]. If the file ID part contains slashes, they are escaped. Absent or null in a response: [""], as an empty value. *)
     owner : string;
-        [@ocaml.doc
-          "The name of the Package or Version that owns this file, if any. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The name of the Package or Version that owns this file, if any. Absent or null in a response: [""], as an empty value. *)
     size_bytes : int64;  (** The size of the File in bytes. *)
     update_time : Ptime.t option;
         (** Output only. The time when the File was last updated. *)
@@ -65,10 +59,7 @@ module List_files_response : sig
   type t = {
     files : File.t list;  (** The files returned. *)
     next_page_token : string;
-        [@ocaml.doc
-          "The token to retrieve the next page of files, or empty if there are \
-           no more files to return. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** The token to retrieve the next page of files, or empty if there are no more files to return. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

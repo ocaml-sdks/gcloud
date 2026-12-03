@@ -10,55 +10,27 @@
 
 val get_cmek_settings :
   name:string -> unit -> Schemas_8b329916.Cmek_settings.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Gets the Logging CMEK settings for the given resource.Note: CMEK for the \
-   Log Router can be configured for Google Cloud projects, folders, \
-   organizations, and billing accounts. Once configured for an organization, \
-   it applies to all projects and folders in the Google Cloud organization.See \
-   Configure CMEK for Cloud Logging \
-   (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) for \
-   more information.\n\n\
-   {b Request:} [GET /v2/{name}/cmekSettings]\n\n\
-   {b Method:} [logging.projects.getCmekSettings].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   @param name Required. The resource for which to retrieve CMEK settings. \
-   \"projects/\\[PROJECT_ID\\]/cmekSettings\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/cmekSettings\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/cmekSettings\" \
-   \"folders/\\[FOLDER_ID\\]/cmekSettings\" For \
-   example:\"organizations/12345/cmekSettings\"Note: CMEK for the Log Router \
-   can be configured for Google Cloud projects, folders, organizations, and \
-   billing accounts. Once configured for an organization, it applies to all \
-   projects and folders in the Google Cloud organization. Pattern: \
-   [^projects/[^/]+$]."]
+(** Gets the Logging CMEK settings for the given resource.Note: CMEK for the Log Router can be configured for Google Cloud projects, folders, organizations, and billing accounts. Once configured for an organization, it applies to all projects and folders in the Google Cloud organization.See Configure CMEK for Cloud Logging (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) for more information.
+
+{b Request:} [GET /v2/{name}/cmekSettings]
+
+{b Method:} [logging.projects.getCmekSettings].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+@param name Required. The resource for which to retrieve CMEK settings. "projects/\[PROJECT_ID\]/cmekSettings" "organizations/\[ORGANIZATION_ID\]/cmekSettings" "billingAccounts/\[BILLING_ACCOUNT_ID\]/cmekSettings" "folders/\[FOLDER_ID\]/cmekSettings" For example:"organizations/12345/cmekSettings"Note: CMEK for the Log Router can be configured for Google Cloud projects, folders, organizations, and billing accounts. Once configured for an organization, it applies to all projects and folders in the Google Cloud organization. Pattern: [^projects/[^/]+$]. *)
 
 val get_settings :
   name:string -> unit -> Schemas_e5644a69.Settings.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Gets the settings for the given resource.Note: Settings can be retrieved \
-   for Google Cloud projects, folders, organizations, and billing accounts.See \
-   View default resource settings for Logging \
-   (https://docs.cloud.google.com/logging/docs/default-settings#view-org-settings) \
-   for more information.\n\n\
-   {b Request:} [GET /v2/{name}/settings]\n\n\
-   {b Method:} [logging.projects.getSettings].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   @param name Required. The resource for which to retrieve settings. \
-   \"projects/\\[PROJECT_ID\\]/settings\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/settings\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/settings\" \
-   \"folders/\\[FOLDER_ID\\]/settings\" For \
-   example:\"organizations/12345/settings\"Note: Settings can be retrieved for \
-   Google Cloud projects, folders, organizations, and billing accounts. \
-   Pattern: [^projects/[^/]+$]."]
+(** Gets the settings for the given resource.Note: Settings can be retrieved for Google Cloud projects, folders, organizations, and billing accounts.See View default resource settings for Logging (https://docs.cloud.google.com/logging/docs/default-settings#view-org-settings) for more information.
+
+{b Request:} [GET /v2/{name}/settings]
+
+{b Method:} [logging.projects.getSettings].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+@param name Required. The resource for which to retrieve settings. "projects/\[PROJECT_ID\]/settings" "organizations/\[ORGANIZATION_ID\]/settings" "billingAccounts/\[BILLING_ACCOUNT_ID\]/settings" "folders/\[FOLDER_ID\]/settings" For example:"organizations/12345/settings"Note: Settings can be retrieved for Google Cloud projects, folders, organizations, and billing accounts. Pattern: [^projects/[^/]+$]. *)
 
 (** {1 Subresources} *)
 

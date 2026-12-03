@@ -57,17 +57,7 @@ module List_aggregation_per_series_aligner : sig
     | ALIGN_DELTA
         (** Align and convert to DELTA. The output is delta = y1 - y0.This alignment is valid for CUMULATIVE and DELTA metrics. If the selected alignment period results in periods with no data, then the aligned value for such a period is created by interpolation. The value_type of the aligned result is the same as the value_type of the input. *)
     | ALIGN_RATE
-        [@ocaml.doc
-          "Align and convert to a rate. The result is computed as rate = (y1 - \
-           y0)/(t1 - t0), or \"delta over time\". Think of this aligner as \
-           providing the slope of the line that passes through the value at \
-           the start and at the end of the alignment_period.This aligner is \
-           valid for CUMULATIVE and DELTA metrics with numeric values. If the \
-           selected alignment period results in periods with no data, then the \
-           aligned value for such a period is created by interpolation. The \
-           output is a GAUGE metric with value_type DOUBLE.If, by \"rate\", \
-           you mean \"percentage change\", see the ALIGN_PERCENT_CHANGE \
-           aligner instead."]
+        (** Align and convert to a rate. The result is computed as rate = (y1 - y0)/(t1 - t0), or "delta over time". Think of this aligner as providing the slope of the line that passes through the value at the start and at the end of the alignment_period.This aligner is valid for CUMULATIVE and DELTA metrics with numeric values. If the selected alignment period results in periods with no data, then the aligned value for such a period is created by interpolation. The output is a GAUGE metric with value_type DOUBLE.If, by "rate", you mean "percentage change", see the ALIGN_PERCENT_CHANGE aligner instead. *)
     | ALIGN_INTERPOLATE
         (** Align by interpolating between adjacent points around the alignment period boundary. This aligner is valid for GAUGE metrics with numeric values. The value_type of the aligned result is the same as the value_type of the input. *)
     | ALIGN_NEXT_OLDER
@@ -163,17 +153,7 @@ module Secondary_aggregation_per_series_aligner : sig
     | ALIGN_DELTA
         (** Align and convert to DELTA. The output is delta = y1 - y0.This alignment is valid for CUMULATIVE and DELTA metrics. If the selected alignment period results in periods with no data, then the aligned value for such a period is created by interpolation. The value_type of the aligned result is the same as the value_type of the input. *)
     | ALIGN_RATE
-        [@ocaml.doc
-          "Align and convert to a rate. The result is computed as rate = (y1 - \
-           y0)/(t1 - t0), or \"delta over time\". Think of this aligner as \
-           providing the slope of the line that passes through the value at \
-           the start and at the end of the alignment_period.This aligner is \
-           valid for CUMULATIVE and DELTA metrics with numeric values. If the \
-           selected alignment period results in periods with no data, then the \
-           aligned value for such a period is created by interpolation. The \
-           output is a GAUGE metric with value_type DOUBLE.If, by \"rate\", \
-           you mean \"percentage change\", see the ALIGN_PERCENT_CHANGE \
-           aligner instead."]
+        (** Align and convert to a rate. The result is computed as rate = (y1 - y0)/(t1 - t0), or "delta over time". Think of this aligner as providing the slope of the line that passes through the value at the start and at the end of the alignment_period.This aligner is valid for CUMULATIVE and DELTA metrics with numeric values. If the selected alignment period results in periods with no data, then the aligned value for such a period is created by interpolation. The output is a GAUGE metric with value_type DOUBLE.If, by "rate", you mean "percentage change", see the ALIGN_PERCENT_CHANGE aligner instead. *)
     | ALIGN_INTERPOLATE
         (** Align by interpolating between adjacent points around the alignment period boundary. This aligner is valid for GAUGE metrics with numeric values. The value_type of the aligned result is the same as the value_type of the input. *)
     | ALIGN_NEXT_OLDER
@@ -265,132 +245,44 @@ val list :
     Schemas_eeea4213.Time_series.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists time series that match a filter.\n\n\
-   {b Request:} [GET /v3/{name}/timeSeries]\n\n\
-   {b Method:} [monitoring.folders.timeSeries.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/monitoring], \
-   [https://www.googleapis.com/auth/monitoring.read].\n\n\
-   {b Pages:} the items are in [timeSeries]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param name Required. The project \
-   (https://cloud.google.com/monitoring/api/v3#project_name), organization or \
-   folder on which to execute the request. The format is: \
-   projects/\\[PROJECT_ID_OR_NUMBER\\] organizations/\\[ORGANIZATION_ID\\] \
-   folders/\\[FOLDER_ID\\] Pattern: [^folders/[^/]+$].\n\n\
-   @param aggregation_alignment_period The alignment_period specifies a time \
-   interval, in seconds, that is used to divide the data in all the time \
-   series into consistent blocks of time. This will be done before the \
-   per-series aligner can be applied to the data.The value must be at least 60 \
-   seconds. If a per-series aligner other than ALIGN_NONE is specified, this \
-   field is required or an error is returned. If no per-series aligner is \
-   specified, or the aligner ALIGN_NONE is specified, then this field is \
-   ignored.The maximum value of the alignment_period is 104 weeks (2 years) \
-   for charts, and 90,000 seconds (25 hours) for alerting policies.\n\n\
-   @param aggregation_cross_series_reducer The reduction operation to be used \
-   to combine time series into a single time series, where the value of each \
-   data point in the resulting series is a function of all the already aligned \
-   values in the input time series.Not all reducer operations can be applied \
-   to all time series. The valid choices depend on the metric_kind and the \
-   value_type of the original time series. Reduction can yield a time series \
-   with a different metric_kind or value_type than the input time series.Time \
-   series data must first be aligned (see per_series_aligner) in order to \
-   perform cross-time series reduction. If cross_series_reducer is specified, \
-   then per_series_aligner must be specified, and must not be ALIGN_NONE. An \
-   alignment_period must also be specified; otherwise, an error is returned.\n\n\
-   @param aggregation_group_by_fields The set of fields to preserve when \
-   cross_series_reducer is specified. The group_by_fields determine how the \
-   time series are partitioned into subsets prior to applying the aggregation \
-   operation. Each subset contains time series that have the same value for \
-   each of the grouping fields. Each individual time series is a member of \
-   exactly one subset. The cross_series_reducer is applied to each subset of \
-   time series. It is not possible to reduce across different resource types, \
-   so this field implicitly contains resource.type. Fields not specified in \
-   group_by_fields are aggregated away. If group_by_fields is not specified \
-   and all the time series have the same resource type, then the time series \
-   are aggregated into a single output time series. If cross_series_reducer is \
-   not defined, this field is ignored.\n\n\
-   @param aggregation_per_series_aligner An Aligner describes how to bring the \
-   data points in a single time series into temporal alignment. Except for \
-   ALIGN_NONE, all alignments cause all the data points in an alignment_period \
-   to be mathematically grouped together, resulting in a single data point for \
-   each alignment_period with end timestamp at the end of the period.Not all \
-   alignment operations may be applied to all time series. The valid choices \
-   depend on the metric_kind and value_type of the original time series. \
-   Alignment can change the metric_kind or the value_type of the time \
-   series.Time series data must be aligned in order to perform cross-time \
-   series reduction. If cross_series_reducer is specified, then \
-   per_series_aligner must be specified and not equal to ALIGN_NONE and \
-   alignment_period must be specified; otherwise, an error is returned.\n\n\
-   @param filter Required. A monitoring filter \
-   (https://cloud.google.com/monitoring/api/v3/filters) that specifies which \
-   time series should be returned. The filter must specify a single metric \
-   type, and can additionally specify metric labels and other information. For \
-   example: metric.type = \"compute.googleapis.com/instance/cpu/usage_time\" \
-   AND metric.labels.instance_name = \"my-instance-name\"\n\n\
-   @param interval_end_time Required. The end of the time interval.\n\n\
-   @param interval_start_time Optional. The beginning of the time interval. \
-   The default value for the start time is the end time. The start time must \
-   not be later than the end time.\n\n\
-   @param order_by Unsupported: must be left blank. The points in each time \
-   series are currently returned in reverse time order (most recent to \
-   oldest).\n\n\
-   @param page_size A positive number that is the maximum number of results to \
-   return. If page_size is empty or more than 100,000 results, the effective \
-   page_size is 100,000 results. If view is set to FULL, this is the maximum \
-   number of Points returned. If view is set to HEADERS, this is the maximum \
-   number of TimeSeries returned.\n\n\
-   @param page_token If this field is not empty then it must contain the \
-   nextPageToken value returned by a previous call to this method. Using this \
-   field causes the method to return additional results from the previous \
-   method call.\n\n\
-   @param secondary_aggregation_alignment_period The alignment_period \
-   specifies a time interval, in seconds, that is used to divide the data in \
-   all the time series into consistent blocks of time. This will be done \
-   before the per-series aligner can be applied to the data.The value must be \
-   at least 60 seconds. If a per-series aligner other than ALIGN_NONE is \
-   specified, this field is required or an error is returned. If no per-series \
-   aligner is specified, or the aligner ALIGN_NONE is specified, then this \
-   field is ignored.The maximum value of the alignment_period is 104 weeks (2 \
-   years) for charts, and 90,000 seconds (25 hours) for alerting policies.\n\n\
-   @param secondary_aggregation_cross_series_reducer The reduction operation \
-   to be used to combine time series into a single time series, where the \
-   value of each data point in the resulting series is a function of all the \
-   already aligned values in the input time series.Not all reducer operations \
-   can be applied to all time series. The valid choices depend on the \
-   metric_kind and the value_type of the original time series. Reduction can \
-   yield a time series with a different metric_kind or value_type than the \
-   input time series.Time series data must first be aligned (see \
-   per_series_aligner) in order to perform cross-time series reduction. If \
-   cross_series_reducer is specified, then per_series_aligner must be \
-   specified, and must not be ALIGN_NONE. An alignment_period must also be \
-   specified; otherwise, an error is returned.\n\n\
-   @param secondary_aggregation_group_by_fields The set of fields to preserve \
-   when cross_series_reducer is specified. The group_by_fields determine how \
-   the time series are partitioned into subsets prior to applying the \
-   aggregation operation. Each subset contains time series that have the same \
-   value for each of the grouping fields. Each individual time series is a \
-   member of exactly one subset. The cross_series_reducer is applied to each \
-   subset of time series. It is not possible to reduce across different \
-   resource types, so this field implicitly contains resource.type. Fields not \
-   specified in group_by_fields are aggregated away. If group_by_fields is not \
-   specified and all the time series have the same resource type, then the \
-   time series are aggregated into a single output time series. If \
-   cross_series_reducer is not defined, this field is ignored.\n\n\
-   @param secondary_aggregation_per_series_aligner An Aligner describes how to \
-   bring the data points in a single time series into temporal alignment. \
-   Except for ALIGN_NONE, all alignments cause all the data points in an \
-   alignment_period to be mathematically grouped together, resulting in a \
-   single data point for each alignment_period with end timestamp at the end \
-   of the period.Not all alignment operations may be applied to all time \
-   series. The valid choices depend on the metric_kind and value_type of the \
-   original time series. Alignment can change the metric_kind or the \
-   value_type of the time series.Time series data must be aligned in order to \
-   perform cross-time series reduction. If cross_series_reducer is specified, \
-   then per_series_aligner must be specified and not equal to ALIGN_NONE and \
-   alignment_period must be specified; otherwise, an error is returned.\n\n\
-   @param view Required. Specifies which information is returned about the \
-   time series."]
+(** Lists time series that match a filter.
+
+{b Request:} [GET /v3/{name}/timeSeries]
+
+{b Method:} [monitoring.folders.timeSeries.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/monitoring], [https://www.googleapis.com/auth/monitoring.read].
+
+{b Pages:} the items are in [timeSeries]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name Required. The project (https://cloud.google.com/monitoring/api/v3#project_name), organization or folder on which to execute the request. The format is: projects/\[PROJECT_ID_OR_NUMBER\] organizations/\[ORGANIZATION_ID\] folders/\[FOLDER_ID\] Pattern: [^folders/[^/]+$].
+
+@param aggregation_alignment_period The alignment_period specifies a time interval, in seconds, that is used to divide the data in all the time series into consistent blocks of time. This will be done before the per-series aligner can be applied to the data.The value must be at least 60 seconds. If a per-series aligner other than ALIGN_NONE is specified, this field is required or an error is returned. If no per-series aligner is specified, or the aligner ALIGN_NONE is specified, then this field is ignored.The maximum value of the alignment_period is 104 weeks (2 years) for charts, and 90,000 seconds (25 hours) for alerting policies.
+
+@param aggregation_cross_series_reducer The reduction operation to be used to combine time series into a single time series, where the value of each data point in the resulting series is a function of all the already aligned values in the input time series.Not all reducer operations can be applied to all time series. The valid choices depend on the metric_kind and the value_type of the original time series. Reduction can yield a time series with a different metric_kind or value_type than the input time series.Time series data must first be aligned (see per_series_aligner) in order to perform cross-time series reduction. If cross_series_reducer is specified, then per_series_aligner must be specified, and must not be ALIGN_NONE. An alignment_period must also be specified; otherwise, an error is returned.
+
+@param aggregation_group_by_fields The set of fields to preserve when cross_series_reducer is specified. The group_by_fields determine how the time series are partitioned into subsets prior to applying the aggregation operation. Each subset contains time series that have the same value for each of the grouping fields. Each individual time series is a member of exactly one subset. The cross_series_reducer is applied to each subset of time series. It is not possible to reduce across different resource types, so this field implicitly contains resource.type. Fields not specified in group_by_fields are aggregated away. If group_by_fields is not specified and all the time series have the same resource type, then the time series are aggregated into a single output time series. If cross_series_reducer is not defined, this field is ignored.
+
+@param aggregation_per_series_aligner An Aligner describes how to bring the data points in a single time series into temporal alignment. Except for ALIGN_NONE, all alignments cause all the data points in an alignment_period to be mathematically grouped together, resulting in a single data point for each alignment_period with end timestamp at the end of the period.Not all alignment operations may be applied to all time series. The valid choices depend on the metric_kind and value_type of the original time series. Alignment can change the metric_kind or the value_type of the time series.Time series data must be aligned in order to perform cross-time series reduction. If cross_series_reducer is specified, then per_series_aligner must be specified and not equal to ALIGN_NONE and alignment_period must be specified; otherwise, an error is returned.
+
+@param filter Required. A monitoring filter (https://cloud.google.com/monitoring/api/v3/filters) that specifies which time series should be returned. The filter must specify a single metric type, and can additionally specify metric labels and other information. For example: metric.type = "compute.googleapis.com/instance/cpu/usage_time" AND metric.labels.instance_name = "my-instance-name"
+
+@param interval_end_time Required. The end of the time interval.
+
+@param interval_start_time Optional. The beginning of the time interval. The default value for the start time is the end time. The start time must not be later than the end time.
+
+@param order_by Unsupported: must be left blank. The points in each time series are currently returned in reverse time order (most recent to oldest).
+
+@param page_size A positive number that is the maximum number of results to return. If page_size is empty or more than 100,000 results, the effective page_size is 100,000 results. If view is set to FULL, this is the maximum number of Points returned. If view is set to HEADERS, this is the maximum number of TimeSeries returned.
+
+@param page_token If this field is not empty then it must contain the nextPageToken value returned by a previous call to this method. Using this field causes the method to return additional results from the previous method call.
+
+@param secondary_aggregation_alignment_period The alignment_period specifies a time interval, in seconds, that is used to divide the data in all the time series into consistent blocks of time. This will be done before the per-series aligner can be applied to the data.The value must be at least 60 seconds. If a per-series aligner other than ALIGN_NONE is specified, this field is required or an error is returned. If no per-series aligner is specified, or the aligner ALIGN_NONE is specified, then this field is ignored.The maximum value of the alignment_period is 104 weeks (2 years) for charts, and 90,000 seconds (25 hours) for alerting policies.
+
+@param secondary_aggregation_cross_series_reducer The reduction operation to be used to combine time series into a single time series, where the value of each data point in the resulting series is a function of all the already aligned values in the input time series.Not all reducer operations can be applied to all time series. The valid choices depend on the metric_kind and the value_type of the original time series. Reduction can yield a time series with a different metric_kind or value_type than the input time series.Time series data must first be aligned (see per_series_aligner) in order to perform cross-time series reduction. If cross_series_reducer is specified, then per_series_aligner must be specified, and must not be ALIGN_NONE. An alignment_period must also be specified; otherwise, an error is returned.
+
+@param secondary_aggregation_group_by_fields The set of fields to preserve when cross_series_reducer is specified. The group_by_fields determine how the time series are partitioned into subsets prior to applying the aggregation operation. Each subset contains time series that have the same value for each of the grouping fields. Each individual time series is a member of exactly one subset. The cross_series_reducer is applied to each subset of time series. It is not possible to reduce across different resource types, so this field implicitly contains resource.type. Fields not specified in group_by_fields are aggregated away. If group_by_fields is not specified and all the time series have the same resource type, then the time series are aggregated into a single output time series. If cross_series_reducer is not defined, this field is ignored.
+
+@param secondary_aggregation_per_series_aligner An Aligner describes how to bring the data points in a single time series into temporal alignment. Except for ALIGN_NONE, all alignments cause all the data points in an alignment_period to be mathematically grouped together, resulting in a single data point for each alignment_period with end timestamp at the end of the period.Not all alignment operations may be applied to all time series. The valid choices depend on the metric_kind and value_type of the original time series. Alignment can change the metric_kind or the value_type of the time series.Time series data must be aligned in order to perform cross-time series reduction. If cross_series_reducer is specified, then per_series_aligner must be specified and not equal to ALIGN_NONE and alignment_period must be specified; otherwise, an error is returned.
+
+@param view Required. Specifies which information is returned about the time series. *)

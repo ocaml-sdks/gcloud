@@ -70,24 +70,9 @@ end
 module Wrapping_public_key : sig
   type t = {
     data : string;
-        [@ocaml.doc
-          "Output only. Contains the public key, formatted according to the \
-           PublicKey.PublicKeyFormat specified in the \
-           KeyManagementService.GetImportJob request. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. Contains the public key, formatted according to the PublicKey.PublicKeyFormat specified in the KeyManagementService.GetImportJob request. Absent or null in a response: [""], as an empty value. *)
     pem : string;
-        [@ocaml.doc
-          "The public key, encoded in PEM format. For more information, see \
-           the {{:https://tools.ietf.org/html/rfc7468} RFC 7468} sections for \
-           {{:https://tools.ietf.org/html/rfc7468#section-2} General \
-           Considerations} and \\[Textual Encoding of Subject Public Key \
-           Info\\] (https://tools.ietf.org/html/rfc7468#section-13). This \
-           field gets populated by default for RSA-based import methods, if no \
-           public_key_format is specified in the request. If you want to \
-           retrieve the wrapping key of an ImportJob in some other format, use \
-           KeyManagementService.GetImportJob and set the public_key_format to \
-           the desired public key format. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The public key, encoded in PEM format. For more information, see the {{:https://tools.ietf.org/html/rfc7468} RFC 7468} sections for {{:https://tools.ietf.org/html/rfc7468#section-2} General Considerations} and \[Textual Encoding of Subject Public Key Info\] (https://tools.ietf.org/html/rfc7468#section-13). This field gets populated by default for RSA-based import methods, if no public_key_format is specified in the request. If you want to retrieve the wrapping key of an ImportJob in some other format, use KeyManagementService.GetImportJob and set the public_key_format to the desired public key format. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -148,6 +133,9 @@ module Import_job_state : sig
   (** JSON codec. *)
 end
 
+(** An ImportJob can be used to create CryptoKeys and CryptoKeyVersions using pre-existing key material, generated outside of Cloud KMS. When an ImportJob is created, Cloud KMS will generate a "wrapping key", which is a public/private key pair. You use the wrapping key to encrypt (also known as wrap) the pre-existing key material to protect it during the import process. The nature of the wrapping key depends on the choice of import_method. When the wrapping key generation is complete, the state will be set to ACTIVE and the public_key can be fetched. The fetched public key can then be used to wrap your pre-existing key material. Once the key material is wrapped, it can be imported into a new CryptoKeyVersion in an existing CryptoKey by calling ImportCryptoKeyVersion. Multiple CryptoKeyVersions can be imported with a single ImportJob. Cloud KMS uses the private key portion of the wrapping key to unwrap the key material. Only Cloud KMS has access to the private key. An ImportJob expires 3 days after it is created. Once expired, Cloud KMS will no longer be able to import or unwrap any key material that was wrapped with the ImportJob's public key. For more information, see {{:https://cloud.google.com/kms/docs/importing-a-key} Importing a key}.
+
+@canonical Gcloud_cloudkms_v1.Import_job *)
 module Import_job : sig
   type t = {
     attestation : Schemas_e6edfc7a.Key_operation_attestation.t option;
@@ -155,15 +143,7 @@ module Import_job : sig
     create_time : Ptime.t option;
         (** Output only. The time at which this ImportJob was created. *)
     crypto_key_backend : string;
-        [@ocaml.doc
-          "Immutable. The resource name of the backend environment where the \
-           key material for the wrapping key resides and where all related \
-           cryptographic operations are performed. Currently, this field is \
-           only populated for keys stored in HSM_SINGLE_TENANT. Note, this \
-           list is non-exhaustive and may apply to additional ProtectionLevels \
-           in the future. Supported resources: * \
-           [\"projects/*/locations/*/singleTenantHsmInstances/*\"] Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Immutable. The resource name of the backend environment where the key material for the wrapping key resides and where all related cryptographic operations are performed. Currently, this field is only populated for keys stored in HSM_SINGLE_TENANT. Note, this list is non-exhaustive and may apply to additional ProtectionLevels in the future. Supported resources: * ["projects/*/locations/*/singleTenantHsmInstances/*"] Absent or null in a response: [""], as an empty value. *)
     expire_event_time : Ptime.t option;
         (** Output only. The time this ImportJob expired. Only present if state is EXPIRED. *)
     expire_time : Ptime.t option;
@@ -173,10 +153,7 @@ module Import_job : sig
     import_method : Import_job_import_method.t;
         (** Required. Immutable. The wrapping method to be used for incoming key material. *)
     name : string;
-        [@ocaml.doc
-          "Output only. The resource name for this ImportJob in the format \
-           [projects/*/locations/*/keyRings/*/importJobs/*]. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Output only. The resource name for this ImportJob in the format [projects/*/locations/*/keyRings/*/importJobs/*]. Absent or null in a response: [""], as an empty value. *)
     protection_level : Import_job_protection_level.t;
         (** Required. Immutable. The protection level of the ImportJob. This must match the protection_level of the version_template on the CryptoKey you attempt to import into. *)
     public_key : Wrapping_public_key.t option;
@@ -207,26 +184,6 @@ module Import_job : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "An ImportJob can be used to create CryptoKeys and CryptoKeyVersions using \
-   pre-existing key material, generated outside of Cloud KMS. When an \
-   ImportJob is created, Cloud KMS will generate a \"wrapping key\", which is \
-   a public/private key pair. You use the wrapping key to encrypt (also known \
-   as wrap) the pre-existing key material to protect it during the import \
-   process. The nature of the wrapping key depends on the choice of \
-   import_method. When the wrapping key generation is complete, the state will \
-   be set to ACTIVE and the public_key can be fetched. The fetched public key \
-   can then be used to wrap your pre-existing key material. Once the key \
-   material is wrapped, it can be imported into a new CryptoKeyVersion in an \
-   existing CryptoKey by calling ImportCryptoKeyVersion. Multiple \
-   CryptoKeyVersions can be imported with a single ImportJob. Cloud KMS uses \
-   the private key portion of the wrapping key to unwrap the key material. \
-   Only Cloud KMS has access to the private key. An ImportJob expires 3 days \
-   after it is created. Once expired, Cloud KMS will no longer be able to \
-   import or unwrap any key material that was wrapped with the ImportJob's \
-   public key. For more information, see \
-   {{:https://cloud.google.com/kms/docs/importing-a-key} Importing a key}.\n\n\
-   @canonical Gcloud_cloudkms_v1.Import_job"]
 
 (** Response message for KeyManagementService.ListImportJobs.
 
@@ -235,10 +192,7 @@ module List_import_jobs_response : sig
   type t = {
     import_jobs : Import_job.t list;  (** The list of ImportJobs. *)
     next_page_token : string;
-        [@ocaml.doc
-          "A token to retrieve next page of results. Pass this value in \
-           ListImportJobsRequest.page_token to retrieve the next page of \
-           results. Absent or null in a response: [\"\"], as an empty value."]
+        (** A token to retrieve next page of results. Pass this value in ListImportJobsRequest.page_token to retrieve the next page of results. Absent or null in a response: [""], as an empty value. *)
     total_size : int;
         (** The total number of ImportJobs that matched the query. This field is not populated if ListImportJobsRequest.filter is applied. *)
   }

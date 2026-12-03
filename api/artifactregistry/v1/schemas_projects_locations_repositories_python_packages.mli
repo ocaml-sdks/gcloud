@@ -22,20 +22,13 @@ module Python_package : sig
            the python package. Absent or null in a response: [\"\"], as an \
            empty value."]
     package_name : string;
-        [@ocaml.doc
-          "Package for the artifact. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Package for the artifact. Absent or null in a response: [""], as an empty value. *)
     update_time : Ptime.t option;
         (** Output only. Time the package was updated. *)
     uri : string;
-        [@ocaml.doc
-          "Required. URL to access the package. Example: \
-           us-west4-python.pkg.dev/test-project/test-repo/python_package/file-name-1.0.0.tar.gz \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. URL to access the package. Example: us-west4-python.pkg.dev/test-project/test-repo/python_package/file-name-1.0.0.tar.gz Absent or null in a response: [""], as an empty value. *)
     version : string;
-        [@ocaml.doc
-          "Version of this package. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Version of this package. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -59,10 +52,7 @@ end
 module List_python_packages_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "The token to retrieve the next page of artifacts, or empty if there \
-           are no more artifacts to return. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The token to retrieve the next page of artifacts, or empty if there are no more artifacts to return. Absent or null in a response: [""], as an empty value. *)
     python_packages : Python_package.t list;
         (** The python packages returned. *)
   }

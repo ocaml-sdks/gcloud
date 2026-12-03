@@ -16,9 +16,7 @@ module Format_options_timestamp_output_format : sig
     | FLOAT64  (** Timestamp is output as float64 seconds since Unix epoch. *)
     | INT64  (** Timestamp is output as int64 microseconds since Unix epoch. *)
     | ISO8601_STRING
-        [@ocaml.doc
-          "Timestamp is output as ISO 8601 String \
-           (\"YYYY-MM-DDTHH:MM:SS.FFFFFFFFFFFFZ\")."]
+        (** Timestamp is output as ISO 8601 String ("YYYY-MM-DDTHH:MM:SS.FFFFFFFFFFFFZ"). *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 

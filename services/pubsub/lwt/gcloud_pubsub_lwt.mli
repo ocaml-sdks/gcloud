@@ -1,5 +1,5 @@
 (** Pub/Sub with Lwt ({!Gcloud_pubsub}). Failures are Lwt failures with
-    {!Gcloud_runtime.Error}; a publisher's promises are [Lwt.t]; publishers
+    {!Gcloud_runtime.exception-Error}; a publisher's promises are [Lwt.t]; publishers
     and subscribers need no scope.
 
     {[

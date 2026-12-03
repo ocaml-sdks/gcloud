@@ -1,6 +1,6 @@
 (** Secret Manager with Eio ({!Gcloud_secretmanager}), in direct style:
     e.g. [Gcloud_secretmanager_eio.get client "db-password"]. Failures raise
-    {!Gcloud_runtime.Error}. *)
+    {!Gcloud_runtime.exception-Error}. *)
 
 include
   Gcloud_secretmanager.S

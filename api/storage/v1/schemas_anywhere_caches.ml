@@ -141,7 +141,10 @@ module Anywhere_cache = struct
         Gcloud_runtime.Patch.value "zone" Jsont.string zone;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Anywhere_caches_schema = struct

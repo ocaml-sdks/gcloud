@@ -58,7 +58,10 @@ module Autoscaling_policy_cpu_utilization = struct
           utilization_target;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Autoscaling_policy_custom_metric_utilization_utilization_target_type =
@@ -166,7 +169,10 @@ module Autoscaling_policy_load_balancing_utilization = struct
           utilization_target;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Autoscaling_policy_mode = struct
@@ -225,10 +231,16 @@ module Autoscaling_policy_scale_in_control = struct
         Gcloud_runtime.Patch.value "timeWindowSec" Jsont.int time_window_sec;
       ]
 
+  let patch_read_only =
+    List.concat
+      [
+        List.map
+          (List.cons "maxScaledInReplicas")
+          Schemas_40a85162.Fixed_or_percent.patch_read_only;
+      ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:[ [ "maxScaledInReplicas"; "calculated" ] ]
-      jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Autoscaling_policy_scaling_schedule = struct
@@ -420,10 +432,22 @@ module Autoscaling_policy = struct
           stabilization_period_sec;
       ]
 
+  let patch_read_only =
+    List.concat
+      [
+        List.map
+          (List.cons "cpuUtilization")
+          Autoscaling_policy_cpu_utilization.patch_read_only;
+        List.map
+          (List.cons "loadBalancingUtilization")
+          Autoscaling_policy_load_balancing_utilization.patch_read_only;
+        List.map
+          (List.cons "scaleInControl")
+          Autoscaling_policy_scale_in_control.patch_read_only;
+      ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:[ [ "scaleInControl"; "maxScaledInReplicas"; "calculated" ] ]
-      jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Scaling_schedule_status_state = struct
@@ -742,16 +766,10 @@ module Autoscaler = struct
         Gcloud_runtime.Patch.value "target" Jsont.string target;
       ]
 
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
+  let patch_read_only =
+    List.concat
+      [
         [
-          [
-            "autoscalingPolicy";
-            "scaleInControl";
-            "maxScaledInReplicas";
-            "calculated";
-          ];
           [ "creationTimestamp" ];
           [ "id" ];
           [ "kind" ];
@@ -759,6 +777,12 @@ module Autoscaler = struct
           [ "region" ];
           [ "scalingScheduleStatus" ];
           [ "zone" ];
-        ]
-      jsont ?before after
+        ];
+        List.map
+          (List.cons "autoscalingPolicy")
+          Autoscaling_policy.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end

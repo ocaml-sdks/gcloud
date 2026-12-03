@@ -194,6 +194,36 @@
     "n": {
      "type": "integer",
      "format": "int32"
+    },
+    "etag": {
+     "type": "string",
+     "readOnly": true,
+     "description": "Read-only, reached from Widget through a group of mutually recursive schemas."
+    }
+   }
+  },
+  "Patch": {
+   "id": "Patch",
+   "type": "object",
+   "description": "Named like the runtime's module, with members named like the items of its module and the codecs of the generated code (upstream's case).",
+   "properties": {
+    "patch": {
+     "type": "string"
+    },
+    "self": {
+     "type": "string"
+    },
+    "jsont": {
+     "type": "string"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "Patch"
+     }
+    },
+    "next": {
+     "$ref": "Patch"
     }
    }
   },
@@ -391,6 +421,29 @@
         "path": "/upload/v1/{+name}:attach"
        }
       }
+     }
+    },
+    "patchNotes": {
+     "id": "patchtest.widgets.patchNotes",
+     "path": "v1/{+name}/notes",
+     "httpMethod": "PATCH",
+     "description": "Patches a widget's notes: a merge patch of a schema named Patch.",
+     "parameters": {
+      "name": {
+       "type": "string",
+       "location": "path",
+       "required": true,
+       "pattern": "^widgets/[^/]+$"
+      }
+     },
+     "parameterOrder": [
+      "name"
+     ],
+     "request": {
+      "$ref": "Patch"
+     },
+     "response": {
+      "$ref": "Patch"
      }
     }
    }

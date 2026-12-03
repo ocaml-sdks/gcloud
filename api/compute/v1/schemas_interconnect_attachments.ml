@@ -177,7 +177,10 @@ module Interconnect_attachment_l2_forwarding_geneve_header = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "vni" Gcloud_runtime.Uint32.jsont vni ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Interconnect_attachment_l2_forwarding = struct
@@ -261,7 +264,15 @@ module Interconnect_attachment_l2_forwarding = struct
           tunnel_endpoint_ip_address;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [
+        List.map (List.cons "geneveHeader")
+          Interconnect_attachment_l2_forwarding_geneve_header.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Interconnect_attachment_operational_status = struct
@@ -307,7 +318,10 @@ module Interconnect_attachment_params = struct
           resource_manager_tags;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Interconnect_attachment_partner_metadata = struct
@@ -348,7 +362,10 @@ module Interconnect_attachment_partner_metadata = struct
         Gcloud_runtime.Patch.value "portalUrl" Jsont.string portal_url;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Interconnect_attachment_private_info = struct
@@ -895,9 +912,9 @@ module Interconnect_attachment = struct
         Gcloud_runtime.Patch.value "vlanTag8021q" Jsont.int vlan_tag8021q;
       ]
 
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
+  let patch_read_only =
+    List.concat
+      [
         [
           [ "attachmentGroup" ];
           [ "cloudRouterIpAddress" ];
@@ -917,8 +934,18 @@ module Interconnect_attachment = struct
           [ "satisfiesPzs" ];
           [ "selfLink" ];
           [ "state" ];
-        ]
-      jsont ?before after
+        ];
+        List.map (List.cons "l2Forwarding")
+          Interconnect_attachment_l2_forwarding.patch_read_only;
+        List.map (List.cons "params")
+          Interconnect_attachment_params.patch_read_only;
+        List.map
+          (List.cons "partnerMetadata")
+          Interconnect_attachment_partner_metadata.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Interconnect_attachments_scoped_list_warning_code = struct

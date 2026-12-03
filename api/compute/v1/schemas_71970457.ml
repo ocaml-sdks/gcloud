@@ -106,7 +106,10 @@ module Firewall_log_config = struct
           metadata;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Firewall_params = struct
@@ -134,7 +137,10 @@ module Firewall_params = struct
           resource_manager_tags;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Firewall = struct
@@ -345,8 +351,14 @@ module Firewall = struct
           target_tags;
       ]
 
+  let patch_read_only =
+    List.concat
+      [
+        [ [ "creationTimestamp" ]; [ "id" ]; [ "kind" ] ];
+        List.map (List.cons "logConfig") Firewall_log_config.patch_read_only;
+        List.map (List.cons "params") Firewall_params.patch_read_only;
+      ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:[ [ "creationTimestamp" ]; [ "id" ]; [ "kind" ] ]
-      jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end

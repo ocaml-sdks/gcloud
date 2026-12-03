@@ -44,7 +44,10 @@ module Display_device = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "enableDisplay" Jsont.bool enable_display ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Guest_attributes_entry = struct
@@ -662,7 +665,10 @@ module Shielded_instance_integrity_policy = struct
           update_auto_learn_policy;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Instance_status = struct

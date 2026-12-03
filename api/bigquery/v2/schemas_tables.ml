@@ -37,7 +37,10 @@ module Aggregation_threshold_policy = struct
           threshold;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Big_lake_configuration_file_format = struct
@@ -169,7 +172,10 @@ module Big_lake_configuration = struct
           Big_lake_configuration_table_format.jsont table_format;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Bqml_iteration_result = struct
@@ -440,10 +446,11 @@ module Differential_privacy_policy = struct
           privacy_unit_column;
       ]
 
+  let patch_read_only =
+    [ [ "deltaBudgetRemaining" ]; [ "epsilonBudgetRemaining" ] ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:[ [ "deltaBudgetRemaining" ]; [ "epsilonBudgetRemaining" ] ]
-      jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Ser_de_info = struct
@@ -485,7 +492,10 @@ module Ser_de_info = struct
           serialization_library;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Storage_descriptor = struct
@@ -531,7 +541,11 @@ module Storage_descriptor = struct
           serde_info;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat [ List.map (List.cons "serdeInfo") Ser_de_info.patch_read_only ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module External_catalog_table_options = struct
@@ -574,7 +588,16 @@ module External_catalog_table_options = struct
           Storage_descriptor.patch_jsont storage_descriptor;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [
+        List.map
+          (List.cons "storageDescriptor")
+          Storage_descriptor.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Foreign_view_definition = struct
@@ -660,7 +683,10 @@ module Join_restriction_policy = struct
           Join_restriction_policy_join_condition.jsont join_condition;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Materialized_view_definition = struct
@@ -743,9 +769,10 @@ module Materialized_view_definition = struct
           Gcloud_runtime.int64_string refresh_interval_ms;
       ]
 
+  let patch_read_only = [ [ "lastRefreshTime" ] ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:[ [ "lastRefreshTime" ] ] jsont ?before
-      after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Materialized_view_status = struct
@@ -808,7 +835,10 @@ module Model_definition_model_options = struct
         Gcloud_runtime.Patch.value "modelType" Jsont.string model_type;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Model_definition = struct
@@ -846,7 +876,15 @@ module Model_definition = struct
           training_runs;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [
+        List.map (List.cons "modelOptions")
+          Model_definition_model_options.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Partitioned_column = struct
@@ -888,7 +926,10 @@ module Partitioning_definition = struct
           partitioned_column;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Privacy_policy = struct
@@ -948,14 +989,22 @@ module Privacy_policy = struct
           Join_restriction_policy.patch_jsont join_restriction_policy;
       ]
 
+  let patch_read_only =
+    List.concat
+      [
+        List.map
+          (List.cons "aggregationThresholdPolicy")
+          Aggregation_threshold_policy.patch_read_only;
+        List.map
+          (List.cons "differentialPrivacyPolicy")
+          Differential_privacy_policy.patch_read_only;
+        List.map
+          (List.cons "joinRestrictionPolicy")
+          Join_restriction_policy.patch_read_only;
+      ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
-        [
-          [ "differentialPrivacyPolicy"; "deltaBudgetRemaining" ];
-          [ "differentialPrivacyPolicy"; "epsilonBudgetRemaining" ];
-        ]
-      jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Resource_policy_member = struct
@@ -1182,7 +1231,10 @@ module Table_constraints_primary_key = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "columns" (Jsont.list Jsont.string) columns ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Table_constraints = struct
@@ -1220,7 +1272,15 @@ module Table_constraints = struct
           Table_constraints_primary_key.patch_jsont primary_key;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [
+        List.map (List.cons "primaryKey")
+          Table_constraints_primary_key.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Table_replication_info_replication_status = struct
@@ -1323,15 +1383,20 @@ module Table_replication_info = struct
           Schemas_3602571c.Table_reference.patch_jsont source_table;
       ]
 
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
+  let patch_read_only =
+    List.concat
+      [
         [
           [ "replicatedSourceLastRefreshTime" ];
           [ "replicationError" ];
           [ "replicationStatus" ];
-        ]
-      jsont ?before after
+        ];
+        List.map (List.cons "sourceTable")
+          Schemas_3602571c.Table_reference.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module View_definition = struct
@@ -1421,20 +1486,12 @@ module View_definition = struct
           user_defined_function_resources;
       ]
 
+  let patch_read_only =
+    List.concat
+      [ List.map (List.cons "privacyPolicy") Privacy_policy.patch_read_only ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
-        [
-          [
-            "privacyPolicy"; "differentialPrivacyPolicy"; "deltaBudgetRemaining";
-          ];
-          [
-            "privacyPolicy";
-            "differentialPrivacyPolicy";
-            "epsilonBudgetRemaining";
-          ];
-        ]
-      jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Table = struct
@@ -1939,18 +1996,16 @@ module Table = struct
         Gcloud_runtime.Patch.value "view" View_definition.patch_jsont view;
       ]
 
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
+  let patch_read_only =
+    List.concat
+      [
         [
           [ "cloneDefinition" ];
           [ "creationTime" ];
           [ "etag" ];
-          [ "externalDataConfiguration"; "hivePartitioningOptions"; "fields" ];
           [ "id" ];
           [ "lastModifiedTime" ];
           [ "location" ];
-          [ "materializedView"; "lastRefreshTime" ];
           [ "materializedViewStatus" ];
           [ "numActiveLogicalBytes" ];
           [ "numActivePhysicalBytes" ];
@@ -1971,24 +2026,51 @@ module Table = struct
           [ "selfLink" ];
           [ "snapshotDefinition" ];
           [ "streamingBuffer" ];
-          [ "tableReplicationInfo"; "replicatedSourceLastRefreshTime" ];
-          [ "tableReplicationInfo"; "replicationError" ];
-          [ "tableReplicationInfo"; "replicationStatus" ];
           [ "type" ];
-          [
-            "view";
-            "privacyPolicy";
-            "differentialPrivacyPolicy";
-            "deltaBudgetRemaining";
-          ];
-          [
-            "view";
-            "privacyPolicy";
-            "differentialPrivacyPolicy";
-            "epsilonBudgetRemaining";
-          ];
-        ]
-      jsont ?before after
+        ];
+        List.map
+          (List.cons "biglakeConfiguration")
+          Big_lake_configuration.patch_read_only;
+        List.map (List.cons "clustering")
+          Schemas_849f0641.Clustering.patch_read_only;
+        List.map
+          (List.cons "encryptionConfiguration")
+          Schemas_3602571c.Encryption_configuration.patch_read_only;
+        List.map
+          (List.cons "externalCatalogTableOptions")
+          External_catalog_table_options.patch_read_only;
+        List.map
+          (List.cons "externalDataConfiguration")
+          Schemas_849f0641.External_data_configuration.patch_read_only;
+        List.map
+          (List.cons "materializedView")
+          Materialized_view_definition.patch_read_only;
+        List.map (List.cons "model") Model_definition.patch_read_only;
+        List.map
+          (List.cons "partitionDefinition")
+          Partitioning_definition.patch_read_only;
+        List.map
+          (List.cons "rangePartitioning")
+          Schemas_849f0641.Range_partitioning.patch_read_only;
+        List.map (List.cons "schema")
+          Schemas_849f0641.Table_schema.patch_read_only;
+        List.map
+          (List.cons "tableConstraints")
+          Table_constraints.patch_read_only;
+        List.map
+          (List.cons "tableReference")
+          Schemas_3602571c.Table_reference.patch_read_only;
+        List.map
+          (List.cons "tableReplicationInfo")
+          Table_replication_info.patch_read_only;
+        List.map
+          (List.cons "timePartitioning")
+          Schemas_849f0641.Time_partitioning.patch_read_only;
+        List.map (List.cons "view") View_definition.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Table_list_tables_item_view = struct

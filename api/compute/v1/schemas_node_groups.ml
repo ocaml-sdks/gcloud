@@ -112,7 +112,10 @@ module Node_group_autoscaling_policy = struct
           Node_group_autoscaling_policy_mode.jsont mode;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Node_group_maintenance_interval = struct
@@ -190,10 +193,10 @@ module Node_group_maintenance_window = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "startTime" Jsont.string start_time ]
 
+  let patch_read_only = [ [ "maintenanceDuration" ] ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:[ [ "maintenanceDuration" ] ]
-      jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Node_group_status = struct
@@ -388,20 +391,31 @@ module Node_group = struct
           Schemas_7b68a5fa.Share_settings.patch_jsont share_settings;
       ]
 
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
+  let patch_read_only =
+    List.concat
+      [
         [
           [ "creationTimestamp" ];
           [ "id" ];
           [ "kind" ];
-          [ "maintenanceWindow"; "maintenanceDuration" ];
           [ "selfLink" ];
           [ "size" ];
           [ "status" ];
           [ "zone" ];
-        ]
-      jsont ?before after
+        ];
+        List.map
+          (List.cons "autoscalingPolicy")
+          Node_group_autoscaling_policy.patch_read_only;
+        List.map
+          (List.cons "maintenanceWindow")
+          Node_group_maintenance_window.patch_read_only;
+        List.map
+          (List.cons "shareSettings")
+          Schemas_7b68a5fa.Share_settings.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Node_groups_scoped_list_warning_code = struct

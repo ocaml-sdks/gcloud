@@ -1324,11 +1324,11 @@ val set_shielded_instance_integrity_policy :
 
 {b Method:} [compute.instances.setShieldedInstanceIntegrityPolicy].
 
-{b Merge patch:} [body] says what changes ({!Gcloud_compute_v1.Shielded_instance_integrity_policy.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
-
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
+
+{b Merge patch:} [body] says what changes ([Schemas_instances.Shielded_instance_integrity_policy.patch], or [Schemas_instances.Shielded_instance_integrity_policy.patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]: some servers ignore it, or clear a member only with its zero value), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -1637,11 +1637,11 @@ val update_display_device :
 
 {b Method:} [compute.instances.updateDisplayDevice].
 
-{b Merge patch:} [body] says what changes ({!Gcloud_compute_v1.Display_device.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
-
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
+
+{b Merge patch:} [body] says what changes ([Schemas_instances.Display_device.patch], or [Schemas_instances.Display_device.patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]: some servers ignore it, or clear a member only with its zero value), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -1670,11 +1670,11 @@ val update_network_interface :
 
 {b Method:} [compute.instances.updateNetworkInterface].
 
-{b Merge patch:} [body] says what changes ({!Gcloud_compute_v1.Network_interface.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
-
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
+
+{b Merge patch:} [body] says what changes ([Schemas_29b1e9eb.Network_interface.patch], or [Schemas_29b1e9eb.Network_interface.patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]: some servers ignore it, or clear a member only with its zero value), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -1704,11 +1704,11 @@ val update_shielded_instance_config :
 
 {b Method:} [compute.instances.updateShieldedInstanceConfig].
 
-{b Merge patch:} [body] says what changes ({!Gcloud_compute_v1.Shielded_instance_config.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
-
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
+
+{b Merge patch:} [body] says what changes ([Schemas_29b1e9eb.Shielded_instance_config.patch], or [Schemas_29b1e9eb.Shielded_instance_config.patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]: some servers ignore it, or clear a member only with its zero value), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 

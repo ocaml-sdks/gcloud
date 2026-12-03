@@ -53,7 +53,10 @@ module Backend_bucket_cdn_policy_cache_key_policy = struct
           (Jsont.list Jsont.string) query_string_whitelist;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_bucket_cdn_policy_cache_mode = struct
@@ -249,7 +252,16 @@ module Backend_bucket_cdn_policy = struct
           signed_url_key_names;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [
+        List.map
+          (List.cons "cacheKeyPolicy")
+          Backend_bucket_cdn_policy_cache_key_policy.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_bucket_compression_mode = struct
@@ -313,7 +325,10 @@ module Backend_bucket_params = struct
           resource_manager_tags;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_bucket_used_by = struct
@@ -497,10 +512,17 @@ module Backend_bucket = struct
         Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
       ]
 
+  let patch_read_only =
+    List.concat
+      [
+        [ [ "kind" ]; [ "region" ]; [ "usedBy" ] ];
+        List.map (List.cons "cdnPolicy")
+          Backend_bucket_cdn_policy.patch_read_only;
+        List.map (List.cons "params") Backend_bucket_params.patch_read_only;
+      ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:[ [ "kind" ]; [ "region" ]; [ "usedBy" ] ]
-      jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Backend_bucket_list_warning_code = struct

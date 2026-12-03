@@ -131,7 +131,10 @@ module Global_vm_extension_policy_rollout_operation_rollout_input = struct
         Gcloud_runtime.Patch.value "retryUuid" Jsont.string retry_uuid;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module
@@ -356,8 +359,17 @@ module Global_vm_extension_policy_rollout_operation = struct
           rollout_input;
       ]
 
+  let patch_read_only =
+    List.concat
+      [
+        [ [ "rolloutStatus" ] ];
+        List.map (List.cons "rolloutInput")
+          Global_vm_extension_policy_rollout_operation_rollout_input
+          .patch_read_only;
+      ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:[ [ "rolloutStatus" ] ] jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Global_vm_extension_policy_scoped_resource_status = struct
@@ -523,20 +535,25 @@ module Global_vm_extension_policy = struct
           rollout_operation;
       ]
 
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
+  let patch_read_only =
+    List.concat
+      [
         [
           [ "creationTimestamp" ];
           [ "id" ];
           [ "kind" ];
-          [ "rolloutOperation"; "rolloutStatus" ];
           [ "scopedResourceStatus" ];
           [ "selfLink" ];
           [ "selfLinkWithId" ];
           [ "updateTimestamp" ];
-        ]
-      jsont ?before after
+        ];
+        List.map
+          (List.cons "rolloutOperation")
+          Global_vm_extension_policy_rollout_operation.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Global_vm_extension_policy_list_warning_code = struct

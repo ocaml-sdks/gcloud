@@ -113,11 +113,11 @@ val update :
 
 {b Method:} [storage.anywhereCaches.update].
 
-{b Merge patch:} [body] says what changes ({!Gcloud_storage_v1.Anywhere_cache.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
-
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control], [https://www.googleapis.com/auth/devstorage.read_write].
 
 {b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+{b Merge patch:} [body] says what changes ([Schemas_anywhere_caches.Anywhere_cache.patch], or [Schemas_anywhere_caches.Anywhere_cache.patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]: some servers ignore it, or clear a member only with its zero value), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 @param bucket Name of the parent bucket.
 

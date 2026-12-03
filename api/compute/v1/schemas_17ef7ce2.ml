@@ -71,7 +71,10 @@ module Grpc_health_check = struct
           Grpc_health_check_port_specification.jsont port_specification;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Grpctls_health_check_port_specification = struct
@@ -138,7 +141,10 @@ module Grpctls_health_check = struct
           Grpctls_health_check_port_specification.jsont port_specification;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Http2_health_check_port_specification = struct
@@ -270,7 +276,10 @@ module Http2_health_check = struct
         Gcloud_runtime.Patch.value "response" Jsont.string response;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Http_health_check_port_specification = struct
@@ -402,7 +411,10 @@ module Http_health_check = struct
         Gcloud_runtime.Patch.value "response" Jsont.string response;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Https_health_check_port_specification = struct
@@ -534,7 +546,10 @@ module Https_health_check = struct
         Gcloud_runtime.Patch.value "response" Jsont.string response;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Health_check_log_config = struct
@@ -557,7 +572,10 @@ module Health_check_log_config = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "enable" Jsont.bool enable ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Ssl_health_check_port_specification = struct
@@ -660,7 +678,10 @@ module Ssl_health_check = struct
         Gcloud_runtime.Patch.value "response" Jsont.string response;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Tcp_health_check_port_specification = struct
@@ -763,7 +784,10 @@ module Tcp_health_check = struct
         Gcloud_runtime.Patch.value "response" Jsont.string response;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Health_check_type = struct
@@ -1019,10 +1043,28 @@ module Health_check = struct
           unhealthy_threshold;
       ]
 
+  let patch_read_only =
+    List.concat
+      [
+        [ [ "creationTimestamp" ]; [ "kind" ]; [ "region" ] ];
+        List.map (List.cons "grpcHealthCheck") Grpc_health_check.patch_read_only;
+        List.map
+          (List.cons "grpcTlsHealthCheck")
+          Grpctls_health_check.patch_read_only;
+        List.map
+          (List.cons "http2HealthCheck")
+          Http2_health_check.patch_read_only;
+        List.map (List.cons "httpHealthCheck") Http_health_check.patch_read_only;
+        List.map
+          (List.cons "httpsHealthCheck")
+          Https_health_check.patch_read_only;
+        List.map (List.cons "logConfig") Health_check_log_config.patch_read_only;
+        List.map (List.cons "sslHealthCheck") Ssl_health_check.patch_read_only;
+        List.map (List.cons "tcpHealthCheck") Tcp_health_check.patch_read_only;
+      ]
+
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:[ [ "creationTimestamp" ]; [ "kind" ]; [ "region" ] ]
-      jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Health_check_list_warning_code = struct

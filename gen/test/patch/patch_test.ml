@@ -169,6 +169,31 @@ let () =
   show "a read-only member changed"
     (P.Widget.patch_of ~before { before with id = Some "2" })
 
+(* The read-only paths patch_of leaves out. A read-only member reached
+   through a group of mutually recursive schemas (Ping, Pong) is not among
+   them (openapi-gen 75cae67): ping.pong.etag is sent. In api/ no
+   read-only member is reached that way. *)
+let () =
+  print_endline "== patch_read_only";
+  let paths l = String.concat " " (List.map (String.concat ".") l) in
+  Printf.printf "Widget: [%s]\nPing: [%s]\nPong: [%s]\n"
+    (paths P.Widget.patch_read_only)
+    (paths P.Ping.patch_read_only)
+    (paths P.Pong.patch_read_only);
+  let w etag =
+    P.Widget.make ~ping:(P.Ping.make ~pong:(P.Pong.make ~etag ~n:1 ()) ()) ()
+  in
+  show "read-only through mutual recursion"
+    (P.Widget.patch_of ~before:(w "a") (w "b"));
+  show "read-only, the recursive schema's own"
+    (P.Widget.patch
+       ~ping:
+         (Some
+            (P.Ping.patch_of (P.Ping.make ~pong:(P.Pong.make ~etag:"b" ()) ())))
+       ());
+  Printf.printf "Pong alone: %s\n"
+    (json (P.Pong.patch_of (P.Pong.make ~etag:"b" ~n:2 ()) :> Jsont.json))
+
 let () =
   print_endline "== requests";
   let name = "widgets/w" in
@@ -191,6 +216,26 @@ let () =
        ~body:
          (P.Update_widget_request.make ~widget:(P.Widget.make ~size:1 ())
             ~update_mask:[ "size" ] ())
+       ());
+  (* Members named patch, self and jsont, in a schema named Patch: the
+     generated code's names are not shadowed. *)
+  body "patch_notes"
+    (W.patch_notes ~name
+       ~body:
+         (P.Patch.patch ~patch:(Some "p") ~self:(Some "s") ~jsont:(Some "j")
+            ~items:(Some [ P.Patch.make ~jsont:"i" () ])
+            ~next:(Some (P.Patch.patch ~self:None ()))
+            ())
+       ());
+  body "patch_notes, patch_of"
+    (W.patch_notes ~name
+       ~body:
+         (P.Patch.patch_of
+            ~before:(P.Patch.make ~jsont:"a" ~self:"s" ())
+            (P.Patch.make ~jsont:"b"
+               ~items:[ P.Patch.make ~patch:"x" () ]
+               ~next:(P.Patch.make ~patch:"n" ())
+               ()))
        ());
   body "update (PUT, unchanged)"
     (W.update ~name ~body:(P.Widget.make ~size:1 ()) ());

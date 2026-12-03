@@ -146,46 +146,12 @@ let media_pins =
       ("Gcloud_media.storage_generation", "the generation first served") );
   ]
 
-(* The module of an operation's JSON request body, if a schema. *)
-let request_schema o =
-  match
-    Option.bind (Profile.member "requestBody" o) (fun b ->
-        Option.bind (Profile.member "content" b) (fun c ->
-            Option.bind (Profile.member "application/json" c) (fun j ->
-                Option.bind (Profile.member "schema" j) (str "$ref"))))
-  with
-  | Some r ->
-      let i = String.rindex r '/' in
-      Some
-        (Openapi_gen.Normalise.module_name
-           (String.sub r (i + 1) (String.length r - i - 1)))
-  | None -> None
-
 (* Paragraphs added to a method's docs. [lib]: the library's main module,
    through which docs refer to its schemas. *)
 let docs ?lib o =
   (match str "operationId" o with
     | Some id -> [ "{b Method:} " ^ code id ^ "." ]
     | None -> [])
-  (* Merge patches: what the body's patch says. *)
-  @ (match (Profile.member "x-google-merge-patch" o, request_schema o) with
-    | Some (`Bool true), Some m ->
-        let m =
-          match lib with
-          | Some l -> Printf.sprintf "{!%s.%s.val-patch}" l m
-          | None -> code (m ^ ".patch")
-        in
-        [
-          Printf.sprintf
-            "{b Merge patch:} [body] says what changes (%s, or [patch_of] for \
-             the difference of two records): a member left out is unchanged, \
-             one given as [None] is removed (sent as [null]; some servers \
-             clear a scalar with its zero value instead), a map's entries are \
-             set or removed one by one, nested objects are patched, arrays \
-             replaced."
-            m;
-        ]
-    | _ -> [])
   @ (match Profile.strings "x-google-scopes" o with
     | [] -> []
     | l ->
@@ -268,6 +234,12 @@ let google =
         | Some (`List (s :: _)) -> str "url" s
         | _ -> None);
     reserved_paths = true;
+    (* The methods [Discovery.convert ~merge_patch] marks (the table
+       [merge_patch] above): openapi-gen gives their body the patch of its
+       schema, and its docs a paragraph on merge patches. *)
+    merge_patch =
+      (fun o ->
+        Profile.member "x-google-merge-patch" o.operation = Some (`Bool true));
     formats;
     param_formats;
     (* int32 and integers without format: Discovery documents give int64

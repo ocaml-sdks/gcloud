@@ -921,9 +921,9 @@ module Model = struct
           training_runs;
       ]
 
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
+  let patch_read_only =
+    List.concat
+      [
         [
           [ "creationTime" ];
           [ "defaultTrialId" ];
@@ -938,8 +938,17 @@ module Model = struct
           [ "optimalTrialIds" ];
           [ "remoteModelInfo" ];
           [ "transformColumns" ];
-        ]
-      jsont ?before after
+        ];
+        List.map
+          (List.cons "encryptionConfiguration")
+          Schemas_3602571c.Encryption_configuration.patch_read_only;
+        List.map
+          (List.cons "modelReference")
+          Schemas_e5198e3e.Model_reference.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module List_models_response = struct

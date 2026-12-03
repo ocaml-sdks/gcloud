@@ -480,9 +480,9 @@ val patch :
 
 {b Method:} [storage.objects.patch].
 
-{b Merge patch:} [body] says what changes ({!Gcloud_storage_v1.Object.val-patch}, or [patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]; some servers clear a scalar with its zero value instead), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
-
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control].
+
+{b Merge patch:} [body] says what changes ([Schemas_objects.Object.patch], or [Schemas_objects.Object.patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]: some servers ignore it, or clear a member only with its zero value), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 @param bucket Name of the bucket in which the object resides.
 

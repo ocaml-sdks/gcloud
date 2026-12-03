@@ -176,7 +176,10 @@ module Subnetwork_log_config = struct
           metadata_fields;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Subnetwork_params = struct
@@ -204,7 +207,10 @@ module Subnetwork_params = struct
           resource_manager_tags;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Subnetwork_private_ipv6_google_access = struct
@@ -851,9 +857,9 @@ module Subnetwork = struct
           stack_type;
       ]
 
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff
-      ~omit:
+  let patch_read_only =
+    List.concat
+      [
         [
           [ "creationTimestamp" ];
           [ "gatewayAddress" ];
@@ -865,8 +871,13 @@ module Subnetwork = struct
           [ "systemReservedExternalIpv6Ranges" ];
           [ "systemReservedInternalIpv6Ranges" ];
           [ "utilizationDetails" ];
-        ]
-      jsont ?before after
+        ];
+        List.map (List.cons "logConfig") Subnetwork_log_config.patch_read_only;
+        List.map (List.cons "params") Subnetwork_params.patch_read_only;
+      ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Subnetworks_scoped_list_warning_code = struct

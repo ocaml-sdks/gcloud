@@ -54,7 +54,10 @@ module File_content_buffer = struct
           File_content_buffer_file_type.jsont file_type;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Initial_state_config = struct
@@ -106,5 +109,10 @@ module Initial_state_config = struct
         Gcloud_runtime.Patch.value "pk" File_content_buffer.patch_jsont pk;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only =
+    List.concat
+      [ List.map (List.cons "pk") File_content_buffer.patch_read_only ]
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end

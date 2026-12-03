@@ -39,7 +39,10 @@ module Table_reference = struct
         Gcloud_runtime.Patch.value "tableId" Jsont.string table_id;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end
 
 module Encryption_configuration = struct
@@ -63,5 +66,8 @@ module Encryption_configuration = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "kmsKeyName" Jsont.string kms_key_name ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_read_only = []
+
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
 end

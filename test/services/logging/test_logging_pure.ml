@@ -162,7 +162,42 @@ let entries () =
                  Critical;
                ])))
 
+(* Invalid UTF-8 (review 2, finding 4): U+FFFD for each invalid sequence,
+   in the stdout line and in the entries.write body, whatever the field. *)
+let utf8 () =
+  print_endline "== invalid UTF-8";
+  let bad = "file \xff\xfe name \xc3" in
+  let e =
+    L.Entry.make ~severity:L.Severity.Info
+      ~labels:[ ("k\xff", bad) ]
+      ~trace:"t\xff" ~insert_id:"i\xff"
+      ~http_request:(V2.Http_request.make ~user_agent:bad ())
+      (Text bad)
+  in
+  let j =
+    L.Entry.make (Json [ ("m\xff", Jsont.Json.list [ Jsont.Json.string bad ]) ])
+  in
+  let show what s =
+    Printf.printf "  %s: valid %b, %S\n" what (String.is_valid_utf_8 s) s
+  in
+  show "stdout line" (L.Structured.to_string e);
+  show "stdout line, JSON" (L.Structured.to_string j);
+  let req =
+    V2.Write_log_entries_request.make
+      ~entries:
+        [
+          L.Entry.to_raw (L.Entry.text "fine");
+          L.Entry.to_raw e;
+          L.Entry.to_raw j;
+        ]
+      ()
+  in
+  match Jsont_bytesrw.encode_string V2.Write_log_entries_request.jsont req with
+  | Ok s -> show "entries.write body" s
+  | Error m -> Printf.printf "  entries.write body: Error %s\n" m
+
 let () =
   batch ();
   structured ();
-  entries ()
+  entries ();
+  utf8 ()

@@ -118,6 +118,10 @@ module Entry : sig
   (** A JSON entry. *)
 
   val to_raw : t -> V2.Log_entry.t
+  (** The entry as the API takes it: its strings valid UTF-8 (U+FFFD for
+      each invalid sequence; Logging would refuse the request, and its
+      batch, otherwise). *)
+
   val of_raw : V2.Log_entry.t -> t
 
   val message : t -> string option
@@ -141,7 +145,8 @@ val trace_name : project:string -> string -> string
     call, no client. *)
 module Structured : sig
   val to_json : ?project:string -> Entry.t -> Jsont.json
-  (** [severity]; [message] (the text payload), or the JSON payload's
+  (** Its strings valid UTF-8 (U+FFFD for each invalid sequence).
+      [severity]; [message] (the text payload), or the JSON payload's
       members; [time] (RFC 3339); [logging.googleapis.com/labels],
       [/insertId], [/spanId], [/trace] (prefixed with
       [projects/PROJECT/traces/] given [project], when it is a bare id),

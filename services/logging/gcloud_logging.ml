@@ -98,6 +98,40 @@ type payload =
   | Proto of Jsont.json
   | No_payload
 
+(* Logging takes UTF-8 only: an invalid sequence makes the stdout line
+   unreadable and the request refused, with its batch (review 2, finding
+   4). U+FFFD for each, as a decoder does. *)
+let utf8 s =
+  if String.is_valid_utf_8 s then s
+  else
+    let b = Buffer.create (String.length s + 8) in
+    let rec go i =
+      if i < String.length s then (
+        let d = String.get_utf_8_uchar s i in
+        let n = Uchar.utf_decode_length d in
+        if Uchar.utf_decode_is_valid d then Buffer.add_substring b s i n
+        else Buffer.add_string b "\xEF\xBF\xBD";
+        go (i + n))
+    in
+    go 0;
+    Buffer.contents b
+
+let rec utf8_json : Jsont.json -> Jsont.json = function
+  | String (s, m) -> String (utf8 s, m)
+  | Array (l, m) -> Array (List.map utf8_json l, m)
+  | Object (mems, m) ->
+      Object (List.map (fun ((n, nm), v) -> ((utf8 n, nm), utf8_json v)) mems, m)
+  | (Null _ | Bool _ | Number _) as j -> j
+
+(* A generated value through its JSON, its strings made valid. *)
+let utf8_value codec v =
+  match Jsont.Json.encode codec v with
+  | Error _ -> v
+  | Ok j -> (
+      match Jsont.Json.decode codec (utf8_json j) with
+      | Ok v -> v
+      | Error _ -> v)
+
 module Entry = struct
   type t = {
     log_name : string option;
@@ -141,6 +175,38 @@ module Entry = struct
     make ?severity ?labels ?timestamp (Json l)
 
   let to_raw e =
+    let o = Option.map utf8 in
+    let e =
+      {
+        e with
+        log_name = o e.log_name;
+        labels = List.map (fun (k, v) -> (utf8 k, utf8 v)) e.labels;
+        trace = o e.trace;
+        span_id = o e.span_id;
+        insert_id = o e.insert_id;
+        http_request =
+          Option.map (utf8_value V2.Http_request.jsont) e.http_request;
+        source_location =
+          Option.map
+            (fun l ->
+              { l with file = utf8 l.file; function_ = utf8 l.function_ })
+            e.source_location;
+        resource =
+          Option.map
+            (fun (r : Resource.t) ->
+              {
+                Resource.type_ = utf8 r.type_;
+                labels = List.map (fun (k, v) -> (utf8 k, utf8 v)) r.labels;
+              })
+            e.resource;
+        payload =
+          (match e.payload with
+          | Text s -> Text (utf8 s)
+          | Json l -> Json (List.map (fun (n, v) -> (utf8 n, utf8_json v)) l)
+          | Proto p -> Proto (utf8_json p)
+          | No_payload -> No_payload);
+      }
+    in
     let text_payload, json_payload, proto_payload =
       match e.payload with
       | Text s -> (Some s, None, None)
@@ -254,7 +320,9 @@ module Structured = struct
   let encode codec v = Result.get_ok (Jsont.Json.encode codec v)
   let k s = "logging.googleapis.com/" ^ s
 
-  let to_json ?project (e : Entry.t) =
+  let rec to_json ?project (e : Entry.t) = utf8_json (to_json' ?project e)
+
+  and to_json' ?project (e : Entry.t) =
     let opt f = function Some x -> [ f x ] | None -> [] in
     let payload =
       match e.payload with

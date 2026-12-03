@@ -225,6 +225,14 @@ module type RUNNER = sig
 
   val signal : unit -> (unit -> unit io) * (unit -> unit)
   (** A one-shot signal: waiting for it, and waking the waiter. *)
+
+  val own : (unit -> 'a io) -> 'a io
+  (** [own f]: [f ()], marked as a writer's own work: {!in_own} is [true]
+      in it and in what it starts (fibres, callbacks), until its result.
+      An Eio fibre binding, an Lwt key, an Async execution-context
+      local. *)
+
+  val in_own : unit -> bool
 end
 
 module type S = sig
@@ -283,7 +291,14 @@ module type S = sig
       safely. Failures go to [on_error] (default: ignored), never to the
       code writing: a failed batch is lost after the client's retries.
       [overflow] (default [Drop]): when [max_buffered_bytes] are waiting.
-      {!flush} or {!close} before exiting. *)
+      {!flush} or {!close} before exiting.
+
+      Entries written while the writer sends a batch, from its own work
+      (the transport's and the client's log messages about its requests,
+      an [on_error] logging a failed batch), and entries written from
+      [on_error] are dropped without being reported: a [Logs] reporter
+      writing here ([Gcloud_logging_logs]) would otherwise feed on its own
+      requests, a write leading to another. *)
 
   val write : writer -> Entry.t -> unit io
   (** Buffer an entry; with [Block], wait for room first. Never fails. *)

@@ -78,3 +78,62 @@
  (package gcloud-services)
  (enabled_if %{lib-available:logs})
  (libraries gcloud-services.logging gcloud-services.logging-logs logs))
+
+; Gcloud_logging_logs.reporter over a writer, Logs at Debug: the writer's
+; own requests (their transport's messages, a client's log function, an
+; on_error) never come back to it.
+
+(library
+ (name loop_scenarios)
+ (modules loop_scenarios)
+ (optional)
+ (libraries
+  fake_api
+  gcloud-services.logging
+  gcloud-services.logging-logs
+  gcloud.runtime
+  logs))
+
+(test
+ (name test_loop_lwt)
+ (modules test_loop_lwt)
+ (package gcloud-services-lwt)
+ (enabled_if %{lib-available:logs})
+ (libraries
+  loop_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-lwt
+  gcloud-services-lwt.logging
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(test
+ (name test_loop_eio)
+ (modules test_loop_eio)
+ (package gcloud-services-eio)
+ (enabled_if %{lib-available:logs})
+ (libraries
+  loop_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-eio
+  gcloud-services-eio.logging
+  eio
+  eio_main))
+
+(test
+ (name test_loop_async)
+ (modules test_loop_async)
+ (package gcloud-services-async)
+ (enabled_if %{lib-available:logs})
+ (libraries
+  loop_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-async
+  gcloud-services-async.logging
+  async_kernel
+  async_unix
+  core))

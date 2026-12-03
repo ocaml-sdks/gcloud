@@ -12,6 +12,12 @@ module Runner = struct
   let signal () =
     let iv = Ivar.create () in
     ((fun () -> Ivar.read iv), fun () -> Ivar.fill_if_empty iv ())
+
+  let key : unit Core.Univ_map.Key.t =
+    Core.Univ_map.Key.create ~name:"gcloud_logging_own" Core.sexp_of_unit
+
+  let own f = Async_kernel_scheduler.with_local key (Some ()) ~f
+  let in_own () = Async_kernel_scheduler.find_local key <> None
 end
 
 include Gcloud_logging.Make (Runner)

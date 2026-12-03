@@ -39,21 +39,57 @@ let entry ?(src_label = "logs_src") ?timestamp src level ?header
     ?span_id:(Logs.Tag.find span_id tags)
     (Text text)
 
-let reporter ?src_label ?(now = fun () -> None) emit =
+(* Logs sources of the HTTP stacks under the runners (cohttp-eio and
+   cohttp-lwt-unix log every line written and read at Debug: tokens,
+   bodies), their TLS, certificates and randomness. *)
+let transport_prefixes =
+  [
+    "cohttp";
+    "conduit";
+    "tls";
+    "handshake";
+    "ca-certs";
+    "x509";
+    "mirage-crypto";
+    "happy-eyeballs";
+    "dns";
+  ]
+
+let is_transport src =
+  let n = Logs.Src.name src in
+  List.exists
+    (fun p ->
+      n = p
+      || String.length n > String.length p
+         && String.sub n 0 (String.length p) = p
+         && String.contains ".-_" n.[String.length p])
+    transport_prefixes
+
+let default_filter src (level : Logs.level) =
+  match level with
+  | App | Error | Warning -> true
+  | Info | Debug -> not (is_transport src)
+
+let reporter ?src_label ?(now = fun () -> None) ?(filter = default_filter) emit
+    =
   let report src level ~over k msgf =
-    msgf (fun ?header ?tags fmt ->
-        Format.kasprintf
-          (fun msg ->
-            (try
-               emit
-                 (entry ?src_label ?timestamp:(now ()) src level ?header ?tags
-                    msg)
-             with _ -> ());
-            over ();
-            k ())
-          fmt)
+    if not (filter src level) then (
+      over ();
+      k ())
+    else
+      msgf (fun ?header ?tags fmt ->
+          Format.kasprintf
+            (fun msg ->
+              (try
+                 emit
+                   (entry ?src_label ?timestamp:(now ()) src level ?header ?tags
+                      msg)
+               with _ -> ());
+              over ();
+              k ())
+            fmt)
   in
   { Logs.report }
 
-let stdout_reporter ?src_label ?project ?out () =
-  reporter ?src_label (L.Structured.print ?project ?out)
+let stdout_reporter ?src_label ?filter ?project ?out () =
+  reporter ?src_label ?filter (L.Structured.print ?project ?out)

@@ -11,6 +11,13 @@ module Runner = struct
     let p, r = Eio.Promise.create () in
     ( (fun () -> Eio.Promise.await p),
       fun () -> ignore (Eio.Promise.try_resolve r ()) )
+
+  let key : unit Eio.Fiber.key = Eio.Fiber.create_key ()
+  let own f = Eio.Fiber.with_binding key () f
+
+  (* Logs may be called outside any fibre (before Eio_main.run, from a
+     systhread): not the writer's. *)
+  let in_own () = try Eio.Fiber.get key <> None with _ -> false
 end
 
 include Gcloud_logging.Make (Runner)

@@ -10,6 +10,10 @@ module Runner = struct
   let signal () =
     let p, r = Lwt.wait () in
     ((fun () -> p), fun () -> if Lwt.is_sleeping p then Lwt.wakeup_later r ())
+
+  let key : unit Lwt.key = Lwt.new_key ()
+  let own f = Lwt.with_value key (Some ()) f
+  let in_own () = Lwt.get key <> None
 end
 
 include Gcloud_logging.Make (Runner)

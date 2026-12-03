@@ -392,6 +392,8 @@ module type RUNNER = sig
 
   val spawn : switch -> (unit -> unit io) -> unit
   val signal : unit -> (unit -> unit io) * (unit -> unit)
+  val own : (unit -> 'a io) -> 'a io
+  val in_own : unit -> bool
 end
 
 module type S = sig
@@ -574,12 +576,23 @@ module Make (R : RUNNER) = struct
     overflow : overflow;
     on_error : failure -> unit;
     mutable sending : bool;
+    mutable reporting : bool;  (** In [on_error]. *)
     mutable timer : bool;
     mutable closed : bool;
     mutable waiters : (unit -> unit) list;  (** Woken after each batch. *)
   }
 
-  let report w f = try w.on_error f with _ -> ()
+  let report w f =
+    if not w.reporting then (
+      w.reporting <- true;
+      (try w.on_error f with _ -> ());
+      w.reporting <- false)
+
+  (* Entries from the writer's own requests (their transport's or the
+     client's log messages, an on_error during a send: in a fibre that
+     R.own marks) or from on_error (synchronously): dropped, unreported,
+     or a reporter writing them here would feed itself. *)
+  let own_entry w = w.reporting || R.in_own ()
 
   let writer ?(log_name = "gcloud-ocaml") ?resource ?(labels = [])
       ?(config = Batch.default) ?(overflow = Drop) ?(on_error = ignore) t switch
@@ -594,6 +607,7 @@ module Make (R : RUNNER) = struct
       overflow;
       on_error;
       sending = false;
+      reporting = false;
       timer = false;
       closed = false;
       waiters = [];
@@ -617,6 +631,7 @@ module Make (R : RUNNER) = struct
       | Some batch ->
           w.sending <- true;
           R.spawn w.switch (fun () ->
+              R.own @@ fun () ->
               let* r =
                 R.catch
                   (fun () ->
@@ -666,12 +681,14 @@ module Make (R : RUNNER) = struct
     Batch.add w.batch ~now:(R.now w.t.client) ~size:(entry_size e) e
 
   let add w e =
-    if w.closed then report w (Dropped { entries = 1 })
+    if own_entry w then ()
+    else if w.closed then report w (Dropped { entries = 1 })
     else if offer w (stamp w e) then kick w
     else report w (Dropped { entries = 1 })
 
   let write w e =
-    if w.closed || w.overflow = Drop then (
+    if own_entry w then return ()
+    else if w.closed || w.overflow = Drop then (
       add w e;
       return ())
     else

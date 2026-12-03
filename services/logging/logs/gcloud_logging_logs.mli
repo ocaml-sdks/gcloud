@@ -41,20 +41,44 @@ val entry :
     default source) and the tags (other tags as labels named after them,
     their values printed). *)
 
+val is_transport : Logs.src -> bool
+(** A source of the HTTP stacks under the runners: named [cohttp],
+    [conduit], [tls], [handshake], [ca-certs], [x509], [mirage-crypto],
+    [happy-eyeballs] or [dns], or starting with one of them and [.], [-]
+    or [_] ([cohttp.eio.io], [cohttp.lwt.io], [tls.tracing]...). Their
+    [Debug] messages can carry what a request sends and receives:
+    cohttp-lwt-unix's IO (the Lwt cohttp backend) logs every line written
+    and read, access tokens and bodies included (and cohttp-eio's, which
+    openapi-eio used before openapi-gen ec58257). *)
+
+val default_filter : Logs.src -> Logs.level -> bool
+(** Every message but the [Info] and [Debug] ones of {!is_transport}
+    sources. *)
+
 val reporter :
   ?src_label:string ->
   ?now:(unit -> Ptime.t option) ->
+  ?filter:(Logs.src -> Logs.level -> bool) ->
   (Gcloud_logging.Entry.t -> unit) ->
   Logs.reporter
 (** A reporter giving each message's entry to the function, with a
-    timestamp from [now] (default: none, the writer's or the API's). *)
+    timestamp from [now] (default: none, the writer's or the API's), if
+    [filter] keeps it (default {!default_filter}: no transport's details,
+    which would put tokens and payloads in Cloud Logging).
+
+    Given a writer's [add], the writer's own requests do not come back to
+    it: what they log (their transport's messages, a client's [~log]
+    forwarded to [Logs], an [on_error] that logs) is dropped by the writer
+    ({!Gcloud_logging.S.writer}). *)
 
 val stdout_reporter :
   ?src_label:string ->
+  ?filter:(Logs.src -> Logs.level -> bool) ->
   ?project:string ->
   ?out:out_channel ->
   unit ->
   Logs.reporter
-(** Structured lines on [out] (default [stdout]):
+(** Structured lines on [out] (default [stdout]), [filter] as for
+    {!reporter}:
     {!Gcloud_logging.Structured.print}, without [time] (the agent's, when
     it reads the line: no clock is needed). *)

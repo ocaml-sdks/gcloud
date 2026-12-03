@@ -17,9 +17,9 @@ Eio, Storage Objects.stat, an object .:
 Eio, Logging delete_log, a log ..:
   Invalid_argument: Gcloud_logging.log_name: log id ".."
 Eio, generated Objects.delete, an object ..:
-  Invalid_argument: Gcloud_runtime.path_segment: ".." is not a valid path segment
+  Invalid_argument: Openapi_runtime.path_segment: ".." is not a valid path segment
 Eio, generated Versions.access, a name with .. segments:
-  Invalid_argument: Gcloud_runtime.path_reserved: ".." is not a valid path segment
+  Invalid_argument: Openapi_runtime.path_reserved: ".." is not a valid path segment
 Eio, Storage Objects.stat, an object ...a..b/.c (kept):
   succeeded
   REQUEST GET /storage/v1/b/my-bucket/o/...a..b%2F.c

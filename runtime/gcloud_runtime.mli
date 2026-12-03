@@ -11,20 +11,6 @@ include module type of struct
   include Openapi_runtime
 end
 
-val path_segment : string -> string
-(** {!Openapi_runtime.path_segment}, which generated code calls; raises
-    [Invalid_argument] if it is ["."] or [".."]: curl and fetch resolve
-    such a segment, [%2E%2E] too, against the rest of the path (and Eio
-    sends it for the server to resolve), so that the request would name
-    another resource ([Objects.delete ~bucket:"b" ~object_:".."] sent as
-    [DELETE /storage/v1/b/b/]). *)
-
-val path_reserved : string -> string
-(** {!Openapi_runtime.path_reserved}, which generated code calls for
-    [{+name}] parameters; raises [Invalid_argument] if a [/]-separated
-    segment of it is ["."] or [".."], as {!path_segment}
-    ([projects/a/secrets/../../b/secrets/s] cannot leave [projects/a]). *)
-
 (** {1 Credentials} *)
 
 type auth =

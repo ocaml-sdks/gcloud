@@ -15,9 +15,5 @@ let () =
       Logs_check.record ();
       ignore (Gcloud_eio.run c Logs_check.get);
       ignore (Gcloud_eio.run c Logs_check.post));
-  Logs_check.report
-    ~known:
-      "openapi-eio writes and reads through cohttp-eio's IO, which logs every \
-       line (source cohttp.eio.io; openapi-gen ec58257 has its own IO)"
-    "eio";
+  Logs_check.report "eio";
   Fake_api.stop server

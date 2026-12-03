@@ -17,9 +17,9 @@ Lwt, Storage Objects.stat, an object .:
 Lwt, Logging delete_log, a log ..:
   Invalid_argument: Gcloud_logging.log_name: log id ".."
 Lwt, generated Objects.delete, an object ..:
-  Invalid_argument: Gcloud_runtime.path_segment: ".." is not a valid path segment
+  Invalid_argument: Openapi_runtime.path_segment: ".." is not a valid path segment
 Lwt, generated Versions.access, a name with .. segments:
-  Invalid_argument: Gcloud_runtime.path_reserved: ".." is not a valid path segment
+  Invalid_argument: Openapi_runtime.path_reserved: ".." is not a valid path segment
 Lwt, Storage Objects.stat, an object ...a..b/.c (kept):
   succeeded
   REQUEST GET /storage/v1/b/my-bucket/o/...a..b%2F.c

@@ -708,6 +708,26 @@ module Make (P : T) = struct
       "20 messages, keys a and b: in order %b %b, a key's handlers overlapping \
        %b; max running %d"
       (in_order "a") (in_order "b") !overlap (P.Subscriber.stats s).max_running;
+    (* Review 2, finding 6 (documented): a failure does not hold the key
+       back. *)
+    pr "== subscriber: ordering key, a handler failing once";
+    let* () = setup ~ordering:true () in
+    let* () = publish_n ~key:(fun _ -> "a") 3 in
+    let failed = ref false and seen = ref [] in
+    let s =
+      P.use
+        (P.Subscriber.start c "s" (fun m ->
+             seen := m.data :: !seen;
+             if m.data = "m000" && not !failed then (
+               failed := true;
+               raise (Failure "boom"))
+             else P.sleep 0.1))
+    in
+    let* () =
+      until ~limit:120. (fun () -> (P.Subscriber.stats s).handled >= 5)
+    in
+    let* () = P.Subscriber.stop s in
+    pr "handler calls, in order: %s" (String.concat " " (List.rev !seen));
     P.return ()
 
   let subscriber_errors () =

@@ -577,8 +577,11 @@ module type S = sig
         exactly-once delivery, transient refusals are sent again (3
         times), and others are reported ([Ack_failed]).
       - {b Ordering.} Messages of one ordering key are handled one at a
-        time, in the order received. A nacked message is delivered again
-        with its successors (duplicates).
+        time, in the order received. A failure does not hold back its key:
+        the messages received after the failed one are handled (and
+        acked) before it comes back, nacked, with them (duplicates): a
+        handler failing once on [a0] sees [a0 a1 a2 a0 a1 a2]. To keep the
+        order across failures, retry within the handler.
       - {b Errors.} A handler failing (with an exception or a failed I/O)
         nacks its message ([nack_on_error], default) or lets its lease
         end. A pull failing with a rate limit, 408, 5xx or a transport

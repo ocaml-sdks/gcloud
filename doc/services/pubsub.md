@@ -36,7 +36,10 @@ an instance per runner: `Gcloud_pubsub_lwt` (`gcloud-services-lwt.pubsub`),
   exactly-once subscription refused (`Invalid_ack_id`, `Transient`,
   `Other_failure`). `Subscriber.start`: a loop pulling with flow control
   (1,000 messages, 100 MiB outstanding), running handlers concurrently (10
-  at once), one at a time per ordering key, extending leases (60 s at a
+  at once), one at a time per ordering key (a failure does not hold the
+  key back: the messages after the failed one are handled before it comes
+  again, with them; to keep the order, retry within the handler),
+  extending leases (60 s at a
   time, for at most an hour), acking on success and nacking on failure,
   reporting events (`Handler_failed`, `Ack_failed`, `Lease_ended`,
   `Pull_failed`, ...); `stop` is graceful (waits for running handlers,

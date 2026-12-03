@@ -72,6 +72,8 @@ available again at once: 16
 10 messages of 4 bytes, 8 bytes outstanding: max running 10 (a pull may exceed the bytes)
 == subscriber: ordering keys
 20 messages, keys a and b: in order true true, a key's handlers overlapping false; max running 2
+== subscriber: ordering key, a handler failing once
+handler calls, in order: m000 m001 m002 m000 m001 m002
 == subscriber: exactly-once, a lease ended
 deliveries 2; lease ended 1; acks refused 1 (invalid ack id: true); received 2, acked 1, nacked 0, handled 2, failed 0, extensions 2, max running 2
 ack of stale ids: projects/p/subscriptions/s-1-1 invalid, bogus invalid

@@ -23,6 +23,9 @@ let () =
     let publish_one ~project c t =
       Lwt.map ignore (Gcloud_pubsub_lwt.publish_one ~project c t "x")
 
+    let list_topics ~project c =
+      Gcloud_pubsub_lwt.fold_topics ~project c (fun () _ -> Lwt.return ()) ()
+
     let object_delete c ~bucket ~name =
       Gcloud_storage_lwt.Objects.delete c ~bucket ~name
 

@@ -8,6 +8,8 @@ Eio, Secret Manager get, a project ../tenant-b:
   Invalid_argument: Gcloud_secretmanager: "../tenant-b" is not a project id (not empty, no /, not . nor ..; a full name starts with projects/)
 Eio, Pub/Sub publish_one, a topic ../../tenant-b/topics/t:
   Invalid_argument: Gcloud_pubsub: "../../tenant-b/topics/t" is not a topic id (not empty, no /, not . nor ..; a full name starts with projects/)
+Eio, Pub/Sub list_topics, a project tenant-a/../tenant-b:
+  Invalid_argument: Gcloud_pubsub: "tenant-a/../tenant-b" is not a project id (not empty, no /, not . nor ..; a full name starts with projects/)
 Eio, Pub/Sub publish_one, a topic ..:
   Invalid_argument: Gcloud_pubsub: ".." is not a topic id (not empty, no /, not . nor ..; a full name starts with projects/)
 Eio, Storage Objects.delete, an object ..:

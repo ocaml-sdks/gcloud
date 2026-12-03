@@ -18,6 +18,7 @@ module type RUNNER = sig
     ?version:string -> project:string -> client -> string -> unit io
 
   val publish_one : project:string -> client -> string -> unit io
+  val list_topics : project:string -> client -> unit io
   val object_delete : client -> bucket:string -> name:string -> unit io
   val object_stat : client -> bucket:string -> name:string -> unit io
   val delete_log : project:string -> client -> string -> unit io
@@ -56,6 +57,8 @@ module Make (R : RUNNER) = struct
         R.secret_get ~project:"../tenant-b" c "db-password");
     case "Pub/Sub publish_one, a topic ../../tenant-b/topics/t" (fun () ->
         R.publish_one ~project:"tenant-a" c "../../tenant-b/topics/t");
+    case "Pub/Sub list_topics, a project tenant-a/../tenant-b" (fun () ->
+        R.list_topics ~project:"tenant-a/../tenant-b" c);
     case "Pub/Sub publish_one, a topic .." (fun () ->
         R.publish_one ~project:"tenant-a" c "..");
     case "Storage Objects.delete, an object .." (fun () ->

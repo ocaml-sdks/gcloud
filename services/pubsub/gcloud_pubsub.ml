@@ -567,6 +567,13 @@ module Make (R : RUNNER) = struct
               (Invalid_argument
                  "Gcloud_pubsub: no project given, and the client knows none"))
 
+  (* [projects/P], P checked as the ids are. *)
+  let project_name ?project:p client =
+    let* p = project ?project:p client in
+    match check_id ~what:"project" p with
+    | () -> R.return ("projects/" ^ p)
+    | exception e -> R.fail e
+
   let resolve ?project:p client f id =
     if is_full id then
       match check_full id with () -> R.return id | exception e -> R.fail e
@@ -630,8 +637,8 @@ module Make (R : RUNNER) = struct
     R.run client (Topics.delete ~topic ())
 
   let list_topics_op ?project:p ?page_size client =
-    let* p = project ?project:p client in
-    R.return (Topics.list ~project:("projects/" ^ p) ?page_size ())
+    let* p = project_name ?project:p client in
+    R.return (Topics.list ~project:p ?page_size ())
 
   let fold_topics ?project ?page_size client f acc =
     let* op = list_topics_op ?project ?page_size client in
@@ -723,8 +730,8 @@ module Make (R : RUNNER) = struct
     R.run client (Subscriptions.delete ~subscription ())
 
   let list_subscriptions_op ?project:p ?page_size client =
-    let* p = project ?project:p client in
-    R.return (Subscriptions.list ~project:("projects/" ^ p) ?page_size ())
+    let* p = project_name ?project:p client in
+    R.return (Subscriptions.list ~project:p ?page_size ())
 
   let fold_subscriptions ?project ?page_size client f acc =
     let* op = list_subscriptions_op ?project ?page_size client in
@@ -762,9 +769,8 @@ module Make (R : RUNNER) = struct
     R.run client (Snapshots.delete ~snapshot ())
 
   let fold_snapshots ?project:p ?page_size client f acc =
-    let* p = project ?project:p client in
-    fold_items client f acc
-      (Snapshots.list ~project:("projects/" ^ p) ?page_size ())
+    let* p = project_name ?project:p client in
+    fold_items client f acc (Snapshots.list ~project:p ?page_size ())
 
   (* Publishing *)
 

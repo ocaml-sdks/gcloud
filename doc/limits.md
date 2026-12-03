@@ -32,7 +32,7 @@ which methods stream.
 - **Executable and AWS subject tokens** of `external_account` files:
   refused (`Unsupported`).
 - **Emulators**: the Pub/Sub and Datastore emulators were not tried.
-- **`Logs` at `Debug`** with Eio, or Lwt with cohttp: the transport's
+- **`Logs` at `Debug`** with Lwt's cohttp backend: the transport's
   messages carry access tokens and bodies
   ([Tokens in logs](authentication.md#tokens-in-logs)).
 - The APIs beyond those the checks call: generated, compiled and their

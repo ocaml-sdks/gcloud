@@ -138,20 +138,21 @@ let call_run_service ~url =
 gcloud's own request log (`GCLOUD_LOG`, a client's `~log`) has methods,
 URLs (secret query parameters redacted: `Gcloud_runtime.log_redact`),
 statuses and errors, never headers or bodies. What reaches `Logs`
-depends on the runner's HTTP stack (openapi-gen 8c9140e, the pinned
+depends on the runner's HTTP stack (openapi-gen 07887a9, the pinned
 version; `test/io/test_logs_*`, a recording reporter at `Debug`):
 
-- Lwt with curl (`openapi-lwt-curl`) and Async: nothing.
-- Eio: every line openapi-eio writes and reads, at `Debug`, source
-  `cohttp.eio.io` (cohttp-eio's IO, which it uses): the `Authorization:
-  Bearer` header, request and response bodies (a secret's payload
-  included).
-- Lwt with cohttp (`openapi-lwt-cohttp`): the same through
-  cohttp-lwt-unix's IO, source `cohttp.lwt.io`.
+- Lwt with curl (`openapi-lwt-curl`), Eio and Async: nothing. (Before
+  openapi-gen ec58257, openapi-eio wrote and read through cohttp-eio's IO,
+  which logs every line at `Debug`, source `cohttp.eio.io`: tokens and
+  bodies.)
+- Lwt with cohttp (`openapi-lwt-cohttp`): every line written and read, at
+  `Debug`, source `cohttp.lwt.io` (cohttp-lwt-unix's `Io`): the
+  `Authorization: Bearer` header, request and response bodies (a
+  secret's payload included).
 
-With `Logs` at `Debug`, keep these sources at `Info` or above
-(`Logs.Src.set_level`) wherever the messages go; the Cloud Logging
-reporter leaves them out by default
+With `Logs` at `Debug` and the cohttp backend, keep that source at `Info`
+or above (`Logs.Src.set_level`) wherever the messages go; the Cloud
+Logging reporter leaves the HTTP stacks' details out by default
 ([Cloud Logging](services/logging.md)).
 
 ## Emulators

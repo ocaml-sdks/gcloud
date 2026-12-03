@@ -8,7 +8,7 @@
   media variant not generated files.watch (media download): the method is not generated
   presence not applied Presence.mode: enum: value 0 is MODE_UNSPECIFIED, Discovery's first MODE_A
   presence not applied Presence.wrong: repeated, but not of that shape in Discovery
-example:v1: 35 schemas (8 renamed), 35 types, 6 resources, 33 methods generated, 1 skipped, media variants: 4 uploads, 2 downloads, 2 not generated, 11 paginated (8 resolved), 13 of 90 members plain
+example:v1: 35 schemas (8 renamed), 35 types, 6 resources, 33 methods generated, 1 skipped, media variants: 4 uploads, 2 downloads, 2 not generated, 11 paginated (8 resolved), 13 of 90 members plain, 0 merge patches (0 patch types)
 == schemas_projects_locations.mli: Widget_kind
 module Widget_kind : sig
   type t =

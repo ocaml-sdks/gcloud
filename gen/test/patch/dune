@@ -1,0 +1,48 @@
+; Merge patches (dev/notes/patch-constructors.md) on a synthetic Discovery
+; document (discovery.json, with --merge-patch): a PATCH whose body is a
+; record (scalars, an enum, int64, a timestamp and a duration, maps of
+; strings, of int64 and of objects, arrays, an inline nested object with
+; one nested in it, a schema of its own, a recursive one, two mutually
+; recursive ones, any, a read-only member), one with a media upload, and
+; the PATCH methods that keep their body: with an updateMask parameter,
+; with a mask in the request, with a map as body; a PUT. patch_test prints
+; parts of the interfaces and the JSON bodies sent.
+
+(rule
+ (targets
+  api_endpoints.ml
+  gcloud_patchtest_v1.ml
+  schemas_widgets.ml
+  schemas_widgets.mli
+  widgets.ml
+  widgets.mli)
+ (deps discovery.json ../pages.json)
+ (action
+  (with-stdout-to
+   gen.log
+   (run
+    %{exe:../../src/main.exe}
+    --no-dune
+    --merge-patch
+    --pages
+    ../pages.json
+    --annotations
+    ../annotations
+    discovery.json
+    .
+    gcloud_patchtest_v1
+    none))))
+
+(library
+ (name gcloud_patchtest_v1)
+ (modules :standard \ patch_test)
+ (flags
+  (:standard -w -a))
+ (libraries gcloud.runtime gcloud.media jsont ptime))
+
+(test
+ (name patch_test)
+ (modules patch_test)
+ (package gcloud-gen)
+ (deps gen.log schemas_widgets.mli widgets.mli)
+ (libraries gcloud_patchtest_v1 gcloud.runtime jsont jsont.bytesrw ptime))

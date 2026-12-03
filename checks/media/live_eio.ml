@@ -2,13 +2,36 @@
 
 let events = ref []
 
+(* The hosts requests went to (printed at the end: the regional endpoint
+   with GCLOUD_CHECK_LOCATION). *)
+let hosts = ref []
+
+let host = function
+  | Openapi_runtime.Log.Request { url; _ } -> (
+      match Gcloud_runtime.parse_url url with
+      | Some u when not (List.mem u.host !hosts) -> hosts := u.host :: !hosts
+      | _ -> ())
+  | _ -> ()
+
+let () =
+  at_exit (fun () ->
+      Printf.printf "hosts: %s\n" (String.concat " " (List.sort compare !hosts)))
+
 let () =
   Eio_main.run @@ fun env ->
   let conn =
     Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
   in
   let client =
-    Gcloud_eio.Client.default ~log:(fun e -> events := e :: !events) conn
+    Gcloud_eio.Client.default
+      ?location:
+        (match Sys.getenv_opt "GCLOUD_CHECK_LOCATION" with
+        | Some "" -> None
+        | l -> l)
+      ~log:(fun e ->
+        events := e :: !events;
+        host e)
+      conn
   in
   let module S = Media_scenarios_live.Make (struct
     type 'a io = 'a

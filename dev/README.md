@@ -87,6 +87,10 @@ ln -s ../../openapi-gen vendor/openapi-gen
 
 ## Building and testing
 
+`dune build` builds the checks too: they need `openapi-lwt-curl`,
+`openapi-lwt-cohttp`, `openapi-lwt-js` (js_of_ocaml), `async` and `logs`
+(CI's `native` job installs them).
+
 ```sh
 dune build
 dune test                                  # offline, and the guides' examples

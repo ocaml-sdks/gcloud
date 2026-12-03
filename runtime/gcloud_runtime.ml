@@ -274,8 +274,10 @@ module Endpoint = struct
 
   let registry : (string, api) Hashtbl.t = Hashtbl.create 16
 
-  let lock = Compat.lock ()
-  let locked f = Compat.locked lock f
+  (* A mutex on OCaml 5, none on OCaml 4.14 (where the registry is written
+     when the generated libraries are initialised, before any thread). *)
+  let lock = Openapi_runtime.lock ()
+  let locked f = Openapi_runtime.locked lock f
 
   (* Versions of one API share a root URL: their endpoints are merged. *)
   let register a =

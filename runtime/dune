@@ -1,23 +1,9 @@
 ; What generated code calls (Openapi_runtime, included), with Google's
 ; credentials, errors and the API the runners are instantiated with
-; (Gcloud_runtime.Api; the runners are openapi-gen's, vendor/openapi-gen).
+; (Gcloud_runtime.Api; the runners are openapi-gen's, vendor/openapi-gen), and
+; the runners' settings (Openapi_runner's, aliased).
 
 (library
  (name gcloud_runtime)
  (public_name gcloud.runtime)
  (libraries openapi-runtime openapi-runtime.runner jsont jsont.bytesrw ptime))
-
-; The endpoint registry's lock: Mutex on OCaml 5, none on OCaml 4.14 (see
-; compat.mli).
-
-(rule
- (enabled_if
-  (>= %{ocaml_version} 5.0))
- (action
-  (copy compat.ocaml5.ml compat.ml)))
-
-(rule
- (enabled_if
-  (< %{ocaml_version} 5.0))
- (action
-  (copy compat.ocaml4.ml compat.ml)))

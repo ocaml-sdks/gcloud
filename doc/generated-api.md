@@ -189,24 +189,59 @@ idempotent by its HTTP method (`GET`, `PUT`, `DELETE`), unless the call
 says `~idempotent:true`; never another 403 or a 409. The delay is
 `Retry-After`, else `RetryInfo`, else exponential backoff with jitter.
 
-## Removing members in a patch
+## Patches
 
-Merge patches (Storage, Compute, BigQuery) remove a member sent as `null`;
-records have no way to say it, so `Gcloud_runtime.with_nulls` adds the
-paths (map keys included) to the request. A generated constructor for
-patch bodies is planned to replace most uses of it.
+`PATCH` methods of APIs with merge-patch semantics (Storage, Compute,
+BigQuery, Cloud SQL and the Workspace APIs that say "supports patch
+semantics") take a patch, not a record: the body schema's `patch`
+constructor (`Gcloud_storage_v1.Bucket.patch`) says what changes.
 
-<!-- example: generated_api.ml nulls -->
+- A member left out is unchanged, `~x:(Some v)` sets it, `~x:None`
+  removes it (sent as `null`; Storage ignores `defaultEventBasedHold:
+  null`: clear it with `Some false`).
+- A map takes optional values: `Some v` sets an entry, `None` removes
+  it, the entries not named are unchanged; `~labels:None` removes the
+  map, `Some String_map.empty` changes nothing.
+- A nested object takes its own patch (`Bucket_lifecycle.patch`), merged
+  member by member; `X.patch_of v` sets what a record `v` has, `X.patch_of
+  ~before v` replaces the object exactly.
+- An array is replaced whole; read-only members are not arguments.
+
+`patch_of ~before after` is the patch turning `before` into `after` (a
+copy of it, changed): equal members left out, removed ones `null`.
+A patch is JSON (`(p :> Jsont.json)`, `patch_jsont`). Records, and the
+`update` (`PUT`) methods replacing a resource, are unchanged; `PATCH`
+methods taking an `updateMask` keep their record.
+`Gcloud_runtime.with_nulls` adds `null`s to any request body.
+
+<!-- example: generated_api.ml patch -->
 ```ocaml
-(* A merge patch (Storage, Compute, BigQuery): remove a label and the
-   lifecycle rules, change nothing else. *)
+module S = Gcloud_storage_v1
+module String_map = Gcloud_runtime.String_map
+
+(* Remove the label env and the lifecycle rules, set the label team,
+   change nothing else. *)
 let clean client ~bucket =
   Gcloud_lwt.run client
-    (Gcloud_runtime.with_nulls
-       [ [ "labels"; "env" ]; [ "lifecycle" ] ]
-       (Gcloud_storage_v1.Buckets.patch ~bucket
-          ~body:(Gcloud_storage_v1.Bucket.make ())
-          ()))
+    (S.Buckets.patch ~bucket
+       ~body:
+         (S.Bucket.patch
+            ~labels:
+              (Some (String_map.of_list [ ("env", None); ("team", Some "a") ]))
+            ~lifecycle:None ())
+       ())
+
+(* The difference of two records: the bucket read, then changed. *)
+let unlabel client ~bucket =
+  let* (b : S.Bucket.t) = Gcloud_lwt.run client (S.Buckets.get ~bucket ()) in
+  let after =
+    { b with labels = Option.map (String_map.remove "env") b.labels }
+  in
+  (* {"labels":{"env":null}} *)
+  let body = S.Bucket.patch_of ~before:b after in
+  Gcloud_lwt.run client
+    (S.Buckets.patch ~bucket ?if_metageneration_match:b.metageneration ~body
+       ())
 ```
 
 APIs defined by protos take an `updateMask` instead: the members it names

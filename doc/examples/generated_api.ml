@@ -94,18 +94,35 @@ module Errors = struct
   (* END errors *)
 end
 
-module Nulls = struct
-  (* BEGIN nulls *)
-  (* A merge patch (Storage, Compute, BigQuery): remove a label and the
-     lifecycle rules, change nothing else. *)
+module Patches = struct
+  (* BEGIN patch *)
+  module S = Gcloud_storage_v1
+  module String_map = Gcloud_runtime.String_map
+
+  (* Remove the label env and the lifecycle rules, set the label team,
+     change nothing else. *)
   let clean client ~bucket =
     Gcloud_lwt.run client
-      (Gcloud_runtime.with_nulls
-         [ [ "labels"; "env" ]; [ "lifecycle" ] ]
-         (Gcloud_storage_v1.Buckets.patch ~bucket
-            ~body:(Gcloud_storage_v1.Bucket.make ())
-            ()))
-  (* END nulls *)
+      (S.Buckets.patch ~bucket
+         ~body:
+           (S.Bucket.patch
+              ~labels:
+                (Some (String_map.of_list [ ("env", None); ("team", Some "a") ]))
+              ~lifecycle:None ())
+         ())
+
+  (* The difference of two records: the bucket read, then changed. *)
+  let unlabel client ~bucket =
+    let* (b : S.Bucket.t) = Gcloud_lwt.run client (S.Buckets.get ~bucket ()) in
+    let after =
+      { b with labels = Option.map (String_map.remove "env") b.labels }
+    in
+    (* {"labels":{"env":null}} *)
+    let body = S.Bucket.patch_of ~before:b after in
+    Gcloud_lwt.run client
+      (S.Buckets.patch ~bucket ?if_metageneration_match:b.metageneration ~body
+         ())
+  (* END patch *)
 
   (* BEGIN mask *)
   (* Proto-backed APIs update what the mask names, zero values included. *)

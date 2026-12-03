@@ -37,6 +37,7 @@ module Client : sig
     ?retry:Openapi_runtime.Retry.t ->
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
+    ?cache:Openapi_runtime.Cache.t ->
     ?quota_project:string ->
     ?allow_http:bool ->
     Gcloud_runtime.auth ->
@@ -51,7 +52,16 @@ module Client : sig
       [quota_project] is sent as [x-goog-user-project]. [retry]: the policy
       (default {!Openapi_runtime.Retry.default}: 2 retries); what is retried
       is {!Gcloud_runtime.retry_rules}'s. Logs ([log], or
-      [GCLOUD_LOG=debug|info] by default) report URLs, API key included. *)
+      [GCLOUD_LOG=debug|info] by default) report URLs, API key included.
+
+      [cache] (none by default; e.g. [Openapi_runtime.Cache.lru ()]): {!run}
+      and the page functions send a [GET] answered before with an [ETag]
+      again with [If-None-Match], and decode the stored response on a
+      [304] ({!Openapi_runtime.Cache}; not media). Entries are keyed by the
+      URL and a digest of the request's headers, the access token
+      included: they serve only the same token (renewed tokens start
+      afresh), never other credentials. An API key is in the URL, so in the
+      keys, in clear: give such a client a store you would give the key. *)
 
   val of_credentials :
     ?base_url:string ->
@@ -59,6 +69,7 @@ module Client : sig
     ?retry:Openapi_runtime.Retry.t ->
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
+    ?cache:Openapi_runtime.Cache.t ->
     ?allow_http:bool ->
     Auth.credentials ->
     t
@@ -72,6 +83,7 @@ module Client : sig
     ?retry:Openapi_runtime.Retry.t ->
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
+    ?cache:Openapi_runtime.Cache.t ->
     ?allow_http:bool ->
     ?trust_urls:bool ->
     ?universe_domain:string ->
@@ -92,6 +104,8 @@ val run :
   ?timeout:float ->
   ?retry:Openapi_runtime.Retry.t ->
   ?idempotent:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
   Client.t ->
   'a Gcloud_runtime.op ->
   'a Lwt.t
@@ -101,7 +115,11 @@ val run :
     policy): rate limits
     whatever the method, other failures only if the request is idempotent
     ([idempotent]; default: the operation's, else by method, see
-    {!Gcloud_runtime.retry_rules}). *)
+    {!Gcloud_runtime.retry_rules}). [headers] are added to the request,
+    replacing the operation's of the same names
+    ({!Openapi_runtime.add_headers}, which does the same for an operation
+    given to any other function); [on_response] is called with the status
+    and headers of every response (each attempt, each redirect). *)
 
 (** {!run}, the backend's [sleep] and clock: what code written once over
     the runners ({!Gcloud_runtime.Helpers}, the service layers) takes. *)

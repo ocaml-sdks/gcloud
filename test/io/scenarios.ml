@@ -25,6 +25,17 @@ module type RUNNER = sig
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
   val run : ?idempotent:bool -> client -> 'a Gcloud_runtime.op -> 'a io
 
+  val run_with :
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    client ->
+    'a Gcloud_runtime.op ->
+    'a io
+  (** The runner's [run] with per-call headers and response hook. *)
+
+  val cached_client : base_url:string -> Gcloud_runtime.auth -> client
+  (** As [client_with], with an in-memory cache ([Client.make ~cache]). *)
+
   val fold_pages :
     client ->
     ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc io) ->
@@ -796,8 +807,55 @@ module Make (R : RUNNER) = struct
     case "an API key, no server" ~base_url:"http://127.0.0.1:9" key "secret-key"
       ok
 
+  (* Per-call headers and response hook; conditional requests with a
+     client's cache. *)
+  let per_call server =
+    pr "== per-call headers, responses, a cache";
+    let get = P.Projects.Topics.get ~topic:"projects/p/topics/t" () in
+    F.set_handler server (fun (r : F.request) ->
+        match List.assoc_opt "if-none-match" r.headers with
+        | Some "\"e1\"" ->
+            { F.status = 304; headers = [ ("etag", "\"e1\"") ]; body = "" }
+        | _ ->
+            F.json
+              ~headers:[ ("etag", "\"e1\"") ]
+              {|{"name":"projects/p/topics/t","labels":{"k":"v"}}|});
+    let seen = ref [] in
+    let on_response ~status ~headers:_ = seen := status :: !seen in
+    let client = R.client_with ~base_url:(F.base_url server) G.Anonymous in
+    let* t = R.run_with ~headers:[ ("X-Check", "1") ] ~on_response client get in
+    let header name (r : F.request) =
+      Option.value ~default:"-" (List.assoc_opt name r.headers)
+    in
+    let shown () =
+      List.iter
+        (fun (r : F.request) ->
+          pr "  > %s x-check: %s, if-none-match: %s, authorization: %s" r.meth
+            (header "x-check" r) (header "if-none-match" r)
+            (if List.mem_assoc "authorization" r.headers then "yes" else "no"))
+        (F.requests server);
+      F.clear server
+    in
+    pr "headers, on_response: %s, statuses %s" (t : P.Topic.t).name
+      (String.concat " " (List.rev_map string_of_int !seen));
+    shown ();
+    let cached =
+      R.cached_client ~base_url:(F.base_url server) (G.Bearer "t1")
+    in
+    seen := [];
+    let* a = R.run_with ~on_response cached get in
+    let* b = R.run_with ~on_response cached get in
+    let other = R.cached_client ~base_url:(F.base_url server) (G.Bearer "t2") in
+    let* _ = R.run other get in
+    pr "cache: statuses %s, the stored response decoded: %b"
+      (String.concat " " (List.rev_map string_of_int !seen))
+      (a = b);
+    shown ();
+    R.return ()
+
   let main server =
     let client = R.client ~base_url:(F.base_url server) in
+    let* () = per_call server in
     let* () = secrets server in
     let* () = plain_http server in
     let* () = pages server client in

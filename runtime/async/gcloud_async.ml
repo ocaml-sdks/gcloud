@@ -41,36 +41,36 @@ module Client = struct
     allow_http : bool;
   }
 
-  let make ?base_url ?timeout ?retry ?log ?user_agent ?quota_project
+  let make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?quota_project
       ?(allow_http = false) auth =
     {
       allow_http;
       runner =
-        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
+        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
           (Gcloud_runtime.runner_auth auth);
       credentials = Static auth;
       quota_project;
     }
 
-  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent
+  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache
       ?(allow_http = false) c =
     {
       allow_http;
       runner =
-        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
+        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
           (Openapi_runtime.Headers []);
       credentials = Provider c;
       quota_project = None;
     }
 
-  let default ?base_url ?timeout ?retry ?log ?user_agent ?allow_http ?trust_urls
-      ?universe_domain ?scopes ?quota_project ?signer_of_pem () =
+  let default ?base_url ?timeout ?retry ?log ?user_agent ?cache ?allow_http
+      ?trust_urls ?universe_domain ?scopes ?quota_project ?signer_of_pem () =
     Deferred.map
       (Auth.default (http ?log ?user_agent ()) ?trust_urls ?universe_domain
          ?scopes ?quota_project ?signer_of_pem ())
       ~f:(function
         | Ok c ->
-            of_credentials ?base_url ?timeout ?retry ?log ?user_agent
+            of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache
               ?allow_http c
         | Error e -> raise (Gcloud_runtime.Error (Gcloud_runtime.Auth e)))
 
@@ -94,13 +94,15 @@ let check_http (client : Client.t) op =
         ~allow:client.allow_http
         ?base_url:(R.Client.config client.runner).base_url op
 
-let run ?timeout ?retry ?idempotent (client : Client.t) op =
+let run ?timeout ?retry ?idempotent ?headers ?on_response (client : Client.t) op
+    =
   match check_http client op with
   | exception e -> Io.fail e
   | () -> (
       let send op =
         result (fun () ->
-            R.Client.run ?timeout ?retry ?idempotent client.runner op)
+            R.Client.run ?timeout ?retry ?idempotent ?headers ?on_response
+              client.runner op)
       in
       let finish = function
         | Ok v -> v
@@ -126,7 +128,10 @@ module Runner = struct
   let bind x f = Deferred.bind x ~f
   let fail = Io.fail
   let catch = Io.catch
-  let run = run
+
+  let run ?timeout ?retry ?idempotent c op =
+    run ?timeout ?retry ?idempotent c op
+
   let sleep _ d = R.sleep d
   let now _ = R.now ()
 end

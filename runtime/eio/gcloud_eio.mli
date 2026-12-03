@@ -47,6 +47,7 @@ module Client : sig
     ?retry:Openapi_runtime.Retry.t ->
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
+    ?cache:Openapi_runtime.Cache.t ->
     ?quota_project:string ->
     ?allow_http:bool ->
     Gcloud_runtime.auth ->
@@ -60,6 +61,7 @@ module Client : sig
     ?retry:Openapi_runtime.Retry.t ->
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
+    ?cache:Openapi_runtime.Cache.t ->
     ?allow_http:bool ->
     Auth.credentials ->
     conn ->
@@ -72,6 +74,7 @@ module Client : sig
     ?retry:Openapi_runtime.Retry.t ->
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
+    ?cache:Openapi_runtime.Cache.t ->
     ?allow_http:bool ->
     ?trust_urls:bool ->
     ?universe_domain:string ->
@@ -90,11 +93,14 @@ val run :
   ?timeout:float ->
   ?retry:Openapi_runtime.Retry.t ->
   ?idempotent:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
   Client.t ->
   'a Gcloud_runtime.op ->
   'a
 (** Send the request and decode the response; raises
-    [Gcloud_runtime.Error]. Retries as [Gcloud_lwt.run]. *)
+    [Gcloud_runtime.Error]. Retries, [headers] and [on_response] as
+    [Gcloud_lwt.run]. *)
 
 (** {!run}, and [sleep] and the clock of the client's connection context:
     what code written once over the runners ({!Gcloud_runtime.Helpers},

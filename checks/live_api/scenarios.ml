@@ -1028,12 +1028,23 @@ module Make (R : RUNNER) = struct
      (a failure) and others' (printed: another run, the media checks). *)
   (* Reserved expansion ({+topic}): a topic ID with the characters Pub/Sub
      allows beyond [A-Za-z0-9-_.] (+, ~, %), its path written by
-     Gcloud_runtime.path_reserved (+ kept, % as %25, as
-     google-api-go-client does), by Openapi_runtime.path_reserved (+ as
-     %2B too), and verbatim (python's uritemplate 4.2, for a value with a
+     Gcloud_runtime.path_reserved (openapi-runtime's since f7cace6: + kept,
+     % as %25, as google-api-go-client does), as openapi-runtime wrote it
+     before (+ as %2B too: [only_slash]), and verbatim (python's uritemplate 4.2, for a value with a
      valid %XX). Each topic is created, read back and deleted at the same
      path; the name the server gives is shown after the prefix. Only the
      first must be the ID asked for. *)
+  let only_slash s =
+    String.concat ""
+      (List.map
+         (fun c ->
+           match c with
+           | 'A' .. 'Z' | 'a' .. 'z' | '0' .. '9' | '-' | '.' | '_' | '~' | '/'
+             ->
+               String.make 1 c
+           | c -> Printf.sprintf "%%%02X" (Char.code c))
+         (List.of_seq (String.to_seq s)))
+
   let reserved_names () =
     let parent = "projects/" ^ project in
     let* () =
@@ -1082,7 +1093,7 @@ module Make (R : RUNNER) = struct
               R.return ())
         [
           ("Gcloud_runtime.path_reserved", "a", G.path_reserved);
-          ("Openapi_runtime.path_reserved", "b", Openapi_runtime.path_reserved);
+          ("only / kept (openapi-runtime before f7cace6)", "b", only_slash);
           ("verbatim", "c", Fun.id);
         ]
     in

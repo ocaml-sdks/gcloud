@@ -439,12 +439,10 @@ let () =
     ]
 
 let () =
-  print_endline "== {+name} (Gcloud_runtime.path_reserved; openapi-runtime's)";
+  print_endline
+    "== {+name} (Gcloud_runtime.path_reserved: openapi-runtime's since f7cace6)";
   List.iter
-    (fun s ->
-      Printf.printf "  %S -> %s (%s)\n" s
-        (Gcloud_runtime.path_reserved s)
-        (Openapi_runtime.path_reserved s))
+    (fun s -> Printf.printf "  %S -> %s\n" s (Gcloud_runtime.path_reserved s))
     [
       "projects/p/topics/t";
       "projects/p/topics/r+s~t%41";

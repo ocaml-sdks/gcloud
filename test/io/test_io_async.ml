@@ -23,6 +23,16 @@ module S = Scenarios.Make (struct
   let bind x f = Deferred.bind x ~f
   let catch = Gcloud_async.Io.catch
   let run ?idempotent c op = Gcloud_async.run ?idempotent c op
+
+  let run_with ?headers ?on_response c op =
+    Gcloud_async.run ?headers ?on_response c op
+
+  let cached_client ~base_url auth =
+    Gcloud_async.Client.make ~base_url ~timeout:10.
+      ~retry:Openapi_runtime.Retry.none
+      ~cache:(Openapi_runtime.Cache.lru ())
+      auth
+
   let fold_pages = Gcloud_async.fold_pages
   let all = Gcloud_async.all
 

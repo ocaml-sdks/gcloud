@@ -24,6 +24,7 @@ module Client : sig
     ?retry:Openapi_runtime.Retry.t ->
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
+    ?cache:Openapi_runtime.Cache.t ->
     ?quota_project:string ->
     ?allow_http:bool ->
     Gcloud_runtime.auth ->
@@ -36,6 +37,7 @@ module Client : sig
     ?retry:Openapi_runtime.Retry.t ->
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
+    ?cache:Openapi_runtime.Cache.t ->
     ?allow_http:bool ->
     Auth.credentials ->
     t
@@ -47,6 +49,7 @@ module Client : sig
     ?retry:Openapi_runtime.Retry.t ->
     ?log:(Openapi_runtime.Log.event -> unit) ->
     ?user_agent:string ->
+    ?cache:Openapi_runtime.Cache.t ->
     ?allow_http:bool ->
     ?trust_urls:bool ->
     ?universe_domain:string ->
@@ -65,6 +68,8 @@ val run :
   ?timeout:float ->
   ?retry:Openapi_runtime.Retry.t ->
   ?idempotent:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
   Client.t ->
   'a Gcloud_runtime.op ->
   'a Async_kernel.Deferred.t

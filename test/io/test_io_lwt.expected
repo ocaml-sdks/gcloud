@@ -1,3 +1,10 @@
+== per-call headers, responses, a cache
+headers, on_response: projects/p/topics/t, statuses 200
+  > GET x-check: 1, if-none-match: -, authorization: no
+cache: statuses 200 304, the stored response decoded: true
+  > GET x-check: -, if-none-match: -, authorization: yes
+  > GET x-check: -, if-none-match: "e1", authorization: yes
+  > GET x-check: -, if-none-match: -, authorization: yes
 == credentials in logs and errors
 a token, 200: 2 events, the secret in: logs false, the error false
 a token, 401: 3 events, the secret in: logs false, the error false

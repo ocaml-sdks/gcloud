@@ -214,7 +214,7 @@ module Security_policy_adaptive_protection_config_layer7_ddos_defense_config : s
   (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. Read-only members (nested ones too) are left out. *)
 end
 
 (** Configuration options for Cloud Armor Adaptive Protection (CAAP).
@@ -254,7 +254,7 @@ module Security_policy_adaptive_protection_config : sig
   (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. Read-only members (nested ones too) are left out. *)
 end
 
 (** Type of the [jsonCustomConfig] member of {!Gcloud_compute_v1.Security_policy_advanced_options_config.t}.
@@ -288,7 +288,7 @@ When configuring a custom Content-Type header value, only the type/subtype needs
   (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. Read-only members (nested ones too) are left out. *)
 end
 
 (** Type of the [jsonParsing] member of {!Gcloud_compute_v1.Security_policy_advanced_options_config.t}.
@@ -382,7 +382,7 @@ module Security_policy_advanced_options_config : sig
   (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. Read-only members (nested ones too) are left out. *)
 end
 
 (** Type of the [ddosAdaptiveProtection] member of {!Gcloud_compute_v1.Security_policy_ddos_protection_config.t}.
@@ -471,7 +471,7 @@ Rules whose collateral damage exceeds ddosImpactedBaselineThreshold will not be 
   (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. Read-only members (nested ones too) are left out. *)
 end
 
 (** Type of the [recaptchaOptionsConfig] member of {!Gcloud_compute_v1.Security_policy.t}.
@@ -499,7 +499,7 @@ module Security_policy_recaptcha_options_config : sig
   (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. Read-only members (nested ones too) are left out. *)
 end
 
 (** Type of the [requestHeadersToAdds] member of {!Gcloud_compute_v1.Security_policy_rule_http_header_action.t}.
@@ -1379,7 +1379,7 @@ userDefinedFields:
   (** [Some v] sets a member, [None] removes it ([null]), one left out is unchanged; a nested object takes a patch, a map has its entries set or removed one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without [before], the members [after] has, set. Read-only members (nested ones too) are left out. *)
 end
 
 (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response.

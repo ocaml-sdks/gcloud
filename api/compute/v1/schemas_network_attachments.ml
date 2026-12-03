@@ -286,7 +286,20 @@ module Network_attachment = struct
           subnetworks;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "connectionEndpoints" ];
+          [ "creationTimestamp" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "network" ];
+          [ "region" ];
+          [ "selfLink" ];
+          [ "selfLinkWithId" ];
+        ]
+      jsont ?before after
 end
 
 module Network_attachments_scoped_list_warning_code = struct

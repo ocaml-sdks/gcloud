@@ -895,7 +895,30 @@ module Interconnect_attachment = struct
         Gcloud_runtime.Patch.value "vlanTag8021q" Jsont.int vlan_tag8021q;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "attachmentGroup" ];
+          [ "cloudRouterIpAddress" ];
+          [ "cloudRouterIpv6Address" ];
+          [ "configurationConstraints" ];
+          [ "creationTimestamp" ];
+          [ "customerRouterIpAddress" ];
+          [ "customerRouterIpv6Address" ];
+          [ "dataplaneVersion" ];
+          [ "googleReferenceId" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "operationalStatus" ];
+          [ "privateInterconnectInfo" ];
+          [ "region" ];
+          [ "remoteService" ];
+          [ "satisfiesPzs" ];
+          [ "selfLink" ];
+          [ "state" ];
+        ]
+      jsont ?before after
 end
 
 module Interconnect_attachments_scoped_list_warning_code = struct

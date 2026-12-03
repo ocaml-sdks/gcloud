@@ -497,7 +497,10 @@ module Backend_bucket = struct
         Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "kind" ]; [ "region" ]; [ "usedBy" ] ]
+      jsont ?before after
 end
 
 module Backend_bucket_list_warning_code = struct

@@ -1750,7 +1750,18 @@ module Security_policy = struct
           user_defined_fields;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "creationTimestamp" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "parent" ];
+          [ "region" ];
+          [ "selfLink" ];
+        ]
+      jsont ?before after
 end
 
 module Security_policy_list_warning_code = struct

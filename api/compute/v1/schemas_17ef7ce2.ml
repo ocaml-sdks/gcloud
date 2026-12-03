@@ -1019,7 +1019,10 @@ module Health_check = struct
           unhealthy_threshold;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "creationTimestamp" ]; [ "kind" ]; [ "region" ] ]
+      jsont ?before after
 end
 
 module Health_check_list_warning_code = struct

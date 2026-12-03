@@ -921,7 +921,25 @@ module Model = struct
           training_runs;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "creationTime" ];
+          [ "defaultTrialId" ];
+          [ "etag" ];
+          [ "featureColumns" ];
+          [ "hparamSearchSpaces" ];
+          [ "hparamTrials" ];
+          [ "labelColumns" ];
+          [ "lastModifiedTime" ];
+          [ "location" ];
+          [ "modelType" ];
+          [ "optimalTrialIds" ];
+          [ "remoteModelInfo" ];
+          [ "transformColumns" ];
+        ]
+      jsont ?before after
 end
 
 module List_models_response = struct

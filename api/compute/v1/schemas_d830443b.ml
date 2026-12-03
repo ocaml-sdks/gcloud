@@ -653,7 +653,22 @@ module Forwarding_rule = struct
         Gcloud_runtime.Patch.value "target" Jsont.string target;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "attachedExtensions" ];
+          [ "availabilityGroup" ];
+          [ "baseForwardingRule" ];
+          [ "childForwardingRules" ];
+          [ "creationTimestamp" ];
+          [ "kind" ];
+          [ "parentForwardingRule" ];
+          [ "pscConnectionStatus" ];
+          [ "region" ];
+          [ "selfLinkWithId" ];
+        ]
+      jsont ?before after
 end
 
 module Forwarding_rule_list_warning_code = struct

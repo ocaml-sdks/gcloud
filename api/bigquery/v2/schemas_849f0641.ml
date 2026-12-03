@@ -528,7 +528,8 @@ module Hive_partitioning_options = struct
           source_uri_prefix;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:[ [ "fields" ] ] jsont ?before after
 end
 
 module External_data_configuration_json_extension = struct
@@ -1381,7 +1382,10 @@ module External_data_configuration = struct
           (Jsont.list Jsont.int) timestamp_target_precision;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "hivePartitioningOptions"; "fields" ] ]
+      jsont ?before after
 end
 
 module Range_partitioning_range = struct

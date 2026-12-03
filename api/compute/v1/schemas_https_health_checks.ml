@@ -138,7 +138,8 @@ module Https_health_check2 = struct
           unhealthy_threshold;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff ~omit:[ [ "kind" ] ] jsont ?before after
 end
 
 module Https_health_check_list_warning_code = struct

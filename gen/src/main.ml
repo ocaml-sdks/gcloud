@@ -644,13 +644,36 @@ let patchable (shared : Openapi_gen.Shared.t) roots =
     | _ -> ()
   in
   List.iter visit roots;
-  (seen, record)
+  (* The read-only members of a schema, as JSON paths, through its nested
+     objects (not arrays or maps, sent whole), each schema once per path:
+     what [patch] leaves out, for [patch_of] to leave out too. *)
+  let rec read_only path m =
+    match Hashtbl.find_opt entry m with
+    | Some { def = Record fields; _ } ->
+        List.concat_map
+          (fun (f : N.field) ->
+            if f.read_only then [ [ f.json_name ] ]
+            else
+              match f.ty with
+              | Named n -> (
+                  match record n with
+                  | Some n when not (List.mem n path) ->
+                      List.map
+                        (fun p -> f.json_name :: p)
+                        (read_only (n :: path) n)
+                  | _ -> [])
+              | _ -> [])
+          fields
+    | _ -> []
+  in
+  (seen, record, fun m -> read_only [ m ] m)
 
 (* The items added to a schema's module in unit [u] (interface,
    implementation). [is_patch m]: whether module [m] (resolved) has a
    patch type; [qualify]: a module's path from [u]; [rec_names]: the
    [_rec] modules of the schema's recursive group, as Emit names them. *)
-let patch_items ~is_patch ~resolve ~qualify ~rec_names (e : N.entry) =
+let patch_items ~is_patch ~resolve ~qualify ~rec_names ~read_only
+    (e : N.entry) =
   let fields =
     match e.def with
     | Record fs -> List.filter (fun (f : N.field) -> not f.read_only) fs
@@ -707,7 +730,8 @@ let patch_items ~is_patch ~resolve ~qualify ~rec_names (e : N.entry) =
       \  val patch_of : ?before:t -> t -> patch\n\
       \  (** [patch_of ~before after]: the patch turning [before] into \
        [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without \
-       [before], the members [after] has, set. *)\n"
+       [before], the members [after] has, set. Read-only members (nested \
+       ones too) are left out. *)\n"
       (String.concat ""
          (List.map
             (fun (n, t, _) ->
@@ -723,12 +747,22 @@ let patch_items ~is_patch ~resolve ~qualify ~rec_names (e : N.entry) =
       \  let patch %s () =\n\
       \    %s.Patch.make [\n\
        %s    ]\n\n\
-      \  let patch_of ?before after = %s.Patch.diff jsont ?before after\n"
+      \  let patch_of ?before after =\n\
+      \    %s.Patch.diff%s jsont ?before after\n"
       (String.concat " " (List.map (fun (n, _, _) -> "?" ^ n) args))
       rt
       (String.concat ""
          (List.map (fun (n, _, c) -> Printf.sprintf "      %s %s;\n" c n) args))
       rt
+      (match read_only e.mname with
+      | [] -> ""
+      | l ->
+          Printf.sprintf " ~omit:[ %s ]"
+            (String.concat "; "
+               (List.map
+                  (fun p ->
+                    "[ " ^ String.concat "; " (List.map (Printf.sprintf "%S") p) ^ " ]")
+                  l)))
   in
   (mli, ml)
 
@@ -861,7 +895,7 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file file outdir
              g.extras)
          d.groups)
   in
-  let patch_set, resolve = patchable shared patch_roots in
+  let patch_set, resolve, read_only = patchable shared patch_roots in
   let is_patch m = Hashtbl.mem patch_set m in
   let home = Hashtbl.create 1024 in
   List.iter
@@ -887,7 +921,9 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file file outdir
               let rec_names =
                 List.map (fun m -> (m, fresh (m ^ "_rec"))) e.recursive
               in
-              let i, c = patch_items ~is_patch ~resolve ~qualify ~rec_names e in
+              let i, c =
+                patch_items ~is_patch ~resolve ~qualify ~rec_names ~read_only e
+              in
               let m = e.mname in
               ( insert_items mli ~what:m
                   ~heads:

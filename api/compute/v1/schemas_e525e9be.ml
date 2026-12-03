@@ -1714,7 +1714,10 @@ module Instance_group_manager_update_policy = struct
           Instance_group_manager_update_policy_type.jsont type_;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "maxSurge"; "calculated" ]; [ "maxUnavailable"; "calculated" ] ]
+      jsont ?before after
 end
 
 module Instance_group_manager_version = struct
@@ -2084,7 +2087,25 @@ module Instance_group_manager = struct
           versions;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "creationTimestamp" ];
+          [ "currentActions" ];
+          [ "id" ];
+          [ "instanceGroup" ];
+          [ "kind" ];
+          [ "region" ];
+          [ "satisfiesPzi" ];
+          [ "satisfiesPzs" ];
+          [ "selfLink" ];
+          [ "status" ];
+          [ "updatePolicy"; "maxSurge"; "calculated" ];
+          [ "updatePolicy"; "maxUnavailable"; "calculated" ];
+          [ "zone" ];
+        ]
+      jsont ?before after
 end
 
 module Instance_managed_by_igm_error_managed_instance_error = struct

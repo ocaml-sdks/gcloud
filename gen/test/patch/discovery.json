@@ -102,6 +102,11 @@
        "properties": {
         "flag": {
          "type": "boolean"
+        },
+        "updateTime": {
+         "type": "string",
+         "format": "google-datetime",
+         "readOnly": true
         }
        }
       }

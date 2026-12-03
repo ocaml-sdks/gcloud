@@ -794,7 +794,25 @@ module Dataset = struct
           Dataset_storage_billing_model.jsont storage_billing_model;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "catalogSource" ];
+          [ "creationTime" ];
+          [ "etag" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "lastModifiedTime" ];
+          [ "linkedDatasetMetadata" ];
+          [ "restrictions" ];
+          [ "satisfiesPzi" ];
+          [ "satisfiesPzs" ];
+          [ "selfLink" ];
+          [ "tags" ];
+          [ "type" ];
+        ]
+      jsont ?before after
 end
 
 module Dataset_list_datasets_item = struct

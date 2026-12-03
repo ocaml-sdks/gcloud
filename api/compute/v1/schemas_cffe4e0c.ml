@@ -117,7 +117,10 @@ module Target_http_proxy = struct
         Gcloud_runtime.Patch.value "urlMap" Jsont.string url_map;
       ]
 
-  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "creationTimestamp" ]; [ "kind" ]; [ "region" ] ]
+      jsont ?before after
 end
 
 module Target_http_proxy_list_warning_code = struct

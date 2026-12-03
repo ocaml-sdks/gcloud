@@ -116,7 +116,27 @@ module Patch = struct
         Jsont.Object (changed @ removed, meta)
     | _ -> a
 
-  let diff c ?before after =
+  (* The members at [paths] (lists of names) removed. *)
+  let rec drop paths = function
+    | Jsont.Object (ms, meta) ->
+        Jsont.Object
+          ( List.filter_map
+              (fun ((n, nm), v) ->
+                if List.mem [ n ] paths then None
+                else
+                  let sub =
+                    List.filter_map
+                      (function
+                        | k :: (_ :: _ as rest) when k = n -> Some rest
+                        | _ -> None)
+                      paths
+                  in
+                  Some ((n, nm), if sub = [] then v else drop sub v))
+              ms,
+            meta )
+    | j -> j
+
+  let diff ?(omit = []) c ?before after =
     let obj what v =
       match encode what c v with
       | Object _ as j -> j
@@ -125,7 +145,8 @@ module Patch = struct
             ("Gcloud_runtime.Patch.diff: " ^ what ^ " is not an object")
     in
     let a = obj "after" after in
-    match before with None -> a | Some b -> diff_json (obj "before" b) a
+    let d = match before with None -> a | Some b -> diff_json (obj "before" b) a in
+    if omit = [] then d else drop omit d
 end
 
 (* Members sent as null: merge-patch APIs (Storage, Compute, BigQuery)

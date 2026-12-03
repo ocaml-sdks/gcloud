@@ -95,6 +95,38 @@ jobs:
           cd ..
           opam exec -- dune build @serviceusage/regen ./main.exe
 
+  opam-alone:
+    # Each package installed alone in a switch of its own, with only what
+    # it declares (its dependencies, with-test ones included): a library
+    # used without being declared fails here, while opam-install, which
+    # installs them all, could hide it. The API packages are generated
+    # alike: one of them stands for all.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - gcloud
+          - gcloud-lwt
+          - gcloud-eio
+          - gcloud-async
+          - gcloud-auth-service-account
+          - gcloud-gen
+          - gcloud-services
+          - gcloud-services-lwt
+          - gcloud-services-eio
+          - gcloud-services-async
+          - gcloud-api-storage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.4"
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      - run: opam pin add -n "git+https://github.com/vouillon/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam pin add -yn .
+      - run: opam install --with-test ${{ matrix.package }}
+
   ocaml-4_14:
     # The packages for OCaml 4.14 ($OCAML_414 and the API packages), each
     # installed by opam with its tests (dune build -p PACKAGE @install

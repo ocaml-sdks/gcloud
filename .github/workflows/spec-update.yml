@@ -51,12 +51,16 @@ jobs:
           git add gen/spec api dune-project ./*.opam
           git commit -q -m "Spec: $version" -m "$(tail -1 summary.txt)"
           git push --force origin spec-update
+          grep -v '^[a-z0-9]*:v[0-9a-z]*: [0-9]* schemas' summary.txt | head -c 60000 > changes.txt
+          # A fence longer than any run of backquotes in the text, so that
+          # none in it ends the block.
+          fence=$(grep -o '`*' changes.txt | awk '{ if (length > m) m = length } END { n = (m < 3 ? 3 : m + 1); for (i = 0; i < n; i++) printf "`"; print "" }')
           {
             echo "Regenerated from $version by \`gen/update-spec.sh\`. What changed in the interfaces (renamed schemas: \`dev/tools/names_diff.py\`; interfaces changed per API version):"
             echo
-            echo '```'
-            grep -v '^[a-z0-9]*:v[0-9a-z]*: [0-9]* schemas' summary.txt | head -c 60000
-            echo '```'
+            echo "$fence"
+            cat changes.txt
+            echo "$fence"
           } > body.md
           if [ -n "$(gh pr list --head spec-update --state open --json number --jq '.[].number')" ]; then
             gh pr edit spec-update --title "Spec: $version" --body-file body.md

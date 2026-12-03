@@ -1,0 +1,9 @@
+; A Logs reporter writing Cloud Logging entries (through a writer, or as
+; structured lines on stdout). Optional: built where logs is installed
+; (a depopt of gcloud-services).
+
+(library
+ (name gcloud_logging_logs)
+ (public_name gcloud-services.logging-logs)
+ (optional)
+ (libraries gcloud_logging logs ptime))

@@ -1,0 +1,47 @@
+== Eio: entries.write
+  > POST /v2/entries:write {"entries":[{"severity":"INFO","textPayload":"hello"},{"jsonPayload":{"k":"v"},"logName":"projects/p/logs/other%2Flog","trace":"t1"}],"labels":{"l":"1"},"logName":"projects/p/logs/app","resource":{"labels":{"project_id":"p"},"type":"global"}}
+== Eio: the writer: count, delay, flush, close
+  after 4 entries and 0.3 s: 1 writes
+  after the delay: 2 writes
+  after flush: 3 writes
+  > write [1 2 3]
+  > write [4]
+  > write [5]
+  > write [6]
+  on_error: 1 log entries dropped
+== Eio: a failing API: reported, not raised; retried with insert ids
+  > write [retried]
+  > write [retried]
+  > write [refused]
+  on_error: 1 log entries not written: HTTP 403 PERMISSION_DENIED: Permission denied
+== Eio: a full buffer: Drop and Block
+  > write [a]
+  Drop: 1 log entries dropped
+  Drop: 1 log entries dropped
+  > write [a]
+  > write [b]
+  > write [c]
+  Block: 0 failures
+== Eio: entries.list in pages, logs.list, logs.delete
+  INFO one
+  ERROR two
+  with ~max:1: 1 entries
+  through the stream: 2 entries
+  logs: projects/p/logs/a, projects/p/logs/b%2Fc
+  > POST /v2/entries:list resourceNames=["projects/p"] filter="(logName:x) AND timestamp >= \"2026-12-03T10:00:00Z\"" orderBy="timestamp desc" pageSize=1
+  > POST /v2/entries:list resourceNames=["projects/p"] filter="(logName:x) AND timestamp >= \"2026-12-03T10:00:00Z\"" orderBy="timestamp desc" pageSize=1 pageToken="T"
+  > POST /v2/entries:list resourceNames=["projects/p"]
+  > POST /v2/entries:list resourceNames=["projects/p"] filter="(x)" pageSize=1
+  > POST /v2/entries:list resourceNames=["projects/p"] filter="(x)" pageSize=1 pageToken="T"
+  > GET /v2/projects/p/logs 
+  > DELETE /v2/projects/p/logs/b%2Fc 
+== Eio: resource detection
+  nothing, no metadata server      global {project_id=p}
+  nothing, a metadata server (GCE) gce_instance {project_id=md-project, instance_id=4242, zone=europe-west1-b}
+  Cloud Run                        cloud_run_revision {project_id=md-project, service_name=svc, revision_name=svc-001, configuration_name=svc, location=europe-west1}
+  Cloud Run job                    cloud_run_job {project_id=md-project, job_name=job, location=europe-west1}
+  Cloud Functions (2nd gen)        cloud_function {project_id=md-project, function_name=fn, region=europe-west1}
+  Cloud Functions (1st gen)        cloud_function {project_id=md-project, function_name=fn1, region=europe-west1}
+  App Engine                       gae_app {project_id=md-project, module_id=default, version_id=v1, zone=europe-west1-b}
+  GKE                              k8s_container {project_id=md-project, cluster_name=c1, location=europe-west1, namespace_name=ns1, pod_name=pod-1, container_name=app}
+  Cloud Run, metadata unreadable   cloud_run_revision {project_id=p, service_name=svc, revision_name=r, configuration_name=, location=}

@@ -1,0 +1,4 @@
+(library
+ (name gcloud_bigquery_eio)
+ (public_name gcloud-services-eio.bigquery)
+ (libraries gcloud_bigquery gcloud.runtime gcloud-eio))

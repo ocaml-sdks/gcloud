@@ -1,0 +1,53 @@
+{
+ "kind": "bigquery#queryResponse",
+ "schema": {
+  "fields": [
+   {
+    "name": "ts",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "tss",
+    "type": "TIMESTAMP",
+    "mode": "REPEATED"
+   }
+  ]
+ },
+ "jobReference": {
+  "projectId": "my-project",
+  "jobId": "job_0123456789abcdefghijkl",
+  "location": "US"
+ },
+ "totalRows": "1",
+ "rows": [
+  {
+   "f": [
+    {
+     "v": "2024-01-02T03:04:05.123456Z"
+    },
+    {
+     "v": [
+      {
+       "v": "1970-01-01T00:00:00.000000Z"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "totalBytesProcessed": "0",
+ "jobComplete": true,
+ "cacheHit": true,
+ "queryId": "job_0123456789abcdefghijkl",
+ "jobCreationReason": {
+  "code": "REQUESTED"
+ },
+ "totalBytesBilled": "0",
+ "location": "US",
+ "creationTime": "1796244008921",
+ "startTime": "1796244008940",
+ "endTime": "1796244008975",
+ "pageRowCount": "1",
+ "statementType": "SELECT"
+}

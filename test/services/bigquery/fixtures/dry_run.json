@@ -1,0 +1,24 @@
+{
+  "kind": "bigquery#queryResponse",
+  "schema": {
+    "fields": [
+      {
+        "name": "x",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      }
+    ]
+  },
+  "jobReference": {
+    "projectId": "my-project",
+    "location": "US"
+  },
+  "totalBytesProcessed": "0",
+  "jobComplete": true,
+  "cacheHit": false,
+  "totalBytesBilled": "0",
+  "location": "US",
+  "creationTime": "1796244017988",
+  "endTime": "1796244018026",
+  "statementType": "SELECT"
+}

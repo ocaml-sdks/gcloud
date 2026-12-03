@@ -897,7 +897,8 @@ module Make (R : RUNNER) = struct
                 ~dataset_reference:
                   (Bq.Dataset_reference.make ~dataset_id:dataset
                      ~project_id:project ())
-                ~location:"US" ~description:"a check"
+                ~location:"US" ~description:"a check" ~friendly_name:"check"
+                ~default_table_expiration_ms:3_600_000L
                 ~labels:(map [ ("a", "1"); ("b", "2") ])
                 ())
            ())
@@ -907,10 +908,12 @@ module Make (R : RUNNER) = struct
           (Bq.Datasets.delete ~project_id:project ~dataset_id:dataset
              ~delete_contents:true ()));
     let describe (d : Bq.Dataset.t) =
-      Printf.sprintf "description %s, labels %s"
-        (match d.description with
-        | Some s -> Printf.sprintf "%S" s
-        | None -> "absent")
+      let str = function Some s -> Printf.sprintf "%S" s | None -> "absent" in
+      Printf.sprintf
+        "description %s, friendlyName %s, defaultTableExpirationMs %s, labels \
+         %s"
+        (str d.description) (str d.friendly_name)
+        (str (Option.map Int64.to_string d.default_table_expiration_ms))
         (String.concat ","
            (List.map
               (fun (k, v) -> k ^ "=" ^ v)
@@ -919,7 +922,8 @@ module Make (R : RUNNER) = struct
     in
     pr "bigquery: dataset created: %s" (describe d);
     let body =
-      Bq.Dataset.patch ~description:None
+      Bq.Dataset.patch ~description:None ~friendly_name:None
+        ~default_table_expiration_ms:None
         ~labels:(Some (map [ ("a", None); ("c", Some "3") ]))
         ()
     in
@@ -930,8 +934,20 @@ module Make (R : RUNNER) = struct
       R.run (Bq.Datasets.patch ~project_id:project ~dataset_id:dataset ~body ())
     in
     pr "bigquery: after the patch: %s" (describe d);
-    check "bigquery: description removed, a label removed, one set"
-      (d.description = None && d.labels = Some (map [ ("b", "2"); ("c", "3") ]));
+    check "bigquery: a label removed, one set, the default expiration removed"
+      (d.labels = Some (map [ ("b", "2"); ("c", "3") ])
+      && d.default_table_expiration_ms = None);
+    (* The description and friendlyName sent as null are ignored (live,
+       2026-12-03), as Storage's defaultEventBasedHold: "" clears them. *)
+    let* (d : Bq.Dataset.t) =
+      R.run
+        (Bq.Datasets.patch ~project_id:project ~dataset_id:dataset
+           ~body:(Bq.Dataset.patch ~description:(Some "") ())
+           ())
+    in
+    pr "bigquery: after description \"\": %s" (describe d);
+    check "bigquery: description cleared with \"\""
+      (d.description = None || d.description = Some "");
     R.return ()
 
   let logging () =

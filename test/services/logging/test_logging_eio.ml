@@ -31,5 +31,54 @@ let () =
         let entries lg ~filter =
           List.of_seq (Gcloud_logging_eio.entries ~filter ~page_size:1 lg)
       end) in
-      S.main server);
+      S.main server;
+      (* Review 2, finding 1: an on_error that yields (Eio) does not make
+         the writer drop other fibres' entries meanwhile. Bounded: two
+         requests at most expected, 0.5 s. *)
+      print_endline "== Eio: an on_error that yields";
+      Fake_api.clear server;
+      let n = ref 0 in
+      Fake_api.set_handler server (fun _ ->
+          incr n;
+          if !n = 1 then
+            Fake_api.json ~status:403
+              {|{"error":{"code":403,"message":"denied","status":"PERMISSION_DENIED"}}|}
+          else Fake_api.json "{}");
+      let c =
+        Gcloud_eio.Client.make ~base_url:(Fake_api.base_url server)
+          ~retry:Gcloud_runtime.Retry.none Gcloud_runtime.Anonymous conn
+      in
+      Eio.Switch.run (fun sw ->
+          let p, r = Eio.Promise.create () in
+          let on_error _ =
+            ignore (Eio.Promise.try_resolve r ());
+            Eio.Fiber.yield ()
+          in
+          let w =
+            Gcloud_logging_eio.writer
+              ~config:{ Gcloud_logging.Batch.default with delay = 0.05 }
+              ~on_error
+              (Gcloud_logging_eio.v ~project:"p" c)
+              sw
+          in
+          Eio.Fiber.fork ~sw (fun () ->
+              Eio.Promise.await p;
+              Gcloud_logging_eio.add w
+                (Gcloud_logging.Entry.text "from another fibre"));
+          Gcloud_logging_eio.add w (Gcloud_logging.Entry.text "first");
+          Eio.Time.sleep clock 0.5;
+          Gcloud_logging_eio.close w);
+      let reqs = Fake_api.requests server in
+      let has s sub =
+        let k = String.length sub in
+        let rec go i =
+          i + k <= String.length s && (String.sub s i k = sub || go (i + 1))
+        in
+        go 0
+      in
+      Printf.printf "  %d requests; the other fibre's entry sent: %b\n"
+        (List.length reqs)
+        (List.exists
+           (fun (r : Fake_api.request) -> has r.body "from another fibre")
+           reqs));
   Fake_api.stop server

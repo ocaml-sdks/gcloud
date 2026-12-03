@@ -56,3 +56,5 @@
   App Engine                       gae_app {project_id=md-project, module_id=default, version_id=v1, zone=europe-west1-b}
   GKE                              k8s_container {project_id=md-project, cluster_name=c1, location=europe-west1, namespace_name=ns1, pod_name=pod-1, container_name=app}
   Cloud Run, metadata unreadable   cloud_run_revision {project_id=p, service_name=svc, revision_name=r, configuration_name=, location=}
+== Eio: an on_error that yields
+  2 requests; the other fibre's entry sent: true

@@ -663,7 +663,8 @@ module Make (R : RUNNER) = struct
     overflow : overflow;
     on_error : failure -> unit;
     mutable sending : bool;
-    mutable reporting : bool;  (** In [on_error]. *)
+    mutable reporting : bool;
+        (** In [on_error], outside the runner's context. *)
     mutable accepted : int;  (** Entries buffered, ever. *)
     mutable finished : int;
         (** Of which sent or failed: in order, a batch at a time. *)
@@ -672,16 +673,28 @@ module Make (R : RUNNER) = struct
     mutable waiters : (unit -> unit) list;  (** Woken after each batch. *)
   }
 
+  (* on_error runs marked as the writer's own work (R.own), so that what it
+     writes is dropped, and only what it writes: an Eio on_error that
+     yields does not hold other fibres' entries back. Outside the runner's
+     context (an Eio program's other thread), a flag instead. *)
   let report w f =
-    if not w.reporting then (
-      w.reporting <- true;
-      (try w.on_error f with _ -> ());
-      w.reporting <- false)
+    let call () = try w.on_error f with _ -> () in
+    match
+      R.own (fun () ->
+          call ();
+          return ())
+    with
+    | _ -> ()
+    | exception _ ->
+        if not w.reporting then (
+          w.reporting <- true;
+          call ();
+          w.reporting <- false)
 
   (* Entries from the writer's own requests (their transport's or the
-     client's log messages, an on_error during a send: in a fibre that
-     R.own marks) or from on_error (synchronously): dropped, unreported,
-     or a reporter writing them here would feed itself. *)
+     client's log messages) or from on_error, both marked by R.own:
+     dropped, unreported, or a reporter writing them here would feed
+     itself. *)
   let own_entry w = w.reporting || R.in_own ()
 
   let writer ?(log_name = "gcloud-ocaml") ?resource ?(labels = [])

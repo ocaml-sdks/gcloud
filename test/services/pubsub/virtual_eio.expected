@@ -1,0 +1,83 @@
+== admin
+names: projects/p/topics/t projects/q/subscriptions/s projects/p/snapshots/n
+emulator: http://[::1]:8432/, none: true
+topic projects/p/topics/t, labels 1, retention 600s
+again: ALREADY_EXISTS
+exists: true false
+topics, pages of 1: 3
+subscription projects/p/subscriptions/push on projects/p/topics/t
+  push https://example.invalid/push, attributes 1, oidc sa@p.iam.gserviceaccount.com/aud, no wrapper true
+  ack deadline 30, retention 3600s, retain acked true, filter attributes.kind = "a"
+  dead letter projects/p/topics/dl after 7
+  retry 10s..60s
+  exactly once true, ordering true, expiration never, labels 1
+pull subscription: push false, ack deadline 10
+on a missing topic: NOT_FOUND
+subscriptions: 2
+published 1,2
+snapshot projects/p/snapshots/snap
+pulled 2, ack failures 0, unacked 0
+seek to snapshot: unacked 2
+seek to the epoch: unacked 2
+snapshots: 1
+deleted: NOT_FOUND NOT_FOUND
+get s: ok
+== publish
+ids 1,2
+one: 3
+mixed keys: Invalid_argument: Gcloud_pubsub.publish: messages with different ordering keys
+  1 "\000\255 bytes" key "o" attributes k=v attempt -
+  2 "" key "o" attributes  attempt -
+  3 "one" key "" attributes a=1 attempt -
+size of a 3-byte message with an attribute: 60
+== publisher: count, bytes, delay
+25 messages, 10 per batch: 25 ok; batches 10 10 5; all at 1.05 s
+ids in order: true
+size of one: 316
+7 of them, at most 1000 bytes: 7 ok; batches 3 3 1
+one message: id 1 at 0.30 s (delay 0.25, latency 0.05)
+== publisher: requests in flight
+9 batches of 1, 3 at once, 1 s each: 9 ok, at most 3 in flight, done at 3.00 s
+== publisher: ordering keys
+12 messages, keys a, b and none: 12 ok; per key at most 1 in flight
+a: a01 a04 a07 a10; b: b02 b05 b08 b11
+== publisher: a failure pauses its key
+a: INTERNAL, INTERNAL, Paused a, Paused a, Paused a
+b: 3 ok
+a again: Paused a
+a resumed: ok
+== publisher: an unordered failure
+UNAVAILABLE, UNAVAILABLE, ok, ok
+== publisher: flush, close, overflow
+pending bytes before flush: 156
+flushed at 0.05 s (delay 10): 3 ok; pending bytes 0
+close sends the last: ok; after: Closed
+4 messages of 128 bytes, 200 at most: 3 Overflow, 1 ok
+== subscriber: concurrency, acks
+50 messages, 5 at once, 0.5 s each: received 50, acked 50, nacked 0, handled 50, failed 0, extensions 5, max running 5; done at 5.5 s; unacked 0
+== subscriber: lease extension
+a 45 s handler, deadline 10 s, extensions of 20 s: delivered 1 time(s); received 1, acked 1, nacked 0, handled 1, failed 0, extensions 3, max running 1; modacks 20x1 20x1 20x1
+== subscriber: nack and redelivery
+5 failing once: received 10, acked 5, nacked 5, handled 5, failed 5, extensions 0, max running 1; attempts seen last 2,2,2,2,2; handler events 5
+== subscriber: failure without nack
+delivered at 0.0, 10.3 (deadline 10 s); received 2, acked 1, nacked 0, handled 1, failed 1, extensions 0, max running 1
+== subscriber: graceful stop
+stopped at 3.1 s: handlers finished 4, running 0; received 20, acked 4, nacked 16, handled 4, failed 0, extensions 0, max running 4; unacked 16
+available again at once: 16
+== subscriber: flow control
+30 messages, 7 outstanding, 3 at once: received 30, acked 30, nacked 0, handled 30, failed 0, extensions 0, max running 3; at most 7 asked by a pull
+10 messages of 4 bytes, 8 bytes outstanding: max running 10 (a pull may exceed the bytes)
+== subscriber: ordering keys
+20 messages, keys a and b: in order true true, a key's handlers overlapping false; max running 2
+== subscriber: exactly-once, a lease ended
+deliveries 2; lease ended 1; acks refused 1 (invalid ack id: true); received 2, acked 1, nacked 0, handled 2, failed 0, extensions 2, max running 2
+ack of stale ids: projects/p/subscriptions/s-1-1 invalid, bogus invalid
+== subscriber: exactly-once, transient refusals
+ack refused: Transient TRANSIENT_FAILURE_UNORDERED_ACK_ID
+2 messages, the first 2 acks refused as transient: received 2, acked 2, nacked 0, handled 2, failed 0, extensions 0, max running 1; acked by 2.0 s; events 0; unacked 0
+== subscriber: a lease extension failing
+a 20 s handler, the first extension failing: delivered 1 time(s); request failures 1; received 1, acked 1, nacked 0, handled 1, failed 0, extensions 1, max running 1
+== subscriber: pull failures
+3 failed pulls (3 reported), then 3 handled at 0.90 s (backoff 0.1, 0.2, 0.4)
+== subscriber: a missing subscription
+wait: NOT_FOUND

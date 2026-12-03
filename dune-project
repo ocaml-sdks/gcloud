@@ -67,7 +67,7 @@
 (package
  (name gcloud-services)
  (synopsis "Hand-written layers over Google APIs for the common tasks")
- (description "Gcloud_storage (gcloud-services.storage): Cloud Storage buckets, objects, resumable uploads and V4 signed URLs, written once over a runner; instances in gcloud-services-lwt, gcloud-services-eio and gcloud-services-async.")
+ (description "One library per service (gcloud-services.storage, gcloud-services.pubsub, gcloud-services.secretmanager, ...): a small interface for the common tasks, as a functor over a runner; instances in gcloud-services-lwt, gcloud-services-eio and gcloud-services-async.")
  (depends (bytesrw (>= 0.1.0)) dune (gcloud (= :version))
   (gcloud-api (= :version))
   (gcloud-auth-service-account (and (= :version) :with-test))
@@ -76,8 +76,8 @@
 (package
  (name gcloud-services-async)
  (synopsis "Google service layers with Async")
- (description "Gcloud_storage_async (gcloud-services-async.storage): the service layers over gcloud-async, with Async pipes.")
- (depends (async_kernel (>= v0.16)) (async_unix :with-test) dune
+ (description "The service layers over gcloud-async, with Async pipes (gcloud-services-async.storage, ...).")
+ (depends (async_kernel (>= v0.16)) (async_unix :with-test) (core (>= v0.16)) dune
   (gcloud (= :version)) (gcloud-api (= :version)) (gcloud-async (= :version))
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-services (= :version)) (ocaml (>= 5.1))))
@@ -85,7 +85,7 @@
 (package
  (name gcloud-services-eio)
  (synopsis "Google service layers with Eio")
- (description "Gcloud_storage_eio (gcloud-services-eio.storage): the service layers over gcloud-eio, with Eio flows.")
+ (description "The service layers over gcloud-eio, with Eio flows (gcloud-services-eio.storage, ...).")
  (depends dune (eio (>= 1.0)) (eio_main :with-test) (gcloud (= :version))
   (gcloud-api (= :version))
   (gcloud-auth-service-account (and (= :version) :with-test))
@@ -94,7 +94,7 @@
 (package
  (name gcloud-services-lwt)
  (synopsis "Google service layers with Lwt")
- (description "Gcloud_storage_lwt (gcloud-services-lwt.storage): the service layers over gcloud-lwt, with Lwt streams.")
+ (description "The service layers over gcloud-lwt, with Lwt streams (gcloud-services-lwt.storage, ...).")
  (depends dune (gcloud (= :version)) (gcloud-api (= :version))
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-lwt (= :version)) (gcloud-services (= :version)) (lwt (>= 5.7.0))

@@ -1,0 +1,33 @@
+; Live check of Gcloud_pubsub (opt-in, not run by dune test): topics and
+; subscriptions named gcloud-ocaml-check-ps-* in GCLOUD_CHECK_PROJECT,
+; deleted at the end. See scenario.ml.
+
+(library
+ (name ps_live_scenario)
+ (modules scenario)
+ (libraries gcloud.runtime gcloud-services.pubsub gcloud-api.pubsub.v1 ptime))
+
+(executable
+ (name live_lwt)
+ (modules live_lwt)
+ (libraries
+  ps_live_scenario
+  gcloud.runtime
+  gcloud-lwt
+  gcloud-services-lwt.pubsub
+  gcloud-api.pubsub.v1
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(executable
+ (name live_eio)
+ (modules live_eio)
+ (libraries
+  ps_live_scenario
+  gcloud.runtime
+  gcloud-eio
+  gcloud-services-eio.pubsub
+  gcloud-api.pubsub.v1
+  eio
+  eio_main))

@@ -49,7 +49,10 @@ BigQuery's REST API (`gcloud-api-bigquery.v2`). Written once as a functor
 - **Loading**: `insert_all` (streaming inserts; the rows refused are
   returned, with their errors; retried only if every row has an insert
   id); `load` from `gs://` URIs, a string or a stream (the media upload of
-  `jobs.insert`: multipart, resumable beyond 8 MiB), waited for.
+  `jobs.insert`: multipart, resumable beyond 8 MiB), waited for. Its job
+  id is a new random one per call unless `~job_id` is given: a retry that
+  finds it taken (409) reads back the job of the call's first attempt; a
+  `~job_id` given that is taken fails with the 409.
 - **Jobs**: `get_job`, `wait_job` (polls `jobs.get`, backoff, deadline),
   `cancel_job`. Extract and copy jobs are started with the generated
   `Gcloud_bigquery_v2.Jobs.insert` and waited for with `wait_job`.

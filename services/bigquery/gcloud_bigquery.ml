@@ -1826,6 +1826,9 @@ module Make (R : RUNNER) = struct
       ?skip_leading_rows ?max_bad_records ?labels ?job_id ?location ?deadline
       ?(configure = Fun.id) t ~dataset table source =
     let* project = resolve ?project t in
+    (* A job id of the call's own: a 409 can then only be an earlier
+       attempt of this call, retried after its answer was lost. *)
+    let own_id = job_id = None in
     let job_id =
       match job_id with Some j -> j | None -> "gcloud_ocaml_" ^ random_hex 24
     in
@@ -1857,8 +1860,17 @@ module Make (R : RUNNER) = struct
              ())
         ()
     in
-    (* The job id is the client's: a retry that finds it taken found the
-       job the first attempt created. *)
+    let ours (j : V2.Job.t) =
+      match j.configuration with
+      | Some { load = Some { destination_table = Some d; _ }; _ } ->
+          d.project_id = Some project
+          && d.dataset_id = Some dataset
+          && d.table_id = Some table
+      | _ -> false
+    in
+    (* A 409 with the call's own job id: the job the first attempt created
+       (as google-cloud-python's query_jobs_insert, which reads back only
+       the ids it generated). A caller's id may be anyone's: the 409. *)
     let* inserted =
       R.catch
         (fun () ->
@@ -1874,7 +1886,11 @@ module Make (R : RUNNER) = struct
               R.Media.upload ~idempotent:true t.client
                 (V2.Jobs.insert_media ~project_id:project ~body ())
                 (R.Media.Stream { read; length }))
-        (fun e -> if is_conflict e then get_job t jref else R.fail e)
+        (fun e ->
+          if is_conflict e && own_id then
+            let* j = get_job t jref in
+            if ours j then return j else R.fail e
+          else R.fail e)
     in
     let jref =
       match Option.bind inserted.job_reference job_ref_of_raw with

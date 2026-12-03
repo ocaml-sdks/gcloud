@@ -385,24 +385,92 @@ module Make (R : RUNNER) = struct
               Option.bind s.load (fun (l : V2.Job_statistics3.t) ->
                   l.output_rows))));
     show_requests server;
-    pr "== %s: a load job whose insertion answers 409 (a retry's): read back"
-      R.name;
-    Fake_api.set_handler server (fun r ->
-        match r.meth with
-        | "POST" -> error 409 "duplicate" "Already Exists: Job p:EU.load1"
-        | _ ->
-            Fake_api.json
-              {|{"jobReference":{"projectId":"p","jobId":"load1","location":"EU"},"status":{"state":"DONE","errorResult":{"reason":"invalid","message":"bad row"},"errors":[{"reason":"invalid","message":"bad row"}]}}|});
-    let* res =
-      attempt (fun () ->
-          R.Bq.load ~job_id:"load1" ~location:"EU" bq ~dataset:"d" "t"
-            (R.Bq.Uris [ "gs://b/x.csv" ]))
+    (* A 409 on insertion (review 2, finding 2): read back only when the
+       job id is the call's own (none given) and the job loads this table. *)
+    let job ?(table = "t") id =
+      Printf.sprintf
+        {|{"jobReference":{"projectId":"p","jobId":"%s","location":"EU"},"configuration":{"load":{"destinationTable":{"projectId":"p","datasetId":"d","tableId":"%s"}}},"status":{"state":"DONE"}}|}
+        id table
     in
-    (match res with
-    | Ok _ -> pr "  succeeded?"
-    | Error e -> pr "  %s" (show_error e));
-    show_requests server;
-    R.return ()
+    (* The client's random job ids, masked. *)
+    let mask s =
+      let p = "gcloud_ocaml_" in
+      let b = Buffer.create (String.length s) in
+      let n = String.length s and m = String.length p in
+      let rec go i =
+        if i >= n then ()
+        else if i + m + 24 <= n && String.sub s i m = p then (
+          Buffer.add_string b "gcloud_ocaml_<random>";
+          go (i + m + 24))
+        else (
+          Buffer.add_char b s.[i];
+          go (i + 1))
+      in
+      go 0;
+      Buffer.contents b
+    in
+    let try_load ?job_id what =
+      pr "== %s: %s" R.name what;
+      let* res =
+        attempt (fun () ->
+            R.Bq.load ?job_id ~location:"EU" bq ~dataset:"d" "t"
+              (R.Bq.Uris [ "gs://b/x.csv" ]))
+      in
+      (match res with
+      | Ok j ->
+          pr "  returned job %s"
+            (mask (Format.asprintf "%a" B.pp_job_ref (R.Bq.job_ref j)))
+      | Error e -> pr "  %s" (mask (show_error e)));
+      List.iter
+        (fun (r : Fake_api.request) -> pr "  > %s %s" r.meth (mask r.target))
+        (Fake_api.requests server);
+      Fake_api.clear server;
+      R.return ()
+    in
+    let conflict_then_get ?table () =
+      Fake_api.set_handler server (fun r ->
+          match r.meth with
+          | "POST" -> error 409 "duplicate" "Already Exists: Job p:EU.daily"
+          | _ -> Fake_api.json (job ?table "daily"))
+    in
+    conflict_then_get ~table:"yesterday" ();
+    let* () =
+      try_load ~job_id:"daily"
+        "a job id given, taken by another load (yesterday's, another table): \
+         the 409"
+    in
+    conflict_then_get ();
+    let* () =
+      try_load ~job_id:"daily"
+        "a job id given, taken by a load into the same table: the 409"
+    in
+    (* The first attempt creates the job, its answer is lost (503); the
+       retry gets the 409: the job is the call's own. *)
+    let created = ref None in
+    let own ?table () =
+      created := None;
+      Fake_api.set_handler server (fun r ->
+          match (r.meth, !created) with
+          | "POST", None ->
+              (match Option.bind (json_body r.body) (mem "jobReference") with
+              | Some j -> (
+                  match mem "jobId" j with
+                  | Some (Jsont.String (id, _)) -> created := Some id
+                  | _ -> ())
+              | None -> ());
+              error 503 "backendError" "lost"
+          | "POST", Some id ->
+              error 409 "duplicate" ("Already Exists: Job p:EU." ^ id)
+          | _, id -> Fake_api.json (job ?table (Option.value id ~default:"?")))
+    in
+    own ();
+    let* () =
+      try_load
+        "no job id given, the first answer lost, the retry's 409: its job, \
+         read back"
+    in
+    own ~table:"other" ();
+    try_load "no job id given, a 409 whose job loads another table: the 409"
 
   let tables server bq =
     pr "== %s: datasets and tables, tabledata.list in pages" R.name;

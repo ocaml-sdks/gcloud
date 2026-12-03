@@ -220,7 +220,7 @@ module type RUNNER = sig
 
   val run :
     ?timeout:float ->
-    ?retry:Openapi_runtime.Retry.t ->
+    ?retry:Openapi_runner.Retry.t ->
     ?idempotent:bool ->
     client ->
     'a Gcloud_runtime.op ->

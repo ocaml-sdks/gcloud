@@ -2,7 +2,7 @@
    protocol details and their sources are in dev/notes/media.md. *)
 
 module G = Gcloud_runtime
-module C = Openapi_runtime
+module C = Openapi_runner
 
 module Crc32c = struct
   (* Unsigned, in an int32. Computed with native ints where they have 32
@@ -116,7 +116,7 @@ type protocol = [ `Simple | `Multipart | `Resumable ]
 (* Lines end with CRLF (RFC 2046); the metadata part's type is the one
    Google's documentation and Python client give. *)
 let multipart_body ~boundary ~metadata ~content_type data =
-  C.check_header_value ~what:"Gcloud_media.multipart_body" content_type;
+  Openapi_runtime.check_header_value ~what:"Gcloud_media.multipart_body" content_type;
   String.concat ""
     [
       "--"; boundary; "\r\n";

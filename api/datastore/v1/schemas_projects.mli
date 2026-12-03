@@ -152,7 +152,7 @@ module Property_filter_op : sig
   (** JSON codec. *)
 end
 
-(** A partition ID identifies a grouping of entities. The grouping is always by project and namespace, however the namespace ID may be empty. A partition ID contains several dimensions: project ID and namespace ID. Partition dimensions: - May be [""]. - Must be valid UTF-8 bytes. - Must have values that match regex [[A-Za-z\\d\\.\\-_]{1,100}] If the value of any dimension matches regex [__.*__], the partition is reserved/read-only. A reserved/read-only partition ID is forbidden in certain documented contexts. Foreign partition IDs (in which the project ID does not match the context project ID ) are discouraged. Reads and writes of foreign partition IDs may fail if the project is not in an active state.
+(** A partition ID identifies a grouping of entities. The grouping is always by project and namespace, however the namespace ID may be empty. A partition ID contains several dimensions: project ID and namespace ID. Partition dimensions: - May be [""]. - Must be valid UTF-8 bytes. - Must have values that match regex [[A-Za-z\d\.\-_]{1,100}] If the value of any dimension matches regex [__.*__], the partition is reserved/read-only. A reserved/read-only partition ID is forbidden in certain documented contexts. Foreign partition IDs (in which the project ID does not match the context project ID ) are discouraged. Reads and writes of foreign partition IDs may fail if the project is not in an active state.
 
 @canonical Gcloud_datastore_v1.Partition_id *)
 module Partition_id : sig
@@ -846,7 +846,7 @@ end
 module Property_mask : sig
   type t = {
     paths : string list;
-        (** The paths to the properties covered by this mask. A path is a list of property names separated by dots ([.]), for example [foo.bar] means the property [bar] inside the entity property [foo] inside the entity associated with this path. If a property name contains a dot [.] or a backslash [\\ ], then that name must be escaped. A path must not be empty, and may not reference a value inside an array value. *)
+        (** The paths to the properties covered by this mask. A path is a list of property names separated by dots ([.]), for example [foo.bar] means the property [bar] inside the entity property [foo] inside the entity associated with this path. If a property name contains a dot [.] or a backslash [\ ], then that name must be escaped. A path must not be empty, and may not reference a value inside an array value. *)
   }
 
   val jsont : t Jsont.t
@@ -890,7 +890,7 @@ module Property_transform : sig
     minimum : Value.t option;
         (** Sets the property to the minimum of its current value and the given value. This must be an integer or a double value. If the property is not an integer or double, or if the property does not yet exist, the transformation will set the property to the input value. If a minimum operation is applied where the property and the input value are of mixed types (that is - one is an integer and one is a double) the property takes on the type of the smaller operand. If the operands are equivalent (e.g. 3 and 3.0), the property does not change. 0, 0.0, and -0.0 are all zero. The minimum of a zero stored value and zero input value is always the stored value. The minimum of any numeric value x and NaN is NaN. *)
     property : string;
-        (** Optional. The name of the property. Property paths (a list of property names separated by dots ([.])) may be used to refer to properties inside entity values. For example [foo.bar] means the property [bar] inside the entity property [foo]. If a property name contains a dot [.] or a backlslash [\\ ], then that name must be escaped. Absent or null in a response: [""], as an empty value. *)
+        (** Optional. The name of the property. Property paths (a list of property names separated by dots ([.])) may be used to refer to properties inside entity values. For example [foo.bar] means the property [bar] inside the entity property [foo]. If a property name contains a dot [.] or a backlslash [\ ], then that name must be escaped. Absent or null in a response: [""], as an empty value. *)
     remove_all_from_array : Array_value.t option;
         (** Removes all of the given elements from the array in the property. If the property is not an array, or if the property does not yet exist, it is set to the empty array. Equivalent numbers of different types (e.g. 3L and 3.0) are considered equal when deciding whether an element should be removed. NaN is equal to NaN, and the null value is equal to the null value. This will remove all equivalent values if there are duplicates. The corresponding transform result will be the null value. *)
     set_to_server_value : Property_transform_set_to_server_value.t option;

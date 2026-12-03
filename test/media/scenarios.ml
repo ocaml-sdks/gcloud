@@ -8,7 +8,7 @@ module type RUNNER = sig
   val client :
     ?auth:Gcloud_runtime.auth ->
     ?base_url:string ->
-    ?log:(Openapi_runtime.Log.event -> unit) ->
+    ?log:(Openapi_runner.Log.event -> unit) ->
     unit ->
     client
 
@@ -46,10 +46,10 @@ let describe = function
       "checksum mismatch"
   | Gcloud_runtime.Error (Gcloud_runtime.Api a) ->
       Printf.sprintf "HTTP %d (%s)" a.code a.message
-  | Gcloud_runtime.Error (Gcloud_runtime.Other (Openapi_runtime.Transport _)) ->
+  | Gcloud_runtime.Error (Gcloud_runtime.Other (Openapi_runner.Transport _)) ->
       "transport error"
   | Gcloud_runtime.Error
-      (Gcloud_runtime.Other (Openapi_runtime.Unexpected { status; body; _ }))
+      (Gcloud_runtime.Other (Openapi_runner.Unexpected { status; body; _ }))
     when status >= 400 ->
       Printf.sprintf "HTTP %d (%s)" status body
   | Gcloud_runtime.Error e -> Format.asprintf "%a" Gcloud_runtime.pp_error e
@@ -470,7 +470,7 @@ module Make (R : RUNNER) = struct
     Fake_gcs.inject server (Fake_gcs.Truncate 50_000);
     let* () =
       expect_error "without retries" (fun () ->
-          M.download_to ~retry:Openapi_runtime.Retry.none c (get "obj2")
+          M.download_to ~retry:Openapi_runner.Retry.none c (get "obj2")
             (fun _ -> return ()))
     in
     show server;
@@ -527,7 +527,7 @@ module Make (R : RUNNER) = struct
     let c =
       R.client ~base_url:(Fake_gcs.base_url server)
         ~log:(fun e ->
-          events := Format.asprintf "%a" Openapi_runtime.Log.pp e :: !events)
+          events := Format.asprintf "%a" Openapi_runner.Log.pp e :: !events)
         ()
     in
     let* _ =
@@ -573,7 +573,7 @@ module Memory = struct
     let run ?timeout:_ ?idempotent:_ () _ = failwith "run"
     let sleep () _ = ()
     let now () = 0.
-    let retry_policy () = Openapi_runtime.Retry.none
+    let retry_policy () = Openapi_runner.Retry.none
 
     let exchange ?timeout:_ ~credentials:_ () (op : _ Gcloud_runtime.op) =
       let range =

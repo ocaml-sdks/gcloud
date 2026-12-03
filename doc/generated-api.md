@@ -181,7 +181,7 @@ let create_topic client ~name =
       | e -> Lwt.fail e)
 ```
 
-Retries (the client's policy, `Openapi_runtime.Retry.default`: 2 retries):
+Retries (the client's policy, `Gcloud_runtime.Retry.default`: 2 retries):
 rate limits (429, and a 403 whose older-form reason is
 `rateLimitExceeded`, `userRateLimitExceeded` or `apiLimitExceeded`)
 whatever the method; transport errors, 408 and 5xx only if the request is

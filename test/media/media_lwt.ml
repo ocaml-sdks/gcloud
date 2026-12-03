@@ -1,7 +1,7 @@
 (* Scenarios with Gcloud_lwt, whichever backend the test links. *)
 
 let retry =
-  { Openapi_runtime.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
+  { Openapi_runner.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
 
 module S = Scenarios.Make (struct
   type 'a io = 'a Lwt.t

@@ -4,7 +4,7 @@
 open Async_kernel
 
 let retry =
-  { Openapi_runtime.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
+  { Openapi_runner.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
 
 module S = Scenarios.Make (struct
   type 'a io = 'a Deferred.t
@@ -16,7 +16,7 @@ module S = Scenarios.Make (struct
 
   let client_with ?allow_http ?log ?(retries = false) ~base_url auth =
     Gcloud_async.Client.make ?allow_http ?log ~base_url ~timeout:10.
-      ~retry:(if retries then retry else Openapi_runtime.Retry.none)
+      ~retry:(if retries then retry else Openapi_runner.Retry.none)
       auth
 
   let return = Deferred.return
@@ -33,8 +33,8 @@ module S = Scenarios.Make (struct
 
   let cached_client ~base_url auth =
     Gcloud_async.Client.make ~base_url ~timeout:10.
-      ~retry:Openapi_runtime.Retry.none
-      ~cache:(Openapi_runtime.Cache.lru ())
+      ~retry:Openapi_runner.Retry.none
+      ~cache:(Openapi_runner.Cache.lru ())
       auth
 
   let fold_pages = Gcloud_async.fold_pages

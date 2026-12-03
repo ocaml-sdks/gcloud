@@ -341,7 +341,7 @@ module Make (R : RUNNER) = struct
   let mismatch name expected got =
     G.Error
       (G.Other
-         (Openapi_runtime.Unexpected
+         (Openapi_runner.Unexpected
             {
               status = 200;
               reason =

@@ -4,7 +4,7 @@
 open Async_kernel
 
 let retry =
-  { Openapi_runtime.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
+  { Openapi_runner.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
 
 let client ~base_url =
   Gcloud_async.Client.make ~base_url ~timeout:10. ~retry

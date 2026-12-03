@@ -10,7 +10,7 @@ module S = Auth_scenarios.Make (struct
 
   let call c ~base =
     let client =
-      Gcloud_eio.Client.of_credentials ~retry:Openapi_runtime.Retry.none c
+      Gcloud_eio.Client.of_credentials ~retry:Openapi_runner.Retry.none c
         (Option.get !conn)
     in
     try
@@ -22,7 +22,7 @@ module S = Auth_scenarios.Make (struct
 
   let post c ~base body =
     let client =
-      Gcloud_eio.Client.of_credentials ~retry:Openapi_runtime.Retry.none c
+      Gcloud_eio.Client.of_credentials ~retry:Openapi_runner.Retry.none c
         (Option.get !conn)
     in
     try

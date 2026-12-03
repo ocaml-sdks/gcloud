@@ -11,10 +11,10 @@ module type RUNNER = sig
   val name : string
 
   val http :
-    log:(Openapi_runtime.Log.event -> unit) -> now:(unit -> float) -> Auth.http
+    log:(Openapi_runner.Log.event -> unit) -> now:(unit -> float) -> Auth.http
 
   val call :
-    log:(Openapi_runtime.Log.event -> unit) ->
+    log:(Openapi_runner.Log.event -> unit) ->
     Auth.credentials ->
     Jsont.json Gcloud_runtime.op ->
     (Jsont.json, Gcloud_runtime.error) result Io.t
@@ -88,7 +88,7 @@ module Make (R : RUNNER) = struct
     List.length
       (List.filter
          (function
-           | Openapi_runtime.Log.Request { url; attempt; _ } ->
+           | Openapi_runner.Log.Request { url; attempt; _ } ->
                String.starts_with ~prefix url && ((not first) || attempt = 1)
            | _ -> false)
          !events)
@@ -99,7 +99,7 @@ module Make (R : RUNNER) = struct
     List.iter
       (function
         (* Error statuses: the Failure or Retry event that follows. *)
-        | Openapi_runtime.Log.Response { meth; url; attempt; status; _ }
+        | Openapi_runner.Log.Response { meth; url; attempt; status; _ }
           when status < 300 ->
             Printf.printf "    %s %s (attempt %d): %d\n" meth url attempt status
         | Failure { meth; url; attempt; error } ->

@@ -20,8 +20,8 @@ let authorize auth (op : _ op) =
   | Anonymous | Bearer _ -> op
 
 let runner_auth = function
-  | Bearer t -> Openapi_runtime.Token t
-  | Anonymous | Api_key _ -> Openapi_runtime.Headers []
+  | Bearer t -> Openapi_runner.Token t
+  | Anonymous | Api_key _ -> Openapi_runner.Headers []
 
 let with_headers headers (op : _ op) =
   let names = List.map (fun (k, _) -> String.lowercase_ascii k) headers in
@@ -273,6 +273,7 @@ module Endpoint = struct
   }
 
   let registry : (string, api) Hashtbl.t = Hashtbl.create 16
+
   let lock = Compat.lock ()
   let locked f = Compat.locked lock f
 
@@ -628,8 +629,8 @@ type auth_error =
 
 (* Discovery's standard query parameters include [oauth_token], an access
    token as [access_token] is. *)
-let log_redact = Log.default_redact @ [ "oauth_token" ]
-let redact_url = Log.redact_url log_redact
+let log_redact = Openapi_runner.Log.default_redact @ [ "oauth_token" ]
+let redact_url = Openapi_runner.Log.redact_url log_redact
 
 let pp_auth_error ppf = function
   | No_credentials m -> Format.fprintf ppf "no credentials: %s" m
@@ -882,7 +883,7 @@ end
 type error =
   | Api of api_error
   | Auth of auth_error
-  | Other of Openapi_runtime.error
+  | Other of Openapi_runner.error
   | Page_cycle of { token : string }
   | Operation_failed of { name : string; error : api_error }
   | Operation_timeout of { name : string; waited : float }
@@ -891,8 +892,8 @@ exception Error of error
 
 (* A rate limit (429) is Google's error too: the runner's Rate_limited
    only wraps it. *)
-let of_runner_error (e : Openapi_runtime.error) =
-  let rec api : Openapi_runtime.error -> api_error option = function
+let of_runner_error (e : Openapi_runner.error) =
+  let rec api : Openapi_runner.error -> api_error option = function
     | (Status { status; body; _ } | Unexpected { status; body; _ })
       when status >= 400 -> (
         match decode_json api_error_jsont body with
@@ -912,7 +913,7 @@ let pp_api_error ppf e =
 let pp_error ppf = function
   | Api e -> pp_api_error ppf e
   | Auth e -> pp_auth_error ppf e
-  | Other e -> Openapi_runtime.pp_error ppf e
+  | Other e -> Openapi_runner.pp_error ppf e
   | Page_cycle { token } ->
       Format.fprintf ppf "pages: the next page token %S was already sent" token
   | Operation_failed { name; error } ->
@@ -987,8 +988,8 @@ let rate_limited_403 (e : api_error) =
          | None -> false)
        e.errors
 
-let classify ~now ~status ~headers body : Retry.verdict =
-  (* Retry.classify takes no 403 for a rate limit: ours, as a 429
+let classify ~now ~status ~headers body : Openapi_runner.Retry.verdict =
+  (* Openapi_runner.Retry.classify takes no 403 for a rate limit: ours, as a 429
      (Retry-After if any, else backoff). *)
   let status =
     if status <> 403 then status
@@ -997,14 +998,14 @@ let classify ~now ~status ~headers body : Retry.verdict =
       | Ok e when rate_limited_403 { e with code = 403 } -> 429
       | _ -> status
   in
-  match Retry.classify ~now ~status ~headers body with
+  match Openapi_runner.Retry.classify ~now ~status ~headers body with
   | Retry ({ delay = None; _ } as r) ->
       Retry { r with delay = retry_info_delay body }
   | Rate_limit ({ delay = None; _ } as r) ->
       Rate_limit { r with delay = retry_info_delay body }
   | v -> v
 
-let retry_rules = { Retry.default_rules with classify }
+let retry_rules = { Openapi_runner.Retry.default_rules with classify }
 
 module Api = struct
   let google_user_agent = user_agent
@@ -1013,7 +1014,7 @@ module Api = struct
 
   (* GCLOUD_LOG; no credentials from the environment (Gcloud_auth's
      application default credentials are the clients'). *)
-  include Env_api (struct
+  include Openapi_runner.Env_api (struct
     let name = "GCLOUD"
     let base_url = None
     let credentials = []
@@ -1380,7 +1381,7 @@ module type RUNNER = sig
 
   val run :
     ?timeout:float ->
-    ?retry:Retry.t ->
+    ?retry:Openapi_runner.Retry.t ->
     ?idempotent:bool ->
     client ->
     'a op ->
@@ -1451,7 +1452,8 @@ module Helpers (R : RUNNER) = struct
         if cancel_on_timeout && Operation.cancel op <> None then
           R.catch
             (fun () ->
-              cancel_with ~timeout:cancel_timeout ~retry:Retry.none client op)
+              cancel_with ~timeout:cancel_timeout
+                ~retry:Openapi_runner.Retry.none client op)
             (fun _ -> R.return ())
         else R.return ()
       in
@@ -1481,8 +1483,8 @@ module Helpers (R : RUNNER) = struct
                 R.catch
                   (fun () ->
                     R.bind
-                      (poll_with ~timeout:(Float.max 0.1 left) ~retry:Retry.none
-                         client op)
+                      (poll_with ~timeout:(Float.max 0.1 left)
+                         ~retry:Openapi_runner.Retry.none client op)
                       (fun op -> R.return (Ok op)))
                   (fun e -> R.return (Stdlib.Error e))
               in
@@ -1497,3 +1499,30 @@ module Helpers (R : RUNNER) = struct
     in
     loop op 1
 end
+
+(* Openapi_runner's names, as Openapi_runtime gave them before the split
+   (this module's version is its own, above). *)
+module Retry = Openapi_runner.Retry
+module Redirect = Openapi_runner.Redirect
+module Pacing = Openapi_runner.Pacing
+module Cache = Openapi_runner.Cache
+module Log = Openapi_runner.Log
+module Config = Openapi_runner.Config
+
+module type IO = Openapi_runner.IO
+module type API = Openapi_runner.API
+
+module Env_api = Openapi_runner.Env_api
+module Default_api = Openapi_runner.Default_api
+
+let poll_interval = Openapi_runner.poll_interval
+let default_user_agent = Openapi_runner.default_user_agent
+
+type message = Openapi_runner.message
+type http_request = Openapi_runner.http_request
+
+let to_http = Openapi_runner.to_http
+let of_http = Openapi_runner.of_http
+let rate_limit_headers = Openapi_runner.rate_limit_headers
+let utc = Openapi_runner.utc
+let failure_jsont = Openapi_runner.failure_jsont

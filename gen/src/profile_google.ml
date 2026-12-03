@@ -36,15 +36,25 @@ let formats ~typ ~format : Profile.scalar option =
       scalar "Ptime.Span.t" "duration" "duration_to_string"
   | "string", "google-fieldmask" ->
       scalar "string list" "field_mask" "field_mask_to_string"
-  (* uint32 parameters (Discovery's uint32, renamed by Discovery.parameter):
-     an int, checked to be in [0, 2^32-1] when the request is made, so
-     that a literal reads ~max_results:3. *)
-  | "integer", "uint32-parameter" ->
-      scalar ~zero:"0" "int" "uint32_int" "uint32_int_to_string"
   (* date-time and date as Ptime values, uint32 (beyond an int's 31 bits
      with wasm_of_ocaml and 32 with js_of_ocaml: Compute's 4-byte ASNs) as
      a Uint32.t: openapi-gen's, named in Gcloud_runtime. *)
   | _ -> Profile.standard_formats_in ~runtime:rt ~typ ~format
+
+(* uint32 parameters: an int, checked to be in [0, 2^32-1] when the
+   request is made, so that a literal reads ~max_results:3; members stay
+   Uint32.t (formats). *)
+let param_formats ~typ ~format : Profile.scalar option =
+  match (typ, format) with
+  | "integer", "uint32" ->
+      Some
+        {
+          ocaml = "int";
+          codec = rt ^ ".uint32_int";
+          to_text = rt ^ ".uint32_int_to_string";
+          zero = Some "0";
+        }
+  | _ -> None
 
 (* Operations with a status enum (PLAN 3.2), polled at their selfLink
    rather than with operations.get. Only Compute's is done; the others,
@@ -259,6 +269,7 @@ let google =
         | _ -> None);
     reserved_paths = true;
     formats;
+    param_formats;
     (* int32 and integers without format: Discovery documents give int64
        and uint64 as strings (formats). *)
     integer = `Int;

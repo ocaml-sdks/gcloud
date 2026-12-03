@@ -88,7 +88,7 @@ let public_url ?(host = "storage.googleapis.com") ~bucket name =
 
 (* Errors *)
 
-let rec runner_status : Openapi_runtime.error -> int option = function
+let rec runner_status : Openapi_runner.error -> int option = function
   | Api { status; _ } | Status { status; _ } -> Some status
   | Unexpected { status; _ } when status >= 300 -> Some status
   | Rate_limited { error; _ } -> runner_status error
@@ -501,7 +501,7 @@ module type RUNNER = sig
 
   val run :
     ?timeout:float ->
-    ?retry:Openapi_runtime.Retry.t ->
+    ?retry:Openapi_runner.Retry.t ->
     ?idempotent:bool ->
     client ->
     'a G.op ->
@@ -850,7 +850,7 @@ module type S = sig
 end
 
 let unexpected ?(status = 200) reason =
-  G.Error (G.Other (Openapi_runtime.Unexpected { status; reason; body = "" }))
+  G.Error (G.Other (Openapi_runner.Unexpected { status; reason; body = "" }))
 
 let default_threshold = 8 * 1024 * 1024
 

@@ -745,7 +745,7 @@ let parse_rfc3339 s =
 (* Providers *)
 
 module type IO = sig
-  include Openapi_runtime.IO
+  include Openapi_runner.IO
 
   val protect : 'a t -> 'a t
 
@@ -762,7 +762,7 @@ module type S = sig
     send :
       ?timeout:float ->
       ?attempts:int ->
-      Openapi_runtime.http_request ->
+      Openapi_runner.http_request ->
       (Gcloud_runtime.raw, string) result io;
     now : unit -> float;
   }
@@ -771,9 +771,9 @@ module type S = sig
     now:(unit -> float) ->
     run:
       (timeout:float option ->
-      retry:Openapi_runtime.Retry.t ->
+      retry:Openapi_runner.Retry.t ->
       Gcloud_runtime.raw Gcloud_runtime.op ->
-      (Gcloud_runtime.raw, Openapi_runtime.error) result io) ->
+      (Gcloud_runtime.raw, Openapi_runner.error) result io) ->
     http
 
   type provider = unit -> (token, error) result io
@@ -802,7 +802,7 @@ module type S = sig
 
   val authorize :
     credentials ->
-    ((string * string) list -> ('a, Openapi_runtime.error) result io) ->
+    ((string * string) list -> ('a, Openapi_runner.error) result io) ->
     ('a, Gcloud_runtime.error) result io
 
   val authorized_user :
@@ -992,7 +992,7 @@ let refused ~url (r : Gcloud_runtime.raw) =
   in
   Refused { url; status = r.status; error; message }
 
-let rec status_of_error : Openapi_runtime.error -> int option = function
+let rec status_of_error : Openapi_runner.error -> int option = function
   | Api { status; _ } | Status { status; _ } | Unexpected { status; _ } ->
       Some status
   | Rate_limited { error; _ } -> status_of_error error
@@ -1008,13 +1008,13 @@ module Make (Io : IO) = struct
     send :
       ?timeout:float ->
       ?attempts:int ->
-      Openapi_runtime.http_request ->
+      Openapi_runner.http_request ->
       (Gcloud_runtime.raw, string) result Io.t;
     now : unit -> float;
   }
 
   let make_http ~now ~run =
-    let send ?timeout ?(attempts = 3) (r : Openapi_runtime.http_request) =
+    let send ?timeout ?(attempts = 3) (r : Openapi_runner.http_request) =
       let meth =
         match r.meth with
         | "POST" -> `POST
@@ -1050,10 +1050,10 @@ module Make (Io : IO) = struct
               ?body ~idempotent:true ~response:Openapi_runtime.Raw ()
           in
           let retry =
-            Openapi_runtime.Retry.make ~max_retries:(max 0 (attempts - 1)) ()
+            Openapi_runner.Retry.make ~max_retries:(max 0 (attempts - 1)) ()
           in
           let* r = run ~timeout ~retry op in
-          let rec response : Openapi_runtime.error -> _ = function
+          let rec response : Openapi_runner.error -> _ = function
             | Status { status; body; _ } | Unexpected { status; body; _ } ->
                 Ok { Gcloud_runtime.status; headers = []; body }
             | Api { status; _ } ->

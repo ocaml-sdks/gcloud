@@ -191,7 +191,7 @@ end
 module Cloud_sql_instance : sig
   type t = {
     instances : string list;
-        (** A list of Cloud SQL instance connection names. Cloud Run uses these to establish connections to the specified Cloud SQL instances. While the SQL instance name itself is unique within a project, the full connection name requires the location for proper routing. Format: [{project}:{location}:{instance}] Example: [my-project:us-central1:my-instance] You can find this value on the instance's {b Overview} page in the Google Cloud console or by using the following [gcloud] command: [sh gcloud sql instances describe INSTANCE_NAME \\ --format='value(connectionName)' ] Visit https://cloud.google.com/sql/docs/mysql/connect-run for more information on how to connect Cloud SQL and Cloud Run. *)
+        (** A list of Cloud SQL instance connection names. Cloud Run uses these to establish connections to the specified Cloud SQL instances. While the SQL instance name itself is unique within a project, the full connection name requires the location for proper routing. Format: [{project}:{location}:{instance}] Example: [my-project:us-central1:my-instance] You can find this value on the instance's {b Overview} page in the Google Cloud console or by using the following [gcloud] command: [sh gcloud sql instances describe INSTANCE_NAME \ --format='value(connectionName)' ] Visit https://cloud.google.com/sql/docs/mysql/connect-run for more information on how to connect Cloud SQL and Cloud Run. *)
   }
 
   val jsont : t Jsont.t

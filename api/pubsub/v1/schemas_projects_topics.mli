@@ -245,7 +245,7 @@ end
 @canonical Gcloud_pubsub_v1.Text_format *)
 module Text_format : sig
   type t = {
-    delimiter : string option;  (** Optional. When unset, '\\n' is used. *)
+    delimiter : string option;  (** Optional. When unset, '\n' is used. *)
   }
 
   val jsont : t Jsont.t

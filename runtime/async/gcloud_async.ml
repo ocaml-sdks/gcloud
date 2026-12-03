@@ -19,7 +19,7 @@ module Auth = Gcloud_auth.Make (Io)
 let result f =
   Deferred.map (Monitor.try_with ~extract_exn:true f) ~f:(function
     | Ok v -> Ok v
-    | Error (Openapi_runtime.Error e) -> Error e
+    | Error (Openapi_runner.Error e) -> Error e
     | Error e -> raise e)
 
 let http ?timeout ?log ?user_agent ?(now = R.now) () =
@@ -27,7 +27,7 @@ let http ?timeout ?log ?user_agent ?(now = R.now) () =
       let timeout = match t with Some _ -> t | None -> timeout in
       result (fun () ->
           R.run ?timeout ~retry ?log ?user_agent
-            ~auth:(Openapi_runtime.Headers []) op))
+            ~auth:(Openapi_runner.Headers []) op))
 
 module Client = struct
   type credentials =
@@ -70,7 +70,7 @@ module Client = struct
       allow_http;
       runner =
         R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
-          (Openapi_runtime.Headers []);
+          (Openapi_runner.Headers []);
       credentials = Provider c;
       quota_project = None;
       project;
@@ -268,8 +268,8 @@ module Media = struct
       let config = R.Client.config client.runner in
       let auth =
         match config.auth with
-        | Openapi_runtime.Token _ when not credentials ->
-            Openapi_runtime.Headers []
+        | Openapi_runner.Token _ when not credentials ->
+            Openapi_runner.Headers []
         | a -> a
       in
       let runner = R.Client.of_config { config with base_url = None; auth } in
@@ -279,9 +279,9 @@ module Media = struct
             (* So that a provider renews its token. *)
             if r.status = 401 && credentials then
               raise
-                (Openapi_runtime.Error
+                (Openapi_runner.Error
                    (fst
-                      (Openapi_runtime.Retry.failure
+                      (Openapi_runner.Retry.failure
                          ~rules:Gcloud_runtime.retry_rules ~now:(R.now ())
                          ~headers:r.headers ~status:r.status r.body)))
             else r)

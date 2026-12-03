@@ -11,7 +11,7 @@ module Locations = Ex.Projects.Locations
 
 (* As a runner sends it: to the base URL given, else the operation's. *)
 let to_http ?base_url ~auth (op : _ Gcloud_runtime.op) =
-  Openapi_runtime.to_http ~auth
+  Openapi_runner.to_http ~auth
     ~base_url:
       (Option.get
          (Openapi_runtime.request_base_url ?override:base_url ~default:None op))
@@ -396,13 +396,13 @@ module Sync = struct
 
   let run ?timeout:_ ?idempotent:_ () op =
     let status, headers, body = send op in
-    match Openapi_runtime.of_http ~headers op ~status body with
+    match Openapi_runner.of_http ~headers op ~status body with
     | Ok v -> v
     | Error e -> raise (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e))
 
   let sleep () _ = ()
   let now () = 0.
-  let retry_policy () = Openapi_runtime.Retry.default
+  let retry_policy () = Openapi_runner.Retry.default
 
   let exchange ?timeout:_ ~credentials:_ () op =
     let status, headers, body = send op in
@@ -584,7 +584,7 @@ let () =
     | op -> (
         print_string (what ^ ": ");
         match
-          Openapi_runtime.to_http ~base_url:"https://x/" ~auth:(Headers []) op
+          Openapi_runner.to_http ~base_url:"https://x/" ~auth:(Headers []) op
         with
         | r -> print_endline (Option.value ~default:"(no body)" r.body))
     | exception Invalid_argument m ->

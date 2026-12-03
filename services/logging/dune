@@ -1,0 +1,8 @@
+; Cloud Logging: entries, a batching writer, structured logs on stdout,
+; reading, the monitored resource; a functor over the runners (instances
+; in lwt/, eio/, async/). logs/: a Logs reporter, where logs is installed.
+
+(library
+ (name gcloud_logging)
+ (public_name gcloud-services.logging)
+ (libraries gcloud.runtime gcloud-api.logging.v2 jsont jsont.bytesrw ptime))

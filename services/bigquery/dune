@@ -1,0 +1,7 @@
+; BigQuery: queries, typed rows, datasets and tables, loading, jobs; a
+; functor over the runners (instances in lwt/, eio/, async/).
+
+(library
+ (name gcloud_bigquery)
+ (public_name gcloud-services.bigquery)
+ (libraries gcloud.runtime gcloud.media gcloud-api.bigquery.v2 jsont ptime))

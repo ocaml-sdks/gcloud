@@ -1,0 +1,5 @@
+(library
+ (name gcloud_bigquery_async)
+ (public_name gcloud-services-async.bigquery)
+ (optional)
+ (libraries gcloud_bigquery gcloud.runtime gcloud-async async_kernel core))

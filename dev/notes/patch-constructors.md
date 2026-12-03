@@ -257,3 +257,30 @@ wall, under other load.
 - Layers: BigQuery's, Pub/Sub's, Secret Manager's and Logging's update
   nothing by merge patch (Secret Manager's `update_labels` uses the mask):
   nothing to convert.
+
+## Checks of the move to openapi-gen's constructors (2026-12-03)
+
+Built against openapi-gen `a3214d6` (branch `patch-omit`, local, not yet
+on GitHub; its own `dune build @runtest` passes on 5.4), every command
+under a cgroup limit and a timeout:
+
+- `gen/test/patch`: the JSON bodies of every former case unchanged; the
+  interface excerpt differs by openapi-gen's docs and `patch_read_only`;
+  new cases: the schema `Patch` (members `patch`, `self`, `jsont`), and
+  `Pong.etag` through `Ping` (sent, see above).
+- `gen/gen-api.sh` twice: the same tree; signatures as above.
+- The 27 documents of the APIs of `Profile_google.merge_patch` generated
+  with the former and the new generator: 580 merge-patch methods and
+  1,761 patch types in 24 documents for both; the `.mli` files, docs
+  dropped, differ only by 1,761 `val patch_read_only`; the read-only
+  paths of `patch_of` the same in all 1,761 modules (486 non-empty, 121
+  with nested paths). Compiled: the 18 of them that are not Compute, and
+  compute `alpha` (Drive's `files.update_media` takes `File.patch`).
+- OCaml 5.4, a fresh build directory, cache disabled: `@default
+  @runtest` (46 test outputs), `@doc` (0 warnings), `@fmt`. OCaml 4.14
+  (`4.14.2` switch, nothing installed): the 4.14 packages, `@install
+  @runtest` (24 test outputs).
+- Live (project of the check, user credentials): `checks/live_api` with
+  `GCLOUD_CHECK_PARTS=storage,bigquery` and `checks/services/storage`,
+  Lwt and Eio: 0 failures, all passed; no `gcloud-ocaml-check-*`
+  resource left.

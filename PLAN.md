@@ -550,8 +550,9 @@ checked with user credentials on a personal project, emulators and fakes.
 - **`fields` (partial responses):** conflicts with typed decoding of required members; with
   lenient decoding it works. Expose it as a client or per-call setting?
 - **OCaml version:** the generated code and core need no effects; support 4.14 for Lwt and Async
-  users, as considered for smaws (§2.3)? Today 5.1, the `openapi-*` packages' bound; 4.14 is the
-  target for every package but the Eio ones; what stands in the way: `dev/RELEASE.md`.
+  users, as considered for smaws (§2.3)? Today 5.1, the `openapi-*` packages' bound; upstream will
+  support 4.14 on the Lwt side (decided 2026-12-03), the target then for gcloud's non-Eio,
+  non-Async packages; what stands in the way: `dev/RELEASE.md`.
 - **Relation to `gapi-ocaml`:** read (`dev/notes/gapi-ocaml.md`). Blocking curl, a generator
   its README calls experimental, no application default credentials: sharing code is not
   realistic.

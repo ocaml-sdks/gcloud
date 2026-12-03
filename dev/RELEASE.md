@@ -82,19 +82,27 @@ None before openapi-gen: every package depends on `openapi-runtime`
 ## Open decisions (recommendations)
 
 1. **OCaml lower bound.** Now 5.1, the bound of every `openapi-*`
-   package (core and async ≥ v0.17 need 5.1 too; eio needs 5). Target:
-   4.14 for every package but `gcloud-eio` and `gcloud-services-eio`, once
-   openapi-gen allows it (being assessed upstream). What stands in the way
-   in this repository (found by comparing the uses of the standard library
-   with OCaml 4.14.1's interfaces, the `eliom` switch; not compiled with
-   4.14):
-   - `Domain.DLS` for the random state: `runtime/gcloud_runtime.ml` (the
-     key and the jitter), `runtime/media/gcloud_media.ml` (upload
-     boundaries), `services/bigquery/gcloud_bigquery.ml` (request and job
-     ids, two uses), `services/logging/gcloud_logging.ml` (insert ids):
-     a `Random.State.t` per domain where domains exist, a global one
-     otherwise (a small compatibility module, or `Random.State.make_self_init`
-     per use);
+   package. Upstream (decided 2026-12-03, on a branch, not pushed):
+   openapi-gen will support 4.14 on the Lwt side only (`openapi-runtime`,
+   `openapi-gen`, generated code, `openapi-lwt` with its curl, cohttp and
+   js backends); `openapi-async` and `openapi-eio` stay at 5.1. The
+   matching target here: 4.14 for `gcloud`, `gcloud-lwt`,
+   `gcloud-auth-service-account`, the `gcloud-api-*` packages,
+   `gcloud-gen`, `gcloud-services` and `gcloud-services-lwt`; 5.1 for
+   `gcloud-async`, `gcloud-eio`, `gcloud-services-async` and
+   `gcloud-services-eio`. The packages shared by all runners (`gcloud`,
+   `gcloud-services`, the generated APIs) must then compile with 4.14
+   although Eio and Async users are on 5.x, and CI needs a 4.14 job for
+   that set. What stands in the way, for that set only (found by comparing
+   the uses of the standard library with OCaml 4.14.1's interfaces, the
+   `eliom` switch; not compiled with 4.14; nothing rewritten):
+   - `Domain.DLS.get rng` (`Openapi_runtime.rng`, a `Domain.DLS` key),
+     five uses: `runtime/gcloud_runtime.ml` (retry jitter),
+     `runtime/media/gcloud_media.ml` (multipart boundaries),
+     `services/bigquery/gcloud_bigquery.ml` (two: request and job ids),
+     `services/logging/gcloud_logging.ml` (insert ids). Upstream will stop
+     exposing `Domain.DLS` (likely `val rng : unit -> Random.State.t`):
+     they become `rng ()` when the pin moves;
    - `Mutex` from the standard library (5.0; in the `threads` library in
      4.14): `runtime/gcloud_runtime.ml`; `Mutex.protect` (5.1):
      `runtime/auth/service_account/gcloud_auth_service_account.ml`;
@@ -103,12 +111,12 @@ None before openapi-gen: every package depends on `openapi-runtime`
    - the tests' fake servers run in a `Domain` (`Domain.spawn`/`join`:
      `test/auth/fake_server.ml`, `test/io/fake_api.ml`,
      `test/media/fake_gcs.ml`, which also uses `Mutex.protect`): threads
-     instead;
-   - dependencies: jsont, bytesrw, lwt, logs, cmarkit, mirage-crypto-rng
-     ≥ 4.14; ptime, yojson, x509, mirage-crypto-pk, curl older; core and
-     async v0.16 (4.14) but not v0.17 (5.1); eio, tls-eio: 5.
-   Recommendation: keep 5.1 for 0.1.0; lower to 4.14 in a later release
-   if openapi-gen does, with CI on 4.14 for the non-Eio packages.
+     instead (they serve the Lwt tests too);
+   - dependencies of that set: jsont, bytesrw, lwt, logs, cmarkit,
+     mirage-crypto-rng ≥ 4.14; ptime, yojson, x509, mirage-crypto-pk,
+     curl, cohttp-lwt-unix older; js_of_ocaml ≥ 6.4 (4.14 supported).
+   Recommendation: 5.1 for 0.1.0 unless the upstream branch lands first;
+   then 4.14 for that set, with the 4.14 CI job.
 2. **Repository and package names.** `github.com/vouillon/gcloud`
    (assumed, by analogy with `vouillon/cloudflare`); packages `gcloud`,
    `gcloud-<runner>`, `gcloud-services*`, `gcloud-gen`, and

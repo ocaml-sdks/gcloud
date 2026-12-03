@@ -317,10 +317,10 @@ module type S = sig
 
   val flush : writer -> unit io
   (** Send what is buffered now, and wait for it (failures are reported to
-      [on_error]). *)
+      [on_error]); not for what is written meanwhile (by other fibres). *)
 
   val close : writer -> unit io
-  (** {!flush}; entries written after are dropped (reported). *)
+  (** Entries written from now on are dropped (reported); then {!flush}. *)
 
   (** {2 Reading}
 

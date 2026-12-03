@@ -26,6 +26,7 @@ let () =
         module Lg = Gcloud_logging_eio
 
         let with_switch f = Eio.Switch.run f
+        let spawn sw f = Eio.Fiber.fork ~sw f
 
         let entries lg ~filter =
           List.of_seq (Gcloud_logging_eio.entries ~filter ~page_size:1 lg)

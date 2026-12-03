@@ -820,7 +820,11 @@ module Make (R : RUNNER) = struct
       wait_until c pred
 
   module Publisher = struct
-    type item = { message : outgoing; answer : string R.resolver }
+    type item = {
+      message : outgoing;
+      answer : string R.resolver;
+      epoch : int;  (** The flushes before it. *)
+    }
 
     type t = {
       batches : item Batching.t;
@@ -831,7 +835,10 @@ module Make (R : RUNNER) = struct
       scope : R.scope;
       mutable name : string option;
       mutable closed : bool;
-      idle : cond;
+      idle : cond;  (** Broadcast as batches finish. *)
+      mutable epoch : int;
+      unsettled : (int, int) Hashtbl.t;
+          (** Messages added and not yet answered, by epoch. *)
     }
 
     let create ?(settings = Batching.default) ?project client topic =
@@ -846,6 +853,8 @@ module Make (R : RUNNER) = struct
             name = None;
             closed = false;
             idle = cond ();
+            epoch = 0;
+            unsettled = Hashtbl.create 7;
           })
 
     let topic t =
@@ -855,6 +864,12 @@ module Make (R : RUNNER) = struct
           let* n = resolve ?project:t.project t.client topic_name t.topic in
           t.name <- Some n;
           R.return n
+
+    let settle t i r =
+      R.resolve i.answer r;
+      match Hashtbl.find_opt t.unsettled i.epoch with
+      | Some n when n > 1 -> Hashtbl.replace t.unsettled i.epoch (n - 1)
+      | _ -> Hashtbl.remove t.unsettled i.epoch
 
     let rec pump t =
       match Batching.next t.batches with
@@ -877,18 +892,19 @@ module Make (R : RUNNER) = struct
       let ok =
         match r with
         | Ok ids when List.length ids = List.length b.items ->
-            List.iter2 (fun i id -> R.resolve i.answer (Ok id)) b.items ids;
+            List.iter2 (fun i id -> settle t i (Ok id)) b.items ids;
             true
         | Ok _ ->
             let e = Failure "Gcloud_pubsub: a publish answered too few ids" in
-            List.iter (fun i -> R.resolve i.answer (Error e)) b.items;
+            List.iter (fun i -> settle t i (Error e)) b.items;
             false
         | Error e ->
-            List.iter (fun i -> R.resolve i.answer (Error e)) b.items;
+            List.iter (fun i -> settle t i (Error e)) b.items;
             false
       in
       let dropped = Batching.finished t.batches b ~ok in
-      List.iter (fun i -> R.resolve i.answer (Error (Paused b.key))) dropped;
+      List.iter (fun i -> settle t i (Error (Paused b.key))) dropped;
+      broadcast t.idle;
       pump t;
       R.return ()
 
@@ -898,10 +914,15 @@ module Make (R : RUNNER) = struct
        else
          let key = message.ordering_key in
          match
-           Batching.add t.batches ~key ~size:(size message) { message; answer }
+           Batching.add t.batches ~key ~size:(size message)
+             { message; answer; epoch = t.epoch }
          with
          | Refused e -> R.resolve answer (Error e)
          | Added { timer } ->
+             Hashtbl.replace t.unsettled t.epoch
+               (1
+               + Option.value ~default:0 (Hashtbl.find_opt t.unsettled t.epoch)
+               );
              Option.iter
                (fun id ->
                  R.spawn t.scope (fun () ->
@@ -915,10 +936,15 @@ module Make (R : RUNNER) = struct
 
     let resume t key = Batching.resume t.batches key
 
+    (* What was added before the call, not what others add meanwhile
+       (review 2, finding 5): the epochs up to the call's. *)
     let flush t =
+      let e = t.epoch in
+      t.epoch <- e + 1;
       Batching.flush t.batches;
       pump t;
-      wait_until t.idle (fun () -> Batching.idle t.batches)
+      wait_until t.idle (fun () ->
+          not (Hashtbl.fold (fun k _ acc -> acc || k <= e) t.unsettled false))
 
     let close t =
       t.closed <- true;

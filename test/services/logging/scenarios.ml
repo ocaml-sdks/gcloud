@@ -30,6 +30,9 @@ module type RUNNER = sig
   val with_switch : (switch -> 'a io) -> 'a io
   (** Background work of the writers, ended before the result. *)
 
+  val spawn : switch -> (unit -> unit io) -> unit
+  (** In the background. *)
+
   val entries : Lg.t -> filter:string -> L.Entry.t list io
   (** Through the instance's stream. *)
 end
@@ -123,6 +126,39 @@ module Make (R : RUNNER) = struct
     show_writes server;
     List.iter (pr "  on_error: %s") (List.rev !failures);
     (* Entries get an insert id and a timestamp: batches are retried. *)
+    R.return ()
+
+  (* Review 2, finding 5: flush returns once what was written before the
+     call is sent, while another fibre keeps adding (every 5 ms, 200 at
+     most; each request takes 20 ms). *)
+  let flush_busy server lg =
+    pr "== %s: flush while another fibre adds" R.name;
+    Fake_api.set_handler server (fun _ ->
+        Unix.sleepf 0.02;
+        ok);
+    let* () =
+      R.with_switch (fun sw ->
+          let w =
+            R.Lg.writer ~config:{ L.Batch.default with delay = 0.05 } lg sw
+          in
+          let stop = ref false and n = ref 0 in
+          let rec loop () =
+            if !stop || !n >= 200 then R.return ()
+            else (
+              incr n;
+              R.Lg.add w (L.Entry.text "x");
+              let* () = R.sleep 0.005 in
+              loop ())
+          in
+          R.spawn sw loop;
+          let* () = R.sleep 0.1 in
+          R.Lg.add w (L.Entry.text "before");
+          let* () = R.Lg.flush w in
+          pr "  flush returned while the other fibre still added: %b" (!n < 200);
+          stop := true;
+          R.Lg.close w)
+    in
+    Fake_api.clear server;
     R.return ()
 
   let failing server lg =
@@ -323,6 +359,7 @@ module Make (R : RUNNER) = struct
     in
     let* () = direct server lg in
     let* () = writer server lg in
+    let* () = flush_busy server lg in
     let* () = failing server lg in
     let* () = overflow server lg in
     let* () = reading server lg in

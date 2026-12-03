@@ -53,6 +53,9 @@ pending bytes before flush: 156
 flushed at 0.05 s (delay 10): 3 ok; pending bytes 0
 close sends the last: ok; after: Closed
 4 messages of 128 bytes, 200 at most: 3 Overflow, 1 ok
+== publisher: flush while another fibre publishes
+flush called at 0.10 s returned before publishing stopped (5 s); the message before it: ok, when flush returned
+then: 1000 ok
 == subscriber: concurrency, acks
 50 messages, 5 at once, 0.5 s each: received 50, acked 50, nacked 0, handled 50, failed 0, extensions 5, max running 5; done at 5.5 s; unacked 0
 == subscriber: lease extension

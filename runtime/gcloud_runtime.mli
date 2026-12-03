@@ -522,7 +522,7 @@ module type RUNNER = sig
     client ->
     'a op ->
     'a io
-  (** Fails with {!Error}. [retry]: instead of the client's policy. *)
+  (** Fails with {!Gcloud_runtime.exception-Error}. [retry]: instead of the client's policy. *)
 
   val sleep : client -> float -> unit io
   val now : client -> float

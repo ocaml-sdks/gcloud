@@ -1,0 +1,87 @@
+== Eio: a query done at once, with parameters
+  job p:EU.j1, 3 rows of 3, bytes billed 0, statement SELECT, more pages: false
+  warnings: 1, cache hit true
+    {n: 0, s: NULL, ts: 2023-11-14T22:13:20.000000Z}
+    {n: 1, s: "r1", ts: 2023-11-14T22:13:20.000001Z}
+    {n: 2, s: NULL, ts: 2023-11-14T22:13:20.000002Z}
+  > POST /bigquery/v2/projects/p/queries  query="SELECT @x" useLegacySql=false parameterMode="NAMED" queryParameters=[{"name":"x","parameterType":{"type":"INT64"},"parameterValue":{"value":"1"}}] defaultDataset={"datasetId":"ds","projectId":"other"} maximumBytesBilled="1000" labels={"k":"v"} maxResults=5 timeoutMs=10000 formatOptions={"useInt64Timestamp":true} requestId:36 chars
+== Eio: a slow job (jobComplete false twice), then pages
+  job p:EU.j1, 3 rows of 7, bytes billed 10485760, statement SELECT, more pages: true
+  through the stream: 7 rows
+    {n: 0, s: NULL, ts: 2023-11-14T22:13:20.000000Z}
+    {n: 1, s: "r1", ts: 2023-11-14T22:13:20.000001Z}
+    {n: 2, s: NULL, ts: 2023-11-14T22:13:20.000002Z}
+    {n: 3, s: "r3", ts: 2023-11-14T22:13:20.000003Z}
+    {n: 4, s: NULL, ts: 2023-11-14T22:13:20.000004Z}
+    {n: 5, s: "r5", ts: 2023-11-14T22:13:20.000005Z}
+    {n: 6, s: NULL, ts: 2023-11-14T22:13:20.000006Z}
+  > POST /bigquery/v2/projects/p/queries  timeoutMs=2000 maxResults=3
+  > GET /bigquery/v2/projects/p/queries/j1?formatOptions.useInt64Timestamp=true&location=EU&maxResults=3&timeoutMs=2000
+  > GET /bigquery/v2/projects/p/queries/j1?formatOptions.useInt64Timestamp=true&location=EU&maxResults=3&timeoutMs=2000
+  > GET /bigquery/v2/projects/p/queries/j1?formatOptions.useInt64Timestamp=true&location=EU&maxResults=3&timeoutMs=2000
+  > GET /bigquery/v2/projects/p/jobs/j1?location=EU
+  > GET /bigquery/v2/projects/p/queries/j1?formatOptions.useInt64Timestamp=true&location=EU&maxResults=3&pageToken=A
+  > GET /bigquery/v2/projects/p/queries/j1?formatOptions.useInt64Timestamp=true&location=EU&maxResults=3&pageToken=B
+== Eio: a page token sent back
+  Gcloud_runtime.Error: pages: the next page token "A" was already sent
+  > POST /bigquery/v2/projects/p/queries
+  > GET /bigquery/v2/projects/p/queries/j1?formatOptions.useInt64Timestamp=true&location=EU&pageToken=A
+== Eio: a job failing while polled
+  Job_failed: BigQuery job p:EU.j1 failed: late failure (invalidQuery, at query)
+              and this (other)
+  > POST /bigquery/v2/projects/p/queries
+  > GET /bigquery/v2/projects/p/queries/j1?formatOptions.useInt64Timestamp=true&location=EU&timeoutMs=10000
+  > GET /bigquery/v2/projects/p/jobs/j1?location=EU
+== Eio: refused at once (400 from jobs.query)
+  Gcloud_runtime.Error: HTTP 400 X: Syntax error (invalidQuery)
+  > POST /bigquery/v2/projects/p/queries
+== Eio: a deadline
+  Operation_timeout p:EU.j1
+== Eio: a dry run
+  1234 bytes, schema x INT64, SELECT
+  > POST /bigquery/v2/projects/p/queries  dryRun=true useLegacySql=false
+== Eio: insertAll, rows refused
+  row 1: invalid
+  row 0: stopped
+  > POST /bigquery/v2/projects/p/datasets/d/tables/t/insertAll  rows=[{"insertId":"a","json":{"n":"1"}},{"insertId":"b","json":{"n":"x"}}]
+  > POST /bigquery/v2/projects/p/datasets/d/tables/t/insertAll  rows=[{"insertId":"a","json":{"n":"1"}},{"insertId":"b","json":{"n":"x"}}]
+== Eio: insertAll without insert ids: not retried
+  Gcloud_runtime.Error: HTTP 503: try again
+  > POST /bigquery/v2/projects/p/datasets/d/tables/t/insertAll
+== Eio: a load job from a string (multipart upload), waited for
+  upload: multipart/related; bounda..., body with the job and the data
+  the data in it: true; NEWLINE_DELIMITED_JSON: true; CREATE_IF_NEEDED: true
+  job p:EU.load1: DONE, 2 rows
+  > POST /upload/bigquery/v2/projects/p/jobs?uploadType=multipart
+  > GET /bigquery/v2/projects/p/jobs/load1?location=EU
+  > GET /bigquery/v2/projects/p/jobs/load1?location=EU
+== Eio: a load job whose insertion answers 409 (a retry's): read back
+  Job_failed: BigQuery job p:EU.load1 failed: bad row (invalid)
+  > POST /bigquery/v2/projects/p/jobs
+  > GET /bigquery/v2/projects/p/jobs/load1?location=EU
+  > GET /bigquery/v2/projects/p/jobs/load1?location=EU
+== Eio: datasets and tables, tabledata.list in pages
+  missing dataset: None
+  dataset d: location EU
+  2 datasets over 2 pages
+  5 rows (total 5)
+  > GET /bigquery/v2/projects/p/datasets/missing
+  > GET /bigquery/v2/projects/p/datasets/d
+  > POST /bigquery/v2/projects/p/datasets  datasetReference={"datasetId":"d","projectId":"p"} location="EU" labels={"a":"b"} defaultTableExpirationMs="3600000"
+  > GET /bigquery/v2/projects/p/datasets
+  > GET /bigquery/v2/projects/p/datasets?pageToken=N
+  > POST /bigquery/v2/projects/p/datasets/d/tables  tableReference={"datasetId":"d","projectId":"p","tableId":"t"} schema={"fields":[{"mode":"NULLABLE","name":"n","type":"INT64"},{"mode":"REQUIRED","name":"s","type":"STRING"}]} expirationTime="1893456000000"
+  > GET /bigquery/v2/projects/p/datasets/d/tables/t
+  > GET /bigquery/v2/projects/p/datasets/d/tables/t/data?formatOptions.useInt64Timestamp=true&maxResults=2
+  > GET /bigquery/v2/projects/p/datasets/d/tables/t/data?formatOptions.useInt64Timestamp=true&maxResults=2&pageToken=P2
+  > GET /bigquery/v2/projects/p/datasets/d/tables/t/data?formatOptions.useInt64Timestamp=true&maxResults=2&pageToken=P3
+  > DELETE /bigquery/v2/projects/p/datasets/d/tables/t
+  > DELETE /bigquery/v2/projects/p/datasets/d?deleteContents=true
+== Eio: wait_job (two polls) and cancel_job
+  Job_failed: BigQuery job p:asia-northeast1.x1 failed: Job execution was cancelled (stopped)
+  > POST /bigquery/v2/projects/p/jobs/x1/cancel?location=asia-northeast1
+  > GET /bigquery/v2/projects/p/jobs/x1?location=asia-northeast1
+  > GET /bigquery/v2/projects/p/jobs/x1?location=asia-northeast1
+  > GET /bigquery/v2/projects/p/jobs/x1?location=asia-northeast1
+== Eio: wait_job's deadline
+  Operation_timeout p:asia-northeast1.x1

@@ -1,0 +1,73 @@
+; The BigQuery layer offline: its pure part against real responses
+; (fixtures/, anonymised), and its operations against a local fake of the
+; API (test/io's fake_api), with Lwt, Eio and Async (the same scenarios,
+; the same output).
+
+(test
+ (name test_values)
+ (modules test_values)
+ (package gcloud-services)
+ (deps
+  (glob_files fixtures/*.json))
+ (libraries
+  gcloud_bigquery
+  gcloud.runtime
+  gcloud-api.bigquery.v2
+  jsont
+  jsont.bytesrw))
+
+(library
+ (name bigquery_scenarios)
+ (modules scenarios)
+ (libraries
+  fake_api
+  gcloud_bigquery
+  gcloud.runtime
+  gcloud-api.bigquery.v2
+  jsont
+  jsont.bytesrw))
+
+(test
+ (name test_bigquery_lwt)
+ (modules test_bigquery_lwt)
+ (package gcloud-services-lwt)
+ (libraries
+  bigquery_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-lwt
+  gcloud_bigquery_lwt
+  openapi-runtime
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(test
+ (name test_bigquery_eio)
+ (modules test_bigquery_eio)
+ (package gcloud-services-eio)
+ (libraries
+  bigquery_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-eio
+  gcloud_bigquery_eio
+  openapi-runtime
+  eio
+  eio_main))
+
+(test
+ (name test_bigquery_async)
+ (modules test_bigquery_async)
+ (package gcloud-services-async)
+ (libraries
+  bigquery_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud_bigquery
+  gcloud-async
+  gcloud_bigquery_async
+  openapi-runtime
+  async_kernel
+  async_unix
+  core))

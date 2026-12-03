@@ -1,0 +1,415 @@
+{
+ "kind": "bigquery#queryResponse",
+ "schema": {
+  "fields": [
+   {
+    "name": "b",
+    "type": "BOOLEAN",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "b_null",
+    "type": "BOOLEAN",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "i",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "i_min",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "f",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "f_nan",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "f_inf",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "f_ninf",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "f_big",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "f_tenth",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "n",
+    "type": "NUMERIC",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "bn",
+    "type": "BIGNUMERIC",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "s",
+    "type": "STRING",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "byt",
+    "type": "BYTES",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "ts",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "ts_neg",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "d",
+    "type": "DATE",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "t",
+    "type": "TIME",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "dt",
+    "type": "DATETIME",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "g",
+    "type": "GEOGRAPHY",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "j",
+    "type": "JSON",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "iv",
+    "type": "INTERVAL",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "iv_neg",
+    "type": "INTERVAL",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "r_date",
+    "type": "RANGE",
+    "mode": "NULLABLE",
+    "rangeElementType": {
+     "type": "DATE"
+    }
+   },
+   {
+    "name": "r_ts",
+    "type": "RANGE",
+    "mode": "NULLABLE",
+    "rangeElementType": {
+     "type": "TIMESTAMP"
+    }
+   },
+   {
+    "name": "r_dt",
+    "type": "RANGE",
+    "mode": "NULLABLE",
+    "rangeElementType": {
+     "type": "DATETIME"
+    }
+   },
+   {
+    "name": "arr",
+    "type": "INTEGER",
+    "mode": "REPEATED"
+   },
+   {
+    "name": "arr_empty",
+    "type": "STRING",
+    "mode": "REPEATED"
+   },
+   {
+    "name": "st",
+    "type": "RECORD",
+    "mode": "NULLABLE",
+    "fields": [
+     {
+      "name": "x",
+      "type": "INTEGER",
+      "mode": "NULLABLE"
+     },
+     {
+      "name": "y",
+      "type": "STRING",
+      "mode": "NULLABLE"
+     }
+    ]
+   },
+   {
+    "name": "arr_st",
+    "type": "RECORD",
+    "mode": "REPEATED",
+    "fields": [
+     {
+      "name": "x",
+      "type": "INTEGER",
+      "mode": "NULLABLE"
+     },
+     {
+      "name": "ys",
+      "type": "FLOAT",
+      "mode": "REPEATED"
+     }
+    ]
+   },
+   {
+    "name": "st_nullx",
+    "type": "RECORD",
+    "mode": "NULLABLE",
+    "fields": [
+     {
+      "name": "x",
+      "type": "INTEGER",
+      "mode": "NULLABLE"
+     }
+    ]
+   },
+   {
+    "name": "st_null",
+    "type": "RECORD",
+    "mode": "NULLABLE",
+    "fields": [
+     {
+      "name": "a",
+      "type": "INTEGER",
+      "mode": "NULLABLE"
+     }
+    ]
+   },
+   {
+    "name": "st_nested",
+    "type": "RECORD",
+    "mode": "NULLABLE",
+    "fields": [
+     {
+      "name": "b",
+      "type": "RECORD",
+      "mode": "NULLABLE",
+      "fields": [
+       {
+        "name": "c",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "jobReference": {
+  "projectId": "my-project",
+  "jobId": "job_0123456789abcdefghijkl",
+  "location": "US"
+ },
+ "totalRows": "1",
+ "rows": [
+  {
+   "f": [
+    {
+     "v": "true"
+    },
+    {
+     "v": null
+    },
+    {
+     "v": "42"
+    },
+    {
+     "v": "-9223372036854775808"
+    },
+    {
+     "v": "1.5"
+    },
+    {
+     "v": "NaN"
+    },
+    {
+     "v": "Infinity"
+    },
+    {
+     "v": "-Infinity"
+    },
+    {
+     "v": "1.0E300"
+    },
+    {
+     "v": "0.1"
+    },
+    {
+     "v": "123.456"
+    },
+    {
+     "v": "-1.23456789012345678901234567890123456789"
+    },
+    {
+     "v": "héllo \"q\""
+    },
+    {
+     "v": "AP8="
+    },
+    {
+     "v": "1704164645123456"
+    },
+    {
+     "v": "-1"
+    },
+    {
+     "v": "2024-01-02"
+    },
+    {
+     "v": "03:04:05.123456"
+    },
+    {
+     "v": "2024-01-02T03:04:05.123456"
+    },
+    {
+     "v": "POINT(1.5 2.5)"
+    },
+    {
+     "v": "{\"a\":[1,2,{\"b\":null}],\"big\":12345678901234567890}"
+    },
+    {
+     "v": "1-2 3 4:5:6.789"
+    },
+    {
+     "v": "0-0 -5 0:0:0"
+    },
+    {
+     "v": "[2024-01-01, UNBOUNDED)"
+    },
+    {
+     "v": "[1704067200000000, 1706745600000000)"
+    },
+    {
+     "v": "[UNBOUNDED, 2024-02-01T00:00:00)"
+    },
+    {
+     "v": [
+      {
+       "v": "1"
+      },
+      {
+       "v": "2"
+      },
+      {
+       "v": "3"
+      }
+     ]
+    },
+    {
+     "v": []
+    },
+    {
+     "v": {
+      "f": [
+       {
+        "v": "1"
+       },
+       {
+        "v": "a"
+       }
+      ]
+     }
+    },
+    {
+     "v": [
+      {
+       "v": {
+        "f": [
+         {
+          "v": "1"
+         },
+         {
+          "v": [
+           {
+            "v": "1.5"
+           },
+           {
+            "v": "2.5"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "v": {
+      "f": [
+       {
+        "v": null
+       }
+      ]
+     }
+    },
+    {
+     "v": null
+    },
+    {
+     "v": {
+      "f": [
+       {
+        "v": {
+         "f": [
+          {
+           "v": "1"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "totalBytesProcessed": "0",
+ "jobComplete": true,
+ "cacheHit": true,
+ "queryId": "job_0123456789abcdefghijkl",
+ "jobCreationReason": {
+  "code": "REQUESTED"
+ },
+ "totalBytesBilled": "0",
+ "location": "US",
+ "creationTime": "1796244008004",
+ "startTime": "1796244008024",
+ "endTime": "1796244008094",
+ "pageRowCount": "1",
+ "statementType": "SELECT"
+}

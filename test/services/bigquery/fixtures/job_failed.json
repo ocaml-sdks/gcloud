@@ -1,0 +1,57 @@
+{
+  "kind": "bigquery#job",
+  "etag": "AAAA",
+  "id": "my-project:US.job_0123456789abcdefghijkl",
+  "selfLink": "https://bigquery.googleapis.com/bigquery/v2/projects/my-project/jobs/job_0123456789abcdefghijkl?location=US",
+  "user_email": "someone@example.com",
+  "configuration": {
+    "query": {
+      "query": "SELECT ERROR('boom') AS x",
+      "destinationTable": {
+        "projectId": "my-project",
+        "datasetId": "_0123456789abcdef",
+        "tableId": "anon0123456789abcdef"
+      },
+      "writeDisposition": "WRITE_TRUNCATE",
+      "priority": "INTERACTIVE",
+      "useLegacySql": false
+    },
+    "jobType": "QUERY"
+  },
+  "jobReference": {
+    "projectId": "my-project",
+    "jobId": "job_0123456789abcdefghijkl",
+    "location": "US"
+  },
+  "statistics": {
+    "creationTime": "1796244055959",
+    "startTime": "1796244055981",
+    "endTime": "1796244056077",
+    "query": {
+      "totalSlotMs": "17",
+      "cacheHit": false,
+      "statementType": "SELECT"
+    },
+    "totalSlotMs": "17",
+    "finalExecutionDurationMs": "17"
+  },
+  "status": {
+    "errorResult": {
+      "reason": "invalidQuery",
+      "location": "query",
+      "message": "boom"
+    },
+    "errors": [
+      {
+        "reason": "invalidQuery",
+        "location": "query",
+        "message": "boom"
+      }
+    ],
+    "state": "DONE"
+  },
+  "principal_subject": "user:someone@example.com",
+  "jobCreationReason": {
+    "code": "REQUESTED"
+  }
+}

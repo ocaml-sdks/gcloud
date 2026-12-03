@@ -32,10 +32,12 @@ get_opt disabled: FAILED_PRECONDITION
 enabled: ENABLED
 destroyed: DESTROYED
 get_version 1: DESTROYED
-get_version latest: projects/p/secrets/s1/versions/2
-fold_versions: 2
-stream: projects/p/secrets/s1/versions/2 projects/p/secrets/s1/versions/1
+destroyed, the answer lost: DESTROYED
+destroying a destroyed version: DESTROYED
+get_version latest: projects/p/secrets/s1/versions/3
+fold_versions: 3
+stream: projects/p/secrets/s1/versions/3 projects/p/secrets/s1/versions/2 projects/p/secrets/s1/versions/1
 == delete
 again: NOT_FOUND
 left: 0
-requests: 35
+requests: 43

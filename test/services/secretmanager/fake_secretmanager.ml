@@ -18,9 +18,12 @@ type secret = { mutable meta : V1.Secret.t; mutable versions : version list }
 type t = {
   secrets : (string, secret) Hashtbl.t;
   mutable corrupt : bool;  (** Access answers a wrong CRC32C. *)
+  mutable lose : string option;
+      (** The next request of this verb is performed, its answer lost
+          (503). *)
 }
 
-let create () = { secrets = Hashtbl.create 7; corrupt = false }
+let create () = { secrets = Hashtbl.create 7; corrupt = false; lose = None }
 
 let encode c v =
   match Jsont_bytesrw.encode_string c v with Ok s -> s | Error e -> failwith e
@@ -197,7 +200,7 @@ let handle t (r : F.request) =
                              ())
                         ()))
           | Some x, "POST", ("enable" | "disable" | "destroy") ->
-              if x.state = DESTROYED && verb <> "destroy" then
+              if x.state = DESTROYED then
                 error 400 "destroyed" "FAILED_PRECONDITION"
               else (
                 x.state <-
@@ -205,6 +208,9 @@ let handle t (r : F.request) =
                   | "enable" -> ENABLED
                   | "disable" -> DISABLED
                   | _ -> DESTROYED);
-                F.json (version_json name x))
+                if t.lose = Some verb then (
+                  t.lose <- None;
+                  error 503 "unavailable" "UNAVAILABLE")
+                else F.json (version_json name x))
           | _ -> error 400 "bad request" "INVALID_ARGUMENT"))
   | _ -> not_found ()

@@ -430,11 +430,28 @@ module Make (R : RUNNER) = struct
           ~body:(V1.Disable_secret_version_request.make ~etag ())
           ())
 
-  let destroy_version =
-    state_change (fun ~name ~etag ->
-        Versions.destroy ~name
-          ~body:(V1.Destroy_secret_version_request.make ~etag ())
-          ())
+  (* Retried: a retry whose first attempt went through finds the version
+     destroyed (or scheduled), FAILED_PRECONDITION (review 2, nit): it is
+     what was asked, read back. *)
+  let destroy_version ?project ?location ?etag client id version =
+    R.catch
+      (fun () ->
+        state_change
+          (fun ~name ~etag ->
+            Versions.destroy ~name
+              ~body:(V1.Destroy_secret_version_request.make ~etag ())
+              ())
+          ?project ?location ?etag client id version)
+      (fun e ->
+        if not (is_failed_precondition e) then R.fail e
+        else
+          let* (v : V1.Secret_version.t) =
+            get_version ?project ?location ~version client id
+          in
+          match v.state with
+          | DESTROYED -> R.return v
+          | DISABLED when v.scheduled_destroy_time <> None -> R.return v
+          | _ -> R.fail e)
 
   let list_versions_op ?project ?location ?filter ?page_size client id =
     let* parent = resolve ?project ?location client id in

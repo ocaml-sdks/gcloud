@@ -34,7 +34,7 @@
   > POST /v2/entries:list resourceNames=["projects/p"] filter="(x)" pageSize=1
   > POST /v2/entries:list resourceNames=["projects/p"] filter="(x)" pageSize=1 pageToken="T"
   > GET /v2/projects/p/logs 
-  > DELETE /v2/projects/p/logs/b%2Fc 
+  > DELETE /v2/projects/p/logs/b%252Fc 
 == Eio: resource detection
   nothing, no metadata server      global {project_id=p}
   nothing, a metadata server (GCE) gce_instance {project_id=md-project, instance_id=4242, zone=europe-west1-b}

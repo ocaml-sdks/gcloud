@@ -765,10 +765,10 @@ module Make (R : RUNNER) = struct
   let delete_log ?project t id =
     let* project = resolve ?project t in
     let name = full_log_name ~project id in
-    let op = V2.Projects.Logs.delete ~log_name:name () in
-    (* The generated path encodes the name's %2F again (path_reserved
-       encodes %): the name is already encoded. *)
-    R.run t.client { op with path = "/v2/" ^ name }
+    (* The name's %2F goes as %252F (path_reserved encodes %), which the
+       server decodes back to the name (live: checks/live_api, "log
+       names"). *)
+    R.run t.client (V2.Projects.Logs.delete ~log_name:name ())
 
   (* Resource detection *)
 

@@ -84,14 +84,16 @@ Cost: 14 entries, within the free allotment.
 
 ## Problems found
 
-- **`logs.delete` double encoding**: `Gcloud_logging_v2.Projects.Logs.delete
+- **`logs.delete` double encoding** (as first found): `Gcloud_logging_v2.Projects.Logs.delete
   ~log_name:"projects/p/logs/a%2Fb"` sends `/v2/projects/p/logs/a%252Fb`
-  (`Gcloud_runtime.path_reserved` encodes `%`), while the API wants the
-  log id percent-encoded inside the name (`a/b` cannot be sent as is).
-  Pinned in `test_logging_pure`; `delete_log` replaces the op's path.
-  Proposed: `path_reserved` keep `%XX` sequences (valid escapes) as they
-  are, as Google's Go client does for `{+name}` (not checked live for an
-  id with a slash).
+  (`path_reserved` encodes `%`). Not a bug (2026-12-03,
+  `generator-pass-2`): the server decodes the path once and gets the
+  name as documented, `a%2Fb`; live, both runners (`checks/live_api`,
+  "log names"), a log written as `PREFIX-la%2Fsub` is deleted at
+  `.../logs/PREFIX-la%252Fsub` (and another at `%2F`: the server takes
+  both). google-api-go-client's `logging/v2` sends the same (`{+logName}`
+  through its uritemplates, `%` encoded). `delete_log` now uses the
+  generated operation; `dev/notes/generator-pass-2.md`.
 - The proto3 presence rule makes `Log_entry.t` pleasant (plain `string`,
   maps), but an absent `trace` and an empty one are the same: the layer
   maps `""` to `None`.

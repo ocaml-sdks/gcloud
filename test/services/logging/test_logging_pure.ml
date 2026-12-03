@@ -137,7 +137,7 @@ let entries () =
   let op =
     V2.Projects.Logs.delete ~log_name:(L.log_name ~project:"p" "a/b") ()
   in
-  pr "  logs.delete of a/b sends the path %s (the %%2F encoded again)" op.path;
+  pr "  logs.delete of a/b sends the path %s (the name's %%2F as %%252F)" op.path;
   let op =
     V2.Projects.Logs.delete
       ~log_name:(L.log_name ~project:"p" "gcloud-ocaml-check-x")

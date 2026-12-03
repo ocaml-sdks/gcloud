@@ -18,7 +18,7 @@ val rows : t -> Gcloud_bigquery.page -> Gcloud_bigquery.Row.t Lwt_seq.t
     with the error of a page that cannot be fetched. *)
 
 (** What {!Gcloud_bigquery.Make} was given: [Gcloud_lwt.Runner],
-    [Gcloud_lwt.Media], and the project of the client's credentials (else
+    [Gcloud_lwt.Media], and the project of the client's credentials (else their quota project, else
     [GOOGLE_CLOUD_PROJECT]). *)
 module Runner :
   Gcloud_bigquery.RUNNER

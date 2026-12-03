@@ -10,7 +10,7 @@ val rows : t -> Gcloud_bigquery.page -> Gcloud_bigquery.Row.t Seq.t
     the exceptions). *)
 
 (** What {!Gcloud_bigquery.Make} was given: [Gcloud_eio.Runner],
-    [Gcloud_eio.Media], and the project of the client's credentials (else
+    [Gcloud_eio.Media], and the project of the client's credentials (else their quota project, else
     [GOOGLE_CLOUD_PROJECT]). *)
 module Runner :
   Gcloud_bigquery.RUNNER

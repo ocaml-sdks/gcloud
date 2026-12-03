@@ -5,7 +5,10 @@ module Runner = struct
 
   let project_id c =
     match Gcloud_async.Client.credentials c with
-    | Some cr -> Gcloud_async.Auth.project_id cr
+    | Some cr ->
+        Deferred.map (Gcloud_async.Auth.project_id cr) ~f:(function
+          | Some _ as p -> p
+          | None -> Gcloud_async.Auth.quota_project cr)
     | None -> return (Sys.getenv_opt "GOOGLE_CLOUD_PROJECT")
 
   type switch = unit

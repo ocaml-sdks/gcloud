@@ -3,7 +3,11 @@ module Runner = struct
 
   let project_id c =
     match Gcloud_lwt.Client.credentials c with
-    | Some cr -> Gcloud_lwt.Auth.project_id cr
+    | Some cr ->
+        Lwt.map
+          (function
+            | Some _ as p -> p | None -> Gcloud_lwt.Auth.quota_project cr)
+          (Gcloud_lwt.Auth.project_id cr)
     | None -> Lwt.return (Sys.getenv_opt "GOOGLE_CLOUD_PROJECT")
 
   type switch = unit

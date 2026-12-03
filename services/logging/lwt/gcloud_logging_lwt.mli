@@ -33,7 +33,7 @@ val entries :
     consumed ([Gcloud_lwt.items]). *)
 
 (** What {!Gcloud_logging.Make} was given: [Gcloud_lwt.Runner], the project
-    of the client's credentials (else [GOOGLE_CLOUD_PROJECT]),
+    of the client's credentials (else their quota project, else [GOOGLE_CLOUD_PROJECT]),
     [Lwt.async] and [Lwt.wait]. *)
 module Runner :
   Gcloud_logging.RUNNER

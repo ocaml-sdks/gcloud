@@ -26,7 +26,7 @@ val entries :
     consumed, in the consuming fiber ([Gcloud_eio.items]). *)
 
 (** What {!Gcloud_logging.Make} was given: [Gcloud_eio.Runner], the project
-    of the client's credentials (else [GOOGLE_CLOUD_PROJECT]),
+    of the client's credentials (else their quota project, else [GOOGLE_CLOUD_PROJECT]),
     [Eio.Fiber.fork] and [Eio.Promise]. *)
 module Runner :
   Gcloud_logging.RUNNER

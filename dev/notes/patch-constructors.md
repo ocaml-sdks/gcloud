@@ -1,0 +1,222 @@
+# Patch constructors (2026-12-03)
+
+PLAN 6.6's decision of 2026-12-03, implemented: the `PATCH` methods of
+APIs with merge-patch semantics take a patch built by a generated
+constructor of their body's schema; records for reading unchanged;
+`Gcloud_runtime.with_nulls` kept. Why `with_nulls` came first and what was
+rejected then: `generator-pass-2.md`, "PATCH bodies with null".
+
+## Which methods
+
+Discovery does not say which `PATCH` is a merge patch. The 523 documents
+of the Discovery directory (snapshot of December 2026; in parentheses the
+311 preferred versions):
+
+| | `PATCH` | `PUT` |
+|---|---:|---:|
+| all | 2,537 (1,081) | 429 (238) |
+| a `google-fieldmask` query parameter (`updateMask`) | 1,780 (857) | 10 (10) |
+| a field-mask member in the request (Pub/Sub's `UpdateTopicRequest`) | 41 (33) | 2 (2) |
+| no request body | 13 (1) | 4 (3) |
+| a body, no mask | 703 (190) | 413 (223) |
+
+PLAN's 875 "methods with `updateMask`" counted another way; here, 890
+preferred `PATCH` methods take a mask (857 + 33; 855 of them a parameter
+named `updateMask`), 902 with the `PUT`s.
+
+The 703 without mask are not all merge patches: proto-backed full
+replacements (Cloud Run's `jobs.patch`, `UpdateJob` without mask),
+`HttpBody` bodies (Healthcare's FHIR, Firebase Data Connect), request
+wrappers (Spanner's `updateDdl`, AlloyDB's `upgrade`, NetApp's
+`executeOntapPatch`), Fitness's `datasets.patch` ("does not use patch
+semantics"). "Supports patch semantics" in a description does not decide
+either: OS Login says it of a masked update.
+
+**Rule** (`Discovery.convert ~merge_patch`, `Profile_google.merge_patch`):
+the API is in the profile's table (or `gcloud-gen --merge-patch`), the
+method is `PATCH`, its request is a schema with members, and no field mask
+says what to change (no `google-fieldmask` parameter, no such member in
+the request). 580 methods in 24 documents (122 in 13 preferred); in the
+committed set 63: Storage 8 (`buckets`, `objects`, their ACLs,
+`managedFolders.update`, `anywhereCaches.update`, `rapidCaches.update`),
+Compute 52, BigQuery 3 (`datasets`, `tables`, `models`).
+
+The table, with the evidence:
+
+| API | Evidence |
+|---|---|
+| `storage` | live (labels, lifecycle, `cacheControl`, metadata keys: below) |
+| `bigquery` | live (labels, `defaultTableExpirationMs`: below); `tables.patch` says "patch semantics" |
+| `compute` | `backendServices.patch`: "the JSON merge patch format and processing rules" |
+| `sqladmin` | "This method supports patch semantics" |
+| `admin`, `calendar`, `dfareporting`, `drive`, `groupssettings`, `licensing`, `reseller`, `siteVerification`, `tasks`, `walletobjects` | the same phrase, which in these Apiary-era APIs points at Google's "Patch semantics" (performance guides: "To delete a field, ... set it to null"; arrays replaced) |
+
+Left out: Compute's 19 `PATCH` methods with `updateMask`
+(`securityPolicies.patch`'s mask names the members "to be cleared",
+`instanceSettings.patch`'s those "to be updated"): they keep their record.
+DNS, Gmail, Deployment Manager and the other Apiary-era APIs: their
+documents do not say it (`--merge-patch` adds an API). GKE (`container`,
+REST-first in `presence_excluded`) has no `PATCH` method.
+
+`PUT` (`update`) replaces the resource: a member left out and one sent
+`null` are both cleared, so the record is the right body; none changes.
+
+## What is generated
+
+For each schema reachable from such a body through object members (not
+through arrays or map values, sent whole): `type patch = private
+Jsont.json`, `patch_jsont`, `patch` and `patch_of`, in the schema's module.
+Storage:
+
+```ocaml
+module Bucket : sig
+  type t = { ... }                                  (* unchanged *)
+  type patch = private Jsont.json
+  val patch_jsont : patch Jsont.t
+  val patch :
+    ?acl:Bucket_access_control.t list option ->
+    ?autoclass:Bucket_autoclass.patch option ->
+    ...
+    ?labels:string option Gcloud_runtime.String_map.t option ->
+    ?lifecycle:Bucket_lifecycle.patch option ->
+    ?location:string option ->
+    ...
+    unit -> patch
+  val patch_of : ?before:t -> t -> patch
+end
+
+val Buckets.patch :
+  bucket:string -> ?if_metageneration_match:int64 -> ... ->
+  body:Schemas_buckets.Bucket.patch -> unit ->
+  Schemas_buckets.Bucket.t Gcloud_runtime.op
+```
+
+- **Arguments.** `?x:'a option`: left out, unchanged; `~x:None`, `null`;
+  `~x:(Some v)`, set. Members marked `readOnly` are not arguments (Compute:
+  839 arguments in 150 types; Storage marks none, so `id`, `etag`... are
+  there, as in `make`).
+- **Maps:** `?labels:string option String_map.t option`. Each argument
+  stays `?x:'a option`, `'a` being the map with optional values: `Some
+  (Some v)` sets an entry, `Some None` removes it, entries not named are
+  unchanged; `~labels:None` removes the map; `Some String_map.empty`
+  changes nothing. Two arguments (`?labels`, `?remove_labels`) would name
+  each map twice and allow contradictions (a key set and removed, the map
+  removed and an entry set). A map of objects takes records, sent whole
+  (the server merges each into its entry); `patch_of` diffs them.
+- **Nested objects** take their own patch, merged member by member.
+  Replacing one: `X.patch_of v` sets what `v` has (a merge, as sending
+  `v`); `X.patch_of ~before v` is exact (members gone are `null`). No
+  generated "replace, every other member `null`": it would send `null` for
+  members the server sets, which Discovery mostly does not mark.
+- **Arrays** take the element records and are replaced whole (merge patch
+  does not merge arrays).
+- **Representation:** JSON, abstract outside the schema's unit, coercible
+  for inspection (`(p :> Jsont.json)`). No codec per schema, and a nested
+  patch is sent as it is, so the constructor is one line per member
+  (`Gcloud_runtime.Patch.value "labels" codec labels`).
+- **`patch_of ~before after`** is RFC 7396's patch generation on the two
+  encoded records (`Gcloud_runtime.Patch.diff`): one line per schema, and
+  right for any schema, recursive ones included. Its contract: `after` is
+  a changed copy of `before` (a record built from scratch removes
+  everything it lacks); members the decoding dropped are untouched.
+  Equality is `Jsont.Json.equal` (numbers as floats, `Meta` ignored).
+- **Methods:** the body's type is replaced, no variant beside it: a record
+  is still sent as `patch_of r`, and nothing is released. Media variants
+  take the patch as metadata (Drive's `files.update`, and in `gen/test`).
+- `Gcloud_runtime.with_nulls` stays, for bodies the rule leaves as records.
+
+## Where the code is
+
+In the driver (`gen/src`), nothing upstream:
+
+- `Discovery.convert ~merge_patch`: the rule, `extra.merge_patch` (the
+  body schema) and `x-google-merge-patch` on the operation (its doc
+  paragraph, `Profile_google.docs`).
+- `main.ml`: the schemas with a patch (closure from the bodies in
+  `Shared`'s entries, aliases followed), their items inserted into the
+  units `Shared.emit_units` returned, before the `end` of each module's
+  signature and structure (generation fails if a module is not found),
+  and the methods' body type: a `Profile.scalar` whose OCaml type is
+  `M.patch` and codec `M.patch_jsont` (`Emit` prints scalars as given).
+- In a recursive group the final modules follow each other, so a later
+  member's `patch_jsont` is not defined yet: inside the group the codec of
+  a nested patch is `Jsont.json` (its `patch` is `Jsont.json` there); in
+  other units, `patch_jsont` (their `patch` is abstract). The `_rec`
+  module names are recomputed as `Emit.emit_entries` makes them.
+
+What upstream would need to do it without editing text: a hook in
+`Emit.emit_entries` (and `Shared.emit_units`), `?extra:(env -> entry ->
+(string * string) option)`, giving items appended to the module's
+signature and structure, called with the emitter's `env` (its `in_group`
+for recursive groups); and a body or `ty` naming a type of a module other
+than its `t` (e.g. `Named_ty of string * string`, printed `M.patch` with
+codec `M.patch_jsont`) instead of the scalar.
+
+## Field masks: no derivation
+
+A `patch` deriving `updateMask` from the arguments given
+(`Topic.patch ?labels ...`, body and mask) was not done. Live, 2026-12-03
+(`curl`, a secret and a topic `gcloud-ocaml-check-mask-*`, deleted):
+
+- Secret Manager: `updateMask=labels.a` (body without labels, or with
+  `labels.c` and `{"c":"3"}`): 400 `INVALID_ARGUMENT`; `updateMask=labels`
+  replaces the whole map.
+- Pub/Sub: `updateMask: "labels.a"`: 400, "'labels.a' is not a known Topic
+  field. Note that field paths must be of the form 'push_config' rather
+  than 'pushConfig'"; `labels` replaces the map; a member in the mask and
+  absent from the body is cleared (`messageRetentionDuration`).
+
+So one map entry cannot be removed through a mask: `~labels:(Some m)`
+would have to send the whole map, read first (a race), and "entries not
+named are unchanged" would not hold. Besides: the mask is a parameter (855
+preferred methods), a member of the request (33: Pub/Sub's three), or
+Firestore's `updateMask.fieldPaths`; spelling differs (Pub/Sub snake case);
+a method without mask means "everything" in some APIs and "what is set" in
+others; and 890 signatures would change. Field-mask methods keep their
+record and mask, which the presence rule documents (`doc/generated-api.md`).
+
+On merge-patch methods the user's meaning is uniform (left out:
+unchanged; `None`: removed; `Some v`: set) as far as the server honours
+`null`. Live: Storage ignores `defaultEventBasedHold: null` (cleared with
+`false`); BigQuery's `datasets.patch` ignores `null` for `description` and
+`friendlyName` (`""` clears them, read back as `""`) and removes
+`defaultTableExpirationMs` and labels. The generated docs say "some
+servers clear a scalar with its zero value instead".
+
+## Size
+
+`api/` (formatted): 448,916 lines, 19.6 MB, then 458,179, 20.0 MB (+2.1%):
+Storage +1,415 lines (37 patch types), BigQuery +1,497 (40), Compute
++6,351 (150; 248,601 to 254,952, +2.6%). Compute's library (dev profile,
+load ~10): `.a` 21.6 MB to 22.3 MB, `.cma` 9.5 to 9.7, `.cmxs` 17.3 to
+17.8, `.cmt` 17.0 to 17.6, `.cmti` 8.0 to 8.3 (+3%); build 27 s and 20 s
+wall, under other load.
+
+## Checks
+
+- `gen/test/patch` (`--merge-patch` on a synthetic document): scalars, an
+  enum, int64, a timestamp, a duration, any; maps of strings, int64 and
+  objects (an entry removed beside one set, a key with a dot, the whole
+  map, the empty map); arrays; an inline nested object and one nested in
+  it, a schema of its own, a recursive one, two mutually recursive ones;
+  `patch_of` (unchanged, changed, without `before`); a read-only member
+  left out; the methods that keep a record (mask parameter, mask in the
+  request, a map body, `PUT`); a media variant; `with_nulls` on a patch.
+  Exact JSON bodies in `patch_test.expected`.
+- All 523 documents generate (580 merge-patch methods, 1,761 patch types,
+  in 24 documents); the 322 compiled before (311 preferred and the
+  non-preferred with media methods) compile, and admin `directory_v1`,
+  sqladmin `v1beta4` and compute `alpha` too: 17 of the 24 (not the 7
+  other Compute versions).
+- Live (`checks/live_api`, Lwt and Eio, `GCLOUD_CHECK_PARTS=storage,bigquery`):
+  Storage, a bucket's label removed beside one set, `defaultEventBasedHold`
+  and the lifecycle sent `null` (the lifecycle cleared, the hold kept),
+  `patch_of` removing a label, an object's `cacheControl` and a metadata
+  key removed; BigQuery, a dataset's label removed beside one set, its
+  default expiration removed, `description` and `friendlyName` kept, then
+  cleared with `""`. The Storage layer (`checks/services/storage`):
+  `Buckets.update` and `Objects.update` now build patches. Compute: offline
+  only (the API is not enabled in the check project).
+- Layers: BigQuery's, Pub/Sub's, Secret Manager's and Logging's update
+  nothing by merge patch (Secret Manager's `update_labels` uses the mask):
+  nothing to convert.

@@ -28,7 +28,14 @@ First release.
   body; overrides where Discovery does not say which member holds the
   items), typed long-running operations (result types from the protos'
   `operation_info`; Compute's own operations), Google's errors and their
-  typed details, merge patches with `Gcloud_runtime.with_nulls`.
+  typed details.
+- Merge patches: the `PATCH` methods of Storage, BigQuery, Compute, Cloud
+  SQL and the older APIs documenting patch semantics take a patch
+  built by their body schema's generated `patch` constructor (a member
+  left out is unchanged, `None` removes it, `Some v` sets it; map entries
+  set or removed one by one; nested objects patched) or `patch_of ~before
+  after` (the difference of two records); `Gcloud_runtime.with_nulls` adds
+  `null`s to any body.
 - Endpoints: regional endpoints by the resource's location (Secret
   Manager), by the client's `~location` (strict), or per operation;
   universe domains.

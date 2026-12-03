@@ -74,13 +74,14 @@ val with_nulls : string list list -> 'a op -> 'a op
 (** [with_nulls paths op]: [op] whose JSON body also has a [null] at each
     path, a list of JSON member names (camel case, as the API names them;
     a map's key is a name like any other): a member or a map's entry
-    removed in a merge patch where the body is not built by a [patch]
-    constructor (a method the generator does not give one, e.g. a request
-    built by hand). E.g. a label [env] removed beside the patch's members:
+    removed by a merge patch whose body is a record, as for an API the
+    generator does not know to take patches ([gcloud-gen --merge-patch]
+    makes it), or a member a [patch] constructor leaves out. E.g. a label
+    [env] and a member [color] removed beside a title set:
 
     {[
-      Buckets.patch ~bucket ~body:(Bucket.patch ~rpo:(Some "DEFAULT") ()) ()
-      |> with_nulls [ [ "labels"; "env" ] ]
+      Things.patch ~name ~body:(Thing.make ~title:"t" ()) ()
+      |> with_nulls [ [ "labels"; "env" ]; [ "color" ] ]
     ]}
 
     Objects on a path are created where the body has none, and kept with
@@ -88,8 +89,7 @@ val with_nulls : string list list -> 'a op -> 'a op
     the request has no body or one that is not JSON, if a path is empty, or names a member the body
     sets (other than to [null]), or goes through one that is not an
     object. Proto3 APIs (with [updateMask]) clear a member by naming it in
-    the mask instead. An escape hatch: generated [patch] constructors say
-    the same with types. *)
+    the mask instead. *)
 
 (** {1 URLs} *)
 

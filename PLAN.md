@@ -472,7 +472,8 @@ members set), and APIs with merge-patch semantics (Storage, Compute), where `nul
 (the generator's `'a option option` for types sent in requests).
 Done (2026-12-03): merge patches send `null` with `Gcloud_runtime.with_nulls`, an operation
 transformer (paths of members, map keys included), rather than through the types
-(`dev/notes/generator-pass-2.md`).
+(`dev/notes/generator-pass-2.md`); then by patch constructors (below), `with_nulls` staying as an
+escape hatch.
 
 Decided (2026-12-02), replacing the earlier recommendation of (c), which the measurements
 contradict (`dev/notes/optionality.md`, `dev/notes/presence.md`): **the proto3 presence rule**.
@@ -491,13 +492,19 @@ production servers omit zero-valued plain fields in responses, as proto3 JSON sa
 Met (2026-12-02, `checks/live_api`, both runners): Pub/Sub, Secret Manager, Logging and Cloud Run
 omit them, and accept requests without them. Implemented: `dev/notes/presence-impl.md`.
 
-Decided (2026-12-03), not done: PATCH bodies get a generated patch
-constructor per schema used as one, with `?field:'a option` arguments
-(omitted: left as is; `None`: set to `null`; `Some v`: set), map members
-taking optional values (one entry removed), nested objects their own
-patch type; the PATCH methods take that value as their body; the records
-for reading are unchanged; `Gcloud_runtime.with_nulls` stays as an escape
-hatch. To land before 0.1.0, on top of `release-prep`.
+Decided (2026-12-03), done the same day (`dev/notes/patch-constructors.md`): PATCH bodies get a
+generated patch constructor per schema used as one, with `?field:'a option` arguments (omitted:
+left as is; `None`: set to `null`; `Some v`: set), map members taking optional values
+(`?labels:string option String_map.t option`: one entry removed, or the map), nested objects their
+own patch type, arrays the records; `patch_of ~before after` (an RFC 7396 diff); the PATCH methods
+take that value as their body (replaced, no variant); the records for reading are unchanged;
+`Gcloud_runtime.with_nulls` stays as an escape hatch. Which methods: a `PATCH` without field mask
+whose body is an object, in an API of `Profile_google.merge_patch` (Storage, BigQuery, Compute,
+Cloud SQL and the Apiary-era APIs documenting "patch semantics"; `gcloud-gen --merge-patch`): 580
+methods of the 523 documents, 63 in `api/`. Field-mask methods are left alone: a mask derived from
+the arguments cannot remove one map entry (`labels.KEY` is refused by Pub/Sub and Secret Manager,
+live). Servers ignoring `null` for some scalars (Storage's `defaultEventBasedHold`, BigQuery's
+`description`) stay a documented limit.
 
 Known costs: with partial responses (`fields`, views) a plain member not returned reads as zero;
 about 80 plain scalars document a non-zero server default; records of proto-backed and REST-first

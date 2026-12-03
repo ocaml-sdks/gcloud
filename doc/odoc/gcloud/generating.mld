@@ -6,7 +6,7 @@ The Discovery directory has 311 APIs (preferred versions); this repository packa
 opam install gcloud-gen gcloud-lwt openapi-lwt-curl
 ]}
 
-[gcloud-gen] is installed with its data ([share/gcloud-gen]): the pagination overrides and the annotations (the result types of long-running operations, the proto3 presence of members) of the 311 preferred versions, 5.7 MB, made from the Discovery documents of December 2026 and googleapis's protos. A document of another version or date still generates: where an annotation does not match, the member is an option or the operation's result is JSON. [--pages FILE] and [--annotations DIR] replace them, [GCLOUD_GEN_DATA] moves them.
+[gcloud-gen] is installed with its data ([share/gcloud-gen]): the pagination overrides and the annotations (the result types of long-running operations, the proto3 presence of members) of the 311 preferred versions, 5.7 MB, made from the Discovery documents of December 2026 and googleapis's protos. A document of another version or date still generates: where an annotation does not match, the member is an option or the operation's result is JSON. [--pages FILE] and [--annotations DIR] replace them, [GCLOUD_GEN_DATA] moves them. [--merge-patch] gives an API missing from the generator's list the patch constructors of merge patches ([generated-api.md], "Patches").
 
 {1 In a dune project}
 

@@ -191,14 +191,16 @@ says `~idempotent:true`; never another 403 or a 409. The delay is
 
 ## Patches
 
-`PATCH` methods of APIs with merge-patch semantics (Storage, Compute,
-BigQuery, Cloud SQL and the Workspace APIs that say "supports patch
-semantics") take a patch, not a record: the body schema's `patch`
-constructor (`Gcloud_storage_v1.Bucket.patch`) says what changes.
+The `PATCH` methods of APIs with merge-patch semantics (Storage, Compute,
+BigQuery, Cloud SQL, and older APIs whose documents say "supports patch
+semantics": Drive, Calendar, Tasks...) take a patch, not a record: the
+body schema's `patch` constructor (`Gcloud_storage_v1.Bucket.patch`) says
+what changes.
 
 - A member left out is unchanged, `~x:(Some v)` sets it, `~x:None`
-  removes it (sent as `null`; Storage ignores `defaultEventBasedHold:
-  null`: clear it with `Some false`).
+  removes it (sent as `null`). Some servers ignore `null` for some
+  scalars: Storage's `defaultEventBasedHold` (clear it with `Some false`),
+  BigQuery's `description` and `friendlyName` (`Some ""`).
 - A map takes optional values: `Some v` sets an entry, `None` removes
   it, the entries not named are unchanged; `~labels:None` removes the
   map, `Some String_map.empty` changes nothing.

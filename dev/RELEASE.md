@@ -223,6 +223,17 @@ the largest, as measured above; not built):
   against openapi-gen cloned from GitHub at the pinned commit and the
   packages before it installed in a prefix (no opam switch was created):
   all 30 passed, tests included. `opam lint`: all 30 opam files pass.
+- In a fresh clone against that prefix (no vendored checkout), the
+  development build: `dune build` (but for the js checks, which need
+  `openapi-lwt-js`, not in the prefix), `dune test`, `dune build @fmt`,
+  `gen/gen-api.sh` (no change), `dune build @doc`: 7 warnings, references
+  to `Openapi_runtime` that do not resolve against an installed
+  openapi-runtime (no odoc files); 0 with openapi-gen vendored (CI's
+  setting), dune's cache off.
+- Not verified: opam itself (`pin-depends`, the README's two-line
+  install): no opam switch was created; OCaml 5.1 (only 5.4 was used);
+  the workflows on GitHub (parsed as YAML only: no actionlint, and
+  yamllint is broken here).
 - The examples built outside the repository against that prefix, and
   `examples/generate_api` generated its binding with the installed
   `gcloud-gen` (its data found in `share/gcloud-gen`).

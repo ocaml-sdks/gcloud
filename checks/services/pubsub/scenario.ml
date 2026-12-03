@@ -95,18 +95,18 @@ module Make (R : RUNNER) = struct
   let snap id = created := `Snap (n id) :: !created
 
   let create_topic ?labels ?message_retention id =
-    let* t = R.create_topic ~project ?labels ?message_retention c (n id) in
+    (* Registered first: a retried PUT may answer ALREADY_EXISTS. *)
     topic id;
-    R.return t
+    R.create_topic ~project ?labels ?message_retention c (n id)
 
   let create_subscription ?ack_deadline ?message_retention ?filter ?dead_letter
       ?retry_backoff ?exactly_once ?ordering ?expiration ~topic id =
+    sub id;
     let* s =
       R.create_subscription ~project ?ack_deadline ?message_retention ?filter
         ?dead_letter ?retry_backoff ?exactly_once ?ordering ?expiration c
         ~topic:(n topic) (n id)
     in
-    sub id;
     R.return s
 
   let rec until ?(step = 0.5) ~limit pred =
@@ -184,10 +184,10 @@ module Make (R : RUNNER) = struct
     let* ms = R.pull ~project c (n "admin") in
     check "the filter: only kind a"
       (List.for_all (fun (m : Ps.message) -> m.data = "a1") ms);
+    snap "snap";
     let* sn =
       R.create_snapshot ~project c ~subscription:(n "admin") (n "snap")
     in
-    snap "snap";
     pr "snapshot %s" sn.name;
     let* f =
       R.ack ~project c (n "admin")
@@ -566,7 +566,19 @@ module Make (R : RUNNER) = struct
         pr "FAILED %s with %s" name (Printexc.to_string e));
     R.return ()
 
+  (* The client's default project, as names without one resolve (no
+     request with it: it may not be the check project). *)
+  let default_project () =
+    let* r = attempt (fun () -> R.resolve c Ps.topic_name "x") in
+    pr "default project: %s"
+      (match r with
+      | Ok name when name = Ps.topic_name ~project "x" -> "the check project"
+      | Ok _ -> "another project"
+      | Error e -> describe (Error e));
+    R.return ()
+
   let main () =
+    let* () = default_project () in
     let* () = step "admin" admin in
     let* () = step "volume" volume in
     let* () = step "ordering" ordering in

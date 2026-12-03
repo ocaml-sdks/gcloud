@@ -72,6 +72,12 @@ compression, OpenTelemetry, schema-aware encoding, a dynamic lease period.
   `Auth`) stop the loop (`wait` fails with it); others back off 0.1 s
   doubling to 10 s.
 - **Stop** does not wait for a pull in flight (up to 20 s).
+- **Pull timeout.** The loop's pulls take `pull_timeout` (90 s), not the
+  client's timeout: a client made with a short one (the tests' 10 s) would
+  otherwise time out every idle pull.
+- **A failed extension** (the request, after the runner's retries) is
+  tried again a second later, not a period later (the lease would have
+  ended).
 - `delivery_attempt`: `None` when the API gives 0 (no dead-letter policy).
 
 ## Live (2026-12-03), REST behaviour seen
@@ -87,20 +93,29 @@ compression, OpenTelemetry, schema-aware encoding, a dynamic lease period.
   whole request (400, no details), on any subscription; so does, without
   exactly-once, an id of another subscription.
 
-`checks/services/pubsub/live_{lwt,eio}.exe` (each about 4 min, 0
-failures, both runners):
+`checks/services/pubsub/live_{lwt,eio}.exe`, run twice each (the second
+time both at once, after the review fixes), 0 failures every time; the
+second run's figures:
 
 | step | Lwt | Eio |
 |---|---|---|
-| admin (topic, subscription options, lists, filter, snapshot, seeks) | 60.2 s | 55.7 s |
-| 300 messages through the publisher (batches of 50) | 0.65 s | 0.23 s |
-| received, plain subscription: distinct / deliveries | 300 / 300 in 5.5 s | 300 / 300 in 6.0 s |
-| received, exactly-once: distinct / deliveries, ack failures | 300 / 300 in 6.0 s, 0 | 300 / 300 in 5.5 s, 0 |
-| ordering: 3 keys × 20, first deliveries in order, one handler per key | ok | ok |
-| a handler failing once (5 messages): attempts 1 then 2 | ok, 5.6 s | ok |
-| a 25 s handler, deadline 10 s, `lease_deadline` 15: delivered once, 2 extensions, acked | ok, 40.0 s | ok, 40.5 s |
-| exactly-once: a stale ack id → `Invalid_ack_id` | ok | ok |
-| left `gcloud-ocaml-check-*` topics / subscriptions / snapshots | 0 / 0 / 0 | 0 / 0 / 0 |
+| default project of the client (resolved, no request) | the check project | the check project |
+| admin (topic, subscription options, lists, filter, snapshot, seeks) | 49.2 s | 48.7 s |
+| 300 messages through the publisher (batches of 50) | 0.54 s | 0.25 s |
+| received, plain subscription: distinct / deliveries, 3 pulls | 300 / 300 in 5.0 s | 300 / 300 in 5.5 s |
+| received, exactly-once: distinct / deliveries, ack failures | 300 / 300 in 5.0 s, 0 | 300 / 300 in 6.0 s, 0 |
+| ordering: 3 keys × 20, first deliveries in order, one handler per key | ok, 12.7 s | ok, 17.7 s |
+| a handler failing once (5 messages): attempts 1 then 2 | ok, 5.5 s | ok, 5.0 s |
+| a 25 s handler, deadline 10 s, `lease_deadline` 15: delivered once, 2 extensions, acked | ok, 39.5 s | ok, 40.5 s |
+| exactly-once: an ack id nacked then acked → `Invalid_ack_id` | ok | ok |
+| total | 214.5 s | 220.6 s |
+
+The steps take longer than their work because a pull of an empty
+subscription waits about 20 s. After seeking to the snapshot, one run
+pulled the message again, the next pulled none within a pull's wait (not
+asserted). Left `gcloud-ocaml-check-*` topics, subscriptions, snapshots
+after both: 0 (listed again with curl afterwards; the Lwt run's own listing
+saw the Eio run's topics, not yet deleted).
 
 Push subscriptions were created offline only (no real endpoint).
 
@@ -126,8 +141,21 @@ Push subscriptions were created offline only (no real endpoint).
   (`{"messages":[{"attributes":{"k":"v"},"data":"AP8=","orderingKey":"o"}]}`),
   streams, publisher, subscriber, exactly-once refusals parsed, errors.
   Async runs.
+- `test_batching`: `Gcloud_pubsub.Batching` alone (no runner, no time):
+  thresholds, the request limit, pause and resume, overflow.
+- Also in virtual time: transient exactly-once refusals (`TRANSIENT_...`,
+  a fake knob; never seen live) retried until acked; a lease extension
+  failing once, tried again after 1 s, the message not redelivered.
 - Not offline: retries of the runners themselves (the fake runner has
   none).
+
+## Not run live
+
+Pause and resume of an ordering key, `Overflow`, push configuration,
+`Lease_ended`, transient ack refusals, a failing lease extension, the loop
+stopped by a fatal pull error, the `subscriptions` stream, the emulator
+(all offline only). The guide's examples were compiled (a scratch
+directory, deleted), not run.
 
 ## js_of_ocaml
 

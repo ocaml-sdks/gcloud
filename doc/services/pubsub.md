@@ -99,7 +99,7 @@ let main client =
   let%bind id = Ps.await id in
   print_endline id;
   let s = Ps.Subscriber.start client "orders-worker" (fun m -> print_endline m.data; return ()) in
-  let%bind () = after (Time_float.Span.of_sec 30.) in
+  let%bind () = after (Core.Time_float.Span.of_sec 30.) in
   Ps.Subscriber.stop s
 ```
 
@@ -110,7 +110,8 @@ let main client =
 clients do; `Gcloud_pubsub_lwt.emulator_client ()` (Eio: with a `conn`) is
 an anonymous client with that base URL. It knows no project: pass
 `~project`. Whether the emulator answers the REST API is not verified here
-(it was not installed); its documentation shows only gRPC clients, and
+(it was not installed); its documentation does not say (its samples
+are a Java gRPC client and a Rust one given an `http://` endpoint), and
 lists its limits (no IAM, no `UpdateTopic`, no configurable retention, no
 expiry).
 
@@ -123,6 +124,8 @@ expiry).
   when `stop` is called is not waited for: its messages are nacked when it
   answers (Lwt, Async) or, cancelled with the switch (Eio), delivered again
   after the ack deadline.
+- Pulls in the loop take up to `pull_timeout` (90 s), whatever the
+  client's timeout.
 - Flow control counts messages exactly, bytes approximately (a pull can
   exceed the byte limit: the API limits counts only).
 - Exactly-once: acks are confirmed; transient refusals are retried 3 times,

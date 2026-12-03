@@ -36,7 +36,7 @@ PLAN Phase 4, `services/secretmanager/` (guide:
   option`), or give `Projects.Locations.*` operations the endpoint of the
   location in their path.
 - Names come back with the project number
-  (`projects/1050234533570/secrets/...`) whatever was sent; callers
+  (`projects/NUMBER/secrets/...`) whatever was sent; callers
   comparing names must not compare with the id-based name.
 
 ## Live (2026-12-03)
@@ -55,6 +55,9 @@ in `europe-west1` (no replication, access by full name with CRC32C,
 listed in the location, the generated `get` on the global endpoint:
 `INVALID_ARGUMENT`, delete). Left `gcloud-ocaml-check-*` secrets: 0 global,
 0 in `europe-west1`.
+
+Not run live: user-managed replication, `expire_time`, clearing all
+labels, `delete ~etag`, the Async instance.
 
 ## Offline
 

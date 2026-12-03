@@ -21,6 +21,7 @@ module S = Logging_scenarios.Scenarios.Make (struct
   module Lg = Gcloud_logging_lwt
 
   let with_switch f = f ()
+  let spawn () f = Lwt.async f
 
   let entries lg ~filter =
     Lwt_seq.to_list (Gcloud_logging_lwt.entries ~filter ~page_size:1 lg)

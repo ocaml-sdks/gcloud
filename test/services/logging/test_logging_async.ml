@@ -23,6 +23,7 @@ module S = Logging_scenarios.Scenarios.Make (struct
   module Lg = Gcloud_logging_async
 
   let with_switch f = f ()
+  let spawn () f = don't_wait_for (f ())
 
   let entries lg ~filter =
     Deferred.map

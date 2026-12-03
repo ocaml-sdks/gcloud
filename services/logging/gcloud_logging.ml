@@ -664,6 +664,9 @@ module Make (R : RUNNER) = struct
     on_error : failure -> unit;
     mutable sending : bool;
     mutable reporting : bool;  (** In [on_error]. *)
+    mutable accepted : int;  (** Entries buffered, ever. *)
+    mutable finished : int;
+        (** Of which sent or failed: in order, a batch at a time. *)
     mutable timer : bool;
     mutable closed : bool;
     mutable waiters : (unit -> unit) list;  (** Woken after each batch. *)
@@ -695,6 +698,8 @@ module Make (R : RUNNER) = struct
       on_error;
       sending = false;
       reporting = false;
+      accepted = 0;
+      finished = 0;
       timer = false;
       closed = false;
       waiters = [];
@@ -732,6 +737,7 @@ module Make (R : RUNNER) = struct
                   report w (Write_failed { error; entries = List.length batch })
               | None -> ());
               Batch.sent w.batch batch;
+              w.finished <- w.finished + List.length batch;
               w.sending <- false;
               wake w;
               kick w;
@@ -766,6 +772,9 @@ module Make (R : RUNNER) = struct
 
   let offer w e =
     Batch.add w.batch ~now:(R.now w.t.client) ~size:(entry_size e) e
+    &&
+    (w.accepted <- w.accepted + 1;
+     true)
 
   let add w e =
     if own_entry w then ()
@@ -795,9 +804,12 @@ module Make (R : RUNNER) = struct
       in
       loop ()
 
+  (* What was buffered before the call, not what others add meanwhile
+     (review 2, finding 5). *)
   let flush w =
+    let target = w.accepted in
     let rec loop () =
-      if Batch.waiting w.batch = 0 && not w.sending then return ()
+      if w.finished >= target then return ()
       else
         let await = waiter w in
         kick ~force:true w;
@@ -807,9 +819,8 @@ module Make (R : RUNNER) = struct
     loop ()
 
   let close w =
-    let* () = flush w in
     w.closed <- true;
-    return ()
+    flush w
 
   (* Reading *)
 

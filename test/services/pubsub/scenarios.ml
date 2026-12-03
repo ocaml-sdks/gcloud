@@ -449,6 +449,41 @@ module Make (P : T) = struct
     pr "4 messages of %d bytes, 200 at most: %s"
       (Ps.size (Ps.outgoing (String.make 60 'y')))
       (summary rs);
+    (* Review 2, finding 5: flush returns once what was pending at the call
+       is sent, while another fibre keeps publishing (every 5 ms for 5 s:
+       1,000 messages at most). *)
+    pr "== publisher: flush while another fibre publishes";
+    start_clock ();
+    let p = P.use (P.Publisher.create ~settings:(settings ()) c "t") in
+    let stop = ref false and n = ref 0 and sent = ref [] in
+    let rec loop () =
+      if !stop || !n >= 1000 then P.return ()
+      else (
+        incr n;
+        sent := P.Publisher.publish p (Ps.outgoing (string_of_int !n)) :: !sent;
+        let* () = P.sleep 0.005 in
+        loop ())
+    in
+    P.spawn loop;
+    P.spawn (fun () ->
+        let* () = P.sleep 5. in
+        stop := true;
+        P.return ());
+    let* () = P.sleep 0.1 in
+    let before = P.Publisher.publish p (Ps.outgoing "before") in
+    let* () = P.Publisher.flush p in
+    let at = elapsed () in
+    let* r = attempt (fun () -> P.await before) in
+    pr
+      "flush called at 0.10 s returned %s publishing stopped (5 s); the \
+       message before it: %s, %s"
+      (if at < 5. then "before" else "after")
+      (describe r)
+      (if elapsed () = at then "when flush returned" else "later");
+    let* () = P.sleep (Float.max 0. (5.1 -. elapsed ())) in
+    let* () = P.Publisher.close p in
+    let* rs = await_all !sent in
+    pr "then: %s" (summary rs);
     P.return ()
 
   (* The subscriber loop *)

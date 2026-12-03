@@ -502,8 +502,9 @@ module type S = sig
     (** Accept messages of a paused ordering key again. *)
 
     val flush : t -> unit io
-    (** Send every message queued, and wait for every request in flight
-        (failed ones included). *)
+    (** Send the messages published before the call, and wait for their
+        answers (failures included); not for those published meanwhile
+        (by other fibres). *)
 
     val close : t -> unit io
     (** Refuse new messages ({!Gcloud_pubsub.exception-Closed}), then {!flush}. *)

@@ -9,6 +9,8 @@
   > write [5]
   > write [6]
   on_error: 1 log entries dropped
+== Eio: flush while another fibre adds
+  flush returned while the other fibre still added: true
 == Eio: a failing API: reported, not raised; retried with insert ids
   > write [retried]
   > write [retried]

@@ -223,7 +223,9 @@ what changes.
 - An array is replaced whole; read-only members are not arguments.
 
 `patch_of ~before after` is the patch turning `before` into `after` (a
-copy of it, changed): equal members left out, removed ones `null`.
+copy of it, changed): equal members left out, removed ones `null`;
+read-only members left out, nested ones too (`X.patch_read_only` lists
+them; not those reached only through a schema defined in terms of `X`).
 A patch is JSON (`(p :> Jsont.json)`, `patch_jsont`). Records, and the
 `update` (`PUT`) methods replacing a resource, are unchanged; `PATCH`
 methods taking an `updateMask` keep their record.

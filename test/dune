@@ -10,6 +10,9 @@
   gcloud-api-storage.v1
   gcloud-api-pubsub.v1
   gcloud-api-run.v2
+  gcloud-api-iamcredentials.v1
+  gcloud-api-secretmanager.v1
   jsont
   jsont.bytesrw
-  ptime))
+  ptime
+  str))

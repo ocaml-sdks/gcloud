@@ -206,14 +206,15 @@ module Endpoint : sig
   val resolve : ?location:string -> 'a op -> 'a op
   (** Where a runner sends an operation whose base URL is a registered root
       URL (others are left alone, e.g. after {!at}): for an API [by_name],
-      the regional endpoint of the location in its path if listed, else
-      the root URL, whatever [location] (Secret Manager serves its global
-      secrets on the global endpoint only, and its regional ones on their
-      regional endpoint only: checked live); for other APIs, with
-      [location] (a client's), its API's regional endpoint there,
-      [Invalid_argument] if it lists none (no silent fallback to the
-      global endpoint: give a client without [location] to such APIs);
-      else unchanged. *)
+      the regional endpoint of the location in its path, [Invalid_argument]
+      if it lists none there, or the root URL for a path without location,
+      whatever [location] (Secret Manager serves its global secrets on the
+      global endpoint only, and its regional ones on their regional
+      endpoint only: checked live); for other APIs, with [location] (a
+      client's), its API's regional endpoint there, [Invalid_argument] if
+      it lists regional endpoints but not there (no silent fallback to the
+      global endpoint), unchanged if it lists none at all (IAM
+      Credentials: nothing to choose); else unchanged. *)
 
   val default_universe : string
   (** [googleapis.com]. *)

@@ -448,3 +448,45 @@ let () =
       "x!$&'()*,;=:y";
       "caf\xc3\xa9";
     ]
+
+(* Endpoint.resolve: a client's location and APIs without regional
+   endpoints (review 2, finding 7), a resource name's location without one
+   (finding 8). *)
+let () =
+  print_endline "== Endpoint.resolve";
+  let where ?location what op =
+    Printf.printf "  %s: %s\n" what
+      (match Gcloud_runtime.Endpoint.resolve ?location op with
+      | op -> Option.value ~default:"-" op.Gcloud_runtime.base_url
+      | exception Invalid_argument m ->
+          (* Without the list of locations, which spec updates change. *)
+          let m =
+            match Str.search_forward (Str.regexp_string " (it has") m 0 with
+            | i -> String.sub m 0 i
+            | exception Not_found -> m
+          in
+          "Invalid_argument: " ^ m)
+  in
+  let publish =
+    Gcloud_pubsub_v1.Projects.Topics.publish ~topic:"projects/p/topics/t"
+      ~body:(Gcloud_pubsub_v1.Publish_request.make ())
+      ()
+  in
+  where ~location:"europe-west1" "Pub/Sub, client in europe-west1" publish;
+  where ~location:"mars-1" "Pub/Sub, client in mars-1" publish;
+  where ~location:"europe-west1"
+    "IAM Credentials (no regional endpoint), client in europe-west1"
+    (Gcloud_iamcredentials_v1.Projects.Service_accounts.sign_blob
+       ~name:"projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com"
+       ~body:(Gcloud_iamcredentials_v1.Sign_blob_request.make ~payload:"x" ())
+       ());
+  let secret name =
+    Gcloud_secretmanager_v1.Projects.Locations.Secrets.get ~name ()
+  in
+  where "Secret Manager, a regional secret in europe-west1"
+    (secret "projects/p/locations/europe-west1/secrets/s");
+  where ~location:"us-east1"
+    "Secret Manager, a global secret, client in us-east1"
+    (secret "projects/p/secrets/s");
+  where "Secret Manager, a secret in mars-1 (no endpoint listed)"
+    (secret "projects/p/locations/mars-1/secrets/s")

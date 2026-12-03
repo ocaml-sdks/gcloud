@@ -645,6 +645,47 @@ module Make (R : RUNNER) = struct
           R.wait client op)
     in
     F.clear server;
+    (* Merge patches (Compute): the body a patch constructor builds, as
+       sent; a method with updateMask keeps its record. *)
+    pr "== operations, Compute's merge patches";
+    F.set_handler server (fun _ -> F.json (compute_op "DONE" ""));
+    let patch what op =
+      show what
+        (fun (o : C.Operation.t) -> Option.value ~default:"?" o.name)
+        (fun () ->
+          let* op = R.run client op in
+          R.wait ~backoff:fast client op)
+    in
+    let* () =
+      patch "firewalls.patch"
+        (C.Firewalls.patch ~project:"p" ~firewall:"f"
+           ~body:
+             (C.Firewall.patch ~description:None
+                ~source_ranges:(Some [ "10.0.0.0/8" ])
+                ~log_config:
+                  (Some (C.Firewall_log_config.patch ~enable:(Some true) ()))
+                ~params:
+                  (Some
+                     (C.Firewall_params.patch
+                        ~resource_manager_tags:
+                          (Some
+                             (G.String_map.of_list
+                                [
+                                  ("tagKeys/1", None);
+                                  ("tagKeys/2", Some "tagValues/3");
+                                ]))
+                        ()))
+                ())
+           ())
+    in
+    let* () =
+      patch "securityPolicies.patch (updateMask: a record)"
+        (C.Security_policies.patch ~project:"p" ~security_policy:"sp"
+           ~update_mask:[ "description" ]
+           ~body:(C.Security_policy.make ~description:"d" ())
+           ())
+    in
+    show_requests server;
     pr "== operations, not a match of the pattern";
     F.set_handler server (fun _ -> F.json (op_json "elsewhere/op" false));
     show "rename, wait"
